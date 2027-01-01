@@ -19,7 +19,7 @@ const head = label => label.slice(0, Math.max(0, label.indexOf(": ")));
 
 /** "tianxia.path.body_refining.feature.stamina_guard" -> "Stamina Guard", for the few ids the library does not name. */
 export function idName(id) {
-  const last = String(id).split("#")[0].split(".").pop();
+  const last = String(id).split(/[#@]/)[0].split(".").pop();
   if (last.includes(" ")) return last;
   return last.replace(/_s(?=_|$)/g, "’s").split("_").map((word, i) =>
     i && /^(of|the|and|a|an|in|on|to|for|at|by|with|from|or)$/.test(word) ? word : word[0].toUpperCase() + word.slice(1)).join(" ");
@@ -75,8 +75,10 @@ export function buildEntries(buttons, hidden = new Set()) {
     if ((grip || pickup) && weapon) { addWay(weapon.tools, grip ? b.variant.choices[0].label : "Pick up", "", [b]); continue; }
     const name = nameOf(b), family = heads.get(head(name)) > 1 ? head(name) : heads.has(name) ? name : "";
     const {economy} = byId.get(b.variant_of) || b;
-    addWay(entryOf(`${economy}:${family || name}`, family || name, sectionOf(b)).ways,
-      family && family !== name ? name.slice(family.length + 2) : "", versionOf(b), [b]);
+    const key = b.detail?.grade && economy !== "REACTION" ? "call" : economy;
+    const entry = entryOf(`${key}:${family || name}`, family || name, sectionOf(b));
+    if (key === "call" && economy === "ACTION") entry.section = "actions";
+    addWay(entry.ways, family && family !== name ? name.slice(family.length + 2) : "", versionOf(b), [b]);
   }
   const all = [...entries.values()];
   for (const b of later) {
@@ -155,7 +157,7 @@ export function copiesOf(entry, refuse) {
 export function facts(row, section = "") {
   const d = row.detail || {};
   const usual = (SECTION_OF[row.economy] || "free") === section || (section === "attacks" && row.economy === "ACTION");
-  return [["hit", d.to_hit && `${d.to_hit.replace("-", "−")} to hit`], ["save", d.save], ["damage", d.damage], ["range", d.range],
+  return [["grade", d.grade], ["hit", d.to_hit && `${d.to_hit.replace("-", "−")} to hit`], ["save", d.save], ["damage", d.damage], ["range", d.range],
     ["area", d.area], ["attacks", d.attacks > 1 && `${d.attacks} attacks`], ["cost", d.cost],
     ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition]].filter(([, words]) => words);
 }

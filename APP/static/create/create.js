@@ -13,6 +13,7 @@ const TITLES = {idea: "The idea", path: "Path", dao: "Dao", origin: "Origin", bo
 const ABOUT = {path: "How you cultivate. It decides your hit points, your pool and how you fight.", dao: "The Aspects of the Dao you walk with. Your arts come from them.", origin: "Who you were before the sect took you in.",
   body: "What your body and mind are good at.", arts: "What you can do, in a fight and outside it.", gear: "What you carry when the story begins.", person: "Who people meet when they meet you."};
 const LISTS = {
+  lessons: {title: "Lessons", empty: "Your Gu are your teachers. Choose your Heart Gu and the others under Dao first."},
   aspects: {title: "Aspects", hint: "An Aspect teaches you its base arts at once, and opens the rest of its arts to you."},
   talents: {title: "Arts", hint: "Every level brings one art, and has room for five extra ones if you like. An art goes into the lowest level that can hold it.", empty: "Your arts come from your Aspects. Choose one under Dao first."},
   manuals: {title: "Martial manuals", hint: "Books that came to you on the way. Each teaches finished techniques, and owning one costs you nothing."},
@@ -21,7 +22,8 @@ const LISTS = {
   wondrous: {title: "Wondrous treasures", whole: true, unfolded: true, search: "Name or Aspect"}, consumables: {title: "Pills, talismans and other supplies", whole: true, unfolded: true, search: "Name or Aspect"}};
 const HINTS = {key: "Sets your attack bonus and how hard your arts are to resist.", method: "How you breathe and gather power. It changes the size of your pool.", background_ability: "One score by 2, or two scores by 1.", subpath: "The school within your Path. It brings its own features as you grow.", foundation: "What your power stands on from level 5."};
 // What a character makes itself: its place in the draft, the words around it, and who knows the rules of it.
-const MADE = {forged: {title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts you know. Begin with a good one and change it as you like.", ask: (...what) => net.forge(draft, ...what)},
+const MADE = {joined: {title: "Joined Moves", one: "Joined Move", hint: "Choose who leads and who joins.", ask: (...what) => net.joined(draft, ...what)},
+  forged: {title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts you know. Begin with a good one and change it as you like.", ask: (...what) => net.forge(draft, ...what)},
   immortal: {title: "Immortal Arts", one: "Immortal Art", hint: "An ability you have, raised by a Dao. One at level 15 and another with each level after it.", ask: (...what) => net.immortal(draft, ...what)}};
 const FIELDS = [["name", "Name", 1], ["title", "Title", 1], ["concept", "In one sentence", 2], ["fights", "How they fight", 3], ["looks", "Looks", 3], ["manner", "Manner", 3], ["past", "Past", 4]];
 
@@ -260,6 +262,7 @@ function chapterView(id) {
   const node = h("div", {class: `chapter chapter-${id}`}, h("h1", {tabindex: -1}, TITLES[id]), h("p", {class: "about-chapter"}, ABOUT[id]), said, box, next ? h("a", {class: "btn next", href: `#${next}`}, `Next: ${TITLES[next]}`) : ending);
   const person = id === "person" ? personFields() : null, needs = h("p", null, "What you may carry comes from your ", h("a", {href: "#path"}, "Path"), " and your ", h("a", {href: "#origin"}, "Background"), ". Choose them first."); // only Gear can have nothing to choose
   return {node, update() {
+    if (id === "dao") put(node.querySelector(".about-chapter"), look.keeper ? "Your dantian, your Heart Gu and the Gu of your clan." : ABOUT.dao);
     put(said, draft.said?.[id] || "");
     node.classList.toggle("is-working", Boolean(work?.list.includes(id) && !work.got.has(id)));
     const groups = groupsOf(id);
@@ -316,7 +319,7 @@ function ideaView() {
         row.node.classList.toggle("is-working", Boolean(waiting));
         row.node.classList.toggle("is-now", Boolean(now));
         put(row.picks, picksOf(id).join(", "));
-        put(row.said, draft.said?.[id] || (c.done ? "" : ABOUT[id]));
+        put(row.said, draft.said?.[id] || (c.done ? "" : id === "dao" && look.keeper ? "Choose your first Gu." : ABOUT[id]));
         put(row.state, now ? "Choosing" : c.done || work ? "" : "Open");
       }
     }};

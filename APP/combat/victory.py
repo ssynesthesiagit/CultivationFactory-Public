@@ -64,6 +64,8 @@ def still_fighting(engine: Any, actor: Any) -> bool:
     from .souls import soul
     if soul(actor) or any(c.condition_id == "condition:typed.reconstructing" for c in actor.conditions.values()):
         return False
+    if any((key := c.data.get("prison_zone")) and not engine.state.zones[key].active for c in actor.conditions.values()):
+        return False  # The prison has sealed. No more saving throws remain.
     if actor.summon and not can_harm(engine, actor):
         return False
     if not uses_new_dying_rules(engine):

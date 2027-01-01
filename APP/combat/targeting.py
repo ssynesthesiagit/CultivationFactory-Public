@@ -131,6 +131,12 @@ def reason(engine, actor, target, action):
     from .target_knowledge import perceives_target, is_attack, knowledge, sight_bypassed
     if target is actor or action.target_kind in {'SELF', 'CELL'}:
         return None
+    if (actor.summon or {}).get("unbound") and is_attack(action):
+        from .target_knowledge import actors_for
+        distance = engine._distance_actor_to_actor(actor, target)
+        if any(other.active and other is not actor and engine._distance_actor_to_actor(actor, other) < distance
+               for other in actors_for(engine, actor)):
+            return "It attacks the nearest creature."
     from .stealth import veil
     if veil(engine, actor, target) and not perceives_target(engine, actor, target, action):
         return "Can't target: Search to pierce the veil first."
@@ -252,6 +258,9 @@ def concealment_percent(engine, actor, target):
         return configured.get('total_concealment_miss_percent', 0)
     if senses.perceives_without_sight(engine, actor, target):
         return 0
+    from .effect_cover import in_cloud
+    if in_cloud(engine, target, actor):
+        return configured.get('concealment_miss_percent', 0)
     for zone in concealment_zones(engine):
         profile = zone.trigger_profile
         lightly_obscured = (profile.get('lightly_obscured') is True or profile.get('obscured') == 'light'

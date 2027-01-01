@@ -3,11 +3,13 @@
 // button is sent to the table, which runs it through the rules engine. The other tabs load when they are first opened.
 //
 // Channel "tianxia-tabletop"
+//   both     reactions {all, each} (the settings of its reactions)
 //   sends    sheet-hello, button {button_id, button}, roll {label, expression, result}, settings-pending/-saved/-flushed, sheet-closed
 //   handles  actor (the fight's live state), result {ok, message}, fight-closed, settings-flush
 import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=tablerules1";
-import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
+import {armTips, h, icon, put, relayed} from "./dom.js?v=tablelook1";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
+import {adopt} from "./reactions.js";
 import {PresetQueue} from "./preset-queue.mjs?v=live-b3";
 
 const HELLO_WAIT_MS = 2000, REHELLO_MS = 5000;
@@ -39,7 +41,7 @@ async function send(address, body) {
 
 function draw() {
   vitals = createVitals(sheet, press);
-  view = createFight(sheet, {press, presets});
+  view = createFight(sheet, {press, presets, saveReactions});
   vitals.update(actor);
   view.update(actor, looking);
   $("numbers").replaceChildren(vitals.numbers);
@@ -52,7 +54,7 @@ function draw() {
   const {open} = sheet.choices;
   $("open-choices").hidden = !open.length;
   $("open-choices").replaceChildren(`Not chosen yet: ${open.map(row => row.name).join(", ")}. `,
-    h("button", {type: "button", class: "btn", onclick: () => void openTab("grow", true)}, "Choose in Grow"));
+    relayed() ? "" : h("button", {type: "button", class: "btn", onclick: () => void openTab("grow", true)}, "Choose in Grow"));
   const {starting_loadout: start, armor_note: armor} = sheet.summary;
   $("equipment").replaceChildren(...[["Starting equipment", start?.note], ["Armor", armor]].filter(([, text]) => text)
     .map(([title, text]) => h("section", null, h("h2", null, title), h("p", {class: "muted"}, text))));
@@ -73,7 +75,10 @@ function paintLive() {
   const s = sheet.summary, held = actor?.equipment_state;
   put($("char-sub"), [s.rating || `CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
   $("level-up").href = `/static/level/level.html?project=${encodeURIComponent(projectId)}`;
-  $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= 40;
+  $("tab-gu").hidden = !sheet.gu;
+  $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= (sheet.gu?.top || 40);
+  $("workshop").href = `/static/tabletop/workshop.html?project=${encodeURIComponent(projectId)}`;
+  $("workshop").hidden = !sheet.trades?.length || Boolean(actor);
   put($("held"), held ? `In this fight: ${held.left_hand} in the left hand, ${held.right_hand} in the right hand, wearing ${held.worn?.join(", ") || "nothing"}.` : "");
 }
 
@@ -105,6 +110,21 @@ const presets = new PresetQueue({
       state_version: response?.state_version, unsaved: Boolean(error) || [...presets.next.values()].some(e => e.scope === scope)});
   },
 });
+
+// ------------------------------------------------------------------ the settings of the reactions
+let saving = Promise.resolve();
+function saveReactions() {
+  const {all, each} = sheet.reaction_plan;
+  post({type: "reactions", all, each});
+  paintReactions();
+  saving = saving.then(() => send(url("reactions"), {all, each})).catch(error => { toast("error", "Not saved", error.message); void page.reloadSheet(); });
+}
+
+// The Fight tab and the Set up tab show the same plan.
+function paintReactions() {
+  view.update(actor, looking);
+  void opened.setup?.then(paint => paint());
+}
 
 // ------------------------------------------------------------------ pressing a button
 async function press(row, element) {
@@ -214,6 +234,9 @@ function hear(message) {
     show(message);
   } else if (message.type === "fight-closed" && actor?.match_id === message.match_id) {
     show(null);
+  } else if (message.type === "reactions") {
+    adopt(sheet.reaction_plan, message);
+    paintReactions();
   } else if (message.type === "result") {
     const label = view.byId.get(message.button_id)?.label;
     if (message.ok) toast("ok", message.message || `${label || "Done"}.`);
@@ -227,11 +250,12 @@ function hear(message) {
 // ------------------------------------------------------------------ tabs
 // What the tabs' modules are given. `sheet` and `view` are functions: a reload replaces both.
 // redraw() draws the sheet again after a change made here; reloadSheet() asks the server for it first.
-const page = {h, $, fetchJson, toast, press, roll, url, send, projectId: () => projectId, sheet: () => sheet, view: () => view, onLive: paint => onLive.push(paint),
+const page = {h, $, fetchJson, toast, press, roll, url, send, saveReactions, projectId: () => projectId, sheet: () => sheet, live: () => actor, view: () => view, onLive: paint => onLive.push(paint),
   redraw: async () => { draw(); for (const tab of ["abilities", "setup"]) (await opened[tab])?.(); },
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded
 const TABS = {
+  gu: async () => (await import("./gu.js")).initGu(page),
   abilities: async () => (await import("./sheet-abilities.js?v=tablelook1")).initAbilities(page),
   setup: async () => (await import("./sheet-setup.js?v=tablelook1")).initSetup(page),
   journal: async () => {
@@ -242,7 +266,7 @@ const TABS = {
   items: async () => { const items = await import("./items.js"); items.initItems(page); return items.renderItems; },
   grow: async () => { const grow = await import("./grow.js?v=journal1"); grow.initGrow(page); return grow.loadGrow; },
 };
-if (isCreature) $("tab-grow").remove();
+if (isCreature || relayed()) $("tab-grow").remove(); // it hands out anything for nothing: for practice on the game's own computer
 const tabs = [...document.querySelectorAll("#tablist [role=tab]")];
 let drawn; // the sheet's first drawing: a tab pressed before it fills afterwards
 

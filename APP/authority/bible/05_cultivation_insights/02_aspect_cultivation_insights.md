@@ -1,6 +1,6 @@
 # Aspect Cultivation Insights
 
-This chapter contains all **344 Aspect-specific Cultivation Insights** grouped alphabetically by Aspect.
+This chapter contains all **371 Aspect-specific Cultivation Insights** grouped alphabetically by Aspect.
 
 
 ---
@@ -86,7 +86,7 @@ In addition, when a hostile creature fails a saving throw against one of your Ai
 
 ---
 
-## Way of Alchemy (7)
+## Way of Alchemy (14)
 
 ### Alchemical Prodigy
 **Prerequisite:** Way of Alchemy, CL 4+. · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
@@ -164,6 +164,55 @@ You may hold Ledger Credits equal to your Proficiency Bonus.
 When you fail an Alchemy Check, spend one Ledger Credit to reduce the failure margin by 2. If this changes a failure by more than 5 into a failure by 5 or less, create a Broken product instead of losing the ingredients.
 
 Ledger Credits represent extra stabilizers, backup reagents, assistant labor, and redundant furnace preparation. They cannot turn a failed check into a success.
+
+### Apothecary's Nose
+**Prerequisite:** Way of Alchemy, CL 4+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+You read the five facts of any Lot within 30 feet without a roll, up to Very Rare. You also know who in the room is ill, and can't stop knowing it.
+
+### Burned Twice
+**Prerequisite:** Way of Alchemy, CL 4+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Once per Long Rest, when you miss a Last Roll by 6 or more, count it as missed by 5. You may also choose the Phase of any Burn you get.
+
+### Table Manners
+**Prerequisite:** Way of Alchemy, CL 8+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Once per Short Rest, when somebody who can see you offers you food or drink, you know what is in it. You can pass it back to them unnoticed: they have a passive Perception against your Save DC.
+
+### Across the Room
+**Prerequisite:** Way of Alchemy, CL 8+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+*Three Fingers* works at 30 feet, and as a **Bonus Action** in a fight. A creature you have read starts one step toward hot or cold, as you choose. Once for each creature per fight.
+
+### Well-Kept Hearth
+**Prerequisite:** Way of Alchemy, a strange fire, CL 12+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Your fire's hunger comes once a year. It no longer leaves you for what it refuses, and goes out for 1 day instead of 30.
+
+### Nine or Nothing
+**Prerequisite:** Way of Alchemy, CL 16+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+At the Last Roll you can ask for four more lines, DC 23. If you miss, by any margin, the pill is gone.
+
+### Ripe and Unpicked
+**Prerequisite:** Way of Alchemy, CL 16+ · **Ability Bonus (+1):** Intelligence, Wisdom, Constitution
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Your Impurity counts as half on Breakthrough checks, and no beast or alchemist smells you.
 
 
 ---
@@ -1244,6 +1293,67 @@ You do not need the surface to support your full weight during this movement, bu
 
 ---
 
+## Way of Formations (8)
+
+### Counts Doors
+**Prerequisite:** Way of Formations, CL 4+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+When you roll Initiative inside or within 60 feet of an array, you learn the name of the gate that is nearest to you. Once per Short Rest, reroll a failed check to Read the Gates.
+
+### Mud on the Knees
+**Prerequisite:** Way of Formations, CL 4+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Lots you bury last twice as long. You can change your whole arrangement in 1 minute, and you can taste the five facts of any Lot.
+
+### Drill Yard Throat
+**Prerequisite:** Way of Formations, Stand Where I Tell You, CL 8+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+When you call an Array Made of People, each member gains Temporary HP equal to your CL. When a member falls, you may hand its gate to another who has none, without an action.
+
+### Left-Handed Ring
+**Prerequisite:** Way of Formations, The Ring Runs Backwards, CL 8+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Once per array, when you turn the ring, you may also reverse its order around the Rest Gate. Those who had read the gates have to read them again.
+
+### Tomb Opener's Patience
+**Prerequisite:** Way of Formations, CL 8+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+When you fail to read a ring by 5 or more, you are told nothing in place of a lie. At the Eye you have two tries a day.
+
+### House on a Vein
+**Prerequisite:** Way of Formations, Vein-Tapping Anchors, CL 12+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+You subtract 3 from the roll for visitors. While you are within one mile of a vein you have tapped, your arrays cost 1 CP less (min 1).
+
+### The Gates Know My Friends
+**Prerequisite:** Way of Formations, Gate Keeper, CL 16+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+All the kind gates of your arrays touch only those you have keyed. An enemy can still stand in them, and can still strike the Eye from there.
+
+### Ninth Seat
+**Prerequisite:** Way of Formations, CL 19+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+You can lay two different found diagrams in one array and pay for both. The spirit of your flags may use its turn of the ring once more per fight.
+
+
+---
+
 ## Way of Gravity (7)
 
 ### Gravitic Soul
@@ -1350,7 +1460,7 @@ attacks against you have Advantage until the start of your next turn.
 
 ---
 
-## Way of the Harvest (8)
+## Way of the Harvest (15)
 
 ### Body of Thorns and Spores
 **Prerequisite:** Body Refining, Way of the Harvest, CL4+ · **Ability Bonus (+1):** Constitution, Wisdom, Intelligence
@@ -1434,6 +1544,55 @@ One delivery can grant one settlement benefit. The Insight does not create Restr
 Your travel pace is not reduced while foraging, mapping, or searching for Common Resource Sites in ordinary wilderness.
 
 During a journey, once per journey segment you may make one Read the Sign check for the region without slowing the group.
+
+### Crooked Gardener
+**Prerequisite:** Way of the Harvest, CL 4+, a Ground · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+When you cross two plants, you may move the child's Virtue one hour either way on the circle, or its Temper one step.
+
+### Miner's Ear
+**Prerequisite:** Way of the Harvest, CL 8+ · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+You may roll twice on *What Lives Down There* and choose. In a fight you know the place of everything that touches the ground within 30 feet.
+
+### The Beast Came Back
+**Prerequisite:** Way of the Harvest, Given, Not Taken, CL 8+ · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+When a promise is spent and the beast leaves the fight above 0 Hit Points, roll a d6. On a 4–6 it gives you its promise again.
+
+### Third Night Nerves
+**Prerequisite:** Way of the Harvest, Let It Hang, CL 12+ · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Once per Short Rest, when what you let hang would be overripe, it stays at 3 for one more turn. You have Advantage on saves against Exhaustion, and need no sleep during Three Nights.
+
+### Ripe, and Aware of It
+**Prerequisite:** Way of the Harvest, CL 12+, you have ripened · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Once per Long Rest, as a Bonus Action, eat a leaf of yourself. You regain half your maximum Hit Points and `4 × PB` CP. In a year in which you have done this you shed no Lot. If you are cured you keep this Insight, and it works once a year.
+
+### The Tree With Your Name on It
+**Prerequisite:** Way of the Harvest, an Heirloom, CL 16+ · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+Once per Long Rest, when you would drop to 0 Hit Points, one Heirloom in your Ground does so instead. You stand at 1 Hit Point. The plant is dead.
+
+### Nothing Is a Weed
+**Prerequisite:** Way of the Harvest, CL 30+ · **Ability Bonus (+1):** Wisdom, Intelligence, Constitution
+
+**Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
+
+*Let It Hang* and *Warm Off the Bone* need no Reading. Whenever you take a piece, a sprig comes up beside the creature.
 
 
 ---
@@ -2483,6 +2642,45 @@ When you roll Initiative, you may use *Name the Prey* on a visible enemy within 
 **Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
 
 When your melee attack reduces your Prey to 0 HP, you may leave it stable and Unconscious. If you do, gain 3 × PB Temporary HP for 1 minute and stand without spending movement if your Speed is above 0.
+
+---
+
+## Way of Primal Chaos (5)
+
+### Seventh Form
+**Prerequisite:** Way of Primal Chaos, CL 4+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Once per Long Rest your Shape can be something nobody has a word for. When you call or reshape it, choose the Speeds and senses of one form, the Arrives effect of a second and the Leaves effect of a third.
+
+### Kind Friends
+**Prerequisite:** Way of Primal Chaos, CL 4+ · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Once per round when an ally hits an enemy within 5 feet of your Shape, you may bore one Opening in it.
+
+### Plug the Mouth
+**Prerequisite:** Way of Primal Chaos, CL 8+ · **Ability Bonus (+1):** Constitution, Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Once per Short Rest when your Shape would be gone after its Waking Burst, it stays. It falls back to three Openings and keeps its Hit Points.
+
+### Mud on the Boots
+**Prerequisite:** Way of Primal Chaos, CL 8+ · **Ability Bonus (+1):** Dexterity, Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Dexterity, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+Once per turn when you reshape your Shape, you may move 10 feet without provoking Opportunity Attacks.
+
+### Nobody Home
+**Prerequisite:** Way of Primal Chaos, CL 12+ · **Ability Bonus (+1):** Intelligence, Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
+
+While your Shape has at least four Openings, you have Advantage on saves against being Charmed, Frightened, possessed or transformed.
 
 ---
 

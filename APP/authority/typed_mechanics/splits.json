@@ -4277,6 +4277,22 @@
     1,
     6
    ]
+  },
+  "long_corridor": {
+   "name": "Long Corridor",
+   "text_lines": [
+    0,
+    1,
+    7
+   ]
+  },
+  "second_bell": {
+   "name": "Second Bell",
+   "text_lines": [
+    0,
+    1,
+    8
+   ]
   }
  },
  "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal": {
@@ -14411,6 +14427,26 @@
     5,
     6,
     7
+   ]
+  }
+ },
+ "tianxia.talent.formations.the_sky_is_a_lid": {
+  "count_to_eight": {
+   "name": "The Sky Is a Lid",
+   "text_lines": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  "the_lid": {
+   "name": "The Lid",
+   "text_lines": [
+    0,
+    1,
+    2,
+    4
    ]
   }
  }

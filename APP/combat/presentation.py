@@ -12,7 +12,7 @@ from .gate2_runtime_content import ACTIONS
 from .footprints import ActorFootprintProjection, project_actor_footprint
 from .gate2_runtime_models import ActionDefinition, LegalCandidate, Position
 from .models import StrictModel
-from .relation_models import SIDES
+from .relation_models import side
 from .summons import never_entered_play
 
 
@@ -524,7 +524,7 @@ class CombatPresentationProjector:
         team_actor_ids: dict[str, list[str]] = defaultdict(list)
         # Each fighter's team number, worked out before the loop so a condition can be read against
         # whoever applied it even when that fighter is projected later (combat/condition_tone.py).
-        team_index_by_actor = {str(row["entity_id"]): SIDES[row["team_id"]][1] for row in actor_rows}
+        team_index_by_actor = {str(row["entity_id"]): side(row["team_id"])[1] for row in actor_rows}
 
         for actor in actor_rows:
             actor_id = str(actor["entity_id"])
@@ -541,7 +541,7 @@ class CombatPresentationProjector:
                     message="The actor is present in match state but has no exact accepted catalog projection.",
                 ))
             team_id = str(actor["team_id"])
-            team_display, team_index = SIDES[team_id]
+            team_display, team_index = side(team_id)
             team_actor_ids[team_id].append(actor_id)
 
             resources = tuple(
@@ -713,7 +713,7 @@ class CombatPresentationProjector:
             presentation_findings.extend(actor_findings)
 
         teams = tuple(
-            TeamPresentation(team_id=team_id, display_name=SIDES[team_id][0], team_index=SIDES[team_id][1],
+            TeamPresentation(team_id=team_id, display_name=side(team_id)[0], team_index=side(team_id)[1],
                              actor_ids=tuple(team_actor_ids[team_id]))
             for team_id in sorted(team_actor_ids)
         )

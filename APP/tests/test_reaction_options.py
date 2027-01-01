@@ -2,8 +2,7 @@
 
 The reaction hook fires with no moment to pick, so the whole printed menu used to run at once (157 reactions).
 combat/factory_compiler.py _generic_reaction runs
-the option the character's reaction plan picks (a default by trigger until the player picks one); the sheet's
-Reactions panel saves the pick (combat/tabletop.py ButtonStore.save_reactions).
+a default by trigger; a player who is asked sees every option as an answer of its own.
 """
 
 import pytest
@@ -46,37 +45,17 @@ def test_a_reaction_runs_one_option_the_default_answering_its_trigger():
     row, choice = _row()
     assert _types(row["effects"]) == ["damage_modifier"]  # a hit: the damage reduction answers it, not both options
     assert row["option_labels"] == ["Strike Back", "Brace"] and row["option"] == 1
-    assert choice["options"] == ["Strike Back", "Brace"] and choice["option"] == 1
+    assert choice == {"id": "MENU", "name": "Menu Guard", "when": "A creature hits you with a melee attack", "takes_reaction": True,
+                      "price": "", "setting": "auto"}
 
 
 def test_manual_modes_keep_the_full_authority_menu_even_when_a_mode_has_no_effect_rows():
     authority = {"mechanics": {"MENU": {**_reaction([]), "options": [
         {"label": "Brace", "effects": [dict(_SOAK)]}, {"label": "Hold position", "effects": []}]}}}
     bundle = compile_character(SHEET, actor_id="actor:factory.menu", typed_authority=authority,
-                               reaction_plan={"ask": True})
+                               reaction_plan={"all": "ask"})
     row = next(r for r in bundle["typed_reactions"] if r.get("feature_id") == "MENU")
     assert [(m["index"], m["label"]) for m in row["reaction_modes"]] == [(0, "Brace"), (1, "Hold position")]
-
-
-def test_the_reaction_plan_picks_the_option_in_either_mode():
-    row, choice = _row({"options": {"MENU": 0}})
-    assert _types(row["effects"]) == ["damage"] and choice["option"] == 0
-    row, _ = _row({"order": ["MENU"], "off": [], "options": {"MENU": 0}})
-    assert _types(row["effects"]) == ["damage"] and row.get("priority") == 0
-    row, _ = _row({"options": {"MENU": 7}})  # a stale pick (the menu changed) falls back to the default
-    assert row["option"] == 1
-
-
-def test_the_sheet_saves_a_pick_only_for_a_real_option(tmp_path):
-    from combat.tabletop import ButtonStore
-
-    pid = "2f0e6c55-8a53-4f6f-9d67-1a1f0ce4c1b2"
-    store = ButtonStore(tmp_path)
-    store.save_reactions(pid, {"mode": "auto", "options": {"MENU": 0}}, {"MENU"}, {"MENU": 2})
-    assert store.get(pid)["reactions"] == {"options": {"MENU": 0}}
-    for bad in ({"MENU": 2}, {"OTHER": 0}, {"MENU": True}):
-        with pytest.raises(Exception):
-            store.save_reactions(pid, {"mode": "auto", "options": bad}, {"MENU"}, {"MENU": 2})
 
 
 def test_the_default_pick_does_not_count_help_for_a_servant_the_character_may_not_have():
@@ -111,7 +90,7 @@ def test_named_modifiers_follow_each_manual_mode_and_its_own_tree(tree, when, br
     document = deepcopy(SHEET)
     document["aspects_and_talents"]["learned_talent_record_ids"] = ["MENU", "BOOST"]
     bundle = compile_character(document, actor_id="actor:factory.menu", typed_authority=authority,
-                               reaction_plan={"ask": True, "options": {"MENU": 1}})
+                               reaction_plan={"all": "ask"})
     row = next(r for r in bundle["typed_reactions"] if r["feature_id"] == "MENU")
     expanded = manual_modes(SimpleNamespace(typed_ask_reactors={"actor:factory.menu"}), "actor:factory.menu", "generic", [row])
     for index, choice in enumerate(expanded):
@@ -119,4 +98,3 @@ def test_named_modifiers_follow_each_manual_mode_and_its_own_tree(tree, when, br
         assert [node["type"] for node in nodes] == ["damage", "gain_resource"]
         assert nodes[0]["flat"] == (1 if index == 0 else 3)
         assert nodes[1]["flat"] == 2
-    assert expanded[1]["effects"] == row["effects"]

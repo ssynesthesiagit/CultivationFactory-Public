@@ -123,6 +123,7 @@ def test_root_guards_a_damaging_save_and_its_push(monkeypatch):
 
 def test_guard_uses_the_replacement_die_for_critical_damage(monkeypatch):
     f = duel(monkeypatch, 15, "phasing.vanish_from_the_certain_blow")
+    f.player_uses("vanish_from_the_certain_blow")
     f.foe_hits(die=20)
     reroll = h.last(f.e, "REACTION_RESOLVED").payload["reroll"]
     assert reroll["mode"] == "DISADVANTAGE" and reroll["natural_result"] == 4

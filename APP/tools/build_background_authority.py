@@ -157,6 +157,128 @@ def build() -> tuple[list[dict], list[dict]]:
     return sorted(backgrounds, key=lambda row: row["background_id"]), records
 
 
+def compile_chapters(catalog):
+    """Compile CAT1 chapters with regular level headings. An older chapter ("additions") keeps its saved rows and gains
+    the headings they lack; a base ability with a registered ID keeps that one."""
+    root = CATALOG.parents[2]
+    registered = {(row["aspect_id"], row["source"]["heading"]): key for key, row in json.loads(
+        (APP / "authority/typed_mechanics/base_ability_sources.json").read_bytes())["abilities"].items() if row.get("kind") != "aspect_version"}
+    inventory = json.loads((root / "cat3/source/INSIGHT_GROUPING_INVENTORY.json").read_bytes())
+    for entry in json.loads((root / "cat1/data/canonical_aspects.v1.json").read_bytes())["records"]:
+        if not entry.get("compile_chapter"):
+            continue
+        aid, title = entry["canonical_aspect_id"], entry["exact_published_source_section"]
+        path = entry["source_provenance"]["source_path"]
+        for section, key in (("aspects", "canonical_aspect_id"), ("memberships", "canonical_aspect_id"),
+                             ("talents", "owning_canonical_aspect_id"), ("insights", "owning_canonical_aspect_id"),
+                             ("aspect_base_ability_authority", "mapped_canonical_aspect_id")):
+            if entry["compile_chapter"] != "additions":
+                catalog[section] = [row for row in catalog[section] if row.get(key) != aid]
+        aspect = next((row for row in catalog["aspects"] if row["canonical_aspect_id"] == aid), None)
+        printed_before = {row["display_name"] for section, key in (("talents", "owning_canonical_aspect_id"), ("insights", "owning_canonical_aspect_id"),
+                          ("aspect_base_ability_authority", "mapped_canonical_aspect_id")) for row in catalog[section] if row.get(key) == aid}
+        source = dict(source_path=path, source_section=title, source_anchor="chapter", source_column=1,
+                      source_pack=entry["source_pack"], source_version=entry["source_version"])
+        version = catalog["compiler_version"]
+        grant = dict(automatic_grant=True, counts_as_advancement_talent=False, counts_as_talent_choice=False,
+                     counts_as_training_talent=False, owner_removable=False)
+        bases, talents = [], []
+        chapter = (APP / path).read_text()
+        prefix = "tianxia.talent." + aid.split(".")[-1] + "."
+        for section in chapter.split("\n## ")[1:]:
+            header = section.splitlines()[0]
+            level = re.search(r"CL (\d+)", header)
+            if not level and header != "Base Abilities":
+                continue
+            for part in section.split("\n### ")[1:]:
+                heading, text = part.split("\n", 1)
+                name, tag = re.fullmatch(r"(.*?)(?: \*([^*]+)\*)?", heading).groups("")
+                key = registered.get((aid, "### " + name), prefix + slug(name))
+                if name in printed_before:
+                    continue
+                ref = {**source, "heading": "### " + name, "source_anchor": "heading:### " + heading}
+                if not text.startswith("**") and key.startswith(prefix):
+                    continue  # a reference table between abilities
+                if not level:
+                    info = {**ref, "source_section": f"{title} > {header} > {name}"}
+                    fields = {"action_type": text.split("**")[1], "range": text.split("Range:** ")[1].split("|")[0].splitlines()[0].strip()} if text.startswith("**") else {}
+                    base = dict(**grant, candidate_record_id=key, runtime_component_id=key, source_row_id=key,
+                                display_name=name, source_component_name=name, source_heading=name, source_label=title,
+                                mapped_canonical_aspect_id=aid, source_provenance=info, source_matrix_provenance=info,
+                                cat1_classification="BASE_ASPECT_ABILITY", confirmed_selectable_talent=False, owner_selectable_output=False,
+                                catalog_role="source_verified_base_ability_packet", packet_type="source_verified_base_ability_packet",
+                                qa2_prior_classification="aspect_base_ability", source_component_structured_fields=fields,
+                                source_matrix_classification="BIBLE_BASE_ABILITY", source_matrix_implementation_path="bible_section",
+                                source_matrix_projection_state="BIBLE", source_matrix=dict(classification="BIBLE_BASE_ABILITY",
+                                current_projection_component_count=1, current_projection_state="BIBLE", implementation_path="bible_section", matrix_path=path))
+                    catalog["aspect_base_ability_authority"].append(base)
+                    bases.append(dict(base, legacy_source_rows=[], source_refs=[f"{path} :: {header} > {name}"]))
+                    continue
+                cl, secret = int(level[1]), "Inheritance" in header
+                realm = "Nascent Soul" if secret else re.split(" Realm| Talents", header)[0]
+                raw = text.split("|")[0].strip() if text.startswith("**Prerequisite:") else ""
+                def predicate(kind, **values):
+                    return dict(kind=kind, predicate_id=f"implicit:{key}:{kind}", resolution_status="resolved",
+                                scope="acquisition", alternative_id=None, clause_id=None, **values)
+                needs = [predicate("minimum_cl", value=cl), predicate("owning_aspect", display_name=title, target_id=aid)]
+                if secret:
+                    needs.append(predicate("acquisition_provenance", value="Secret Inheritance"))
+                    for other in talents:
+                        if f"*{other['display_name']}*" in raw:
+                            needs.append(predicate("talent", display_name=other["display_name"], target_id=other["canonical_talent_id"]))
+                talents.append(dict(canonical_talent_id=key, owning_canonical_aspect_id=aid, owning_canonical_aspect_name=title,
+                    display_name=name, exact_heading=ref["heading"], name_tag=tag, source_provenance=ref,
+                    compiler_version=version, minimum_cl=cl, realm_band=realm, section_realm=realm, source_text_end_column=1,
+                    access_category="Secret Inheritance" if secret else "Open", acquisition_provenance_required=secret,
+                    acquisition_routes=["secret-inheritance" if secret else "ordinary-aspect-talent"], ordinary_talent=not secret,
+                    free_aspect_talent_eligible=not secret, automatic_grant=False, background_only=False, child_options=[],
+                    creator_selectability_can_be_evaluated_safely=True, membership_kind="exact-authored-aspect-membership",
+                    migration_aliases=[], preserved_legacy_id=None, prerequisite_clauses=[], prerequisite_evaluation_status="TYPED",
+                    raw_prerequisite_text=raw, tags=[], typed_prerequisites=needs, unresolved_reason=None))
+                catalog["memberships"].append(dict(canonical_aspect_id=aid, canonical_aspect_name=title, canonical_talent_id=key,
+                    edge_kind="exact-authored-aspect-membership", membership_id=f"membership:{key}:{aid}"))
+        catalog["talents"].extend(talents)
+        if aspect:
+            bases = aspect["automatic_base_abilities"] + bases
+            talents = [row for row in catalog["talents"] if row["owning_canonical_aspect_id"] == aid]
+            catalog["aspects"].remove(aspect)
+        catalog["aspects"].append(dict(canonical_aspect_id=aid, display_name=title, aliases=[], source_provenance=source,
+            compiler_version=version, automatic_base_abilities=bases, resolved_automatic_base_abilities=bases,
+            automatic_base_ability_package=dict(automatic_grant_contract=grant, component_count=len(bases), status="resolved_source_bound"),
+            talent_count=len(talents), ordinary_talent_count=sum(t["ordinary_talent"] for t in talents)))
+        book = "authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md"
+        printed = (APP / book).read_text()
+        for item in inventory["insights"]:
+            if item["aspect_ids"] != [aid] or item["name"] in printed_before:
+                continue
+            name, key = item["name"], item["stable_id"]
+            heading = "### " + name
+            line = printed.split(heading + "\n")[1].splitlines()[0]
+            scores = line.split("** ")[-1].split(", ")
+            group = dict(facet_ids=["aspect:" + aid], hierarchy_path=["Aspect"], leaf_label="Aspect", type="Aspect")
+            ref = dict(source_file=book, source_record_id=key, source_status="Pinned Bible Book 5")
+            shared = dict(display_name=name, record_id=key, compiler_version=version, insight_authority_type="Aspect",
+                          insight_group=group, owning_canonical_aspect_id=aid, owning_canonical_aspect_ids=[aid],
+                          selectable=True, source_occurrence_count=1, source_record_ids=[key])
+            raw = dict(shared, name=name, canonical_id=key, ability_options=scores, ability_option_requirements=scores,
+                       minimum_cl=int(re.search(r"CL (\d+)", line)[1]), owning_aspect_facet_ids=[aid], repeatable="No",
+                       repeatable_maximum=1, source_authority=dict(source_path=book),
+                       source_occurrences=[dict(raw_record=dict(record_id=key), source_reference=ref)])
+            catalog["insights"].append(dict(shared, canonical_insight_id=key, collision_disposition="UNIQUE_CANONICAL_INSIGHT",
+                hierarchy_path=["Aspect"], insight_group_label="Aspect", prerequisites=[dict(any_of=[aid])], raw_source_record=raw,
+                restoration_lineage="preserved_current_authority", source_provenance=dict(ref, heading=heading, source_anchor="heading:"+heading, source_path=book),
+                source_occurrences=[dict(ref, canonical_id=key, execution_status=None, selectable=True, source_family="Aspect", superseded_by=None)]))
+        counts = catalog["counts"]
+        counts.update(canonical_aspects=len(catalog["aspects"]), resolved_aspect_base_ability_aspects=len(catalog["aspects"]),
+                      canonical_talents=len(catalog["talents"]), memberships=len(catalog["memberships"]),
+                      ordinary_talents=sum(t["ordinary_talent"] for t in catalog["talents"]),
+                      restricted_or_secret_talents=sum(t["access_category"] != "Open" for t in catalog["talents"]))
+        for field in ("canonical_insights", "insight_source_occurrences", "insight_unique_source_catalog_ids", "selectable_insight_source_occurrences", "selectable_insights"):
+            counts[field] = len(catalog["insights"])
+        for field in ("resolved_aspect_base_ability_source_components", "resolved_aspect_base_ability_unique_components"):
+            counts[field] = len(catalog["aspect_base_ability_authority"])
+
+
 def main() -> None:
     bible = APP / "authority/bible"
     pin = bible / "PIN.txt"
@@ -168,6 +290,8 @@ def main() -> None:
         {"backgrounds": backgrounds, "count": len(backgrounds), "schema": "Tianxia.BackgroundCoreCatalog.v1"}))
     for path, key in ((ROUTES, "records"), (CATALOG, "background_only_routes")):
         document = json.loads(path.read_text())
+        if path == CATALOG:
+            compile_chapters(document)
         document[key] = routes
         document["counts"]["background_only_routes"] = len(routes)
         path.write_bytes(canonical(document if path == CATALOG else commit(document, "registry_commitment_sha256")))

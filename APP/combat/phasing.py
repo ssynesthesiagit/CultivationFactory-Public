@@ -255,6 +255,7 @@ def follow(ctx, near, cell, effects):
     """A follower starts near the entry and can only use the barrier just crossed."""
     from dataclasses import replace
     from copy import deepcopy
+    from .reaction_moment import offer
     from .save_context import pick
     from .typed_executor import run_effects
     from .typed_reactions import can_react
@@ -270,6 +271,7 @@ def follow(ctx, near, cell, effects):
         for effect in rows:
             if rule := effect.get("rule", {}).get("phases"):
                 rule["follow"] = obstacle(engine, point(cell), rule).zone_id
-        if pick(engine, ally, "follow_through", ctx.action.display_name, ["Follow through"], subject=actor):
-            ally.reaction_available = False
+        if offer(ctx, ally, "ASKED_TO_FOLLOW", does=f"Follow {actor.display_name} through the barrier."):
+            from .reaction_spent import take
+            take(engine, ally, ctx.source)
             run_effects(replace(ctx, actor=ally, target=ally, targets=[ally]), rows)

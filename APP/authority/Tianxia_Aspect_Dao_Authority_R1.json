@@ -5765,6 +5765,57 @@
     "withers",
     "drains"
    ]
+  },
+  "tianxia.aspect.primal_chaos": {
+   "name": "Primal Chaos",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Primal Chaos",
+    "trigram_catalogue": "Primal Chaos"
+   },
+   "reality_principle": "Before anything had a shape, there was something that could have been all of them.",
+   "dao_trail": "Kneading clay with your eyes shut, sitting in fog until you forget which hand is which, listening to a room before anyone has named it.",
+   "shadow": "Treating people as clay that has not been finished yet.",
+   "natural_trigrams": [
+    {
+     "trigram": "kun",
+     "line": null
+    },
+    {
+     "trigram": "dui",
+     "line": null
+    },
+    {
+     "trigram": "zhen",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "gen",
+     "line": null
+    },
+    {
+     "trigram": "li",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "kun",
+     "line": 6
+    },
+    {
+     "trigram": "dui",
+     "line": 3
+    }
+   ],
+   "dao_verbs": [
+    "calls",
+    "reshapes",
+    "opens",
+    "awakens"
+   ]
   }
  }
 }

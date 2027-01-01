@@ -80,6 +80,7 @@ def _mark(e, target):
 
 def test_bone_ward_does_not_add_the_grave_object_bonus_without_an_object():
     _,e,me,foe=_fight('tianxia.talent.death.bone_ward_last_breath_witness#bone_ward');ally=_ally(e,me)
+    e.state.current_actor_id=FOE; foe.action_available=False  # spent on this blow
     remaining=tr.on_damage(e,ally,100,0,source_actor_id=FOE)
     rolls=[r for r in e.rolls if r.expression.startswith('4d10')]
     assert len(rolls)==1 and 100-remaining==rolls[0].total

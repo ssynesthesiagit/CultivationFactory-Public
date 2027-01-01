@@ -34,7 +34,7 @@ def _save_rescue_prompt(tmp_path, feature, ability, seed):
     combat, table, match_id, _send, _commit = fixture(tmp_path, [feature], seed=seed)
     engine = combat._load_session(match_id).engine
     rows = [row for row in engine.typed_reaction_rows.get(OWNER, []) if row.get("feature_id") == feature]
-    assert rows, f"{feature} did not compile into a save_rescue reaction"
+    assert [row["block"] for row in rows] == ["save_rescue"], "one answer, not one more for each printed discipline"
     context = {
         "checkpoint": "TYPED:SAVE_RESULT_BEFORE_DECLARED@1",
         "reactor_id": OWNER,

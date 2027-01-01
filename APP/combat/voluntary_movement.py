@@ -292,14 +292,17 @@ def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
                     key=lambda other: (engine._distance_actor_to_actor(subject, other), other.entity_id))
     places = {}
     if row.get("area"):
-        for zone in zones.typed_zones(engine):
-            if zone.owner_id == ctx.actor.entity_id and zone.trigger_profile.get("counts_as") == row["area"] and zones._inside(engine, subject, zone):
+        for zone in zones.owned(engine, ctx.actor, row["area"]):
+            if zones._inside(engine, subject, zone):
                 at = zone.center.model_dump(mode="json")
                 places = {"eye": {"near": at, "label": "Cannot willingly move closer to the Eye"},
                           "exit": {"far": at, "label": "Cannot willingly move closer to an exit"}}
+                for gate, key in (zone.trigger_profile.get("ring") or {}).get("nodes", {}).items():
+                    if not (post := engine.state.objects[key]).destroyed:
+                        places[gate] = {"near": post.position.model_dump(mode="json"), "label": f"Cannot willingly move closer to the Node under {gate}"}
     ids = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'RED_LINE_ALLY', ctx.source, subject.entity_id),
         ctx.actor, 'choice:needle.red_line_ally', [*(a.entity_id for a in allies), *places],
-        labels={**{a.entity_id: a.display_name for a in allies}, **({"eye": "The Eye", "exit": "The way out"} if places else {})},
+        labels={**{key: f"The Node under {key}" for key in places}, "eye": "The Eye", "exit": "The way out", **{a.entity_id: a.display_name for a in allies}},
         prompt=f"{ctx.action.display_name}: whom may {subject.display_name} not move closer to?",
         name=ctx.action.display_name, target_id=subject.entity_id, maximum=1, allow_decline=True)
     return (places.get(ids[0]) or engine.state.actors[ids[0]]) if ids else None

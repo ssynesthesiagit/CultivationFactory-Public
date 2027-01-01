@@ -1,0 +1,337 @@
+{
+ "name": "The City Sold by the Slab",
+ "about": "Potters press wet clay against each new wall of bone and sell exact copies of whole streets. In the dry heat the walls are already gone and two buyers have the same front door.",
+ "color": "#d49d78",
+ "look": "hard amber light in grooves of chalk and terracotta",
+ "land": "ocean",
+ "habitat": "stone",
+ "shape": "warren",
+ "places": [
+  "quarry",
+  "town_quarter",
+  "border_wall",
+  "mine",
+  "smithy_street"
+ ],
+ "layouts": [
+  "maze",
+  "nest",
+  "great_hall",
+  "loop_of_loops"
+ ],
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "denizens": [
+  "patch_carriers",
+  "forge_brothers",
+  "tomb_robbers",
+  "oathkeepers",
+  "puppet_masters"
+ ],
+ "aspects": [
+  "Earth",
+  "Metal",
+  "the Blacksmith"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate"
+ ],
+ "plots": [
+  "two_masters",
+  "siege",
+  "theft",
+  "prison_break",
+  "the_heist_auction",
+  "betrayal"
+ ],
+ "rooms": [
+  "Door Fair",
+  "Knocker Kiln",
+  "Lintel Yard",
+  "Rubbing Lane",
+  "Fingerprint Well",
+  "Bolt Castles",
+  "Three Rent Inn",
+  "Chalk Teeth",
+  "Hinge School",
+  "Clay Registry"
+ ],
+ "details": [
+  "A lizard basks in the clay print of a lizard.",
+  "A potter blows the chalk out of a keyhole. A white puff comes out of his ear.",
+  "A shop sells windows by the armful.",
+  "A white spike has gone clean through a stack of rent books.",
+  "A mason pries a wedding ring out of a damp impression.",
+  "Two door gods face each other nose to nose.",
+  "A tiny thumbprint sits deep in a giant one.",
+  "A boy runs with two buckets of mortar. He delivers two bells of hard clay.",
+  "A landlord takes his shoes off to step through an empty frame.",
+  "The street bends around a row of fresh white points.",
+  "A new tile cools on chaff, still warm in the hollow of a face.",
+  "A line of tenants holds keys with identical teeth.",
+  "Painted hinges cover a crack wide enough to see daylight through.",
+  "A thief has left a perfect print of his hand inside a rich man's door."
+ ],
+ "finds": [
+  "a clay copy of a greasy key",
+  "a thin bronze wire for slicing slabs",
+  "a sesame brush for oiling a wall",
+  "a tile printed with a gecko's belly",
+  "a deed baked into a brick",
+  "a plaster ear with a pierced lobe",
+  "a chalk weight in the shape of a thumb",
+  "a kiln master's red thumb cot",
+  "a folded rubbing of a door bolt",
+  "a jar of slip stamped with a house number",
+  "a little gate that stands on its latch",
+  "a model house with two owners' marks"
+ ],
+ "lords": [
+  {
+   "name": "The Tenant in Red",
+   "sign": "A red handprint marks both sides of each disputed wall.",
+   "aim": "get her family inside before the next wall rises"
+  },
+  {
+   "name": "The Maker of Small Things",
+   "sign": "A procession of tiny clay houses dwindles to a single crooked corner.",
+   "aim": "shrink the contested street until both owners can take it home"
+  },
+  {
+   "name": "The Clay Magistrate",
+   "sign": "A seal the size of a chopping board has flattened the rent rolls.",
+   "aim": "collect a year's rent on every impression"
+  },
+  {
+   "name": "The Man with Six Keys",
+   "sign": "A different key has been tried in every patch of wet clay.",
+   "aim": "find the door his mother was behind when the street split"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "Sharp white buds lift a stack of fired tiles above the crowded walk.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "A shove tips the stack into a pit before the spurs shoot up."
+  },
+  "barrier": {
+   "text": "A fresh wall has grown through a bamboo scaffold across the way.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "The scaffold makes a lever. A whole panel snaps off at the foot."
+  },
+  "lock": {
+   "text": "Three signet wheels on a deed box bear the marks of local trades.",
+   "skills": [
+    "History",
+    "Sleight of Hand"
+   ],
+   "answer": "The stamps sink into a bed of clay and the lid lifts.",
+   "clue": "A clay seal from the deed box reads Trowel, Wheel, Trowel from the hinge out."
+  },
+  "puzzle": {
+   "text": "Wet clay takes a sunken mark from a raised one and a raised mark from a hollow. A new wall bears a raised fish. What will the second slab show if pressed against the dry first copy?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "The hollow in the first slab fills with clay and the fish stands proud again.",
+   "options": [
+    "A raised fish",
+    "A hollow fish",
+    "A flat patch"
+   ]
+  },
+  "trial": {
+   "text": "One caster must peel a door print off the bone before the wall crumbles, keeping even the fine wards of the lock.",
+   "skills": [
+    "Sleight of Hand",
+    "Survival"
+   ],
+   "answer": "The slab comes away with a spider's web across the keyhole."
+  },
+  "bargain": {
+   "text": "A kiln widow will trade the shelter of a cool brick arch for any find to press into her next batch.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "She sweeps the sharp chips out and spreads a straw mat."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Tenant's Travelling Wall",
+   "look": "A strip of wall on wheels carries a cupboard with a little brick doorstep.",
+   "close": "Two deep ruts lead from a patch of white stumps still the right height for a chair."
+  },
+  {
+   "kind": "container",
+   "name": "Tile Merchant's Chest",
+   "look": "A red chest stands on a stack of thin clay copies of its own lid.",
+   "close": "The lowest copy shows a whole loaf cooling where a single crust now lies."
+  },
+  {
+   "kind": "container",
+   "name": "Oil Brush Pot",
+   "look": "A jar with a screw of baked clay for a cap shines with sesame oil.",
+   "close": "A workman has pressed a nose into the wet neck to get a better grip."
+  },
+  {
+   "kind": "remains",
+   "name": "Wall Peeler",
+   "look": "A dead man lies flat against a slab with a loop of cutting wire round his thumbs.",
+   "close": "His shadow stays on the white bone a finger's width behind him."
+  },
+  {
+   "kind": "remains",
+   "name": "House Hunter",
+   "look": "A woman's bones rest in the chalk outline of a small courtyard.",
+   "close": "She has set out stones for a well and left a gap for the dog to come through."
+  },
+  {
+   "kind": "records",
+   "name": "Rent Roll in Relief",
+   "look": "A row of clay strips bears writing sharp enough to catch a sleeve.",
+   "close": "A second hand has pinched each sum a little higher while the clay was soft.",
+   "reads": "For a true account take a rubbing before my landlord comes round."
+  },
+  {
+   "kind": "records",
+   "name": "Kiln Boy's Warning",
+   "look": "Backward letters stand out on the soles of a pair of clay shoes.",
+   "close": "A few steps in damp chalk leave the message plain for anyone coming after.",
+   "reads": "I go first because I weigh the least and this is what I find."
+  },
+  {
+   "kind": "plant",
+   "name": "Marrow Salt",
+   "look": "Yellow flakes of salt curl out of the hollow ends of new white spurs.",
+   "close": "A salt gatherer's tongs lie half buried in a fresh coat of hard white bone."
+  },
+  {
+   "kind": "plant",
+   "name": "Roof Melons",
+   "look": "Little green melons grow in a row of gutters for sale.",
+   "close": "Each time a melon swells a red crack races a little further down the gutter."
+  },
+  {
+   "kind": "person",
+   "name": "Window Peddler",
+   "look": "A man frames the best view in a square of fresh red clay.",
+   "close": "A little sparrow keeps trying to perch on the sill while the clay is still soft.",
+   "says": "A fine bit of sky, yours for as long as the wall holds.",
+   "wants": "a handful of wet clay"
+  },
+  {
+   "kind": "person",
+   "name": "Soup Landlady",
+   "look": "An old woman stirs a pot in the street between two copies of the same hearth.",
+   "close": "A rent collector's seal floats among the onions with a dumpling stuck to it.",
+   "says": "Let them both come to dinner and bring their own stools.",
+   "wants": "a pinch of pepper"
+  },
+  {
+   "kind": "perilous",
+   "name": "Bronze House Beam",
+   "look": "A beam of fine bronze balances on the tips of white spikes thrusting up through the yard.",
+   "close": "Each new point punches another star through the thin metal."
+  },
+  {
+   "kind": "perilous",
+   "name": "Ruby Door Nail",
+   "look": "A ruby nail shines in the door of a house sliding into a kiln on greased logs.",
+   "close": "The brass around it already runs in drops down the grain."
+  },
+  {
+   "kind": "spring",
+   "name": "Cooler's Run",
+   "look": "Cool water slides along a clay gutter in the shape of a cupped hand.",
+   "close": "The last few drops turn to steam where the fingers close around a drinking horn."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of First Walls",
+   "look": "A white ridge bears a row of little red gates with bowls of millet at their feet.",
+   "close": "A new tooth of bone has lifted one gate high above its bowl."
+  },
+  {
+   "kind": "machine",
+   "name": "Street Roller",
+   "look": "A long clay street winds round a bronze drum with a crank at either end.",
+   "close": "A row of doorsteps bites into the axle each time the street rolls up."
+  },
+  {
+   "kind": "statue",
+   "name": "Patron of Tenants",
+   "look": "A clay woman holds a jade roof over a family crowded into her lap.",
+   "close": "A thin rent slip pokes out of the mouth of each hungry child."
+  },
+  {
+   "kind": "vantage",
+   "name": "Chimney Stall",
+   "look": "A rack of loose chimneys offers a dozen slanting views over the walls.",
+   "close": "Soot darkens only the one aimed at the landlord's table."
+  },
+  {
+   "kind": "nest",
+   "name": "Chalk Martins",
+   "look": "Little brown birds dart in and out of a row of hollow clay bolts.",
+   "close": "A beak pushes a fresh plug of chalk across the mouth of the nearest one."
+  },
+  {
+   "kind": "game",
+   "name": "Street Auction",
+   "look": "A toy street stands on a wet board with a silver bid beside each door.",
+   "close": "The houses shrink in the heat and the corner shop has lost half its floor since the bidding began."
+  },
+  {
+   "kind": "vault",
+   "name": "Hall of Originals",
+   "look": "A solid red wall bears the deep print of a great bronze ox with one horn.",
+   "close": "The hollow at the root of the horn winds deep into the wall in a tight spiral.",
+   "key": "Twisted Ox Horn"
+  },
+  {
+   "kind": "cache",
+   "name": "Missing Brick",
+   "look": "A brick wrapped in a traveller's map juts from the back of a new oven.",
+   "close": "The mason has left a cool space round it just wide enough for a hand."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Borrowed Doors",
+   "look": "A row of red crescents scores the chalk at every turn.",
+   "close": "A streak of oil at knee height shows where a loose hinge brushes the wall."
+  },
+  {
+   "kind": "echo",
+   "name": "Place of the First Cast",
+   "look": "A pair of palm prints sinks slowly into a slab of hard clay.",
+   "close": "Your hands ache with the work of holding the whole street still while the children sleep."
+  },
+  {
+   "kind": "bell",
+   "name": "Knockers for Sale",
+   "look": "A rail of brass knockers hangs across a plank on a single rocking foot.",
+   "close": "The ends of the plank bear little dents in the shape of startled lions.",
+   "call": "A whole street demands to be let in."
+  }
+ ],
+ "stairs": [
+  "Clay steps flake away down to bone and a potter below slaps a fresh slab flat.",
+  "A row of red lintels sinks into the chalk to the sound of bolts shooting home.",
+  "The stair drops between two hot walls where you hear a trowel scraping on the far side."
+ ]
+}

@@ -2,8 +2,9 @@
 its own set aside beforehand.
 
 ``take_ability`` (an effect): the technique being answered can be used once by whoever answered it, with the numbers of the
-ability that took it and at no further cost, while the row lasts. Not a Secret Inheritance, a Domain, or a Reaction. ``seen``: one the
-target used this fight; the target loses it for as long, and it is used as often as its cost is paid.
+ability that took it and at no further cost, while the row lasts. Not a Secret Inheritance, a Domain, a Reaction, or one that works with
+what only its owner has (``_OWNERS``). ``seen``: one the target used this fight; the target loses it for as long, and it is used as often
+as its cost is paid.
 
 ``imprint`` (a field of a record: the effects each use adds): when the fight starts the owner picks one finished talent it does
 not know, of an Aspect it knows, and may use it once.
@@ -27,7 +28,7 @@ its turn: it aims as on its turn and pays what the technique costs, but no actio
 at the creature the row is about; ``from``: it starts from another place, in the words an area's "center" has ("target": where the creature the row is
 about stands, "left": where the user's latest movement began, "departure", "impact"); ``again``: although it was used this turn; ``damage``: with at least these dice.
 ``reuse_paid``: use_kept selects this many units from a previous damage roll's record_spent instead of spending again.
-``size_ft`` changes the size of the borrowed area.
+``size_ft`` changes the size of the borrowed area. ``anywhere``: its square is chosen freely, not only under a creature.
 One that starts from areas of its user does so here too; ``another``: once from each it has not started from in this use ("Assault Mode attacks with both").
 ``places``: from each of the user's areas of this name instead (including normally self-centered areas), ``count``: so many different ones, each from another of them, and ``both``: effects on every
 enemy they all catch, before each goes off. ``after_damage`` runs once per cast with those actually damaged as its area roster and
@@ -43,6 +44,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
@@ -53,17 +55,21 @@ from .relation_models import opposed
 PREFIX = "system:borrowed."
 HELD = "condition:typed.borrowed_ability"
 QI = "resource:core.qi"
-_OWN_LIMITS = ("requires_condition", "needs", "needs_target", "blocked_by_turn_flag", "target_requires_state")
+_OWN_LIMITS = ("requires_condition", "needs", "needs_target", "target_requires_state")
+_OWNERS = ("summon", "command_summons", "ring_", "catch_pulse")  # these effects work with the owner's own creatures, gates or Pulse
 
 
 def _repeatable(action: Any) -> bool:
+    from .factory_compiler import _every_row
     from .observer_information import is_secret_inheritance
 
     parameters = action.parameters or {}
     typed = parameters.get("typed") or {}
     zones = [row.get("shape_spec") or {} for row in typed.get("effects") or [] if row.get("type") == "zone"]
-    return bool(typed.get("effects") and typed.get("aspect")) and not parameters.get("basic") and action.economy != "REACTION" \
-        and not is_secret_inheritance(action) and not any("domain" in str(spec.get("name") or "").lower() for spec in zones)
+    return bool(typed.get("effects") and typed.get("aspect")) and not parameters.get("basic") and not parameters.get("wall_attack") \
+        and action.economy != "REACTION" \
+        and not is_secret_inheritance(action) and not any("domain" in str(spec.get("name") or "").lower() for spec in zones) \
+        and not any(str(row.get("type")).startswith(_OWNERS) for row in _every_row(typed["effects"]))
 
 
 def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
@@ -120,6 +126,9 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
 
+    if row.get("stock"):
+        return [engine.action_catalog[k] for k in actor.action_ids
+                if "stock" in engine.action_catalog[k].parameters and "joined" not in engine.action_catalog[k].parameters]
     if row.get("prepared"):  # the live single-use copy keeps its unwaived costs and its own consumption effect
         return [engine.action_catalog[c.data["ability"]] for c in actor.conditions.values() if c.condition_id == "condition:typed." + _bearing(row)]
     if row.get("readied"):
@@ -199,6 +208,9 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
     from .typed_executor import run_effects
 
     engine, owner = ctx.engine, ctx.actor
+    if row.get("stock"):
+        from .living_sources import lend
+        return lend(ctx, row)
     pool, price = (row["resource_id"], row["price"]) if row.get("resource_id") else (pool_id(owner, "cp"), row.get("price_cp") or 0)
     # "max 1 active per half your Proficiency Bonus" (``count``): that many are made, each for another creature
     for number in range(max(1, ctx.numbers["pb"] // 2) if row.get("count") == "half_pb" else 1):
@@ -617,7 +629,7 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         ways[source] = action
         free = action.model_copy(update={"economy": EconomyKind.NONE, **({"costs": ()} if row.get("paid") else {}), "parameters": {
             **action.parameters, "free_primary": True, **({"blocked_by_turn_flag": None} if row.get("again") else {})}})
-        calls = any(one.get("type") == "summon" for one in _every_row(action.parameters["typed"]["effects"]))  # it needs a free square
+        calls = row.get("anywhere") or any(one.get("type") == "summon" for one in _every_row(action.parameters["typed"]["effects"]))  # it needs a free square
         if area := row.get("place_inside"):
             calls = True
             cells = {cell for zone in zones.owned(engine, actor, area) for cell in zone.affected_cells}
@@ -779,6 +791,10 @@ def install(engine: Any) -> None:
                                               "duration": {"kind": "instant"}}, "expected_damage": 0})
                 if effect.get("type") == "prepare_technique" and not effect.get("exchange"):
                     _install_prepared(engine, engine.state.actors[owner], effect)
+    for action in actions:
+        for effect in (action.parameters.get("typed") or {}).get("effects", ()):
+            if effect.get("type") == "prepare_technique" and effect.get("stock"):
+                _install_prepared(engine, engine.state.actors[action.owner_id], effect)
     for owner, (numbers, keeps) in takers.items():
         for action in actions:
             if action.owner_id in (owner, "*") or not _repeatable(action):
@@ -801,9 +817,14 @@ def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:
     holders = [owner] if row.get("who") != "ally" else [one for one in engine.state.actors.values() if one.team_id == owner.team_id]
     for action in techniques(engine, owner, row):
         for holder in holders:
+            if row.get("stock") and holder is owner:
+                continue
             key = _prepared(row, holder.entity_id, action)
             spend = {"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)}
             parameters = action.parameters
+            if row.get("stock"):
+                parameters = {**parameters, "lent_stock": [owner.entity_id, parameters["stock"]]}
+                del parameters["stock"]
             if row.get("replaces_attack"):
                 parameters = {**parameters, "replaces_attack": 1}
             if row.get("spent_state"):
@@ -815,7 +836,7 @@ def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:
             engine.action_catalog[key] = action.model_copy(update={
                 "economy": EconomyKind(row["economy"]) if row.get("economy") else action.economy,
                 "source_definition_id": key, "owner_id": holder.entity_id, "display_name": f"{action.display_name} ({row['name']})", "variant": None,
-                "costs": () if row.get("realms") or row.get("pay_now") else tuple(cost for cost in action.costs if cost[0] != row.get("resource_id", QI)), "parameters": {**parameters, "typed": typed}})
+                "costs": () if row.get("stock") or row.get("realms") or row.get("pay_now") else tuple(cost for cost in action.costs if cost[0] != row.get("resource_id", QI)), "parameters": {**parameters, "typed": typed}})
 
 
 def prepared_actions(engine, actor, name):
@@ -826,7 +847,8 @@ def prepared_actions(engine, actor, name):
 
 
 def offered(engine: Any, actor: Any) -> list[str]:
-    choices = [held.data["ability"] for held in actor.conditions.values() if held.condition_id.startswith(HELD)]
+    choices = [key for held in actor.conditions.values() if held.condition_id.startswith(HELD)
+               for key in (held.data.get("abilities") or [held.data["ability"]])]
     for held in actor.conditions.values():
         if terms := held.data.get("rule", {}).get("repay"):
             owner = engine.state.actors[held.source_actor_id]
@@ -867,9 +889,26 @@ def _button_of_its_own(record: dict[str, Any], kind: str = "talent") -> bool:
 
 
 @lru_cache(maxsize=None)
+def _chapter(path: str) -> list[str]:
+    return (Path(__file__).resolve().parents[1] / path).read_text().splitlines()
+
+
+def talent_level(record: dict[str, Any]) -> int:
+    """An individual talent can require a higher CL than its Realm."""
+    source = record["source"]
+    lines = _chapter(source["path"])[source["line"] - 1:source["end_line"]]
+    level = {"Mortal": 1, "Foundation": 5, "Core Formation": 10, "Nascent Soul": 15,
+             "Void": 21, "Heavenly Emperor": 31}[_realm(record)]
+    for line in lines:
+        if match := re.match(r"\*\*Prerequisites?:\*\*.*?\bCL (\d+)", line):
+            return max(level, int(match[1]))
+    return level
+
+
+@lru_cache(maxsize=None)
 def _realms(path: str) -> list[tuple[int, str]]:
     """Where each realm's talents begin in an Aspect's chapter: (line, realm), the last first."""
-    lines = (Path(__file__).resolve().parents[1] / path).read_text().splitlines()
+    lines = _chapter(path)
     return [(number, line.removeprefix("## ").partition(" Realm Talents")[0]) for number, line in enumerate(lines, 1) if line.startswith("## ") and " Realm Talents" in line][::-1]
 
 

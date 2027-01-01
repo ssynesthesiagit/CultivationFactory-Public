@@ -4273,41 +4273,23 @@
     "of": [
      "TAL_FATE_TWIST_OF_FATE"
     ],
+    "optional": true,
+    "name": "The Other Face of the Coin: keep the Fate Die",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "The Other Face of the Coin: keep the Fate Die",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 4
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 4
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 4
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "fate_die_added",
-        "label": "Fate Die to subtract from an enemy's attack",
-        "applies_to": "self",
-        "holds": "trigger_damage",
-        "keeps": "new",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
+      "type": "state",
+      "name": "fate_die_added",
+      "label": "Fate Die to subtract from an enemy's attack",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "keeps": "new",
+      "duration": "until_start_of_your_next_turn"
      }
     ]
    },
@@ -4318,41 +4300,23 @@
     "of": [
      "TAL_FATE_TWIST_OF_FATE"
     ],
+    "optional": true,
+    "name": "The Other Face of the Coin: keep the Fate Die",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "The Other Face of the Coin: keep the Fate Die",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 4
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 4
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 4
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "fate_die_taken",
-        "label": "Fate Die to add to an ally's save",
-        "applies_to": "self",
-        "holds": "trigger_damage",
-        "keeps": "new",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
+      "type": "state",
+      "name": "fate_die_taken",
+      "label": "Fate Die to add to an ally's save",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "keeps": "new",
+      "duration": "until_start_of_your_next_turn"
      }
     ]
    }

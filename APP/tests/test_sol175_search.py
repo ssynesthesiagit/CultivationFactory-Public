@@ -11,6 +11,7 @@ from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.test_hidden_targeting import table_fight, turn, LEFT, RIGHT, ROOT
 from tests.persistence_support import replays
+from tests.r10_fixup_support import commit
 
 
 def context(engine):
@@ -202,8 +203,8 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     e = combat._load_session(mid).engine
     c = context(e)
     state = table.state(mid)
-    assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
-                     state['last_sequence'], **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)))['status'] == 'COMMITTED'
+    commit(lambda answers: table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version, state['last_sequence'], answers,
+                                     **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id))))
     e = combat._load_session(mid).engine
     assert e.state.actors[LEFT].position == Position(x=15, y=11)
     assert not target_knowledge.located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
@@ -215,8 +216,8 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     assert widened.destination != Position(x=15, y=11)
     assert max(abs(widened.destination.x - 15), abs(widened.destination.y - 11)) > 0
     state = table.state(mid)
-    assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
-                     state['last_sequence'], **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)))['status'] == 'COMMITTED'
+    commit(lambda answers: table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version, state['last_sequence'], answers,
+                                     **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id))))
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, LEFT)
     combat, table, e = reload()

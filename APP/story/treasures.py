@@ -400,7 +400,7 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
                 "enchantment_ids": [dice.choice(owner_items.weapon_choices(weapon, grade, stuff, [])["enchantments"])["enchantment_id"]]}
         spec["name"] = _english(_record(json.dumps(spec)))
     else:
-        every = list(strange()) if kind == "strange" else [row["name"] for row in owner_items.catalog()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
+        every = list(strange()) if kind == "strange" else [row["name"] for row in treasure_catalog.authority()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
         every = sorted(every, key=lambda name: dice.expovariate(strange()[name]["value_gt"] ** -0.5)) if kind == "strange" else dice.sample(every, len(every))  # what is worth more is met with less
         spec = {"kind": kind, "item_name": next((name for name in every if name not in taken), every[0])}  # the same one for the same dice, whatever else has been found since
     return made(spec, min(_record(json.dumps(spec))["batch_quantity"], dice.randint(1, 3)) if kind == "consumable" else 0)

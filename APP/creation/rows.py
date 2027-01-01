@@ -41,15 +41,17 @@ def build(rules: Any, choices: dict[str, list[str]], kit: dict[str, Any]) -> lis
 
     add("starting_state", STARTING_STATE, "source-document", cl=0, ability_scores=numbers(choices["scores"]))
     add("background_acquisition", one["background"], "background-selection", increases=numbers(choices["background_ability"]))
-    add("background_aspect_acquisition", one["background_aspect"], "background-grant")
-    add("background_talent_acquisition", one["background_talent"], "background-grant")
+    if "background_aspect" in one:
+        add("background_aspect_acquisition", one["background_aspect"], "background-grant")
+        add("background_talent_acquisition", one["background_talent"], "background-grant")
     add("origin_insight_acquisition", one["origin"], rules.origin_channel(one["origin"]))
     for path_id in choices["path"]:
         add("path_acquisition", path_id, "path-selection", key_ability=one[f"key:{path_id}"])
     add("method_acquisition", one["method"], "method-acquisition")
     add("method_activation", one["method"], "method-activation")
-    add("ai_bootstrap_aspect_acquisition", one["aspect"], "ai-bootstrap-free-cl1-aspect")
-    add("ai_bootstrap_talent_acquisition", one["aspect_talent"], "ai-bootstrap-free-cl1-talent")
+    if "aspect" in one:
+        add("ai_bootstrap_aspect_acquisition", one["aspect"], "ai-bootstrap-free-cl1-aspect")
+        add("ai_bootstrap_talent_acquisition", one["aspect_talent"], "ai-bootstrap-free-cl1-talent")
     progressions = path_level(rules, choices, 1)
     add("level_advance", progressions[0]["automatic_feature_record_ids"][0], "level-advance", native_path_progressions=progressions)
     for slot, record_id in enumerate(choices.get("training:1", []), 1):
@@ -61,7 +63,8 @@ def build(rules: Any, choices: dict[str, list[str]], kit: dict[str, Any]) -> lis
             bonus = one[f"bonus:{record_id}"]
             add("creation_training_aspect_acquisition", record_id, CREATION_TRAINING_ASPECT_CHANNEL, **shared, bonus_talent_id=bonus)
             add("new_aspect_bonus_talent_acquisition", bonus, "new-aspect-bonus", entitlement_attempt_id=f"creation-training:1:{slot}:{record_id}")
-    add("level_talent_acquisition", one["talent:1"], "ai-bootstrap-free-cl1-talent")
+    if "talent:1" in one:
+        add("level_talent_acquisition", one["talent:1"], "ai-bootstrap-free-cl1-talent")
     add("equipment_acquisition", kit["record_id"], kit["compatibility"]["factory"]["stage2_authority"]["allowed_channels"][0], **deepcopy(kit.get("event_parameters") or {}))
     for target in ("foundation", "manuals", "forged_techniques"):
         add("typed_none", f"tianxia.c1a.none.{target}", "typed-none", target=target, reason_code="not_selected_for_c1a_proof", reason=f"No {target.replace('_', ' ')} yet.")

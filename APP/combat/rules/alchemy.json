@@ -1,0 +1,4818 @@
+{
+  "grades": [
+    {
+      "grade": "Common",
+      "dc": 12,
+      "hours": 1,
+      "cost": 25,
+      "currency": "ST"
+    },
+    {
+      "grade": "Uncommon",
+      "dc": 15,
+      "hours": 2,
+      "cost": 100,
+      "currency": "ST"
+    },
+    {
+      "grade": "Rare",
+      "dc": 18,
+      "hours": 8,
+      "cost": 50,
+      "currency": "GT"
+    },
+    {
+      "grade": "Very Rare",
+      "dc": 22,
+      "hours": 168,
+      "cost": 250,
+      "currency": "GT"
+    },
+    {
+      "grade": "Legendary",
+      "dc": 28,
+      "hours": 720,
+      "cost": 1000,
+      "currency": "GT"
+    },
+    {
+      "grade": "Secret",
+      "dc": 34,
+      "hours": 8760,
+      "cost": null,
+      "currency": null
+    }
+  ],
+  "ranks": [
+    {
+      "rank": "1",
+      "name": "Ash Sweeper",
+      "deed": "You learned the Way.",
+      "opens": "Your Prescription Book."
+    },
+    {
+      "rank": "2",
+      "name": "Bellows Hand",
+      "deed": "Five different prescriptions of your own have worked.",
+      "opens": "Taste a crumb of any pill: you know its Lord, its lean and its handwriting."
+    },
+    {
+      "rank": "3",
+      "name": "Scale Reader",
+      "deed": "You made a pill of five lines.",
+      "opens": "Pharmacies sell you Rare Lots and lend you a Bronze Pill Cauldron."
+    },
+    {
+      "rank": "4",
+      "name": "Landlord of a Flame",
+      "deed": "You tamed a strange fire.",
+      "opens": "Pill halls let you use a Spirit Furnace for a tenth of the finished pill's price."
+    },
+    {
+      "rank": "5",
+      "name": "Name on the Jar",
+      "deed": "Somebody else sells pills from a page you wrote.",
+      "opens": "Every page you have sold pays you its price again each year, until somebody in that region makes the same pill with more lines."
+    },
+    {
+      "rank": "6",
+      "name": "Two-Stove Winner",
+      "deed": "You won a pill duel against somebody of Rank 5 or higher.",
+      "opens": "Nobody of Rank 5 or higher can refuse your challenge without losing a Rank for a year."
+    },
+    {
+      "rank": "7",
+      "name": "Host of the Storm",
+      "deed": "You brought a pill through its tribulation.",
+      "opens": "Once a year somebody offers you a Legendary Lot at the printed price before anybody else hears of it."
+    },
+    {
+      "rank": "8",
+      "name": "The Last Address",
+      "deed": "You cured a Legendary illness.",
+      "opens": "Once a year a power of your region owes you a favour: a pardon, free passage, or a Legendary Lot."
+    },
+    {
+      "rank": "9",
+      "name": "The Ninth Line",
+      "deed": "You made a nine-line pill of Very Rare grade or higher.",
+      "opens": "Your pills sell for double. Once a year somebody arrives with a Legendary Lot and asks to be taught."
+    }
+  ],
+  "lines": [
+    {
+      "range": "1–2",
+      "name": "Grey",
+      "effect": "It works.",
+      "price": "×1",
+      "low": 1,
+      "high": 2,
+      "factor": 1
+    },
+    {
+      "range": "3–4",
+      "name": "Clear",
+      "effect": "Add the maker's PB to what its dice heal, restore or deal.",
+      "price": "×1.5",
+      "low": 3,
+      "high": 4,
+      "factor": 1.5
+    },
+    {
+      "range": "5–6",
+      "name": "Bright",
+      "effect": "It lasts twice as long. The unwilling have Disadvantage on their save.",
+      "price": "×2",
+      "low": 5,
+      "high": 6,
+      "factor": 2
+    },
+    {
+      "range": "7–8",
+      "name": "Awake",
+      "effect": "Every die shows its highest number. It would like a word with you.",
+      "price": "×4",
+      "low": 7,
+      "high": 8,
+      "factor": 4
+    },
+    {
+      "range": "9",
+      "name": "Whole",
+      "effect": "Read it one Grade higher on the Table of Virtues. If it is not on that table, two people can share it and both get all of it.",
+      "price": "×10",
+      "low": 9,
+      "high": 9,
+      "factor": 10
+    }
+  ],
+  "spirits": [
+    {
+      "roll": "1",
+      "name": "The Nag",
+      "gives": "+2 on the Alchemy Check with low fire",
+      "wants": "Never leave it dirty: one hour of scrubbing after each pill",
+      "told": "It wants the pot scrubbed for an hour after every pill."
+    },
+    {
+      "roll": "2",
+      "name": "The Gourmet",
+      "gives": "One more line for a prescription it has never tasted",
+      "wants": "Sulks at a repeat: no help with the same pill twice in a row",
+      "told": "It will sulk if you cook it the same thing twice."
+    },
+    {
+      "roll": "3",
+      "name": "The Coward",
+      "gives": "You can lift the lid without losing a line",
+      "wants": "Will not work with anybody at half HP or lower in the room",
+      "told": "It will not work while somebody badly hurt is in the room."
+    },
+    {
+      "roll": "4",
+      "name": "The Widow",
+      "gives": "Each Scar counts as +1 HP per CL for the furnace in a fight",
+      "wants": "One cup of wine a night, and somebody to hear about the last owner",
+      "told": "It wants a cup of wine every night, and somebody to hear about the last owner."
+    },
+    {
+      "roll": "5",
+      "name": "The Gambler",
+      "gives": "Once a month, roll the Last Roll again",
+      "wants": "One tenth of the price of every pill it helped with",
+      "told": "It wants a tenth of the price of every pill that it helps with."
+    },
+    {
+      "roll": "6",
+      "name": "The Thief",
+      "gives": "Once a month the pot holds one pinch of a Lot you do not own",
+      "wants": "Somebody comes to ask about it within a year",
+      "told": "You had better not ask where it gets things."
+    }
+  ],
+  "illnesses": [
+    {
+      "name": "Barracks Sweat",
+      "grade": "Common",
+      "effect": "A Long Rest restores half your HP"
+    },
+    {
+      "name": "Counting Cough",
+      "grade": "Uncommon",
+      "effect": "Disadvantage on Concentration saves; you know how often you have coughed"
+    },
+    {
+      "name": "The exhaustion of an empty pool",
+      "grade": "Uncommon",
+      "effect": "One level of Exhaustion",
+      "told": "the exhaustion of an empty pool"
+    },
+    {
+      "name": "Hidden Injury",
+      "grade": "Uncommon; Rare from CL 10; Very Rare from CL 15; Legendary from CL 20",
+      "effect": "As it was printed on you"
+    },
+    {
+      "name": "Widower's Winter",
+      "grade": "Rare",
+      "effect": "1 less maximum HP each day, and no wish to do anything about it"
+    },
+    {
+      "name": "Qi Deviation",
+      "grade": "Rare; Very Rare from CL 10; Legendary from CL 20",
+      "effect": "As it was printed on you"
+    },
+    {
+      "name": "A curse laid by a person",
+      "grade": "By the CL of whoever laid it: Common; Uncommon from 5; Rare from 10; Very Rare from 15; Legendary from 20; Secret from 31",
+      "effect": "As spoken",
+      "told": "a curse that a person has laid"
+    },
+    {
+      "name": "The Glass Sickness",
+      "grade": "Very Rare",
+      "effect": "Every critical hit against you takes off a limb"
+    },
+    {
+      "name": "Old age",
+      "grade": "Legendary",
+      "effect": "The cure gives back ten years. Once for each patient",
+      "told": "old age"
+    },
+    {
+      "name": "The sleep nobody wakes from",
+      "grade": "Secret",
+      "effect": "You hear everything",
+      "told": "the sleep that nobody wakes from"
+    }
+  ],
+  "fire_stages": [
+    {
+      "name": "Ember",
+      "stage": "1",
+      "cl": "1",
+      "dice": "1d6"
+    },
+    {
+      "name": "Tongue",
+      "stage": "2",
+      "cl": "5",
+      "dice": "2d6"
+    },
+    {
+      "name": "Hearth",
+      "stage": "3",
+      "cl": "10",
+      "dice": "3d6"
+    },
+    {
+      "name": "Beast",
+      "stage": "4",
+      "cl": "15",
+      "dice": "4d6"
+    },
+    {
+      "name": "Sun",
+      "stage": "5",
+      "cl": "21",
+      "dice": "6d6"
+    }
+  ],
+  "phases": {
+    "Wood": {
+      "damage": "Poison",
+      "feeds": "Fire",
+      "breaks": "Earth"
+    },
+    "Fire": {
+      "damage": "Fire",
+      "feeds": "Earth",
+      "breaks": "Metal"
+    },
+    "Earth": {
+      "damage": "Acid",
+      "feeds": "Metal",
+      "breaks": "Water"
+    },
+    "Metal": {
+      "damage": "Lightning",
+      "feeds": "Water",
+      "breaks": "Wood"
+    },
+    "Water": {
+      "damage": "Cold",
+      "feeds": "Wood",
+      "breaks": "Fire"
+    }
+  },
+  "burns": {
+    "Wood": "moss grows in the scar. A raw Lot eaten as an Action restores 1d8 HP per tier. Short Rests in the dark restore none.",
+    "Fire": "you glow in a 5-foot radius and can't be Hidden. Once in each fight, an enhanced Field Formula costs you no Reagent Stock.",
+    "Earth": "one hand is fired clay. Your Speed is 5 feet lower; the hand feels nothing, and you resist Acid damage.",
+    "Metal": "there is a bell in your ears. Disadvantage on checks to hear; +2 on every Last Roll, because you hear the pot thinking.",
+    "Water": "you can't taste or smell. Nothing you eat or drink can poison you, and you can no longer read a pill by tasting it."
+  },
+  "famous_furnaces": {
+    "Madam Sieve": "Forty-one Scars and a hole nobody can find. Every third pill falls through the hole. The other two have two more lines.",
+    "The Honest Kettle": "A Travel Cauldron with no Scars. It takes Lords of any Grade and has never cracked. It refuses to hold anything with the Virtue Kills, and it rings when one is near.",
+    "The Bathtub of General Oh": "Large enough for a horse. Makes twelve doses at once and nothing smaller. The general is still in the recipe.",
+    "Two-Thirds of a Dragon": "The legs are real. It walks beside you at 30 feet and eats one Rare Lot a week. It adds the last pinch itself: a lean of 1 counts as 0.",
+    "The Closed One": "The lid has never come off. Something inside has been on the fire for nine hundred years and knocks. Opening it takes a Last Roll of 25. Each attempt costs a year of your life. What is in there is one Secret pill of nine lines, or the alchemist."
+  },
+  "virtues": [
+    {
+      "virtue": "Mends",
+      "step": 1,
+      "effect": "2d8 HP",
+      "dice": [
+        2,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "pill": true
+        }
+      ],
+      "says": "{dice} HP",
+      "points": 0
+    },
+    {
+      "virtue": "Mends",
+      "step": 2,
+      "effect": "4d8 HP, ends Poisoned",
+      "dice": [
+        4,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "pill": true
+        },
+        {
+          "type": "end_effect",
+          "conditions": [
+            "poisoned"
+          ],
+          "select": "any",
+          "count": "all"
+        }
+      ],
+      "says": "{dice} HP, ends Poisoned",
+      "points": 0
+    },
+    {
+      "virtue": "Mends",
+      "step": 3,
+      "effect": "6d8 HP, ends Poisoned, Blinded, Deafened",
+      "dice": [
+        6,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "pill": true
+        },
+        {
+          "type": "end_effect",
+          "conditions": [
+            "poisoned",
+            "blinded",
+            "deafened"
+          ],
+          "select": "any",
+          "count": "all"
+        }
+      ],
+      "says": "{dice} HP, ends Poisoned, Blinded and Deafened",
+      "points": 0
+    },
+    {
+      "virtue": "Mends",
+      "step": 4,
+      "effect": "10d8 HP, ends those, Paralyzed and Stunned",
+      "dice": [
+        10,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "pill": true
+        },
+        {
+          "type": "end_effect",
+          "conditions": [
+            "poisoned",
+            "blinded",
+            "deafened",
+            "paralyzed",
+            "stunned"
+          ],
+          "select": "any",
+          "count": "all"
+        }
+      ],
+      "says": "{dice} HP, ends Poisoned, Blinded, Deafened, Paralyzed and Stunned",
+      "points": 0
+    },
+    {
+      "virtue": "Mends",
+      "step": 5,
+      "effect": "20d8 HP, all conditions; what was cut off grows back overnight",
+      "dice": [
+        20,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "pill": true
+        },
+        {
+          "type": "end_effect",
+          "conditions": [
+            "blinded",
+            "charmed",
+            "deafened",
+            "frightened",
+            "grappled",
+            "incapacitated",
+            "paralyzed",
+            "petrified",
+            "poisoned",
+            "restrained",
+            "stunned",
+            "unconscious",
+            "sleep",
+            "silenced",
+            "exhaustion"
+          ],
+          "select": "any",
+          "count": "all"
+        }
+      ],
+      "says": "{dice} HP, ends all conditions; what was cut off grows back overnight",
+      "points": 0
+    },
+    {
+      "virtue": "Mends",
+      "step": 6,
+      "effect": "All HP. Somebody dead for less than nine days sits up",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "healing",
+          "max_hp_divisor": 1,
+          "revive_ally": true
+        }
+      ],
+      "says": "All HP. Somebody dead for less than nine days sits up",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 1,
+      "effect": "1d6 CP",
+      "dice": [
+        1,
+        6
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "pill": true,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "{dice} CP",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 2,
+      "effect": "2d6 CP",
+      "dice": [
+        2,
+        6
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "pill": true,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "{dice} CP",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 3,
+      "effect": "4d6 CP",
+      "dice": [
+        4,
+        6
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "pill": true,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "{dice} CP",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 4,
+      "effect": "6d6 CP",
+      "dice": [
+        6,
+        6
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "pill": true,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "{dice} CP",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 5,
+      "effect": "10d6 CP",
+      "dice": [
+        10,
+        6
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "pill": true,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "{dice} CP",
+      "points": 0
+    },
+    {
+      "virtue": "Opens",
+      "step": 6,
+      "effect": "Every pool full, and again at the next dawn",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "maximum_divisor": 1,
+          "requires_state": "not pill_cp"
+        },
+        {
+          "type": "state",
+          "name": "pill_cp",
+          "duration": "until_removed",
+          "label": "A pill has given CP"
+        }
+      ],
+      "says": "Every pool full, and again at the next dawn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 1,
+      "effect": "Speed 0 until the end of its next turn",
+      "dice": [],
+      "duration": 1,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "speed",
+          "becomes": 0,
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+        }
+      ],
+      "says": "Speed 0 until the end of its next turn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 2,
+      "effect": "Restrained until the end of its next turn",
+      "dice": [],
+      "duration": 1,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "restrained",
+          "duration": "until_end_of_target_next_turn"
+        }
+      ],
+      "says": "Restrained until the end of its next turn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 3,
+      "effect": "Restrained, 1 minute",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": true,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "restrained",
+          "duration": "$time",
+          "repeat_save": {
+            "ability": "con",
+            "when": "end"
+          }
+        }
+      ],
+      "says": "Restrained for {time}, with a save each turn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 4,
+      "effect": "The same, and it can't teleport",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": true,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "restrained",
+          "duration": "$time",
+          "repeat_save": {
+            "ability": "con",
+            "when": "end"
+          },
+          "condition_data": {
+            "rule": {
+              "no_teleport": true
+            }
+          }
+        }
+      ],
+      "says": "Restrained and unable to teleport for {time}, with a save each turn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 5,
+      "effect": "Paralyzed, 1 minute",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": true,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "paralyzed",
+          "duration": "$time",
+          "repeat_save": {
+            "ability": "con",
+            "when": "end"
+          }
+        }
+      ],
+      "says": "Paralyzed for {time}, with a save each turn",
+      "points": 0
+    },
+    {
+      "virtue": "Binds",
+      "step": 6,
+      "effect": "Stone, until somebody cures it",
+      "dice": [],
+      "duration": null,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "petrified",
+          "duration": "until_removed"
+        }
+      ],
+      "says": "Stone, until somebody cures it",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 1,
+      "effect": "Ends sleep; Advantage on Initiative",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "end_effect",
+          "conditions": [
+            "sleep",
+            "unconscious"
+          ],
+          "select": "any",
+          "count": "all"
+        },
+        {
+          "type": "gain_initiative",
+          "advantage": true
+        }
+      ],
+      "says": "Ends sleep; Advantage on Initiative for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 2,
+      "effect": "The same; you can't be surprised and need no sleep",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "end_effect",
+          "conditions": [
+            "sleep",
+            "unconscious"
+          ],
+          "select": "any",
+          "count": "all"
+        },
+        {
+          "type": "gain_initiative",
+          "advantage": true
+        },
+        {
+          "type": "state",
+          "name": "wakeful",
+          "rule": {
+            "condition_immunities": [
+              "surprised",
+              "sleep"
+            ]
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Ends sleep; Advantage on Initiative, no surprise and no need of sleep for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 3,
+      "effect": "One more Reaction each round, 10 minutes",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "quick hands",
+          "rule": {
+            "reaction_grant": {
+              "grant": "extra",
+              "name": "Second Reaction",
+              "covers": {
+                "any": true
+              }
+            }
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "One more Reaction each round for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 4,
+      "effect": "One more Bonus Action each turn, 1 minute",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "quick feet",
+          "duration": "$time"
+        },
+        {
+          "type": "bearer_action",
+          "state": "quick feet",
+          "name": "One more Bonus Action",
+          "economy": "no_action",
+          "once": "turn",
+          "effects": [
+            {
+              "type": "regain_reaction",
+              "economy": "bonus_action"
+            }
+          ]
+        }
+      ],
+      "says": "One more Bonus Action each turn for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 5,
+      "effect": "One more Action each turn, 3 rounds",
+      "dice": [],
+      "duration": 3,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "quick heart",
+          "rule": {
+            "extra_actions": 1
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "One more Action each turn for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Wakes",
+      "step": 6,
+      "effect": "For good: one Mythic Enlightenment Die. Once in a life",
+      "dice": [],
+      "duration": 0,
+      "permanent": true,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "For good: one Mythic Enlightenment Die. Once in a life",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 1,
+      "effect": "Advantage against Charmed and Frightened",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "calm",
+          "rule": {
+            "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+                "charmed",
+                "frightened"
+              ]
+            }
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Advantage against Charmed and Frightened for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 2,
+      "effect": "The same, and on Concentration saves",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "calm",
+          "rule": {
+            "save_against": {
+              "mode": "ADVANTAGE",
+              "against": [
+                "charmed",
+                "frightened"
+              ]
+            },
+            "concentration_mode": "ADVANTAGE"
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Advantage against Charmed and Frightened and on Concentration saves for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 3,
+      "effect": "Immune to both",
+      "dice": [],
+      "duration": 4800,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "calm",
+          "rule": {
+            "condition_immunities": [
+              "charmed",
+              "frightened"
+            ]
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Immune to Charmed and Frightened for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 4,
+      "effect": "The same, and +2 on all saves",
+      "dice": [],
+      "duration": 14400,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "calm",
+          "rule": {
+            "condition_immunities": [
+              "charmed",
+              "frightened"
+            ]
+          },
+          "duration": "$time"
+        },
+        {
+          "type": "save_bonus",
+          "flat": 2,
+          "duration": "$time"
+        }
+      ],
+      "says": "Immune to Charmed and Frightened, +2 on all saves for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 5,
+      "effect": "+PB on your next Breakthrough check",
+      "dice": [],
+      "duration": 432000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "+PB on your next Breakthrough check",
+      "points": 0
+    },
+    {
+      "virtue": "Stills",
+      "step": 6,
+      "effect": "You do not age for a hundred years",
+      "dice": [],
+      "duration": 52560000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "You do not age for a hundred years",
+      "points": 0
+    },
+    {
+      "virtue": "Hardens",
+      "step": 1,
+      "effect": "8 Temporary HP",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "temp_hp",
+          "points": 8,
+          "duration": "$time"
+        }
+      ],
+      "says": "{points} Temporary HP",
+      "points": 8
+    },
+    {
+      "virtue": "Hardens",
+      "step": 2,
+      "effect": "15, and Resistance to the damage of its Phase",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "temp_hp",
+          "points": 15,
+          "duration": "$time"
+        },
+        {
+          "type": "resistance",
+          "damage_types": [
+            "$phase"
+          ],
+          "duration": "$time"
+        }
+      ],
+      "says": "{points} Temporary HP; Resistance to {kind} for {time}",
+      "points": 15
+    },
+    {
+      "virtue": "Hardens",
+      "step": 3,
+      "effect": "30, Resistance, +1 AC",
+      "dice": [],
+      "duration": 4800,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "temp_hp",
+          "points": 30,
+          "duration": "$time"
+        },
+        {
+          "type": "resistance",
+          "damage_types": [
+            "$phase"
+          ],
+          "duration": "$time"
+        },
+        {
+          "type": "ac_bonus",
+          "amount": 1,
+          "duration": "$time"
+        }
+      ],
+      "says": "{points} Temporary HP; Resistance to {kind} and +1 AC for {time}",
+      "points": 30
+    },
+    {
+      "virtue": "Hardens",
+      "step": 4,
+      "effect": "50, Resistance, +2 AC",
+      "dice": [],
+      "duration": 14400,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "temp_hp",
+          "points": 50,
+          "duration": "$time"
+        },
+        {
+          "type": "resistance",
+          "damage_types": [
+            "$phase"
+          ],
+          "duration": "$time"
+        },
+        {
+          "type": "ac_bonus",
+          "amount": 2,
+          "duration": "$time"
+        }
+      ],
+      "says": "{points} Temporary HP; Resistance to {kind} and +2 AC for {time}",
+      "points": 50
+    },
+    {
+      "virtue": "Hardens",
+      "step": 5,
+      "effect": "100, Resistance to all five, +2 AC",
+      "dice": [],
+      "duration": 432000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "temp_hp",
+          "points": 100,
+          "duration": "$time"
+        },
+        {
+          "type": "resistance",
+          "damage_types": [
+            "poison",
+            "fire",
+            "acid",
+            "lightning",
+            "cold"
+          ],
+          "duration": "$time"
+        },
+        {
+          "type": "ac_bonus",
+          "amount": 2,
+          "duration": "$time"
+        }
+      ],
+      "says": "{points} Temporary HP; Resistance to Acid, Cold, Fire, Lightning and Poison and +2 AC for {time}",
+      "points": 100
+    },
+    {
+      "virtue": "Hardens",
+      "step": 6,
+      "effect": "For good: +20 maximum HP and Resistance to its Phase. Once in a life",
+      "dice": [],
+      "duration": 0,
+      "permanent": true,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "For good: +20 maximum HP and Resistance to {kind}. Once in a life",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 1,
+      "effect": "2d8",
+      "dice": [
+        2,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 2,
+      "effect": "4d8",
+      "dice": [
+        4,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 3,
+      "effect": "7d8",
+      "dice": [
+        7,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 4,
+      "effect": "11d8",
+      "dice": [
+        11,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 5,
+      "effect": "16d8",
+      "dice": [
+        16,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage",
+      "points": 0
+    },
+    {
+      "virtue": "Kills",
+      "step": 6,
+      "effect": "30d8, and whoever falls to 0 is dead",
+      "dice": [
+        30,
+        8
+      ],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "damage",
+          "pill": true,
+          "damage_types": [
+            "$phase"
+          ]
+        },
+        {
+          "type": "if_target_state",
+          "states": [
+            "not can pay 0"
+          ],
+          "effects": [
+            {
+              "type": "reduce_to_zero",
+              "dies": true
+            }
+          ]
+        }
+      ],
+      "says": "{dice} {kind} damage, and whoever falls to 0 is dead",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 1,
+      "effect": "Smell, breath and footsteps: Advantage on Stealth",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "quiet feet",
+          "rule": {
+            "check_mode": {
+              "Stealth": "ADVANTAGE"
+            }
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "No smell, breath or footsteps: Advantage on Stealth for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 2,
+      "effect": "Invisible until you attack or use a technique",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "invisible",
+          "duration": "$time",
+          "condition_data": {
+            "rule": {
+              "on_act": {
+                "act": "technique",
+                "effects": [
+                  {
+                    "type": "after_technique",
+                    "effects": [
+                      {
+                        "type": "remove_condition",
+                        "applies_to": "target",
+                        "condition": "invisible"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "says": "Invisible for {time}, or until you attack or use a technique",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 3,
+      "effect": "You read as a mortal of CL 0 to everybody",
+      "dice": [],
+      "duration": 4800,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "You read as a mortal of CL 0 to everybody for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 4,
+      "effect": "Invisible whatever you do, 1 minute",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "condition",
+          "condition": "invisible",
+          "duration": "$time"
+        }
+      ],
+      "says": "Invisible whatever you do for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 5,
+      "effect": "No track, scrying or divination finds you",
+      "dice": [],
+      "duration": 432000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "No track, scrying or divination finds you for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Hides",
+      "step": 6,
+      "effect": "Everybody who knew one fact about you forgets it. You choose the fact",
+      "dice": [],
+      "duration": 52560000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "Everybody who knew one fact about you forgets it. You choose the fact",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 1,
+      "effect": "Darkvision 60 feet, Advantage on Perception",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_sense",
+          "sense": "darkvision",
+          "range_ft": 60,
+          "duration": "$time"
+        },
+        {
+          "type": "state",
+          "name": "sharp eyes",
+          "rule": {
+            "check_mode": {
+              "Perception": "ADVANTAGE"
+            }
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Darkvision 60 feet and Advantage on Perception for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 2,
+      "effect": "You see what is Invisible",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_sense",
+          "sense": "see_invisible",
+          "range_ft": 60,
+          "duration": "$time"
+        }
+      ],
+      "says": "You see what is Invisible for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 3,
+      "effect": "You read the CL, Paths, poisons and illnesses of whoever you look at",
+      "dice": [],
+      "duration": 4800,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "reading eyes",
+          "duration": "$time"
+        },
+        {
+          "type": "bearer_action",
+          "state": "reading eyes",
+          "name": "Read whoever you look at",
+          "economy": "no_action",
+          "target": "enemy",
+          "range_ft": 60,
+          "effects": [
+            {
+              "type": "read_creature"
+            }
+          ]
+        }
+      ],
+      "says": "You read the CL, Paths, poisons and illnesses of whoever you look at for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 4,
+      "effect": "Truesight 60 feet, 1 hour",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "gain_sense",
+          "sense": "truesight",
+          "range_ft": 60,
+          "duration": "$time"
+        }
+      ],
+      "says": "Truesight 60 feet for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 5,
+      "effect": "One hour a day you watch a person or place you name",
+      "dice": [],
+      "duration": 432000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "One hour a day you watch a person or place you name, for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Shows",
+      "step": 6,
+      "effect": "Once, a blow that would kill you misses. You had seen it",
+      "dice": [],
+      "duration": 52560000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "rider_damage_state",
+          "name": "You had seen it",
+          "once": true,
+          "duration": "until_removed",
+          "at_zero": [
+            {
+              "type": "blow_missed"
+            }
+          ]
+        }
+      ],
+      "says": "Once, a blow that would kill you misses. You had seen it",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 1,
+      "effect": "Speed +10 feet",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "speed",
+          "amount": 10,
+          "duration": "$time"
+        }
+      ],
+      "says": "Speed +10 feet for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 2,
+      "effect": "Speed +20 feet; you walk on walls and water",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "speed",
+          "amount": 20,
+          "duration": "$time"
+        },
+        {
+          "type": "state",
+          "name": "wall walker",
+          "rule": {
+            "climb_without_check": true,
+            "passive_traits": [
+              {
+                "kind": "walk_on_liquids"
+              }
+            ]
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Speed +20 feet, and you walk on walls and water, for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 3,
+      "effect": "Fly 60 feet, 10 minutes",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "general_flight",
+          "speed_ft": 60,
+          "duration": "$time"
+        }
+      ],
+      "says": "Fly 60 feet for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 4,
+      "effect": "Teleport 60 feet as a Bonus Action, 1 minute",
+      "dice": [],
+      "duration": 10,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "swallow's wings",
+          "duration": "$time",
+          "label": "Swallow's wings"
+        },
+        {
+          "type": "bearer_action",
+          "state": "swallow's wings",
+          "name": "Fly to another place",
+          "economy": "bonus_action",
+          "effects": [
+            {
+              "type": "teleport",
+              "applies_to": "self",
+              "distance_ft": 60
+            }
+          ]
+        }
+      ],
+      "says": "Teleport 60 feet as a Bonus Action for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 5,
+      "effect": "You and five others stand in a place where you have been",
+      "dice": [],
+      "duration": 432000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "You and five others stand in a place where you have been",
+      "points": 0
+    },
+    {
+      "virtue": "Carries",
+      "step": 6,
+      "effect": "The same, and the land of the dead counts as a place",
+      "dice": [],
+      "duration": 52560000,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "You and five others stand in a place where you have been, and the land of the dead counts as a place",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 1,
+      "effect": "50 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 2,
+      "effect": "150 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 3,
+      "effect": "400 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 4,
+      "effect": "1,000 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 5,
+      "effect": "3,000 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Feeds",
+      "step": 6,
+      "effect": "10,000 AP",
+      "dice": [],
+      "duration": 0,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "{ap} AP",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 1,
+      "effect": "Your attacks deal the damage of its Phase",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "turned edge",
+          "rule": {
+            "damage_becomes": "$phase"
+          },
+          "duration": "$time"
+        }
+      ],
+      "says": "Your attacks deal {kind} damage for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 2,
+      "effect": "You look and sound like somebody you have seen",
+      "dice": [],
+      "duration": 600,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "You look and sound like somebody you have seen for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 3,
+      "effect": "You are a beast of up to half your CL, with your own mind",
+      "dice": [],
+      "duration": 4800,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "choose_effects",
+          "name": "Which beast",
+          "count": 1,
+          "options": [
+            {
+              "label": "A bear",
+              "effects": [
+                {
+                  "type": "state",
+                  "name": "beast's body",
+                  "label": "A bear",
+                  "unarmed_die": {
+                    "count": 2,
+                    "sides": 6
+                  },
+                  "duration": "$time"
+                },
+                {
+                  "type": "size_change",
+                  "size": "Large",
+                  "duration": "$time"
+                },
+                {
+                  "type": "temp_hp",
+                  "points": 30,
+                  "duration": "$time"
+                }
+              ]
+            },
+            {
+              "label": "A wolf",
+              "effects": [
+                {
+                  "type": "state",
+                  "name": "beast's body",
+                  "label": "A wolf",
+                  "unarmed_die": {
+                    "count": 1,
+                    "sides": 10
+                  },
+                  "duration": "$time"
+                },
+                {
+                  "type": "speed",
+                  "amount": 20,
+                  "duration": "$time"
+                },
+                {
+                  "type": "state",
+                  "name": "beast's nose",
+                  "label": "Keen nose",
+                  "rule": {
+                    "check_mode": {
+                      "Perception": "ADVANTAGE"
+                    }
+                  },
+                  "duration": "$time"
+                }
+              ]
+            },
+            {
+              "label": "A hawk",
+              "effects": [
+                {
+                  "type": "state",
+                  "name": "beast's body",
+                  "label": "A hawk",
+                  "unarmed_die": {
+                    "count": 1,
+                    "sides": 8
+                  },
+                  "duration": "$time"
+                },
+                {
+                  "type": "general_flight",
+                  "speed_ft": 60,
+                  "duration": "$time"
+                },
+                {
+                  "type": "state",
+                  "name": "beast's nose",
+                  "label": "Keen nose",
+                  "rule": {
+                    "check_mode": {
+                      "Perception": "ADVANTAGE"
+                    }
+                  },
+                  "duration": "$time"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "says": "You are a beast of up to half your CL, with your own mind, for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 4,
+      "effect": "You can pay 3 HP for each CP, 10 minutes",
+      "dice": [],
+      "duration": 100,
+      "permanent": false,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [
+        {
+          "type": "state",
+          "name": "blood for qi",
+          "duration": "$time"
+        },
+        {
+          "type": "bearer_action",
+          "state": "blood for qi",
+          "name": "Pay with blood",
+          "economy": "no_action",
+          "effects": [
+            {
+              "type": "state",
+              "name": "pay in blood",
+              "rule": {
+                "cost_cut": {
+                  "aspect": "any",
+                  "amount": 99,
+                  "minimum": 0,
+                  "hp_each": 3,
+                  "once": true
+                }
+              },
+              "duration": "until_end_of_turn",
+              "applies_to": "self"
+            }
+          ]
+        }
+      ],
+      "says": "You can pay 3 HP for each CP for {time}",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 5,
+      "effect": "One talent becomes another of the same Aspect, for good",
+      "dice": [],
+      "duration": 0,
+      "permanent": true,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "One talent becomes another of the same Aspect, for good",
+      "points": 0
+    },
+    {
+      "virtue": "Turns",
+      "step": 6,
+      "effect": "Bury it. Ten acres turn into what the Lord was and yield one Very Rare Lot a year",
+      "dice": [],
+      "duration": 0,
+      "permanent": true,
+      "save": "Constitution",
+      "repeat": false,
+      "fight": [],
+      "says": "Bury it. Ten acres turn into what the Lord was and yield one Very Rare Lot a year",
+      "points": 0
+    }
+  ],
+  "roads": {
+    "Mends": {
+      "effect": "A pill. Somebody swallows it. Somebody else can put it into the mouth of a person at 0 HP.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "eat"
+    },
+    "Opens": {
+      "effect": "Smoke. Breaks in a 10-foot radius within 30 feet. Everybody inside gets it, with half the dice and points.",
+      "action": "action",
+      "range": 30,
+      "area": 10,
+      "targets": "all",
+      "factor": 0.5,
+      "fight": "smoke"
+    },
+    "Binds": {
+      "effect": "Two halves. Two people eat it and both get all of it. When one falls to 0 HP, it ends for both.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 2,
+      "factor": 1,
+      "fight": "eat"
+    },
+    "Wakes": {
+      "effect": "A sleeper. It waits for up to 24 hours and works by itself when the eater first falls to half HP.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "bloodied"
+    },
+    "Stills": {
+      "effect": "A slow pill. It begins an hour later and lasts twice as long.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": null
+    },
+    "Hardens": {
+      "effect": "A varnish. Bonus Action to put on a weapon. The next creature that it hits gets the pill.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "dealt_weapon_hit"
+    },
+    "Kills": {
+      "effect": "A bullet. Throw it at one creature within 90 feet.",
+      "action": "action",
+      "range": 90,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "throw"
+    },
+    "Hides": {
+      "effect": "In the soup. It has no taste. You set the delay as you cook: up to seven days per tier.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": null
+    },
+    "Shows": {
+      "effect": "A bell. For as long as it lasts, or 24 hours, you know where the eater is and how many HP they have.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "eat"
+    },
+    "Carries": {
+      "effect": "A swallow. Bonus Action: it flies to a willing creature within 120 feet and works at once.",
+      "action": "bonus_action",
+      "range": 120,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "eat"
+    },
+    "Feeds": {
+      "effect": "Broth. Feeds six, each as if the pill were one Grade lower. Common ones only warm you.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 6,
+      "factor": 1,
+      "fight": "eat"
+    },
+    "Turns": {
+      "effect": "A mirror. Nothing happens to the eater. Within 1 hour, the first creature that hits them in melee gets the pill.",
+      "action": "bonus_action",
+      "range": 30,
+      "area": 0,
+      "targets": 1,
+      "factor": 1,
+      "fight": "received_melee_hit"
+    }
+  },
+  "mistakes": {
+    "Mends": {
+      "hot": "Twice the Hit Points. For T days you have a stranger's fingerprints, scars and handwriting.",
+      "cold": "For T rounds you can't lose Hit Points and can't regain any.",
+      "fight": {
+        "hot": [
+          {
+            "type": "healing",
+            "pill": true
+          }
+        ],
+        "cold": [
+          {
+            "type": "state",
+            "name": "nothing in, nothing out",
+            "rule": {
+              "damage_immunities": [
+                "ALL"
+              ],
+              "healing_denied": true
+            },
+            "duration": "$rounds"
+          }
+        ]
+      },
+      "foe": [],
+      "told": {
+        "hot": "Your wounds close, and a stranger looks at you out of the water. You will have their scars and their handwriting for T days.",
+        "cold": "Everything in you stops where it is. For a few breaths nothing can hurt you, and nothing can heal you."
+      }
+    },
+    "Opens": {
+      "hot": "For T rounds your techniques cost nothing. Then every pool you have is empty.",
+      "cold": "For T hours you answer every question truthfully.",
+      "fight": {
+        "hot": [
+          {
+            "type": "state",
+            "name": "the open tap",
+            "rule": {
+              "free_techniques": true
+            },
+            "duration": "$rounds",
+            "on_expire": [
+              {
+                "type": "spend_resource",
+                "resource_id": "cp",
+                "down_to": 0,
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
+        "cold": []
+      },
+      "foe": [],
+      "told": {
+        "hot": "Your breath pours out of you as if somebody had forgotten to close a tap. It will not last, and then there will be none left.",
+        "cold": "Your tongue comes loose. For T hours you will tell the truth to anybody who asks."
+      }
+    },
+    "Binds": {
+      "hot": "For T minutes you and the next creature you touch can't be more than 10 feet apart.",
+      "cold": "For T hours you are Silenced, and nothing breaks your Concentration.",
+      "fight": {
+        "hot": [
+          {
+            "type": "tie",
+            "name": "Bound by a pill",
+            "who": "any",
+            "tether_ft": 10,
+            "both_ends": true,
+            "duration": "$minutes"
+          }
+        ],
+        "cold": [
+          {
+            "type": "condition",
+            "condition": "silenced",
+            "duration": "until_removed",
+            "condition_data": {
+              "rule": {
+                "unshaken_by": [
+                  "ALL"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "foe": [
+        "hot",
+        "cold"
+      ],
+      "told": {
+        "hot": "Something in your hand pulls. Whoever you touch next will stay as near as if you were roped together.",
+        "cold": "Your voice is gone, and everything in you is very still. It will be back in T hours."
+      }
+    },
+    "Wakes": {
+      "hot": "You do not sleep for T days and have +T on Initiative. Then you sleep for T days.",
+      "cold": "The nearest corpse within 30 feet sits up, answers T questions and lies down again.",
+      "fight": {
+        "hot": [
+          {
+            "type": "gain_initiative",
+            "formula": "$T"
+          }
+        ],
+        "cold": []
+      },
+      "foe": [],
+      "told": {
+        "hot": "You are awake, more than anybody should be. You will not sleep for T days, and then for T days you will do nothing else.",
+        "cold": "Somebody nearby who was dead sits up and looks at you. They will answer T questions."
+      }
+    },
+    "Stills": {
+      "hot": "For T hours you can't attack or harm anybody, and nobody can make you angry, sad or afraid.",
+      "cold": "You sleep and do not age: 1 day, 10 days, 100, 1,000, 10,000 or 100,000, by Grade.",
+      "fight": {
+        "hot": [
+          {
+            "type": "state",
+            "name": "at peace",
+            "rule": {
+              "no_attacks": "all",
+              "no_harm_to": "all",
+              "condition_immunities": [
+                "charmed",
+                "frightened"
+              ]
+            },
+            "duration": "until_removed"
+          }
+        ],
+        "cold": [
+          {
+            "type": "condition",
+            "condition": "unconscious",
+            "duration": "until_removed",
+            "condition_data": {
+              "rule": {
+                "ends_on_damage": true
+              }
+            }
+          }
+        ]
+      },
+      "foe": [
+        "hot",
+        "cold"
+      ],
+      "told": {
+        "hot": "You are at peace with everybody. For T hours nobody can make you angry, and you could not hurt a fly.",
+        "cold": "You lie down where you are. Seasons may pass over you, and you will be no older for it."
+      }
+    },
+    "Hardens": {
+      "hot": "+T AC and a Speed of 5 feet, for T minutes.",
+      "cold": "You are ice for T rounds: Immune to everything except Fire and Bludgeoning damage, and unable to act.",
+      "fight": {
+        "hot": [
+          {
+            "type": "ac_bonus",
+            "amount": "$T",
+            "duration": "$minutes"
+          },
+          {
+            "type": "speed",
+            "becomes": 5,
+            "duration": "$minutes"
+          }
+        ],
+        "cold": [
+          {
+            "type": "condition",
+            "condition": "incapacitated",
+            "duration": "$rounds"
+          },
+          {
+            "type": "speed",
+            "becomes": 0,
+            "duration": "$rounds"
+          },
+          {
+            "type": "immunity",
+            "damage_types": [
+              "piercing",
+              "slashing",
+              "acid",
+              "cold",
+              "force",
+              "lightning",
+              "necrotic",
+              "poison",
+              "psychic",
+              "radiant",
+              "thunder"
+            ],
+            "duration": "$rounds"
+          }
+        ]
+      },
+      "foe": [
+        "cold"
+      ],
+      "told": {
+        "hot": "Your skin turns to stone, and so do your knees. Nothing gets through to you, and you get nowhere.",
+        "cold": "The cold closes over you. You are ice, and can do nothing but wait until you thaw."
+      }
+    },
+    "Kills": {
+      "hot": "It goes off: the printed dice as Fire damage in a 10-foot radius, Dexterity save for half.",
+      "cold": "It kills the illness. One poison or disease of its Grade or lower ends, and you are at 1 HP.",
+      "fight": {
+        "hot": [
+          {
+            "type": "save",
+            "ability": "dex",
+            "dc": "technique_save_dc",
+            "on_fail": [
+              {
+                "type": "damage",
+                "pill": true,
+                "damage_types": [
+                  "fire"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage"
+              }
+            ]
+          },
+          {
+            "type": "extra_targets",
+            "who": "any",
+            "exclude_self": false,
+            "within_ft_of_first": 10,
+            "count": "any",
+            "choose": false,
+            "effects": [
+              {
+                "type": "save",
+                "ability": "dex",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "pill": true,
+                    "damage_types": [
+                      "fire"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "cold": [
+          {
+            "type": "end_effect",
+            "kinds": [
+              "poison",
+              "disease"
+            ],
+            "conditions": [
+              "poisoned"
+            ],
+            "select": "any",
+            "count": 1
+          },
+          {
+            "type": "in_place_of",
+            "actor": "target",
+            "effects": [
+              {
+                "type": "hp_cost",
+                "amount": 99999,
+                "leaves": 1,
+                "unreducible": true
+              }
+            ]
+          }
+        ]
+      },
+      "foe": [
+        "hot"
+      ],
+      "told": {
+        "hot": "It goes off in your stomach.",
+        "cold": "It kills the illness. It very nearly kills you as well."
+      }
+    },
+    "Hides": {
+      "hot": "You are Invisible for T minutes, and Blinded for as long.",
+      "cold": "For T days nobody can remember your name. Neither can you.",
+      "fight": {
+        "hot": [
+          {
+            "type": "condition",
+            "condition": "invisible",
+            "duration": "$minutes"
+          },
+          {
+            "type": "condition",
+            "condition": "blinded",
+            "duration": "$minutes"
+          }
+        ],
+        "cold": []
+      },
+      "foe": [
+        "hot"
+      ],
+      "told": {
+        "hot": "Nobody can see you now. You can't see anybody either.",
+        "cold": "For T days nobody will remember your name. Neither will you."
+      }
+    },
+    "Shows": {
+      "hot": "For T hours everybody within T miles knows where you are.",
+      "cold": "For 1 minute you see this place as it was T days ago.",
+      "fight": {
+        "hot": [
+          {
+            "type": "state",
+            "name": "seen by everybody",
+            "rule": {
+              "no_hide": true,
+              "suppress_hide": true
+            },
+            "duration": "until_removed"
+          }
+        ],
+        "cold": []
+      },
+      "foe": [
+        "hot"
+      ],
+      "told": {
+        "hot": "Something in you shines like a fire on a hill. For T hours everybody for miles around will know where you are.",
+        "cold": "For one minute you see this place as it was T days ago."
+      }
+    },
+    "Carries": {
+      "hot": "You rise 30 feet on each of your turns for T rounds. What happens then is known.",
+      "cold": "You trade places with the last person you touched, if they are within T miles.",
+      "fight": {
+        "hot": [
+          {
+            "type": "rise",
+            "feet": 30,
+            "times": "$T"
+          }
+        ],
+        "cold": [
+          {
+            "type": "swap_places",
+            "applies_to": "target"
+          }
+        ]
+      },
+      "foe": [
+        "hot"
+      ],
+      "told": {
+        "hot": "Your feet leave the ground, and they do not come back. You rise, and you go on rising.",
+        "cold": "You blink, and you stand where somebody else has just been standing. They stand where you were."
+      }
+    },
+    "Feeds": {
+      "hot": "For T minutes you are one size larger and your melee hits deal Td8 more. Then one level of Exhaustion.",
+      "cold": "For T days no pill you eat adds Impurity, and food does nothing for you.",
+      "fight": {
+        "hot": [
+          {
+            "type": "size_change",
+            "steps": 1,
+            "duration": "$minutes"
+          },
+          {
+            "type": "state",
+            "name": "a big meal",
+            "rule": {
+              "rolls": [
+                {
+                  "roll": "damage",
+                  "amount": "$Td8",
+                  "scope": {
+                    "melee": true
+                  }
+                }
+              ]
+            },
+            "duration": "$minutes",
+            "on_expire": [
+              {
+                "type": "exhaustion",
+                "amount": 1,
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
+        "cold": []
+      },
+      "foe": [],
+      "told": {
+        "hot": "Your sleeves tear. You are far too big and far too strong, and you will pay for it with an empty body.",
+        "cold": "Food tastes of nothing. For T days no pill can leave a stain in you, and no meal will do you any good."
+      }
+    },
+    "Turns": {
+      "hot": "You are a goose for T hours, or until you take damage.",
+      "cold": "You are one year younger, for good, and have forgotten the last year.",
+      "fight": {
+        "hot": [
+          {
+            "type": "state",
+            "name": "a goose",
+            "rule": {
+              "no_attacks": "all",
+              "no_actions": true,
+              "ends_on_damage": true
+            },
+            "duration": "until_removed",
+            "label": "A goose",
+            "repeat_save": {
+              "ability": "con",
+              "when": "end"
+            }
+          }
+        ],
+        "cold": []
+      },
+      "foe": [
+        "hot"
+      ],
+      "told": {
+        "hot": "You want to say something, and it comes out as a honk. You are a goose.",
+        "cold": "You are one year younger. Whatever you did in the last one, you will have to hear it from others."
+      }
+    }
+  },
+  "fires": {
+    "The Baker's Grudge": {
+      "step": 2,
+      "temper": 1,
+      "eats": "Feeds",
+      "place": "In the oven of a baker who was cheated.",
+      "refuses": "anybody who owes money.",
+      "furnace": "Common and Uncommon pills come with one dose more.",
+      "fight": "each ally within 5 feet of the target gains Temporary HP equal to your PB.",
+      "price": "you wake at four every morning.",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": false,
+          "within_ft_of_first": 5,
+          "count": "any",
+          "choose": false,
+          "effects": [
+            {
+              "type": "temp_hp",
+              "formula": "pb",
+              "applies_to": "target"
+            }
+          ]
+        }
+      ]
+    },
+    "The Marsh Candle": {
+      "step": 2,
+      "temper": -1,
+      "eats": "Hides",
+      "place": "Over a bog with somebody in it.",
+      "refuses": "anybody who came with company.",
+      "furnace": "checks to notice your poisons have Disadvantage.",
+      "fight": "the target sees you where you are not: Disadvantage on its next attack against you.",
+      "price": "Disadvantage on every check to find your way.",
+      "effects": [
+        {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {"kind": "attack", "next": true},
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+      ]
+    },
+    "Fever Without a Patient": {
+      "step": 2,
+      "temper": 2,
+      "eats": "Opens",
+      "place": "Above a plague pit, looking for work.",
+      "refuses": "anybody immune to disease.",
+      "furnace": "your cures need not match the illness's Phase.",
+      "fight": "the target's Temper moves one more step toward hot.",
+      "price": "Disadvantage on saves against heat, and nobody shares a blanket with you.",
+      "bite": {
+        "temper": 1
+      }
+    },
+    "The Smith's Widow": {
+      "step": 3,
+      "temper": 2,
+      "eats": "Binds",
+      "place": "In a forge nobody dares to rent.",
+      "refuses": "anybody who carries a weapon.",
+      "furnace": "varnishes work on three hits.",
+      "fight": "the target's hits with a metal weapon deal half damage.",
+      "price": "you can't wear metal armor. She likes to see who she is talking to.",
+      "effects": [
+        {
+          "type": "state",
+          "name": "a widow's glance",
+          "rule": {
+            "weapon_damage_halved": true
+          },
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "label": "A widow's glance"
+        }
+      ]
+    },
+    "Snow That Burns": {
+      "step": 3,
+      "temper": -2,
+      "eats": "Stills",
+      "place": "On a pass where a caravan stopped.",
+      "refuses": "anybody who lit a fire on the way up.",
+      "furnace": "it is the only Cold fire a young alchemist is likely to meet.",
+      "fight": "the target's Speed is 10 feet lower.",
+      "price": "nothing you eat is ever warm.",
+      "effects": [
+        {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "type": "speed",
+          "amount": -10
+        }
+      ]
+    },
+    "The Choir": {
+      "step": 3,
+      "temper": 1,
+      "eats": "Wakes",
+      "place": "Nine small flames in a temple without a roof.",
+      "refuses": "anybody who has spoken since the last dawn.",
+      "furnace": "it hums. You know whether the check under the cup succeeded, though not how well.",
+      "fight": "two other creatures within 10 feet of the target take half the Bite.",
+      "price": "it sings in your sleep. Nobody can Hide where you rest.",
+      "bite": {
+        "share": 10
+      }
+    },
+    "The Gambler's Match": {
+      "step": 3,
+      "temper": 2,
+      "eats": "Turns",
+      "place": "In the hand of a dead man who was winning.",
+      "refuses": "anybody who will not bet: a coin flip for everything in your purse.",
+      "furnace": "once per pill, make the Last Roll again. The second counts.",
+      "fight": "roll a d6 with the Bite. On a 6 it is doubled, on a 1 you take it.",
+      "price": "on the first of each month it bets a tenth of your money on a coin.",
+      "bite": {
+        "die": 6
+      }
+    },
+    "The Drowned Sun": {
+      "step": 4,
+      "temper": -1,
+      "eats": "Carries",
+      "place": "At the bottom of a trench.",
+      "refuses": "anybody who reached it breathing air by any art.",
+      "furnace": "works under water, and the lid can't boil over: a Last Roll for one line never cracks the furnace.",
+      "fight": "the target is Silenced.",
+      "price": "a cup of sea water every morning.",
+      "effects": [
+        {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "type": "condition",
+          "condition": "silenced"
+        }
+      ]
+    },
+    "The Judge's Lamp": {
+      "step": 4,
+      "temper": 0,
+      "eats": "Shows",
+      "place": "In the courtroom where an innocent was sentenced.",
+      "refuses": "anybody who has lied since the last dawn.",
+      "furnace": "a d20 of 4 or lower under the cup counts as a 5.",
+      "fight": "the target is no longer Hidden or Invisible and can't become so.",
+      "price": "each lie you tell costs you 1 CP.",
+      "effects": [
+        {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "type": "end_effect",
+          "conditions": [
+            "hidden",
+            "invisible"
+          ],
+          "count": "all",
+          "select": "any"
+        },
+        {
+          "type": "state",
+          "name": "in the judge's lamp",
+          "rule": {
+            "no_invisible": true,
+            "hiding_denied": ["visual_concealment", "sound_reliance"]
+          },
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+      ]
+    },
+    "The Furnace-Eater": {
+      "step": 4,
+      "temper": 2,
+      "eats": "Kills",
+      "place": "In the ruin of the ninth house it burned down.",
+      "refuses": "anybody whose furnace has no Scar.",
+      "furnace": "two more lines, and one Crack with every pill.",
+      "fight": "the Bite ignores Resistance and deals double damage to objects.",
+      "price": "see above.",
+      "bite": {
+        "ignore_resistance": true
+      }
+    },
+    "Grandmother's Coal": {
+      "step": 4,
+      "temper": 1,
+      "eats": "Mends",
+      "place": "In a kitchen, for thirty generations.",
+      "refuses": "everybody to whom it was not given. Taking care of the house for a year has worked.",
+      "furnace": "+2 on the Alchemy Check with low fire.",
+      "fight": "once per Long Rest, an ally within 30 feet who would drop to 0 HP has 1 instead.",
+      "price": "name an heir. If you die without one, it goes out for good.",
+      "ability": {
+        "name": "Grandmother's Coal",
+        "activation": {
+          "economy": "no_action",
+          "trigger": "An ally within 30 feet would drop to 0 Hit Points",
+          "requirement": null,
+          "trigger_reading": [
+            {
+              "kind": "ally_drop_to_zero",
+              "range_ft": 30
+            }
+          ]
+        },
+        "free": true,
+        "cost": [],
+        "use_limit": "once_per_long_rest",
+        "range": {
+          "kind": "feet",
+          "feet": 30
+        },
+        "duration": {
+          "kind": "instant",
+          "amount": null,
+          "concentration": false
+        },
+        "effects": [
+          {
+            "type": "hold_at_1hp",
+            "applies_to": "target",
+            "keep": 1
+          }
+        ]
+      }
+    },
+    "The Lamp Among the Corpses": {
+      "step": 4,
+      "temper": -1,
+      "eats": "Stills",
+      "place": "On a battlefield that nobody cleared.",
+      "refuses": "anybody who is afraid of it: a Wisdom save, DC 22.",
+      "furnace": "the ashes of a person can sit in any seat, with the Phase, Temper and Virtue that you like, and a Grade by their Realm.",
+      "fight": "you regain half the Bite as HP.",
+      "price": "each such pill gives its eater 1 Impurity and you a Heart Demon. It will mention the ashes first. It always does.",
+      "bite": {
+        "heal": true
+      }
+    },
+    "What the Lightning Left": {
+      "step": 5,
+      "temper": 2,
+      "eats": "Opens",
+      "place": "On somebody's last footprints.",
+      "refuses": "anybody who has never been struck by a tribulation.",
+      "furnace": "it eats the first bolt of every pill tribulation.",
+      "fight": "the target can't take Reactions.",
+      "price": "in every other tribulation near you, the first bolt is yours.",
+      "effects": [
+        {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "type": "reaction_denied"
+        }
+      ]
+    },
+    "The White Quiet": {
+      "step": 5,
+      "temper": -2,
+      "eats": "Mends",
+      "place": "In the middle of a ten-thousand-year-old battlefield, where there was nobody left to burn.",
+      "refuses": "anybody who has killed a person within a year.",
+      "furnace": "a Lord that Kills counts as one that Mends.",
+      "fight": "the target's techniques cost 2 CP more.",
+      "price": "your Alchemy can't kill. Whoever it would kill is at 1 HP and Unconscious.",
+      "effects": [
+        {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "costly_techniques",
+          "condition_data": {
+            "rule": {
+              "technique_cost": 2
+            }
+          },
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+      ],
+      "spares": true
+    },
+    "The Ember From Before": {
+      "step": 6,
+      "temper": 0,
+      "eats": "Feeds",
+      "place": "Older than daylight.",
+      "refuses": "anybody who came looking for it. You meet it by rolling a 20 on the die, from CL 21 on, while you ask after another fire.",
+      "furnace": "every pill takes a tenth of its time.",
+      "fight": "the target loses its Bonus Action on its next turn.",
+      "price": "one year of your life for each pill.",
+      "effects": [
+        {
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN",
+          "type": "condition",
+          "condition": "no_bonus_actions"
+        }
+      ]
+    },
+    "Your Own": {
+      "step": 6,
+      "temper": 0,
+      "eats": "whatever you like",
+      "place": "Nobody finds it. On the day your furnace bursts, if you are CL 21 or higher and have no fire left, it is standing in the wreckage, looking at you. It refuses nobody. Choose its Furnace line and its Fight line from any fires you have ever held.",
+      "refuses": "nobody",
+      "price": "You lost the others first.",
+      "furnace": "Choose a former fire.",
+      "fight": "Choose a former fire."
+    }
+  },
+  "recipes": {
+    "The Ditch Nurse's Plug": {
+      "step": 1,
+      "seats": [
+        {
+          "name": "cart-track plantain",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "willow bark",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Stills"
+        },
+        {
+          "name": "ginger",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Opens"
+        },
+        {
+          "name": "cobweb",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Bonus Action. Ends Bleeding. Somebody at 0 HP is stable and has 1.",
+      "result": {
+        "ends": [
+          "bleeding"
+        ],
+        "at_zero_hp": 1,
+        "stable": true
+      },
+      "fight": [
+        {
+          "type": "end_effect",
+          "conditions": [
+            "bleeding"
+          ],
+          "select": "any",
+          "count": "all"
+        },
+        {
+          "type": "if_target_state",
+          "states": [
+            "not can pay 0"
+          ],
+          "effects": [
+            {
+              "type": "healing",
+              "flat": 1
+            }
+          ]
+        }
+      ],
+      "told": "The bleeding stops. It is not pretty, and it holds."
+    },
+    "Monday": {
+      "step": 1,
+      "seats": [
+        {
+          "name": "black radish",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "roof-tile dust",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "pepper",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "mint",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Nothing you drank last night happened to your head. For 12 hours the sleep you missed gives you no Exhaustion.",
+      "result": {
+        "ignore_missed_sleep_hours": 12,
+        "ends": [
+          "hangover"
+        ]
+      },
+      "told": "Nothing that you drank last night happened to your head, and the sleep that you missed can wait."
+    },
+    "The Goat Follows You": {
+      "step": 1,
+      "seats": [
+        {
+          "name": "salt lick",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "dried clover",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "cellar moss",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Stills"
+        },
+        {
+          "name": "scrapings of a goat bell",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 8 hours no beast of CL 4 or lower attacks you unless you hurt it. One of them comes home with you and stays.",
+      "result": {
+        "beast_ceiling": 4,
+        "hours": 8,
+        "followers": 1
+      },
+      "told": "The small beasts of this place have decided to like you. One of them comes home with you and stays."
+    },
+    "Schoolmaster's Revenge": {
+      "step": 1,
+      "seats": [
+        {
+          "name": "goose-quill ash",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Shows"
+        },
+        {
+          "name": "pine soot",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Binds"
+        },
+        {
+          "name": "lamp-room dew",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "slate",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Whatever you read in the next 10 minutes, you know by heart for a year. You lose the last song you learned.",
+      "result": {
+        "read_minutes": 10,
+        "memory_days": 365,
+        "forget": "last song"
+      }
+    },
+    "Cheap Ghost": {
+      "step": 1,
+      "seats": [
+        {
+          "name": "candle end from a wake",
+          "phase": "Fire",
+          "temper": -1,
+          "virtue": "Hides"
+        },
+        {
+          "name": "coffin shavings",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Stills"
+        },
+        {
+          "name": "chilli",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "grave dust",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 1 hour mindless Undead take you for one of their own. Others of CL 4 or lower do too, and make conversation.",
+      "result": {
+        "undead_ceiling": 4,
+        "mindless": true,
+        "hours": 1
+      },
+      "told": "You have no smell now and no warmth. The mindless dead take you for one of their own, and some of the others make conversation."
+    },
+    "Snore for the Neighbours": {
+      "step": 2,
+      "seats": [
+        {
+          "name": "shed snakeskin",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Turns"
+        },
+        {
+          "name": "rain from a slate roof",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Carries"
+        },
+        {
+          "name": "roasted malt",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "poppy husk",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Stills"
+        }
+      ],
+      "effect": "Spit it into a bed. For 8 hours you lie there, warm, breathing and snoring. Whoever shakes you is holding a blanket.",
+      "result": {
+        "decoy_hours": 8,
+        "ends_on": "shaken"
+      }
+    },
+    "The Mule's Opinion": {
+      "step": 2,
+      "seats": [
+        {
+          "name": "mule hair",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Carries"
+        },
+        {
+          "name": "hearth ash",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "barley water",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "rope fibre",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 24 hours you carry four times as much, Exhaustion does not slow you, and you can't be Charmed or talked into anything. Then you sleep for 12 hours.",
+      "result": {
+        "carry_factor": 4,
+        "hours": 24,
+        "immune": [
+          "charmed",
+          "exhaustion speed"
+        ],
+        "sleep_hours": 12
+      },
+      "fight": [
+        {
+          "type": "state",
+          "name": "a mule's opinion",
+          "rule": {
+            "condition_immunities": [
+              "charmed"
+            ]
+          },
+          "duration": {
+            "kind": "rounds",
+            "amount": 14400
+          },
+          "label": "A mule's opinion"
+        }
+      ],
+      "told": "You could carry a house, and nobody will talk you into anything today. Tomorrow you will sleep until noon."
+    },
+    "The Honest Poisoner": {
+      "step": 2,
+      "seats": [
+        {
+          "name": "milk thistle",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Turns"
+        },
+        {
+          "name": "duckweed",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Shows"
+        },
+        {
+          "name": "viper gall",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Kills"
+        },
+        {
+          "name": "mirror silver",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 24 hours, the first poison you swallow does nothing to you. Whoever made it is Poisoned for 1 hour, wherever they are, and knows why.",
+      "result": {
+        "reflect_poison": 1,
+        "hours": 24,
+        "maker_poisoned_hours": 1
+      },
+      "told": "The next poison that somebody gives you will do nothing to you. Whoever made it will feel it, wherever they are, and know why."
+    },
+    "Old Soldier's Knee": {
+      "step": 2,
+      "seats": [
+        {
+          "name": "knee of an old hound",
+          "phase": "Earth",
+          "temper": 1,
+          "virtue": "Shows"
+        },
+        {
+          "name": "campfire cinders",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "frost from a helmet",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "bowstring",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 24 hours you can't be surprised, and you know tomorrow's weather. Your Speed is 5 feet lower. It aches before it happens.",
+      "result": {
+        "surprise": false,
+        "speed": -5,
+        "hours": 24,
+        "forecast_days": 1
+      },
+      "fight": [
+        {
+          "type": "state",
+          "name": "an old soldier's knee",
+          "rule": {
+            "condition_immunities": [
+              "surprised"
+            ]
+          },
+          "duration": {
+            "kind": "rounds",
+            "amount": 14400
+          },
+          "label": "An old soldier's knee"
+        },
+        {
+          "type": "speed",
+          "amount": -5,
+          "duration": {
+            "kind": "rounds",
+            "amount": 14400
+          }
+        }
+      ],
+      "told": "Your knee aches. It will rain tomorrow, and nobody will surprise you today."
+    },
+    "The Magistrate's Laxative": {
+      "step": 2,
+      "seats": [
+        {
+          "name": "rhubarb root",
+          "phase": "Earth",
+          "temper": -2,
+          "virtue": "Opens"
+        },
+        {
+          "name": "kiln lime",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Opens"
+        },
+        {
+          "name": "rice paste",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Binds"
+        },
+        {
+          "name": "steamed bean",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Hides"
+        }
+      ],
+      "effect": "In the soup. Within ten minutes the eater leaves the room and does not come back for an hour. Constitution save from CL 10 on. It has decided more trials than evidence has.",
+      "result": {
+        "save": "CON",
+        "from_cl": 10,
+        "delay_minutes": 10,
+        "absent_hours": 1
+      },
+      "told": "Within ten minutes they leave the room, and they will not be back for an hour."
+    },
+    "Barber's Mercy": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "poppy milk from a hundred-year field",
+          "phase": "Wood",
+          "temper": -2,
+          "virtue": "Stills"
+        },
+        {
+          "name": "ice from a well",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "sun-dried centipede",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "razor rust",
+          "phase": "Metal",
+          "temper": 1,
+          "virtue": "Wakes"
+        }
+      ],
+      "effect": "It waits for 24 hours and works by itself when you fall to half HP. Until the end of your third turn after that, you take no damage. Then you take all of it at once, and nothing makes it less.",
+      "result": {
+        "wait_hours": 24,
+        "trigger": "half hp",
+        "defer_damage_turns": 3
+      },
+      "fight": [
+        {
+          "type": "rider_damage_state",
+          "name": "Barber's Mercy",
+          "once": true,
+          "duration": {
+            "kind": "rounds",
+            "amount": 14400
+          },
+          "bloodied": [
+            {
+              "type": "defer_all",
+              "turns": 3
+            }
+          ]
+        }
+      ],
+      "told": "It lies down in you and waits. On the day when you are half dead, it will let you go on for a little while, and then you will pay for all of it at once."
+    },
+    "Three Days a Genius": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "walnut from a struck tree",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "ink of a blind squid",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Shows"
+        },
+        {
+          "name": "unwritten paper, pulped",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "ash of a comet year",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Your Intelligence is 4 higher for 3 days, up to 30. Then it is 4 lower for 30 days. Write things down.",
+      "result": {
+        "intelligence": 4,
+        "cap": 30,
+        "days": 3,
+        "after": -4,
+        "after_days": 30
+      },
+      "told": "For three days everything is easy to understand. After that you will be a fool for a month. Write things down."
+    },
+    "A Seat at the Wrong Table": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "swallow's nest from a palace",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Hides"
+        },
+        {
+          "name": "soot of a hundred-year hearth",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Binds"
+        },
+        {
+          "name": "water from the eaves",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Hides"
+        },
+        {
+          "name": "a splinter of the doorstep",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 1 hour everybody under this roof is sure that you belong here. Anybody of CL 10 or higher has a Wisdom save, once. Afterwards nobody can describe you.",
+      "result": {
+        "save": "WIS",
+        "from_cl": 10,
+        "hours": 1,
+        "forget": "description"
+      },
+      "told": "Everybody under this roof is sure that you belong here. Only somebody strong might wonder. Afterwards nobody will be able to describe you."
+    },
+    "The Salt Coffin": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "salt from a dead caravan",
+          "phase": "Earth",
+          "temper": 2,
+          "virtue": "Kills"
+        },
+        {
+          "name": "glassmaker's sand",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "spring nobody has drunk from",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Opens"
+        },
+        {
+          "name": "moon-white lichen",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Hides"
+        }
+      ],
+      "effect": "In the soup. At each of the next four dawns the victim makes a Constitution save or loses a quarter of their maximum HP until cured. Two successes end it. It looks like thirst. Physicians prescribe water, which does not help.",
+      "result": {
+        "save": "CON",
+        "dawns": 4,
+        "successes": 2,
+        "max_hp_fraction_lost": 0.25
+      },
+      "told": "It is in the soup. They will wake up thirsty for the next four mornings, and the water will not help."
+    },
+    "Soup of the Ninth Night": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "a hen that outlived her farmer",
+          "phase": "Earth",
+          "temper": 1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "chestnut coals",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "lotus root",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Stills"
+        },
+        {
+          "name": "the first rice of a year",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Feeds"
+        }
+      ],
+      "effect": "Up to eight people who eat together for an hour have finished a Long Rest. Once a month for each of them.",
+      "result": {
+        "targets": 8,
+        "hours": 1,
+        "rest": "long",
+        "cooldown_days": 30
+      },
+      "told": "You eat together for an hour, and everybody at the table has slept the whole night."
+    },
+    "The Runt's Turn": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "marrow of a beast of CL 10",
+          "phase": "Earth",
+          "temper": 1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "blood from a winning rooster",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "milk drunk on a summit",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "the tooth a chick breaks its egg with",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For a tamed beast. It is one CL higher for good, at most two below yours. Once in its life. The others will be told about it.",
+      "result": {
+        "beast_cl": 1,
+        "below_owner": 2,
+        "once": true
+      },
+      "lasting": true,
+      "told": "It stands up, and it is not the runt any more. The others will be told about it."
+    },
+    "Crow Tax": {
+      "step": 3,
+      "seats": [
+        {
+          "name": "crop of a battlefield crow",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "horseshoe nails",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Binds"
+        },
+        {
+          "name": "mustard",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Opens"
+        },
+        {
+          "name": "a thread from a fallen banner",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 1 hour, whenever a creature dies within 30 feet of you, you regain 2d8 HP and one crow arrives. They know you from then on.",
+      "result": {
+        "hours": 1,
+        "radius": 30,
+        "on_death_heal": [
+          2,
+          8
+        ],
+        "crows": 1
+      },
+      "fight": [
+        {
+          "type": "state",
+          "name": "crow tax",
+          "duration": {
+            "kind": "rounds",
+            "amount": 600
+          }
+        }
+      ],
+      "listens": [
+        {
+          "event": "any_drop_to_zero",
+          "effects": [
+            {
+              "type": "extra_targets",
+              "who": "any",
+              "count": "any",
+              "choose": false,
+              "sight": false,
+              "within_ft_of_first": 30,
+              "exclude_self": false,
+              "requires_state": "crow tax",
+              "effects": [
+                {
+                  "type": "healing",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "told": "For an hour, whenever something dies near you, you mend a little and one crow arrives. They know you from then on."
+    },
+    "The Glass General": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "thousand-year obsidian",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "thunder-split pine",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Kills"
+        },
+        {
+          "name": "the heart of a glacier",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Stills"
+        },
+        {
+          "name": "an officer's whistle",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Bonus Action. For 1 minute all damage you deal is doubled, and so is all damage you take.",
+      "result": {
+        "rounds": 10,
+        "dealt": 2,
+        "taken": 2
+      },
+      "fight": [
+        {
+          "type": "state",
+          "name": "glass general",
+          "rule": {
+            "deals_double": true
+          },
+          "duration": {
+            "kind": "rounds",
+            "amount": 10
+          }
+        },
+        {
+          "type": "vulnerability",
+          "damage_types": [
+            "bludgeoning",
+            "piercing",
+            "slashing",
+            "acid",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "poison",
+            "psychic",
+            "radiant",
+            "thunder"
+          ],
+          "duration": {
+            "kind": "rounds",
+            "amount": 10
+          }
+        }
+      ],
+      "told": "Everything breaks when you touch it. So will you."
+    },
+    "The Obedient Stomach": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "gullet of a python that ate a bell",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "quicksilver from a tomb river",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Carries"
+        },
+        {
+          "name": "salt from a burning mountain",
+          "phase": "Earth",
+          "temper": 2,
+          "virtue": "Binds"
+        },
+        {
+          "name": "a thousand-year date stone",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "For 30 days you can swallow one object no larger than a chest, and bring it up again as an Action. No search finds it. Do not cough at customs.",
+      "result": {
+        "days": 30,
+        "capacity": 1,
+        "size": "chest"
+      },
+      "told": "For a month you can swallow one thing no larger than a chest and bring it up again when you need it. Do not cough at customs."
+    },
+    "A Name for the Fever": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "thousand-year wormwood",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "reed from a healing spring",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Shows"
+        },
+        {
+          "name": "a brick from a burned hospital",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Kills"
+        },
+        {
+          "name": "a cone of temple incense",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Opens"
+        }
+      ],
+      "effect": "Burn it in a square. Up to a thousand people within a mile lose one disease, if you have read all three of its facts in at least one of them. What a cure costs you, you pay once, for 30 days.",
+      "result": {
+        "radius_miles": 1,
+        "targets": 1000,
+        "ends": [
+          "disease"
+        ],
+        "exhaustion_days": 30
+      },
+      "told": "It burns in the square, and the smoke goes from door to door. Behind a thousand of them the fever breaks. It costs you what a cure costs, once."
+    },
+    "The Patient Assassin": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "king of a centipede nest",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Kills"
+        },
+        {
+          "name": "thousand-year aconite",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Kills"
+        },
+        {
+          "name": "moonstone",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Stills"
+        },
+        {
+          "name": "skull of a house mouse",
+          "phase": "Earth",
+          "temper": -1,
+          "virtue": "Hides"
+        }
+      ],
+      "effect": "This one is awake whatever its lines. Tell it a name. It walks up to 30 miles, by night, and climbs into a cup: 11d8 Fire damage, Constitution save for half. If the victim notices it first, with a passive Perception as high as your Save DC, it is caught, and it is a terrible liar.",
+      "result": {
+        "walk_miles": 30,
+        "damage": [
+          11,
+          8
+        ],
+        "kind": "Fire",
+        "save": "CON",
+        "half": true
+      },
+      "told": "It is a terrible thing to have eaten, and it had been looking forward to somebody else."
+    },
+    "Twelve Good Years": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "peachwood of a thousand years",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "midsummer dew",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "bell bronze",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Stills"
+        },
+        {
+          "name": "sand from a stopped hourglass",
+          "phase": "Earth",
+          "temper": 1,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "You are twelve years older by evening. Add your PB to your next three Breakthrough checks.",
+      "result": {
+        "age": 12,
+        "pb_checks": 3
+      },
+      "told": "You are twelve years older by evening, and you know what you will do with what you have learned in them."
+    },
+    "Nobody's Heir": {
+      "step": 4,
+      "seats": [
+        {
+          "name": "ash of a family register",
+          "phase": "Fire",
+          "temper": 0,
+          "virtue": "Turns"
+        },
+        {
+          "name": "yew from a family grave",
+          "phase": "Wood",
+          "temper": -1,
+          "virtue": "Binds"
+        },
+        {
+          "name": "a stepmother's ring",
+          "phase": "Metal",
+          "temper": 1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "a milk tooth",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Every curse, oath and debt that came to you by blood ends. Nothing finds you through your blood again. Your relatives are polite to you, as to any stranger.",
+      "result": {
+        "ends": [
+          "inherited curse",
+          "inherited oath",
+          "inherited debt"
+        ],
+        "blood_trace": false
+      },
+      "lasting": true
+    },
+    "The Undertaker's Refund": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "a coffin nail that held a saint",
+          "phase": "Metal",
+          "temper": -2,
+          "virtue": "Mends"
+        },
+        {
+          "name": "dust from the quarry of the gods' statues",
+          "phase": "Earth",
+          "temper": 0,
+          "virtue": "Binds"
+        },
+        {
+          "name": "a quill of a burning bird",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "silk spun in a grave",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Wakes"
+        }
+      ],
+      "effect": "If you die within a year and are buried whole, you wake at the next dawn with 1 HP and everything they buried with you. Once in a life. Tell one person, and choose them well. You will need a shovel.",
+      "result": {
+        "days": 365,
+        "trigger": "buried whole",
+        "dawn_hp": 1,
+        "once": true
+      },
+      "told": "Nothing happens, and nothing should, until you die. Tell one person, and choose them well. You will need a shovel."
+    },
+    "The City Sleeps": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "ambergris of a dreaming whale",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Stills"
+        },
+        {
+          "name": "silver mined in an eclipse",
+          "phase": "Metal",
+          "temper": 0,
+          "virtue": "Hides"
+        },
+        {
+          "name": "a desert noon, bottled",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Shows"
+        },
+        {
+          "name": "smoke of ten thousand lamps",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Opens"
+        }
+      ],
+      "effect": "Broken on a tower. Everybody within a mile of CL 9 or lower sleeps until dawn. From CL 10 to 19, a Constitution save. From CL 20, a yawn. Fires left burning are not included.",
+      "result": {
+        "radius_miles": 1,
+        "save": "CON",
+        "from_cl": 10,
+        "immune_cl": 20,
+        "asleep_until": "dawn"
+      },
+      "told": "It breaks on the tower, and the lamps in the streets have nobody to look after them any more. Only the strong are still awake. Fires left burning are not included."
+    },
+    "The Tree of One Fruit": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "heart of a ten-thousand-year ginseng",
+          "phase": "Earth",
+          "temper": 1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "soil from a crater's lip",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "silt from under a glacier",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "the last leaf of a good year",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Carries"
+        }
+      ],
+      "effect": "Bury it and wait nine years. The tree bears one fruit each autumn: a Rare pill that Mends, with six lines. It does so for as long as somebody of your family lives beside it.",
+      "result": {
+        "years": 9,
+        "fruit_per_autumn": 1,
+        "step": 3,
+        "virtue": "Mends",
+        "lines": 6
+      },
+      "told": "You bury it and press the earth down with your hands. Come back in nine years."
+    },
+    "The Long Stair Down": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "ashes of a manual, burned by its author",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Turns"
+        },
+        {
+          "name": "the root under a hanging tree",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "ice from a lake that kept its dead",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Binds"
+        },
+        {
+          "name": "a tear of an expelled disciple",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Hides"
+        }
+      ],
+      "effect": "In the soup. Constitution save. On a failure every CP pool of the victim is halved for a year, the AP toward its next level is gone, and it can't break through until the year is over. Its students are usually the last to notice and the first to leave.",
+      "result": {
+        "days": 365,
+        "save": "CON",
+        "cp_factor": 0.5,
+        "progress_ap": 0,
+        "breakthrough": false
+      },
+      "told": "It is in the soup. Every door that they have opened in themselves will close, one after another. Their students will be the last to notice and the first to leave."
+    },
+    "Mercy for a Dragon": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "amber from the heart of a world tree",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Mends"
+        },
+        {
+          "name": "water from a standing cloud",
+          "phase": "Water",
+          "temper": -1,
+          "virtue": "Carries"
+        },
+        {
+          "name": "iron that fell",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "a scale the patient shed",
+          "phase": "Fire",
+          "temper": 1,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "The size of a cartwheel. Given to a beast of CL 21 or higher, it heals everything that a divinity did not do. The beast owes you one thing, and knows it, and does not like it.",
+      "result": {
+        "beast_min_cl": 21,
+        "cure": "non-divine",
+        "favours": 1
+      },
+      "told": "It swallows the thing in one piece, and every wound on it closes. It owes you one thing now, and knows it, and does not like it."
+    },
+    "Child of the Furnace": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "a ten-thousand-year root in the shape of a child",
+          "phase": "Wood",
+          "temper": 0,
+          "virtue": "Wakes"
+        },
+        {
+          "name": "water from a spring where a goddess was born",
+          "phase": "Water",
+          "temper": 1,
+          "virtue": "Feeds"
+        },
+        {
+          "name": "the quiet after a bell",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Stills"
+        },
+        {
+          "name": "a first laugh, kept in a jar",
+          "phase": "Fire",
+          "temper": 0,
+          "virtue": "Mends"
+        }
+      ],
+      "effect": "Leave it uneaten for 49 days, and it gets up and asks what it is called. It is a person, with half your CL, the Way of Alchemy, and one more CL whenever you gain one. It knows what it was made for. Or eat it: 3,000 AP, and a Heart Demon that nothing on this or any shelf takes away.",
+      "result": {
+        "ap": 3000,
+        "heart_demon": true,
+        "birth_days": 49,
+        "child_cl_factor": 0.5
+      },
+      "lasting": true,
+      "told": "You eat it. It knew what it was made for. You will know it too, for as long as you live."
+    },
+    "Heaven's Second Opinion": {
+      "step": 5,
+      "seats": [
+        {
+          "name": "a pearl struck by a tribulation",
+          "phase": "Water",
+          "temper": -2,
+          "virtue": "Turns"
+        },
+        {
+          "name": "silver from a storm cloud",
+          "phase": "Metal",
+          "temper": -1,
+          "virtue": "Opens"
+        },
+        {
+          "name": "a sunstone",
+          "phase": "Fire",
+          "temper": 2,
+          "virtue": "Hardens"
+        },
+        {
+          "name": "splinter of a gate that held",
+          "phase": "Wood",
+          "temper": 1,
+          "virtue": "Wakes"
+        }
+      ],
+      "effect": "If you fail your next Realm breakthrough, you roll again and keep the better result. It is the one reroll that the attempt allows. If that fails too, you lose no AP. Heaven remembers that you asked.",
+      "result": {
+        "breakthrough_reroll": 1,
+        "keep": "better",
+        "ap_loss": 0
+      },
+      "told": "When you next stand before a new Realm and fail, you will be heard a second time. Heaven will remember that you asked."
+    },
+    "Ability Formula": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "chosen": "heaven_defying",
+        "limit": 365
+      },
+      "effect": "One ability score of yours is 2 higher for good, up to what your Realm allows. Once in a life.",
+      "result": {
+        "ability": 2,
+        "once": true
+      },
+      "lasting": true,
+      "told": "Something in you is better than it was, and it will stay so."
+    },
+    "Heavenly Purification Formula": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "chosen": "heaven_defying",
+        "limit": 365
+      },
+      "effect": "One great curse, poison, wound of the spirit or stain of alchemy leaves you, or all your Impurity.",
+      "result": {
+        "ends": [
+          "major curse",
+          "severe poison",
+          "spiritual injury",
+          "alchemical corruption",
+          "impurity"
+        ]
+      },
+      "lasting": true,
+      "told": "Whatever it was that had settled in you lets go and leaves."
+    },
+    "Heavenly Resistance Formula": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "chosen": "heaven_defying",
+        "limit": 365
+      },
+      "effect": "Once per Long Rest, a save that you failed succeeds after all. Once in a life.",
+      "result": {
+        "legendary_resistance": 1,
+        "once": true
+      },
+      "lasting": true,
+      "told": "Once between two nights' rest, what should have broken you will not."
+    },
+    "Body Rebuilding Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "limit": 365
+      },
+      "effect": "A broken or crippled body is whole again.",
+      "result": {
+        "rebuild": "body"
+      },
+      "lasting": true
+    },
+    "Meridian Rebirth Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "limit": 365
+      },
+      "effect": "Ruined, sealed or torn meridians grow back.",
+      "result": {
+        "rebuild": "meridians"
+      },
+      "lasting": true
+    },
+    "Tribulation Shield Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "limit": 365
+      },
+      "effect": "It stands between you and your next tribulation.",
+      "result": {
+        "tribulation_shield": 1
+      },
+      "lasting": true
+    },
+    "Great Breakthrough Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 28,
+        "hours": 720,
+        "limit": 365
+      },
+      "effect": "Your next Realm breakthrough has Advantage and +5.",
+      "result": {
+        "breakthrough": 5,
+        "advantage": true
+      },
+      "lasting": true,
+      "told": "The next Realm is nearer than it was this morning."
+    },
+    "Resurrection Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "heaven_defying",
+        "dc": 30,
+        "hours": 720,
+        "limit": "life"
+      },
+      "effect": "Somebody dead, whose soul is willing and can be reached, lives again in full health.",
+      "result": {
+        "resurrect": true,
+        "hp": "full",
+        "exhaustion": 0
+      },
+      "lasting": true
+    },
+    "Realm Ascension Pill": {
+      "step": 5,
+      "formula": {
+        "talent": "realm_ascension",
+        "dc": 32,
+        "hours": 8760,
+        "limit": "life",
+        "page": true
+      },
+      "effect": "You can attempt your next Realm breakthrough at once, with Advantage, +10 and a Mythic Enlightenment Die. The tribulation still comes. Once in a life.",
+      "result": {
+        "breakthrough": 10,
+        "advantage": true,
+        "mythic_die": [
+          1,
+          10
+        ],
+        "at_once": true,
+        "once": true
+      },
+      "lasting": true,
+      "told": "The gate to the next Realm is open, and you can walk up to it now. What waits behind it has not gone away."
+    },
+    "Longevity Pill": {
+      "step": 4,
+      "formula": {
+        "talent": "advanced_pill_forging",
+        "dc": 22,
+        "hours": 168,
+        "chosen": "eternal"
+      },
+      "effect": "You age more slowly from now on.",
+      "result": {
+        "aging": "slow"
+      },
+      "lasting": true
+    },
+    "Vitality Pill": {
+      "step": 4,
+      "formula": {
+        "talent": "advanced_pill_forging",
+        "dc": 22,
+        "hours": 168,
+        "chosen": "eternal"
+      },
+      "effect": "Your maximum HP is 5 higher for good.",
+      "result": {
+        "max_hp": 5
+      },
+      "lasting": true,
+      "told": "You are harder to kill than yesterday, and will be from now on."
+    },
+    "Meridian Pill": {
+      "step": 4,
+      "formula": {
+        "talent": "advanced_pill_forging",
+        "dc": 22,
+        "hours": 168,
+        "chosen": "eternal"
+      },
+      "effect": "Your maximum CP is 2 higher for good.",
+      "result": {
+        "max_cp": 2
+      },
+      "lasting": true,
+      "told": "Your meridians hold more than they did yesterday, and will from now on."
+    },
+    "Resistance Pill": {
+      "step": 4,
+      "formula": {
+        "talent": "advanced_pill_forging",
+        "dc": 22,
+        "hours": 168,
+        "chosen": "eternal"
+      },
+      "effect": "You have Resistance to one of Acid, Cold, Fire, Lightning and Poison for good. You choose it.",
+      "result": {
+        "resistance": [
+          "Acid",
+          "Cold",
+          "Fire",
+          "Lightning",
+          "Poison"
+        ]
+      },
+      "lasting": true,
+      "told": "One of the things that used to hurt you will hurt you less from now on."
+    },
+    "Ability-Refining Pill": {
+      "step": 4,
+      "formula": {
+        "talent": "advanced_pill_forging",
+        "dc": 22,
+        "hours": 168,
+        "chosen": "eternal"
+      },
+      "effect": "One ability score of yours is 1 higher for good, up to what your Realm allows.",
+      "result": {
+        "ability": 1
+      },
+      "lasting": true,
+      "told": "Something in you is a little better than it was, and it will stay so."
+    }
+  },
+  "bodies": {
+    "impurity": {
+      "6": {
+        "rolls": [
+          {
+            "roll": "attack",
+            "amount": 1
+          }
+        ],
+        "save_dc": 1
+      },
+      "9": {
+        "healing_only_from": ".alchemy."
+      }
+    },
+    "burns": {
+      "Fire": {
+        "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+        ]
+      },
+      "Earth": {
+        "damage_resistances": [
+          "acid"
+        ]
+      }
+    },
+    "married": {
+      "is_object": "Field Furnace"
+    },
+    "glow": {
+      "Fire": [
+        {
+          "type": "state",
+          "name": "a coal in the cup",
+          "label": "The next enhanced Field Formula costs no Reagent Stock",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+            "cost_cut": {
+              "sources": [
+                "ALCHEMY_BASE_FIELD_FORMULA"
+              ],
+              "pools": [
+                "resource:named.reagent_stock"
+              ],
+              "amount": 1,
+              "minimum": 0,
+              "once": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "spares": {
+    "kinds": [
+      "living"
+    ],
+    "type": "condition",
+    "condition": "unconscious",
+    "applies_to": "target",
+    "duration": "until_removed"
+  },
+  "swallowed": {
+    "Mends": "Your wounds close",
+    "Opens": "Your breath fills again",
+    "Binds": "Your limbs stop listening to you",
+    "Wakes": "You are more awake than you have ever been",
+    "Stills": "Your heart goes quiet",
+    "Hardens": "Your skin sets like cold iron",
+    "Kills": "It burns all the way down",
+    "Hides": "You feel the world look past you",
+    "Shows": "Everything has an edge now",
+    "Carries": "Your feet forget how heavy you are",
+    "Feeds": "You sit with it until the warmth has gone everywhere",
+    "Turns": "Something in you gives way and becomes something else"
+  },
+  "last_shelf": {
+    "Second Hearth": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "Ash from a hearth that burned for a hundred years",
+        "the cornerstone of a house nobody was ever turned away from",
+        "the Foundation of somebody who gives it up willingly"
+      ],
+      "effect": "Choose a Foundation whose requirements you meet. You hold it beside your own. It begins at the Awakened stage and can rise as far as Refined."
+    },
+    "The Door Nobody Drew": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "Ink that has never been used to write a lie",
+        "a key whose lock was destroyed",
+        "the first lesson of a master of that Aspect, spoken into the furnace"
+      ],
+      "effect": "Choose one Aspect that no Path of yours can reach. You learn it with its base abilities, and from now on you train its talents like those of any other Aspect you know."
+    },
+    "Somebody Else's Bones": {
+      "dc": 36,
+      "hours": 26280,
+      "things": [
+        "A bone from someone who had that Body, given and not taken",
+        "marrow of a beast of CL 21 or higher",
+        "milk from your own mother, or a stone from her grave"
+      ],
+      "effect": "You gain one Spiritual Body of your choice. If you were born with one, the new one takes its place. Either way it hurts for a month."
+    },
+    "One More Room": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "A page from a manual whose last reader is dead",
+        "amber with something still awake in it",
+        "silence from a place where nobody has ever spoken, carried in a stoppered jar"
+      ],
+      "effect": "You gain one more Immortal Art slot. A Gu keeper gains one more Place and can know two more Joined Moves."
+    },
+    "The Garden Under the Ribs": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "Seed of a tree that is the last of its kind",
+        "rain that fell upwards",
+        "a handful of soil from a field that fed the same family for thirty generations"
+      ],
+      "effect": "One acre of good soil opens inside your dantian. It has weather. Plants grow there ten times as fast, and herbs ripen ten years in one. You can step in alone during a rest, and you can take in or bring out anything that has roots. Your enemies do not know it is there unless they cut you open, and then it is only earth."
+    },
+    "Ladder for a Mortal": {
+      "dc": 30,
+      "hours": 2400,
+      "things": [
+        "Sweat of a mortal who did a cultivator's work",
+        "a rung from a gallows ladder",
+        "one full year of a cultivator's life, given for nothing"
+      ],
+      "effect": "A person who can't cultivate becomes able to. They choose a Path and stand at CL 1. Given to a cultivator whose Path was crippled, sealed or torn out, it puts back everything that was lost. A divinity's work it can't undo."
+    },
+    "Two Thoughts at Once": {
+      "dc": 36,
+      "hours": 8760,
+      "things": [
+        "Brain of a two-headed beast whose heads disagreed",
+        "a mirror that was broken and healed",
+        "a question that nobody could answer, with its answer"
+      ],
+      "effect": "You can hold Concentration on two effects. When damage would break it, you make one save for both. If you fail, both end."
+    },
+    "The Breath Between": {
+      "dc": 36,
+      "hours": 8760,
+      "things": [
+        "The eyelid of a creature that never slept",
+        "sand from an hourglass that stopped by itself",
+        "the last breath of a duelist who lost by a moment"
+      ],
+      "effect": "You have two Reactions each round. You can't use both for the same trigger."
+    },
+    "The Empty Bowl": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "A begging bowl that was never filled",
+        "dew from a place where it has never rained",
+        "the tooth of somebody who starved by choice"
+      ],
+      "effect": "You no longer need food, water, air or sleep. A pool that falls to 0 no longer gives you Exhaustion, and no hunger, thirst, drowning or long road can. Food still tastes good. That is the pill's only joke."
+    },
+    "Two Rivers, One Bed": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "Water from two rivers that hate each other",
+        "a bridge nail on which both banks have hanged somebody",
+        "salt from the place where they meet"
+      ],
+      "effect": "*(Needs two Paths.)* Your CP pools stay separate, but every one of them can pay for what another would have to, point for point."
+    },
+    "Ten Thousand Small Deaths": {
+      "dc": 32,
+      "hours": 7200,
+      "things": [
+        "A hundred poisons, each of which has killed",
+        "the antidote to none of them",
+        "a patient who says thank you"
+      ],
+      "effect": "You are immune to Poison damage, the Poisoned condition and every disease. Your blood is a poison. Once on each turn, a creature that hits you in melee takes Poison damage equal to your CL. Kiss nobody who is not warned."
+    },
+    "The Flesh Remembers": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "The tail of a lizard as old as a town",
+        "a scar that was given up, cut out whole",
+        "blood from a wound that never closed"
+      ],
+      "effect": "At the start of each of your turns in a fight, if you have at least 1 Hit Point and no more than half, you regain Hit Points equal to twice your Proficiency Bonus. What was cut off grows back in one night, even if it was lost years ago."
+    },
+    "Eyes From the Bottom of the Well": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "Both eyes of somebody who saw something and never told",
+        "water from a well in which a star can be seen at noon",
+        "a candle that burned down beside a corpse"
+      ],
+      "effect": "You have Truesight out to 60 feet. You also see the dead wherever they are. They notice."
+    },
+    "The Quiet Heart": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "The letter you never sent",
+        "a tear from somebody who has stopped",
+        "ice from the middle of a lake, cut in the seventh month"
+      ],
+      "effect": "You can't be Charmed or Frightened, and Heart Demons find nobody at home. Breakthrough checks that a Heart Demon would trouble are made without it. Those who love you will say that you have become very polite."
+    },
+    "The Other One": {
+      "dc": 36,
+      "hours": 6480,
+      "things": [
+        "Your own shadow, cut off at noon",
+        "clay from a riverbank where you were happy",
+        "a name that your parents nearly gave you"
+      ],
+      "effect": "Over nine months a second body grows wherever you buried the shell of the pill. It is you: the same memories up to that day, and half your CL. It leads its own life, and it may not like yours. When you die, you wake in it, and it has always been you. Then there is no other."
+    },
+    "One Regret": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "Something you threw away and had to buy back",
+        "a road that is no longer on any map",
+        "the person who advised you then, telling you that they were wrong"
+      ],
+      "effect": "Take back one choice of your cultivation: a Subpath, a Foundation, a Method, or one Aspect with everything you learned in it. Choose again as if you had never chosen, with just as much in its place. You remember both lives."
+    },
+    "A Century by Morning": {
+      "dc": 36,
+      "hours": 87600,
+      "things": [
+        "A cushion on which somebody died in meditation",
+        "a hundred dawns in a jar, collected one at a time",
+        "a clock that has never been wrong"
+      ],
+      "effect": "You sleep for one night and have sat in seclusion for a hundred years. You wake with all the Attainment Points that your next level costs. A Realm gate still has to be broken through. You are a hundred years older, and if you did not have a hundred years, you do not wake."
+    },
+    "Heaven Looks Away": {
+      "dc": 36,
+      "hours": 8760,
+      "things": [
+        "Glass made by lightning that missed",
+        "a judge's blindfold, worn through a wrong verdict",
+        "a feather of something that heaven struck down"
+      ],
+      "effect": "Your next Realm gate has no tribulation. Until you reach it, and for a year after, no divination, scrying or reading of fate finds you. You are a hole in the page. Heaven does look back eventually, and it knows how to count."
+    },
+    "Sixteen Again": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "A peach that took three thousand years",
+        "first hair of a child that is now old",
+        "a promise made at sixteen and kept"
+      ],
+      "effect": "You are sixteen, with everything you know and the whole span of your Realm before you. Every Hidden Injury, curse of age and grain of Pill Impurity is gone. Your children may find this difficult."
+    },
+    "A Stranger's Face": {
+      "dc": 30,
+      "hours": 2400,
+      "things": [
+        "A portrait of a person who never existed",
+        "the mask of an actor who died on stage",
+        "your own name, sold"
+      ],
+      "effect": "Wake with another body, voice, scent and aura, of any age, sex and people. Nothing you were can be read from you. Tracks, tokens and oracles that lead to the old you end at the bed in which you slept. Nobody you love will know you unless you can prove it."
+    },
+    "The Sky Owes You One": {
+      "dc": 36,
+      "hours": 8760,
+      "things": [
+        "A die that has won a city",
+        "a coin that landed on its edge",
+        "an honest gambler"
+      ],
+      "effect": "Once a year, after any d20 is rolled that you can see or that is rolled about you, say that it is a 20, or that it is a 1. It is."
+    },
+    "The Last Lamp Oil": {
+      "dc": 30,
+      "hours": 1176,
+      "things": [
+        "Oil from a lamp that burned beside a deathbed",
+        "the sword of somebody who stayed behind",
+        "your own will, written and witnessed"
+      ],
+      "effect": "**Action.** For 1 minute your Hit Points are full and your maximum is doubled, your techniques cost nothing, and on each of your turns you have one more Action. You can't fall below 1 Hit Point. When the minute is over you are dead. No pill of this shelf and no body grown from one will bring you back. Most people who ate it were smiling."
+    },
+    "Bread for Two": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "Grain sown by one and reaped by the other",
+        "salt from a shared meal in a siege",
+        "a ring that is too small for both"
+      ],
+      "effect": "Two people who trust each other eat half each. Each always knows where the other is and whether they are well. Once per round, without using a Reaction, one can take half of the damage that the other takes, at any distance. When one dies, the other falls to 1 Hit Point, and may speak with them for one hour each year."
+    },
+    "Called by Name": {
+      "dc": 32,
+      "hours": 8760,
+      "things": [
+        "A collar that was taken off",
+        "the first word of a child",
+        "a mirror in which the beast has recognized itself"
+      ],
+      "effect": "Feed it to a beast, a spirit companion or a puppet with a soul, and give it a name. It can take the shape of a person whenever it likes. It speaks, it can lie, and it can leave you. If it stays your companion, its statistics count your CL as 3 higher, up to 40."
+    },
+    "The Cook's Tongue": {
+      "dc": 34,
+      "hours": 8760,
+      "things": [
+        "The tongue of a taster who died on duty",
+        "broth that has simmered since before the dynasty",
+        "a dish nobody will give you the secret of, and its secret"
+      ],
+      "effect": "Taste a crumb of any pill and you know its recipe, whole, whoever hid it. When you make an Alchemy Check, treat a d20 roll of 9 or lower as a 10. You will never again enjoy anybody else's soup."
+    },
+    "Dust of an Older Sky": {
+      "dc": 38,
+      "hours": 87600,
+      "things": [
+        "Dust that lay on something before the sun was made",
+        "a drop from two immortals of different Dao who agreed on one thing",
+        "your own old tribulation scar"
+      ],
+      "effect": "Choose a second Aspect you know. Your Dao Body, Territory and Decree can use its damage types as well as their own, and your Dao Image takes something from it that everybody can see."
+    },
+    "A Tooth of the Storm": {
+      "dc": 38,
+      "hours": 87600,
+      "things": [
+        "A tribulation bolt, caught before it landed",
+        "the jaw of something that eats weather",
+        "an apology to heaven, sincerely meant"
+      ],
+      "effect": "Choose one damage type of your Dao. Yours ignores Resistance and Immunity. You are Immune to it yourself."
+    }
+  }
+}

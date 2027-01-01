@@ -207,7 +207,7 @@ function neighbour(cards, from, key) {
  * already on a side, formsOf(kind) -> what each template makes of it, makeCreature(kind, {template, core, divine, cl}) -> the project id of a new creature, onPick({pid, mode}) -> true when
  * more can be added, onCancel()}.  Nothing is added until a card is picked.
  */
-function open({characters, creatures = [], divinities = {}, credit = "", teamName, mode = "MANUAL", taken = new Set(), formsOf, makeCreature, onPick, onCancel}) {
+function open({characters, creatures = [], divinities = {}, parts = [], credit = "", teamName, mode = "MANUAL", taken = new Set(), formsOf, makeCreature, onPick, onCancel}) {
   const recency = recencyIndex(characters, fights);
   const used = new Set(taken);
   let picked = false;
@@ -353,12 +353,13 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
 
   /** The second step: a card for each template with what it makes of this creature. */
   async function strengthen(kind) {
-    if (kind.great) {
+    if (kind.great && !parts.length) {
       const pid = await makeCreature(kind, {core: "base"});
       if (pid) take(pid);
       return;
     }
-    const forms = await formsOf(kind);
+    if (kind.great) remembered.template = null;
+    const forms = kind.great ? [{template: null, name: kind.display_name, strength: kind.line}] : await formsOf(kind);
     const tiles = el("div", "tt-picker-forms");
     tiles.setAttribute("role", "radiogroup");
     tiles.setAttribute("aria-label", "Template");
@@ -390,14 +391,24 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
     say();
     title.textContent = `How strong is this ${kind.display_name}?`;
     const choices = el("div", "tt-picker-choices");
-    choices.append(el("p", "", "Pick a template, then press Add. Ordinary is the plain creature. A Core and cultivation come on top of these numbers."), tiles, power, more);
+    if (!kind.great) choices.append(el("p", "", "Pick a template, then press Add. Ordinary is the plain creature. A Core and cultivation come on top of these numbers."), tiles, power, more);
+    const layer = el("select"), part = el("select");
+    layer.replaceChildren(new Option("No Labyrinth gifts or ruins", ""), ...["Turning", "Grown", "Great"].map(name => new Option(name, name)));
+    part.replaceChildren(new Option("Random part", ""), ...parts.map(name => new Option(name, name)));
+    layer.setAttribute("aria-label", "Labyrinth inhabitant");
+    part.setAttribute("aria-label", "Part of the god");
+    part.disabled = true;
+    layer.onchange = () => { part.disabled = !layer.value; };
+    if (parts.length) choices.append(layer, part);
     step.replaceChildren(choices, answers);
     step.onsubmit = async event => {
       event.preventDefault();
       Object.assign(remembered, {core: core.value, practice: practice.value});
       const [grown, divine] = core.value.split(".");
       step.inert = true;  // one press makes one creature
-      const pid = await makeCreature(kind, {template: remembered.template, core: divine ? "base" : grown, divine, cl: Number(practice.value) || 0});
+      const build = kind.great ? {core: "base"} : {template: remembered.template, core: divine ? "base" : grown, divine, cl: Number(practice.value) || 0};
+      const pid = await makeCreature(kind, {...build,
+        labyrinth: layer.value ? {state: layer.value, part: part.value || null} : undefined});
       step.inert = false;
       if (pid) { turnTo(false); take(pid); }
     };

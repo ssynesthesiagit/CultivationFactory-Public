@@ -378,6 +378,9 @@ def _was_prevented(engine: Any, target: Any) -> str | None:
 
 
 def _finalize(engine: Any, target: Any, source_id: str, *, imprisoned=False) -> None:
+    from . import typed_reactions
+
+    typed_reactions.on_event(engine, {"kind": "dies", "actor": target, "subject": target, "source_id": source_id})
     for kind in (SOUL, SEAL):
         engine._remove_condition(target, kind, source_id)
     if not souls.release(engine, target, imprisoned=imprisoned):
@@ -398,6 +401,11 @@ def die(engine: Any, target: Any, cause: str, source_id: str) -> None:
         if rule(engine, target, cause, source_id):
             _prevented(engine, target, cause)
             return
+    from .lifetime import partner
+    if pair := partner(engine, target):
+        from .gate2_engine import lose_hp
+        other, bond = pair
+        lose_hp(engine, other, other.current_hp, bond["feature_id"], floor=1)
     _finalize(engine, target, source_id, imprisoned=held)
 
 
@@ -1019,46 +1027,6 @@ def dead_ai(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
         if damaging and targets and all(t.life_state in ("DYING", "STABLE") and relation(engine, actor, t) == ENEMY for t in targets):
             return False
     return None
-
-
-def survival_consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str) -> bool:
-    """A compiled 0-HP substitution is optional even when it costs no Reaction.
-
-    The table asks its owning fighter; local AI chooses to stay alive. Generic
-    reactions retain ownership of affordability, costs and one-use counters.
-    """
-    from . import needle
-    from .choice_presentation import action_context
-    from .decision_text import costs_text
-
-    target_id = (getattr(engine, "_gate4_damaged_target_id", None)
-                 or (getattr(engine, "_reaction_trigger", None) or {}).get("target_id")
-                 or reactor.entity_id)
-    name = row.get('name') or 'Survival ability'
-    cost = costs_text(row.get('costs')) or 'No resource cost'
-    if not row.get('free') and row.get('reaction', True):
-        cost = 'Reaction; ' + cost
-    # Reduction reactions can be the most recent events, but the consent is
-    # about the damage-producing action. Preserve that action's presentation.
-    trigger = getattr(engine, "_reaction_trigger", None) or {}
-    source_id = trigger.get("source_definition_id")
-    if not source_id:
-        source_id = next((event.source_definition_id for event in reversed(engine.events)
-                          if event.event_type == "INTENT_ACCEPTED"), "")
-    actor_id = trigger.get("actor_id") or getattr(getattr(engine, "_active_intent", None), "actor_id", None)
-    target = engine.state.actors.get(target_id) or reactor
-    context = {**action_context(engine, engine.state.actors.get(actor_id), source_id, target), 'cost': cost}
-    # Manual survival remains an opt-in choice. Only an explicitly AI-owned
-    # fighter recommends using the substitution to its automatic controller.
-    automatic = (getattr(engine, "typed_control_modes", None) or {}).get(reactor.entity_id) == "LOCAL_AUTO"
-    picked = needle.ask(engine, engine._active_intent, checkpoint, reactor,
-                        "choice:life.survive:" + needle.checkpoint_id(engine, "SURVIVE", reactor.entity_id, row["feature_id"]),
-                        ["use"], labels={"use": f"Use {row.get('name') or row['feature_id']} to prevent reaching 0 HP"},
-                        name=name, feature_id=row['feature_id'],
-                        prompt=f"{name}: prevent {target.display_name} from reaching 0 HP?",
-                        prompt_context=context, allow_decline=True, automatic=automatic, target_id=target_id,
-                        automatic_options=[] if target.team_id != reactor.team_id else None)
-    return bool(picked)
 
 
 def _hp_returned(ctx: Any, eff: dict[str, Any], unending: bool) -> int:

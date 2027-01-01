@@ -236,6 +236,19 @@ def shared_direction(ctx, row):
                         labels={key: key.title() for key in choices}, optional=False, preferred=["up" if "up" in choices else choices[0]], intent=ctx.intent)
         ctx.damage_cache["_bearing"] = bearing
     bearing = ctx.damage_cache["_bearing"]
+    if row.get("applies_to") in ("creatures_in_area", "allies_in_area", "enemies_in_area"):
+        from .typed_executor import effect_subjects, in_state_now
+        # Move the front rank first so it frees the squares the rear rank needs.
+        dx, dy = DIRECTIONS[bearing]
+        movers = effect_subjects(ctx, row, harmful=True)
+        for body in sorted(movers, key=lambda a: a.position.x * dx + a.position.y * dy, reverse=True):
+            if row.get("only_state") and not in_state_now(ctx, body, row["only_state"]):
+                continue
+            single = ctx.on_hit_context(body)
+            shared_direction(single, {**row, "applies_to": "target"})
+            if row.get("stand"):
+                run_effects(single, [{"type": "remove_condition", "applies_to": "target", "condition": "prone"}])
+        return
     if bearing == "up" and row.get("on_ascent"):
         run_effects(ctx, row["on_ascent"])
     block_forced_movement(ctx, {**row, "type": "forced_movement", "direction": "away" if bearing in DIRECTIONS else bearing,

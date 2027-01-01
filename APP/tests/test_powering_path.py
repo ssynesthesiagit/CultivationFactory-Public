@@ -88,20 +88,17 @@ def test_button_store_round_trips_buttons_and_powering(tmp_path):
     store = ButtonStore(tmp_path)
     project_id = "aaaaaaaa"
     assert store.get(project_id) == {"schema": "TianxiaSheetButtons.v1", "buttons": [], "layout": {"hidden": [], "pinned": []},
-                                     "powering": {}, "reactions": {}}
+                                     "powering": {}, "reactions": {"all": "ask"}}
     store.save(project_id, {"buttons": [], "layout": {"hidden": ["x"], "pinned": []}}, known_ids=set())
     saved = store.save_powering(project_id, {"choices": {"act:a": "resonance"}}, {"act:a": ["qi", "resonance"]})
     assert saved["powering"] == {"act:a": "resonance"} and saved["layout"]["hidden"] == ["x"]  # buttons/layout preserved
     kept = store.save(project_id, {"buttons": [], "layout": {"hidden": [], "pinned": []}}, known_ids=set())
     assert kept["powering"] == {"act:a": "resonance"}  # saving buttons again keeps the powering choice
-    # The reaction order (owner 2026-09-26) round-trips and survives the other saves too.
-    mine = {"stamina_guard", "cloud_sleeve", "spines"}
-    plan = {"mode": "custom", "order": ["stamina_guard", "cloud_sleeve"], "off": ["spines"]}
-    assert store.save_reactions(project_id, plan, mine)["reactions"] == {"order": ["stamina_guard", "cloud_sleeve"], "off": ["spines"]}
-    assert store.save(project_id, {"buttons": [], "layout": {"hidden": [], "pinned": []}}, known_ids=set())["reactions"]["off"] == ["spines"]
-    assert store.save_reactions(project_id, {"mode": "auto"}, mine)["reactions"] == {}  # back to Auto
-    held = store.save_reactions(project_id, {"hold": "spines"}, mine)["reactions"]  # the first version's single hold
-    assert held["order"] == ["spines"] and set(held["off"]) == {"stamina_guard", "cloud_sleeve"}
+    # The reaction settings round-trip and survive the other saves too; nothing saved is Ask.
+    mine = [{"id": "stamina_guard"}, {"id": "spines"}]
+    plan = {"all": "auto", "each": {"spines": "off"}}
+    assert store.save_reactions(project_id, plan, mine)["reactions"] == plan
+    assert store.save(project_id, {"buttons": [], "layout": {"hidden": [], "pinned": []}}, known_ids=set())["reactions"] == plan
     with pytest.raises(TabletopError) as unknown:
-        store.save_reactions(project_id, {"mode": "custom", "order": ["not_mine"]}, mine)
+        store.save_reactions(project_id, {**plan, "each": {"not_mine": "ask"}}, mine)
     assert unknown.value.code == "TABLETOP_REACTION_UNKNOWN"

@@ -5,6 +5,8 @@
 // What each button is, costs and refuses is read in entries.js; DESIGN.md ("Showing a character in a fight") has the rules.
 import {attackSource, attackTally, readAttack} from "./attack-groups.js?v=variants1";
 import {h, icon, put, relayed, signed} from "./dom.js?v=tablelook1";
+import {createReactions, reactionLine} from "./reactions.js";
+import {rulesTextFor} from "./rules.js?v=tablelook1";
 import {ASKED, buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=tablelook1";
 
 const words = text => String(text || "").trim().toLowerCase();
@@ -14,16 +16,21 @@ const DEFENCES = [["resistances", "Resists", "good"], ["immunities", "Immune to"
 const roller = (buttons, press) => (id, attrs, ...kids) =>
   h("button", {type: "button", ...attrs, onclick: event => press(buttons.find(b => b.id === id), event.currentTarget)}, ...kids);
 
-/** What is left of the turn: {node, update(actor)}. A Reaction is spent on other creatures' turns, so it shows on every turn. */
-export function createPips() {
+/** What is left of the turn: {node, update(actor)}. A Reaction is spent on other creatures' turns, so it shows on every turn;
+ * that of a fighter played here carries its sign, which opens its reactions. ``primary``: the resource shown beside them. */
+export function createPips(openReactions, primary) {
   const node = h("span", {class: "pips"});
   let drawn = "";
   return {node, update(actor) {
     const turn = actor?.turn, mine = Boolean(turn?.is_current);
-    const list = !actor ? [] : [...(mine ? [["Action", turn.action], ["Bonus Action", turn.bonus_action]] : []), ["Reaction", turn.reaction],
+    const list = !actor ? [] : [...(mine ? [["Action", turn.action], ["Bonus Action", turn.bonus_action]] : []), actor.reaction || ["Reaction", turn.reaction],
       ...(mine ? [[`${turn.movement_ft} ft`, turn.movement_ft > 0]] : [])];
-    if (drawn !== (drawn = JSON.stringify(list))) node.replaceChildren(...list.map(([label, left]) =>
-      h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, `${label.endsWith(" ft") ? " of movement" : ""}${left ? " left" : " used"}`))));
+    const pool = actor?.resources?.find(row => row.display_name === primary);
+    if (drawn !== (drawn = JSON.stringify([list, pool?.current]))) node.replaceChildren(...list.map(row => {
+      if (row === actor.reaction) return reactionLine(row, {mine, open: openReactions});
+      const [label, left] = row;
+      return h("span", {class: left ? "pip" : "pip is-spent"}, label, h("span", {class: "sr-only"}, `${label.endsWith(" ft") ? " of movement" : ""}${left ? " left" : " used"}`));
+    }), pool ? h("b", {class: "turn-pool"}, primary, " ", pool.current) : "");
   }};
 }
 
@@ -45,6 +52,9 @@ export function createVitals(sheet, press) {
       h("span", null, hp.now, hp.of, hp.temp), h("span", {class: "meter", "aria-hidden": "true"}, hp.meter)),
     h("button", {type: "button", class: "number", "data-tip-click": "", tip: () => ({armor: summary?.armor_breakdown, actor})}, number("Armor Class", ac)),
     h("div", {class: "number", tabindex: 0, tip: speedTip}, number("Speed", h("span", null, speed, " ft"), speedNote)), own);
+
+  if (sheet.lifetime_marks?.length) numbers.append(h("div", {class: "number"}, h("span", null, "Pills taken"),
+    ...sheet.lifetime_marks.map(m => h("div", {title: m.record.text}, m.name + " · " + m.day + (m.choice ? " · " + m.choice : "")))));
 
   function speedTip() {
     const lines = [`Speed ${actor?.speed_ft ?? summary.speed_ft} ft.`];
@@ -156,16 +166,19 @@ export function drawChecks(sheet, press) {
 
 /**
  * The turn, and everything the character can do. `presets` keeps the choices an attack remembers (preset-queue.mjs).
+ * `saveReactions` keeps the changed sheet.reaction_plan (without it the reactions are not set here), `openReactions` shows them
+ * (without it: the section here).
  * {turn, fight, update(actor, looking), sent(row), layout(saved), settings(), byId, library, refusal(row), known(row)}
  */
-export function createFight(sheet, {press, presets}) {
+export function createFight(sheet, {press, presets, saveReactions, openReactions}) {
   const buttons = sheet.buttons, byId = new Map(buttons.map(b => [b.id, b]));
   const library = new Map((sheet.library?.groups || []).flatMap(g => [...(g.entries || []), ...(g.aspects || []).flatMap(a => a.entries)]).map(item => [item.id, item]));
   let actor = null, refuse = refuser(null, byId), shown = "all", query = "";
   const spent = new Map(); // attacks of a weapon this sheet sent since its Attack action was last free
 
   // ---------------------------------------------------------------- turn bar
-  const turnTitle = h("b"), turnNote = h("span", {role: "status"}), pips = createPips();
+  const turnTitle = h("b"), turnNote = h("span", {role: "status"}), pips = createPips(openReactions || showReactions, sheet.summary?.resource?.name);
+  const follow = h("p", {class: "follow-call"});
   const endTurn = h("button", {type: "button", class: "btn btn-accent", hidden: true, onclick: event => press(byId.get("turn:end"), event.currentTarget)}, "End turn");
   const filters = h("div", {class: "filters", role: "group", "aria-label": "Show a section"});
   const search = h("input", {type: "search", class: "input", placeholder: "Find an ability", "aria-label": "Find an ability", oninput: () => { query = words(search.value); shown = "all"; arrange(); }});
@@ -181,6 +194,7 @@ export function createFight(sheet, {press, presets}) {
     endTurn.hidden = !mine;
     endTurn.disabled = Boolean(turn?.waiting);
     pips.update(actor);
+    put(follow, actor?.follow_call || "");
   }
 
   // ---------------------------------------------------------------- entries
@@ -193,6 +207,16 @@ export function createFight(sheet, {press, presets}) {
     part.node = h("section", {"aria-label": title}, h("h2", null, title), part.ready, part.fold);
     return [key, part];
   }));
+  // The reactions with a setting stand in their own list, not among the buttons.
+  const plan = saveReactions && sheet.reaction_plan?.choices.length ? sheet.reaction_plan : null, settable = new Set(plan?.choices.map(row => `act:${row.id}`));
+  const reactions = plan && createReactions(plan, {save: saveReactions, rules: id => rulesTextFor(sheet, {id: `act:${id}`})});
+  const isSet = entry => entry.section === "reactions" && [...entry.ways, ...entry.tools, ...entry.options].every(way => way.rows.every(row => settable.has(row.id)));
+  if (reactions) sections.get("reactions").node.append(reactions.node);
+  function showReactions() {
+    shown = "reactions";
+    arrange();
+    sections.get("reactions").node.scrollIntoView({block: "nearest"});
+  }
   const best = h("section", {class: "suggested", "aria-label": "Suggested"}, h("h2", null, "Suggested"), h("div", {class: "entries"}));
   const strip = createStrip("Pinned buttons"), quick = createStrip("Your next few abilities");
 
@@ -206,13 +230,13 @@ export function createFight(sheet, {press, presets}) {
     const update = () => ways.forEach(way => {
       paintWay(way);
       const row = way.now.row;
-      put(way.note, [way.own, row.detail?.range, liveCost(row)].filter(Boolean).join(" · "));
+      put(way.note, [row.detail?.grade, way.own, row.detail?.range, liveCost(row)].filter(Boolean).join(" · "));
     });
     return {node, update, show(rows) {
       if (shown === (shown = rows.map(row => row.id).join())) return;
       ways = rows.map(row => {
         const way = {rows: [row]}, ways = entryOf(row).ways || [], own = ways.length > 1 && ways.find(each => each.rows.includes(byId.get(row.id))).label;
-        way.own = own;
+        way.own = row.detail?.grade ? "" : own;
         way.note = h("small");
         way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, h("span", null, row.label), way.note);
         return way;
@@ -224,7 +248,7 @@ export function createFight(sheet, {press, presets}) {
   }
 
   function layout({hidden = [], pinned: pins = []}) {
-    own = buildEntries(buttons, new Set(hidden)).map(drawEntry);
+    own = buildEntries(buttons, new Set(hidden)).filter(entry => !isSet(entry)).map(drawEntry);
     pinned = pins.map(id => byId.get(id)).filter(Boolean);
     strip.show(pinned);
     found = "";
@@ -235,9 +259,9 @@ export function createFight(sheet, {press, presets}) {
   function place(all) {
     entries = all;
     for (const part of sections.values()) part.order = "";
-    const reactions = automaticReactions(entries);
-    list.replaceChildren(...[...sections].filter(([key]) => entries.some(e => e.section === key) || key === "reactions" && reactions).map(([, part]) => part.node));
-    if (reactions) sections.get("reactions").node.append(reactions);
+    const automatic = automaticReactions(entries);
+    list.replaceChildren(...[...sections].filter(([key]) => entries.some(e => e.section === key) || key === "reactions" && (reactions || automatic)).map(([, part]) => part.node));
+    if (automatic) sections.get("reactions").node.append(automatic);
     filters.replaceChildren(...[...list.children].map(node => [...sections.values()].find(part => part.node === node).filter));
   }
 
@@ -252,9 +276,9 @@ export function createFight(sheet, {press, presets}) {
 
   // The reactions the table uses by itself, so that a player sees every reaction the character has.
   function automaticReactions(drawn) {
-    const names = new Set(drawn.map(e => words(e.name)));
+    const names = new Set([...drawn, ...plan?.choices || []].map(e => words(e.name)));
     const line = (title, ids, how) => {
-      const items = ids.map(id => library.get(id.split("#")[0]) || {name: idName(id)}).filter(item => !names.has(words(item.name)));
+      const items = ids.map(id => library.get(id.split(/[#@]/)[0]) || {name: idName(id)}).filter(item => !names.has(words(item.name)));
       return items.length ? h("p", {class: "by-itself"}, h("span", null, title), items.map(item => h("span", {class: "chip chip-plain", tabindex: 0, tip: () => ({ability: item, note: how})}, item.name))) : null;
     };
     sections.get("reactions").node.querySelector(".automatic")?.remove();
@@ -293,10 +317,17 @@ export function createFight(sheet, {press, presets}) {
       entry.version = versions.includes("") ? "" : versions[0];
       parts.push(h("div", {class: "entry-head"}, ...title));
       if (versions.length) parts.push(h("label", {class: "version"}, "Version", h("select", {onchange: event => { entry.version = event.target.value; paintFacts(entry); }}, versions.map(version => h("option", {value: version, selected: version === entry.version}, version || "Plain")))));
-      parts.push(h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, ways.map(way => {
+      const chips = ways.map(way => {
         way.facts = h("span", {class: "facts"});
         return wayButton(entry, way, "way way-chip", way.label, way.facts);
-      }), ready));
+      });
+      entry.open = h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, chips, ready);
+      parts.push(entry.open);
+      if (ways[0].rows[0].detail?.grade) {
+        ways.forEach(way => way.node.append(way.why));
+        entry.rest = h("details", {class: "ways-rest", hidden: true}, h("summary"), h("div", {class: "ways"}));
+        parts.push(entry.rest);
+      }
     }
     if (tools.length && ways.length === 1) parts.push(h("div", {class: "tools"}, ready));
     if (options.length) {
@@ -355,6 +386,9 @@ export function createFight(sheet, {press, presets}) {
       way.node.classList.toggle("is-refused", Boolean(refusal));
       if (refusal) way.node.setAttribute("aria-description", `Not available: ${refusal}`); else way.node.removeAttribute("aria-description");
     }
+    if (row.detail?.grade && way.facts) {
+      put(way.why, refusal && !refuse.waiting ? refusal : "");
+    }
     if (way.on !== on) {
       way.on = on;
       way.node.classList.toggle("is-on", on);
@@ -364,8 +398,19 @@ export function createFight(sheet, {press, presets}) {
     return !refusal;
   }
 
+  // The calls of a Gu that are not open now lie behind one line that says why.
+  function setAside({ways, open, rest}) {
+    const away = refuse.waiting ? [] : ways.filter(way => way.now.refusal), drawn = away.map(way => way.now.row.id + way.now.refusal).join();
+    if (rest.drawn === (rest.drawn = drawn)) return;
+    open.replaceChildren(...ways.filter(way => !away.includes(way)).map(way => way.node));
+    rest.lastChild.replaceChildren(...away.map(way => way.node));
+    rest.hidden = !away.length;
+    put(rest.firstChild, `${away.length}${away.length < ways.length ? " more" : " calls"}: ${[...new Set(away.map(way => way.now.refusal))].join(", ")}`);
+  }
+
   function paintEntry(entry) {
     const usable = entry.ways.map(paintWay).some(Boolean);
+    if (entry.rest) setAside(entry);
     const tools = entry.tools.filter(paintWay);
     // A weapon shows only what its hands can do now; on your turn with nothing possible, the first says why.
     entry.tools.forEach((way, i) => { way.node.hidden = refuse.waiting ? true : tools.length ? !tools.includes(way) : i > 0; });
@@ -418,8 +463,8 @@ export function createFight(sheet, {press, presets}) {
     for (const [key, part] of sections) {
       const own = entries.filter(e => e.section === key && (!query || e.search.includes(query)));
       const now = folding ? own.filter(e => e.usable || e.asked) : own, ready = now.filter(e => !e.best), later = folding ? own.filter(e => !now.includes(e)) : [];
-      const count = now.length;
-      hits += own.length;
+      const listed = key === "reactions" && reactions ? reactions.find(query) : 0, count = now.length + listed;
+      hits += own.length + listed;
       put(part.count, count);
       part.filter.hidden = !count && shown !== key;
       part.filter.setAttribute("aria-pressed", String(shown === key));
@@ -433,7 +478,7 @@ export function createFight(sheet, {press, presets}) {
       part.node.classList.toggle("is-idle", folding && !count);
       const reasons = new Set(later.map(e => e.why.shown));
       put(part.laterCount, `${count ? `${later.length} more` : `${part.title}, ${later.length}`} not usable now${reasons.size === 1 && !reasons.has(UNSAID) ? `: ${[...reasons][0]}` : ""}`);
-      part.node.hidden = shown !== "all" && shown !== key || Boolean(query) && !own.length || Boolean(count) && !ready.length && !later.length;
+      part.node.hidden = shown !== "all" && shown !== key || Boolean(query) && !own.length && !listed || Boolean(count) && !listed && !ready.length && !later.length;
     }
     nothing.hidden = !query || hits > 0;
     put(nothing, `No ability matches “${search.value.trim()}”.`);
@@ -483,6 +528,7 @@ export function createFight(sheet, {press, presets}) {
     fight.inert = Boolean(actor?.turn.waiting); // the last choices stay in view until the new ones are known
     if (fight.inert) return;
     refuse = refuser(actor, byId);
+    reactions?.draw(actor?.reaction?.quiet);
     fight.classList.toggle("is-waiting", Boolean(refuse.waiting));
     paintFound();
     entries.forEach(paintEntry);
@@ -499,7 +545,7 @@ export function createFight(sheet, {press, presets}) {
   }
 
   const turn = h("div", {class: "turn"}, turnTitle, pips.node, turnNote, endTurn);
-  const fight = h("div", {class: "fight"}, h("div", {class: "tools-row"}, filters, h("label", {class: "search"}, icon("search"), search)), strip.node, nothing, best, list);
+  const fight = h("div", {class: "fight"}, h("div", {class: "tools-row"}, filters, h("label", {class: "search"}, icon("search"), search)), follow, strip.node, nothing, best, list);
   layout(sheet.layout || {});
   return {turn, fight, byId, library, update, sent, layout, quick: quick.node, showQuick, entries: () => entries,
     refusal: row => refuse(row), known: row => refuse.known(row),

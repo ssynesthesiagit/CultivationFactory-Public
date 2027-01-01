@@ -270,8 +270,8 @@ HOLD_AUTHORITY = {"mechanics": {
 HOLD_SHEET = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["MARK_GUARD", "PLAIN_GUARD"]}}
 
 
-def _hold_engine(plan=None) -> Gate2Engine:
-    bundle = compile_character(HOLD_SHEET, actor_id=REACTOR, typed_authority=HOLD_AUTHORITY, reaction_plan=plan)
+def _hold_engine() -> Gate2Engine:
+    bundle = compile_character(HOLD_SHEET, actor_id=REACTOR, typed_authority=HOLD_AUTHORITY)
     return Gate2Engine(ROOT, match_seed="MARKS-HOLD",
                        typed_bundles=(bundle, foe_bundle(), foe_bundle(FOE2)),
                        roster_setup={"primary_actor_ids": [REACTOR, FOE, FOE2], "team_by_actor": {REACTOR: "team:factory", FOE: "team:opponents", FOE2: "team:opponents"}})
@@ -302,14 +302,6 @@ def test_a_reaction_is_kept_for_the_creature_bearing_the_mark_its_reaction_answe
     assert typed_reactions.wants_opportunity_attack(engine, reactor, engine.state.actors[FOE])
     _attacked_by(engine, FOE)  # the marked creature gets the Reaction
     assert not reactor.reaction_available and engine._ac_modifier(reactor) == 4
-
-
-def test_in_my_order_a_reaction_ranked_above_the_marked_one_is_not_held():
-    engine = _hold_engine({"order": ["PLAIN_GUARD", "MARK_GUARD"], "off": []})
-    reactor = engine.state.actors[REACTOR]
-    _mark(engine, FOE)
-    _attacked_by(engine, FOE2)
-    assert not reactor.reaction_available and engine._ac_modifier(reactor) == 2
 
 
 def test_marked_subject_phrasings_read_as_mark_requirements():

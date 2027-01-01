@@ -174,6 +174,13 @@ def _run(ctx: Any, subjects: list[Any], rows: list[dict[str, Any]]) -> None:
     typed_executor.run_effects(inner, rows)
 
 
+def fits(engine, actor, subject, row):
+    """Whether an ``if_creature_kind`` row counts for this creature: its kind, or any kind for a check the actor has learned to use on all."""
+    from .field_pickups import fielders
+    name = fielders(engine).get(actor.entity_id, {}).get("all_kinds_for")
+    return name and any(effect.get("name") == name for effect in row.get("effects", ())) or matches(subject, row["kinds"], actor)
+
+
 def if_creature_kind(ctx: Any, row: dict[str, Any]) -> None:
     from .history_feed import note
 
@@ -183,7 +190,7 @@ def if_creature_kind(ctx: Any, row: dict[str, Any]) -> None:
     used = bool(key and ctx.actor.turn_flags.get(key))
     chosen, others = [], []
     for subject in pool:
-        if not used and matches(subject, kinds, ctx.actor):
+        if not used and fits(ctx.engine, ctx.actor, subject, row):
             chosen.append(subject)
             if key:
                 used = True  # once per turn: the first matching target takes it, the rest take ``else``

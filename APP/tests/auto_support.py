@@ -45,7 +45,7 @@ def _engine(bundle, foe_at=(4, 6), *, foe_cl=None):
     return engine
 
 
-def compiled(key, cl=20, dc=50, extras=(), pick=None):
+def compiled(key, cl=20, dc=50, extras=()):
     """Kept home for the helper STRIPALL stranded with
     reference/addons/tests/test_review_sw-monkey_style.py: compile one talent
     (with its aspect's base abilities) on the shared SHEET. Used by
@@ -59,13 +59,12 @@ def compiled(key, cl=20, dc=50, extras=(), pick=None):
         'ability_scores_and_statistics': {**SHEET['ability_scores_and_statistics'], 'technique_save_dc': dc,
             'technique_attack_bonus': 40, 'primary_resource': {'name': 'Qi', 'maximum': 100}},
         'aspects_and_talents': {'aspect_record_ids': [aspect],
-            'learned_talent_record_ids': list(dict.fromkeys([*bases, key, *extras]))}}, actor_id=ME,
-        reaction_plan={"options": {key: pick}} if pick is not None else None)
+            'learned_talent_record_ids': list(dict.fromkeys([*bases, key, *extras]))}}, actor_id=ME)
 
 
-def fight(key, cl=20, dc=50, extras=(), pick=None):
+def fight(key, cl=20, dc=50, extras=()):
     """``compiled`` in a live engine, tuned for table-text and scoring reads."""
-    bundle = copy.deepcopy(compiled(key, cl, dc, tuple(extras), pick))
+    bundle = copy.deepcopy(compiled(key, cl, dc, tuple(extras)))
     engine = _engine(bundle)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     me.maximum_hp = me.current_hp = foe.maximum_hp = foe.current_hp = 2000

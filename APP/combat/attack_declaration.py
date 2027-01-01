@@ -119,10 +119,20 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
     With ``onto`` "another" the attack goes to a foe of the reactor's instead.
     With ``summon`` the reactor's nearest creature of that group within ``within_ft`` takes it: it steps in (``move_ft``), or changes
     places with the target; ``destroyed``: that creature is gone once the attack is over, hit or miss; ``after`` runs on the destroyed creature."""
+    from .reaction_moment import Moment
+
+    return Moment(engine, "ATTACK_DECLARED", _redirect_answers,
+                  {"actor_id": attacker.entity_id, "target_id": ally.entity_id, "source_id": context.get("source_id")},
+                  attacker=attacker, ally=ally, intent=intent, context=context).run()
+
+
+def _redirect_answers(m: Any) -> Any:
     from . import summons, typed_reactions as reactions
     from .activation_settlement import known_level
+    from .reaction_moment import Answer
     from .typed_executor import commit_reaction_walk, reaction_walks
 
+    engine, attacker, ally, intent, context = m.engine, m.attacker, m.ally, m.intent, m.context
     spec, range_ft = context["attack_spec"], context.get("range_ft")
     declared = {**spec, "range_ft": range_ft, "source_definition_id": context.get("source_id")}
     # "not_redirected": a creature of lower Cultivation Level cannot take this attack for another
@@ -152,11 +162,8 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
                 path = walks[square]
                 break
         taker.position = stood
-        if path is None or (taker is bystander and not reactions._asking(engine, bystander, row)
-                            and (not ally.primary_combatant or bystander.current_hp <= ally.current_hp)):
-            continue
-        if not reactions._consent(engine, row, bystander, "ATTACK_DECLARED", trigger={
-                "actor_id": attacker.entity_id, "target_id": ally.entity_id, "source_id": context.get("source_id")}):
+        if path is None or not (yield Answer(row, bystander, lambda: taker is bystander and (
+                not ally.primary_combatant or bystander.current_hp <= ally.current_hp))):
             continue
         with reactions._reaction_activation(engine, bystander, attacker, row) as permitted:
             if not permitted:

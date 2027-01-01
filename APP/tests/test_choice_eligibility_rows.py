@@ -81,7 +81,7 @@ def _fight(tmp_path, *, ask=True, damage_guard=True):
     }
     foe_sheet = {**SHEET, "equipment": [{"starting_kit": KIT}],
                  "aspects_and_talents": {"aspect_record_ids": [], "learned_talent_record_ids": []}}
-    mine = compile_character(me_sheet, actor_id=ME, reaction_plan={"ask": True})
+    mine = compile_character(me_sheet, actor_id=ME, reaction_plan={"all": "ask"})
     theirs = compile_character(foe_sheet, actor_id=FOE)
     engine = Gate4ControllerEngine(ROOT, match_seed="FLOW-CHOICE", typed_bundles=(mine, theirs),
                                    roster_setup={"primary_actor_ids": [ME, FOE],

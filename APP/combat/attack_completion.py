@@ -46,6 +46,12 @@ def notify(engine, actor, target, spec, intent, source, hit, attack_index=1, *, 
     Return whether the completion response ran, for the typed sequence recheck.
     """
     target = engine.state.actors.get(spec.get('resolved_target_id'), target)
+    if engine.state.zones:
+        from .keyed_fields import attack_finished
+        attack_finished(engine, actor)
+    if hit and (engine.summon_records or actor.conditions):
+        from .summon_forms import after_hit
+        after_hit(engine, actor, target, source, spec)
     for apply in spec.pop("after_attack", ()):
         apply(hit)
     if target.summon and (spent := target.summon.pop("destroyed_by_attack", None)):

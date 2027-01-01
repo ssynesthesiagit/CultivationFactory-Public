@@ -5,6 +5,7 @@ from typing import Any
 
 from fastapi import APIRouter, Body
 
+import path_keys
 from combat import table_advance
 from combat.realm_bands import TOP
 from story import models
@@ -36,8 +37,11 @@ class Leveling:
     def draft(self, project_id: str, sheet: dict[str, Any], level: int, choices: dict[str, list[str]], designs: Made = None) -> dict[str, Any]:
         """A draft as the walk reads it, with what is remembered of how the character was made."""
         locks = self.creation.state.projects.get_project(project_id)["project"]["user_locks"]
+        start, fires = table_advance.known(sheet)["cl"], climb.fires(sheet)
+        if fires:
+            level = max(start, fires[climb.fed(sheet, choices)])
         born = next((row["value"] for row in locks if row["field"] == "character_creation.draft"), {})
-        return {"id": project_id, "from": table_advance.known(sheet)["cl"], "level": level, "choices": choices, "designs": designs or {}, "motif": (born.get("designs") or {}).get("motif", ""), "kept": [], "aspect": born.get("choices", {}).get("aspect"),
+        return {"id": project_id, "from": start, "level": level, "choices": choices, "designs": designs or {}, "motif": (born.get("designs") or {}).get("motif", ""), "kept": [], "aspect": born.get("choices", {}).get("aspect"),
                 "power": born.get("power", "heroic"), "idea": born.get("idea", ""), "story": born.get("story", {})}
 
     def walk(self, project_id: str, level: int, choices: dict[str, list[str]], designs: Made = None, dice: Any = None, *, quiet: bool = False) -> climb.Climb:
@@ -50,11 +54,12 @@ class Leveling:
         now = self.stand(project_id)
         sheet, rules = now["sheet"], self.creation.rules()
         identity, start = sheet["identity"], table_advance.known(sheet)["cl"]
+        fires = climb.fires(sheet)
         kept = self.drafts.get(project_id) if choices is None else {"level": level, "choices": choices, "designs": designs}
-        if not kept or kept["level"] <= start:
+        if not kept or not fires and kept["level"] <= start:
             kept = {"level": start + 1, "choices": {}}
         who = {"id": project_id, "name": identity["display_name"], "from": start, "top": TOP, "ai": "ready" if models.ready(self.creation.writer()) else "asleep"}
-        if start >= TOP:
+        if start >= TOP and not fires:
             return {**who, "level": start}
         draft = self.draft(project_id, sheet, kept["level"], kept["choices"], kept.get("designs"))
         if fill:
@@ -64,6 +69,10 @@ class Leveling:
             self.drafts.save({"id": project_id, "level": draft["level"], "choices": seen["choices"], "designs": seen["designs"]})
         else:
             self.drafts.delete(project_id)
+        if fires:  # the page counts the levels of the Path that grows, one at a time
+            path_id = climb.fed(sheet, seen["choices"])
+            level = fires[path_id]
+            return {**who, "name": f"{who['name']} · {path_keys.path_name(path_id)}", "from": level - 1, "level": level, "top": level, **seen}
         return {**who, "level": draft["level"], **seen}
 
     def sheets(self, project_id: str, level: int, choices: dict[str, list[str]], designs: Made = None) -> dict[str, Any]:
@@ -90,7 +99,7 @@ class Leveling:
             walk = climb.Climb(rules, now, draft, quiet=True)
             buttons.save_advancement(project_id, climb.climbed(rules, now, walk)[1])
         self.drafts.delete(project_id)
-        return {"level": level}
+        return {"level": walk.level}
 
 
 def routes(leveling: Leveling) -> APIRouter:
@@ -107,6 +116,12 @@ def routes(leveling: Leveling) -> APIRouter:
     @router.post("/suggest")
     def suggest(project_id: str, level: int = Body(...), choices: dict[str, list[str]] = Body(...), slot: str = Body(...), designs: Made = Body(None)) -> dict[str, Any]:
         return leveling.suggest(project_id, level, choices, slot, designs)
+
+    @router.post("/joined")
+    def joined(project_id: str, level: int = Body(...), choices: dict[str, list[str]] = Body(...), designs: Made = Body(None),
+               design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
+        walk = leveling.walk(project_id, level, choices, designs, quiet=True)
+        return walk.joined().answer(design, job=job, have=[*walk.sheet["path_and_subpath"].get("joined_moves", []), *walk.draft["designs"].get("joined", [])])
 
     @router.post("/forge")
     def forge(project_id: str, level: int = Body(...), choices: dict[str, list[str]] = Body(...), designs: Made = Body(None),

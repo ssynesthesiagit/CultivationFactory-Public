@@ -5,7 +5,8 @@ from non_aspect_authority import book
 from tests.foundation_fight import ALLY, FOE, ME, RAY, Fight, _fighter, _no_faults, _stand, mechanics, picking, ready
 from tests.h1_support import script, use
 
-METHODS = {key: row for key, row in book.methods().items() if row["features"]}
+METHODS = {key: row for key, row in book.methods().items()
+           if row["features"] and row["source"]["path"].endswith("catalog.md")}  # a keeper's Methods need jars: test_gu plays them
 BY_KIT = ("METHOD-035", "METHOD-039", "METHOD-058", "METHOD-059", "METHOD-097", "METHOD-109", "METHOD-129")  # these ask for a weapon, a grapple, a shield, a consumable or Concentration
 PAY = ("tianxia.path.body_refining.feature.iron_voice", RAY, "tianxia.path.spirit_awakening.feature.soul_gaze")  # Stamina, Qi, Resonance
 

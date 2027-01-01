@@ -1,8 +1,8 @@
 """Interactions that cross turns, fighters or carried items in a Chakra fight."""
 import pytest
 
-from combat import armour, item_charges, needle, save_context
-from combat.gate2_runtime_models import Position
+from combat import armour, item_charges, needle, save_context, typed_reactions
+from combat.gate2_runtime_models import ActionIntent, Position, ReactionDecision
 from tests import h1_support as h
 from tests.foundation_fight import Fight, FOE, ME, ALLY, picking
 
@@ -57,6 +57,27 @@ def test_separate_charge_and_relay(monkeypatch):
         "weapon": 1, "skin": 1, "bell": 2}
     assert f.me.turn_flags["released"] == f.ally.turn_flags["released"]
     assert not item_charges.stores(f.e, f.me, f.me, "voice")
+
+
+def test_a_charged_item_is_an_answer_in_the_one_question_about_the_damage(monkeypatch):
+    monkeypatch.setitem(KIT["starting_kit"], "items", [{"item_id": "tianxia.mortal.gear.scale", "name": "Scale", "quantity": 1}])
+    f = duel(monkeypatch, 10, "chakra_imbuement.monster_material_battery", "chakra_imbuement.skin_battery_mark")
+    with picking("Scale"):
+        f.me_uses("Saturate Vessel: Action ×2", ME)
+    f.e.typed_reaction_rows[ME].append({"feature_id": "BRACE", "name": "Brace", "block": "generic", "kind": "damaged", "ask": True, "costs": [], "numbers": {},
+                                        "effects": [{"type": "damage_modifier", "flat": 3, "applies_to": "self"}]})
+    f.e.typed_ask_reactors, asked = frozenset({ME}), []
+
+    def decide(intent, checkpoint, reactor_id, source, context=None):
+        answers = f.e._reaction_trigger["window"]["answers"]
+        asked.append([one["name"] for one in answers])
+        return ReactionDecision(checkpoint=checkpoint, reactor_id=reactor_id, reaction_source_id=source, selection="USE",
+                                option_ids=(answers[0]["usual"],))
+
+    monkeypatch.setattr(f.e, "_reaction_decision", decide)
+    f.e._active_intent = ActionIntent(intent_id="blow", decision_id="d", candidate_id="c", state_version=0, actor_id=FOE, target_ids=(ME,))
+    assert typed_reactions.on_damage(f.e, f.me, 20, 0, "test", FOE, damage_type="FIRE") == 10
+    assert asked == [["Monster-Material Battery", "Brace"]] and not f.me.reaction_available
 
 
 @pytest.mark.parametrize("cl,count", [(1, 1), (10, 3), (20, 5)])

@@ -9,8 +9,9 @@ from factory_authoring import path_access
 from story import beasts, body, dao
 
 DENIZENS = json.loads(Path(__file__).with_name("denizens.json").read_text())
-BODIES = beast.ANIMALS | beast.SPIRITS
+BODIES = beast.ANIMALS | beast.SPIRITS | beast.GU_WILDS
 COST = {a: beasts._size(a) for a in beast.ANIMALS} | {a: beasts.BORN[b["pb"]][0] for a, b in beast.SPIRITS.items()}
+COST.update({a: b["level"] for a, b in beast.GU_WILDS.items()})
 SPECIALISTS = {
     "healer": ["Life"],
     "guard": ["the Shield", "the Guardian", "Protection", "the Spear"],
@@ -166,8 +167,27 @@ def group(rng, style, denizens, level, difficulty, role):
         for foe in foes[1::2]:
             foe["rival"] = True
         line += f" {left['name']} hold one side and {right['name']} hold the other."
+    if layer := style.get("labyrinth"):
+        from creatures.residents import place
+        place(layer["part"], level, foes, band)
+        if "court" in foes[0]:
+            line = f"The {foes[0]['court']} wait at the doors."
     if template := foes[0].get("build", {}).get("template"):
         line += " " + beast.TEMPLATES[template]["sign"]
+    if layer:
+        from combat.divinity import inhabitant, signs
+        for foe in foes:
+            if foe["role"] == "companion":
+                continue
+            if "picture" in foe:
+                clue = f"{foe['plan']} {foe['weakness']}" if "court" in foe else foe["description"]
+                line += f" {foe['name']} — {foe['sign']}. {clue}"
+                continue
+            state = "Great" if foe["role"] == "lord" else "Grown" if foe["seed"] % 3 else "Turning"
+            record = inhabitant(seed=foe["seed"], **({"state": state} | layer))
+            foe.get("build", foe)["divinity"] = record
+            foe["sign"] = signs(record)
+            line += f" {foe['name']} — {foe['sign']}."
     return foes, line
 
 
@@ -175,15 +195,19 @@ def draft(rules, foe):
     from creation import core
     rng = Random(foe["seed"])
     path, aspect = foe["path"], foe["aspect"]
-    choices = {"path": [body._id(path)], "aspect": [dao.aspects()[aspect]["record"]],
-               "method": [rng.choice(dao.suited(aspect, path))["id"]]}
+    choices = {"path": [body._id(path)]}
+    if aspect:
+        choices.update(aspect=[dao.aspects()[aspect]["record"]], method=[rng.choice(dao.suited(aspect, path))["id"]])
     if foe["role"] == "archer":
         from factory_authoring import treasure_weapons
         choices["treasure_weapon"] = [rng.choice([row["item_id"] for row in treasure_weapons.chassis_options()
                                                  if "Ammunition" in row["properties"]])]
         choices["wielded"] = ["treasure_weapon"]
-    return core.fill(rules, dict(id=str(foe["seed"]), name=foe["name"], level=foe["level"],
+    made = core.fill(rules, dict(id=str(foe["seed"]), name=foe["name"], level=foe["level"],
                                  power="rival/boss" if foe["role"] == "lord" else "supporting", choices=choices), seed=foe["seed"])
+    if "divinity" in foe:
+        made["divinity"] = foe["divinity"]
+    return made
 
 
 def feud(rivals):

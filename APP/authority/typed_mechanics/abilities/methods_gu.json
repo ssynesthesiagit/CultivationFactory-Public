@@ -1,0 +1,282 @@
+{
+  "method.143.circulation_first_out_of_the_jar": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "early_call": true
+    },
+    "compiled_by_plugin": true
+  },
+  "method.143.great_circulation_the_lid_stays_off": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "early_swap": true
+    },
+    "compiled_by_plugin": true
+  },
+  "method.144.circulation_table_scraps": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "scraps": true
+    }
+  },
+  "method.144.great_circulation_nothing_is_wasted": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "scraps_ally": 30
+    },
+    "compiled_by_plugin": true
+  },
+  "method.145.circulation_written_in_your_own_hand": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "blood_price": 3
+    }
+  },
+  "method.145.great_circulation_collected_from_theirs": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "refund": true
+    }
+  },
+  "method.146.circulation_mind_the_gap": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "long_fence": true
+    }
+  },
+  "method.146.great_circulation_somebody_is_at_the_fence": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "fence_step": 15
+    },
+    "compiled_by_plugin": true
+  },
+  "method.147.circulation_feed_one_from_the_other": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "transfer_pool",
+        "applies_to": "self"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per short rest"
+  },
+  "method.147.great_circulation_both_burn": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "both_burn": true
+    }
+  },
+  "method.148.circulation_feed_one_from_the_other": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "transfer_pool",
+        "applies_to": "self"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per short rest"
+  },
+  "method.148.great_circulation_both_burn": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "both_burn": true
+    }
+  },
+  "method.149.circulation_feed_one_from_the_other": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "transfer_pool",
+        "applies_to": "self"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per short rest"
+  },
+  "method.149.great_circulation_both_burn": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "both_burn": true
+    }
+  },
+  "method.150.circulation_feed_one_from_the_other": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "transfer_pool",
+        "applies_to": "self"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per short rest"
+  },
+  "method.150.great_circulation_both_burn": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "both_burn": true
+    }
+  }
+}

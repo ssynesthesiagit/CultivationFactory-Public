@@ -1,5 +1,5 @@
 // Generated from Bible-sourced rules by tools/newcomer_text_data.py.
-export const PATH_POOLS = {"qi": "Qi", "stamina": "Stamina", "resonance": "Resonance", "chakra": "Chakra Points"};
+export const PATH_POOLS = {"qi": "Qi", "stamina": "Stamina", "resonance": "Resonance", "chakra": "Chakra Points", "nectar": "Nectar"};
 export const RESOURCE_RULES = {};
 Object.assign(RESOURCE_RULES, {
   "Affliction Adaptation": [
@@ -139,14 +139,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Bite": [
     {
-      "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite",
-      "name": "Deep Bite",
-      "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Deep Bite: Spend 1 CP or Focus to make Bite last 1 minute (target must spend an Action and beat your Save DC to clear it)."
+      "source": "tianxia.talent.peg_cricket.bite_the_stick",
+      "name": "Bite the Stick",
+      "text": "Bite the Stick\nAction\nRange: 5 ft\nCost: 5 Nectar\nChoose yourself or one ally. It regains 4d8 Hit Points. End Frightened on it."
     },
     {
-      "source": "foundation.black_jaguar_shadow_pelt.low_bite",
-      "name": "Low Bite",
-      "text": "Features\n - Low Bite: No Action, when you hit a hostile creature within 5 feet, spend 1 Scent. Deal PB d6 extra damage of the hit's type. If it was already below half its maximum Hit Points, it falls Prone."
+      "source": "tianxia.subpath.gu.host.feature.they_bite_back",
+      "name": "They Bite Back",
+      "text": "CL 23 — They Bite Back\nOnce per round when a creature hits you with a melee attack, make one unarmed strike against it for no action."
     }
   ],
   "Bitter Dreg": [],
@@ -1511,6 +1511,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: Mouthful\n- Maximum: 1\n- Starting: 0\n- Gain: Swallow the Blow gives you 1 Mouthful worth as many points as the damage it stopped. Record the amount stopped.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn or when spent\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Spit Iron\n - Poison-Burning Liver"
     }
   ],
+  "Nectar": [
+    {
+      "source": "authority/bible/01_cultivators_handbook/06b_gu.md",
+      "name": "Nectar",
+      "text": "Cultivation Points: Nectar (Gu CL × key ability modifier, minimum Gu CL)\nRecovery: Short Rest: Nectar equal to Gu CL (1/Long Rest) · Long Rest: Half maximum Nectar (rounded down) · Full Cultivation Session: Full (1/Long Rest)"
+    }
+  ],
   "Nightmare Essence": [
     {
       "source": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.the_dream_finds_another_sleeper",
@@ -1592,6 +1599,18 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL33 — Stake the Ending\nWhen you create a Borrowed Ending, you may move your Omen die into its token. While the token lasts, the bearer may invoke that die on its own attack roll or saving throw for free without a Reaction, even if you become Fate-Tangled. If the replacement turns failure into success, the bearer immediately regains 30d10 Hit Points. An unused die expires with the token."
     }
   ],
+  "Openings": [
+    {
+      "source": "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain",
+      "name": "Court of Measured Openings",
+      "text": "Court of Measured Openings (Martial Domain)\nAction or Bonus Action\n30-ft Emanation\nDuration: 1 minute\nCost: Expend Martial Focus\n1/Short Rest\nEvery twitch, inhale, and weight-shift inside your court becomes glaringly transparent:\n- Your first attack each turn against any enemy inside the Domain has Advantage without needing to Feint.\n- Gain one extra Reaction per round usable exclusively for Parry and Riposte / Parry Anything.\n- Your Needle attacks score a Critical Hit on 19–20 inside the Domain."
+    },
+    {
+      "source": "tianxia.talent.primal_chaos.six_is_enough",
+      "name": "Six Is Enough",
+      "text": "Six Is Enough\nWhile your Shape has exactly six Openings\nYour Shape has +2 AC and Advantage on all saving throws. Once per turn when it hits, you may move 15 feet without provoking Opportunity Attacks."
+    }
+  ],
   "Overflow Calamity": [
     {
       "source": "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation",
@@ -1629,7 +1648,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.formations.additional_pattern_repeatable",
       "name": "Additional Pattern",
-      "text": "- Additional Pattern (Repeatable): Learn 1 additional Basic Pattern."
+      "text": "- Additional Pattern (Repeatable): Learn 1 additional Basic Pattern, old or new."
     },
     {
       "source": "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
@@ -2088,9 +2107,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL23 — Wake Beside the Fallen\nWhen Soul Harvest or Capture at the Brink gives you a Soul Fragment, you may spend it immediately to Raise Specter in an empty space beside its source without spending an Action or Resonance. The specter immediately performs Guard the Threshold or Spectral Strike, according to its kind."
     },
     {
-      "source": "tianxia.path.spirit_awakening.feature.the_fragment_stands_in",
-      "name": "The Fragment Stands In",
-      "text": "CL 36 — The Fragment Stands In\nWhen an ally inside your Dao Territory would drop to 0 Hit Points, your Soul Fragment may stand in the wound: the Fragment vanishes and the ally keeps 3 × CL Hit Points instead. You take no damage from losing it this way and may use Soul Splitting again at once for half its cost. Each ally can be saved this way once per fight."
+      "source": "insight.soul-devouring-scripture",
+      "name": "Soul-Devouring Scripture",
+      "text": "Soul-Devouring Scripture\nRequires: Qi Devourer, access to a forbidden or predatory manual, CL12+ · Ability Bonus (+1): Constitution, Wisdom, Charisma\nAbility Increase (Level Selection): Increase your Constitution, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.\nWhen Qi Devourer consumes essence from a sentient creature, you may take a deeper soul fragment.\nIf you do:\n- regain 4 additional Qi;\n- learn one dominant emotion, unresolved oath, major fear, or active spiritual allegiance carried by the victim; and\n- the victim suffers Soul Depletion.\nSoul Depletion\nUntil repaired, the victim has Disadvantage on its first saving throw in each scene against possession, dream intrusion, emotional manipulation, or soul damage; cannot yield another soul fragment to you; and displays a visible spiritual wound to Qi Sensing.\nSoul Depletion is repaired by one of the following:\n- a 1-hour spiritual treatment that succeeds on a Medicine or Cultivation Check against your Qi Cultivation Save DC;\n- Spiritual Exorcism whose Source CL is at least yours;\n- a Full Cultivation Session performed under a soul-repair Method, Foundation, Spirit, or Samsara Source Rule whose Source CL is at least yours; or\n- another Source Rule that expressly repairs Soul Depletion.\nThis Insight does not trap the complete soul or prevent resurrection unless another higher-authority Source Rule expressly does so."
     }
   ],
   "Soul Treasure Hit Points": [],

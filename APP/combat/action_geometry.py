@@ -193,6 +193,9 @@ def origins(engine, actor, action):
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
         return []
     out = []
+    if "stock" in action.parameters and action.target_kind != "SELF":
+        from .living_sources import origins as call_origins
+        out.extend(call_origins(engine, actor))
     typed = (action.parameters or {}).get('typed') or {}
     pair = None
     for row in (*(typed.get('effects') or ()), *_lent(engine, actor, action)):
@@ -342,7 +345,7 @@ def marked_places(engine, actor, row):
             continue
         if row.get('summon'):
             mine = other.summon or {}
-            if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group'), mine.get('kin')):
+            if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group'), mine.get('kin'), mine.get('family')):
                 continue
             reach_ft = mine['command_range_ft']
         elif bears_mark(other, row.get('by') or actor.entity_id, row.get('mark')):  # a lent origin: the lender's mark

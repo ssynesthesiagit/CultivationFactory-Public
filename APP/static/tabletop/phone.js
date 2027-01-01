@@ -125,22 +125,24 @@ export function createPhone(table) {
   }
 
   // ---------------------------------------------------------------- the camera
-  // `covered`: how much of the bottom of the map a panel hides.
-  function frame(focus = framed(), covered = following() ? story.offsetHeight : 0) {
-    const {width, height} = board.viewport.getBoundingClientRect(), free = height - covered;
+  // `panel`: what hides the bottom of the map, or on its side the right of it.
+  function frame(focus = framed(), panel = following() && story) {
+    const map = board.viewport.getBoundingClientRect(), {width, height} = map, over = panel && panel.getBoundingClientRect();
+    const beside = over && over.top <= map.top, wide = beside ? Math.min(width, over.left - map.left) : width;
+    const free = over && !beside && over.left < map.right ? Math.min(height, over.top - map.top) : height;
     const spots = focus.map(actor => ({x: actor.position.x, y: actor.position.y, size: actor.footprint?.width_cells || 1}));
     if (!spots.length) return board.fit();
     board.glide(() => {
       const ends = axis => [Math.min(...spots.map(s => s[axis])), Math.max(...spots.map(s => s[axis] + s.size))];
       const [[left, right], [top, bottom]] = [ends("x"), ends("y")];
-      const zoom = Math.max(ZOOM, Math.min(1, width / ((right - left + .6) * CELL), free / ((bottom - top + .6) * CELL)));
+      const zoom = Math.max(ZOOM, Math.min(1, wide / ((right - left + .6) * CELL), free / ((bottom - top + .6) * CELL)));
       board.zoomBy(zoom / board.view.zoom);
       // Too far apart for one picture: lean towards the others and keep the first just inside.
       const centre = (from, to, first, size) => {
         const room = size / (CELL * zoom), most = room < to - from + .5 ? Math.max(0, room / 2 - 1.2) : Infinity;
         return Math.min(first + most, Math.max(first - most, (from + to) / 2 - .5));
       };
-      board.centerOn(centre(left, right, spots[0].x, width), centre(top, bottom, spots[0].y, free) + covered / 2 / (CELL * zoom));
+      board.centerOn(centre(left, right, spots[0].x, wide) + (width - wide) / 2 / (CELL * zoom), centre(top, bottom, spots[0].y, free) + (height - free) / 2 / (CELL * zoom));
     });
   }
 
@@ -207,7 +209,7 @@ export function createPhone(table) {
       if (aimed !== id) return;
       if (app.menu) body.replaceChildren(...waysAt(id, friend));
     }
-    frame([target, ...(me ? [me] : [])], aimPanel.offsetLeft < stage.offsetWidth ? aimPanel.offsetHeight : 0); // on its side the panel stands beside the map
+    frame([target, ...(me ? [me] : [])], aimPanel);
   }
 
   function standing(target, me) {

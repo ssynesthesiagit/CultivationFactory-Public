@@ -40,9 +40,19 @@ def plain(text: Any) -> str:
 
 
 def resource_name(resource: str, amount=None) -> str:
-    if resource.startswith("resource:uses.") or resource.startswith("resource:typed."):
+    if resource.startswith((*resource_labels.COUNTERS, "resource:typed.")):
         return "use"
     return resource_labels.resource_name(resource, amount)
+
+
+def short_of(actor: Any, pool: str, amount: int) -> str:
+    """Why a price cannot be paid."""
+    held, name = actor.resources.get(pool, 0), resource_name(pool, 2)
+    if name == "use" or pool.startswith("resource:uses."):
+        return "No uses left."
+    if held >= amount:
+        return f"Your {name} cannot pay for it now."
+    return f"You have {held} {name}, it costs {amount}." if actor.resource_maximums.get(pool, 0) > 1 else f"Your {name} is spent."
 
 
 def is_second_person(name: Any) -> bool:
@@ -530,6 +540,9 @@ def _checkpoint_sentence(moment: str, target: str, actor: str, action: str, reac
         "ATTACK_MISSED": f"{actor}'s {action or 'attack'} missed {target}",
         "TECHNIQUE_DECLARED": f"{actor} uses {action or 'an ability'} on {target}",
         "LEAVE_REACH": f"{actor or target} leaves {reactor}'s reach",
+        "SAVE_FORCED": f"{actor}'s {action or 'ability'} makes {target} roll a saving throw",
+        "TECHNIQUE_COUNTERED": f"{actor}'s {action or 'ability'} countered {target}'s technique",
+        "PATTERN_UNWOVEN": f"{actor}'s {action or 'ability'} unwove {target}'s pattern",
         # "is being moved" needs the preposition attached to the source name, so the source is
         # joined with "by" rather than with the "from ..." clause ("moved by from Right's Shove").
         "FORCED_MOVEMENT": f"{target} is being moved{_named_clause(target, actor, action, 'by') or ' by an effect'}",
@@ -582,7 +595,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
             and trigger.get("prompt")):
         # A placement square the reactor chooses for its own action is a choice, not a reaction to oneself.
         return str(prompt.get("moment", ""))
-    if has_contextual_action and not trigger.get("roll_kind"):
+    if has_contextual_action and not trigger.get("roll_kind") and moment != "DAMAGE_APPLICATION":
         # "by" names the chooser/reactor in the table envelope. The triggering
         # action belongs to its structured actor, which can be another creature.
         # An unknown source stays unknown rather than borrowing the reactor.
@@ -591,7 +604,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
             # The checkpoint's own sentence when it has one; the generic one (e.g. a Jester outcome) otherwise.
             return (_checkpoint_sentence(moment, target, source, action, reactor)
                     or f"{source}'s {action} triggered a reaction affecting {target}.")
-    if context.get("extension_choice") and not trigger.get("prepared") and not has_explicit_trigger:
+    if context.get("extension_choice") and not (trigger.get("prepared") or trigger.get("window") or has_explicit_trigger):
         # Without a scoped receipt or structured action/affected pair, the
         # extension's own moment text is the only reliable description.
         return str(prompt.get("moment", ""))
@@ -599,7 +612,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
     if roll_kind:
         roll = {"attack": "attack roll", "save": "saving throw", "check": "ability check"}.get(roll_kind, "d20 roll")
         ability = _ability_name(trigger.get("save_ability"))
-        if moment.startswith(("D20_REROLL", "D20_REWRITE")):
+        if moment.startswith(("D20_REROLL", "D20_REWRITE")) or trigger.get("roll_record_id"):
             # A reroll/retry prompt is only legal once the d20 is already rolled, so it must say which roll it is
             # about, what came of it, and what caused it. Saying
             # "failed" of every such prompt called a successful roll a failure, and reading the history could
@@ -670,16 +683,21 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
     return f"Something just happened that {target} can react to."
 
 
+def effect_lines(text: str) -> list[str]:
+    """The lines of a printed rule that say what it does."""
+    return [line for line in text.splitlines() if line and not re.match(
+        r"^(?:(?:Action Type|Timing Detail|Trigger|Cost|Range|Target|Area|Duration|Use Limit|Limit|Prerequisite):|"
+        r"(?:Reaction|Action|Bonus Action|No Action|Augment)(?:$|.* \| )|Choose one of the following:)", line, re.I)]
+
+
 def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, definitions: dict, rules: dict) -> dict:
     """Enrich an existing response without changing its answer contract or mechanics."""
     metadata = {}
     if engine is not None:
         from .d20_rewrite import decision_text as rewrite_text
         from .typed_reactions import mode_text
-        from .alternative_payments import description as spend_text
         for result in (describe(engine, context, rules), rewrite_text(engine, context, rules),
-                       mode_text(engine, context, rules),
-                       spend_text(engine, context, rules)):
+                       mode_text(engine, context, rules)):
             if isinstance(result, dict):
                 metadata.update(result)
     trigger = context.get("choice_trigger") or {}
@@ -712,8 +730,7 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
         engine.state.actors[context["reactor_id"]], feature, [cost_parts(cost) for cost in row["costs"]]))
     if row.get("resource_id"):
         if row.get("block") == "damage_soak":
-            spend = trigger.get("automatic_spend")
-            costs = f"{spend} {resource_name(row['resource_id'])} selected by the table; up to {row['max_spend']} allowed" if spend else f"up to {row['max_spend']} {resource_name(row['resource_id'])}"
+            costs = f"up to {row['max_spend']} {resource_name(row['resource_id'])}"
         else:
             costs = costs_text([(row["resource_id"], row.get("cost", 0))])
     opportunity = row.get("block") == "opportunity" or context.get("reaction_source_id") == "system:combat.opportunity_attack"
@@ -762,25 +779,21 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     # The stripped text is normalized the same way as "rules", so a summary never re-introduces a
     # bare "CP" the paying-pool wording just explained, and a text with no selection block is
     # published unchanged.
-    def effect_text(body: str) -> list:
-        return [line for line in body.splitlines() if line and not re.match(
-            r"^(?:(?:Action Type|Timing Detail|Trigger|Cost|Range|Target|Area|Duration|Use Limit|Limit|Prerequisite):|"
-            r"(?:Reaction|Action|Bonus Action|No Action)$|Choose one of the following:)", line, re.I)]
-    effect_lines = effect_text(printed if offers_options else plain(_build_time_selection(text)))
-    if not effect_lines and not offers_options:
+    told = effect_lines(printed if offers_options else plain(_build_time_selection(text)))
+    if not told and not offers_options:
         # The options ran to the end of the text, so there is no procedure to fall back to and
         # lifting the selection would leave the player a summary of nothing.  The owner's wording is
         # the better of the two, so keep it.
-        effect_lines = effect_text(printed)
+        told = effect_lines(printed)
     # A choice without printed words is told by its trigger, its cost and its own buttons.
-    summary = "\n".join(effect_lines[:4]) or ("" if offers_options else "No printed rule summary is available for this decision.")
+    summary = "\n".join(told[:4]) or ("" if offers_options else "No printed rule summary is available for this decision.")
     trigger_data = context.get("choice_trigger") or {}
     has_trigger_provenance = (bool(trigger_data.get("source_definition_id") or trigger_data.get("source_id")
                                   or trigger_data.get("roll_kind") or trigger_data.get("action_name"))
                               or (bool(prompt.get("action")) and bool(prompt.get("affected"))))
     actual_trigger = trigger_text(context, prompt, actors, definitions)
     supplied_trigger = (metadata.get("trigger") or metadata.get("display_trigger")
-                        or (prompt.get("moment") if context.get("extension_choice") else None))
+                        or (prompt.get("moment") if context.get("extension_choice") and not trigger_data.get("window") else None))
     if has_trigger_provenance:
         # Provenance identifies the action/creature; provider text can carry
         # printed consequences or limits that must survive that identification.

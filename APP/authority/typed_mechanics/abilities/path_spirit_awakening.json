@@ -1048,47 +1048,29 @@
     "by": "self",
     "weapon": true,
     "limit": "once_per_round",
+    "optional": true,
+    "name": "Ancestral Execution Name: Disadvantage on its next Wisdom save against fear",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Spend 1 CP: Ancestral Execution Name: Disadvantage on its next Wisdom save against fear",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 1
-        }
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "WIS"
        ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 1
-        }
+       "against": [
+        "frightened"
        ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "save",
-         "abilities": [
-          "WIS"
-         ],
-         "against": [
-          "frightened"
-         ],
-         "next": true
-        },
-        "duration": "one_minute"
-       }
-      ]
+       "next": true
+      },
+      "duration": "one_minute"
      }
     ]
    }
@@ -5307,60 +5289,54 @@
      "group": "ancestral_legion"
     },
     "limit": "once_per_turn",
+    "while": "ancestral_ascension",
+    "cause": "ancestral_legion+legion_",
+    "once_group": "legion_arrival",
+    "optional": true,
+    "name": "Call an ally",
+    "costs": [
+     {
+      "resource_id": "resource:named.favor",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Call an ally",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.favor",
-         "amount": 1
-        }
-       ]
-      ],
+      "type": "extra_targets",
+      "who": "ally",
+      "range_ft": 0,
+      "count": 1,
+      "sight": false,
+      "prefer": "all",
       "effects": [
        {
-        "type": "extra_targets",
-        "who": "ally",
-        "range_ft": 0,
-        "count": 1,
-        "sight": false,
-        "prefer": "all",
-        "effects": [
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": "any",
+        "saved_cell": "first",
+        "chooser": "target",
+        "unwilling": false,
+        "on_arrival": [
          {
-          "type": "teleport",
-          "applies_to": "target",
-          "distance_ft": "any",
-          "saved_cell": "first",
-          "chooser": "target",
-          "unwilling": false,
-          "on_arrival": [
+          "type": "paid_option",
+          "name": "Melee attack",
+          "payer": "target",
+          "effects": [
            {
-            "type": "paid_option",
-            "name": "Melee attack",
-            "payer": "target",
-            "effects": [
-             {
-              "type": "granted_weapon_attack",
-              "by": "target",
-              "at": "first",
-              "melee": true,
-              "advantage": true
-             }
-            ]
+            "type": "granted_weapon_attack",
+            "by": "target",
+            "at": "first",
+            "melee": true,
+            "advantage": true
            }
           ]
          }
-        ],
-        "exclude_self": true
+        ]
        }
-      ]
+      ],
+      "exclude_self": true
      }
-    ],
-    "while": "ancestral_ascension",
-    "cause": "ancestral_legion+legion_",
-    "once_group": "legion_arrival"
+    ]
    }
   ],
   "options": []
@@ -14987,45 +14963,77 @@
      "tianxia.tradition.spirit.dream_eater.feature.nightmare_touch",
      "tianxia.tradition.spirit.dream_eater.feature.sleeping_curse"
     ],
-    "effects": [
+    "limit": "once_per_turn",
+    "once_group": "stolen_dreams.1",
+    "optional": true,
+    "name": "Stolen Dreams",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "Stolen Dreams",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:named.dream_morsel",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "stolen_dream",
-        "label": "Stolen Dream",
-        "applies_to": "self",
-        "duration": "special"
-       },
-       {
-        "type": "mark",
-        "mark": "Stolen Dream",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_removed"
-        }
-       }
-      ]
+      "resource_id": "resource:core.resonance",
+      "amount": 2
      }
     ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "stolen_dream",
+      "label": "Stolen Dream",
+      "applies_to": "self",
+      "duration": "special"
+     },
+     {
+      "type": "mark",
+      "mark": "Stolen Dream",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "mark": "Nightmare Scar",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike",
+     "tianxia.path.spirit_awakening.feature.domain_pressure",
+     "tianxia.tradition.spirit.dream_eater.feature.a_taste_of_waking",
+     "tianxia.tradition.spirit.dream_eater.feature.dream_eater_ascension",
+     "tianxia.tradition.spirit.dream_eater.feature.dream_walker",
+     "tianxia.tradition.spirit.dream_eater.feature.eat_the_hour_before_dawn",
+     "tianxia.tradition.spirit.dream_eater.feature.nightmare_touch",
+     "tianxia.tradition.spirit.dream_eater.feature.sleeping_curse"
+    ],
     "limit": "once_per_turn",
-    "once_group": "stolen_dreams.1"
+    "once_group": "stolen_dreams.1",
+    "optional": true,
+    "name": "Stolen Dreams with a Dream Morsel",
+    "costs": [
+     {
+      "resource_id": "resource:named.dream_morsel",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "stolen_dream",
+      "label": "Stolen Dream",
+      "applies_to": "self",
+      "duration": "special"
+     },
+     {
+      "type": "mark",
+      "mark": "Stolen Dream",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
    }
   ],
   "while_active": [
@@ -16938,7 +16946,6 @@
      "for": {
       "op": "advantage"
      },
-     "ask": true,
      "group_failures": 2
     }
    }
@@ -16975,23 +16982,16 @@
     "by": "self",
     "mark": "Resonance",
     "subject": "charmed|frightened|possessed|dream_haunted|marked Nightmare Scar|grief_strained|oath_bound|transformed|disguised|dying|spiritually_contaminated",
+    "optional": true,
+    "name": "Record the Disturbance",
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Record the Disturbance",
-      "ways": [
-       []
-      ],
-      "effects": [
-       {
-        "type": "mark",
-        "mark": "Echo Entry",
-        "duration": {
-         "kind": "scene"
-        },
-        "applies_to": "target"
-       }
-      ]
+      "type": "mark",
+      "mark": "Echo Entry",
+      "duration": {
+       "kind": "scene"
+      },
+      "applies_to": "target"
      }
     ]
    }
@@ -19559,44 +19559,38 @@
      "marked resonance",
      "not marked pursuit mark"
     ],
+    "optional": true,
+    "name": "Pursuit Mark",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 2
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Pursuit Mark",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "mark",
-        "mark": "Pursuit Mark",
-        "duration": {
-         "kind": "scene"
-        },
-        "exclusive": true,
-        "applies_to": "target"
-       },
-       {
-        "type": "mark",
-        "mark": "Resonance",
-        "duration": {
-         "kind": "scene"
-        },
-        "applies_to": "target"
-       },
-       {
-        "type": "state",
-        "name": "pursued_soul",
-        "applies_to": "target",
-        "duration": "special",
-        "label": "Pursued"
-       }
-      ]
+      "type": "mark",
+      "mark": "Pursuit Mark",
+      "duration": {
+       "kind": "scene"
+      },
+      "exclusive": true,
+      "applies_to": "target"
+     },
+     {
+      "type": "mark",
+      "mark": "Resonance",
+      "duration": {
+       "kind": "scene"
+      },
+      "applies_to": "target"
+     },
+     {
+      "type": "state",
+      "name": "pursued_soul",
+      "applies_to": "target",
+      "duration": "special",
+      "label": "Pursued"
      }
     ]
    },
@@ -27296,45 +27290,39 @@
      "resource_id": "resource:named.fate_tension",
      "than": "pb"
     },
-    "effects": [
+    "self": "not surprised",
+    "optional": true,
+    "name": "An Omen is already prepared",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "An Omen is already prepared",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "spend_resource",
-        "applies_to": "self",
-        "resource_id": "resource:named.omen_die",
-        "flat": 20
-       },
-       {
-        "type": "gain_resource",
-        "applies_to": "self",
-        "resource_id": "resource:named.omen_die",
-        "dice": {
-         "count": 1,
-         "sides": 20
-        }
-       },
-       {
-        "type": "state",
-        "name": "omen_held",
-        "label": "Omen die held",
-        "applies_to": "self",
-        "duration": "special"
-       }
-      ]
+      "resource_id": "resource:core.resonance",
+      "amount": 1
      }
     ],
-    "self": "not surprised"
+    "effects": [
+     {
+      "type": "spend_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.omen_die",
+      "flat": 20
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.omen_die",
+      "dice": {
+       "count": 1,
+       "sides": 20
+      }
+     },
+     {
+      "type": "state",
+      "name": "omen_held",
+      "label": "Omen die held",
+      "applies_to": "self",
+      "duration": "special"
+     }
+    ]
    }
   ]
  },
@@ -27761,50 +27749,44 @@
     "by": "any",
     "on": "ally",
     "subject": "inside vessel of ten thousand sorrows",
+    "optional": true,
+    "name": "An Empty Chair",
+    "costs": [
+     {
+      "resource_id": "resource:named.sorrow_burden",
+      "amount": 2
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "An Empty Chair",
-      "ways": [
-       [
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Empty Chair",
+      "duration": {
+       "kind": "until_start_of_its_next_turn"
+      }
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Empty Chair",
+       "center": "target",
+       "shape": "square",
+       "size_ft": 5,
+       "duration": {
+        "kind": "until_start_of_its_next_turn"
+       },
+       "inside": [
         {
-         "resource_id": "resource:named.sorrow_burden",
-         "amount": 2
+         "id": "chair",
+         "name": "Empty Chair",
+         "who": "hostile",
+         "is": "mourning_weight",
+         "throughout": "vessel of ten thousand sorrows",
+         "condition_from_center": "frightened"
         }
        ]
-      ],
-      "effects": [
-       {
-        "type": "mark",
-        "applies_to": "target",
-        "mark": "Empty Chair",
-        "duration": {
-         "kind": "until_start_of_its_next_turn"
-        }
-       },
-       {
-        "type": "zone",
-        "zone_spec": {
-         "name": "Empty Chair",
-         "center": "target",
-         "shape": "square",
-         "size_ft": 5,
-         "duration": {
-          "kind": "until_start_of_its_next_turn"
-         },
-         "inside": [
-          {
-           "id": "chair",
-           "name": "Empty Chair",
-           "who": "hostile",
-           "is": "mourning_weight",
-           "throughout": "vessel of ten thousand sorrows",
-           "condition_from_center": "frightened"
-          }
-         ]
-        }
-       }
-      ]
+      }
      }
     ]
    },
@@ -28020,157 +28002,151 @@
     "of": [
      "tianxia.tradition.spirit.grief_eater.feature.taste_of_sorrow"
     ],
+    "triggering_condition": true,
+    "optional": true,
+    "name": "Eat the Bitter Memory",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 3
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Eat the Bitter Memory",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 3
-        }
-       ]
-      ],
-      "effects": [
+      "type": "choose_effects",
+      "name": "Bitter Memory",
+      "count": 1,
+      "options": [
        {
-        "type": "choose_effects",
-        "name": "Bitter Memory",
-        "count": 1,
-        "options": [
+        "label": "Consume",
+        "effects": [
          {
-          "label": "Consume",
-          "effects": [
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "charmed",
+           "frightened",
+           "nightmare_scar",
+           "despair",
+           "grief_paralysis",
+           "emotional_corruption",
+           "memory_emotion_wound",
+           "mark:nightmare scar"
+          ],
+          "on_success": "end",
+          "choose_instance": true,
+          "ended": [
            {
-            "type": "end_effect",
-            "applies_to": "target",
-            "conditions": [
-             "charmed",
-             "frightened",
-             "nightmare_scar",
-             "despair",
-             "grief_paralysis",
-             "emotional_corruption",
-             "memory_emotion_wound",
-             "mark:nightmare scar"
-            ],
-            "on_success": "end",
-            "choose_instance": true,
-            "ended": [
-             {
-              "type": "gain_resource",
-              "applies_to": "self",
-              "resource_id": "resource:named.sorrow_burden",
-              "flat": 1
-             },
-             {
-              "type": "damage",
-              "applies_to": "self",
-              "dice": {
-               "count": 1,
-               "sides": 8
-              },
-              "damage_types": [
-               "psychic"
-              ],
-              "unreducible": true
-             }
-            ],
-            "to_maker": [
-             {
-              "type": "mark",
-              "mark": "Resonance",
-              "applies_to": "target",
-              "duration": {
-               "kind": "until_end_of_your_next_turn"
-              }
-             },
-             {
-              "type": "mark",
-              "mark": "Sorrow Source",
-              "applies_to": "target",
-              "duration": {
-               "kind": "until_end_of_your_next_turn"
-              }
-             }
-            ],
-            "maker_if": "$event:instance"
-           }
-          ]
-         },
-         {
-          "label": "Suppress",
-          "effects": [
-           {
-            "type": "end_effect",
-            "applies_to": "target",
-            "conditions": [
-             "charmed",
-             "frightened",
-             "nightmare_scar",
-             "despair",
-             "grief_paralysis",
-             "emotional_corruption",
-             "memory_emotion_wound",
-             "mark:nightmare scar"
-            ],
-            "choose_instance": true,
-            "on_success": "suppress",
-            "until": "actor",
-            "to_maker": [
-             {
-              "type": "mark",
-              "mark": "Resonance",
-              "applies_to": "target",
-              "duration": {
-               "kind": "until_end_of_your_next_turn"
-              }
-             },
-             {
-              "type": "mark",
-              "mark": "Sorrow Source",
-              "applies_to": "target",
-              "duration": {
-               "kind": "until_end_of_your_next_turn"
-              }
-             }
-            ],
-            "maker_if": "$event:instance"
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:named.sorrow_burden",
+            "flat": 1
            },
            {
             "type": "damage",
             "applies_to": "self",
             "dice": {
-             "count": 2,
+             "count": 1,
              "sides": 8
             },
             "damage_types": [
              "psychic"
             ],
             "unreducible": true
+           }
+          ],
+          "to_maker": [
+           {
+            "type": "mark",
+            "mark": "Resonance",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
            },
            {
-            "type": "advantage",
+            "type": "mark",
+            "mark": "Sorrow Source",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "save",
-             "next": true,
-             "against": [
-              "charmed",
-              "frightened"
-             ],
-             "abilities": []
-            },
-            "on": "its next saves"
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
            }
-          ]
+          ],
+          "maker_if": "$event:instance"
+         }
+        ]
+       },
+       {
+        "label": "Suppress",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "charmed",
+           "frightened",
+           "nightmare_scar",
+           "despair",
+           "grief_paralysis",
+           "emotional_corruption",
+           "memory_emotion_wound",
+           "mark:nightmare scar"
+          ],
+          "choose_instance": true,
+          "on_success": "suppress",
+          "until": "actor",
+          "to_maker": [
+           {
+            "type": "mark",
+            "mark": "Resonance",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           },
+           {
+            "type": "mark",
+            "mark": "Sorrow Source",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ],
+          "maker_if": "$event:instance"
+         },
+         {
+          "type": "damage",
+          "applies_to": "self",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ],
+          "unreducible": true
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "against": [
+            "charmed",
+            "frightened"
+           ],
+           "abilities": []
+          },
+          "on": "its next saves"
          }
         ]
        }
       ]
      }
-    ],
-    "triggering_condition": true
+    ]
    }
   ],
   "options": [],
@@ -31901,50 +31877,44 @@
      "tianxia.tradition.spirit.heartbinder.feature.chain_of_devotion"
     ],
     "to": "subject",
+    "optional": true,
+    "name": "Courage Shared",
+    "costs": [
+     {
+      "resource_id": "resource:named.devotion",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Courage Shared",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.devotion",
-         "amount": 1
-        }
-       ]
-      ],
+      "type": "on_doer",
       "effects": [
        {
-        "type": "on_doer",
-        "effects": [
-         {
-          "type": "end_effect",
-          "applies_to": "target",
-          "conditions": [
-           "frightened",
-           "prone"
-          ],
-          "select": "any",
-          "count": "all"
-         },
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "key_ability_modifier",
-          "dice": {
-           "bonus_formula": "double_pb"
-          }
-         }
-        ]
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "frightened",
+         "prone"
+        ],
+        "select": "any",
+        "count": "all"
        },
        {
-        "type": "movement",
+        "type": "temp_hp",
         "applies_to": "target",
-        "distance_ft": "half_speed",
-        "no_opportunity_attacks": true,
-        "optional": true
+        "formula": "key_ability_modifier",
+        "dice": {
+         "bonus_formula": "double_pb"
+        }
        }
       ]
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": "half_speed",
+      "no_opportunity_attacks": true,
+      "optional": true
      }
     ]
    }
@@ -32415,51 +32385,45 @@
     "on": "enemy",
     "mark": "Resonance",
     "within_ft": 30,
-    "effects": [
+    "actor": "self|marked Vow Mark",
+    "optional": true,
+    "name": "Stand Together",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "Stand Together",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.devotion",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "ally",
-        "range_ft": 30,
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb+key"
-         },
-         {
-          "type": "state",
-          "name": "stood_together",
-          "label": "Stand Together",
-          "applies_to": "target",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
-         }
-        ],
-        "exclude_self": false,
-        "bearing_mark": "Vow Mark",
-        "requires_state": [
-         "not stood_together"
-        ]
-       }
-      ]
+      "resource_id": "resource:named.devotion",
+      "amount": 1
      }
     ],
-    "actor": "self|marked Vow Mark"
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       },
+       {
+        "type": "state",
+        "name": "stood_together",
+        "label": "Stand Together",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
+       }
+      ],
+      "exclude_self": false,
+      "bearing_mark": "Vow Mark",
+      "requires_state": [
+       "not stood_together"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -43840,120 +43804,114 @@
      "tianxia.tradition.spirit.mirror_speaker.feature.inverted_glance"
     ],
     "to": "actor",
+    "on": "team",
+    "optional": true,
+    "name": "Reflected Consequence",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Reflected Consequence",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
+      "type": "if_marked",
+      "mark": "Reflection Trace",
       "effects": [
        {
-        "type": "if_marked",
-        "mark": "Reflection Trace",
-        "effects": [
-         {
-          "type": "menu",
-          "id": "spiritual_pressure",
-          "name": "Spiritual Pressure",
-          "label": "Choose one Spiritual Pressure effect",
-          "count": 1,
-          "cast_only": true,
-          "options": [
-           "Heavy Soul",
-           "Stilled Intent",
-           "Shaken Purpose",
-           "Repelled Heart",
-           "Opened Spirit"
-          ],
-          "default": [
-           "Heavy Soul"
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "on": "walk",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
-          "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
-          "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
-          },
-          "on": "its next attack roll",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
-          "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
-         },
-         {
-          "type": "held_at_distance",
-          "applies_to": "target",
-          "mode": "closer",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
-          "option": "Repelled Heart",
-          "menu": "spiritual_pressure"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "abilities": [
-            "INT",
-            "WIS",
-            "CHA"
-           ],
-           "against": [
-            "category:spirit_feature"
-           ]
-          },
-          "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
-          "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
-         }
+        "type": "menu",
+        "id": "spiritual_pressure",
+        "name": "Spiritual Pressure",
+        "label": "Choose one Spiritual Pressure effect",
+        "count": 1,
+        "cast_only": true,
+        "options": [
+         "Heavy Soul",
+         "Stilled Intent",
+         "Shaken Purpose",
+         "Repelled Heart",
+         "Opened Spirit"
+        ],
+        "default": [
+         "Heavy Soul"
         ]
        },
        {
-        "type": "if_not_marked",
-        "mark": "Reflection Trace",
-        "effects": [
-         {
-          "type": "mark",
-          "mark": "Reflection Trace",
-          "duration": {
-           "kind": "until_removed"
-          },
-          "applies_to": "target"
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "on": "walk",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "option": "Heavy Soul",
+        "menu": "spiritual_pressure"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "option": "Stilled Intent",
+        "menu": "spiritual_pressure"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
          }
-        ]
+        },
+        "on": "its next attack roll",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "option": "Shaken Purpose",
+        "menu": "spiritual_pressure"
+       },
+       {
+        "type": "held_at_distance",
+        "applies_to": "target",
+        "mode": "closer",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "option": "Repelled Heart",
+        "menu": "spiritual_pressure"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "abilities": [
+          "INT",
+          "WIS",
+          "CHA"
+         ],
+         "against": [
+          "category:spirit_feature"
+         ]
+        },
+        "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "option": "Opened Spirit",
+        "menu": "spiritual_pressure"
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Reflection Trace",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Reflection Trace",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "applies_to": "target"
        }
       ]
      }
-    ],
-    "on": "team"
+    ]
    }
   ]
  },
@@ -44386,75 +44344,68 @@
      "inside world behind the glass"
     ],
     "while": "world_behind_the_glass",
-    "effects": [
+    "limit": "once_per_scene",
+    "once_group": "world_behind_the_glass.1",
+    "optional": true,
+    "name": "Reflection Cell",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "Reflection Cell",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 6
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "if_lower_cl",
-        "by": 5,
-        "effects": [
-         {
-          "type": "spatial_absence",
-          "applies_to": "target",
-          "incapacitated": true,
-          "label": "Reflection Cell",
-          "repeat_save": {
-           "ability": "CHA",
-           "when": "end"
-          },
-          "duration": "special"
-         },
-         {
-          "type": "bound_object",
-          "name": "Mirror Gate Anchor",
-          "kind": "anchor",
-          "material": "spirit",
-          "ac": "save_dc",
-          "hp": "8*pb",
-          "resist": [
-           "PSYCHIC"
-          ],
-          "at": "self",
-          "guards": [
-           "spatial_absence"
-          ]
-         }
-        ]
-       },
-       {
-        "type": "if_lower_cl",
-        "by": 5,
-        "unless": true,
-        "effects": [
-         {
-          "type": "spatial_absence",
-          "applies_to": "target",
-          "incapacitated": true,
-          "label": "Reflection Cell",
-          "repeat_save": {
-           "ability": "CHA",
-           "when": "end"
-          },
-          "duration": "until_end_of_your_next_turn"
-         }
-        ]
-       }
-      ],
-      "limit": "once_per_scene"
+      "resource_id": "resource:core.resonance",
+      "amount": 6
      }
     ],
-    "limit": "once_per_scene",
-    "once_group": "world_behind_the_glass.1"
+    "effects": [
+     {
+      "type": "if_lower_cl",
+      "by": 5,
+      "effects": [
+       {
+        "type": "spatial_absence",
+        "applies_to": "target",
+        "incapacitated": true,
+        "label": "Reflection Cell",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        },
+        "duration": "special"
+       },
+       {
+        "type": "bound_object",
+        "name": "Mirror Gate Anchor",
+        "kind": "anchor",
+        "material": "spirit",
+        "ac": "save_dc",
+        "hp": "8*pb",
+        "resist": [
+         "PSYCHIC"
+        ],
+        "at": "self",
+        "guards": [
+         "spatial_absence"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_lower_cl",
+      "by": 5,
+      "unless": true,
+      "effects": [
+       {
+        "type": "spatial_absence",
+        "applies_to": "target",
+        "incapacitated": true,
+        "label": "Reflection Cell",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        },
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
    },
    {
     "type": "on_event",
@@ -46664,89 +46615,83 @@
     "type": "on_event",
     "event": "initiative",
     "by": "self",
+    "optional": true,
+    "name": "The Gut Circle is already drawn",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 4
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "The Gut Circle is already drawn",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 4
-        }
-       ]
-      ],
-      "effects": [
+      "type": "state",
+      "name": "gut_circle",
+      "applies_to": "self",
+      "duration": "special",
+      "label": "Gut Circle"
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Gut Circle",
+      "distance_ft": 50,
+      "duration": "special",
+      "centered_on_self": true,
+      "area": {
+       "shape": "emanation",
+       "size_ft": 50,
+       "centered_on_self": true
+      },
+      "triggers": [
        {
-        "type": "state",
-        "name": "gut_circle",
-        "applies_to": "self",
-        "duration": "special",
-        "label": "Gut Circle"
-       },
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
+        "on": [
+         "enter",
+         "start"
+        ],
         "name": "Gut Circle",
-        "distance_ft": 50,
-        "duration": "special",
-        "centered_on_self": true,
-        "area": {
-         "shape": "emanation",
-         "size_ft": 50,
-         "centered_on_self": true
-        },
-        "triggers": [
+        "effects": [
          {
-          "on": [
-           "enter",
-           "start"
+          "type": "if_creature_kind",
+          "kinds": [
+           "spirit",
+           "ghost",
+           "undead"
           ],
-          "name": "Gut Circle",
           "effects": [
            {
-            "type": "if_creature_kind",
-            "kinds": [
-             "spirit",
-             "ghost",
-             "undead"
-            ],
-            "effects": [
-             {
-              "type": "ongoing",
-              "applies_to": "target",
-              "condition": "spirit_shown",
-              "condition_label": "Shown by the Gut Circle",
-              "rule": {
-               "no_invisible": true,
-               "hiding_denied": [
-                "visual_concealment",
-                "sound_reliance"
-               ]
-              },
-              "expires_on": "START_OF_TARGET_NEXT_TURN"
-             }
-            ],
-            "applies_to": "enemies_in_area"
+            "type": "ongoing",
+            "applies_to": "target",
+            "condition": "spirit_shown",
+            "condition_label": "Shown by the Gut Circle",
+            "rule": {
+             "no_invisible": true,
+             "hiding_denied": [
+              "visual_concealment",
+              "sound_reliance"
+             ]
+            },
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
-       },
-       {
-        "type": "bound_object",
-        "name": "Gut Focus",
-        "kind": "anchor",
-        "material": "spirit",
-        "ac": "save_dc",
-        "hp": "5*pb",
-        "at": "zone",
-        "guards_zone": true,
-        "immune": [
-         "poison",
-         "psychic"
-        ]
        }
+      ]
+     },
+     {
+      "type": "bound_object",
+      "name": "Gut Focus",
+      "kind": "anchor",
+      "material": "spirit",
+      "ac": "save_dc",
+      "hp": "5*pb",
+      "at": "zone",
+      "guards_zone": true,
+      "immune": [
+       "poison",
+       "psychic"
       ]
      }
     ]
@@ -47774,81 +47719,75 @@
     ],
     "limit": "once_per_scene",
     "while": "fruiting_body",
+    "optional": true,
+    "name": "Dream-Corpse Fruiting",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 6
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
+      "type": "choose_effects",
       "name": "Dream-Corpse Fruiting",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 6
-        }
-       ]
-      ],
-      "effects": [
+      "count": 1,
+      "options": [
        {
-        "type": "choose_effects",
-        "name": "Dream-Corpse Fruiting",
-        "count": 1,
-        "options": [
+        "label": "Merciful Fruiting: stable and asleep",
+        "effects": [
          {
-          "label": "Merciful Fruiting: stable and asleep",
-          "effects": [
-           {
-            "type": "spend_mark",
-            "mark": "Dream-Spore Mark",
-            "count": 3,
-            "applies_to": "target"
-           },
-           {
-            "type": "stabilize",
-            "applies_to": "target"
-           },
-           {
-            "type": "ongoing",
-            "condition": "dream_sleep",
-            "condition_label": "Merciful Fruiting",
-            "rule": {
-             "no_actions": true,
-             "no_reactions": true,
-             "speed_zero": true
-            },
-            "duration": {
-             "kind": "hours",
-             "amount": 1
-            },
-            "applies_to": "target"
-           }
-          ]
+          "type": "spend_mark",
+          "mark": "Dream-Spore Mark",
+          "count": 3,
+          "applies_to": "target"
          },
          {
-          "label": "Memory Fruiting: a Memory Mushroom",
-          "effects": [
-           {
-            "type": "spend_mark",
-            "mark": "Dream-Spore Mark",
-            "count": 3,
-            "applies_to": "target"
-           }
-          ]
+          "type": "stabilize",
+          "applies_to": "target"
          },
          {
-          "label": "Grave Fruiting: its body becomes a Mycelial Node",
-          "effects": [
-           {
-            "type": "zone",
-            "applies_to": "creatures_in_area",
-            "name": "Mycelial Node",
-            "mark": "Mycelial Node",
-            "duration": "special",
-            "area": {
-             "shape": "cube",
-             "size_ft": 5
-            },
-            "centered_on_target": true
-           }
-          ]
+          "type": "ongoing",
+          "condition": "dream_sleep",
+          "condition_label": "Merciful Fruiting",
+          "rule": {
+           "no_actions": true,
+           "no_reactions": true,
+           "speed_zero": true
+          },
+          "duration": {
+           "kind": "hours",
+           "amount": 1
+          },
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Memory Fruiting: a Memory Mushroom",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Dream-Spore Mark",
+          "count": 3,
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Grave Fruiting: its body becomes a Mycelial Node",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "name": "Mycelial Node",
+          "mark": "Mycelial Node",
+          "duration": "special",
+          "area": {
+           "shape": "cube",
+           "size_ft": 5
+          },
+          "centered_on_target": true
          }
         ]
        }
@@ -48320,46 +48259,40 @@
     "type": "on_event",
     "event": "initiative",
     "by": "self",
+    "optional": true,
+    "name": "A Mycelial Node is already planted here",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "A Mycelial Node is already planted here",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Mycelial Node",
-        "mark": "Mycelial Node",
-        "distance_ft": 5,
-        "duration": "special",
-        "centered_on_self": true,
-        "area": {
-         "shape": "cube",
-         "size_ft": 5,
-         "centered_on_self": true
-        }
-       },
-       {
-        "type": "bound_object",
-        "name": "Mycelial Node",
-        "kind": "asset",
-        "material": "plant",
-        "ac": "12+pb",
-        "hp": "4*pb",
-        "at": "zone",
-        "guards_zone": true,
-        "vulnerable": [
-         "FIRE"
-        ]
-       }
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Mycelial Node",
+      "mark": "Mycelial Node",
+      "distance_ft": 5,
+      "duration": "special",
+      "centered_on_self": true,
+      "area": {
+       "shape": "cube",
+       "size_ft": 5,
+       "centered_on_self": true
+      }
+     },
+     {
+      "type": "bound_object",
+      "name": "Mycelial Node",
+      "kind": "asset",
+      "material": "plant",
+      "ac": "12+pb",
+      "hp": "4*pb",
+      "at": "zone",
+      "guards_zone": true,
+      "vulnerable": [
+       "FIRE"
       ]
      }
     ]
@@ -48837,27 +48770,21 @@
     "type": "on_event",
     "by": "self",
     "event": "initiative",
+    "optional": true,
+    "name": "Under-Root Memory",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 4
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Under-Root Memory",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 4
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "linked_nodes",
-        "label": "Rootline Passage",
-        "duration": "scene",
-        "applies_to": "self"
-       }
-      ]
+      "type": "state",
+      "name": "linked_nodes",
+      "label": "Rootline Passage",
+      "duration": "scene",
+      "applies_to": "self"
      }
     ]
    }
@@ -54804,42 +54731,36 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_challenge",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Challenge",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "psychic"
-        ],
-        "dice": {
-         "count": 1,
-         "sides": 8
-        }
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "weapon",
      "unarmed"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Challenge",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
     ]
    },
    {
@@ -54850,32 +54771,26 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_pursuit",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Pursuit",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "rider_step",
-        "distance_ft": 10,
-        "no_oa": true,
-        "applies_to": "self"
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "weapon",
      "unarmed"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Pursuit",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "no_oa": true,
+      "applies_to": "self"
+     }
     ]
    },
    {
@@ -54886,45 +54801,39 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_guard",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Guard",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "ally",
-        "range_ft": 0,
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb+key"
-         },
-         {
-          "type": "stand_up",
-          "applies_to": "target"
-         }
-        ],
-        "bearing_mark": "Declared Subject",
-        "exclude_self": false
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "weapon",
      "unarmed"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Guard",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "range_ft": 0,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       },
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "bearing_mark": "Declared Subject",
+      "exclude_self": false
+     }
     ]
    },
    {
@@ -54935,53 +54844,47 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_break",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Break",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "ongoing",
-        "applies_to": "target",
-        "condition": "concentration_shaken",
-        "condition_label": "Concentration shaken",
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "concentration"
-          ]
-         }
-        },
-        "expires_on": "END_OF_CURRENT_TURN"
-       },
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "psychic",
-         "force"
-        ],
-        "dice": {
-         "count": 2,
-         "sides": 8
-        }
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "weapon",
      "unarmed"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Break",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "concentration_shaken",
+      "condition_label": "Concentration shaken",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "concentration"
+        ]
+       }
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     }
     ]
    },
    {
@@ -55165,41 +55068,35 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_challenge",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Challenge",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "psychic"
-        ],
-        "dice": {
-         "count": 1,
-         "sides": 8
-        }
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "tianxia.path.spirit_awakening.feature.mind_spike"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Challenge",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
     ]
    },
    {
@@ -55210,31 +55107,25 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_pursuit",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Pursuit",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "rider_step",
-        "distance_ft": 10,
-        "no_oa": true,
-        "applies_to": "self"
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "tianxia.path.spirit_awakening.feature.mind_spike"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Pursuit",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "no_oa": true,
+      "applies_to": "self"
+     }
     ]
    },
    {
@@ -55245,44 +55136,38 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_guard",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Guard",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "ally",
-        "range_ft": 0,
-        "effects": [
-         {
-          "type": "temp_hp",
-          "applies_to": "target",
-          "formula": "pb+key"
-         },
-         {
-          "type": "stand_up",
-          "applies_to": "target"
-         }
-        ],
-        "bearing_mark": "Declared Subject",
-        "exclude_self": false
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "tianxia.path.spirit_awakening.feature.mind_spike"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Guard",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "range_ft": 0,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       },
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "bearing_mark": "Declared Subject",
+      "exclude_self": false
+     }
     ]
    },
    {
@@ -55293,52 +55178,46 @@
     "on": "enemy",
     "own_turn": true,
     "while": "truth_break",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Truth-Forged Strike: Break",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.credence",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "ongoing",
-        "applies_to": "target",
-        "condition": "concentration_shaken",
-        "condition_label": "Concentration shaken",
-        "rule": {
-         "save_against": {
-          "mode": "DISADVANTAGE",
-          "against": [
-           "concentration"
-          ]
-         }
-        },
-        "expires_on": "END_OF_CURRENT_TURN"
-       },
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "psychic",
-         "force"
-        ],
-        "dice": {
-         "count": 2,
-         "sides": 8
-        }
-       }
-      ]
-     }
-    ],
     "limit": "once_per_turn",
     "of": [
      "tianxia.path.spirit_awakening.feature.mind_spike"
+    ],
+    "optional": true,
+    "name": "Truth-Forged Strike: Break",
+    "costs": [
+     {
+      "resource_id": "resource:named.credence",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "concentration_shaken",
+      "condition_label": "Concentration shaken",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "concentration"
+        ]
+       }
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     }
     ]
    },
    {
@@ -55808,6 +55687,7 @@
     "type": "gain_sense",
     "sense": "spiritual_sense",
     "range_ft": 60,
+    "or_add_ft": 30,
     "applies_to": "self",
     "duration": "special"
    },
@@ -56402,7 +56282,8 @@
        {
         "type": "gain_sense",
         "sense": "spiritual_sense",
-        "range_ft": 90,
+        "range_ft": 60,
+        "or_add_ft": 60,
         "applies_to": "self",
         "duration": "special"
        }
@@ -58492,33 +58373,27 @@
     "of": [
      "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead+wraith_warden_s_scythe"
     ],
-    "effects": [
+    "subject": "not at most 0 hp",
+    "optional": true,
+    "name": "Soul Drain",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "Soul Drain",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 6
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "cast_technique",
-        "name": "Soul Drain",
-        "of": [
-         "tianxia.tradition.spirit.soul_warden_necromancer.feature.soul_drain_and_death_custody"
-        ],
-        "at": "target",
-        "from": "target",
-        "paid": true
-       }
-      ]
+      "resource_id": "resource:core.resonance",
+      "amount": 6
      }
     ],
-    "subject": "not at most 0 hp"
+    "effects": [
+     {
+      "type": "cast_technique",
+      "name": "Soul Drain",
+      "of": [
+       "tianxia.tradition.spirit.soul_warden_necromancer.feature.soul_drain_and_death_custody"
+      ],
+      "at": "target",
+      "from": "target",
+      "paid": true
+     }
+    ]
    }
   ],
   "options": [],
@@ -62628,34 +62503,28 @@
     "of": [
      "tianxia.path.spirit_awakening.feature.domain_manifestation"
     ],
+    "optional": true,
+    "name": "Hegemon's Domain",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 4
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Hegemon's Domain",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 4
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "hegemon_s_domain",
-        "label": "Hegemon's Domain",
-        "applies_to": "self",
-        "duration": "special"
-       },
-       {
-        "type": "state",
-        "name": "absolute_edict",
-        "applies_to": "self",
-        "duration": "special",
-        "label": "Absolute Edict ready"
-       }
-      ]
+      "type": "state",
+      "name": "hegemon_s_domain",
+      "label": "Hegemon's Domain",
+      "applies_to": "self",
+      "duration": "special"
+     },
+     {
+      "type": "state",
+      "name": "absolute_edict",
+      "applies_to": "self",
+      "duration": "special",
+      "label": "Absolute Edict ready"
      }
     ]
    },
@@ -65751,75 +65620,70 @@
     "of": [
      "tianxia.tradition.spirit.thrum_of_the_grave.feature.dead_march"
     ],
-    "effects": [
+    "crossed": "grave fracture",
+    "limit": "once_per_turn",
+    "once_group": "collapse_the_fracture",
+    "optional": true,
+    "name": "Collapse the Fracture",
+    "costs": [
      {
-      "type": "paid_option",
-      "name": "Collapse the Fracture",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.gravebeat",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "extra_targets",
-        "who": "hostile",
-        "count": "any",
-        "choose": false,
-        "sight": false,
-        "range_ft": null,
-        "requires_state": [
-         "grounded"
-        ],
-        "near_my_zone": {
-         "name": "$event:crossed",
-         "within_ft": 20
-        },
-        "effects": [
-         {
-          "type": "save",
-          "ability": "con",
-          "dc": "technique_save_dc",
-          "applies_to": "target",
-          "on_fail": [
-           {
-            "type": "damage",
-            "dice": {
-             "count": 34,
-             "sides": 10
-            },
-            "damage_types": [
-             "necrotic"
-            ],
-            "applies_to": "target"
-           },
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "prone"
-           }
-          ],
-          "on_success": [
-           {
-            "type": "half_damage",
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "type": "end_areas",
-        "own": "$event:crossed"
-       }
-      ],
-      "limit": "once_per_turn"
+      "resource_id": "resource:named.gravebeat",
+      "amount": 2
      }
     ],
-    "crossed": "grave fracture"
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": null,
+      "requires_state": [
+       "grounded"
+      ],
+      "near_my_zone": {
+       "name": "$event:crossed",
+       "within_ft": 20
+      },
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "dice": {
+           "count": 34,
+           "sides": 10
+          },
+          "damage_types": [
+           "necrotic"
+          ],
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_areas",
+      "own": "$event:crossed"
+     }
+    ]
    }
   ],
   "options": []
@@ -67537,27 +67401,21 @@
     "on": "enemy",
     "weapon": true,
     "subject": "marked unwritten trace",
+    "optional": true,
+    "name": "Between-Thought Strike",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 2
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Between-Thought Strike",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "committed_strike",
-        "label": "Between-Thought Strike",
-        "applies_to": "target",
-        "expires_on": "END_OF_CURRENT_TURN"
-       }
-      ]
+      "type": "state",
+      "name": "committed_strike",
+      "label": "Between-Thought Strike",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
      }
     ]
    },
@@ -67570,27 +67428,21 @@
      "tianxia.path.spirit_awakening.feature.mind_spike"
     ],
     "subject": "marked unwritten trace",
+    "optional": true,
+    "name": "Between-Thought Strike",
+    "costs": [
+     {
+      "resource_id": "resource:core.resonance",
+      "amount": 2
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Between-Thought Strike",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "state",
-        "name": "committed_strike",
-        "label": "Between-Thought Strike",
-        "applies_to": "target",
-        "expires_on": "END_OF_CURRENT_TURN"
-       }
-      ]
+      "type": "state",
+      "name": "committed_strike",
+      "label": "Between-Thought Strike",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
      }
     ]
    },

@@ -178,6 +178,8 @@ def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = 
                 if int(m.value) >= 0) + sum(source_penalties.values())
     if movement_mode is not None:
         return delta  # keyed rows never borrow WALK-scoped condition adjustments
+    from . import tempers
+    delta += tempers.speed(engine, actor)
     delta += sum(int(condition.data.get("speed_delta", 0)) for condition in actor.conditions.values())
     delta += sum(row.get("speed_delta", 0) for row in typed_executor.condition_rules(actor))
     delta -= 5 * (typed_executor.counted_level(actor) - typed_executor.level(actor))  # its own levels stand in "speed_delta"

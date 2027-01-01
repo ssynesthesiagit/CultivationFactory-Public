@@ -822,7 +822,8 @@ def _wound(engine: Any, attacker: Any, rule: dict[str, Any], held: Any) -> None:
         engine._record_roll(roll)
         amount += roll.total
     if rule.get("no_reaction"):
-        attacker.reaction_available = False
+        from .reaction_spent import take
+        take(engine, attacker, held.source_definition_id, lost=True)
     if amount <= 0 or not attacker.active:
         return
     kind = str(rule.get("damage_type") or "PSYCHIC").upper()

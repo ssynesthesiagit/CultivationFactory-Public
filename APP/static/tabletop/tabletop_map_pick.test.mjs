@@ -328,34 +328,3 @@ test('a creature-only choice keeps its list dialog and never opens the map (F8R 
   assert.equal(h.highlights.at(-1)?.moves, undefined, 'no squares are lit for a creature-only list');
   pending.catch(() => {});
 });
-
-// F8R 2: a cancelled map square from the reaction menu takes the menu's cancel route (all DECLINE, with selection).
-const menuSource = readFileSync(new URL('./tabletop.js?v=rel6-2', import.meta.url), 'utf8');
-const menuSlice = (from, to) => {
-  const start = menuSource.indexOf(from);
-  assert.ok(start >= 0, 'find ' + from);
-  const end = menuSource.indexOf(to, start);
-  assert.ok(end > start, 'find ' + to + ' after ' + from);
-  return menuSource.slice(start, end);
-};
-const menuAnswers = new Function(
-  menuSlice('function reactionMenuAnswers(', '// The answer for a map square picked from the reaction menu.') +
-  menuSlice('function reactionMenuMapAnswer(', 'function reactionMenuRows(') +
-  'return {reactionMenuAnswers, reactionMenuMapAnswer};')();
-const reactionPrompt = {alternatives: [
-  {reaction: 'Exploit — strike', context: {reaction_source_id: 'react:a'}, choice: {minimum: 1, maximum: 1}},
-  {reaction: 'Footwork — step', context: {reaction_source_id: 'react:b'}, choice: {minimum: 1, maximum: 1}},
-]};
-
-test('cancelling the map from the reaction menu submits the menu cancel, never a decision without selection (F8R 2)', () => {
-  const answer = menuAnswers.reactionMenuMapAnswer(reactionPrompt, 1, {cancelled: true});
-  assert.ok(Array.isArray(answer));
-  assert.ok(answer.every(row => typeof row.selection === 'string'), 'every decision carries a selection');
-  assert.deepEqual(answer.map(row => row.selection), ['DECLINE', 'DECLINE']);
-});
-
-test('a map square picked from the reaction menu still answers the chosen alternative', () => {
-  const answer = menuAnswers.reactionMenuMapAnswer(reactionPrompt, 0, {selection: 'USE', option_ids: ['cell:4,8']});
-  assert.equal(answer[0].selection, 'USE');
-  assert.deepEqual(answer[0].option_ids, ['cell:4,8']);
-});

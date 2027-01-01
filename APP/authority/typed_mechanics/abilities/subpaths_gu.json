@@ -1,0 +1,687 @@
+{
+  "tianxia.subpath.gu.swarm_keeper.feature.the_cloud": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "The Cloud",
+        "duration": "one_minute",
+        "follows_owner": true,
+        "inside": [
+          {
+            "id": "the_cloud",
+            "name": "The Cloud",
+            "who": "enemy",
+            "rule": {
+              "ranged_attacks_have": "DISADVANTAGE"
+            }
+          }
+        ],
+        "triggers": []
+      },
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "The Cloud",
+        "duration": "one_minute",
+        "rule": {
+          "cover": 2,
+          "cloud_senses": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": "$cloud"
+    },
+    "stock_rule": {
+      "call_area": [
+        "The Cloud",
+        "The Sky Goes Dark"
+      ],
+      "area_bonus": {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+          "count": "$cloud_dice",
+          "sides": 8
+        },
+        "damage_types": [
+          "piercing"
+        ]
+      }
+    }
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.many_hands": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "splash_ft": 10
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.scatter": {
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An attack hits you",
+      "classification": {
+        "kinds": [
+          "hit"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "half_damage",
+        "applies_to": "self"
+      },
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 30
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.everywhere_at_once": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "cloud_origins": true
+    }
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.the_sky_goes_dark": {
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "The Sky Goes Dark",
+        "duration": "one_minute",
+        "follows_owner": true,
+        "inside": [
+          {
+            "id": "the_sky_goes_dark",
+            "name": "The Sky Goes Dark",
+            "who": "enemy",
+            "rule": {
+              "ranged_attacks_have": "DISADVANTAGE"
+            }
+          }
+        ],
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "enemy",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "CON",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 8,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "piercing"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              },
+              {
+                "type": "state",
+                "applies_to": "target",
+                "name": "Cannot heal",
+                "duration": "until_start_of_its_next_turn",
+                "rule": {
+                  "healing_denied": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "The Sky Goes Dark",
+        "duration": "one_minute",
+        "rule": {
+          "cover": 2,
+          "cloud_senses": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": 60
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.subpath.gu.jar_physician.feature.kind_needle": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "healing_bonus": true,
+      "ignore": [
+        "poison"
+      ]
+    }
+  },
+  "tianxia.subpath.gu.jar_physician.feature.house_call": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "prepare_technique",
+        "applies_to": "target",
+        "name": "House Call",
+        "stock": true,
+        "who": "ally",
+        "economy": "ACTION",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.subpath.gu.jar_physician.feature.second_opinion": {
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally would drop to 0 Hit Points",
+      "classification": {
+        "kinds": [
+          "ally_drop_to_zero"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "hold_at_1hp",
+        "applies_to": "ally"
+      },
+      {
+        "type": "healing",
+        "applies_to": "ally",
+        "dice": {
+          "count": 4,
+          "sides": 8
+        },
+        "formula": "key_ability_modifier"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "per_rescued_ally": true
+  },
+  "tianxia.subpath.gu.jar_physician.feature.ledger_of_poisons": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "poison_ledger": true
+    }
+  },
+  "tianxia.subpath.gu.jar_physician.feature.open_the_great_jar": {
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "allies_in_area",
+        "dice": {
+          "count": 10,
+          "sides": 8
+        }
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "allies_in_area",
+        "conditions": [
+          "blinded",
+          "charmed",
+          "deafened",
+          "frightened",
+          "grappled",
+          "incapacitated",
+          "invisible",
+          "paralyzed",
+          "petrified",
+          "poisoned",
+          "prone",
+          "restrained",
+          "stunned",
+          "unconscious"
+        ]
+      },
+      {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 8
+            },
+            "damage_types": [
+              "poison"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "poisoned",
+            "duration": "one_minute"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": 60
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.subpath.gu.host.feature.skin_of_others": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "blocks": [
+      {
+        "block": "natural_weapon",
+        "abilities": [
+          "$key"
+        ],
+        "dice": "$claw",
+        "damage_types": [
+          "SLASHING"
+        ],
+        "name": "Skin of Others"
+      }
+    ],
+    "stock_rule": {
+      "unarmored": true
+    }
+  },
+  "tianxia.subpath.gu.host.feature.claw_and_call": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "unarmed": true
+    }
+  },
+  "tianxia.subpath.gu.host.feature.third_arm_fourth_eye": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "blocks": [
+      {
+        "block": "resistance",
+        "damage_types": [
+          "poison"
+        ]
+      },
+      {
+        "block": "condition_immunity",
+        "conditions": [
+          "surprised"
+        ]
+      }
+    ],
+    "stock_rule": {
+      "chosen_resistance": true
+    }
+  },
+  "tianxia.subpath.gu.host.feature.hungry_skin": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "retaliation": "$key_mod"
+    }
+  },
+  "tianxia.subpath.gu.host.feature.the_shape_they_wanted": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "flat": "$shell"
+      },
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "The Shape They Wanted",
+        "duration": "one_minute",
+        "rule": {
+          "extra_claw": 1,
+          "unarmed_damage": {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 3,
+              "sides": 10
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          }
+        },
+        "fly_speed_ft": 60,
+        "climb_speed_ft": 60
+      },
+      {
+        "type": "size_change",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "size": "Large"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.every_crack_in_the_wall": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "gaps": true
+    }
+  },
+  "tianxia.subpath.gu.swarm_keeper.feature.which_one_was_you": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "double": true
+    }
+  },
+  "tianxia.subpath.gu.jar_physician.feature.somebody_else_s_recovery": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "steal_heal": true
+    }
+  },
+  "tianxia.subpath.gu.jar_physician.feature.two_drops_from_one_jar": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "share_damage": true
+    }
+  },
+  "tianxia.subpath.gu.host.feature.they_bite_back": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "bite": true
+    }
+  },
+  "tianxia.subpath.gu.host.feature.a_body_is_a_suggestion": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "escape": true
+    }
+  }
+}

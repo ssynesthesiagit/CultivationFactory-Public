@@ -4,7 +4,7 @@ import pytest
 from tests.foundation_fight import *
 from tests.h1_support import ActionIntent, duel, give, mechanics
 from tests.test_powers_points_masks import choose, conditions
-from combat import prefight, typed_executor as T, typed_reactions
+from combat import prefight, typed_executor as T
 from combat.mark_limits import count
 
 QI = "tianxia.subpath.qi."
@@ -12,12 +12,6 @@ ARMAMENT = "tianxia.path.qi_cultivation.feature.domain_armament"
 ARMAMENTS = [ARMAMENT + part for part in ("", "#manifest", "#move", "#assault", "#guard")] + [ARMAMENT.replace("domain_armament", "domain_armament_link")]
 WHIP = "tianxia.talent.water.living_current_water_pressure#water_whip"
 QI_POOL = "resource:core.qi"
-
-
-@pytest.fixture(autouse=True)
-def says_yes(monkeypatch):
-    """Everybody takes every Reaction and answer offered."""
-    monkeypatch.setattr(typed_reactions, "_consent", lambda *a, **k: True)
 
 
 def own(subpath, *names):

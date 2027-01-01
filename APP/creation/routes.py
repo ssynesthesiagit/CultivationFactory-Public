@@ -81,6 +81,11 @@ def routes(creation: Creation) -> APIRouter:
         drafts.save(filled)
         return filled
 
+    @router.post("/joined")
+    def joined(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
+        walk = core._walk(creation.rules(), draft, quiet=True)
+        return core.bench(walk).answer(design, job=job, have=(draft.get("designs") or {}).get("joined", []))
+
     @router.post("/forge")
     def forge(draft: dict[str, Any] = Body(...), design: dict[str, Any] | None = Body(None), job: str = Body("")) -> dict[str, Any]:
         return core.forge(creation.rules(), draft, design, job)

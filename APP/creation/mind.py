@@ -29,7 +29,7 @@ from path_keys import key_options
 from proficiency_bonus import ability_cap
 from story import models
 
-from . import core, moves, raising, shaped, sheet
+from . import core, gu, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
 from .menus import JOBS, POWERS, jobs
 from .rows import ABILITIES, numbers, path_level
@@ -46,10 +46,7 @@ WHAT MAKES A GOOD ONE
 HOW A FIGHT WORKS
 - The board has squares of 5 feet, a walk is 30 feet. Each turn brings one Action and one Bonus Action, each round one Reaction, and only one art that needs Concentration can run at a time.
 - Arts are paid from a pool that grows with the level and the main ability. Attacks and saves of the arts use the main ability, so it is always the highest score.
-- Chakra: main ability CON or WIS. Open Wheels for movement, melee, defense, healing and control. No Subpath.
-- Body Refining: main ability STR, DEX or CON. Most HP. Fights with weapons or bare hands, up close or with a bow, later with several blows a turn. Light and medium armour, shields, or a hardened body without any. Strong with weapons.
-- Qi Cultivation: main ability INT or CHA. The longest reach and the widest: bolts, walls, storms, seals, music and pills that strike from across the board. Light armour, fewer HP, and a weapon is only for show.
-- Spirit Awakening: main ability WIS. Works from afar on minds, souls, dreams, fate, spirits and beasts: curses that no armour stops, companions, blessings that keep others alive. No armour, fewer HP, and a weapon is only for show.
+{paths}
 
 THE ASPECTS, each with the paths it belongs to and what one does with it in play
 {aspects}
@@ -65,7 +62,7 @@ DEED | the idea once more in other plain words, as something one sees them do in
 ASPECT | the Aspect whose line lets one do that very thing. What they do counts, not where or in what mood: who calls wolves out of the snow needs an Aspect of beasts, not of ice
 {second}CONCEPT | who this is, in one sentence of at most 35 words that a player would repeat to a friend: everything the idea names is in it, and it becomes one particular person with a trade, an oddity and something they want. Without a name, and without words from the game
 PEOPLE | Human. Another only where the idea itself says that this is no ordinary human: {peoples}
-PATH | one the Aspect belongs to, or another where the idea needs it: Body Refining where the deed is done with a weapon or the body, Qi Cultivation where power flies from the hands, Spirit Awakening where minds, souls, beasts or fate are moved, Chakra for the seven Wheels
+PATH | one the Aspect belongs to, or another where the idea needs it
 WHY PATH | what in this person made them walk that path and no other, in at most 15 plain words
 ABILITIES | all six from highest to lowest: the main ability of the path, then CON and DEX, because they are HP and AC and nobody lives long without them, then what this person is good at
 BACKGROUND | the life they come from, and the art it left them. The main ability has to be one of its three: {lives}
@@ -199,7 +196,7 @@ def lists(rules: Any) -> dict[str, Any]:
     return {
         "paths": paths, "aspects": {short(one["name"]): one["id"] for one in menus.aspects}, "lives": lives, "origins": {one["name"]: one["id"] for one in menus.origins},
         "peoples": {name: choices for name, choices, _ in kin}, "kin": "; ".join(f"{name} ({line.split('.')[0].lower()})" for name, _, line in kin[1:]),
-        "system": SYSTEM.format(aspects=aspects, backgrounds="\n".join(backgrounds), origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins)),
+        "system": SYSTEM.format(paths="\n".join(f"- {p['name']}: main ability {' or '.join(key_options(p['id']))}. {p['line']}" for p in menus.paths), aspects=aspects, backgrounds="\n".join(backgrounds), origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins)),
     }
 
 
@@ -518,7 +515,7 @@ class Character:
             shape.append('"SKILLS | " ' + ' "; " '.join([one_of(skills)] * (wanted + 2)))
             take["SKILLS"] = lambda said: learned.extend(said.split("; "))
         named = re.search(r"\b(?:named|called|name is)\s+((?:[A-Z][\w'-]+ ?){1,3})", draft["idea"])
-        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao=self.rules.menus.names[picks["aspect"][0]])]
+        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao="Gu" if path_access.lessons_only(picks["path"]) else self.rules.menus.names[picks["aspect"][0]])]
         for tag, part, hint, form in (
             ("NAME", "name", f"the one that fits: {', '.join(offered)}", one_of(offered)),
             ("TITLE", "title", "what people call them behind their back, two to four words", "title"),
@@ -580,6 +577,20 @@ TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter",
 def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], model: dict, *, chapters: list[str] | None = None, wish: str = "") -> dict:
     """Design the character of this draft, or these chapters of it. ``tell`` hears of every choice when it is made."""
     one = Character(rules, draft, tell, model, chapters, wish)
+    if (draft["choices"].get("path") == [gu.PATH] or
+                                 not draft["choices"].get("path") and re.search(r"\bgu(?: keeper| master| path| cultivator)?\b", draft["idea"], re.I)):
+        one.put("path", {"path": [gu.PATH]})
+        if "heart" not in one.fixed:
+            kinds = gu.kinds(gu.highest(draft["level"]))
+            options = {row["name"]: row["id"] for row in kinds}
+            one.ask("Pick a Heart Gu for this keeper. " + wish + "\n" + one.so_far(draft) + "\n" +
+                    "\n".join(row["name"] + ": " + row["line"] for row in kinds),
+                    f'"HEART | " {one_of(options)}', {"HEART": lambda name: one.put("dao", {"heart": [options[name]]})}, {}, 80)
+        one.draft = core.fill(rules, one.draft)
+        tell({"chapter": "arts", "choices": one.draft["choices"], "story": one.draft["story"]})
+        one.talk += [one.so_far(one.draft), "HEART | " + ", ".join(gu.KINDS[key]["name"] for key in one.draft["choices"]["heart"])]
+        one.person()
+        return one.draft
     one.direct()
     one.arts()
     one.person()

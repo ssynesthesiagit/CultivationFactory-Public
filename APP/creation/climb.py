@@ -11,11 +11,12 @@ from typing import Any
 import path_keys
 from character_creation import feature_choices
 from combat import immortal, manuals, table_advance, table_foundation, table_growth, table_method
+from combat.realm_bands import TOP
 from combat.table_levelup import entered_subpaths
 
 from app.core import canonical_json
 
-from . import sheet as sheets
+from . import gu, sheet as sheets
 from .dice import Dice
 from .forging import Design, Forge
 from .immortal import Workshop
@@ -24,6 +25,7 @@ from .walk import Walk
 
 # What each choice is for, in one sentence. A lasting choice of one feature shows its own printed prompt instead.
 PURPOSE = {
+    "advance_path": "You keep more than one fire. Each step feeds one of them, and the others wait where they are.",
     "second_path": "A second Path begins at level 1, with a pool of its own, and rises beside the others.",
     "raise": "It brings its features, its Subpath and a larger pool, and nothing that comes with your own level.",
     "method": "The Method feeds your Paths, so it has to teach both of them.",
@@ -38,6 +40,7 @@ PURPOSE = {
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
     "gift": "Your version of the Aspect brings this talent.",
+    "joined": "One Gu leads with an Action. Each other kind adds its Part.",
     "forged": "Moves nobody else has, made from the arts you know.",
     "immortal": "An ability you have, raised by a Dao. One comes with each level from 15 on.",
 }
@@ -50,6 +53,18 @@ INSIGHTS = 8  # so many come to somebody at one rise
 
 WAITED = "One for this level, and those that have waited until your Aspects had more to teach."
 LABELS = {"rise": "Ability scores or an Insight", "training": "Extra arts", "study": "Techniques from your manuals", "talent": "A new talent"}  # the level stands beside them
+
+
+def fires(sheet: dict[str, Any]) -> dict[str, int]:
+    """Whoever came late to the spring raises one Path at a time: the level each of them would reach, the lowest first."""
+    if "spring" not in sheet["path_and_subpath"]:
+        return {}
+    return {path_id: stood + 1 for path_id, stood in sorted(table_advance.path_levels(sheet).items(), key=lambda row: row[1]) if stood < TOP}
+
+
+def fed(sheet: dict[str, Any], choices: dict[str, list[str]]) -> str | None:
+    """The one that rises now."""
+    return next(iter(choices.get("advance_path") or fires(sheet)), None)
 
 
 class Best(Dice):
@@ -67,23 +82,42 @@ class Climb(Walk):
 
     def __init__(self, rules: Any, now: dict[str, Any], draft: dict[str, Any], dice: Any = None, quiet: bool = False) -> None:
         self.now, self.sheet, self.rows, self.told = now, now["sheet"], [], []
+        self.fed = fed(self.sheet, draft["choices"])
         super().__init__(rules, rules.menus, draft, dice, quiet=quiet)
+        if sheets.made(draft, "joined"):
+            self.settle("joined", self.joined())
         if sheets.made(draft, "forged"):
             self.settle("forged", self.smith())
         if sheets.made(draft, "immortal"):
             self.settle("immortal", self.workshop())
 
+    @property
+    def keeper(self):
+        """Whether these levels are levels of Gu alone."""
+        return self.fed == gu.PATH if self.fed else super().keeper
+
     def steps(self) -> None:
         self.stand()
         stands, first = self.have["cl"], self.have["cl"] + 1
         self.unanswered()
-        self.paths_apart(min(first, self.level))
-        self.second_path(min(first, self.level))
+        if self.fed:
+            self.feed()
+        else:
+            self.paths_apart(min(first, self.level))
+            if not self.keeper:
+                self.second_path(min(first, self.level))
         if self.level == stands:  # no level of its own, only its Paths move
             self.walk_paths(stands, climbs=False)
+            if self.keeper:
+                self.keep()
         for cl in range(first, self.level + 1):
             self.grow(cl)
-        self.versions(first - 1)
+        if not self.keeper:
+            self.versions(first - 1)
+        elif self.kept < 15 <= self.stood[gu.PATH]:
+            self.slot("path", "second_heart", "Second Heart Gu", [
+                {"id": str(i), "name": f"{gu.KINDS[row['kind']]['name']} · {row['temper']}"}
+                for i, row in enumerate(self.sheet["gu"]) if not row["heart"]], level=15)
         self.craft()
 
     def stand(self) -> None:
@@ -94,6 +128,7 @@ class Climb(Walk):
         self.have["taught"] = self.now.get("taught", ())
         self.scores = dict(table_advance.current_scores(sheet))
         self.stood = table_advance.path_levels(sheet)
+        self.kept = self.stood.get(gu.PATH, 0)
         self.schools = entered_subpaths(sheet)
         self.subpaths, self.insights = list(self.schools.values()), list(table_growth.insight_ids(sheet))
         self.features = list(sheet["path_and_subpath"]["path_feature_record_ids"])
@@ -101,6 +136,9 @@ class Climb(Walk):
         fields = {contract["acquisition"]["field"] for contract in feature_choices.contracts().values() if contract.get("acquisition")}
         self.taught = {field: list(block.get(field) or []) for field in fields}
         self.made = {"forged": len(have["forged"]), "immortal": len(immortal.designs(sheet))}
+        if self.keeper:
+            self.owned = {row["kind"] for row in sheet["gu"]}
+            self.made["joined"] = len(sheet["path_and_subpath"].get("joined_moves", []))
         self.founded = table_foundation.possessed(sheet)
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
@@ -161,6 +199,13 @@ class Climb(Walk):
         for row in feature_choices.acquisition_menu(self.sheet):
             self.pick_learning(row["feature_id"], feature_choices.contracts()[row["feature_id"]], self.have["cl"])
 
+    def feed(self) -> None:
+        """One Path takes this step. The character rises with it only once it stands above all the others."""
+        self.one_or_ask("path", "advance_path", "Which Path grows", [
+            {"id": path_id, "name": path_keys.path_name(path_id), "line": f"Level {level - 1} to {level}"} for path_id, level in fires(self.sheet).items()], usual=True)
+        for path_id, stood in self.stood.items():
+            self.choices[f"raise:{path_id}"] = [str(stood + (path_id == self.fed))]
+
     def paths_apart(self, cl: int) -> None:
         """How far each of several Paths comes. One that stands lower stays there and one at the top rises with the character, unless
         something else is chosen; one of them has to rise. ``aside``: no screen on the page before somebody asks for it by these words."""
@@ -182,7 +227,7 @@ class Climb(Walk):
         def ways(path_id: str) -> list[dict[str, Any]]:
             return [row for row in self.menus.methods if teaches[row["id"]] == {*paths, path_id} and table_method.status(self.sheet, records[row["id"]])["legal"]]
 
-        fresh = [row for row in self.menus.paths if row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
+        fresh = [row for row in self.menus.paths if row["id"] != gu.PATH and row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
         if not fresh:
             return
         for path_id in self.slot("path", "second_path", "Another Path", fresh, optional=True, level=cl, aside="Walk another Path too"):
@@ -200,6 +245,15 @@ class Climb(Walk):
         if needs > self.made[kind]:
             super().makes(kind, label, needs - self.made[kind], line=PURPOSE[kind], options=[], best=[], fits=[], **more)
             self.rows.append(self.chapters["arts"][-1])
+
+    def joined(self):
+        stock = [dict(row) for row in self.sheet["gu"]]
+        if second := self.choices.get("second_heart"):
+            stock[int(second[0])].update(heart=True, awake=True)
+        land = self.sheet.get("land")
+        for cl in range(max(21, self.kept + 1), self.stood[gu.PATH] + 1):
+            land = gu.growing(land, self.choices, cl)
+        return gu.Joined(self.stood[gu.PATH], stock, self.have["talents"], land)
 
     def smith(self) -> Forge:
         """Where the character forges once it has the new levels."""
@@ -304,7 +358,7 @@ class Climb(Walk):
 
 def climbed(rules: Any, now: dict[str, Any], walk: Climb, draft: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """The character with the new levels, and its growth record."""
-    draft = {**(draft or walk.draft), "choices": walk.record()}
+    draft = {**(draft or walk.draft), "choices": walk.record(), "gu": now["sheet"].get("gu")}
     span = range(min(draft["from"] + 1, draft["level"]), draft["level"] + 1)
     sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(
         rules, now["saved"], draft["choices"], span, walk.schools, own, climbs_from=(draft["from"], table_advance.path_levels(now["sheet"]))))
@@ -329,6 +383,8 @@ def fill(rules: Any, now: dict[str, Any], draft: dict[str, Any]) -> dict[str, An
     """Every choice that is still open, made as fits the character best."""
     walk = Climb(rules, now, draft, Best())
     filled = {**walk.draft, "choices": walk.new()}
+    if walk.keeper:
+        return filled
     if "forged" not in draft["designs"] and walk.due() > 0:
         smith = walk.smith()
         filled["designs"] = {**filled["designs"], "forged": smith.sketches(walk.due(), Random(draft["id"]), walk.forged)}

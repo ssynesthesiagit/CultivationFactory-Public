@@ -1193,7 +1193,7 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
                 if held.condition_id == condition and held.source_actor_id == ctx.actor.entity_id
                 and held.source_definition_id == ctx.source]
     # What that state already gives its bearer stays with it.
-    kept = dict(ctx.actor.conditions[previous[-1]].data or {}) if previous else {}
+    kept = dict(subject.conditions[previous[-1]].data or {}) if previous else {}
     # Install before retiring the old instance: condition-removal events settle
     # native falling immediately, so a refresh must never open a flight gap.
     ctx.engine._apply_condition(subject, condition, ctx.source, ctx.actor.entity_id,

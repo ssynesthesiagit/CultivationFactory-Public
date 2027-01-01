@@ -266,6 +266,13 @@ class Turn:
                         path["reach"] = max(0., path["reach"] - main)
                     parts.update(path)
             info = self.actions.get(offer.source, {})
+            if info.get("avoids_loss"):
+                parts["spend"] = 100 * info["avoids_loss"] / self.hp
+            if kind := info.get("prepares_kind"):
+                best = max((s.total for s in strikes if self.actions[s.source].get("source_kind") == kind
+                            and (offer.slot == "FREE" or s.slot != offer.slot)), default=0)
+                parts["setup"] = best * info["benefit"]
+                parts["follow_up"] = best
             if info.get("draw"):
                 parts["arm"] = weapons.draw(info["draw"], main)
             if lookout and info.get("defense"):

@@ -72,7 +72,7 @@
   "schema": "Tianxia.INS2P0R.InsightTypeMapping.v1",
   "selectable_counts_by_owning_group": {
     "Air": 6,
-    "Alchemy": 7,
+    "Alchemy": 14,
     "Axes": 6,
     "Beauty": 6,
     "Blacksmith": 5,
@@ -92,10 +92,10 @@
     "Equipment": 5,
     "Fate": 6,
     "Flowing River": 4,
-    "Formations": 2,
+    "Formations": 10,
     "General Cultivation": 23,
     "Gravity": 7,
-    "Harvesting Gathering": 8,
+    "Harvesting Gathering": 15,
     "Hunger": 7,
     "Ice": 5,
     "Imbuement": 8,
@@ -137,7 +137,8 @@
     "Drain": 3,
     "Phasing": 3,
     "Predator": 3,
-    "Vitality": 3
+    "Vitality": 3,
+    "Primal Chaos": 5
   },
   "selectable_counts_by_type": {
     "Companion": 3,
@@ -145,7 +146,7 @@
     "Metatechnique": 7,
     "Narrative / Secret": 6,
     "Path": 192,
-    "Aspect": 344,
+    "Aspect": 371,
     "Technique-Forging": 7
   },
   "aspect_alias_resolutions": {

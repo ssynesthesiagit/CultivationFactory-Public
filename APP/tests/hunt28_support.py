@@ -29,7 +29,7 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
         sheet_file = tmp_path / "character_sheets" / f"{pid}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-        compiled = compile_character(doc, actor_id=actor, reaction_plan={'ask': True})
+        compiled = compile_character(doc, actor_id=actor, reaction_plan={"all": "ask"})
         if setup_mark and actor == setup_mark[0]:
             # A test-only generic mark action supplies the prerequisite through a
             # real table commit, without depending on Glow's GM light modelling.

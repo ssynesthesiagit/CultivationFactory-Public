@@ -39,7 +39,7 @@ class Dice:
         if name == "people":
             return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = self.found(walk.level) if name == "manuals" else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
+            needs = self.found(walk.level) if name == "manuals" else self.extra(walk, int(name.partition(":")[2])) if name.startswith("extra_lessons:") else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -288,6 +288,8 @@ class Dice:
         """A name and a one-line idea when the player gave none."""
         choices = draft["choices"]
         aspects = [menus.names[key] for key in choices.get("aspect", [])]
+        if path_access.lessons_only(choices.get("path")):
+            aspects = ["Gu Path"]
         if not draft.get("name"):
             draft["name"] = names.generate(str(self.random.random()), themes=names.themes_for(aspects))["name"]
         story = draft.setdefault("story", {})

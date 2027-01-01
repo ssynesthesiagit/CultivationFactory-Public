@@ -16,6 +16,7 @@ from . import zones
 from .creature_types import matches
 from .area_recipients import harmful_effect_scope
 from .factory_compiler import _expected_damage
+from .realm_bands import higher
 from .relations import ALLY, ENEMY, NEUTRAL, relation
 from .spatial_areas import zone_contains
 from .speech import can_hear_from
@@ -65,10 +66,10 @@ def _risk(ctx, effects, *, self_only=False, saving_throw=False):
         scope = harmful_effect_scope(ctx.typed.get('area') or {}, row, inherited=inherited)
         row_ctx = replace(ctx, area_harmful_scope=scope) if scope != inherited else ctx
         if kind == 'if_creature_kind':
-            from .creature_types import _subjects
+            from .creature_types import _subjects, fits
             groups = ([], [])
             for subject in _subjects(row_ctx, row):
-                groups[matches(subject, row['kinds'], ctx.actor)].append(subject)
+                groups[bool(fits(ctx.engine, ctx.actor, subject, row))].append(subject)
             for subjects, branch in zip(groups, ('else', 'effects')):
                 if subjects and row.get(branch):
                     inner = replace(row_ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None)
@@ -467,7 +468,8 @@ def _section(row: dict[str, Any], cell: Any) -> list[Any] | None:
     section = row.get("section") or "all"
     if type(section) is int:
         reach = section // 10
-        return [cell.model_copy(update={"x": cell.x + dx, "y": cell.y + dy}) for dx in range(-reach, reach + 1) for dy in range(-reach, reach + 1)]
+        return [cell.model_copy(update={"x": cell.x + dx, "y": cell.y + dy}) for dx in range(-reach, reach + 1) for dy in range(-reach, reach + 1)
+                if cell.x + dx >= 0 and cell.y + dy >= 0]
     return [cell] if section == "square" else None
 
 
@@ -921,6 +923,9 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
         owner = engine.state.actors.get(zone.owner_id)
         if row.get("hostile") and (owner is None or owner.team_id == ctx.actor.team_id):
             continue
+        if row.get("spares_own") and owner is ctx.actor or row.get("spares_higher_realm") and owner and higher(
+                numbers_of(engine, owner).get("cl", 0), ctx.numbers["cl"]):
+            continue
         if not can_dispel(engine, ctx.numbers, zone) or resists_cleansing(ctx, row, zone, owner) or row.get("spares_secret") and _secret(engine, zone):
             continue
         dc = save_dc(engine, zone)
@@ -1038,7 +1043,9 @@ def aim_at_any_square(action: Any, info: dict[str, Any]) -> Any:
 
 
 def only_where_something_is(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    """Offered only on a square with an area it can suppress (or, when printed, a summoned construct)."""
+    """Limit placement to a required occupant, area or construct."""
+    if action is not None and (((action.parameters.get("typed") or {}).get("zone_spec") or {}).get("profile") or {}).get("imprison"):
+        return any(a.active and a.position == candidate.destination for a in engine.state.actors.values())
     row = _row(action)
     if row is None:
         return None

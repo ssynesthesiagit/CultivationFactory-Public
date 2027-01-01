@@ -165,10 +165,20 @@ def test_every_runnable_trigger_kind_builds_a_readable_sentence():
 
 
 # ------------------------------------------------------------------ the metadata the engine actually raises
+def asked(engine, reactor_id):
+    """The fight with a player at the reactor, who is asked about everything."""
+    from tests.test_reaction_effects_r6 import HIT
+
+    for row in engine.typed_reaction_rows[reactor_id]:
+        row["ask"] = True
+    engine.typed_ask_reactors, engine._active_intent = frozenset({reactor_id}), HIT
+    return engine
+
+
 def raised_requests(monkeypatch, fire):
     """Every trigger request the engine raises from a real hook, captured as it is raised.
 
-    ``combat/typed_reactions.py``'s ``_consent`` opens the trigger transport
+    ``combat/reaction_moment.py`` opens the trigger transport
     (``combat/reaction_trigger.py``) once per moment, and ``contextual_request`` turns that scope
     into the request ``combat/gate5_service.py`` hands the table. Recording it here checks the
     sentences below against what the engine actually raised -- which creature it names as the actor
@@ -226,7 +236,7 @@ def test_a_creature_that_acted_is_named_as_the_subject_of_its_own_moment(monkeyp
     from tests.generic_reactions_support import FOE
     from tests.test_reaction_moments import _engine, _row, REACTOR
 
-    engine = _engine([_row("creature_acted", range_ft=60, economies=["ACTION"])])
+    engine = asked(_engine([_row("creature_acted", range_ft=60, economies=["ACTION"])]), REACTOR)
     actor = engine.state.actors[FOE]
     request = raised_request(monkeypatch,
                              lambda: typed_reactions.on_action_completed(engine, actor, "ACTION", "action:x"))
@@ -242,7 +252,7 @@ def test_forced_movement_reads_as_being_moved_by_the_pusher(monkeypatch):
     from tests.generic_reactions_support import FOE
     from tests.test_forced_movement_reactions import _engine, _row, _push, REACTOR
 
-    engine = _engine([_row("forced_moved")])
+    engine = asked(_engine([_row("forced_moved")]), REACTOR)
     pusher = engine.state.actors[FOE]
     _push_source = next(engine.action_catalog[a] for a in pusher.action_ids)
     engine.__dict__["_active_action_source_id"] = _push_source.source_definition_id

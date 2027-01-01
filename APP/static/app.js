@@ -234,7 +234,7 @@ function itemsDescribe(item) {
   }
   if (record.material?.name) lines.push(`Material: ${record.material.name}${record.material.property_name ? ` (${record.material.property_name})` : ""}`);
   for (const row of record.enchantments || record.enhancements || []) lines.push(`${row.name}: ${String(row.text || "").replace(/\s+/g, " ").slice(0, 400)}`);
-  if (!["weapon", "armour"].includes(item.kind) && record.text) lines.push(String(record.text).replace(/\*\*/g, "").slice(0, 600));
+  if (!["weapon", "armour"].includes(item.kind) && record.text) lines.push(String(record.text).replace(/\*\*/g, ""));
   return lines.filter(Boolean).join("\n");
 }
 
@@ -267,6 +267,33 @@ async function itemsRenderOwned() {
       wear.addEventListener("click", async () => { await api(`/api/items/owned/${encodeURIComponent(select.value)}/${encodeURIComponent(item.item_uid)}/equip`, {method: "POST", body: "{}"}); await itemsRenderOwned(); });
       actions.append(wear);
     }
+    if (item.kind === "mark") {
+      card.append(itemsEl("span", {textContent: "Eaten · " + item.day + (item.choice ? " · " + item.choice : "")}));
+      host.append(card);
+      continue;
+    }
+    const rule = item.record.lifetime;
+    if (rule && !rule.action) {
+      const path = "/api/items/owned/" + encodeURIComponent(select.value);
+      const day = itemsEl("input", {type: "text", placeholder: "Day eaten (today)"});
+      const givenName = itemsEl("input", {placeholder: "Companion name"});
+      const choice = itemsEl("select", {ariaLabel: "Pill choice"});
+      if (rule.choice) {
+        if (rule.choice === "companion") actions.append(givenName);
+        const options = rule.choice === "partner" ? Array.from(select.options).filter(o => o.value && o.value !== select.value).map(o => [o.value, o.textContent])
+            : Object.entries(await api(path + "/choices/" + rule.choice));
+        for (const [value, textContent] of options) choice.append(itemsEl("option", {value, textContent}));
+        actions.append(choice);
+      }
+      const eat = itemsEl("button", {type: "button", textContent: "Eat"});
+      eat.addEventListener("click", async () => {
+        try {
+          await api(path + "/" + item.item_uid + "/eat", {method: "POST", body: JSON.stringify({choice: choice.value, day: day.value, given_name: givenName.value})});
+          await itemsRenderOwned();
+        } catch (error) { itemsStatus(plainAPIError(error, "Cannot eat this pill."), true); }
+      });
+      actions.append(day, eat);
+    }
     const remove = itemsEl("button", {type: "button", textContent: "Remove"});
     remove.addEventListener("click", async () => { await api(`/api/items/owned/${encodeURIComponent(select.value)}/${encodeURIComponent(item.item_uid)}`, {method: "DELETE"}); await itemsRenderOwned(); });
     actions.append(remove);
@@ -295,7 +322,7 @@ function itemsRenderBrowse() {
     const matches = rows.filter(row => !term || `${row.name} ${describe(row)}`.toLowerCase().includes(term));
     if (!matches.length) continue;
     host.append(itemsEl("h4", {textContent: `${title} (${matches.length})`}));
-    for (const row of matches.slice(0, term ? 200 : 60)) {
+    for (const row of matches) {
       const text = String(describe(row)).replace(/\*\*/g, "");
       host.append(itemsEl("details", {}, [itemsEl("summary", {textContent: row.name}), itemsEl("p", {textContent: text})]));
       shown += 1;

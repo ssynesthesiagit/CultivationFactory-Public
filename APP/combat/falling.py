@@ -47,6 +47,9 @@ def _supported(engine, actor, position):
         return True
     if not engine.grid.volume_legal(position, footprint=engine._footprint(actor)):
         return False
+    if any(z.active and (z.trigger_profile.get("profile") or {}).get("lift_ft") and z.center.z == position.z
+           and engine.grid.distance_ft(z.center, position) <= z.trigger_profile["size_ft"] for z in engine.state.zones.values()):
+        return True
     if engine.grid.roof_supported(position, engine._footprint(actor)):
         return True
     return any(engine.grid.terrain_at((x, y, position.z-1), "BLOCKED")
@@ -185,6 +188,8 @@ def soft_fall(ctx, row):
             if each:
                 engine._spend_resource(user, each["resource_id"], each["amount"], ctx.source)
             chosen.append(engine.state.actors[key])
+    if row.get("glide"):
+        _glide(ctx, row["glide"], [user])
     for faller in chosen:
         engine._apply_condition(faller, "condition:typed.soft_fall", ctx.source, user.entity_id,
                                 expires_on=effect_expiry(ctx, row, faller, condition=True),
@@ -276,10 +281,26 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None, safe
         engine._settling_falls = False
 
 
-def catch_fall(ctx, row):
+def _glide(ctx, feet, group):
     from .movement_paths import to_nearest_space
     from .needle import ask, cell_id, checkpoint_id
     from .terrain_materials import placement_legal
+
+    engine, first = ctx.engine, group[0]
+    at = first.position
+    cells = {cell_id(p): p for p in engine.grid.cells_in_radius(at, feet) if p.z == at.z and placement_legal(engine, first, p)
+             and engine._line_of_sight_actor_to_cell(first, p)}
+    if cells:
+        pick = ask(engine, ctx.intent, checkpoint_id(engine, "glide", ctx.source), ctx.actor, "choice:needle.glide", list(cells),
+                   prompt="Glide where?", allow_decline=True, default="decline", space_cells={k:p.model_dump() for k,p in cells.items()})
+        if pick:
+            for a in group:
+                to_nearest_space(engine, a, ctx.source, by=ctx.actor, near=cells[pick[0]])
+
+
+def catch_fall(ctx, row):
+    from .movement_paths import to_nearest_space
+    from .needle import ask, checkpoint_id
 
     engine, owner, first = ctx.engine, ctx.actor, ctx.target
     group = [first]
@@ -294,20 +315,17 @@ def catch_fall(ctx, row):
     to_nearest_space(engine, owner, ctx.source, by=owner, near=at)
     group.append(owner)
     if row.get("glide"):
-        cells = {cell_id(p): p for p in engine.grid.cells_in_radius(at, row["glide"]) if p.z == at.z and placement_legal(engine, first, p)
-                 and engine._line_of_sight_actor_to_cell(first, p)}
-        if cells:
-            pick = ask(engine, ctx.intent, checkpoint_id(engine, "glide", ctx.source), owner, "choice:needle.glide", list(cells),
-                       prompt="Glide where?", allow_decline=True, default="decline", space_cells={k:p.model_dump() for k,p in cells.items()})
-            if pick:
-                for a in group:
-                    to_nearest_space(engine, a, ctx.source, by=owner, near=cells[pick[0]])
+        _glide(ctx, row["glide"], group)
+    if "ignore_ft" in row:
+        for a in group:
+            _fall(engine, a, ctx.source, ctx.intent, None, False, ignore_ft=row["ignore_ft"])
+        return
     catch = [owner, row["amount"]]
     for a in group:
         _fall(engine, a, ctx.source, ctx.intent, None, False, catch)
 
 
-def _fall(engine, actor, cause, intent, dice, safe, catch=None):
+def _fall(engine, actor, cause, intent, dice, safe, catch=None, ignore_ft=0):
     """Report fall_damage_less as damage_reduced by the fall's end, e.g. 4 points prevented on landing."""
     # Each arrival is a native forced entry, in the accepted action transaction.
     # Entry may remove provisional support. Continue below it before calculating
@@ -364,7 +382,7 @@ def _fall(engine, actor, cause, intent, dice, safe, catch=None):
     if not immune:
         from .typed_executor import condition_rules
         ignored, less = cushion(engine, actor, distance)
-        counted = distance - ignored
+        counted = distance - max(ignored, ignore_ft)
         if counted >= 10:
             roll = engine.roller.roll(DiceSpec(count=dice[0], sides=dice[1]) if dice else DiceSpec(count=min(20, counted//10), sides=6), actor_id=actor.entity_id, reason="FALLING_DAMAGE")
             engine._record_roll(roll)

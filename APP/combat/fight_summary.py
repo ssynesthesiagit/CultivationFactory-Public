@@ -107,6 +107,10 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
         kind, p = event.event_type, event.payload
         actor_id, targets = event.actor_id, event.target_ids
         own = totals.get(actor_id)
+        if "settlement" in p:
+            rows[actor_id]["divinity"] = p["settlement"]
+        if "piece" in p and event.source_definition_id == "system:labyrinth":
+            rows[actor_id]["piece"] = p["piece"]
         if kind == "ACTOR_SIDE_CHANGED" and actor_id in teams:
             teams[actor_id] = p["team_id"]
         elif kind == "RELATION_CHANGED":

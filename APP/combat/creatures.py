@@ -83,6 +83,8 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
     least, strength = _strength(body, template)
     if great:
         group = "Great beast"
+    elif animal in beast.GU_WILDS:
+        group = "Gu Wilds"
     elif animal in beast.DESERT:
         group = "Desert dead"
     if divine:
@@ -92,7 +94,7 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
 
 
 def _picture(kind: str) -> str:
-    kind = beast.DESERT.get(kind, {}).get("icon", kind)
+    kind = beast.BODIES.get(kind, {}).get("icon", kind)
     return f"/static/tabletop/creature_icons/{kind}.webp"
 
 
@@ -141,7 +143,14 @@ def divinities() -> dict[str, str]:
 
 
 def _built_card(creature: dict[str, Any]) -> dict[str, Any]:
-    return _card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"), "great" in creature)
+    card = _card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"), "great" in creature)
+    if "divinity" in creature:
+        card["cultivation_level"] = max(card["cultivation_level"], creature.get("source_cl", 0))
+        card["line"] += " · " + creature["body"]["sign"]
+    if nest := creature.get("infestation"):
+        card["cultivation_level"] = nest["level"]
+        card["line"] += " · " + nest["stage"].title()
+    return card
 
 
 @lru_cache(maxsize=512)
@@ -390,9 +399,12 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
         abilities.add("Hide", "; ".join(f"{word.title()}: {body[word]}" for word in ("resistances", "immunities") if body.get(word)), "passive", {"blocks": hide})
     path, level = (BY_SHORT_NAME[cultivation["path"]], cultivation["cl"]) if cultivation else (None, body.get("level", 1))
     match = _built_card(made)["cultivation_level"]  # the level it is a match for: a beast that never cultivated is not a beginner
+    if "infestation" in made or "divinity" in made and not cultivation:
+        level = match
     key = cultivation["key"] if cultivation else body["attack_key"] or "STR"
     features = [f"{path}.feature.{name}" for name, since in FEATURES.get(cultivation["path"], {}).items() if level >= since] if cultivation else []
-    return {
+    page = {
+        **({"gu": made.pop("gu")} if "gu" in made else {}),
         "identity": {"display_name": made["name"], "name": made["name"], "species": body["name"], "creature_types": made["creature_types"], "size": body["size"], "cultivation_level": level,
                      "realm": cultivation["realm"] if cultivation else None, "key_ability": key, "proficiency_bonus": body["pb"], "path_id": path, "path_ids": [path] if path else [],
                      "paths": [{"path_id": path, "effective_cl": level, "key_ability": key}] if path else []},
@@ -405,6 +417,10 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
         "aspects_and_talents": {}, "equipment": [], "own_pools": abilities.pools, "own_abilities": abilities.records, "own_numbers": {ability: {"cl": match, **row} for ability, row in abilities.numbers.items()},
         "senses": [{"feature_id": "senses", "sense": sense.lower(), "range_ft": int(feet), "when": abilities.sense_when.get(sense.lower(), "always")} for sense, feet in re.findall(r"(Darkvision|Blindsight|Tremorsense|Truesight) (\d+) ft", body["senses"])],
         "nature": nature(made["animal"], cultivation), "instinct": made["animal"] in beast.ANIMALS and not cultivation, "creature": made}
+    if "divinity" in made:
+        from .divinity import project
+        return project(page, made["divinity"])
+    return page
 
 
 def core_abilities(core: str, cl: int, pb: int, scores: dict[str, int], hit_die: int) -> dict[str, Any]:

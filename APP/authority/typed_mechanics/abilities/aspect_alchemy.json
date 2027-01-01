@@ -1287,7 +1287,10 @@
        "cp": 2
       }
      }
-    ]
+    ],
+    "rule": {
+     "is_object": "Field Furnace"
+    }
    },
    {
     "type": "on_event",
@@ -2981,7 +2984,10 @@
      ]
     }
    }
-  ]
+  ],
+  "workshop": {
+   "boil": 2
+  }
  },
  "tianxia.talent.alchemy.explosive_pill_recipe_volatile": {
   "activation": {
@@ -3492,87 +3498,188 @@
    "concentration": false
   },
   "target": null,
-  "effects": [
+  "effects": [],
+  "options": [
    {
-    "type": "temp_hp",
-    "applies_to": "self",
-    "dice": {
-     "count": 6,
-     "sides": 8
-    },
-    "duration": "one_minute"
-   },
-   {
-    "type": "speed",
-    "applies_to": "self",
-    "flat": 15,
-    "duration": "one_minute"
-   },
-   {
-    "type": "roll_modifier",
-    "applies_to": "self",
-    "roll": "damage",
-    "amount": "2d6",
-    "consume": "until_expiry",
-    "scope": {
-     "source": [
-      "ALCHEMY_BASE_FIELD_FORMULA",
-      "TAL_ALCHEMY_NUMBING_POWDER"
+    "label": "Raw reagents",
+    "cost": [
+     [
+      {
+       "resource": "Silver Taels",
+       "amount": 100
+      }
      ]
-    },
-    "duration": "one_minute"
-   },
-   {
-    "type": "roll_modifier",
-    "applies_to": "self",
-    "roll": "save_dc",
-    "amount": 2,
-    "consume": "until_expiry",
-    "scope": {
-     "source": [
-      "ALCHEMY_BASE_FIELD_FORMULA",
-      "TAL_ALCHEMY_NUMBING_POWDER",
-      "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
-      "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes",
-      "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
-      "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
-      "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
-      "tianxia.talent.alchemy.furnace_vent_volatile",
-      "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
-      "tianxia.talent.alchemy.poison_pill_recipe_volatile",
-      "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle",
-      "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill",
-      "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
-      "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace"
-     ]
-    },
-    "duration": "one_minute"
-   },
-   {
-    "type": "state",
-    "name": "raw_potency",
-    "label": "Raw potency: gain one Pill Impurity when it ends",
-    "applies_to": "self",
-    "duration": "one_minute",
-    "on_expire": [
+    ],
+    "effects": [
      {
-      "type": "gain_resource",
-      "resource_id": "resource:named.pill_impurity",
+      "type": "temp_hp",
+      "applies_to": "self",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "flat": 15,
+      "duration": "one_minute"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "damage",
+      "amount": "2d6",
+      "consume": "until_expiry",
+      "scope": {
+       "source": [
+        "ALCHEMY_BASE_FIELD_FORMULA",
+        "TAL_ALCHEMY_NUMBING_POWDER"
+       ]
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "save_dc",
+      "amount": 2,
+      "consume": "until_expiry",
+      "scope": {
+       "source": [
+        "ALCHEMY_BASE_FIELD_FORMULA",
+        "TAL_ALCHEMY_NUMBING_POWDER",
+        "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
+        "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes",
+        "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
+        "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
+        "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+        "tianxia.talent.alchemy.furnace_vent_volatile",
+        "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
+        "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+        "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle",
+        "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill",
+        "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
+        "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace"
+       ]
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "raw_potency",
+      "label": "Raw potency: gain one Pill Impurity when it ends",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "on_expire": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.pill_impurity",
+        "flat": 1,
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "type": "spend_resource",
+      "resource_id": "resource:item.alchemy.ate.1.raw",
       "flat": 1,
+      "applies_to": "target",
+      "requires_state": "self"
+     }
+    ]
+   },
+   {
+    "label": "A pill from the belt",
+    "cost": [],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "flat": 15,
+      "duration": "one_minute"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "damage",
+      "amount": "2d6",
+      "consume": "until_expiry",
+      "scope": {
+       "source": [
+        "ALCHEMY_BASE_FIELD_FORMULA",
+        "TAL_ALCHEMY_NUMBING_POWDER"
+       ]
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "save_dc",
+      "amount": 2,
+      "consume": "until_expiry",
+      "scope": {
+       "source": [
+        "ALCHEMY_BASE_FIELD_FORMULA",
+        "TAL_ALCHEMY_NUMBING_POWDER",
+        "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
+        "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes",
+        "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
+        "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
+        "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+        "tianxia.talent.alchemy.furnace_vent_volatile",
+        "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
+        "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+        "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle",
+        "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill",
+        "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
+        "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace"
+       ]
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "raw_potency",
+      "label": "Raw potency: gain one Pill Impurity when it ends",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "on_expire": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.pill_impurity",
+        "flat": 1,
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "type": "spend_resource",
+      "resource_id": "resource:item.alchemy.ate.1.raw",
+      "flat": 1,
+      "applies_to": "target",
+      "requires_state": "self"
+     },
+     {
+      "type": "belt_pill",
+      "only": "eaten",
       "applies_to": "self"
      }
     ]
    }
   ],
-  "options": [],
-  "cost": [
-   [
-    {
-     "resource": "Silver Taels",
-     "amount": 100
-    }
-   ]
-  ],
+  "cost": [],
   "or_consume": [
    "tianxia.treasure.consumable.001.nine_breath_recovery_pill",
    "tianxia.treasure.consumable.002.clear_venom_antidote_pill",
@@ -5497,6 +5604,1762 @@
    "centered_on_self": false,
    "include_self": true,
    "recipients": "all"
+  }
+ },
+ "ALCHEMY_BASE_FIELD_FURNACE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": [],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "workshop": {
+   "stand": [
+    {
+     "type": "condition",
+     "condition": "furnace",
+     "applies_to": "self",
+     "duration": "until_removed"
+    },
+    {
+     "type": "bound_object",
+     "name": "Field Furnace",
+     "kind": "furnace",
+     "guards": [
+      "furnace"
+     ],
+     "applies_to": "self",
+     "at": "destination",
+     "blocks": true,
+     "releases_occupants": true,
+     "ac": 15,
+     "hp": "5*cl",
+     "immune": [
+      "fire",
+      "poison",
+      "psychic"
+     ],
+     "on_destroyed": [
+      {
+       "type": "spend_resource",
+       "resource_id": "resource:item.alchemy.crack",
+       "flat": 1,
+       "applies_to": "self"
+      }
+     ]
+    }
+   ],
+   "throws": {
+    "ALCHEMY_BASE_FIELD_FORMULA": "",
+    "TAL_ALCHEMY_NUMBING_POWDER": "Numbing Powder"
+   },
+   "ladle": {
+    "name": "Ladle",
+    "boil": 1,
+    "pot": [
+     30,
+     10
+    ]
+   },
+   "spit": {
+    "name": "Spit",
+    "boil": 2,
+    "pot": [
+     30,
+     60
+    ]
+   },
+   "done": {
+    "name": "Done",
+    "boil": 3,
+    "pot": [
+     30,
+     30
+    ]
+   }
+  }
+ },
+ "ALCHEMY_BASE_BELT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "ALCHEMY_BASE_FEVER_AND_CHILL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": [],
+  "temper": {
+   "hot": [
+    "acid",
+    "fire",
+    "lightning",
+    "radiant",
+    "thunder"
+   ],
+   "cold": [
+    "cold",
+    "force",
+    "necrotic",
+    "poison"
+   ]
+  }
+ },
+ "tianxia.talent.alchemy.lid_down": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 70
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "held": true,
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "label": "In the furnace",
+      "end_concentration_on_return": true,
+      "return_at": "Field Furnace"
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "workshop": {
+   "pot": [
+    60,
+    10
+   ],
+   "sizes": [
+    "Tiny",
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "inside": {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "fire",
+     "acid"
+    ],
+    "dice": {
+     "count": 5,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      14,
+      5,
+      8
+     ],
+     [
+      15,
+      40,
+      7,
+      8
+     ]
+    ]
+   }
+  }
+ },
+ "tianxia.talent.alchemy.room_for_four": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "held": true,
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "label": "In the furnace",
+      "end_concentration_on_return": false,
+      "return_at": "Field Furnace"
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "object_occupants",
+    "reach": 30,
+    "count": 3,
+    "hp": "10*cl",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "spatial_absence",
+        "applies_to": "target",
+        "held": true,
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        },
+        "label": "In the furnace",
+        "end_concentration_on_return": false,
+        "return_at": "Field Furnace"
+       },
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "workshop": {
+   "pot": [
+    120,
+    30
+   ],
+   "inside": {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "fire",
+     "acid",
+     "poison"
+    ],
+    "dice": {
+     "count": 15,
+     "sides": 10
+    }
+   }
+  }
+ },
+ "insight.apothecarys-nose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "insight.burned-twice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "insight.table-manners": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "insight.across-the-room": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "use_limit": "once_per_target_per_scene",
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target"
+   },
+   {
+    "type": "temper",
+    "step": 1,
+    "choose": true,
+    "applies_to": "target"
+   }
+  ]
+ },
+ "insight.well-kept-hearth": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "insight.nine-or-nothing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "insight.ripe-and-unpicked": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.kept_in_the_cheek": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You drop to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "self_only": true
+    }
+   ]
+  },
+  "free": true,
+  "optional": true,
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "same_use": "tianxia.talent.alchemy.kept_in_the_cheek",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "belt_pill",
+    "only": "heals",
+    "applies_to": "self"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Kept in the Cheek",
+    "economy": "no_action",
+    "range": {
+     "kind": "self"
+    },
+    "use_limit": "once_per_short_rest",
+    "same_use": "tianxia.talent.alchemy.kept_in_the_cheek",
+    "effects": [
+     {
+      "type": "belt_pill",
+      "only": "eaten",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.catch_it_in_the_pot": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 10 feet of your Field Furnace is hit by a ranged attack or fails a save against an area technique",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "includes_self": true,
+     "range_ft": 1000,
+     "ranged_only": true,
+     "where": {
+      "subject": "by 10 Field Furnace",
+      "self": "not has prisoner"
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 1000,
+     "where": {
+      "from_save": [
+       "any"
+      ],
+      "area": true,
+      "subject": "by 10 Field Furnace",
+      "self": "not has prisoner"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "gain_resource",
+    "resource_id": "resource:alchemy.boil",
+    "flat": 1,
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "cause": "tianxia.talent.alchemy.catch_it_in_the_pot",
+    "to_zero": true,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:alchemy.boil",
+      "flat": 1,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.out_of_my_light": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "belt_pill",
+    "only": "eaten",
+    "applies_to": "target"
+   },
+   {
+    "type": "swap_places",
+    "applies_to": "ally"
+   }
+  ],
+  "workshop": {
+   "other": true
+  }
+ },
+ "tianxia.talent.alchemy.let_the_fire_out": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "fire_out",
+    "label": "Your fire is out",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "name": "Your fire",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "fire",
+      "who": "hostile",
+      "name": "A strange fire stands here",
+      "rule": {
+       "no_entering": true
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Move your fire",
+    "state": "fire_out",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "fire_walk",
+      "area": "Your fire",
+      "distance_ft": 40,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "bite"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "workshop": {
+   "fire": true
+  }
+ },
+ "tianxia.talent.alchemy.the_wrong_bottle": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 60 feet regains Hit Points",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "healed",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "half",
+      "pending_gain": true,
+      "duration": "instant"
+     },
+     {
+      "type": "temper",
+      "step": 4,
+      "choose": true,
+      "applies_to": "target"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "answers": [
+   {
+    "name": "The Wrong Bottle: something it swallowed",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "duration": {
+     "kind": "instant",
+     "amount": null,
+     "concentration": false
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature within 60 feet consumes an item",
+     "trigger_reading": [
+      {
+       "kind": "technique_used",
+       "range_ft": 60,
+       "where": {
+        "by": "enemy",
+        "item": true,
+        "about": "actor"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "temper",
+        "step": 4,
+        "choose": true,
+        "applies_to": "target"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.a_little_of_what_bit_you": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You take Acid, Cold, Fire, Lightning, Necrotic or Poison damage",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "damaged",
+     "damage_types": [
+      "acid",
+      "cold",
+      "fire",
+      "lightning",
+      "necrotic",
+      "poison"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "the_answer",
+    "label": "You have tasted it: Resistance to $triggering_type damage",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "damage_resistances": [
+      "$triggering_type"
+     ]
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "about": "first",
+    "on": "ally",
+    "item": true,
+    "while": "the_answer",
+    "effects": [
+     {
+      "type": "move_condition",
+      "condition": "the_answer",
+      "from": "user",
+      "copy": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "temp_hp_gained",
+    "by": "self",
+    "on": "ally",
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "while": "the_answer",
+    "effects": [
+     {
+      "type": "move_condition",
+      "condition": "the_answer",
+      "from": "user",
+      "copy": true
+     }
+    ]
+   }
+  ],
+  "after": "event"
+ },
+ "tianxia.talent.alchemy.the_whole_table_eats": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "effects": [
+   {
+    "type": "belt_pill",
+    "only": "eaten",
+    "applies_to": "target",
+    "then": [
+     {
+      "type": "object_occupants",
+      "allies": true,
+      "reach": 30,
+      "count": 4,
+      "effects": [
+       "$half"
+      ]
+     }
+    ]
+   }
+  ],
+  "workshop": {
+   "pot": [
+    999,
+    10
+   ]
+  }
+ },
+ "tianxia.talent.alchemy.hold_this_a_moment": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "belt_pill",
+    "only": "any",
+    "spend": true,
+    "cheapest": true,
+    "applies_to": "target",
+    "then": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "state",
+        "name": "heavens_pill",
+        "label": "Holding a pill that heaven is looking for",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "on_expire": [
+         {
+          "dice": {
+           "count": 13,
+           "sides": 10
+          },
+          "damage_types": [
+           "lightning"
+          ],
+          "type": "damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "stunned",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "zone",
+        "applies_to": "target",
+        "zone_spec": {
+         "name": "A pill on the ground",
+         "shape": "emanation",
+         "size_ft": 5,
+         "center": "target",
+         "centered_on_self": false,
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         },
+         "triggers": [],
+         "inside": []
+        }
+       },
+       {
+        "type": "state",
+        "name": "a pill on the ground",
+        "label": "The bolt will find the pill on the ground",
+        "applies_to": "self",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "on_expire": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "count": "any",
+          "choose": false,
+          "sight": false,
+          "range_ft": null,
+          "requires_state": "inside a pill on the ground",
+          "effects": [
+           {
+            "dice": {
+             "count": 13,
+             "sides": 10
+            },
+            "damage_types": [
+             "lightning"
+            ],
+            "type": "damage",
+            "applies_to": "target"
+           }
+          ],
+          "half_damage": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "heavens_pill",
+    "name": "Press the pill on an enemy",
+    "economy": "bonus_action",
+    "target": "enemy",
+    "range_ft": 5,
+    "computer": true,
+    "effects": [
+     {
+      "type": "in_place_of",
+      "actor": "giver",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "move_condition",
+          "condition": "heavens_pill"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "move_condition",
+          "condition": "heavens_pill",
+          "drop": true
+         },
+         {
+          "type": "zone",
+          "applies_to": "target",
+          "zone_spec": {
+           "name": "A pill on the ground",
+           "shape": "emanation",
+           "size_ft": 5,
+           "center": "target",
+           "centered_on_self": false,
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "triggers": [],
+           "inside": []
+          }
+         },
+         {
+          "type": "state",
+          "name": "a pill on the ground",
+          "label": "The bolt will find the pill on the ground",
+          "applies_to": "self",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "on_expire": [
+           {
+            "type": "extra_targets",
+            "who": "any",
+            "count": "any",
+            "choose": false,
+            "sight": false,
+            "range_ft": null,
+            "requires_state": "inside a pill on the ground",
+            "effects": [
+             {
+              "dice": {
+               "count": 13,
+               "sides": 10
+              },
+              "damage_types": [
+               "lightning"
+              ],
+              "type": "damage",
+              "applies_to": "target"
+             }
+            ],
+            "half_damage": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "heavens_pill",
+    "name": "Press the pill on a friend",
+    "economy": "bonus_action",
+    "target": "ally",
+    "range_ft": 5,
+    "computer": true,
+    "effects": [
+     {
+      "type": "in_place_of",
+      "actor": "giver",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "move_condition",
+          "condition": "heavens_pill"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "move_condition",
+          "condition": "heavens_pill",
+          "drop": true
+         },
+         {
+          "type": "zone",
+          "applies_to": "target",
+          "zone_spec": {
+           "name": "A pill on the ground",
+           "shape": "emanation",
+           "size_ft": 5,
+           "center": "target",
+           "centered_on_self": false,
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "triggers": [],
+           "inside": []
+          }
+         },
+         {
+          "type": "state",
+          "name": "a pill on the ground",
+          "label": "The bolt will find the pill on the ground",
+          "applies_to": "self",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "on_expire": [
+           {
+            "type": "extra_targets",
+            "who": "any",
+            "count": "any",
+            "choose": false,
+            "sight": false,
+            "range_ft": null,
+            "requires_state": "inside a pill on the ground",
+            "effects": [
+             {
+              "dice": {
+               "count": 13,
+               "sides": 10
+              },
+              "damage_types": [
+               "lightning"
+              ],
+              "type": "damage",
+              "applies_to": "target"
+             }
+            ],
+            "half_damage": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.the_doctor_goes_first": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "belt_pill",
+    "only": "foe",
+    "spend": true,
+    "applies_to": "self",
+    "then": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       "$sick",
+       {
+        "type": "temper",
+        "step": 4,
+        "choose": true,
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     {
+      "type": "in_place_of",
+      "target": "user",
+      "effects": [
+       {
+        "type": "state",
+        "name": "goes_first",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "rule": {
+         "hp_floor": 1
+        }
+       },
+       "$half_sick",
+       {
+        "type": "remove_condition",
+        "condition": "state.goes_first",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.one_stomach_for_both": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "state",
+      "name": "second_stomach",
+      "label": "It digests what the alchemist swallows",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "item": true,
+    "own_turn": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "sight": false,
+      "range_ft": null,
+      "requires_state": "second_stomach",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 12,
+         "sides": 10
+        }
+       },
+       {
+        "type": "temper",
+        "step": 4,
+        "choose": true,
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.what_is_left_of_you": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy of CL 20 or higher drops to 0 Hit Points within 120 feet",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "any_drop_to_zero",
+     "range_ft": 120,
+     "where": {
+      "on": "enemy",
+      "subject": "level 20"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "last_type",
+    "effects": [
+     {
+      "type": "keep_rows",
+      "state": "what_is_left",
+      "label": "A pill made of an enemy",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 20,
+         "sides": 10
+        }
+       },
+       {
+        "type": "immunity",
+        "applies_to": "target",
+        "damage_types": [
+         "$last"
+        ],
+        "duration": "one_minute"
+       },
+       {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "What is left of it",
+        "duration": "one_minute",
+        "once_per_turn": true,
+        "dealt_weapon_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 10,
+           "sides": 10
+          },
+          "damage_types": [
+           "$last"
+          ]
+         }
+        ],
+        "dealt_melee_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 10,
+           "sides": 10
+          },
+          "damage_types": [
+           "$last"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "spend_resource",
+        "resource_id": "resource:item.alchemy.ate.1.left",
+        "flat": 1,
+        "applies_to": "target",
+        "requires_state": "self"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Give what is left of it",
+    "state": "what_is_left",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "keep_rows",
+      "state": "what_is_left"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.the_thirteenth_virtue": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.out_of_the_pot": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You would drop to 0 Hit Points while your Field Furnace stands within your Dao Territory",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "self_only": true,
+     "where": {
+      "self": "territory holds Field Furnace"
+     }
+    }
+   ]
+  },
+  "free": true,
+  "optional": true,
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "furnace_becomes",
+    "hp": "400",
+    "ac": 25
+   },
+   {
+    "type": "spatial_absence",
+    "applies_to": "self",
+    "incapacitated": true,
+    "duration": "until_start_of_your_next_turn",
+    "turns": 2,
+    "label": "In the furnace",
+    "return_at": "Field Furnace",
+    "on_return": [
+     {
+      "type": "if_target_state",
+      "applies_to": "self",
+      "states": [
+       "object 999 Field Furnace"
+      ],
+      "otherwise": [
+       {
+        "type": "reduce_to_zero",
+        "applies_to": "self"
+       }
+      ],
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "select": "hostile",
+        "count": "all"
+       },
+       {
+        "type": "healing",
+        "applies_to": "self",
+        "max_hp_divisor": 1
+       },
+       {
+        "type": "gain_resource",
+        "resource_id": "cp",
+        "maximum_divisor": 1,
+        "applies_to": "self"
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": "any",
+        "choose": false,
+        "sight": false,
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "fire"
+            ],
+            "dice": {
+             "count": 44,
+             "sides": 10
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.alchemy.pill_hall_traditionalist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.alchemy.batch_enhanced_refinement_refinement"
+     ],
+     "from_cl": 5
+    },
+    {
+     "of": [
+      "tianxia.talent.alchemy.refinement_foundations_refinement"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.alchemy.street_doctor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": []
+  }
+ },
+ "version.alchemy.married_to_the_flame": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": []
   }
  }
 }

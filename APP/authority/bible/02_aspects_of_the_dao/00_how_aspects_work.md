@@ -32,7 +32,7 @@ When a **Body Refiner** learns a **Power or Elemental Aspect** (such as Way of A
 
 ---
 
-## Shared Combat Conventions Across All 90 Aspects
+## Shared Combat Conventions Across All 91 Aspects
 
 1. **Base Attack Scaling:** Unless a talent states otherwise, every 0-CP Base Attack deals its **listed dice + your Path Key Ability Modifier** and scales cleanly at **Mortal (CL 1–4)**, **Foundation (CL 5–9)**, **Core Formation (CL 10–14)**, and **Nascent Soul (CL 15–19)** (with an Immortal step at CL 20 where printed).
 2. **Saves & Checks:** Every Aspect saving throw uses your **Cultivation Save DC** (`8 + PB + Path Key Ability Modifier`), and every Cultivation Attack uses **`PB + Path Key Ability Modifier`**, using the Key Ability of the Path powering the Aspect.

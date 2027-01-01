@@ -1,0 +1,337 @@
+{
+ "name": "The County of Hand Opera",
+ "about": "In the damp season actors plead lawsuits with shadow puppets because a spoken art brings the thunder down hard. Somebody has cut the fingers off the defence.",
+ "color": "#a45343",
+ "look": "lantern red on damp gauze and black paper hands",
+ "land": "ocean",
+ "habitat": "stone",
+ "shape": "hall",
+ "places": [
+  "playhouse",
+  "theatre",
+  "sect_court",
+  "village_stage",
+  "great_room"
+ ],
+ "layouts": [
+  "great_hall",
+  "ring",
+  "gauntlet",
+  "twin"
+ ],
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "denizens": [
+  "patch_carriers",
+  "shadow_troupe",
+  "puppet_masters",
+  "oathkeepers",
+  "escaped_prisoners"
+ ],
+ "aspects": [
+  "Sound",
+  "Puppetry",
+  "Thread"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "plots": [
+  "prison_break",
+  "trial_of_the_dead",
+  "betrayal",
+  "theft",
+  "siege",
+  "last_disciple"
+ ],
+ "rooms": [
+  "Plea Screen",
+  "Bail Drum",
+  "Witness Bench",
+  "Paste Alley",
+  "Verdict Loft",
+  "Beard Booth",
+  "Thumb Gate",
+  "Lamp Court",
+  "Muffled Well",
+  "Ten Finger Stage"
+ ],
+ "details": [
+  "A paper magistrate bows so low his hat comes unstuck.",
+  "A wet string of cut fingers clings to a sandal.",
+  "A child makes a rabbit accuse a wolf of stealing greens.",
+  "The judge's tea shivers out of its cup.",
+  "Rain has pasted two rival petitions face to face.",
+  "A prisoner slips a bribe into the shadow of a sleeve.",
+  "A window of taut drum skin bulges with each argument in the next house.",
+  "A ginger seller offers thin slices to bite on during sentencing.",
+  "Each peal of thunder shakes the lamp soot into the shape of a little black sun.",
+  "A clerk keeps a cough in his cheeks until his eyes water.",
+  "The audience stamps its feet in thick felt socks.",
+  "A hand pokes out from under a seat and signs a lower price.",
+  "The puppet of a rich man needs six hands to carry his purse.",
+  "A woman sews an extra joint into a paper thumb."
+ ],
+ "finds": [
+  "a buffalo hide puppet hand",
+  "a thumb pot of paste with a false nail for a lid",
+  "a bamboo hook for a false beard",
+  "a copper fee sewn into a puppet's palm",
+  "a strip of gauze with a thumb shadow burnt in",
+  "a judge's hat the size of a pear",
+  "a felt tongue for a bell",
+  "a silk diagram of pleas",
+  "a pair of lamp scissors",
+  "a sleeve full of finger stalls",
+  "a bail receipt in a nutshell",
+  "a tiny drum stuffed with court transcripts"
+ ],
+ "lords": [
+  {
+   "name": "The Woman Who Plays Both Sides",
+   "sign": "Two rival costumes hang from one shoulder pole.",
+   "aim": "keep the case going until both fees are paid"
+  },
+  {
+   "name": "Magistrate Goat",
+   "sign": "A horned shadow eats the corners of the petitions.",
+   "aim": "clear the docket before the rain takes the ink"
+  },
+  {
+   "name": "The Finger Collector",
+   "sign": "Black paper fingertips dry in a row on a fan.",
+   "aim": "sell the defence its fingers one plea at a time"
+  },
+  {
+   "name": "The Laughing Prisoner",
+   "sign": "A paper chain has been cut into smiling mouths.",
+   "aim": "make the gallery laugh loud enough to drown the sentence"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "The boards under the audience are lifting. A row of heavy bronze gongs hangs loose above the benches.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A curtain drawn through the handles catches the gongs in a deep fold."
+  },
+  "barrier": {
+   "text": "Damp screens have stuck fast across the exit in a solid block of paper and cane.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "A kettle spout slipped between the screens steams the paste loose. The cane ribs fold flat."
+  },
+  "lock": {
+   "text": "A witness box has a wooden hand for a latch. Its fingers bend one at a time.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "The hand curls round the bolt and slides it back.",
+   "clue": "A rehearsal sheet shows the witness latch. Bend the little finger, thumb, then ring finger."
+  },
+  "puzzle": {
+   "text": "A spoken art makes the next thunder worse. Two silent puppets of equal size can tell the same tale if the thief towers over the ox. Shadows grow nearer the lamp. Which staging gives both safety and size?",
+   "skills": [
+    "Performance",
+    "Investigation"
+   ],
+   "answer": "The thief fills the screen. The little ox fits under one arm and no art has been spoken.",
+   "options": [
+    "Move the thief nearer the lamp in silence",
+    "Move the ox nearer the lamp in silence",
+    "Speak an art to enlarge the thief"
+   ]
+  },
+  "trial": {
+   "text": "One volunteer must play a whole plea with one good hand and a puppet missing every finger.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "The stump traces a door in the air and a dozen witnesses point to the same man."
+  },
+  "bargain": {
+   "text": "A prompter offers her soundproof bedding chest for any find to use as a prop.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "She takes the horns out and lowers the thick felt lid to a crack."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Advocate's Hatbox",
+   "look": "A round box of red leather casts the shadow of a judge in full dress.",
+   "close": "Two little wings on the catch give him ears big enough to hear the back row."
+  },
+  {
+   "kind": "container",
+   "name": "Evidence Jar",
+   "look": "A squat jar sits in a sling of old petitions with a felt pad under its lid.",
+   "close": "A clerk has pasted down even the loose end of the string that might tap the side."
+  },
+  {
+   "kind": "container",
+   "name": "Beard Chest",
+   "look": "A tall narrow chest stands on tiptoe behind the screen with black silk trailing from the seam.",
+   "close": "A comb fixed to the sill parts the silk neatly each time the door swings by."
+  },
+  {
+   "kind": "remains",
+   "name": "Dead Prompter",
+   "look": "A dead man crouches in a pit under the boards with both hands raised.",
+   "close": "The lamp still throws his plea for a little water across the ceiling."
+  },
+  {
+   "kind": "remains",
+   "name": "Woman in Chains",
+   "look": "A dead woman lies behind the benches with a paper chain drawn tight round her ankles.",
+   "close": "Both ends run back into her own hands where a promise in ink joins them."
+  },
+  {
+   "kind": "records",
+   "name": "Record of Applause",
+   "look": "A long sheet of paper bears rows of paired handprints in lampblack.",
+   "close": "A single pair repeats all the way down with a fresh coin print between the palms.",
+   "reads": "We who sit behind the paying crowd put our hands to what we saw."
+  },
+  {
+   "kind": "records",
+   "name": "Actor's Part",
+   "look": "A strip of hide carries a plea cut so fine that lamplight writes it on the floor.",
+   "close": "The actor has widened one word with a pin until it fills a whole board.",
+   "reads": "My lord, pray look below your feet before you send me away."
+  },
+  {
+   "kind": "plant",
+   "name": "Mute Ginger",
+   "look": "Pale ginger grows through a split in the boards where the prisoners kneel.",
+   "close": "Small bites round the root go deep enough to show the bright sting of fresh juice."
+  },
+  {
+   "kind": "plant",
+   "name": "Lamp Flowers",
+   "look": "Black petals of soot curl up from the wicks of a dozen low lamps.",
+   "close": "The nearest petal falls and bursts in a little cloud that tickles the throat."
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Laughs",
+   "look": "A stout woman holds a folded napkin to the mouth of a shaking man.",
+   "close": "Her own cheeks are dimpled with the effort of keeping a straight face.",
+   "says": "Please take that seat before he sees what the judge is sitting on.",
+   "wants": "a very sad story"
+  },
+  {
+   "kind": "person",
+   "name": "Understudy for Hands",
+   "look": "A thin lad limbers up his toes in the red light behind the curtain.",
+   "close": "The big toe wears a scholar's nail guard with a drop of ink at the point.",
+   "says": "I can sign a confession with either foot, but it costs more in winter.",
+   "wants": "a pair of warm socks"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl Tassel",
+   "look": "A pearl tassel swings from a stage blade chopping through a stack of paper necks.",
+   "close": "The lowest pearl has a neat flat edge from touching the block."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Pardon",
+   "look": "A sheet of beaten silver skims a row of lamp flames on a sagging wire.",
+   "close": "The wax that grips one corner has begun to run down the verdict."
+  },
+  {
+   "kind": "spring",
+   "name": "Actor's Pear",
+   "look": "Cool juice drips from a steamed pear into a little cup lined with mint.",
+   "close": "A tiny hiccup rises from the cup and the lamp flames flatten against the floor."
+  },
+  {
+   "kind": "altar",
+   "name": "Court of Small Mercies",
+   "look": "A paper hand spreads above a plate of offerings in a pool of red light.",
+   "close": "The shadow of each gift falls straight into a long black sleeve behind the plate."
+  },
+  {
+   "kind": "machine",
+   "name": "Curtain Crab",
+   "look": "A wooden crab grips the cords of two heavy curtains in its jointed claws.",
+   "close": "One turn of the shell sends the legs scuttling along a groove above the stage."
+  },
+  {
+   "kind": "statue",
+   "name": "Lady of Good Counsel",
+   "look": "A lady cut from ox hide offers a tongue of pink coral on a slender rod.",
+   "close": "The actor's grip has worn through the hide at the base of her throat."
+  },
+  {
+   "kind": "vantage",
+   "name": "Rain Hole",
+   "look": "A tear high in the gauze gives a long view between two rows of lanterns.",
+   "close": "A fringe of false lashes makes the hole blink shut whenever a guard walks past."
+  },
+  {
+   "kind": "nest",
+   "name": "Witness Gecko",
+   "look": "A pale gecko spreads its toes over a clutch of eggs stuck to a paper oath.",
+   "close": "Each little kick inside the shells makes a witness nod on the screen."
+  },
+  {
+   "kind": "game",
+   "name": "Trial of Shadows",
+   "look": "A lamp turns between a ring of paper thieves and a silver coin on a painted road.",
+   "close": "The longest arm carries a second little hand tucked inside the cuff."
+  },
+  {
+   "kind": "vault",
+   "name": "Seal of Silence",
+   "look": "A stone cabinet bears a pair of lips pressed tight round a narrow slit.",
+   "close": "Fine ridges inside the slit match the pleats of a folded court fan.",
+   "key": "Ivory Pleading Fan"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Audience",
+   "look": "A paper spectator sits stiff on the back bench with a cloth parcel for a lap.",
+   "close": "A road stain runs across his knees where a traveller has carried him folded under one arm."
+  },
+  {
+   "kind": "trace",
+   "name": "March of Accusers",
+   "look": "Little black fingers point along the wet boards in a trail of fresh paste.",
+   "close": "A print of woven straw on each nail puts the whole court under somebody's shoe."
+  },
+  {
+   "kind": "echo",
+   "name": "Perfect Pause",
+   "look": "A shadow holds up one finger in the bare space between two speeches.",
+   "close": "You feel a word swell behind your teeth until the rafters bend under its weight."
+  },
+  {
+   "kind": "bell",
+   "name": "Bailiff's Block",
+   "look": "A square of hard wood hangs over a sounding board on a length of wet silk.",
+   "close": "A small burn on the board marks the place where the last blow fell.",
+   "call": "One sharp crack and the sky clears its throat."
+  }
+ ],
+ "stairs": [
+  "The steps run down behind red gauze where a hundred hands beat softly against their sleeves.",
+  "A black paper stair crawls down the wall beside the real one and thunder rolls beneath both.",
+  "Below the lamps a stair of damp boards creaks out the opening bars of a trial song."
+ ]
+}

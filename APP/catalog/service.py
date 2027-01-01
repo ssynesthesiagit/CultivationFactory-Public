@@ -47,6 +47,7 @@ ITEM_BIBLE_BOOKS = (
     "06_treasury_and_armory/02_custom_forging_and_materials.md",
     "06_treasury_and_armory/03_consumables_pills_and_talismans.md",
     "06_treasury_and_armory/04_treasures_and_artifacts.md",
+    "06_treasury_and_armory/05_the_last_shelf.md",
 )
 ITEM_GRADE_TABLE_HEADING = "1. Treasure Grades & Refinement Ceilings"
 # Book 1 of the pinned Bible is the printed source of every Origin Insight record.
@@ -995,7 +996,19 @@ class CoreCatalogImporter:
         from non_aspect_authority.subpath_excerpts import bible_sections
 
         grades = _printed_grade_table()
-        for rel in ITEM_BIBLE_BOOKS:
+        from factory_authoring.treasure_catalog import authority
+        shelf = ITEM_BIBLE_BOOKS[-1]
+        digest = sha256_file(APP_ROOT / "authority/bible" / shelf)
+        for item in authority()["pills"]:
+            source = item["source"]
+            yield _normalize_record(
+                record_id="tianxia.item." + _rule_slug(item["name"]), content_type="item",
+                display_name=item["name"], summary=item["text"], acquisition_channels=["item-acquisition"],
+                raw={"name": item["name"], "grade": {"name": item["grade"], "rank": grades[item["grade"]][1]},
+                     "type": item["item_type"], "family": item["family"], "aspects": []},
+                source_path=shelf, source_hash=digest,
+                source_anchor=f"lines:{source['line_start']}-{source['line_end']}")
+        for rel in ITEM_BIBLE_BOOKS[:-1]:
             for printed_name, section in bible_sections(rel, 3).items():
                 lines = section.text.splitlines()
                 fields = _printed_metadata_fields(lines[1]) if len(lines) > 1 else None

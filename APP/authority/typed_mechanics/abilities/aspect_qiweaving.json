@@ -390,7 +390,10 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "pattern_unwoven",
+    "event": [
+     "pattern_unwoven",
+     "technique_countered"
+    ],
     "by": "self",
     "of": [
      "TAL_QIWEAVING_UNWEAVE_PATTERN"
@@ -1845,7 +1848,10 @@
    },
    {
     "type": "on_event",
-    "event": "pattern_unwoven",
+    "event": [
+     "pattern_unwoven",
+     "technique_countered"
+    ],
     "by": "self",
     "limit": "once_per_turn",
     "while": "sovereign_qiweaver",
@@ -2450,7 +2456,10 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "pattern_unwoven",
+    "event": [
+     "pattern_unwoven",
+     "technique_countered"
+    ],
     "by": "self",
     "costs": [
      {

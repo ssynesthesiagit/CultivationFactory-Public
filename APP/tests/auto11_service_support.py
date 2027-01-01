@@ -67,7 +67,7 @@ def fight(tmp_path, talents, *, victim_kit=PACK, thief_kit=PACK, seed="AUTO11F1-
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(docs[aid]))
     ask = {THIEF, VICTIM} if victim_asks else {THIEF}
-    bundles = [compile_character(docs[aid], actor_id=aid, reaction_plan={"ask": True} if aid in ask else None)
+    bundles = [compile_character(docs[aid], actor_id=aid, reaction_plan={"all": "ask"} if aid in ask else None)
                for aid in ids]
     if thief_size is not None:
         from tests.cw2_service_support import add_action

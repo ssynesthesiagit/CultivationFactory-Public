@@ -121,15 +121,9 @@ class _ReactionRequired(ControllerPause):
         self.suggestion = suggestion
         self.resolved_reactions = resolved_reactions
         self.reaction_records = reaction_records
-        self.menu_contexts = ()
 
     def context_doc(self):
-        doc = self.context.model_dump(mode="json", by_alias=True)
-        checkpoint = self.context.checkpoint.split("@", 1)[0].removeprefix("TYPED:")
-        if len(self.menu_contexts) > 1 or (self.menu_contexts and checkpoint in {
-                "ATTACK_HIT_BEFORE_DAMAGE", "DAMAGE_APPLICATION"}):
-            doc["reaction_choices"] = [c.model_dump(mode="json", by_alias=True) for c in self.menu_contexts]
-        return doc
+        return self.context.model_dump(mode="json", by_alias=True)
 
 
 def _utcnow() -> str:
@@ -983,7 +977,7 @@ class CombatService:
         # Area defaults depend on who controls the caster. Read existing metadata
         # directly: legacy metadata synthesis can write files during a load.
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
-        reaction_plan.apply(session.engine, (metadata or {}).get("reaction_plans") or {})
+        reaction_plan.apply(session.engine, (metadata or {}).get("reaction_plans") or {}, (metadata or {}).get("reaction_quiet") or {})
         session.engine.computer_skill = (metadata or {}).get("computer_skill") or {}
         session.engine.computer_players = (metadata or {}).get("computer_players") or {}
         session.engine.more_fights = bool((metadata or {}).get("more_fights"))
@@ -1117,7 +1111,7 @@ class CombatService:
     def add_creature(self, build: dict[str, Any]) -> str:
         """A creature of the bestiary among the fighters: its project id. ``build`` is what ``beast.build`` takes; the same build is the same fighter."""
         if build.get("seed") is None:  # its Imprint and practice are drawn once
-            build = {**build, "seed": secrets.randbelow(1 << 31) if build.get("cl") or build.get("core") != "base" else 0}
+            build = {**build, "seed": secrets.randbelow(1 << 31) if build.get("labyrinth") or build.get("cl") or build.get("core") != "base" else 0}
         project_id = f"{creatures.PREFIX}{creatures.kind_of(build['animal'], build.get('adult', False))}.{canonical_sha256(build)[:12]}"
         file = self.characters_root / f"{project_id}.json"
         if not file.exists():
@@ -1152,7 +1146,9 @@ class CombatService:
 
             projected = table_advance.apply(sheet, advancement)
         if apply_table:
-            return memorized(projected)
+            from factory_authoring.owner_items import OwnerItemStore
+            from .lifetime import project
+            return memorized(project(projected, OwnerItemStore(self.userdata_root / "owner_items").items(project_id)))
         return memorized(sheet)
 
     def _table_overlay_key(self, project_id: str) -> str:
@@ -1270,7 +1266,7 @@ class CombatService:
                 try:
                     settings = buttons.get(pid)
                 except TabletopError:  # A character unknown to the button store has no saved choices.
-                    settings = {}
+                    settings = {"reactions": reaction_plan.ASK}
                 sheets[aid] = sheet = guests[aid] if guests and aid in guests else self._factory_owner_sheet(pid, table_settings=settings)
                 self._dao_policies.pop(aid, None)  # their Dao may have grown since their last fight
                 choices[aid] = settings
@@ -1287,7 +1283,7 @@ class CombatService:
                 others = [weapon for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
                 bundles.append(self._compile_factory(
                     aid[len(FACTORY_ACTOR_PREFIX):], sheet=sheets[aid], actor_id=aid, equipment=kit, held_weapons=others,
-                    powering=settings.get("powering") or {}, reaction_plan=settings.get("reactions") or None,
+                    powering=settings.get("powering") or {}, reaction_plan=settings["reactions"],
                     summon_plan=settings.get("summons") or None,
                 ))
         return sheets, bundles
@@ -1358,6 +1354,14 @@ class CombatService:
         from .gate2_grid import SquareGrid
 
         arena = battlefield or self.factory_arena(arena_id or DEFAULT_FACTORY_ARENA)
+        from .fight_rules import selection
+        if (arena or {}).get("labyrinth") or any(key.startswith("labyrinth.") for key in selection.get()) or any("divinity" in b for b in bundles):
+            from .divinity import new
+            for i, bundle in enumerate(bundles):
+                if "divinity" not in bundle and (sheet := sheets.get(bundle["actor_id"])):
+                    ways = sheet.get("aspects_and_talents", {})
+                    record = new(aspects=ways.get("aspect_record_ids", []), foundation=bool(sheet.get("foundation")))
+                    bundles[i] = dict(bundle, divinity=record)
         if arena is None:
             raise self._error("COMBAT_UI_DATA_INVALID", "That arena is not available.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose one of the listed arenas.",
@@ -1596,6 +1600,7 @@ class CombatService:
             "computer_players": computer_players or {},
             "computer_skill": computer_skill,
             "more_fights": more_fights,
+            "reaction_plans": {b["actor_id"]: {name: b["reaction_plan"][name] for name in ("all", "each")} for b in bundles},
             "ui_preferences": {},
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],
@@ -1751,6 +1756,15 @@ class CombatService:
         """How this fighter uses its reactions from now on (combat/reaction_plan.py); what it was compiled with stays."""
         metadata = self._read_metadata(match_id)
         metadata["reaction_plans"] = {**(metadata.get("reaction_plans") or {}), actor_id: plan}
+        self._write_metadata(match_id, metadata)
+
+    def set_reaction_quiet(self, match_id: str, actor_id: str, passed: dict[str, Any], session: Gate4PersistentSession) -> None:
+        """What this fighter's player passes on, unasked, until its next turn begins (combat/reaction_plan.py)."""
+        metadata = self._read_metadata(match_id, session)
+        quiet = metadata.get("reaction_quiet") or {}
+        earlier = quiet.get(actor_id) or {}
+        since = {**(earlier["since"] if earlier.get("turn") == passed["turn"] else {}), **passed["since"]}
+        metadata["reaction_quiet"] = session.engine.reaction_quiet = {**quiet, actor_id: {"turn": passed["turn"], "since": since}}
         self._write_metadata(match_id, metadata)
 
     def change_side(self, session: Gate4PersistentSession, actor_id: str, team_id: str) -> None:
@@ -2150,7 +2164,7 @@ class CombatService:
         clone.typed_ask_reactors = getattr(engine, "typed_ask_reactors", frozenset())
         clone.typed_control_modes = dict(getattr(engine, "typed_control_modes", {}) or {})
         clone.placement_policies = dict(getattr(engine, 'placement_policies', {}) or {})
-        reaction_plan.apply(clone, getattr(engine, "reaction_plans", {}))
+        reaction_plan.apply(clone, getattr(engine, "reaction_plans", {}), getattr(engine, "reaction_quiet", {}))
         return clone
 
     def _validate_supplied(self, context: ReactionContext, decision: ReactionDecision) -> None:
@@ -2252,31 +2266,7 @@ class CombatService:
         # under-count are supplied on purpose, main 34d6039f4e), so this must stay a plain ValueError, not a refusal.
         if context.extension_choice is not None:
             from .choice_checkpoints import validate
-            try:
-                validate(decision, context.extension_choice)
-            except ValueError as exc:
-                # A paid spend checkpoint (its trigger carries the offered
-                # spend options, e.g. Stamina Guard) owns this rejection: the
-                # player must be refused and asked again. Promote it to the
-                # same typed refusal as a required choice, so _validate_supplied
-                # wraps it as _AnswerRefused and the paused-commit seam leaves
-                # no journal trace for the retry to duplicate. Ordinary
-                # observational choices keep the plain ValueError above.
-                if not (context.choice_trigger or {}).get("spend_options"):
-                    raise
-                raise self._error(
-                    "COMBAT_AI_INTENT_INVALID",
-                    "The reaction answer is not one of the offered spend options.",
-                    subsystem="combat.gate5.reaction",
-                    retry_safe=True,
-                    recommended_action="Choose one of the spend values in the ReactionContext.",
-                    match_id=context.match_id,
-                    actor_id=context.reactor_id,
-                    decision_id=context.decision_id,
-                    details={"reason": str(exc),
-                             "spend_options": list((context.choice_trigger or {}).get("spend_options") or ())},
-                    status_code=422,
-                ) from exc
+            validate(decision, context.extension_choice)
         if any(option not in legal_options for option in decision.option_ids):
             raise self._error(
                 "COMBAT_AI_INTENT_INVALID",
@@ -2303,7 +2293,7 @@ class CombatService:
         metadata: dict[str, Any],
         supplied_reactions: tuple[ReactionDecision, ...],
         *,
-        menu_probe: Any = None, landing=None,
+        landing=None,
     ):
         """The reaction provider shared by preview (on a clone) and commit (on the live engine).
 
@@ -2353,8 +2343,6 @@ class CombatService:
                 records.append(record_doc)
                 return decision, record_doc
             needs_gm = bool((request.get('choice_trigger') or {}).get('gm_adjudication'))
-            if menu_probe is not None and (mode != "LOCAL_AUTO" or needs_gm):
-                return menu_probe.answer(context, engine), None
             if mode == "LOCAL_AUTO" and not needs_gm:
                 choice = self.controller.choose_reaction(context)
                 self._validate_reaction(context, choice.decision)
@@ -2381,13 +2369,13 @@ class CombatService:
         metadata: dict[str, Any],
         base_intent: ActionIntent,
         supplied_reactions: tuple[ReactionDecision, ...],
-        *, exact=(), _menu_probe=None,
+        *, exact=(),
     ) -> dict[str, Any]:
         probe = self._clone_engine(self.source_root, session.engine)
         provider, supplied, resolved, records = self._reaction_provider(
-            probe, session, metadata, supplied_reactions, menu_probe=_menu_probe, landing=self._landing(probe, exact))
+            probe, session, metadata, supplied_reactions, landing=self._landing(probe, exact))
 
-        from .placement_menu import CHOICE as PLACEMENT_CHOICE, bind_preview_aim
+        from .placement_menu import bind_preview_aim
 
         probe.set_reaction_provider(provider)
         event_start = len(probe.events)
@@ -2407,30 +2395,6 @@ class CombatService:
                 probe.execute_intent(executing_intent)
         except _AnswerRefused as refused:
             raise refused.error from None
-        except _ReactionRequired as needed:
-            # A destination picker already carries every square at its own checkpoint.
-            from .paid_relocation import DESTINATION_CHOICES
-            if _menu_probe is None and needed.context.reaction_source_id not in (PLACEMENT_CHOICE, *DESTINATION_CHOICES):
-                from .reaction_menu import ReactionMenuProbe, MenuBoundary
-                from .control_flow import OptionalFollowupTargetConflict
-                discovery = ReactionMenuProbe(needed.context)
-                try:
-                    self._run_preview(session, metadata, preview_intent, supplied_reactions, exact=exact, _menu_probe=discovery)
-                except MenuBoundary:
-                    pass
-                except OptionalFollowupTargetConflict:
-                    # Discovery runs on a throwaway clone and answers every prompt
-                    # with a synthetic decline only to enumerate the menu. A second
-                    # consumer of the optional follow-up target seam can look like
-                    # the only owner after that decline; that rejection must not
-                    # turn the real manual prompt into a rejected action, because
-                    # the prompt below is the authoritative outcome and the real
-                    # answer is validated by the ordinary preview. Any other error
-                    # still surfaces, so a broken discovery never ships a partial
-                    # menu silently. Keep the contexts found so far.
-                    pass
-                needed.menu_contexts = tuple(discovery.contexts)
-            raise
         finally:
             probe.set_reaction_provider(None)
         final_intent = preview_intent.model_copy(update={"reaction_decisions": tuple(resolved)})
@@ -2533,6 +2497,10 @@ class CombatService:
                 "authoritative_state_unchanged": True,
             }
 
+    def _record_item_uses(self, engine, start):
+        from factory_authoring.owner_items import OwnerItemStore
+        OwnerItemStore(self.userdata_root / "owner_items").record_uses(engine.events[start:])
+
     def _commit_previewed(
         self,
         match_id: str,
@@ -2609,7 +2577,6 @@ class CombatService:
                 bound.append(position)
 
             preview_intent = base_intent
-            preplayed = False
             event_start = len(session.engine.events)
             roll_start = len(session.engine.rolls)
             try:
@@ -2638,10 +2605,8 @@ class CombatService:
                 if selected.metadata.get('placement_picker') and executing_intent.placement_destination is None:
                     # The square must be on the intent before submit_intent writes
                     # PREPARE, so the saved step says where it went. Resolve it
-                    # from the supplied answers on a clone (the preview path, which
-                    # also enumerates any later manual checkpoint's menu), then
+                    # from the supplied answers on a clone (the preview path), then
                     # play the resolved intent live.
-                    preplayed = True
                     try:
                         preplayed_result = self._run_preview(session, metadata, base_intent, reactions, exact=exact)
                     except CombatServiceError as refused_error:
@@ -2656,23 +2621,8 @@ class CombatService:
                 with self._execution_candidates(session.engine, candidates, exact), \
                         bind_preview_aim(executing_intent, bind):
                     session.submit_intent(executing_intent, primary_decision_record=record, reaction_provider=provider)
+                self._record_item_uses(session.engine, event_start)
             except _ReactionRequired as needed:
-                from .placement_menu import CHOICE as PLACEMENT_CHOICE
-                # A pre-play pause already enumerated its menu on the clone.
-                from .paid_relocation import DESTINATION_CHOICES
-                if not preplayed and needed.context.reaction_source_id not in (PLACEMENT_CHOICE, *DESTINATION_CHOICES):
-                    from .reaction_menu import ReactionMenuProbe, MenuBoundary
-                    from .control_flow import OptionalFollowupTargetConflict
-                    discovery_intent = (preview_intent.model_copy(update={"placement_destination": bound[-1]})
-                                        if bound else preview_intent)
-                    discovery = ReactionMenuProbe(needed.context)
-                    try:
-                        self._run_preview(session, metadata, discovery_intent, reactions, exact=exact, _menu_probe=discovery)
-                    except MenuBoundary:
-                        pass
-                    except OptionalFollowupTargetConflict:
-                        pass
-                    needed.menu_contexts = tuple(discovery.contexts)
                 raise self._error(
                     "COMBAT_REACTION_DECISION_REQUIRED",
                     "The action reached an unresolved manual reaction checkpoint.",
@@ -2811,13 +2761,13 @@ class CombatService:
                 # for acceptance, with a check that nothing has happened since; execution keeps its real roster.
                 with (self._execution_candidates(session.engine, candidates) if recovery is not None
                       else prepared_binding(session.engine, candidates)):
+                    event_start = len(session.engine.events)
                     session.submit_intent(choice.intent, primary_decision_record=choice.record,
                                           reaction_provider=self._ai_step_provider(session.engine, answers))
+                self._record_item_uses(session.engine, event_start)
             except _ReactionRequired as needed:
-                # A player's Ask me reaction came up: the step was taken back whole; the table asks and steps
+                # A player was asked about a reaction: the step was taken back whole; the table asks and steps
                 # again with the answer, and the AI, deterministic from this state, makes the same choice.
-                needed.menu_contexts = self._ai_step_menu(session, choice, answers, needed,
-                                                          candidates if recovery is not None else None)
                 return {
                     "schema": "TianxiaFactoryCombatLocalStep.v1",
                     "status": "AWAITING_REACTION",
@@ -2847,7 +2797,7 @@ class CombatService:
                 "match": self._match_view(session, metadata) if include_match else None,
             }
 
-    def _ai_step_provider(self, engine: Any, answers: dict[tuple[str, str, str], ReactionDecision], *, menu_probe=None):
+    def _ai_step_provider(self, engine: Any, answers: dict[tuple[str, str, str], ReactionDecision]):
         """Who answers the reactions of an AI's action: a player's own prompt is answered from ``answers`` or asked,
         every other one is the controller's."""
         def provider(request: dict[str, Any]):
@@ -2863,31 +2813,11 @@ class CombatService:
                 controller = ManualControllerAdapter(lambda _context: ("", ()), reaction_chooser=lambda _context: answer)
             # Ownership applies to plug-in choices and prepared triggers as well as typed reactions.
             elif context.reactor_id in engine.typed_ask_reactors or (request.get('choice_trigger') or {}).get('gm_adjudication'):
-                if menu_probe is not None:
-                    return menu_probe.answer(context, engine), None
                 raise _ReactionRequired(context, None)
             reaction = controller.choose_reaction(context)
             return reaction.decision, reaction.record.model_dump(mode="json", by_alias=True)
 
         return provider
-
-    def _ai_step_menu(self, session: Gate4PersistentSession, choice: Any, answers: dict[tuple[str, str, str], ReactionDecision],
-                      needed: "_ReactionRequired", candidates: tuple[Any, ...] | None) -> tuple[ReactionContext, ...]:
-        """Every reaction that belongs on the same card as ``needed``, found by playing the AI's action on a copy."""
-        from .reaction_menu import ReactionMenuProbe, MenuBoundary
-        from .control_flow import OptionalFollowupTargetConflict
-
-        probe = self._clone_engine(self.source_root, session.engine)
-        discovery = ReactionMenuProbe(needed.context)
-        probe.set_reaction_provider(self._ai_step_provider(probe, answers, menu_probe=discovery))
-        try:
-            with self._execution_candidates(probe, candidates) if candidates is not None else nullcontext():
-                probe.execute_intent(choice.intent)
-        except (MenuBoundary, OptionalFollowupTargetConflict):
-            # The second is best-effort enumeration on a throwaway clone (see _run_preview): only the synthetic
-            # decline's one-owner rejection is ignored; a real discovery error still surfaces.
-            pass
-        return tuple(discovery.contexts)
 
     def final_summary(self, match_id: str, *, session: Any = None) -> dict[str, Any]:
         """How the finished fight stands: who won, in how many rounds, and what every fighter has left."""

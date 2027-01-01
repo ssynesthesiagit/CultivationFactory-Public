@@ -46,7 +46,7 @@ function harness() {
     tokenLabels: () => new Map(), visibility: () => null, TEAM_HEX: ['red'],
     tokenGeometry: () => ({width: 1, height: 1, scale: 1, offsetX: 0, offsetY: 0}),
     unseenByViewers: () => false, teamIndex: () => 0, isManualActor: () => app.manual !== false,
-    currentViewer:()=>gmView, isGMView:()=>true, isOwnedActor:()=>false,
+    currentViewer:()=>gmView, isGMView:()=>true, isOwnedActor:()=>false, holds:()=>false,
     reconcileViewerIdentity:()=>false, roofAudience:()=>[],
     shownCondition: () => false, tokenImage: () => null, actorLight: () => null, tableObjectTokens: () => [], fogGeometry: () => ({}), rememberFog: () => null, tokenSensePresentation: () => ({}), fogAudience: () => [],
     mapFromState: () => map, wallSightCells: () => [], opacityGrid: () => null,

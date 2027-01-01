@@ -54,32 +54,26 @@
     "by": "self",
     "self": "stalking",
     "limit": "once_per_turn",
+    "optional": true,
+    "name": "Deadly Strike",
+    "costs": [
+     {
+      "resource_id": "resource:core.martial_focus",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Deadly Strike: expend Martial Focus for precision damage",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.martial_focus",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "formula": "none",
-        "inherit_damage_type": true,
-        "dice": {
-         "count": null,
-         "count_formula": "pb",
-         "sides": 6
-        },
-        "on_hit_bonus": null
-       }
-      ]
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "dice": {
+       "count": null,
+       "count_formula": "pb",
+       "sides": 6
+      },
+      "on_hit_bonus": null
      }
     ]
    }

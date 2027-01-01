@@ -61,7 +61,10 @@ def owned_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:
     """The printed features this character's Foundation has given by now: every one of its stage and below."""
     foundation = sheet.get("foundation") or {}
     cl = int((sheet.get("identity") or {}).get("cultivation_level") or 1)
-    return features_for_stage(foundation.get("foundation_id"), _fm.stage_at(foundation.get("stage"), cl))
+    features = features_for_stage(foundation.get("foundation_id"), _fm.stage_at(foundation.get("stage"), cl))
+    if second := sheet.get("second_foundation"):
+        features += features_for_stage(second["foundation_id"], "Refined" if cl >= 10 else "Awakened")
+    return features
 
 
 def working_features(sheet: dict[str, Any]) -> list[dict[str, Any]]:

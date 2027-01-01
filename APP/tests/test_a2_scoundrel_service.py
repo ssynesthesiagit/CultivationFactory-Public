@@ -29,7 +29,7 @@ def crowd(tmp_path):
         sheet_file = tmp_path / "character_sheets" / f"{who.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-    bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True} if who==S.THIEF else None) for who in ids]
+    bundles = [compile_character(docs[who],actor_id=who,reaction_plan={"all": "ask"} if who==S.THIEF else None) for who in ids]
     combat = CombatService(S.ROOT,tmp_path); table=TabletopService(combat,tmp_path)
     arena=combat.factory_arena('battlefield:factory_pillar_arena', include_retired=True)
     mid=combat._finish_factory_match(bundles,ids,

@@ -1,0 +1,1058 @@
+{
+  "coal_heel": {
+    "Heel Print": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "self"},
+      "target": null,
+      "effects": [
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "zone_spec": {
+            "name": "Heel Print",
+            "shape": "square",
+            "size_ft": 5,
+            "duration": {"kind": "until_start_of_your_next_turn"},
+            "triggers": [
+              {
+                "on": ["enter"],
+                "who": "any",
+                "name": "Heel Print",
+                "effects": ["$hurt"],
+                "spend_area": true
+              }
+            ],
+            "centered_on_self": true
+          }
+        },
+        {"type": "rider_step", "distance_ft": 15, "no_oa": true, "now": true, "mode": "fly", "prefer_distance": true}
+      ]
+    }
+  },
+  "long_stocking": {
+    "Multiattack": {
+      "strikes": ["Stamp", "Stamp"]
+    },
+    "Pin the Tail": {
+      "range": {"kind": "feet", "feet": 10},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Stamp", "size Large"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "condition", "applies_to": "target", "condition": "prone"},
+            {"type": "cannot_stand", "expires_on": "START_OF_SOURCE_NEXT_TURN", "label": "Pinned"}
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Stamp": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Stamp", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "red_skipping_rope": {
+    "Multiattack": {
+      "strikes": ["Lash", "Lash"]
+    },
+    "Over the Rope": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "self"},
+      "target": null,
+      "needs": "friend 30 kind Coal Heel",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 3,
+          "range_ft": 30,
+          "sight": false,
+          "requires_state": [
+            ["kind Coal Heel", "can_react"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": false,
+              "options": [
+                {
+                  "label": "Over the Rope",
+                  "effects": [
+                    {"type": "rider_step", "distance_ft": 15, "no_oa": true, "now": true, "mode": "fly", "prefer_enemy": true},
+                    {"type": "granted_weapon_attack", "melee": true}
+                  ]
+                }
+              ]
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ]
+    }
+  },
+  "the_bottom_wick": {
+    "Multiattack": {
+      "strikes": ["Bite", "Coil", "Coil"]
+    },
+    "Open a Spring": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 90},
+      "area": {"shape": "sphere", "size_ft": 20, "centered_on_self": false},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {"type": "condition", "applies_to": "target", "condition": "prone"}
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ]
+        },
+        {"type": "zone", "name": "Steam", "obscured": "heavy", "duration": "until_start_of_your_next_turn", "applies_to": "creatures_in_area"}
+      ]
+    },
+    "Slip the Skin": {
+      "use_limit": "once_per_scene",
+      "when": {
+        "kind": "condition_gained",
+        "conditions": ["grappled", "restrained"]
+      },
+      "effects": [
+        {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "conditions": ["grappled", "restrained"],
+          "count": "all"
+        },
+        {"type": "rider_step", "distance_ft": 20, "no_oa": true, "now": true, "prefer_distance": true}
+      ]
+    }
+  },
+  "dust_bib": {
+    "Shake the Bib": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "cone", "size_ft": 10, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            {
+              "type": "state",
+              "applies_to": "target",
+              "name": "no_reactions",
+              "label": "No Reactions",
+              "rule": {"no_reactions": true},
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "bonnet_shrike": {
+    "Break the Cap": {
+      "use_limit": "once_per_scene",
+      "when": {"kind": "missed", "melee_only": true, "range_ft": 5},
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "condition", "applies_to": "target", "condition": "blinded", "duration": "until_end_of_next_turn"}
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "yellow_apron": {
+    "Multiattack": {
+      "strikes": ["Rake", "Rake"]
+    },
+    "Roll the Turf": {
+      "use_limit": "once_per_scene",
+      "needs": "friend 30 kind Dust Bib",
+      "area": {"shape": "line", "size_ft": 30, "width_ft": 10, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "target_reaction",
+          "only_kind": ["Dust Bib"],
+          "applies_to": "allies_in_area",
+          "free": true,
+          "options": [
+            {
+              "label": "Burrow",
+              "effects": [
+                {
+                  "type": "rider_step", "distance_ft": 15, "no_oa": true, "now": true, "inside_area": true, "prefer_distance": true,
+                  "on_arrival": [{"type": "use_now", "of": "beast.dust_bib.shake_the_bib", "aim_cone": true}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mother_of_morels": {
+    "Multiattack": {
+      "strikes": ["Tongue", "Tongue"]
+    },
+    "Seed the Trail": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 60},
+      "area": {"shape": "sphere", "size_ft": 20, "centered_on_self": false},
+      "target": null,
+      "effects": [
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "zone_spec": {
+            "name": "Morels",
+            "shape": "sphere",
+            "size_ft": 20,
+            "duration": {"kind": "one_minute"},
+            "triggers": [
+              {
+                "on": ["start"],
+                "who": "any",
+                "name": "Morels",
+                "effects": [
+                  {
+                    "type": "save",
+                    "ability": "con",
+                    "dc": "technique_save_dc",
+                    "applies_to": "target",
+                    "on_fail": [
+                      {"type": "condition", "applies_to": "target", "condition": "poisoned", "duration": "until_start_of_its_next_turn"}
+                    ],
+                    "on_success": []
+                  }
+                ],
+                "spend_area": false
+              }
+            ],
+            "difficult": true
+          }
+        }
+      ]
+    }
+  },
+  "milk_tooth_pika": {
+    "Spit a Root": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 15},
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "speed", "applies_to": "target", "amount": -10, "duration": "until_start_of_your_next_turn"}
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "splint_harrier": {
+    "Fold the Toes": {
+      "range": {"kind": "feet", "feet": 10},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Skewer", "size Large"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "condition", "applies_to": "target", "condition": "grappled", "duration": "until_start_of_your_next_turn"}
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Skewer": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Skewer", "duration": "until_end_of_turn"}
+      ],
+      "blocks": [
+        {
+          "block": "motion",
+          "rules": [
+            {"kind": "fly_cap", "self": "grappling", "ft": 20}
+          ]
+        }
+      ]
+    }
+  },
+  "old_chisel": {
+    "Multiattack": {
+      "strikes": ["Plane", "Plane"]
+    },
+    "Three Taps": {
+      "target": {"kind": "enemy"},
+      "use_limit": "once_per_round",
+      "range": {"kind": "feet", "feet": 40},
+      "needs": "friend 40 kind Milk Tooth Pika",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 3,
+          "range_ft": 40,
+          "sight": false,
+          "requires_state": [
+            ["kind Milk Tooth Pika", "can_react", "grounded"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": false,
+              "options": [
+                {
+                  "label": "Three Taps",
+                  "effects": [
+                    {"type": "rider_step", "distance_ft": 15, "no_oa": true, "now": true, "beside_target": true}
+                  ]
+                }
+              ],
+              "aim": "first"
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ]
+    }
+  },
+  "the_marrow_dredge": {
+    "Multiattack": {
+      "strikes": ["Bill", "Bill", "Stamp"]
+    },
+    "Sift the Valley": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "cone", "size_ft": 60, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 30, "direction": "toward"},
+            {"type": "condition", "applies_to": "target", "condition": "prone"}
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ]
+        }
+      ]
+    }
+  },
+  "whistle_snipe": {
+    "False Note": {
+      "use_limit": "once_per_scene",
+      "when": {
+        "kind": "ally_attacked",
+        "where": {"subject": "kind Whistle Snipe", "actor": "hearing", "by_within_ft": 30}
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "roll_target": {"kind": "attack", "next": true},
+              "expires_on": "END_OF_CURRENT_TURN"
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "wide_yawn": {
+    "Draw Fog": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "cone", "size_ft": 30, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "end_areas",
+          "kinds": ["cloud"]
+        },
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 20, "direction": "toward"}
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "pipe_major": {
+    "Multiattack": {
+      "strikes": ["Lance", "Lance", "Lance"]
+    },
+    "Wheel Left": {
+      "use_limit": "once_per_round",
+      "range": {"kind": "self"},
+      "target": null,
+      "needs": "friend 60 kind Whistle Snipe",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 4,
+          "range_ft": 60,
+          "sight": false,
+          "requires_state": [
+            ["kind Whistle Snipe", "hearing", "can_react"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": false,
+              "options": [
+                {
+                  "label": "Wheel Left",
+                  "effects": [
+                    {"type": "rider_step", "distance_ft": 20, "no_oa": true, "now": true, "mode": "fly", "prefer_enemy": true}
+                  ]
+                }
+              ],
+              "first_beside": [
+                {
+                  "type": "advantage",
+                  "applies_to": "self",
+                  "roll_target": {"kind": "attack", "vs": "target", "next": true},
+                  "expires_on": "END_OF_CURRENT_TURN"
+                }
+              ]
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ]
+    }
+  },
+  "cloud_quilt": {
+    "Multiattack": {
+      "strikes": ["Fold", "Fold", "Bite"]
+    },
+    "Spread Flat": {
+      "when": {
+        "kind": "starts_falling",
+        "includes_self": true,
+        "where": {"on": "self"}
+      },
+      "effects": [
+        {"type": "soft_fall", "applies_to": "target", "range_ft": 0, "glide": 60, "feet_per_round": 30, "duration": "until_start_of_your_next_turn"}
+      ]
+    },
+    "Shake Out": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "sphere", "size_ft": 20, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "end_areas",
+          "kinds": ["cloud"]
+        },
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "other_creatures_in_area",
+          "on_fail": [
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 20, "direction": "away"}
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "basket_quail": {
+    "Catch a Chick": {
+      "when": {
+        "kind": "starts_falling",
+        "range_ft": 10,
+        "where": {
+          "subject": ["ally", "size Small"]
+        }
+      },
+      "effects": [
+        {"type": "catch_fall", "ignore_ft": 30}
+      ]
+    }
+  },
+  "egg_spoon": {
+    "Lift from the Nest": {
+      "range": {"kind": "feet", "feet": 15},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Rasp", "size Medium"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 15, "direction": "toward"},
+            {
+              "type": "state",
+              "applies_to": "target",
+              "name": "no_reactions",
+              "label": "No Reactions",
+              "rule": {"no_reactions": true},
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Rasp": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Rasp", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "first_hen": {
+    "Multiattack": {
+      "strikes": ["Spur", "Spur", "Spur"]
+    },
+    "Under Wing": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "self"},
+      "target": null,
+      "needs": "friend 40 kind Basket Quail",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 4,
+          "range_ft": 40,
+          "sight": false,
+          "requires_state": [
+            ["kind Basket Quail", "hearing"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": true,
+              "options": [
+                {
+                  "label": "Under Wing",
+                  "effects": [
+                    {
+                      "type": "rider_step",
+                      "distance_ft": 30,
+                      "no_oa": true,
+                      "now": true,
+                      "mode": "fly",
+                      "toward": "target",
+                      "closer": true
+                    }
+                  ]
+                }
+              ],
+              "aim": "user",
+              "after": [
+                {
+                  "type": "if_target_state",
+                  "states": ["within 10"],
+                  "effects": [
+                    {
+                      "type": "state",
+                      "applies_to": "target",
+                      "name": "under_cover",
+                      "label": "Under Cover",
+                      "rule": {"cover": 5},
+                      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ]
+    }
+  },
+  "the_ninth_summer": {
+    "Multiattack": {
+      "strikes": ["Spade", "Spade", "Spade"]
+    },
+    "Open the Beds": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "line", "size_ft": 90, "width_ft": 15, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {"type": "condition", "applies_to": "target", "condition": "prone"}
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ],
+          "requires_state": "grounded"
+        },
+        {"type": "zone", "name": "Open Beds", "applies_to": "creatures_in_area", "duration": "one_minute", "difficult": true}
+      ]
+    }
+  },
+  "eave_spitter": {
+    "Knock Loose": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 60},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Jet"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "take_object", "applies_to": "target", "by_owner": true}
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Jet": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Jet", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "bell_diver": {
+    "Ring the Bubble": {
+      "use_limit": "once_per_scene",
+      "when": {
+        "kind": "damaged",
+        "damage_types": ["bludgeoning"]
+      },
+      "around_ft": 10,
+      "area": {"shape": "sphere", "size_ft": 10, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "other_creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {
+              "type": "state",
+              "applies_to": "target",
+              "name": "no_reactions",
+              "label": "No Reactions",
+              "rule": {"no_reactions": true},
+              "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ]
+        }
+      ]
+    }
+  },
+  "rain_mouth": {
+    "Multiattack": {
+      "strikes": ["Spout", "Spout", "Spout"]
+    },
+    "Fire in Order": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 120},
+      "target": {
+        "kind": "enemy",
+        "requires_state": ["marked Spout"]
+      },
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 3,
+          "range_ft": 60,
+          "sight": false,
+          "requires_state": [
+            ["kind Eave Spitter", "can_react"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": false,
+              "options": [
+                {
+                  "label": "Fire in Order",
+                  "effects": [
+                    {"type": "use_now", "of": "beast.eave_spitter.jet"}
+                  ]
+                }
+              ],
+              "aim": "first",
+              "reach_ft": 60
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ],
+      "needs": "friend 60 kind Eave Spitter"
+    },
+    "Spout": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Spout", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "plug_nose": {
+    "Multiattack": {
+      "strikes": ["Snout", "Tread", "Tread"]
+    },
+    "Pull the Plug": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "line", "size_ft": 90, "width_ft": 20, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 40, "direction": "toward"},
+            {"type": "condition", "applies_to": "target", "condition": "prone"}
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ]
+        }
+      ]
+    },
+    "Seal": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 30},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Snout"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {
+              "type": "state",
+              "applies_to": "target",
+              "name": "sealed",
+              "label": "Sealed",
+              "rule": {"silenced": true, "cannot_breathe": true},
+              "expires_on": "END_OF_TARGET_NEXT_TURN"
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Snout": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Snout", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "candle_chick": {
+    "Drip Oil": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 15},
+      "area": {"shape": "square", "size_ft": 5, "centered_on_self": false},
+      "target": null,
+      "effects": [
+        {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "zone_spec": {
+            "name": "Oil",
+            "shape": "square",
+            "size_ft": 5,
+            "duration": {"kind": "one_minute"},
+            "triggers": [
+              {
+                "on": ["enter", "start"],
+                "who": "any",
+                "name": "Oil",
+                "effects": [
+                  {
+                    "type": "save",
+                    "ability": "dex",
+                    "dc": "technique_save_dc",
+                    "applies_to": "target",
+                    "on_fail": [
+                      {"type": "condition", "applies_to": "target", "condition": "prone"}
+                    ],
+                    "on_success": []
+                  }
+                ],
+                "spend_area": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "lace_spitter": {
+    "Cross the Jets": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "feet", "feet": 30},
+      "target": {"kind": "one_creature", "requires_state": "size Large"},
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "condition", "applies_to": "target", "condition": "restrained", "duration": "until_end_of_next_turn"},
+            {
+              "type": "escape_option",
+              "guards": ["restrained"],
+              "kind": "certain",
+              "help": true
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    }
+  },
+  "lantern_cock": {
+    "Multiattack": {
+      "strikes": ["Bill", "Bill"]
+    },
+    "Douse the Row": {"story": true}
+  },
+  "house_within": {
+    "Multiattack": {
+      "strikes": ["Tentacle", "Tentacle", "Beak"]
+    },
+    "Draw Inside": {
+      "range": {"kind": "feet", "feet": 30},
+      "target": {
+        "kind": "one_creature",
+        "requires_state": ["marked Tentacle", "size Huge"]
+      },
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 25, "direction": "toward"},
+            {
+              "type": "if_target_state",
+              "states": ["within 10"],
+              "effects": [
+                {"type": "condition", "applies_to": "target", "condition": "grappled", "duration": "until_start_of_your_next_turn"}
+              ]
+            }
+          ],
+          "on_success": []
+        }
+      ]
+    },
+    "Shut the House": {
+      "use_limit": "once_per_scene",
+      "when": {"kind": "hit"},
+      "effects": [
+        {"type": "damage_modifier", "applies_to": "self", "flat": 40},
+        {
+          "type": "state",
+          "applies_to": "self",
+          "name": "closed_shell",
+          "label": "Closed Shell",
+          "rule": {"cover": 5, "speed_zero": true},
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+      ]
+    },
+    "Tentacle": {
+      "then": [
+        {"type": "mark", "applies_to": "target", "mark": "Tentacle", "duration": "until_end_of_turn"}
+      ]
+    }
+  },
+  "penny_back": {
+    "Show Copper": {
+      "use_limit": "once_per_scene",
+      "when": {"kind": "ally_attacked", "range_ft": 5, "ranged_only": true},
+      "effects": [
+        {"type": "ac_bonus", "applies_to": "target", "amount": 5, "duration": "triggering_attack"}
+      ]
+    }
+  },
+  "star_drill": {
+    "Multiattack": {
+      "strikes": ["Drill", "Drill"]
+    },
+    "Vent": {
+      "use_limit": "once_per_scene",
+      "needs": "emerged",
+      "area": {"shape": "sphere", "size_ft": 10, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "other_creatures_in_area",
+          "on_fail": [
+            {"type": "forced_movement", "applies_to": "target", "distance_ft": 10, "direction": "away"},
+            {"type": "condition", "applies_to": "target", "condition": "prone"}
+          ],
+          "on_success": [],
+          "requires_state": "grounded"
+        }
+      ]
+    }
+  },
+  "the_green_buck": {
+    "Multiattack": {
+      "strikes": ["Butt", "Butt"]
+    },
+    "Knock Once": {
+      "use_limit": "once_per_scene",
+      "range": {"kind": "self"},
+      "target": null,
+      "needs": "friend 30 kind Penny Back",
+      "effects": [
+        {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 3,
+          "range_ft": 30,
+          "sight": false,
+          "requires_state": [
+            ["kind Penny Back", "hearing", "can_react"]
+          ],
+          "effects": [
+            {
+              "type": "target_reaction",
+              "free": false,
+              "options": [
+                {
+                  "label": "Knock Once",
+                  "effects": [
+                    {
+                      "type": "granted_weapon_attack",
+                      "melee": true,
+                      "on_hit": [
+                        {"type": "forced_movement", "applies_to": "target", "distance_ft": 5, "direction": "away"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "initiative_order": true,
+          "each": true,
+          "prefer": "all"
+        }
+      ]
+    }
+  },
+  "millstone_clam": {
+    "Multiattack": {
+      "strikes": ["Valve", "Valve"]
+    },
+    "Split the Seam": {
+      "use_limit": "once_per_scene",
+      "area": {"shape": "line", "size_ft": 80, "width_ft": 15, "centered_on_self": true},
+      "target": null,
+      "effects": [
+        {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+            "$hurt",
+            {"type": "condition", "applies_to": "target", "condition": "restrained", "duration": "until_end_of_next_turn"}
+          ],
+          "on_success": [
+            {"type": "half_damage"}
+          ]
+        }
+      ]
+    }
+  }
+}

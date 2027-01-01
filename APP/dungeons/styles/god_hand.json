@@ -1,0 +1,337 @@
+{
+ "name": "Quilt County",
+ "about": "When a wall turns into the floor, the quilt makers earn their rice. Today's cold rain has soaked the padding and a falling ox went straight through six homes.",
+ "color": "#ca7956",
+ "look": "apricot light on wet hemp and blue quilt squares",
+ "land": "ocean",
+ "habitat": "height",
+ "shape": "gallery",
+ "places": [
+  "cliff_walks",
+  "stilt_houses",
+  "terraces",
+  "cliff_camp",
+  "rope_gorge"
+ ],
+ "layouts": [
+  "tower",
+  "descent",
+  "spiral",
+  "spokes"
+ ],
+ "hazards": [
+  "rubble",
+  "ice"
+ ],
+ "denizens": [
+  "patch_carriers",
+  "herd_and_hunter",
+  "smugglers",
+  "body_refiners",
+  "exiles"
+ ],
+ "aspects": [
+  "Gravity",
+  "Thread",
+  "Athletics"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "plots": [
+  "rescue",
+  "siege",
+  "lost_expedition",
+  "theft",
+  "flooding",
+  "two_masters"
+ ],
+ "rooms": [
+  "Cotton Bow",
+  "Ox Patch",
+  "Thimble Fort",
+  "Leaning Wharf",
+  "Gutter School",
+  "Rain Loom",
+  "Button Shrine",
+  "Kapok Cliff",
+  "Felt Ladder",
+  "Widows' Hammock"
+ ],
+ "details": [
+  "A little girl practises landing with an egg in each armpit.",
+  "The embroidered ducks on a quilt spout water from their beaks.",
+  "Every roof tile has a little jacket with strings under the chin.",
+  "A grey ox hair sticks out of a blue seam.",
+  "One house has a privy on every wall. Only one has a door.",
+  "Hail rattles along the side of a well.",
+  "A bent needle the length of a spear holds two households together.",
+  "A hen lays in a bag tied under her tail.",
+  "A patch shaped like a man bears a date and a price.",
+  "Two men beat a mattress with poles. Coins rain out.",
+  "A cradle rolls in its hoops without waking the baby.",
+  "A fringe of frozen tassels swings across the lane at eye level.",
+  "The tea seller pours into a row of mouths. Cups cost extra.",
+  "A scrap of red cloth tugs at a nail as the gravel lifts."
+ ],
+ "finds": [
+  "a padded rice bowl",
+  "a brass palm guard dented by needles",
+  "a brass sewing palm",
+  "a child's landing egg of fired clay",
+  "a packet of dry kapok",
+  "a tile with four eyelets",
+  "a roof patch with strings at all four corners",
+  "a quilt square embroidered with debts",
+  "a tiny cradle slung inside a gourd",
+  "a bone bobbin full of blue silk",
+  "a pair of felt cheek pads",
+  "a stoppered teapot in a sling"
+ ],
+ "lords": [
+  {
+   "name": "Mistress of Batting",
+   "sign": "A strip of white cotton hangs out of every torn seam.",
+   "aim": "strip the wedding quilts to pad the street"
+  },
+  {
+   "name": "The Roof Grazier",
+   "sign": "Hoof marks run along a plaster ceiling.",
+   "aim": "drive the cattle onto the tax collector's roof"
+  },
+  {
+   "name": "Uncle Hem",
+   "sign": "Little paper suits are sewn into the holes.",
+   "aim": "count the missing before the holes are mended"
+  },
+  {
+   "name": "The Dry Goods Widow",
+   "sign": "A warm draught smells of singed wool.",
+   "aim": "sell an arm's length of dry floor to each of six families"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "Gravel rises beside a rack of loose shears. Their points face across the whole lane.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A kick folds the rack shut with all the blades inside."
+  },
+  "barrier": {
+   "text": "A sodden quilt sags across the pass with a cart in its belly.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "A cut along the bottom seam lets the cart down wheel by wheel."
+  },
+  "lock": {
+   "text": "A dowry chest has three little bolsters that turn from silk to felt.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The bolsters sink into the lid and the catch slips free.",
+   "clue": "The bride's stitch book shows the chest from left to right. Felt, felt, silk."
+  },
+  "puzzle": {
+   "text": "A spool falls against the blue wall and stays there. Red faces blue. White joins them. A rack of needles breaks loose before weight turns again. Where should the catcher spread her quilt?",
+   "skills": [
+    "Investigation",
+    "Survival"
+   ],
+   "answer": "The needles bury their points in the quilt beside the spool.",
+   "options": [
+    "Against blue",
+    "Against red",
+    "Against white"
+   ]
+  },
+  "trial": {
+   "text": "A quilt tester needs one jumper to land on a patch the size of a stool without hitting its pins.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "The patch takes the weight. Every pin stays straight."
+  },
+  "bargain": {
+   "text": "A stitcher offers beds in a padded cupboard for any find. She has a daughter to marry off and an empty chest.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "She buttons a soft flap across each bunk."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Four Way Cupboard",
+   "look": "A pine cupboard has a little flight of steps up each side.",
+   "close": "The carpenter has worn out a good chisel cutting off corners that catch a falling sleeve."
+  },
+  {
+   "kind": "container",
+   "name": "Pillow Chest",
+   "look": "A square iron box lies in a nest of blue pillows each twice its size.",
+   "close": "The pillows bear the square bruises of a long journey through the house."
+  },
+  {
+   "kind": "container",
+   "name": "Spindle Basket",
+   "look": "A round cane basket rolls along a cord through the middle of its lid.",
+   "close": "A tug on the cord brings it to either of two kitchens that share a stove."
+  },
+  {
+   "kind": "remains",
+   "name": "Late Milkmaid",
+   "look": "A dead milkmaid hangs by her apron from the peak of a blue roof.",
+   "close": "A skin of cream clings to the beams in a long white arc."
+  },
+  {
+   "kind": "remains",
+   "name": "Felt Clad Mason",
+   "look": "A mason lies still in a bed of broken bricks with his plumb line wound about his waist.",
+   "close": "The lead weight points straight at a door high above his head."
+  },
+  {
+   "kind": "records",
+   "name": "Rain School Sampler",
+   "look": "Crooked stitches spell out a lesson on the broad pad at the foot of a wall.",
+   "close": "The teacher has sewn a little handle beside the word for Mother.",
+   "reads": "Before we let your little ones fall alone we teach them this."
+  },
+  {
+   "kind": "records",
+   "name": "Household Claim",
+   "look": "A long bill of damages runs across a paper window pinned to the floor.",
+   "close": "Each family has drawn its own roof over the same kitchen table.",
+   "reads": "We the undersigned are all on the ground floor at the time of writing."
+  },
+  {
+   "kind": "plant",
+   "name": "Cloud Pods",
+   "look": "Kapok pods knock against a wet cliff and split to show dry white wool.",
+   "close": "The wool lifts in little fists that take the thorns up with them."
+  },
+  {
+   "kind": "plant",
+   "name": "Blue Ear Fungus",
+   "look": "Thick blue ears sprout along the cold seam between two houses.",
+   "close": "A fresh cut spits out the rain of both roofs in a hard thin stream."
+  },
+  {
+   "kind": "person",
+   "name": "Falling Tutor",
+   "look": "An old man falls sideways into a quilt and gets up without spilling his tea.",
+   "close": "A new patch over his heart smells strongly of the last pot.",
+   "says": "A good landing starts with choosing what to drop.",
+   "wants": "a chipped teacup"
+  },
+  {
+   "kind": "person",
+   "name": "Ox Tailor",
+   "look": "A woman measures a great hoof print in the floor with a tape held between her teeth.",
+   "close": "She has allowed a generous pleat at the back for the poor beast to sit down.",
+   "says": "He'll go through again unless I can give him a wider bottom.",
+   "wants": "a bolt of stout hemp"
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Scissors",
+   "look": "Golden scissors slide down a wet clothesline above a sheer drop between houses.",
+   "close": "Their points snip one strand of the line at a time."
+  },
+  {
+   "kind": "perilous",
+   "name": "Jade Pillow",
+   "look": "A jade pillow rocks on the far end of a plank tipping over a shaft.",
+   "close": "A groove worn by a sleeper's ear holds a little pool of trembling rain."
+  },
+  {
+   "kind": "spring",
+   "name": "Hanging Tea Garden",
+   "look": "Hot rain from the kitchen flue trickles through tea leaves into a bright cup sewn to the wall.",
+   "close": "A pale scald runs up the wall from the lip to the height of a seated face."
+  },
+  {
+   "kind": "altar",
+   "name": "Mercy of Soft Things",
+   "look": "A great palm of stuffed hemp cups a saucer of uncooked rice.",
+   "close": "Every grain that slips between the fingers lands on the bare rock with a sharp crack."
+  },
+  {
+   "kind": "machine",
+   "name": "Corner Loom",
+   "look": "A broad shuttle rides a rail between a carpet and a wall hanging.",
+   "close": "One pull of the weaver's bar draws the whole street tight against its pegs."
+  },
+  {
+   "kind": "statue",
+   "name": "Felt Magistrate",
+   "look": "A fat judge sewn from felt sits under a pearl weight on a string.",
+   "close": "The weight has beaten a deep round hollow in every side of his head."
+  },
+  {
+   "kind": "vantage",
+   "name": "Gap in the Batting",
+   "look": "A tear in the floor opens wide each time the sodden cloth takes a load.",
+   "close": "The family below has sewn a polite little curtain on their side."
+  },
+  {
+   "kind": "nest",
+   "name": "Tumbling Dormice",
+   "look": "A ball of field mice turns slowly in a pocket of dry fluff.",
+   "close": "The outer mice take turns showing their teeth through the buttonhole."
+  },
+  {
+   "kind": "game",
+   "name": "Right Side Up",
+   "look": "A painted clay house tumbles in a hoop above bets laid on its six faces.",
+   "close": "The roof pays best and the lead chimney comes off in your hand."
+  },
+  {
+   "kind": "vault",
+   "name": "County Linen Press",
+   "look": "A great oak press straddles the join between two leaning houses.",
+   "close": "The slot across its jaws takes a long flat blade with a square eye.",
+   "key": "Weaver's Packing Sword"
+  },
+  {
+   "kind": "cache",
+   "name": "Traveller's Hip Pad",
+   "look": "A travelling pad hangs from a nail among the blue squares of a nursery wall.",
+   "close": "Someone has laced a little oilskin packet into the hollow that takes a fall."
+  },
+  {
+   "kind": "trace",
+   "name": "Skipping Hoof",
+   "look": "A single muddy hoof mark repeats across the wall at the height of the rafters.",
+   "close": "Between stamps the wet tip of a tail draws a bow in the plaster."
+  },
+  {
+   "kind": "echo",
+   "name": "Deepest Dent",
+   "look": "A hollow in a thick quilt keeps drawing the rain in from all sides.",
+   "close": "You remember spreading your arms wide enough to catch a street full of people."
+  },
+  {
+   "kind": "bell",
+   "name": "Great Cotton Bow",
+   "look": "A mallet dangles beside a taut gut string stretched from roof to roof.",
+   "close": "The quilts below bear a pale stripe where the blow shakes the wet out.",
+   "call": "A deep twang shakes loose a shower of buttons."
+  }
+ ],
+ "stairs": [
+  "Wet rungs lead down past a sideways hearth where a kettle knocks against its hook.",
+  "Steps of packed wool sink under the rain and somewhere beneath them a cow lows.",
+  "A blue stair folds over the edge of the street with a long rip of stitches."
+ ]
+}

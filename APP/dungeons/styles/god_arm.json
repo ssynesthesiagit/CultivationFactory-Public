@@ -1,0 +1,337 @@
+{
+ "name": "The Road of Borrowed Feet",
+ "about": "On the hot flats, runners send mail ahead by changing places with dogs posted up the road. A pack of strays has got in behind the runners and the mail keeps coming home.",
+ "color": "#c79749",
+ "look": "white heat on ochre dust and red leather",
+ "land": "ocean",
+ "habitat": "open",
+ "shape": "gallery",
+ "places": [
+  "caravanserai",
+  "field",
+  "market_street",
+  "nomad_camp",
+  "fortress_wall"
+ ],
+ "layouts": [
+  "spine",
+  "twin",
+  "ring",
+  "gauntlet"
+ ],
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "denizens": [
+  "relay_kennels",
+  "bandits",
+  "beast_tamers",
+  "rival_party",
+  "soldiers"
+ ],
+ "aspects": [
+  "Beastmastery",
+  "Athletics",
+  "the Flowing River"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "the_hunt",
+  "theft",
+  "lost_expedition",
+  "rescue",
+  "betrayal"
+ ],
+ "rooms": [
+  "Leash Mile",
+  "Paw Post",
+  "Copper Shade",
+  "Blister Baths",
+  "Seal Lickers",
+  "Salt Lick",
+  "Hound Census",
+  "Sandal Tree",
+  "Letter Ditch",
+  "Pace Yard"
+ ],
+ "details": [
+  "A dog's tongue has taken the red ink off a seal.",
+  "A set of bare footprints breaks off in mid stride. Four muddy paws finish the jump.",
+  "A clerk dips a brush in the sweat under his hat.",
+  "A mile marker has a human face going out and a dog's face coming home.",
+  "A runner pours water into four little hollows in the dust.",
+  "A fine silk cap bobs along above a hedge on two brown ears.",
+  "Every shade tree wears a price round its trunk.",
+  "A woman with blistered feet has been given a dog's brass tag.",
+  "A mail sack pants in the shade. A wet nose has rubbed the address away.",
+  "Two boys hold out a bamboo pole between them to keep their distance.",
+  "A yellow dog digs up a letter and buries it a little deeper.",
+  "Hot wind turns a sheet of permits into a flock of pale birds.",
+  "A widow has tied a mourning band around a pair of old sandals.",
+  "A parcel of dried liver is addressed to a very good son."
+ ],
+ "finds": [
+  "a wax bite of a courier's teeth",
+  "a packet of paw salve",
+  "a red dispatch tube",
+  "a dog's travel permit",
+  "a bamboo pole marked with safe gaps",
+  "a sandal with a hollow heel",
+  "a twist of salted liver",
+  "a silk bag of cool sand",
+  "a travel bowl with a place for a wet muzzle",
+  "a palm leaf map of shade trees",
+  "a collar hung with copper tips",
+  "an undelivered letter smelling of roast duck"
+ ],
+ "lords": [
+  {
+   "name": "The Hundred Mile Aunt",
+   "sign": "The same woman appears on every kennel poster. Under her picture is a price in bones.",
+   "aim": "bring the retired runners home for supper"
+  },
+  {
+   "name": "Inspector of Tails",
+   "sign": "Fresh ink stains the tips of wagging tails.",
+   "aim": "prove a magistrate took a dog's pay"
+  },
+  {
+   "name": "The Barefoot Son",
+   "sign": "Letters lie slit open along the fold for funeral money.",
+   "aim": "buy his father's sandals back from the pawn stall"
+  },
+  {
+   "name": "Kennel Captain",
+   "sign": "Bamboo fencing divides every patch of shade into two strips.",
+   "aim": "keep the stray pack close enough to steal the tribute run"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A trip cord will open both kennel gates. A row of studded collars strains against each one.",
+   "skills": [
+    "Perception",
+    "Animal Handling"
+   ],
+   "answer": "A low whistle settles the pack while the cord goes slack."
+  },
+  "barrier": {
+   "text": "A litter built to keep strangers at a distance has wedged its long shafts across the road.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "One shaft slides under the other and the litter turns sideways."
+  },
+  "lock": {
+   "text": "The mail bin has three paw levers, each with a heel and a toe.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "The lid leaps up like a dog begging for scraps.",
+   "clue": "A dispatch slip gives the lever strokes in order. Toe, heel, toe."
+  },
+  "puzzle": {
+   "text": "The nearest pair trade places. A dog is six paces ahead of a courier, a mule four behind her and a boy fifteen ahead of her. Which move makes the dog and courier each other's nearest neighbours?",
+   "skills": [
+    "Investigation",
+    "Animal Handling"
+   ],
+   "answer": "Six paces separate the dog and courier. Each has nine paces to the next neighbour.",
+   "options": [
+    "Lead the mule five paces farther back",
+    "Bring the boy five paces closer",
+    "Send the dog three paces farther on"
+   ]
+  },
+  "trial": {
+   "text": "One runner must keep a pup closer than the cooks who lean out with scraps as the gravel begins to rise.",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "The pup trots to the finish carrying the runner's sleeve in its teeth."
+  },
+  "bargain": {
+   "text": "A groom will clear the shaded sleeping trench for any find to send his mother.",
+   "skills": [
+    "Persuasion",
+    "Animal Handling"
+   ],
+   "answer": "The dogs make room nose to tail along the cool bank."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Long Distance Drum",
+   "look": "A drum of red hide has a lid at each end and a strap long enough for a team.",
+   "close": "A loop of knotted leather lets a dog pull the buckle free with its teeth."
+  },
+  {
+   "kind": "container",
+   "name": "Post Cook's Crock",
+   "look": "A clay pig with a lid along its spine stands well out in the sun.",
+   "close": "The cook has greased its legs so no hungry pup can get a grip."
+  },
+  {
+   "kind": "container",
+   "name": "Shade Money Box",
+   "look": "A little brass house hangs from the point of a thorn that casts a hair of shade.",
+   "close": "The rent goes up in tiny strokes all the way round to noon."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Grey Runner",
+   "look": "A grey hound lies dead with her muzzle deep in a runner's shoe.",
+   "close": "The worn heel has the very same limp as her crooked hind foot."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in Harness",
+   "look": "A dead courier leans forward against a breast strap stretched between two stakes.",
+   "close": "Somebody has slipped a folded letter under the strap where it cut him."
+  },
+  {
+   "kind": "records",
+   "name": "Kennel Roll",
+   "look": "A long strip of hide bears a row of names with a patch of fur beside each.",
+   "close": "A bald patch near the end smells of the barber's oil.",
+   "reads": "If the name slips your mind, rub the patch and let him have a sniff."
+  },
+  {
+   "kind": "records",
+   "name": "Petition in Red Clay",
+   "look": "Lines of small neat writing fill the flat underside of a roadside trough.",
+   "close": "The writer has had to lie on his back with the dogs drinking overhead.",
+   "reads": "Honoured sir, from down here I can say on oath what went by."
+  },
+  {
+   "kind": "plant",
+   "name": "Wag Grass",
+   "look": "Tall plumes of russet grass beat the air beside a row of tether pegs.",
+   "close": "One plume flicks back with a fly caught fast in its barbs and waits for a bigger meal."
+  },
+  {
+   "kind": "plant",
+   "name": "Courier's Dates",
+   "look": "Black dates wrinkle on a low palm in the hot salt wind.",
+   "close": "The pickers wear little bags over their ears against the wasps that come for the split fruit."
+  },
+  {
+   "kind": "person",
+   "name": "Nose Clerk",
+   "look": "A clerk on all fours sniffs a row of parcels through a brass funnel.",
+   "close": "The end that fits his nose bears a fine red ring of chilli oil.",
+   "says": "You might send your son a nice plain bun for once.",
+   "wants": "a dab of cool fat"
+  },
+  {
+   "kind": "person",
+   "name": "Kennel Bridegroom",
+   "look": "A young man in wedding red keeps throwing a stick far up the road.",
+   "close": "The hand that holds the flowers keeps scratching behind his ear.",
+   "says": "She'll know me by the flowers, won't she?",
+   "wants": "a fresh peony"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Whistle",
+   "look": "A silver whistle bounces on a cord between two dogs fighting over the ends.",
+   "close": "Each tug draws a thin note that sets more tails up along the fence."
+  },
+  {
+   "kind": "perilous",
+   "name": "Cobbler's Pearl Awl",
+   "look": "A pearl awl sticks up from a slab of pitch boiling in the white heat.",
+   "close": "Little blisters of pitch climb the shaft and burst against the pearl."
+  },
+  {
+   "kind": "spring",
+   "name": "Melon on a Rope",
+   "look": "A split melon swings in a wet net over the cool mouth of a well.",
+   "close": "The rind is worn thin where the same long tongue comes up to lap the juice."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Homecoming",
+   "look": "A pair of red clay feet stands in a dish of burnt hair facing home.",
+   "close": "Every toe has a loop of leash round it pulled tight enough to crack the clay."
+  },
+  {
+   "kind": "machine",
+   "name": "Distance Spool",
+   "look": "A wheel taller than a man pays out red cord along the road.",
+   "close": "The crank bears deep nail marks where a runner tried to hold back a mile."
+  },
+  {
+   "kind": "statue",
+   "name": "Mother of Litters",
+   "look": "A stone hound lies on her side with a cut garnet under her tongue.",
+   "close": "In the crook of each stone leg a little clay postman sleeps."
+  },
+  {
+   "kind": "vantage",
+   "name": "Slit in the Milepost",
+   "look": "A long cut through a slab of red stone frames the road at ankle height.",
+   "close": "A strip of rawhide keeps the hot stone off the watchman's cheek."
+  },
+  {
+   "kind": "nest",
+   "name": "Post Mites",
+   "look": "A swarm of red mites drags a whole wax seal into a crack in the road.",
+   "close": "A second column climbs the warm side of your boot in search of fresh wax."
+  },
+  {
+   "kind": "game",
+   "name": "Last Bone Home",
+   "look": "Painted dogs face a beef bone spinning on a copper pin in the dust.",
+   "close": "A little heap of silver stands behind the lame one with both ears back."
+  },
+  {
+   "kind": "vault",
+   "name": "Gate of Good Service",
+   "look": "A bronze kennel front sinks deep into the bank under a wreath of worn collars.",
+   "close": "A print in the bronze takes a paw with one long claw.",
+   "key": "Retired Captain's Paw"
+  },
+  {
+   "kind": "cache",
+   "name": "Roadside Lunch Seat",
+   "look": "A bundle tied with a runner's sash props up the short end of a bench.",
+   "close": "A greasy elbow print on the seat puts the diner down among the dogs."
+  },
+  {
+   "kind": "trace",
+   "name": "Tale of a Limp",
+   "look": "A dot of red salve marks every fourth dent in the hard road.",
+   "close": "At the bend a man takes up the limp and all four paws go bounding away."
+  },
+  {
+   "kind": "echo",
+   "name": "Hollow of the Chase",
+   "look": "Wind pants in a hollow scooped out of the hot flats by turning feet.",
+   "close": "In the hush between gusts you know by smell alone which way your mother went."
+  },
+  {
+   "kind": "bell",
+   "name": "Post Cook's Cleaver",
+   "look": "A broad cleaver hangs edge up under a board slick with liver fat.",
+   "close": "A thong runs from the handle to a peg well beyond the reach of the first rush.",
+   "call": "Steel chops wood and a hundred claws rake the hard road."
+  }
+ ],
+ "stairs": [
+  "Red dust pours down a flight of steps to the sound of dogs shaking themselves dry.",
+  "A line of sandals descends the bank in pairs and you hear bare feet coming back at a run.",
+  "Below the last strip of shade a courier's whistle falls away down a steep red cut."
+ ]
+}

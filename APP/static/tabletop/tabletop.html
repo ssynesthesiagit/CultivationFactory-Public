@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/static/tabletop/tabletop.css?v=storysize1">
   <link rel="stylesheet" href="/static/tabletop/ruler.css?v=ruler1">
   <link rel="stylesheet" href="/static/tabletop/new-map.css">
+  <link rel="stylesheet" href="/static/tabletop/reactions.css">
   <link rel="stylesheet" id="ttPhoneCss" href="/static/tabletop/phone.css?v=storysize1" media="(max-width: 699px), (max-height: 500px)">
 </head>
 <body class="tt-app tt-table is-viewer-pending">
@@ -77,6 +78,7 @@
         <button id="ttViewerGateChoose" type="button" class="tt-tool tt-primary">Choose fighters</button>
       </div>
       <div id="ttHint" class="tt-hint" role="status" hidden></div>
+      <div id="ttAutoSpent" class="rx-note" role="status" hidden></div>
       <div id="ttToasts" class="tt-toasts" aria-live="assertive"></div>
       <div id="ttCorner" class="tt-corner">
         <section id="ttInspector" class="tt-look" aria-label="The creature you picked" hidden></section>
@@ -98,6 +100,7 @@
       <div class="tt-side-body">
         <section id="ttFighterState" class="tt-fighter-state" aria-live="polite"></section>
         <section id="ttInformation" class="tt-information" aria-live="polite" hidden></section>
+        <div id="ttReady"></div>
         <section id="ttActionBar" class="tt-turn" aria-label="Your turn"></section>
       </div>
       <section class="tt-story" data-page="story" aria-label="Story of the fight">
@@ -115,6 +118,8 @@
       </section>
     </aside>
     <section id="ttAim" class="tt-phone tt-aim" aria-live="polite"></section>
+    <dialog id="ttReactions" class="rx-window" aria-label="Reactions"></dialog>
+    <dialog id="ttAsk" class="rx-window rx-ask" aria-labelledby="ttAskTitle"></dialog>
   </main>
 
   <dialog id="ttLobby" class="tt-dialog" aria-labelledby="ttLobbyTitle">

@@ -81,6 +81,7 @@ def test_ally_ac_answers(ability, bonus):
     ac = {}
     for extra in ([], [ident]):
         f = Fight([AD] + extra, focus=1, kit=KIT)
+        f.player_uses(ability)
         mark = len(f.e.events)
         swing(f, ALLY, 19)
         ac[len(extra)] = next(x.payload["target_ac"] for x in f.e.events[mark:] if x.event_type == "ATTACK_ROLLED")

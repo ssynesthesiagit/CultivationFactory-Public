@@ -257,7 +257,8 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
         ctx.engine._apply_condition(subject, condition_id, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, effect, subject, condition=True), data=data)
         if data["rule"].get("no_reactions"):
-            subject.reaction_available = False
+            from .reaction_spent import take
+            take(ctx.engine, subject, ctx.source, lost=True)
 
 
 def ongoing_turn_start(engine: Any, actor: Any) -> None:

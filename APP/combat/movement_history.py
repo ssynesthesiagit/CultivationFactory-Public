@@ -211,3 +211,12 @@ def if_approached(ctx: Any, eff: dict[str, Any]) -> None:
                                      payload={"trigger": f"moved {need}+ feet toward the target: + Proficiency Bonus damage"})
             typed_executor._deal(inner, subject, int(ctx.numbers.get("pb") or 2), kind)
         typed_executor.run_effects(inner, eff.get("effects") or [])
+
+
+def return_to_start(ctx, row):
+    from .typed_executor import effect_subjects, teleport_subject
+    locate = latest_start if row.get("last") else turn_start_cell
+    for who in effect_subjects(ctx, row, harmful=bool(row.get("unwilling"))):
+        cell = locate(ctx.engine, who)
+        if cell != who.position and ctx.engine.grid.distance_ft(who.position, cell) <= row["distance_ft"]:
+            teleport_subject(ctx, who, cell, unwilling=bool(row.get("unwilling")))

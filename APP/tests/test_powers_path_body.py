@@ -178,7 +178,7 @@ def test_a_paid_turn_end_row_needs_something_to_repeat_and_follows_the_plan():
 def test_the_plan_lists_a_paid_event_row():
     """A row that spends Stamina on its own event can be set to Ask me or off like a paid reaction."""
     key = FEATURE + "meridian_reinforcement"
-    for plan, flags in ((None, (None, None)), ({"ask": True}, (True, None)), ({"off": [key]}, (None, True))):
+    for plan, flags in ((None, (None, None)), ({"all": "ask"}, (True, None)), ({"all": "auto", "each": {key: "off"}}, (None, True))):
         built = compile_character(sheet([key], primary="Stamina", cl=10), actor_id=ME, **({"reaction_plan": plan} if plan else {}))
         row = next(r for r in built["typed_passives"] if r["block"] == "on_event")
         assert (row.get("ask"), row.get("held_back")) == flags, plan

@@ -15,14 +15,17 @@ def options():
                    "line": row["always"] + " " + row["price"]}
 
 
-def abilities(being, cl, hp):
+def abilities(being, cl, hp, *, gu_cl=None, pb=None):
     """Resolve the rows at the current level before the fight is sealed."""
     key = being["spiritual_body"]
     row = BODIES[key]
+    if row.get("kin"):
+        cl = gu_cl
     realm = sum(cl >= level for _, level in REALMS)
     mastered = being["mastered"]
     price = 1 if mastered else realm
-    values = {"$hp": hp, "$cost": price, "$double": 2 * price, "$reach": 5 * realm, "$length": realm * (2 if cl >= 21 else 1),
+    values = {"$pb": pb, "$cl": cl, "$half": cl // 2, "$tide": ((cl + 1) // 2) // (2 if mastered else 1),
+              "$hp": hp, "$cost": price, "$double": 2 * price, "$reach": 5 * realm, "$length": realm * (2 if cl >= 21 else 1),
               "$return": realm * 5 if cl >= 15 else 5, "$economy": "BONUS_ACTION" if cl >= 21 else "ACTION",
               "$flight": 10 * realm + (10 if cl >= 21 else 5), "$ten": 10 * realm, "$eight": 8 * realm}
 
@@ -40,8 +43,8 @@ def abilities(being, cl, hp):
         source = f"spiritual.{key}.{part}"
         data = resolve(row["rules"].get(part, {}))
         if part == "trait":
-            data["effects"] = [{"type": "on_event", "event": "initiative", "by": "self", "effects": [
-                {"type": "state", "name": row["name"], "label": row["always"], "applies_to": "self", "duration": "until_end_of_scene"}]}]
+            data.setdefault("effects", []).append({"type": "on_event", "event": "initiative", "by": "self", "effects": [
+                {"type": "state", "name": row["name"], "label": row["always"], "applies_to": "self", "duration": "until_end_of_scene", **data.pop("traits", {})}]})
         if loss := data.pop("healing_loss", 0):
             # The first point always comes through. All amounts share one round limit.
             data["effects"] = [{"type": "on_event", "event": "healing_offered", "on": "self", "by": "other",
@@ -56,5 +59,6 @@ def abilities(being, cl, hp):
                           "text": row[text], "activation": {"economy": "passive"}, "range": {"kind": "self"},
                           "duration": {"kind": "instant"}, "cost": [], "effects": [], **data}
         if part == "gift":
-            result[source]["use_limit"] = "twice_per_scene" if mastered else "once_per_scene"
+            twice = cl >= 15 if row.get("kin") else mastered
+            result[source].setdefault("use_limit", "twice_per_scene" if twice else "once_per_scene")
     return result

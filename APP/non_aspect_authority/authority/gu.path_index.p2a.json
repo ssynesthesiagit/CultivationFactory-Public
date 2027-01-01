@@ -1,0 +1,1134 @@
+{
+  "schema_version": "HF05ZVK-R1F.PathIndex.P2A.v1",
+  "index_release": "Phase 2A — Machine-Readable Path Indexes",
+  "canonical_id": "tianxia.path.gu",
+  "display_name": "Gu",
+  "publication_revision": "R1",
+  "publication_status": "current_canonical_player_path",
+  "source": {
+    "factory_path": "authority/bible/01_cultivators_handbook/06b_gu.md",
+    "corpus_path": "authority/bible/01_cultivators_handbook/06b_gu.md",
+    "sha256": "076b94ae67746888e7b30eb08e2f0e146ee7ecf1863ad9d7e045cde8cbd3087c",
+    "bytes": 18072,
+    "line_count": 267
+  },
+  "path_profile": {
+    "key_ability": {
+      "options": [
+        "Wisdom",
+        "Intelligence"
+      ],
+      "selection_timing": "choose at CL1"
+    },
+    "hit_die": "d8",
+    "cultivation_points": "Nectar",
+    "saving_throw_proficiencies": "None",
+    "armor_training": "Light armor",
+    "weapon_training": "Simple weapons",
+    "skills": "Choose 2: Animal Handling, Insight, Investigation, Medicine, Nature, Perception, Stealth, Survival",
+    "background_access": false,
+    "primary_roles": "Keep living insects in your dantian. Call those awake and learn their lessons.",
+    "starting_kit": "Spirit",
+    "starting_region": "Gu Wilds",
+    "lessons_only": true
+  },
+  "resource_rules": {
+    "canonical_id": "tianxia.resource.nectar",
+    "name": "Nectar",
+    "maximum_formula": "Gu CL × chosen key ability modifier",
+    "minimum_formula": "Gu CL",
+    "short_rest": {
+      "amount": "Gu CL",
+      "limit": "once per long rest"
+    },
+    "long_rest": "Half maximum",
+    "full_cultivation_session": {
+      "amount": "Full",
+      "limit": "once per long rest"
+    }
+  },
+  "progression": [
+    {
+      "cl": 1,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.the_open_dantian",
+          "display_name": "The Open Dantian"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.heart_gu",
+          "display_name": "Heart Gu"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.shed_husk",
+          "display_name": "Shed Husk"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.keepers_ear",
+          "display_name": "Keeper's Ear"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.amber",
+          "display_name": "Amber"
+        }
+      ]
+    },
+    {
+      "cl": 2,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.quick_jar",
+          "display_name": "Quick Jar"
+        }
+      ]
+    },
+    {
+      "cl": 3,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.gu_subpath",
+          "display_name": "Gu Subpath"
+        }
+      ]
+    },
+    {
+      "cl": 4,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 5,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.second_call",
+          "display_name": "Second Call"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.burn_bright",
+          "display_name": "Burn Bright"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.family_ties",
+          "display_name": "Family Ties"
+        }
+      ]
+    },
+    {
+      "cl": 6,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 7,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.joined_moves",
+          "display_name": "Joined Moves"
+        }
+      ]
+    },
+    {
+      "cl": 8,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 9,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.brood_jar",
+          "display_name": "Brood Jar"
+        }
+      ]
+    },
+    {
+      "cl": 10,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.crowned_heart",
+          "display_name": "Crowned Heart"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 11,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.third_call",
+          "display_name": "Third Call"
+        }
+      ]
+    },
+    {
+      "cl": 12,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 13,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.far_mouth",
+          "display_name": "Far Mouth"
+        }
+      ]
+    },
+    {
+      "cl": 14,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 15,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.two_hearts",
+          "display_name": "Two Hearts"
+        }
+      ]
+    },
+    {
+      "cl": 16,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 17,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.perfected_heart_old_companions",
+          "display_name": "Perfected Heart, Old Companions"
+        }
+      ]
+    },
+    {
+      "cl": 18,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 19,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 20,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.immortal_of_the_wilds",
+          "display_name": "Immortal of the Wilds"
+        }
+      ]
+    },
+    {
+      "cl": 21,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.the_inner_land",
+          "display_name": "The Inner Land"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.honey",
+          "display_name": "Honey"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.grain",
+          "display_name": "Grain"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.undying_gu",
+          "display_name": "Undying Gu"
+        }
+      ]
+    },
+    {
+      "cl": 22,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 23,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 26,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.the_closed_valley",
+          "display_name": "The Closed Valley"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.back_door",
+          "display_name": "Back Door"
+        }
+      ]
+    },
+    {
+      "cl": 30,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 31,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.step_inside",
+          "display_name": "Step Inside"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.another_hand",
+          "display_name": "Another Hand"
+        }
+      ]
+    },
+    {
+      "cl": 33,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+          "display_name": "Subpath Feature"
+        }
+      ]
+    },
+    {
+      "cl": 34,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 36,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.the_valley_obeys",
+          "display_name": "The Valley Obeys"
+        },
+        {
+          "canonical_id": "tianxia.path.gu.feature.rooted_grain",
+          "display_name": "Rooted Grain"
+        }
+      ]
+    },
+    {
+      "cl": 38,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+          "display_name": "Ability Score Improvement or Cultivation Insight"
+        }
+      ]
+    },
+    {
+      "cl": 40,
+      "features": [
+        {
+          "canonical_id": "tianxia.path.gu.feature.the_only_one",
+          "display_name": "The Only One"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "canonical_id": "tianxia.path.gu.feature.the_open_dantian",
+      "display_name": "The Open Dantian",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 1 — The Open Dantian"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.heart_gu",
+      "display_name": "Heart Gu",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 1 — Heart Gu"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.shed_husk",
+      "display_name": "Shed Husk",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 1 — Shed Husk"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.keepers_ear",
+      "display_name": "Keeper's Ear",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 1 — Keeper's Ear"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.quick_jar",
+      "display_name": "Quick Jar",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 2 — Quick Jar"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.gu_subpath",
+      "display_name": "Gu Subpath",
+      "aliases": [],
+      "feature_kind": "subpath_selection",
+      "minimum_cl": 3,
+      "granted_at_cl": [
+        3
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 3 — Gu Subpath"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
+      "display_name": "Ability Score Improvement or Cultivation Insight",
+      "aliases": [],
+      "feature_kind": "advancement_choice",
+      "minimum_cl": 4,
+      "granted_at_cl": [
+        4,
+        8,
+        12,
+        16,
+        19,
+        22,
+        26,
+        30,
+        34,
+        38
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Gu Progression"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.second_call",
+      "display_name": "Second Call",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 5 — Second Call"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.burn_bright",
+      "display_name": "Burn Bright",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 5 — Burn Bright"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.subpath_feature",
+      "display_name": "Subpath Feature",
+      "aliases": [],
+      "feature_kind": "subpath_feature_slot",
+      "minimum_cl": 6,
+      "granted_at_cl": [
+        6,
+        10,
+        14,
+        18,
+        23,
+        33
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 3 — Gu Subpath"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.joined_moves",
+      "display_name": "Joined Moves",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 7 — Joined Moves"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.brood_jar",
+      "display_name": "Brood Jar",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 9,
+      "granted_at_cl": [
+        9
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 9 — Brood Jar"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.crowned_heart",
+      "display_name": "Crowned Heart",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 10,
+      "granted_at_cl": [
+        10
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 10 — Crowned Heart"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.third_call",
+      "display_name": "Third Call",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 11,
+      "granted_at_cl": [
+        11
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 11 — Third Call"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.far_mouth",
+      "display_name": "Far Mouth",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 13,
+      "granted_at_cl": [
+        13
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 13 — Far Mouth"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.two_hearts",
+      "display_name": "Two Hearts",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 15,
+      "granted_at_cl": [
+        15
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 15 — Two Hearts"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.perfected_heart_old_companions",
+      "display_name": "Perfected Heart, Old Companions",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 17,
+      "granted_at_cl": [
+        17
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 17 — Perfected Heart, Old Companions"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.immortal_of_the_wilds",
+      "display_name": "Immortal of the Wilds",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 20,
+      "granted_at_cl": [
+        20
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 20 — Immortal of the Wilds"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.amber",
+      "display_name": "Amber",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "Amber"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.family_ties",
+      "display_name": "Family Ties",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 5 — Family Ties"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.the_inner_land",
+      "display_name": "The Inner Land",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 21,
+      "granted_at_cl": [
+        21
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "2. The Inner Land",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.honey",
+      "display_name": "Honey",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 21,
+      "granted_at_cl": [
+        21
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "3. Honey",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.grain",
+      "display_name": "Grain",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 21,
+      "granted_at_cl": [
+        21
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "4. Grain",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.undying_gu",
+      "display_name": "Undying Gu",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 21,
+      "granted_at_cl": [
+        21
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "5. Undying Gu",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.the_closed_valley",
+      "display_name": "The Closed Valley",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 26 — The Closed Valley",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.back_door",
+      "display_name": "Back Door",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 26,
+      "granted_at_cl": [
+        26
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 26 — Back Door",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.step_inside",
+      "display_name": "Step Inside",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 31 — Step Inside",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.another_hand",
+      "display_name": "Another Hand",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 31,
+      "granted_at_cl": [
+        31
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 31 — Another Hand",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.the_valley_obeys",
+      "display_name": "The Valley Obeys",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 36 — The Valley Obeys",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.rooted_grain",
+      "display_name": "Rooted Grain",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 36,
+      "granted_at_cl": [
+        36
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 36 — Rooted Grain",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.gu.feature.the_only_one",
+      "display_name": "The Only One",
+      "aliases": [],
+      "feature_kind": "path_gift",
+      "minimum_cl": 40,
+      "granted_at_cl": [
+        40
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 40 — The Only One",
+          "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    }
+  ],
+  "counts": {
+    "progression_levels": 31,
+    "unique_feature_records": 31
+  },
+  "grades": {
+    "Wild": 1,
+    "Tended": 5,
+    "Crowned": 10,
+    "Ancient": 15
+  },
+  "places": {
+    "1": 4,
+    "5": 6,
+    "10": 8,
+    "15": 10,
+    "20": 12
+  },
+  "depths": [
+    [
+      1,
+      7,
+      "Shallow",
+      -1
+    ],
+    [
+      8,
+      14,
+      "Middling",
+      0
+    ],
+    [
+      15,
+      19,
+      "Deep",
+      1
+    ],
+    [
+      20,
+      20,
+      "Bottomless",
+      2
+    ],
+    [
+      21,
+      21,
+      "Brimming",
+      3
+    ]
+  ],
+  "tempers": [
+    "Greedy",
+    "Proud",
+    "Sleepless",
+    "Lame",
+    "Skittish",
+    "Sulky",
+    "Clingy",
+    "Spiteful",
+    "Nosy",
+    "Headstrong",
+    "Cold-blooded",
+    "Shy",
+    "Fussy",
+    "Eager",
+    "Stubborn",
+    "Jealous",
+    "Drowsy",
+    "Twitchy",
+    "Ravenous",
+    "Timid"
+  ],
+  "stages": {
+    "bitten": {
+      "count": 1,
+      "free": 0,
+      "hp": 2,
+      "levels": 0
+    },
+    "nested": {
+      "count": 3,
+      "free": 1,
+      "hp": 4,
+      "levels": 1
+    },
+    "riddled": {
+      "count": 5,
+      "free": 2,
+      "hp": 6,
+      "levels": 2
+    },
+    "hive": {
+      "count": 8,
+      "free": 3,
+      "hp": 8,
+      "levels": 4
+    }
+  },
+  "mountains": {
+    "bone": [
+      "Bone & Sinew",
+      "Blood"
+    ],
+    "brood": [
+      "Silk",
+      "Jar & Venom"
+    ],
+    "bloom": [
+      "Smoke & Dream",
+      "Jar & Venom"
+    ],
+    "vein": [
+      "Stone",
+      "Lamp"
+    ],
+    "breath": [
+      "Wing & Wind",
+      "Voice"
+    ],
+    "hollow": [
+      "Stone",
+      "Hours & Luck"
+    ],
+    "flood": [
+      "Tide & Frost",
+      "Blood"
+    ],
+    "ash": [
+      "Ember",
+      "Lamp"
+    ]
+  }
+}

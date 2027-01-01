@@ -13,7 +13,7 @@ import {combineLightPayloads, darkStretches} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
 import {OptionDraft} from "./option-composition.js?v=optdraft1";
 import {createFight, createPips, createVitals} from "./character-sheet.js?v=tablerules1";
-import {armTips, h, icon, put} from "./dom.js?v=tablelook1";
+import {armTips, h, icon, put, relayed} from "./dom.js?v=tablelook1";
 import {conditionText, conditionTone, liveActor, NO_SHEET, shownCondition} from "./live-state.js?v=tablelook1";
 import {doorMenu} from "./door-interaction.js";
 import {expandSource, retainMenuInspection, menuInspectionKey} from './assisted-menu.js';
@@ -51,6 +51,8 @@ import {createMapRuler} from "./ruler.js?v=ruler2";
 import {wireMapKeys} from "./map-keys.js";
 import {createThinking} from "./thinking.js?v=watch1";
 import {createPhone} from "./phone.js?v=phone1";
+import {createTableReactions} from "./table-reactions.js";
+import {sign} from "./reactions.js";
 
 // The shared hover card.
 // The condition pills, the action buttons and the sheet rows used to hang their text off the browser's own tooltip,
@@ -134,6 +136,9 @@ phone = createPhone({app, board, actors: () => actors(), actorById: id => actorB
   teamIndex: actor => teamIndex(actor), faceOf: actor => faceOf(actor), select: id => selectActor(id), hint: (...words) => hint(...words),
   tapCell: cell => onCellClick(cell), tapToken: (id, event) => onTokenClick(id, event), hoverCell: cell => onCellHover(cell),
   choices: group => expandGroup(group), press: (row, node) => app.docks.get(app.menu.actor_id).press(row, node)});
+
+const reactions = createTableReactions({app, actors: () => actors(), holds: actor => holds(actor), panelActor: () => panelActor(), sheetOf: id => loadedSheet(id),
+  projectOf: id => projectOf(id), faceOf: actor => faceOf(actor), toast: (...words) => toast(...words), frame: (fighters, panel) => phone.on && phone.frame(fighters, panel)});
 
 // The ruler reads the same squares the
 // engine measures from, using the engine's own distance rule (ruler.js), and writes nothing.
@@ -219,6 +224,9 @@ const automaticSlot = actor => actor && actor.active === false;
 // Whose eyes this screen sees through, whoever plays them. Fog and roofs share one resolver over the complete roster,
 // including inactive/off-map owners. Who may press a fighter's buttons is isManualActor and playsHere.
 const isOwnedActor = actor => currentViewer().isOwned(actor);
+
+// Whose Reactions this screen shows and sets. Over the phone relay that is its own fighters, whatever the view.
+const holds = actor => Boolean(actor?.reaction) && (isOwnedActor(actor) || isGMView() && !relayed());
 
 function currentViewer() {
   return resolveViewerIdentity(app.matchId ? viewerStore.read(app.matchId) : null, presentation()?.actors || []);
@@ -325,6 +333,7 @@ function applyViewerChange() {
     // displayed positions without asking render() to accept an older snapshot.
     renderTokens();
     recallMarks();
+    renderInitiative();
     renderInspector();
     renderHighlights();
     renderActionBar();
@@ -588,6 +597,7 @@ function closeLoadedFight() {
   $("#ttRound").textContent = "";
   $("#ttFeedJump").hidden = true;
   history.replaceState(null, "", `/tabletop${squareFogDebug() ? "?fogSquares=1" : ""}`);
+  reactions.wipe();
   renderInspector(); renderItemsPanel(); renderActionBar();
   for (const actor of previous?.actors || []) {
     app.channel?.postMessage({type: "fight-closed", actor_id: actor.entity_id, match_id: previous.match_id});
@@ -1025,7 +1035,7 @@ function renderTokens() {
     return {
       // Presentation positions may contain only x/y; altitude_ft supplies their height.
       // Explicit event/placement z still wins while showing a temporary position.
-      id: actor.entity_id, x: actor.position.x, y: actor.position.y, z: actor.position.z ?? heightFeet(actor) / 5, name: actor.display_name, label: labels.get(actor.entity_id),
+      id: actor.entity_id, ridden: actor.ridden, x: actor.position.x, y: actor.position.y, z: actor.position.z ?? heightFeet(actor) / 5, name: actor.display_name, label: labels.get(actor.entity_id),
       altitudeFt: heightFeet(actor), flightDetail: flightText({...actor, altitude_ft: heightFeet(actor)}, board.map),
       equipmentText: actor.equipment_state ? `Left hand: ${actor.equipment_state.left_hand} · Right hand: ${actor.equipment_state.right_hand} · Worn: ${actor.equipment_state.worn.join(", ") || "nothing"}` : "",
       fly_speed_ft: actor.fly_speed_ft, hover: actor.hover,
@@ -1034,6 +1044,7 @@ function renderTokens() {
       color: TEAM_HEX[teamIndex(actor)] || TEAM_HEX[0], hp: actor.hit_points.current, maxHp: actor.hit_points.maximum,
       current: actor.entity_id === p.current_actor_id && !p.terminal, selected: app.selected.has(actor.entity_id),
       targetable: targetable.has(actor.entity_id), down: !actor.active, hidden: hiddenByFog, yours: isOwnedActor(actor),
+      ready: holds(actor) ? actor.reaction.ready : null,
       ...tokenSensePresentation(actor, fogAudience(), app.state?.fog_perception || {}, !isGMView()),
       lifeStatus: actor.soul ? soulWord(actor.soul) : actor.life_status_text || "", summoned: Boolean(actor.summon_status),
       unseen: (actor.conditions || []).some(row => ["condition:typed.invisible", "condition:typed.hidden"].includes(row.condition_id)),
@@ -1137,6 +1148,8 @@ function renderInitiative() {
     chip.meter.style.setProperty("--fill", maximum ? Math.min(1, current / maximum) : 0);
     chip.node.className = `${now ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
     chip.button.setAttribute("aria-current", String(now));
+    const ready = holds(actor) ? actor.reaction.ready : null;
+    if (chip.ready !== ready) { chip.ready = ready; chip.button.querySelector(".rx-sign")?.remove(); if (ready !== null) chip.button.append(sign(ready)); }
     chip.button.dataset.tip = [actor.initiative == null ? "" : `Initiative ${actor.initiative}`, actor.team_display_name, `Played by ${playedBy(actor)}`].filter(Boolean).join(" · ");
     return chip.node;
   });
@@ -1167,6 +1180,7 @@ function renderInspector() {
   showCreature("panel", mine, $("#ttFighter"), $("#ttFighterState"));
   showCreature("picked", picked, $("#ttInspector"), $("#ttInspector"));
   $("#ttInspector").hidden = !picked;
+  if (app.state) reactions.update();
 }
 
 // A creature's name plate and state, as on its sheet, and what this screen can change about it. Drawn once for a creature and
@@ -1177,10 +1191,11 @@ function showCreature(place, actor, plate, body) {
   let shown = app.shown[place];
   if (shown?.id !== id || shown.sheet !== sheet || shown.team !== actor.team_id) {
     const button = (name, label, attrs) => h("button", {type: "button", class: "icon-btn", "aria-label": label, title: label, ...attrs}, icon(name));
-    const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = place === "picked" ? createPips() : null;
+    const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = place === "picked" ? createPips(() => reactions.open(id)) : null;
     const controls = h("div");
     shown = app.shown[place] = {id, sheet, team: actor.team_id, vitals, pips, controls, face: h("span", {class: "tt-face"}), name: h("p"), rest: h("div")};
     plate.replaceChildren(...[h("div", {class: "tt-plate-head"}, shown.face, h("h2", null, actor.display_name), shown.name,
+      actor.ridden && h("span", {class: "badge", title: actor.ridden.sight}, actor.ridden.stage),
       h("div", {class: "tt-plate-tools"}, primary && button("person", "Who plays this fighter, and on which side", {popovertarget: `ttWho-${place}`}),
         primary && projectOf(id) && button("sheet", "Open the full sheet", {onclick: () => openSheetFor(id)}),
         place === "picked" && button("close", "Close", {"data-opens": "", onclick: () => { app.picked = null; renderInspector(); }}))), vitals.numbers,
@@ -1250,7 +1265,7 @@ function loadedSheet(actorId) {
   return sheet === NO_SHEET ? sheet : app.sheets.get(projectOf(actorId)).sheet;
 }
 
-const liveOf = actor => liveActor(actor, {state: app.state, matchId: app.matchId, manual: isManualActor(actor),
+const liveOf = actor => liveActor(actor, {reaction: holds(actor) ? actor.reaction : null, state: app.state, matchId: app.matchId, manual: isManualActor(actor),
   sheet: projectOf(actor.entity_id) ? app.sheets.get(projectOf(actor.entity_id))?.sheet : NO_SHEET, pendingChoice: app.pendingChoice || otherQuestion(), conditionInfo: conditionInfo.rows,
   draft: app.optionDraft?.actorId === actor.entity_id && app.optionDraft.matches(app.menu, app.matchId) ? app.optionDraft : null});
 
@@ -1368,7 +1383,7 @@ function scheduleSeatPoll() {
   }, 1500);
 }
 
-// A server-driven turn can stop on this player's own reaction (a model attacks your fighter, you chose Ask me). No
+// A server-driven turn can stop on this player's own reaction (a model attacks your fighter, set to ask). No
 // click of this page owns that request, so open it here. Only an open dialog is de-duplicated: if answering fails,
 // the next refresh shows the same outstanding prompt again for an explicit retry (nothing is resubmitted blindly).
 // Model-owned prompts never reach the page.
@@ -1558,7 +1573,7 @@ function dockFor(actor) {
   };
   // A setting of an attack goes to the fight at once here; the pop-out sheet keeps a queue of them.
   const presets = {value: (key, picked) => picked, edit: (key, buttonId) => void pressButton({id: buttonId, label: "This choice", combat: {source_definition_id: buttonId.slice(4)}}, id)};
-  const view = createFight(sheet, {press, presets});
+  const view = createFight(sheet, {press, presets, openReactions: () => reactions.open(id), saveReactions: () => reactions.save(id)});
   view.turn.querySelector(".btn-accent").title = "Space";
   const dock = {sheet, view, press, note: h("span", {class: "tt-muted"}), controls: h("div", {class: "tt-moving"})};
   dock.node = h("div", {class: "tt-dock"}, view.quick, h("button", {type: "button", class: "btn tt-phone", "data-opens": "list", "aria-expanded": "false"}, "Abilities"),
@@ -1843,7 +1858,6 @@ function cancelAbilityChoice() {
   if (typeof deferredMenuRead !== "undefined") deferredMenuRead?.stop();
   app.finishReaction?.({cancelled: true});
   releaseMapPick();
-  app.closeReactionMenu?.();
   for (const [id, move] of app.movePositions || []) if (move.pause) app.movePositions.delete(id);
   cancelTargeting();
   renderActionBar();
@@ -2464,7 +2478,7 @@ function onTokenPointerDown(id, event) {
 }
 
 // ------------------------------------------------------------------ doing things
-// Ask me reactions: a mode where manual reactions stop when a reaction can happen and hand priority over to the
+// Reactions set to ask: a mode where manual reactions stop when a reaction can happen and hand priority over to the
 // player, who then hits something to keep going. Nothing is committed until every prompt is answered; the same call
 // is sent again with the answers so far.
 // Nothing is said about the cost of an answer that costs nothing.
@@ -2663,9 +2677,7 @@ function showChoiceDialog(prompt) {
 }
 
 function askReactionInput(prompt) {
-  app.restoreReactionButtons?.();
-  $("#ttReaction").querySelectorAll("[data-answer]").forEach(button => { button.disabled = false; });
-  if (prompt.alternatives) return askReactionMenu(prompt);
+  if (prompt.window) return askMoment(prompt);
   if (prompt.choice) return askChoice(prompt);
   const dialog = $("#ttReaction");
   $("#ttReactionTitle").textContent = prompt.title || "Reaction";
@@ -2679,155 +2691,17 @@ function askReactionInput(prompt) {
   });
 }
 
-function reactionMenuAnswers(prompt, index, answer = "DECLINE") {
-  const alternatives = prompt.alternatives || [prompt];
-  const decisions = [];
-  for (let i = 0; i < alternatives.length; i += 1) {
-    decisions.push({...alternatives[i].context,
-      ...(i === index ? (typeof answer === "string" ? {selection: answer} : answer) : {selection: "DECLINE"})});
-    if (i === index) break;
-  }
-  return decisions;
-}
-
-// The answer for a map square picked from the reaction menu. A cancelled pick takes the menu's own cancel route
-// (the same all-DECLINE answer as Skip), never a decision without a selection.
-function reactionMenuMapAnswer(prompt, index, picked) {
-  if (picked?.cancelled) return reactionMenuAnswers(prompt, -1);
-  return reactionMenuAnswers(prompt, index, picked);
-}
-
-function reactionMenuRows(prompt) {
-  const groups = [];
-  prompt.alternatives.forEach((row, index) => {
-    const source = row.context.reaction_source_id;
-    const base = source.replace(/:mode:\d+$/, "");
-    const key = `${row.context.reactor_id}:${row.context.checkpoint}:${base}:${row.useful_now !== false}`;
-    let group = groups.find(value => value.key === key);
-    if (!group) {
-      group = {key, label: source === base ? row.reaction : row.reaction.split(" — ")[0], modes: []};
-      groups.push(group);
-    }
-    group.modes.push({row, index});
-  });
-  // Preserve transport indexes even as the visible list and inline modes rank.
-  for (const group of groups) {
-    group.modes.sort((a, b) => Number(b.row.useful_now !== false) - Number(a.row.useful_now !== false)
-      || (b.row.menu_priority || 0) - (a.row.menu_priority || 0));
-    group.useful = group.modes.some(({row}) => row.useful_now !== false);
-    group.priority = Math.max(...group.modes.map(({row}) => row.menu_priority || 0));
-  }
-  return groups.sort((a, b) => Number(b.useful) - Number(a.useful) || b.priority - a.priority);
-}
-
-function reactionMenuChoice(row, index) {
-  const choice = row.choice;
-  if (!choice) return "";
-  if (choice.map_pick || choice.options.some(option => option.cell)) {
-    return '<p>After pressing Use, choose the highlighted squares or creatures on the map.</p>';
-  }
-  const label = option => choice.space_map ? spaceOptionLabel(option, choice.space_map) : option.label;
-  const options = choice.options.map(option => {
-    const text = label(option) + (option.description && option.description !== option.label ? ` — ${option.description}` : "");
-    return choice.maximum > 1
-      ? `<label class="tt-tile"><input type="checkbox" value="${escapeHtml(option.id)}"><span>${escapeHtml(text)}</span></label>`
-      : `<option value="${escapeHtml(option.id)}">${escapeHtml(text)}</option>`;
-  }).join("");
-  return `<div data-reaction-choice="${index}"><p>${howMany(choice)}</p>`
-    + (choice.maximum > 1 ? options : `<select aria-label="${escapeHtml(row.reaction)} choice"><option value="">Choose one…</option>${options}</select>`)
-    + `</div>`;
-}
-
-function askReactionMenu(prompt) {
-  app.restoreReactionButtons?.();
-  const dialog = $("#ttReaction"), groups = reactionMenuRows(prompt);
-  $("#ttReactionTitle").textContent = "Choose your reaction";
-  // Why you are asked stands once above the answers, and by an answer only where it differs.
-  const why = row => `<p><strong>${escapeHtml(row.reactor)}</strong>: ${paragraph(row.trigger || row.moment)}</p>`, asked = why(prompt.alternatives[0]);
-  const entry = (group, groupIndex) =>
-      `<section class="tt-tile tt-reaction-entry" data-reaction-entry="${groupIndex}"><h3>${escapeHtml(group.label)}</h3>`
-      + (group.modes.length > 1 ? `<label>Choose one mode <select data-reaction-mode="${groupIndex}" aria-label="${escapeHtml(group.label)} mode">${group.modes.map(({row, index}) =>
-        `<option value="${index}">${escapeHtml(row.reaction.split(" — ").slice(1).join(" — "))}</option>`).join("")}</select></label>` : "")
-      + group.modes.map(({row, index}, modeIndex) => `<div data-reaction-detail="${index}"${modeIndex ? " hidden" : ""}>`
-        + (why(row) === asked ? "" : why(row)) + `<p>${paragraph(row.expected_effect || row.summary)}</p><p class="tt-muted">Cost: ${paragraph(row.cost)}</p>`
-        + rulesText(row.expected_effect ? {...row, rules: row.rules || row.summary, summary: row.expected_effect} : row) + reactionMenuChoice(row, index) + `</div>`).join("")
-      + `<button type="button" class="tt-tool tt-primary" data-reaction-use="${groupIndex}" aria-label="Use ${escapeHtml(group.label)}">Use</button></section>`;
-  const relevant = groups.map((group, index) => group.useful ? entry(group, index) : "").join("");
-  const other = groups.map((group, index) => !group.useful ? entry(group, index) : "").join("");
-  $("#ttReactionText").innerHTML = asked
-    + `<div class="tt-choice-list">${relevant || '<p>No reaction has a known useful effect now.</p>'}</div>`
-    + (other ? `<details data-other-reactions><summary>Other reactions</summary><div class="tt-choice-list">${other}</div></details>` : "");
-  const buttons = [...dialog.querySelectorAll("[data-answer]")];
-  buttons.forEach(button => { button.disabled = false; });
-  const previous = buttons.map(button => ({hidden: button.hidden, text: button.textContent, onclick: button.onclick}));
-  app.restoreReactionButtons = () => {
-    buttons.forEach((button, i) => {
-      button.hidden = previous[i].hidden; button.textContent = previous[i].text;
-      button.onclick = previous[i].onclick; button.disabled = false;
-    });
-    app.restoreReactionButtons = null;
-  };
-  app.closeReactionMenu = () => { dialog.close(); app.restoreReactionButtons?.(); app.closeReactionMenu = null; };
+// The question of a moment, with all its answers (reaction-window.js).
+function askMoment(prompt) {
   return new Promise(resolve => {
-    let settled = false;
-    const done = answer => {
-      if (settled) return;
-      settled = true;
-      buttons.forEach(button => { button.disabled = true; });
-      // The loop updates this very card if more responses remain. Keep it open
-      // while the request is in flight; its caller closes it on commit/error.
-      if (!Array.isArray(answer) || answer.every(row => row.selection === "DECLINE")) app.closeReactionMenu();
-      dialog.querySelectorAll("[data-reaction-use]").forEach(button => { button.disabled = true; });
-      resolve(answer);
-    };
-    const decline = () => finish(reactionMenuAnswers(prompt, -1));
-    let cleanup;
-    const finish = answer => { cleanup?.(); done(answer); };
-    cleanup = wireReactionDialog(dialog, finish, decline);
-    const selectedIndex = groupIndex => {
-      const select = dialog.querySelector(`[data-reaction-mode="${groupIndex}"]`);
-      return select ? Number(select.value) : groups[groupIndex].modes[0].index;
-    };
-    dialog.querySelectorAll("[data-reaction-mode]").forEach(select => { select.onchange = () => {
-      const group = groups[Number(select.dataset.reactionMode)];
-      group.modes.forEach(({index}) => { dialog.querySelector(`[data-reaction-detail="${index}"]`).hidden = index !== Number(select.value); });
-    }; });
-    let choosingMap = false;
-    dialog.querySelectorAll("[data-reaction-use]").forEach(button => { button.onclick = async () => {
-      if (settled || choosingMap) return;
-      const index = selectedIndex(Number(button.dataset.reactionUse)), row = prompt.alternatives[index];
-      const answer = {selection: "USE"};
-      if (row.choice) {
-        if (row.choice.map_pick || row.choice.options.some(option => option.cell)) {
-          choosingMap = true;
-          dialog.close();
-          const picked = await askChoice(row);
-          choosingMap = false;
-          // Cancelling the square follows the menu's cancel route, never a decision without a selection.
-          finish(reactionMenuMapAnswer(prompt, index, picked));
-          return;
-        }
-        const inputs = dialog.querySelector(`[data-reaction-choice="${index}"]`);
-        answer.option_ids = row.choice.maximum > 1
-          ? [...inputs.querySelectorAll("input")].filter(input => input.checked).map(input => input.value)
-          : [inputs.querySelector("select").value].filter(Boolean);
-        if (answer.option_ids.length < row.choice.minimum || answer.option_ids.length > row.choice.maximum) {
-          toast(`${row.reaction}: ${howMany(row.choice)}`, true); return;
-        }
-      }
-      finish(reactionMenuAnswers(prompt, index, answer));
-    }; });
-    buttons.forEach(button => {
-      button.hidden = button.dataset.answer === "USE";
-      if (!button.hidden) { button.textContent = "Skip"; button.onclick = decline; }
-    });
-    if (!dialog.open) dialog.showModal();
+    const done = answer => { cleanup(); app.question.close(); app.question = null; resolve(answer); };
+    const cleanup = wireReactionDialog($("#ttAsk"), done, () => done("DECLINE"));
+    app.question = reactions.ask(prompt, {done, cancel: abilityReserved() ? null : cancelAbilityChoice});
   });
 }
 
 function appendReactionAnswer(reactions, prompt, answer) {
-  reactions.push(...(Array.isArray(answer) ? answer :
-    [{...prompt.context, ...(typeof answer === "string" ? {selection: answer} : answer)}]));
+  reactions.push({...prompt.context, ...(typeof answer === "string" ? {selection: answer} : answer)});
 }
 
 async function askReaction(prompt, reserved = false, method) {
@@ -2870,37 +2744,33 @@ async function askReaction(prompt, reserved = false, method) {
 }
 
 // The caller passes the choice it started with: a late continuation must never
-// adopt a newer action's choice (or close its reaction dialog) through the global.
+// adopt a newer action's choice through the global.
 // reserved: the answers belong to a prompt the table already saved (auto-step, or a submitted choice).
 async function withReactions(send, choice = app.abilityChoice, {reserved = false} = {}) {
   const cancelled = () => Boolean(choice?.cancelled);
   const reactions = [];
-  try {
-    for (let asked = 0; asked < 40; asked += 1) {
-      // Preparation is read-only. Release its caller on Cancel even when the
-      // transport never settles; the abandoned response cannot present choices.
-      const result = await (choice?.cancellation
-        ? Promise.race([send(reactions), choice.cancellation]) : send(reactions));
-      if (cancelled()) return {status: "CANCELLED"};
-      if (result.status !== "REACTION_REQUIRED") return result;
-      await playEvents(result.events);
-      if (cancelled()) return {status: "CANCELLED"};
-      const answer = await askReaction(result.reaction, reserved || Boolean(choice?.submitted), result.state?.pending_action?.method);
-      if (answer?.cancelled) return {status: "CANCELLED"};
-      if (answer?.superseded) {
-        // A remote change can invalidate a preview, but cannot commit this unsent action.
-        if (answer.preparation) {
-          await reconcileRemoteDecision(answer.state, true);
-          return {status: "CANCELLED"};
-        }
-        return reconcileRemoteDecision(answer.state, false);
+  for (let asked = 0; asked < 40; asked += 1) {
+    // Preparation is read-only. Release its caller on Cancel even when the
+    // transport never settles; the abandoned response cannot present choices.
+    const result = await (choice?.cancellation
+      ? Promise.race([send(reactions), choice.cancellation]) : send(reactions));
+    if (cancelled()) return {status: "CANCELLED"};
+    if (result.status !== "REACTION_REQUIRED") return result;
+    await playEvents(result.events);
+    if (cancelled()) return {status: "CANCELLED"};
+    const answer = await askReaction(result.reaction, reserved || Boolean(choice?.submitted), result.state?.pending_action?.method);
+    if (answer?.cancelled) return {status: "CANCELLED"};
+    if (answer?.superseded) {
+      // A remote change can invalidate a preview, but cannot commit this unsent action.
+      if (answer.preparation) {
+        await reconcileRemoteDecision(answer.state, true);
+        return {status: "CANCELLED"};
       }
-      appendReactionAnswer(reactions, result.reaction, answer);
+      return reconcileRemoteDecision(answer.state, false);
     }
-    throw new Error("This action could not finish resolving choices. Reopen the fight to check its current turn before choosing another action. If it happens again, ask the GM for help.");
-  } finally {
-    if (app.abilityChoice === choice) app.closeReactionMenu?.();
+    appendReactionAnswer(reactions, result.reaction, answer);
   }
+  throw new Error("This action could not finish resolving choices. Reopen the fight to check its current turn before choosing another action. If it happens again, ask the GM for help.");
 }
 
 // A reload has no withReactions closure, so continue from the exact saved request and prompt.
@@ -2944,7 +2814,6 @@ async function resumePendingAction(pending, reserved = false, present = true) {
       await refresh();
     }
   } finally {
-    app.closeReactionMenu?.();
     if (!reserved) app.busy = false;
   }
 }
@@ -3618,6 +3487,9 @@ function appendFeed(rows) {
   settleFeed(rows.length);
 }
 
+// A line that says one of this screen's fighters took its Reaction carries the same sign as the fighter.
+const spentHere = row => row.event_type === "REACTION_SPENT" && holds(actorById(row.actor_id));
+
 // One recorded row as its detailed line: the "All details" log, and an entry's detail when it is opened.
 function feedLine(row) {
   const item = document.createElement("li");
@@ -3636,6 +3508,7 @@ function feedLine(row) {
     item.addEventListener("click", () => { item.textContent = text; item.style.cursor = ""; }, {once: true});
   } else item.textContent = text;
   if (row.hover) item.title = row.hover;
+  if (spentHere(row)) item.prepend(sign(false));
   if (/_ROLLED$/.test(row.event_type)) {
     // A visible Advantage/Disadvantage label whose hover
     // lists the reasons underneath, one line per source, cancellation explained.
@@ -3697,6 +3570,7 @@ function renderSummaryEntry(entry) {
     const span = document.createElement("span");
     span.className = `tt-feed-part ${feedClass(piece.row)}`.trim();
     span.textContent = piece.text;
+    if (spentHere(piece.row)) span.prepend(sign(false));
     const payload = piece.row.raw?.payload || {};
     if (/_ROLLED$/.test(piece.row.event_type) && Array.isArray(payload.mode_sources)) span.title = rollModeHover(payload.mode || "NORMAL", payload.mode_sources);
     return span;
@@ -3962,6 +3836,8 @@ app.channel?.addEventListener("message", async event => {
   } else if (message.type === "button" && message.button) {
     const result = await pressButton(message.button, message.actor_id);
     app.channel.postMessage({type: "result", actor_id: message.actor_id, button_id: message.button_id, ok: result.ok, message: result.message});
+  } else if (message.type === "reactions") {
+    reactions.heard(message);
   } else if (message.type === "roll" && actorById(message.actor_id)) {
     appendTableLine(`${actorById(message.actor_id).display_name} rolled ${message.label}: ${message.result?.total}`);
   }
@@ -4236,11 +4112,11 @@ async function buildFightBuilder() {
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
   };
-  const makeCreature = async (kind, {template, core, divine, cl}) => {
+  const makeCreature = async (kind, {template, core, divine, cl, labyrinth}) => {
     const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
     const words = template ? `${bestiary.bodies[template]} ${kind.display_name}` : kind.display_name;
     try {
-      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl,
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl, labyrinth,
         name: divine ? creatureName(`${words} of ${bestiary.divinities[divine]}`, lineup) : core === "base" && !cl ? creatureName(words, lineup) : null}});
       if (!characters.some(known => known.project_id === row.project_id)) {
         characters.push(row);
@@ -4312,7 +4188,7 @@ async function buildFightBuilder() {
     const choose = (entry, added) => {
       let target = entry;
       fighterPicker.open({
-        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, divinities: bestiary.divinities, credit: bestiary.credit, makeCreature,
+        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, divinities: bestiary.divinities, parts: bestiary.parts, credit: bestiary.credit, makeCreature,
         formsOf: kind => api(`/api/combat/creatures/forms?animal=${kind.animal}&adult=${kind.adult}`), teamName: title, mode: splitSetupControl(entry.control.value).mode,
         taken: new Set(sides.flatMap(other => other.slots)
           .filter(other => other !== entry && other.who.value).map(other => other.who.value)),
@@ -4853,7 +4729,9 @@ document.addEventListener("keydown", event => {
     cancelAbilityChoice();
     return;
   }
-  if (event.target.closest("input, select, textarea, dialog")) return;
+  if (event.target.closest("input, select, textarea")) return;
+  if (app.question) { app.question.key(event); return; } // it waits for an answer: no other key acts on the fight
+  if (event.target.closest("dialog")) return;
   if (event.shiftKey && event.key.toLowerCase() === "r") { event.preventDefault(); $("#ttRulesOverlay").click(); }
   if (event.key === "f" || event.key === "F") toggleFullscreen();
   else if (event.key === "p" || event.key === "P") $("#ttPanels").click();

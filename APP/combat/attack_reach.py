@@ -38,6 +38,10 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
 
         typed = (action.parameters or {}).get('typed') or {}
         rows = condition_rules(actor, engine=engine)
+        if rows and engine.labyrinth and melee(action):
+            for row in rows:
+                if "melee_reach_ft" in row:
+                    return row["melee_reach_ft"]
         if opportunity:
             longer = [*(row['opportunity_reach'] for row in rows if row.get('opportunity_reach')), *_traits(engine, actor, 'opportunity_reach')]
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))

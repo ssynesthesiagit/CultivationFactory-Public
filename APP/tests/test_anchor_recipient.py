@@ -16,7 +16,7 @@ def test_anchor_defends_mover_after_table_commit_reload_replay(tmp_path, monkeyp
     before = service._load_session(mid).engine.state
     position = before.actors[target].position
     engine, prompts = push(service, table, mid, target, ai=ai, monkeypatch=monkeypatch)
-    assert any(p["reaction"].startswith("Anchor the Link") for p in prompts)  # Ask-me option rows: "Anchor the Link — <option>" (164883e2f)
+    assert any(one["name"].startswith("Anchor the Link") for p in prompts for one in p["window"]["answers"])  # one answer per option
     benefits = [e for e in engine.events if e.event_type == "REACTION_RESOLVED" and e.source_definition_id == ANCHOR]
     assert benefits and all(e.target_ids == (target,) for e in benefits)
     assert all(e.payload["distance_before"] == 5 and e.payload["distance_after"] == 0 for e in benefits)
@@ -43,7 +43,7 @@ def test_ai_anchor_owner_defends_itself_without_player_prompt(tmp_path, monkeypa
     service, table, mid = fight(tmp_path, ai=ai, auto_owner=True)
     before = service._load_session(mid).engine.state
     engine, prompts = push(service, table, mid, ME, ai=ai, monkeypatch=monkeypatch)
-    assert not any(p["reaction"].startswith("Anchor the Link") for p in prompts)
+    assert not prompts
     benefits = [e for e in engine.events if e.event_type == "REACTION_RESOLVED" and e.source_definition_id == ANCHOR]
     assert benefits and all(e.target_ids == (ME,) for e in benefits)
     assert all(e.payload["distance_before"] == 5 and e.payload["distance_after"] == 0 for e in benefits)

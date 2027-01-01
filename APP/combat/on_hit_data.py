@@ -340,7 +340,10 @@ def trigger_dc(ctx: Any, source: Any) -> tuple[int, Any]:
 
 
 def aspect_check(ctx: Any, eff: dict[str, Any], *, foe=None) -> None:
+    from types import SimpleNamespace
+
     from . import typed_executor
+    from .field_pickups import sure
 
     engine, actor = ctx.engine, ctx.actor
     numbers = ctx.numbers or {}
@@ -383,7 +386,8 @@ def aspect_check(ctx: Any, eff: dict[str, Any], *, foe=None) -> None:
         from .source_expressions import numbers_of
 
         roller = replace(ctx, actor=ctx.target, typed={**ctx.typed, "numbers": numbers_of(engine, ctx.target)})
-    roll = roll_aspect(roller, str(eff.get("name") or "Check"), dc, eff.get("check"), foe=foe)
+    name = str(eff.get("name") or "Check")
+    roll = SimpleNamespace(total=dc) if sure(engine, roller.actor, ctx.target, name) else roll_aspect(roller, name, dc, eff.get("check"), foe=foe)
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:

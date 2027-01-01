@@ -250,7 +250,8 @@ def test_paid_damage_row_does_not_break_attack_declaration(tmp_path):
     def prepare(bundles):
         bundles[0]['typed_reactions'].extend([
             {'block': 'generic', 'kind': 'attacked', 'feature_id': 'test:early_guard',
-             'name': 'Early guard', 'costs': [], 'effects': []},
+             'name': 'Early guard', 'costs': [],
+             'effects': [{'type': 'temp_hp', 'flat': 1, 'applies_to': 'self'}]},
             {'block': 'generic', 'kind': 'damaged', 'feature_id': 'test:damage_answer',
              'name': 'Damage answer', 'costs': [['resource:core.qi', 1]],
              'effects': [{'type': 'temp_hp', 'flat': 1, 'applies_to': 'self'}]},

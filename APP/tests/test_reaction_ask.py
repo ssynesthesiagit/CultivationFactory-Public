@@ -1,7 +1,7 @@
 """Ask me reactions (step 16): a mode where manual reactions stop when a reaction can happen and hand priority over to the player, who then hits something to keep going if they don't use the reaction.
 
 A character whose reaction plan is Ask me, played by a person, gets asked (Use or Pass) at each reaction moment:
-combat/typed_reactions.py _consent goes through the engine's reaction decision (combat/gate4_engine.py), the
+combat/reaction_moment.py goes through the engine's reaction decision (combat/gate4_engine.py), the
 service's preview pauses with COMBAT_REACTION_DECISION_REQUIRED, and the tabletop turns that into a prompt and
 sends the same action again with the answers. Nothing is committed until every prompt is answered.
 """
@@ -9,6 +9,7 @@ sends the same action again with the answers. Nothing is committed until every p
 import json
 from pathlib import Path
 
+from combat import reaction_plan
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop import ButtonStore
 from combat.tabletop_service import TabletopService
@@ -25,10 +26,14 @@ def _install(userdata: Path, project_id: str) -> None:
     sheet_file.write_text(json.dumps(SHEET))
 
 
-def _fight(tmp_path: Path, mode: str = "ask") -> tuple[CombatService, TabletopService, str]:
+def _plan(setting: str, **each: str) -> dict:
+    return {"all": setting, "each": each}
+
+
+def _fight(tmp_path: Path, setting: str = "ask") -> tuple[CombatService, TabletopService, str]:
     for pid in (MOVER, GUARD):
         _install(tmp_path, pid)
-    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(GUARD, {"mode": mode}, {"opportunity_attack"})
+    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(GUARD, _plan(setting), [])
     service = CombatService(ROOT, tmp_path)
     modes = {FACTORY_ACTOR_PREFIX + MOVER: "MANUAL", FACTORY_ACTOR_PREFIX + GUARD: "MANUAL"}
     view = service.create_factory_match(project_ids=[MOVER], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + GUARD],
@@ -98,18 +103,18 @@ def test_a_setting_saved_during_a_fight_counts_at_once_and_after_a_reload(tmp_pa
     service, table, match_id = _fight(tmp_path, "auto")
     guard_id = FACTORY_ACTOR_PREFIX + GUARD
     leave, _where = _about_to_leave(service, table, match_id)
-    table.save_reactions(GUARD, {"mode": "ask"})
+    table.save_reactions(GUARD, _plan("ask"))
     assert _send(service, table, match_id, leave)["reaction"]["context"]["reactor_id"] == guard_id
 
     service = CombatService(ROOT, tmp_path)
     table = TabletopService(service, tmp_path)
     assert table.state(match_id)["pending_action"]["reaction"]["reaction"] == "Opportunity Attack"
-    table.save_reactions(GUARD, {"mode": "custom", "order": [], "off": ["opportunity_attack"]})
+    table.save_reactions(GUARD, _plan("ask", opportunity_attack="off"))
     assert not table.state(match_id).get("pending_action")  # the open question is withdrawn
     marks = {row["feature_id"]: row for row in service._load_session(match_id).engine.typed_reaction_rows[guard_id]}
     assert marks["opportunity_attack"]["held_back"] and "ask" not in marks["opportunity_attack"]
 
-    table.save_reactions(GUARD, {"mode": "auto"})
+    table.save_reactions(GUARD, _plan("auto"))
     assert _send(service, table, match_id, leave)["status"] == "COMMITTED"
     assert _opportunity_attacks(service, match_id) == 1
 
@@ -121,7 +126,7 @@ def test_an_ai_turn_waits_for_the_players_answer_and_a_pass_uses_nothing(tmp_pat
 
     for pid in (MOVER, GUARD):
         _install(tmp_path, pid)
-    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(GUARD, {"mode": "ask"}, {"opportunity_attack"})
+    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(GUARD, _plan("ask"), [])
     service = CombatService(ROOT, tmp_path)
     mover_id, guard_id = FACTORY_ACTOR_PREFIX + MOVER, FACTORY_ACTOR_PREFIX + GUARD
     match_id = service.create_factory_match(project_ids=[MOVER], opponent_actor_ids=[guard_id], match_seed="ASK-ME-AI",
@@ -181,3 +186,18 @@ def test_an_ai_turn_waits_for_the_players_answer_and_a_pass_uses_nothing(tmp_pat
     assert asked is not None, "the AI never walked away from the guard"
     events = service._load_session(match_id).engine.events
     assert not any(e.source_definition_id.endswith(".opportunity_attack") and e.event_type == "ATTACK_ROLLED" for e in events)
+
+
+def test_a_pass_until_the_next_turn_is_not_asked_again_before_it(tmp_path):
+    service, table, match_id = _fight(tmp_path)
+    guard_id = FACTORY_ACTOR_PREFIX + GUARD
+    leave, _where = _about_to_leave(service, table, match_id)
+    asked = _send(service, table, match_id, leave)["reaction"]
+    quiet = {"turn": asked["window"]["turn"], "abilities": [one["feature_id"] for one in asked["window"]["answers"]]}
+    assert _send(service, table, match_id, leave, [{**asked["context"], "selection": "DECLINE", "quiet": quiet}])["status"] == "COMMITTED"
+    service = CombatService(ROOT, tmp_path)  # kept with the fight
+    engine = service._load_session(match_id).engine
+    guard = engine.state.actors[guard_id]
+    assert reaction_plan.quiet(engine, guard) == ["opportunity_attack"]
+    guard.turns_started += 1
+    assert not reaction_plan.quiet(engine, guard)

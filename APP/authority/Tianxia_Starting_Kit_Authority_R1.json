@@ -2397,6 +2397,66 @@
         "coin_cc": 1550
       },
       "fallback_option": "option_a"
+    },
+    "tianxia.path.gu": {
+      "model": "5.5e Cleric/Druid",
+      "option_a": {
+        "entries": [
+          {
+            "kind": "choice",
+            "options": [
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.gun",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.lian",
+                "quantity": 1
+              }
+            ],
+            "fallback_index": 0
+          },
+          {
+            "kind": "choice",
+            "options": [
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.focus.spirit_tablet_amulet",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.focus.spirit_tablet_emblem",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.focus.spirit_tablet_reliquary",
+                "quantity": 1
+              }
+            ],
+            "fallback_index": 0
+          },
+          {
+            "kind": "item",
+            "item_id": "tianxia.mortal.tool.herbalism_kit",
+            "quantity": 1
+          },
+          {
+            "kind": "item",
+            "item_id": "tianxia.mortal.gear.priest_s_pack",
+            "quantity": 1
+          }
+        ],
+        "coin_cc": 90
+      },
+      "option_b": {
+        "entries": [],
+        "coin_cc": 500
+      },
+      "fallback_option": "option_a"
     }
   }
 }

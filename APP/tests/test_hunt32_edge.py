@@ -29,7 +29,7 @@ def match(tmp_path, mids, *, cl=20, primary="Qi", mode="MANUAL", allies=False, a
         foe_doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = hp
         ids.append(actor_id)
         docs.append(foe_doc)
-    bundles = [compile_character(d, actor_id=a, reaction_plan={"ask": True}) for a, d in zip(ids, docs)]
+    bundles = [compile_character(d, actor_id=a, reaction_plan={"all": "ask"}) for a, d in zip(ids, docs)]
     # Optional synthetic fixture packets are sealed before match creation; their
     # effects still pass through real table commits, journal replay and reload.
     from combat.gate2_runtime_models import ActionDefinition, EconomyKind

@@ -27,7 +27,7 @@ def fixture(tmp_path, mids, *, seed, foe_score, configure):
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"ask": True}))
+        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"all": "ask"}))
     configure(bundles)
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

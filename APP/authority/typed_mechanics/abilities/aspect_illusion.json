@@ -2362,40 +2362,22 @@
     "by": "self",
     "mark": "False Premise",
     "cause": "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+    "optional": true,
+    "name": "Premise Chain",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Premise Chain: spend 1 CP",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 1
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 1
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "mark",
-        "mark": "False Premise",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
-        }
-       }
-      ]
+      "type": "mark",
+      "mark": "False Premise",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
      }
     ]
    }

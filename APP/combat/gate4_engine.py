@@ -709,7 +709,7 @@ def end_ability(engine: Any, holder: Any, source: str, why: str) -> None:
         engine._end_concentration(holder, why.upper().replace(" ", "_"))
     for other in sorted(engine.state.actors.values(), key=lambda row: row.entity_id):
         for iid, row in list(other.conditions.items()):
-            if row.source_definition_id == source and row.source_actor_id == holder.entity_id:
+            if iid in other.conditions and row.source_definition_id == source and row.source_actor_id == holder.entity_id:
                 del other.conditions[iid]
                 engine._append_event("CONDITION_REMOVED", source, actor_id=holder.entity_id, target_ids=(other.entity_id,),
                                      payload={"condition_id": row.condition_id, "instance_id": iid, "reason": why.upper().replace(" ", "_")})

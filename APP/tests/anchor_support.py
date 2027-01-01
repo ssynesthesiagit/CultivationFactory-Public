@@ -25,7 +25,7 @@ def fight(tmp_path, *, ally=False, feet=5, ai=False, auto_owner=False, legacy_ra
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
     ButtonStore(tmp_path / "tabletop_buttons").save_reactions(
-        PROJECTS[0], {"mode": "auto" if auto_owner else "ask"}, {ANCHOR})
+        PROJECTS[0], {"all": "auto" if auto_owner else "ask", "each": {}}, [])
     service = CombatService(ROOT, tmp_path)
     service.tabletop_maps.save({"display_name": "Anchor regression yard", "width_squares": 20,
         "height_squares": 10, "walls": [],
@@ -43,7 +43,7 @@ def fight(tmp_path, *, ally=False, feet=5, ai=False, auto_owner=False, legacy_ra
         for project in PROJECTS:
             bundle = compile_character(service._factory_owner_sheet(project),
                 actor_id=FACTORY_ACTOR_PREFIX + project,
-                reaction_plan=ButtonStore(tmp_path / "tabletop_buttons").get(project).get("reactions"))
+                reaction_plan=ButtonStore(tmp_path / "tabletop_buttons").get(project)["reactions"])
             for row in bundle["typed_reactions"]:
                 if row["feature_id"] == ANCHOR:
                     row["range_ft"] = None
@@ -107,8 +107,8 @@ def push(service, table, mid, target, *, ai=False, monkeypatch=None):
         assert service._load_session(mid).engine.state.model_dump(mode="json") == before
         prompt = result["reaction"]
         prompts.append(prompt)
-        # An Ask-me player answers one printed option row ("Anchor the Link — <option>", 164883e2f): these tests mean
-        # the forced-movement reduction (pushed 5 feet, ends 0 feet away), and pass on every other row.
-        anchor = prompt["reaction"] in ("Anchor the Link", "Anchor the Link — Reduce forced movement by 15 feet")
-        answers.append({**prompt["context"], "selection": "USE" if anchor else "DECLINE"})
+        # The printed options are answers of one question: these tests mean the forced-movement reduction
+        # (pushed 5 feet, ends 0 feet away), and pass on everything else.
+        reduce = [one["usual"] for one in (prompt.get("window") or {}).get("answers", ()) if one["name"].endswith("Reduce forced movement by 15 feet")]
+        answers.append({**prompt["context"], **({"selection": "USE", "option_ids": reduce} if reduce else {"selection": "DECLINE"})})
     raise AssertionError("too many prompts")

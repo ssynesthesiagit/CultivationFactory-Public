@@ -84,6 +84,9 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     """No enemy can see it -- or, with Hide in Darkness, it stands in its own Darkness ("even while clearly visible") --
     and it is not hidden already. An ability may lower the bar with ``inside``: "obscured" (any lightly obscured or dim
     square), "covered" (that, or cover from every enemy that sees it), "anywhere"."""
+    from .typed_executor import condition_rules
+    if any(rule.get("no_hide") for rule in condition_rules(actor)):
+        return False
     if not actor.active or hidden(actor) is not None or hiding_denied(actor, ("visual_concealment", "sound_reliance")) or watched(engine, actor):
         return False
     if inside == "cover_or_ally":

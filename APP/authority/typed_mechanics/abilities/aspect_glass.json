@@ -338,6 +338,7 @@
    }
   ],
   "free": true,
+  "optional": true,
   "tags": [
    "Refraction Response"
   ]

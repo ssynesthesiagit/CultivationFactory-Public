@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any, Iterable
+from .reaction_spent import words as reaction_spent
 from .history_text import reaction_words, duration_clause, expiry_text, history_name, modifier_text, passive_text
 from .condition_names import condition_label, printed_name
 from .display_text import display_text
@@ -721,6 +722,8 @@ def format_history_feed(
                 payment = payments.get((actor_id, source_id), {})
                 resource_id = payload.get("resource_id") or payment.get("resource_id")
                 summary = summary[:-1] + f"; spent {spend} {_name(resource_id, definition_names) if resource_id else 'resource points (pool not recorded)'}."
+        elif event_type == "REACTION_SPENT":
+            summary = reaction_spent(actor, source, targets, payload)
         elif event_type == "REACTION_DECLINED":
             summary = (f"{actor} could not make an opportunity attack: {payload['reason']}." if payload.get("reason")
                        else f"{actor} declined {source}.")

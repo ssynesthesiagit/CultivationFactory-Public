@@ -80,6 +80,12 @@ def _gather_sources() -> list[dict]:
             rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": section.text, "aspect_id": None, "bible": True,
                          "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
                                     "file_sha256": section.file_sha256, "text_sha256": hashlib.sha256(section.text.encode("utf-8")).hexdigest()}})
+    for row in treasures["arrays"]:
+        text = row["text"].split("\n\n", 1)[0]
+        rows.append({"id": row["treasure_id"], "name": row["name"], "kind": TREASURE_KIND,
+                     "text": text, "aspect_id": None, "bible": True,
+                     "source": {"path": treasures["sources"]["arrays"]["path"], "line": row["source"]["line_start"],
+                                "end_line": row["source"]["line_end"], "text_sha256": hashlib.sha256(text.encode()).hexdigest()}})
     # Weapon enchantments, armour enhancements and item materials: each is a record bound to the item that carries it.
     for authority, columns in (("Weapon", (("enchantments", "enchantment_id"), ("materials", "material_id"))),
                                ("Armor", (("enhancements", "enhancement_id"), ("materials", "material_id")))):

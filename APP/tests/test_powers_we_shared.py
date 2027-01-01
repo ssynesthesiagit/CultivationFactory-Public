@@ -1,7 +1,7 @@
 """Shared parts that many powers print: one table per rule."""
 import pytest
 
-from combat import effect_cover, senses, typed_executor, typed_reactions, zones
+from combat import effect_cover, reaction_moment, reaction_plan, senses, typed_executor, typed_reactions, zones
 from combat.effect_eligibility import denied_types
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.source_expressions import cultivation_check_detail
@@ -263,10 +263,11 @@ def test_one_printed_option_is_asked_once(monkeypatch):
     """Candle Against the Dark spells its one option out in several entries; a player who passes is not asked again."""
     f = Fight([SPIRIT + "candlemaker.feature.candle_against_the_dark"], cl=10, primary="Resonance", resonance=9)
     f.e.typed_ask_reactors = {ME}
+    reaction_plan.apply(f.e, {ME: {"all": "ask"}}, {})
     asked = []
-    monkeypatch.setattr(typed_reactions, "_consent", lambda engine, row, actor, moment, **more: asked.append(moment))
+    monkeypatch.setattr(reaction_moment, "_ask", lambda moment, reactor, answers, **rest: asked.append((moment.checkpoint, len(answers))) or {})
     f.i_force_save(ME, "WIS", condition="frightened")
-    assert asked == ["D20_REROLL_SAVE"]
+    assert asked == [("D20_REROLL_SAVE", 1)]
 
 
 def test_mark_spent_by_a_later_event_is_no_price_now():

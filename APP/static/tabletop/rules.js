@@ -147,7 +147,7 @@ export function actionHoverText(row, {rules = rulesTextFor(null, row), extra = [
 }
 
 export function reactionHelp() {
-  return "Reactions happen when their trigger occurs, including on another creature's turn. With Ask me, choose Use or Pass when prompted; with automatic reactions, the table decides for you. AI-controlled creatures decide automatically.";
+  return "Reactions happen when their trigger occurs, including on another creature's turn. A reaction set to Ask stops the fight for your choice; one set to Auto is decided for you; one set to Off is never used. Creatures the computer plays decide by themselves.";
 }
 
 // Reviewed record cards use the server's one projection, including variants.

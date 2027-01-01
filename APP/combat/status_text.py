@@ -315,13 +315,14 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
         from .defense_conversion import ignored_resistance_text
         from .turn_uses import tracker_status_description
         from .summons import describe_summon_duration
+        from .living_sources import temper_description
         args = (engine, holder, row, data)
         supplied = [item for item in (
             layout_status_description(*args), lockout_status(*args), held_at_distance_text(*args),
             deadline_description(*args), escape_dc_description(*args), escape_status(*args),
             exhaustion_description(*args), healing_status(*args), suppressed_text(*args),
             ignored_resistance_text(*args), tracker_status_description(*args), setting_status_description(*args),
-            describe_summon_duration(*args)) if item is not None]
+            describe_summon_duration(*args), temper_description(*args)) if item is not None]
     from .resource_labels import CP_TOKEN, paying_pool, expand_cp
     # One source owns a status: explicit replacement, otherwise first provider.
     description = next((item for item in supplied if item.get("rules")), supplied[0] if supplied else {})
@@ -461,11 +462,15 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
     """Enrich copies of projected rows, matching repeated instances in order."""
     from .life_state import is_deceased
 
-    table = condition_table()
+    from .reaction_spent import signs
+
+    table, reactions = condition_table(), signs(engine)
     for actor_row in presentation.get("actors") or []:
         actor = engine.state.actors.get(actor_row.get("entity_id"))
         if actor is None:
             continue
+        if actor.entity_id in reactions:
+            actor_row["reaction"] = reactions[actor.entity_id]
         from .dao_image import public
         if image := public(engine, actor):
             actor_row["dao_image"] = image

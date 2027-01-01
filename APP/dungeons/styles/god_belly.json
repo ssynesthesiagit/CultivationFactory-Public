@@ -1,0 +1,337 @@
+{
+ "name": "The Fleet of Dinner Bowls",
+ "about": "Boatmen ferry rice in great glazed bowls across a steaming acid lake. The tide has eaten the makers' marks off the hulls and every creditor claims the one bowl still full.",
+ "color": "#b9b252",
+ "look": "sour yellow steam over green glaze and black reeds",
+ "land": "ocean",
+ "habitat": "water",
+ "shape": "hall",
+ "places": [
+  "river_ferry",
+  "canal_market",
+  "lake_cave",
+  "stilt_houses",
+  "bath_house"
+ ],
+ "layouts": [
+  "islands",
+  "sunken",
+  "ring",
+  "spiral"
+ ],
+ "hazards": [
+  "ash",
+  "obsidian"
+ ],
+ "denizens": [
+  "bowl_crews",
+  "sunken_crew",
+  "smugglers",
+  "pirates",
+  "treasure_eaters"
+ ],
+ "aspects": [
+  "Water",
+  "Life",
+  "Glass"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate"
+ ],
+ "plots": [
+  "flooding",
+  "theft",
+  "plague_ward",
+  "race_with_rivals",
+  "two_masters",
+  "escape_only"
+ ],
+ "rooms": [
+  "Spoon Harbour",
+  "Mended Quay",
+  "Rice Raft",
+  "Scalding Pool",
+  "Tapping Pier",
+  "Potters' Bank",
+  "Sour Shoal",
+  "Ladle House",
+  "Steam Tables",
+  "The Wreck of Breakfast"
+ ],
+ "details": [
+  "A bowl the width of a house drifts by. A sailor walks round the rim to keep it level.",
+  "A boatman taps his hull and listens with his front teeth.",
+  "Vapour beads on a straw cape. The fringe falls off.",
+  "A woman ladles a wake out of her doorway.",
+  "The ferry fare goes up a grain while a customer counts.",
+  "A crab walks under a china lid with its legs sticking out.",
+  "A child blows on the lake to cool it.",
+  "The high water mark runs through a row of stone noses.",
+  "A boatman dips his oar twice. The third stroke misses the water.",
+  "A cartwheel of bubbles turns just below the yellow skin of the lake.",
+  "A hungry deckhand sucks the starch out of a clean shirt.",
+  "The rain leaves round holes in the lotus leaves.",
+  "One boat has a pair of chopsticks for masts.",
+  "A man wrings a shirt dry. A collar and two cuffs come away in his hands."
+ ],
+ "finds": [
+  "a blue test cup with a ringing lip",
+  "a ladle carved from a canoe rib",
+  "a string of porcelain ferry coins",
+  "a palmful of rice in a dry leaf",
+  "a porcelain bailer with a boy's face",
+  "a stoppered flask of lime water",
+  "a green shard with a tax stamp",
+  "a fish skin chart of the hungry shoals",
+  "a glazed plug for a hole the size of a copper",
+  "a tortoise shell spoon",
+  "a glazed glove for bailing",
+  "a paper claim on half a bowl"
+ ],
+ "lords": [
+  {
+   "name": "The Man Who Eats Last",
+   "sign": "A small clean bowl waits at the end of every queue.",
+   "aim": "feed the crews before the grain goes to auction"
+  },
+  {
+   "name": "The Belly Diver",
+   "sign": "A line of bubbles follows a clay helmet with two glass eyes.",
+   "aim": "bring up the maker's seal from the wreck"
+  },
+  {
+   "name": "Auntie Crack",
+   "sign": "A dab of soot marks every hull that rings false.",
+   "aim": "break the bad boats before the hungry crowd boards"
+  },
+  {
+   "name": "The Starch Prince",
+   "sign": "Glossy sheets of dried rice water hang like sails.",
+   "aim": "tow the full bowl to his own bank on the rising tide"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A crust of rice hides a vent. Sour steam lifts the whole mat underfoot.",
+   "skills": [
+    "Nature",
+    "Perception"
+   ],
+   "answer": "A pole breaks the crust at the edge and the jet bends out over the water."
+  },
+  "barrier": {
+   "text": "A stranded bowl blocks the channel, its foot stuck fast in hot mud.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Air blown down a reed breaks the suction and the bowl spins away."
+  },
+  "lock": {
+   "text": "A pilot's coffer has three nested rims marked with spoons and bowls.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The rims align and a dry drawer slips out.",
+   "clue": "A pilot's thumbnail sketch labels the coffer from outside in. Bowl, spoon, spoon."
+  },
+  "puzzle": {
+   "text": "Acid eats bare clay and spares glaze. An empty bowl gets its foot and belly wet. With rice aboard the spray wets the rim too. Which glaze will keep the clay whole on a full crossing?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "Every surface the tide reaches stays smooth and hard.",
+   "options": [
+    "Foot, belly and rim",
+    "Belly and rim only",
+    "Foot and belly only"
+   ]
+  },
+  "trial": {
+   "text": "A boatwright needs one volunteer to feel for a hairline crack inside a rocking hull before the acid gets through.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "A damp thread shows under a fingertip. A wad of rice paste stops the seep."
+  },
+  "bargain": {
+   "text": "A cook will take any find for a berth under a huge upturned tureen.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The cook props the rim on two bricks and lets the steam out."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Green Cabin Pot",
+   "look": "A pot big enough to sleep in rides a raft of black reeds.",
+   "close": "A line of white glaze round the lid shows how low it rode last harvest."
+  },
+  {
+   "kind": "container",
+   "name": "Boiled Wood Trunk",
+   "look": "A chest of pale planks curls up at both ends in the sour steam.",
+   "close": "Each copper nail wears a little china hat and the one bare head is nearly gone."
+  },
+  {
+   "kind": "container",
+   "name": "Ferryman's Tea Caddy",
+   "look": "A squat tin hangs from a fish pole over a row of outstretched hands carved in the pier.",
+   "close": "The hand with the longest reach has a real silver ring for bait."
+  },
+  {
+   "kind": "remains",
+   "name": "Widow of the Quay",
+   "look": "A dead woman stands upright in the mud with both hands round a mooring post.",
+   "close": "The tide has spared a broad strip of her apron where a boat once lay snug."
+  },
+  {
+   "kind": "remains",
+   "name": "Dinner Wader",
+   "look": "A long pair of stilts lies crossed over the bones of a boatman.",
+   "close": "The lower ends have been whittled into paddles with a cook's short knife."
+  },
+  {
+   "kind": "records",
+   "name": "Glaze Bill",
+   "look": "A potter's bill in blue runs round the belly of a beached bowl.",
+   "close": "The potter charges twice for the flowers that hide his thumbprints.",
+   "reads": "For the work of my hands I ask rice, and for what I saw I ask passage."
+  },
+  {
+   "kind": "records",
+   "name": "Pier Master's Slates",
+   "look": "Wet slates lean like roof tiles against a stack of broken oars.",
+   "close": "The clerk has left his thumb on every slate in a little island of dry chalk.",
+   "reads": "To the relief watch, mind this before you take my seat."
+  },
+  {
+   "kind": "plant",
+   "name": "Lime Fans",
+   "look": "White fans grow in tiers where the steam meets a seam of chalk.",
+   "close": "Each fan has a yellow edge that eats a notch in the next."
+  },
+  {
+   "kind": "plant",
+   "name": "Floating Millet",
+   "look": "Little red grain heads ride the swell on cork roots thick as wrists.",
+   "close": "Under the roots a fish with a beak follows the shadow of your hand."
+  },
+  {
+   "kind": "person",
+   "name": "Hired Ballast",
+   "look": "A fat fellow with a carrying yoke weighs himself against sacks of wet sand.",
+   "close": "A chain of farewell cakes hangs high and dry round his neck.",
+   "says": "Pay for the crossing and I lean whichever way your auntie wants.",
+   "wants": "a cake of dry rice"
+  },
+  {
+   "kind": "person",
+   "name": "Rim Singer",
+   "look": "A girl runs a damp finger round the lip of a little green cup.",
+   "close": "Her front teeth bear thin green caps that hum along.",
+   "says": "My brother can tell our boat by ear clear across the soup.",
+   "wants": "a cup with a low note"
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Skimmer",
+   "look": "A gold skimmer rides a raft of foam between two hulls grinding edge to edge.",
+   "close": "A curl of gold peels off the handle at each scrape."
+  },
+  {
+   "kind": "perilous",
+   "name": "Tea Merchant's Scale",
+   "look": "A fine ivory balance hangs by its beam over a jet of sour spray.",
+   "close": "One pan still dips under the weight of a single swollen grain."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain Hood",
+   "look": "Sweet rain runs off a glazed hood into a ladle on the lee side.",
+   "close": "A sudden change of wind freckles the ladle with yellow drops."
+  },
+  {
+   "kind": "altar",
+   "name": "First Spoon Shrine",
+   "look": "A giant spoon rests bowl up on a bed of blackened chopsticks.",
+   "close": "A grain of rice in gold leaf sticks just beyond the reach of a kneeling man's lips."
+  },
+  {
+   "kind": "machine",
+   "name": "Harbour Tongs",
+   "look": "Two long arms of fired clay reach into the lake from a great wicker grip.",
+   "close": "Splints from a dozen oars bind the jaw that takes the weight of a hull."
+  },
+  {
+   "kind": "statue",
+   "name": "Grandfather Kiln",
+   "look": "A clay elder blows through a mouth of red jasper at a fleet of little bowls.",
+   "close": "The nearest boat has tipped and its tiny crew cling to his beard."
+  },
+  {
+   "kind": "vantage",
+   "name": "Lid on Props",
+   "look": "A great tilted lid cuts a cool green slice out of the steam.",
+   "close": "The ferrymen lie flat here and sight along the spouts of wrecked teapots."
+  },
+  {
+   "kind": "nest",
+   "name": "Steam Otter",
+   "look": "A sleek yellow otter coils round a lump of reeds in a broken tureen.",
+   "close": "The white crust on its whiskers hisses each time it dives for a scrap."
+  },
+  {
+   "kind": "game",
+   "name": "Grain Regatta",
+   "look": "A trough of hot water holds little rice boats each flying a slip of pawn paper.",
+   "close": "The man at the far end eats the losers with a dash of vinegar."
+  },
+  {
+   "kind": "vault",
+   "name": "Guild Rice Measure",
+   "look": "A square bin of green porcelain stands on pillars above the highest scald mark.",
+   "close": "The recess in its lid bears the ridges of a potter's thumb the size of a ladle.",
+   "key": "Master's Thumb in Clay"
+  },
+  {
+   "kind": "cache",
+   "name": "False Mooring",
+   "look": "A dry leaf parcel hangs under a coil of rope laid out to catch a boat.",
+   "close": "The rope ends a handspan short of the water even at high tide."
+  },
+  {
+   "kind": "trace",
+   "name": "Walking Soup",
+   "look": "Little puddles of starchy broth run in a double file across the hot boards.",
+   "close": "At the turn a pair of chopsticks has tried to catch a noodle before it gets away."
+  },
+  {
+   "kind": "echo",
+   "name": "Seat of the Helmsman",
+   "look": "A deep dent in a broad green rim fills with steam and clears with each roll.",
+   "close": "For one sick turn you feel the weight of every mouth on the far bank."
+  },
+  {
+   "kind": "bell",
+   "name": "Supper Gong",
+   "look": "A cracked platter hangs by its foot beside a long porcelain pestle.",
+   "close": "A strip of old sail protects the striker's face from flying chips.",
+   "call": "A high china note breaks into the clatter of hungry bowls."
+  }
+ ],
+ "stairs": [
+  "A wet stair winds down the outside of a bowl that rings with every step.",
+  "Black reed rails slope into yellow steam where oars knock against the underside of the pier.",
+  "Sour drops hiss down a run of green tiles and daylight ends at the first bend."
+ ]
+}

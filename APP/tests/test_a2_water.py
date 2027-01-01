@@ -64,7 +64,7 @@ def prepare(bundles, *, save=100, attack=100):
 def tidal_bundle():
     document=sheet([WAVE]);document['aspects_and_talents']['cultivation_insight_record_ids']=[TIDAL]
     document['ability_scores_and_statistics']['primary_resource']['maximum']=100
-    return compile_character(document,actor_id=OWNER,reaction_plan={'ask':True})
+    return compile_character(document,actor_id=OWNER,reaction_plan={"all": "ask"})
 
 
 
@@ -124,7 +124,7 @@ def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6),
         'walls':walls,
         'starts':{'team1':[list(owner_start),list(ally_start)],'team2':[list(foe_start)]}})
     bundles=[compile_character(documents[aid],actor_id=aid,
-        reaction_plan={'ask':aid==FOE and foe_reacts}) for aid in ids]
+        reaction_plan={"all": "ask" if aid==FOE and foe_reacts else "auto"}) for aid in ids]
     if large_foe:
         from tests.cw2_service_support import add_action, seal
         foe=next(b for b in bundles if b['actor_id']==FOE)

@@ -563,8 +563,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
 
     # Catalogue previews carry the reader's numbers but no compiled source.
     if "source" not in typed and (numbers := typed.get("numbers")) and "cl" in numbers and "pb" in numbers:
-        from .wheel_moves import fill_form, form_values
-        effect = fill_form(effect, form_values(numbers["cl"], numbers["pb"]))
+        from .wheel_moves import fill_form, read_values
+        effect = fill_form(effect, read_values(numbers["cl"], numbers["pb"]))
     kind = str(effect.get("type") or "")
     when = _when(effect, who=who)
 
@@ -592,7 +592,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     if kind == "lasts":
         return _join(_outcomes(effect.get("effects"), typed, who=who))
     if kind == "choose_system":
-        return f"you choose one system of cultivation {who} uses, and " + _join(_outcomes(effect.get("effects"), typed, who=who))
+        children = _outcomes(effect.get("effects"), typed, who=who)
+        return f"you choose one system of cultivation {who} uses" + (", and " + _join(children) if children else "")
     if kind == "mark":
         name = _words(effect.get("mark"))
         if not name:
@@ -606,7 +607,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         reading = plain(TabletopService.MARK_READINGS.get(key, "")).split(". ", 1)[0].rstrip(".")
         reading = re.sub(r"\s*\([^)]*\)", "", reading)
         sentence = f"{who} gains your {name if name.lower().endswith('mark') else name + ' mark'}{_tail(when)}"
-        return sentence + (f" ({reading})" if reading else "")
+        return sentence + (f" ({reading})" if reading and not typed.get("brief") else "")
     if typed.get("forged_from") and ("held_" in str(effect.get("formula")) or kind == "resistance" and "$triggering_type" in (effect.get("damage_types") or [])):
         return ""  # nothing was stored for it, or set it off
     if kind in ("damage", "extra_damage"):
@@ -842,10 +843,14 @@ def _tail(when: str) -> str:
     return f" {when}" if when else ""
 
 
+def _an(word: str) -> str:
+    return f"{'an' if word[:1] in tuple('AEIOUaeiou') else 'a'} {word}"
+
+
 def _save_outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str) -> str:
     """Render a compiled save and both branches, recursively, wherever it is carried."""
     ability = _ability(effect.get("ability"))
-    sentence = f"{who} makes a {ability + ' ' if ability else ''}saving throw against your Cultivation Save DC"
+    sentence = f"{who} makes {_an(ability + ' ' if ability else '')}saving throw against your Cultivation Save DC"
     for key, result in (("on_fail", "failure"), ("on_success", "success")):
         outcomes = _outcomes(effect.get(key), typed, who="it" if who.startswith(("Each ", "One ", "The foe")) else who)
         if outcomes:

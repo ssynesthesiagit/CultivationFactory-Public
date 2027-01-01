@@ -357,6 +357,12 @@ def consume_unarmed_damage(ctx, target, hit, attack_effect):
                                       "damage_types": [data["damage_type"]], "evidence": data.get("label", "")}])
 
 
+def long_way(engine, caster, target):
+    from .formation_laws import crossed
+
+    return "ADVANTAGE" if caster is not None and crossed(engine, caster, target) else None
+
+
 def native_passive_save_mode(engine, actor, ability, dc, source_id, roll_context):
     """Retained hazard scopes also apply to native/repeat saves.
 
@@ -366,4 +372,5 @@ def native_passive_save_mode(engine, actor, ability, dc, source_id, roll_context
     from .event_filters import _in_state
     return "ADVANTAGE" if any(named.intersection(row.get("against") or ())
                                and (not row.get("actor") or _in_state(engine, actor, engine.state.actors.get(source_id), row["actor"]))
-                               for row in _rows(engine, actor, "save_advantage")) else None
+                               for row in _rows(engine, actor, "save_advantage")) else long_way(
+        engine, engine.state.actors.get((roll_context or {}).get("source_actor_id")), actor) if engine.state.zones else None

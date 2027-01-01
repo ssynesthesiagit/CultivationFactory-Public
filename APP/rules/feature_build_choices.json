@@ -232,6 +232,51 @@
             "killing_line"
           ]
         }
+      },
+      {
+        "id": "crooked_floor",
+        "name": "Crooked Floor",
+        "grants": {
+          "formation_patterns": [
+            "crooked_floor"
+          ]
+        }
+      },
+      {
+        "id": "paper_wall",
+        "name": "Paper Wall",
+        "grants": {
+          "formation_patterns": [
+            "paper_wall"
+          ]
+        }
+      },
+      {
+        "id": "counting_frame",
+        "name": "Counting Frame",
+        "grants": {
+          "formation_patterns": [
+            "counting_frame"
+          ]
+        }
+      },
+      {
+        "id": "drum_under_the_floor",
+        "name": "Drum Under the Floor",
+        "grants": {
+          "formation_patterns": [
+            "drum_under_the_floor"
+          ]
+        }
+      },
+      {
+        "id": "double_in_the_pond",
+        "name": "Double in the Pond",
+        "grants": {
+          "formation_patterns": [
+            "double_in_the_pond"
+          ]
+        }
       }
     ]
   },
@@ -5793,5 +5838,33 @@
     "wheel": "center",
     "options_of": "tianxia.path.chakra.feature.primary_wheel",
     "wheel_cl": 23
+  },
+  "tianxia.path.gu.feature.crowned_heart": {
+    "source_id": "tianxia.path.gu.feature.crowned_heart",
+    "name": "Heart Crown",
+    "pool": "tianxia.path.gu.feature.crowned_heart",
+    "options": [
+      {
+        "id": "hunger",
+        "name": "Crown of Hunger",
+        "grants": {}
+      },
+      {
+        "id": "shells",
+        "name": "Crown of Shells",
+        "grants": {}
+      },
+      {
+        "id": "voices",
+        "name": "Crown of Voices",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.path.gu.feature.two_hearts": {
+    "source_id": "tianxia.path.gu.feature.two_hearts",
+    "name": "Heart Crown",
+    "pool": "tianxia.path.gu.feature.crowned_heart",
+    "options_of": "tianxia.path.gu.feature.crowned_heart"
   }
 }

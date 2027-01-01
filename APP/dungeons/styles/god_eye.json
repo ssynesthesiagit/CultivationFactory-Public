@@ -1,0 +1,337 @@
+{
+ "name": "The Salt of Honest Faces",
+ "about": "Under a white sky portrait sellers paint the faces of invisible customers in the instant the Eye opens. Today the salt glare took the painters' sight halfway through a wanted man's face.",
+ "color": "#87bdc5",
+ "look": "white glare reflected in blue brine and silver leaf",
+ "land": "ocean",
+ "habitat": "sand",
+ "shape": "hall",
+ "places": [
+  "salt_waste",
+  "market_street",
+  "oasis",
+  "crystal_desert",
+  "auction_house"
+ ],
+ "layouts": [
+  "ring",
+  "spokes",
+  "spiral",
+  "great_hall"
+ ],
+ "hazards": [
+  "deep_sand",
+  "obsidian"
+ ],
+ "denizens": [
+  "bowl_crews",
+  "shadow_troupe",
+  "smugglers",
+  "duelists",
+  "rival_party"
+ ],
+ "aspects": [
+  "Radiance",
+  "Illusion",
+  "the Hidden Eye"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "sacred",
+  "desolate"
+ ],
+ "plots": [
+  "the_hunt",
+  "theft",
+  "the_heist_auction",
+  "race_with_rivals",
+  "betrayal",
+  "escape_only"
+ ],
+ "rooms": [
+  "Likeness Row",
+  "Lash Jetty",
+  "Salt Easels",
+  "Brow Exchange",
+  "Borrowed Shade",
+  "Squint Well",
+  "Mirror Flats",
+  "Soot Grinders",
+  "Chin Stall",
+  "White Parade"
+ ],
+ "details": [
+  "A wet brush has stopped at the middle of a smile.",
+  "Heat curls a row of paper ears.",
+  "Two bare heels print themselves in the salt. A ring hangs in the air at the height of a toe.",
+  "A painter sorts his ink by smell.",
+  "A portrait has a real moustache glued to it.",
+  "Salt stiffens a veil into the shape of the face that wore it.",
+  "An empty stool creaks under a shifting weight.",
+  "A girl sells shade by the width of her fan.",
+  "Every duck on the brine has its head under a wing.",
+  "A hawker guarantees the nose for three generations.",
+  "A painter cracks an egg for the white. It fries on the inkstone.",
+  "A hat with a black lining feels its way along the wall on two brown hands.",
+  "The white crust breaks in a line of running footprints.",
+  "A dozen faces on a drying line share one startled eye."
+ ],
+ "finds": [
+  "a strip of smoked mica",
+  "a brush of three hairs for painting lashes",
+  "a paper nose with a price inside each nostril",
+  "a cake of pine soot ink",
+  "a pot of crushed pearl paint",
+  "a veil weighted with shell beads",
+  "a sunshade that clips to an ear",
+  "a brine mirror in a lidded box",
+  "a fan painted with closed eyes",
+  "a wax impression of a dimple",
+  "a twist of violet salt",
+  "a warrant with a blank where the mouth should be"
+ ],
+ "lords": [
+  {
+   "name": "The Nose Dealer",
+   "sign": "A catalogue of noses has one neat hole in every page.",
+   "aim": "buy the missing profile before the guards do"
+  },
+  {
+   "name": "She Who Sits for Nobody",
+   "sign": "A woman's face is scratched out on every bill except the little ear that matches her boy's.",
+   "aim": "save her son the price of a bounty by spoiling her own likeness"
+  },
+  {
+   "name": "The Salt Constable",
+   "sign": "Fresh rope circles pairs of footprints in the crust.",
+   "aim": "put a price on every face left blank"
+  },
+  {
+   "name": "Master White Ink",
+   "sign": "A dab of milk shows up on the paper only in shade.",
+   "aim": "pass off the same pale cheek on a hundred commissions"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A bank of polished trays is tipping toward the walk. Their beams meet on a smoking strip of felt.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A rush mat drops over the trays and the bright strip goes dark."
+  },
+  "barrier": {
+   "text": "A curtain of salt has grown through the slats of the blind, sealing the arch.",
+   "skills": [
+    "Athletics",
+    "Nature"
+   ],
+   "answer": "Warm rinse water loosens the crust. The slats fold up with a crunch."
+  },
+  "lock": {
+   "text": "A portrait case has a rotating face with separate brows, eyes and mouth.",
+   "skills": [
+    "Sleight of Hand",
+    "Insight"
+   ],
+   "answer": "The face pulls a sour grimace and the back falls open.",
+   "clue": "A sketch of the case shows brows down, eyes left, mouth down."
+  },
+  "puzzle": {
+   "text": "The opening shows every invisible sitter. A painter who can still see counts five faces during the glare and two just after. Nobody moves. How many sitters need their portraits finished at the next opening if only invisible faces are missing?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "Two sitters can pose all day. Three empty stools are still warm.",
+   "options": [
+    "Three",
+    "Two",
+    "Five"
+   ]
+  },
+  "trial": {
+   "text": "A single painter must finish a likeness by touch while the sitter keeps sneezing salt.",
+   "skills": [
+    "Medicine",
+    "Sleight of Hand"
+   ],
+   "answer": "The sitter runs a finger over the wet lines and taps the very same crooked nose."
+  },
+  "bargain": {
+   "text": "A blind framer offers the shade of her black awning for any find. She is teaching her son to draw by touch.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "She lets the awning down until its fringe trails in the brine."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Painter's Squint Box",
+   "look": "A black box on folding legs has a slit the width of a brush hair.",
+   "close": "The wood just above the slit bears a pair of brows burnt white."
+  },
+  {
+   "kind": "container",
+   "name": "Jar of Best Smiles",
+   "look": "A tall blue jar wears a dozen paper smiles pasted one above the next.",
+   "close": "The top smile costs a tael more for the little gap between its teeth."
+  },
+  {
+   "kind": "container",
+   "name": "Salt Block Coffer",
+   "look": "A lid of white salt sits flush on a block in a pool of blue brine.",
+   "close": "The porter has left his lifting hooks in the sides and the hooks are growing thin."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in Outline",
+   "look": "A chalk line round a dead man on the salt rises and falls over the folds of his coat.",
+   "close": "A fly walks up into the air at the point of his nose."
+  },
+  {
+   "kind": "remains",
+   "name": "Late Apprentice",
+   "look": "A dead boy sits under an easel with a square of black paper over each eye.",
+   "close": "One pinhole looks straight at the easel and the other at a girl painted on the wall."
+  },
+  {
+   "kind": "records",
+   "name": "List of Sittings",
+   "look": "An inked cord joins scraps of paper cut to the width of different faces.",
+   "close": "The last scrap creases round the fingers of a fist you cannot see.",
+   "reads": "I give each customer the time it takes to draw one breath."
+  },
+  {
+   "kind": "records",
+   "name": "Blind Man's Deposition",
+   "look": "Raised dots of hard white paint run along the inside of a wide hat brim.",
+   "close": "At one point a thumb has pressed so hard the hat lets in the sun.",
+   "reads": "I know him by the way he takes my wrist to guide the brush."
+  },
+  {
+   "kind": "plant",
+   "name": "Pupil Stones",
+   "look": "Round black stones swim up through the salt when a shadow falls across them.",
+   "close": "Each catches the whole white sky in a spot that hurts to look at."
+  },
+  {
+   "kind": "plant",
+   "name": "Rouge Weed",
+   "look": "Pink fronds wave in a brine ditch under a screen of woven lashes.",
+   "close": "A streak of pink on the screen has curled each lash into a tight knot."
+  },
+  {
+   "kind": "person",
+   "name": "Grin for Hire",
+   "look": "A man holds a painted grin at arm's length for a customer you cannot see.",
+   "close": "A thumb and forefinger pinch his cheek into the same grin from behind.",
+   "says": "A wedding costs more, sir, you'll be smiling till it hurts.",
+   "wants": "a dab of lip wax"
+  },
+  {
+   "kind": "person",
+   "name": "Shade Seamstress",
+   "look": "A woman measures the shadow of your head with a strip of black silk.",
+   "close": "Her scissors hang by the points from a scar in the white crust.",
+   "says": "Stand still, dear, you've got a nice bit left under the chin.",
+   "wants": "a length of dark cloth"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Brow Comb",
+   "look": "A silver comb glints at the bottom of a salt pit whose sides give way in sheets.",
+   "close": "The teeth rake little avalanches down on a gold curl caught between them."
+  },
+  {
+   "kind": "perilous",
+   "name": "Star Sapphire",
+   "look": "A blue star burns at the tip of a mirror pole swinging through a band of blinding light.",
+   "close": "The leather grip smokes each time the star comes round."
+  },
+  {
+   "kind": "spring",
+   "name": "Dew Frog",
+   "look": "Cold dew slips from a black awning into the mouth of a stone frog.",
+   "close": "A salt ring creeps up the frog's tongue toward the last clear drop."
+  },
+  {
+   "kind": "altar",
+   "name": "Offering of Sight",
+   "look": "A bowl of soot sits under a great white lid propped open with a brush.",
+   "close": "Those who kneel here leave two clean ovals in the soot and walk away feeling for the wall."
+  },
+  {
+   "kind": "machine",
+   "name": "Glare Mill",
+   "look": "A footboard drives a row of silver scales up and down a tall blind.",
+   "close": "Only the toes of the man painted on the board have escaped the light."
+  },
+  {
+   "kind": "statue",
+   "name": "Beauty in Relief",
+   "look": "A carved salt beauty turns a cheek set with a single jet mole.",
+   "close": "A hundred trial moles in cheap ink crowd the side turned away from the street."
+  },
+  {
+   "kind": "vantage",
+   "name": "Pinhole Tent",
+   "look": "A point of light throws the world upside down on the back of a black tent.",
+   "close": "The watchman draws a fresh horizon every time the salt sinks under his stool."
+  },
+  {
+   "kind": "nest",
+   "name": "Paper Wasps",
+   "look": "White wasps slip in and out of a paper head hanging by its queue.",
+   "close": "A torn lip shows layer after layer of rejected faces chewed fine."
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Chin",
+   "look": "A curtain cuts a row of portraits off at the lip above a tray of ivory chins.",
+   "close": "The winning chin bears a wart smooth from passing through so many hands."
+  },
+  {
+   "kind": "vault",
+   "name": "Framer's Strong Room",
+   "look": "Four gilt corners grip a slab of black wood in the salt bank.",
+   "close": "A slim groove along the top ends in the fork of a swallow's tail.",
+   "key": "Swallow Tail Wedge"
+  },
+  {
+   "kind": "cache",
+   "name": "Rolled Horizon",
+   "look": "The blue edge of a painted sky bulges round a small bundle on the ground.",
+   "close": "A traveller has drawn salt cracks across the back to match the ground beneath."
+  },
+  {
+   "kind": "trace",
+   "name": "Running Blush",
+   "look": "A line of red smudges runs along the white wall at the height of a cheek.",
+   "close": "At each corner a perfect pink ear presses close to the plaster."
+  },
+  {
+   "kind": "echo",
+   "name": "Stool of Stillness",
+   "look": "A sunken stool casts the shadow of a seated man across the white flats.",
+   "close": "You feel the ache of holding one expression while the salt builds up against your back."
+  },
+  {
+   "kind": "bell",
+   "name": "Hawker's Clapper",
+   "look": "Two boards painted with the halves of a face hang from a loop of hair.",
+   "close": "The teeth meet so neatly that a shred of the hawker's sleeve stays caught between them.",
+   "call": "A wooden snap and a dozen stools scrape back at once."
+  }
+ ],
+ "stairs": [
+  "Blue light leaks up a chalk stair where a brush rattles down from ledge to ledge.",
+  "At your feet the salt splits into steps and somebody below is trying to describe the sun.",
+  "Black curtains stir down a narrow flight and you hear the slap of wet paper against stone."
+ ]
+}

@@ -30,7 +30,7 @@ def table_fight(tmp_path, talents, *, cl=15, kit=None, ask=False, ally_talents=N
         sheet_file.write_text(json.dumps(document))
     if ask:
         from combat.tabletop import ButtonStore
-        ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS["left"], {"mode": "ask"}, {"opportunity_attack"})
+        ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS["left"], {"all": "ask", "each": {}}, [])
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.save({"display_name": "Hunt6 yard", "width_squares": 12, "height_squares": 8,
                               "walls": [], "starts": starts or {"team1": [[3, 4], [3, 5]], "team2": [[4, 4]]}})

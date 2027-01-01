@@ -114,7 +114,7 @@ test('shared table card preserves distinct modifier, refusal and reaction help w
   const text = actionHoverText({...fixture.row, economy: 'REACTION'}, {extra: ['Only when: holding a chain.', 'You have no action left.']});
   assert.equal(text.split('A test lantern glows around the bearer').length - 1, 1);
   assert.match(text, /Only when: holding a chain/); assert.match(text, /no action left/);
-  assert.match(text, /With Ask me, choose Use or Pass/);
+  assert.match(text, /set to Ask stops the fight/);
   const {row, card, fire} = setup({variant_of: 'base',
     modifier: {name: 'Chain Guard', description: 'Keep one hand free.', precondition: 'holding a chain.'}});
   fire('pointerover', row);

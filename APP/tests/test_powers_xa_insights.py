@@ -4,6 +4,7 @@ import pytest
 
 from combat import needle, typed_reactions
 from combat.factory_compiler import PATH_POOLS
+from path_keys import PATHS
 from tests.foundation_fight import *
 from tests.test_powers_path_insights import fight, status, walked
 
@@ -135,7 +136,7 @@ def test_a_path_synergy_makes_one_technique_a_turn_cheaper():
     price = dict(step.costs)["resource:core.qi"]
     assert before - f.me.resources["resource:core.qi"] == 2 * price - 1
     rows = {row["path_id"] for row in mechanics().values() if row.get("kind") == "path_synergy"}
-    assert rows == set(PATH_POOLS)  # the names characters carry
+    assert rows == {path for path in PATH_POOLS if PATHS[path]["primary"]}  # the names characters carry; a Gu keeper learns no Aspect
 
 
 # "+30 ft range" on a Reaction: its trigger is heard as far away as it reaches.

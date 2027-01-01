@@ -5,6 +5,8 @@ from .path_numbers import _rows
 from .turn_uses import current_turn_key
 from .typed_executor import run_effects
 from .carry import possessions, object_id, transfer_object, PLANT, held_possessions, free_hands, holding_hands
+from .reaction_moment import Answer, Moment, offer
+from .reaction_plan import for_chooser, off
 from .target_knowledge import can_see
 from .read_queries import shared_query
 
@@ -84,9 +86,12 @@ def choose(ctx, bearer, choices, prompt, optional=False, *, preferred=None):
                           subject=bearer, choose=prompt, optional=optional, preferred=preferred or keys[:1], intent=ctx.intent)), None)
 
 
+def item_labels(items):
+    return {v.instance_id: v.data["label"] + f" ({v.data['charges']})" + (" • Brimming" if v.data["brim"] else "") for v in items}
+
+
 def choose_item(ctx, who, items, optional=False):
-    labels = {v.instance_id: v.data["label"] + f" ({v.data['charges']})" + (" • Brimming" if v.data["brim"] else "") for v in items}
-    key = choose(ctx, who, labels, "Choose a charged item.", optional)
+    key = choose(ctx, who, item_labels(items), "Choose a charged item.", optional)
     return next((v for v in items if v.instance_id == key), None)
 
 
@@ -349,8 +354,7 @@ def discharge(ctx, row, *, maker=None, item=None, relay=True):
         if not pick:
             return
         bearer = guards[pick]
-        if bearer is not maker and not choose(ctx, bearer, {"guard": "Protect " + ctx.target.display_name},
-                                             "Spend your Reaction and a charge to guard, or decline to keep both.", True):
+        if bearer is not maker and not offer(ctx, bearer, "ASKED_TO_GUARD", does=f"Spend a charge to guard {ctx.target.display_name}."):
             return
         row = {**row, "reaction": {"feature_id": ctx.source, "name": ctx.action.display_name}}
     if item is None:
@@ -456,14 +460,22 @@ def _in_release_range(engine, maker, bearer, rule):
 
 
 def answer_release(ctx, maker, data, row, item):
+    """The maker may answer the Release of another bearer. Whether the charge was relayed."""
+    bearer = ctx.actor
+    return bearer is not maker and bearer.team_id == maker.team_id and Moment(
+        ctx.engine, "ITEM_RELEASED", _release_answers, {"actor_id": bearer.entity_id, "target_id": bearer.entity_id, "source_id": ctx.source},
+        ctx=ctx, maker=maker, data=data, row=row, item=item, intent=ctx.intent).run()
+
+
+def _release_answers(m):
     from .typed_reactions import can_react, spend_reaction
-    engine, bearer = ctx.engine, ctx.actor
-    if bearer is maker or bearer.team_id != maker.team_id or not can_react(engine, maker):
-        return False
+    engine, ctx, maker, bearer, data, row, item = m.engine, m.ctx, m.maker, m.ctx.actor, m.data, m.row, m.item
     pool = "resource:core.chakra"
-    offers = {}
     for rule in _rows(engine, maker, "on_release"):
-        if rule.get("once") and maker.turn_flags.get("once_per_round:" + rule["feature_id"]) == engine.state.round_number:
+        key = rule["feature_id"]
+        if off(engine, maker.entity_id, rule) or not can_react(engine, maker):
+            continue
+        if rule.get("once") and maker.turn_flags.get("once_per_round:" + key) == engine.state.round_number:
             continue
         if rule.get("items") and not set(rule["items"]).intersection(data["kinds"]):
             continue
@@ -471,42 +483,39 @@ def answer_release(ctx, maker, data, row, item):
             continue
         if maker.resources[pool] < rule["cp"] or not _in_release_range(engine, maker, bearer, rule):
             continue
+        others = {}
         if rule.get("relay"):
-            others = [a for a in engine.state.actors.values() if a not in (maker, bearer) and a.team_id == maker.team_id
-                      and a.active and engine._distance_actor_to_actor(bearer, a) <= 30 and stores(engine, maker, a)]
+            others = {a.entity_id: a.display_name for a in engine.state.actors.values() if a not in (maker, bearer) and a.team_id == maker.team_id
+                      and a.active and engine._distance_actor_to_actor(bearer, a) <= 30 and stores(engine, maker, a)}
             if not others or engine.state.current_actor_id != bearer.entity_id:
                 continue
-        offers[rule["feature_id"]] = rule
-    pick = choose(ctx, maker, {key: r["name"] for key, r in offers.items()}, "Answer this Release?", True)
-    if not pick:
-        return False
-    rule = offers[pick]
-    if rule.get("once"):
-        maker.turn_flags["once_per_round:" + pick] = engine.state.round_number
-    engine._spend_resource(maker, pool, rule["cp"], pick)
-    spend_reaction(engine, maker, rule)
-    child = replace(ctx, actor=maker, target=bearer, targets=[bearer])
-    if rule.get("restore"):
-        engine._apply_condition(maker, item.condition_id, item.source_definition_id, maker.entity_id, expires_on=item.expires_on,
-                                data={**data, "charges": min(rule["restore"], data["capacity"]), "brim": False})
-        _sync_bearers(engine, ctx.source)
-        run_effects(child, [{**attack, "with_object": data["vessel"]} for attack in rule["effects"]])
-    else:
-        run_effects(child, rule["effects"])
-    if rule.get("relay"):
-        ally = engine.state.actors[choose(ctx, maker, {a.entity_id: a.display_name for a in others}, rule["name"])]
-        _relay_release(replace(child, target=ally, targets=[ally]), rule)
-        return True
+        if not (used := (yield Answer({**rule, "costs": [{"resource_id": pool, "amount": rule["cp"]}]}, maker,
+                                      choose=others, usual=next(iter(others), "")))):
+            continue
+        if rule.get("once"):
+            maker.turn_flags["once_per_round:" + key] = engine.state.round_number
+        engine._spend_resource(maker, pool, rule["cp"], key)
+        spend_reaction(engine, maker, rule)
+        child = replace(ctx, actor=maker, target=bearer, targets=[bearer])
+        if rule.get("restore"):
+            engine._apply_condition(maker, item.condition_id, item.source_definition_id, maker.entity_id, expires_on=item.expires_on,
+                                    data={**data, "charges": min(rule["restore"], data["capacity"]), "brim": False})
+            _sync_bearers(engine, ctx.source)
+            run_effects(child, [{**attack, "with_object": data["vessel"]} for attack in rule["effects"]])
+        else:
+            run_effects(child, rule["effects"])
+        if rule.get("relay"):
+            ally = engine.state.actors[used]
+            _relay_release(replace(child, target=ally, targets=[ally]), rule)
+            return True
     return False
 
 
 def _relay_release(ctx, rule):
     """The second bearer may attack with its charged weapon or make a bonus Release, ending the chain."""
-    from .typed_reactions import can_react, spend_reaction
+    from .typed_reactions import spend_reaction
     engine, maker, ally = ctx.engine, ctx.actor, ctx.target
     run_effects(ctx, rule["effects"])
-    if not can_react(engine, ally):
-        return
     from .event_filters import _in_state
     offered = {}
     for item in stores(engine, maker, ally):
@@ -516,8 +525,7 @@ def _relay_release(ctx, rule):
         for action in button["effects"]:
             if action["economy"] == "bonus_action" and stores(engine, maker, ally, action["use"]):
                 offered[action["use"]] = (action["name"], None, action)
-    key = choose(ctx, ally, {k: v[0] for k, v in offered.items()},
-                 f"{rule['name']}: spend your Reaction on an attack or Release, or decline to keep it.", True)
+    key = offered and offer(ctx, ally, "RELEASE_RELAYED", choose={k: v[0] for k, v in offered.items()})
     if not key:
         return
     name, item, button = offered[key]
@@ -542,67 +550,96 @@ def nearby(engine, target, kind):
                     yield maker, bearer, rule
 
 
-def aid_roll(engine, target, roll, dc, *, tool=None, ability=None):
-    from .typed_reactions import can_react, generic_reaction_context
-    from .typed_executor import _roll, after_save_success
-    for maker, bearer, rule in nearby(engine, target, "save_charge" if ability else "check_charge"):
-        if ability and (ability != rule["ability"] or not can_react(engine, bearer)):
-            continue
-        options = available(engine, maker, bearer, rule["use"])
-        if tool:
-            options = [v for v in options if v.data["vessel"] == object_id(tool["owner"], tool["key"]) or v.data["armor"]]
+def aid_check(engine, target, roll, dc, tool):
+    """A charged tool adds to a failed check."""
+    from .typed_reactions import generic_reaction_context
+    for maker, bearer, rule in nearby(engine, target, "check_charge"):
+        options = [v for v in available(engine, maker, bearer, rule["use"])
+                   if not tool or v.data["vessel"] == object_id(tool["owner"], tool["key"]) or v.data["armor"]]
         if not options:
             continue
         ctx = generic_reaction_context(engine, bearer, target, {**rule, "numbers": options[0].data["numbers"]})
         if item := choose_item(ctx, bearer, options, optional=True):
-            bonus = max(0, rule.get("minimum", 0) - roll.natural_result) + _roll(ctx, ctx.dice(rule["dice"]), "CHECK_BONUS")
-            if tool and rule.get("trained"):
-                from .table_growth import granted_tool_keys
-                if granted_tool_keys([item.data["label"]]).intersection(rule["trained"]):
-                    bonus += rule["pb"]
-            effects = rule.get("effects", []) if roll.total + bonus >= dc else []
-            if effects and ability and after_save_success(ctx, effects):
-                effects = []
-            give = rule.get("pass_on_success") if tool and roll.total + bonus >= dc and not item.data["armor"] else None
-            discharge(ctx, {"use": rule["use"], "reaction": rule if ability else None, "effects": effects,
-                            "pass_on_success": give}, maker=maker, item=item)
-            return roll.model_copy(update={"modifier": roll.modifier + bonus, "total": roll.total + bonus})
+            return _aided(ctx, maker, item, rule, roll, dc, tool=tool)
     return roll
 
 
-def ward_damage(engine, target, pending, kind):
+def save_answers(m):
+    """A bearer's Reaction and charge add to the failed save of a creature beside it."""
     from .typed_reactions import can_react, generic_reaction_context
-    for maker, bearer, rule in nearby(engine, target, "resist_charge"):
-        if kind not in rule["types"] or not can_react(engine, bearer):
+    engine, target = m.engine, m.target
+    for maker, bearer, rule in nearby(engine, target, "save_charge"):
+        rule = for_chooser(engine, bearer, rule)
+        if m.ability != rule["ability"] or off(engine, bearer.entity_id, rule) or not can_react(engine, bearer):
             continue
-        ctx = generic_reaction_context(engine, bearer, target, rule)
-        if item := choose_item(ctx, bearer, stores(engine, maker, bearer, rule["use"]), optional=True):
-            discharge(ctx, {"use": rule["use"], "reaction": rule, "handoff": rule["handoff"], "effects": [{"type": "resistance",
-                      "applies_to": "target", "duration": rule["duration"], "damage_types": [kind.lower()]}]}, maker=maker, item=item)
-            return pending // 2
-    return pending
+        labels = item_labels(items := available(engine, maker, bearer, rule["use"]))
+        if items and (used := (yield Answer(rule, bearer, choose=labels, usual=items[0].instance_id))):
+            ctx = generic_reaction_context(engine, bearer, target, {**rule, "numbers": items[0].data["numbers"]})
+            m.roll = _aided(ctx, maker, next(v for v in items if v.instance_id == used), rule, m.roll, m.dc, saves=True)
+            return
+
+
+def _aided(ctx, maker, item, rule, roll, dc, *, tool=None, saves=False):
+    """The roll with the charge's bonus, and what the charge does besides."""
+    from .typed_executor import _roll, after_save_success
+    bonus = max(0, rule.get("minimum", 0) - roll.natural_result) + _roll(ctx, ctx.dice(rule["dice"]), "CHECK_BONUS")
+    if tool and rule.get("trained"):
+        from .table_growth import granted_tool_keys
+        if granted_tool_keys([item.data["label"]]).intersection(rule["trained"]):
+            bonus += rule["pb"]
+    effects = rule.get("effects", []) if roll.total + bonus >= dc else []
+    if effects and saves and after_save_success(ctx, effects):
+        effects = []
+    give = rule.get("pass_on_success") if tool and roll.total + bonus >= dc and not item.data["armor"] else None
+    discharge(ctx, {"use": rule["use"], "reaction": rule if saves else None, "effects": effects, "pass_on_success": give}, maker=maker, item=item)
+    return roll.model_copy(update={"modifier": roll.modifier + bonus, "total": roll.total + bonus})
+
+
+def damage_answers(m):
+    """A bearer's Reaction and charge give a creature beside it Resistance to this damage."""
+    from .typed_reactions import can_react, generic_reaction_context
+    engine, target, kind = m.engine, m.target, m.damage_type
+    for maker, bearer, rule in nearby(engine, target, "resist_charge"):
+        rule = for_chooser(engine, bearer, rule)
+        if kind not in rule["types"] or off(engine, bearer.entity_id, rule) or not can_react(engine, bearer):
+            continue
+        labels = item_labels(items := stores(engine, maker, bearer, rule["use"]))
+        if items and (used := (yield Answer(rule, bearer, choose=labels, usual=items[0].instance_id))):
+            discharge(generic_reaction_context(engine, bearer, target, rule),
+                      {"use": rule["use"], "reaction": rule, "handoff": rule["handoff"], "effects": [{"type": "resistance",
+                       "applies_to": "target", "duration": rule["duration"], "damage_types": [kind.lower()]}]},
+                      maker=maker, item=next(v for v in items if v.instance_id == used))
+            m.pending //= 2
+            return
 
 
 def picked_up(ctx, weapon):
     """An item's maker may answer a new bearer taking a charged weapon."""
+    Moment(ctx.engine, "ITEM_PICKED_UP", _pickup_answers, {"actor_id": ctx.actor.entity_id, "target_id": ctx.actor.entity_id},
+           bearer=ctx.actor, weapon=weapon, intent=ctx.intent).run()
+
+
+def _pickup_answers(m):
     from .typed_reactions import can_react, spend_reaction, generic_reaction_context
     from .item_uses import weapon_item
 
-    engine, bearer = ctx.engine, ctx.actor
+    engine, bearer = m.engine, m.bearer
     for maker in engine.state.actors.values():
         if maker.team_id == bearer.team_id:
             continue
         for trait in _rows(engine, maker, "charged_weapons"):
-            if not can_react(engine, maker) or not can_see(engine, maker, bearer) or engine._distance_actor_to_actor(maker, bearer) > trait["range_ft"]:
+            if off(engine, maker.entity_id, trait) or not can_react(engine, maker) or not can_see(engine, maker, bearer) \
+                    or engine._distance_actor_to_actor(maker, bearer) > trait["range_ft"]:
                 continue
-            owner, key = weapon_item(engine, bearer, engine.action_catalog[weapon])
+            owner, key = weapon_item(engine, bearer, engine.action_catalog[m.weapon])
             for item in stores(engine, maker):
-                if item.data["vessel"] == object_id(owner, key) and choose(ctx, maker, {"use": trait["name"]}, "Answer the pickup?", True):
+                if item.data["vessel"] == object_id(owner, key) and (yield Answer(trait, maker)):
                     child = generic_reaction_context(engine, maker, bearer, {**trait, "numbers": item.data["numbers"]})
                     spend_reaction(engine, maker, trait)
                     change_charge(child, maker, item, -1)
                     run_effects(child, [trait["save"]])
                     return
+
 
 def prepare(ctx, row):
     """Set aside one minute per vessel before Initiative, then roll for the tools still in hand."""

@@ -1,0 +1,2254 @@
+{
+  "tianxia.base.ice_mill.turn_the_stone": {
+    "name": "Turn the Stone",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.ice_mill.loose_axle": {
+    "name": "Loose Axle",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "swap_places",
+                "applies_to": "target"
+              }
+            ],
+            "conditions": [
+              "restrained"
+            ],
+            "otherwise": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.ice_mill.feed_the_mill": {
+    "name": "Feed the Mill",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 15,
+                "direction": "toward"
+              },
+              {
+                "type": "state",
+                "applies_to": "target",
+                "name": "Feed the Mill",
+                "duration": "until_start_of_your_next_turn",
+                "rule": {
+                  "speed_zero": true
+                }
+              }
+            ],
+            "conditions": [
+              "prone"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.ice_mill.choked_sluice": {
+    "name": "Choked Sluice",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.ice_mill.mill_pond": {
+    "name": "Mill Pond",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Mill Pond",
+        "duration": "one_minute",
+        "difficult": "all",
+        "triggers": [
+          {
+            "on": [
+              "enter"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "DEX",
+                "on_fail": [
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "prone",
+                    "duration": null
+                  }
+                ],
+                "on_success": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 20
+    }
+  },
+  "tianxia.talent.ice_mill.break_the_axle": {
+    "name": "Break the Axle",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "restrained",
+        "duration": "until_end_of_your_next_turn"
+      },
+      {
+        "type": "save",
+        "applies_to": "other_creatures_in_area",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 14,
+              "sides": 10
+            },
+            "damage_types": [
+              "cold"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 25,
+            "direction": "toward"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 15
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30,
+      "exclude_self": true
+    }
+  },
+  "tianxia.talent.ice_mill.between_the_stones": {
+    "name": "Between the Stones",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "restrained",
+        "duration": "until_end_of_your_next_turn"
+      },
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 13,
+              "sides": 10
+            },
+            "damage_types": [
+              "bludgeoning"
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Between the Stones",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "speed_zero": true
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 14
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "target": {
+      "kind": "enemy",
+      "requires_state": [
+        "prone|restrained"
+      ]
+    }
+  },
+  "tianxia.base.millrace_worm.cut_a_channel": {
+    "name": "Cut a Channel",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Cut a Channel",
+        "duration": "one_minute",
+        "difficult": "hostile"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": {
+        "by_rank": [
+          0,
+          10,
+          15,
+          20
+        ]
+      }
+    }
+  },
+  "tianxia.talent.millrace_worm.ebb": {
+    "name": "Ebb",
+    "grade": 5,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.millrace_worm.scour": {
+    "name": "Scour",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "no_opportunity_attacks": true,
+            "unwilling": false
+          }
+        ],
+        "in_my_zone": "cut a channel"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.millrace_worm.draw_under": {
+    "name": "Draw Under",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 60,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "STR",
+            "on_fail": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 20,
+                "direction": "toward"
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_success": []
+          }
+        ],
+        "in_my_zone": "cut a channel",
+        "prefer": "all_hostile"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.millrace_worm.up_the_wheel": {
+    "name": "Up the Wheel",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Up the Wheel",
+        "duration": "one_minute",
+        "rule": {},
+        "climb_speed_ft": "walk"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.millrace_worm.flood_the_yard": {
+    "name": "Flood the Yard",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 8,
+              "sides": 8
+            },
+            "damage_types": [
+              "bludgeoning"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "direction": "away_center"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 25
+    }
+  },
+  "tianxia.talent.millrace_worm.leap_the_weir": {
+    "name": "Leap the Weir",
+    "grade": 15,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "self",
+            "name": "Leap the Weir",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {},
+            "fly_speed_ft": 30
+          }
+        ],
+        "in_my_zone": "cut a channel"
+      },
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 30
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.base.lock_snail.hold_the_level": {
+    "name": "Hold the Level",
+    "grade": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "worn": {
+      "rule": {
+        "forced_movement_ft": {
+          "by_rank": [
+            -5,
+            -10,
+            -15,
+            -20
+          ]
+        }
+      }
+    }
+  },
+  "tianxia.talent.lock_snail.shut_the_gate": {
+    "name": "Shut the Gate",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Shut the Gate",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 2
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.lock_snail.loose_board": {
+    "name": "Loose Board",
+    "grade": 1,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 1,
+          "sides": 8
+        }
+      },
+      {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.lock_snail.same_mooring": {
+    "name": "Same Mooring",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Same Mooring",
+        "duration": "one_minute",
+        "rule": {
+          "forced_movement_ft": {
+            "by_rank": [
+              -5,
+              -10,
+              -15,
+              -20
+            ]
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.lock_snail.ice_collar": {
+    "name": "Ice Collar",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 5,
+          "sides": 8
+        }
+      },
+      {
+        "type": "state",
+        "applies_to": "protected",
+        "name": "Ice Collar",
+        "duration": "until_start_of_its_next_turn",
+        "rule": {
+          "speed_zero": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.talent.lock_snail.stop_the_wheel": {
+    "name": "Stop the Wheel",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.lock_snail.high_water_mark": {
+    "name": "High Water Mark",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 20,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "High Water Mark",
+            "duration": "one_minute",
+            "rule": {
+              "forced_movement_immune": true
+            }
+          },
+          {
+            "type": "resistance",
+            "applies_to": "target",
+            "damage_types": [
+              "bludgeoning"
+            ],
+            "duration": "one_minute"
+          }
+        ],
+        "each": true,
+        "prefer": "all"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 20
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.base.rime_flea.bite_the_heel": {
+    "name": "Bite the Heel",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Rime",
+            "duration": "one_minute"
+          },
+          {
+            "type": "speed",
+            "applies_to": "target",
+            "amount": -5,
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rime_flea.white_toe": {
+    "name": "White Toe",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "White Toe",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "no_disengage": true
+            }
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "marks": [
+              "Rime"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rime_flea.cold_track": {
+    "name": "Cold Track",
+    "grade": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Rime",
+        "duration": "one_minute"
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Cold Track",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "no_hide": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rime_flea.split_sole": {
+    "name": "Split Sole",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "DEX",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.talent.rime_flea.cold_start": {
+    "name": "Cold Start",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+          "count": 3,
+          "sides": 8
+        },
+        "damage_types": [
+          "cold"
+        ]
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Cold Start",
+            "duration": "until_end_of_next_turn",
+            "rule": {
+              "speed_zero": true
+            }
+          }
+        ],
+        "marks": [
+          "Rime"
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rime_flea.skate": {
+    "name": "Skate",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 10,
+                "direction": "toward"
+              }
+            ],
+            "conditions": [
+              "prone"
+            ]
+          },
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 15,
+            "no_opportunity_attacks": true,
+            "unwilling": false
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rime_flea.winter_boot": {
+    "name": "Winter Boot",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 10
+            },
+            "damage_types": [
+              "cold"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "one_minute",
+            "repeat_save": {
+              "ability": "CON",
+              "when": "end"
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.base.ferry_louse.cross_dry": {
+    "name": "Cross Dry",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": {
+          "by_rank": [
+            10,
+            15,
+            20,
+            30
+          ]
+        },
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.ferry_louse.gunwale": {
+    "name": "Gunwale",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": {
+          "by_rank": [
+            10,
+            15,
+            20,
+            30
+          ]
+        },
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.ferry_louse.towrope": {
+    "name": "Towrope",
+    "grade": 1,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "forced_movement",
+        "applies_to": "protected",
+        "distance_ft": 10,
+        "direction": "toward"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.talent.ferry_louse.wrong_bank": {
+    "name": "Wrong Bank",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": {
+              "by_rank": [
+                10,
+                15,
+                20,
+                30
+              ]
+            }
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.ferry_louse.backwater": {
+    "name": "Backwater",
+    "grade": 5,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "swap_places",
+        "applies_to": "target"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 15
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.talent.ferry_louse.ferry_steps": {
+    "name": "Ferry Steps",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 60,
+        "ally_within_ft": 60,
+        "where": "beside_ally"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.ferry_louse.last_boat": {
+    "name": "Last Boat",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 6,
+          "sides": 8
+        }
+      },
+      {
+        "type": "reaction_teleport",
+        "applies_to": "ally",
+        "distance_ft": 30,
+        "where": "beside_ally"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.base.bucket_skater.draw_a_bucket": {
+    "name": "Draw a Bucket",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Draw a Bucket",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {},
+        "fly_speed_ft": "$distance"
+      },
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.bucket_skater.fish_something_out": {
+    "name": "Fish Something Out",
+    "grade": 5,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.bucket_skater.float_a_while": {
+    "name": "Float a While",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "general_flight",
+        "applies_to": "target",
+        "speed_ft": 15,
+        "duration": "until_start_of_your_next_turn",
+        "flight_hover": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.bucket_skater.kick_the_bucket": {
+    "name": "Kick the Bucket",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            },
+            "damage_types": [
+              "cold"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.bucket_skater.slop_over": {
+    "name": "Slop Over",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Slop Over",
+        "duration": "one_minute",
+        "difficult": "all"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.talent.bucket_skater.two_ends_of_the_rope": {
+    "name": "Two Ends of the Rope",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "swap_places",
+        "applies_to": "target"
+      },
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      },
+      {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.talent.bucket_skater.bucket_brigade": {
+    "name": "Bucket Brigade",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 90,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Bucket Brigade",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {},
+            "fly_speed_ft": 30
+          },
+          {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "duration": "one_minute"
+          }
+        ],
+        "each": true,
+        "prefer": "all"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.base.rain_clerk.file_the_rain": {
+    "name": "File the Rain",
+    "grade": 5,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ],
+        "damage_types": [
+          "acid",
+          "cold",
+          "fire",
+          "lightning",
+          "thunder"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "flat": "$reach"
+      },
+      {
+        "type": "bank_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "damage_type": "cold",
+        "cap": "$reach",
+        "range_ft": 60,
+        "duration": "until_end_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.rain_clerk.roof_receipt": {
+    "name": "Roof Receipt",
+    "grade": 5,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.rain_clerk.one_address": {
+    "name": "One Address",
+    "grade": 5,
+    "activation": {
+      "economy": "bonus_action",
+      "requires_state": "filed_rain"
+    },
+    "effects": [
+      {
+        "type": "release_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "direct": true
+      },
+      {
+        "type": "speed",
+        "applies_to": "target",
+        "amount": -10,
+        "duration": "until_end_of_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.rain_clerk.in_showers": {
+    "name": "In Showers",
+    "grade": 10,
+    "activation": {
+      "economy": "action",
+      "requires_state": "filed_rain"
+    },
+    "effects": [
+      {
+        "type": "release_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "relocate": true,
+        "radius_ft": 10,
+        "divisor": 2
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.talent.rain_clerk.forwarding_address": {
+    "name": "Forwarding Address",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "flat": 25
+      },
+      {
+        "type": "bank_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "damage_type": "cold",
+        "cap": 25,
+        "range_ft": 60,
+        "duration": "until_end_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.talent.rain_clerk.late_fee": {
+    "name": "Late Fee",
+    "grade": 10,
+    "activation": {
+      "economy": "action",
+      "requires_state": "filed_rain"
+    },
+    "effects": [
+      {
+        "type": "release_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "extend": 10
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.talent.rain_clerk.all_of_it": {
+    "name": "All of It",
+    "grade": 15,
+    "activation": {
+      "economy": "action",
+      "requires_state": "filed_rain"
+    },
+    "effects": [
+      {
+        "type": "release_harm",
+        "applies_to": "self",
+        "name": "Filed Rain",
+        "relocate": true,
+        "radius_ft": 15,
+        "then": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "STR",
+            "on_fail": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_success": []
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 15
+    },
+    "use_limit": "once per scene"
+  }
+}

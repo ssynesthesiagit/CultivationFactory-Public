@@ -15,6 +15,7 @@ export async function lookAt(draft, trying) {
 }
 export const text = id => at(`/text/${enc(id)}`);
 export const fill = (draft, chapters) => at("/fill", {draft, chapters});
+export const joined = (draft, design, job) => at("/joined", {draft, design, job});
 export const forge = (draft, design, job) => at("/forge", {draft, design, job});
 export const immortal = (draft, design, job) => at("/immortal", {draft, design, job});
 export const make = draft => at("/make", {draft});

@@ -26,6 +26,8 @@ def test_optional_birth_and_mastery_survive_growth():
     menus.spiritual_body(walk)
     assert not walk.choices and walk.chapters["origin"][0]["optional"]
     for option in options():
+        if BODIES[option["id"].split(":")[0]].get("kin"):
+            continue
         walk.wanted = {"spiritual_body": [option["id"]]}
         menus.spiritual_body(walk)
         assert walk.choices == walk.wanted
@@ -34,7 +36,7 @@ def test_optional_birth_and_mastery_survive_growth():
             "core": "a.b", "spiritual_body": option["id"].split(":")[0], "mastered": option["id"].endswith(":mastered")}
 
 
-@pytest.mark.parametrize("key", list(BODIES))
+@pytest.mark.parametrize("key", [k for k, body in BODIES.items() if not body.get("kin")])
 def test_one_gift_counter_shared_by_all_modes(key):
     if key in ("orchard_flesh", "pilgrim_skin"):
         engine = _engine(fighter(key, 15))

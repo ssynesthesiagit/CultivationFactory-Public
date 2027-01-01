@@ -540,19 +540,19 @@ def take_over(ctx, bearer, row, data):
 
 
 def pursue(ctx, row):
-    from .typed_reactions import can_react, spend_reaction
-    from .save_context import pick
+    from .reaction_moment import offer
+    from .typed_reactions import spend_reaction
     from .typed_executor import run_effects
     actor, engine = ctx.actor, ctx.engine
-    if not can_react(engine, actor) or (row.get("cost") and actor.resources.get(row["pool"], 0) < row["cost"]):
+    if row.get("cost") and actor.resources.get(row["pool"], 0) < row["cost"]:
         return
-    options = row.get("stages") or [row["label"]]
-    if chosen := pick(engine, actor, "pursuit", ctx.action.display_name, options, subject=ctx.target):
+    costs = [{"resource_id": row["pool"], "amount": row["cost"]}] if row.get("cost") else []
+    if chosen := offer(ctx, actor, "MARK_CARRIED_ON", choose={stage: stage for stage in row.get("stages") or [row["label"]]}, costs=costs):
         spend_reaction(engine, actor, {"feature_id": ctx.source})
         if row.get("cost"):
             engine._spend_resource(actor, row["pool"], row["cost"], ctx.source)
         if row.get("stages"):
-            advance_mark(ctx, {"type": "advance_mark", "mark": row["mark"], "open": chosen[0]})
+            advance_mark(ctx, {"type": "advance_mark", "mark": row["mark"], "open": chosen})
         run_effects(ctx, row["effects"])
 
 

@@ -47,7 +47,14 @@
      "suppressing_vein",
      "killing_line",
      "binding_array",
-     "sealing_gate"
+     "sealing_gate",
+     "crooked_floor",
+     "paper_wall",
+     "counting_frame",
+     "drum_under_the_floor",
+     "double_in_the_pond",
+     "long_corridor",
+     "second_bell"
     ]
    }
   ]
@@ -96,6 +103,10 @@
    "inside": "array"
   },
   "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
    {
     "type": "attack",
     "attack_kind": "cultivation_ranged",
@@ -217,7 +228,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -323,6 +336,10 @@
   },
   "effects": [
    {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
     "type": "save",
     "ability": "str",
     "dc": "technique_save_dc",
@@ -386,7 +403,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -438,6 +457,10 @@
    "inside": "array"
   },
   "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
    {
     "type": "healing",
     "applies_to": "target",
@@ -526,7 +549,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -670,7 +695,14 @@
      "FORMATIONS_BASE_VEILED_ROAD",
      "FORMATIONS_BASE_NOURISHING_CYCLE",
      "FORMATIONS_BASE_SUPPRESSING_VEIN",
-     "FORMATIONS_BASE_KILLING_LINE"
+     "FORMATIONS_BASE_KILLING_LINE",
+     "FORMATIONS_BASE_CROOKED_FLOOR",
+     "FORMATIONS_BASE_PAPER_WALL",
+     "FORMATIONS_BASE_COUNTING_FRAME",
+     "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR",
+     "FORMATIONS_BASE_DOUBLE_IN_THE_POND",
+     "tianxia.talent.formations.new_pattern_layers_layering#long_corridor",
+     "tianxia.talent.formations.new_pattern_layers_layering#second_bell"
     ],
     "paid": true
    }
@@ -695,6 +727,10 @@
    "kind": "self"
   },
   "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
    {
     "type": "extra_targets",
     "count": 1,
@@ -765,7 +801,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -898,6 +936,10 @@
   },
   "effects": [
    {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
     "type": "save",
     "ability": "cha",
     "dc": "technique_save_dc",
@@ -965,7 +1007,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -1009,6 +1053,10 @@
    "inside": "array"
   },
   "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
    {
     "type": "choose_effects",
     "name": "Veiled Road",
@@ -1076,7 +1124,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -1164,7 +1214,7 @@
       "kind": "node",
       "material": "jade",
       "ac": 13,
-      "hp": "5+cl",
+      "hp": "2*cl",
       "immune": [
        "POISON",
        "PSYCHIC"
@@ -1252,7 +1302,14 @@
          "suppressing_vein",
          "killing_line",
          "binding_array",
-         "sealing_gate"
+         "sealing_gate",
+         "crooked_floor",
+         "paper_wall",
+         "counting_frame",
+         "drum_under_the_floor",
+         "double_in_the_pond",
+         "long_corridor",
+         "second_bell"
         ]
        }
       ]
@@ -1304,7 +1361,14 @@
          "suppressing_vein",
          "killing_line",
          "binding_array",
-         "sealing_gate"
+         "sealing_gate",
+         "crooked_floor",
+         "paper_wall",
+         "counting_frame",
+         "drum_under_the_floor",
+         "double_in_the_pond",
+         "long_corridor",
+         "second_bell"
         ]
        }
       ]
@@ -1383,7 +1447,14 @@
        "Suppressing Vein",
        "Killing Line",
        "Binding Array",
-       "Sealing Gate"
+       "Sealing Gate",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn"
      }
@@ -1403,7 +1474,14 @@
      "FORMATIONS_BASE_SUPPRESSING_VEIN",
      "FORMATIONS_BASE_KILLING_LINE",
      "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
-     "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern"
+     "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern",
+     "FORMATIONS_BASE_CROOKED_FLOOR",
+     "FORMATIONS_BASE_PAPER_WALL",
+     "FORMATIONS_BASE_COUNTING_FRAME",
+     "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR",
+     "FORMATIONS_BASE_DOUBLE_IN_THE_POND",
+     "tianxia.talent.formations.new_pattern_layers_layering#long_corridor",
+     "tianxia.talent.formations.new_pattern_layers_layering#second_bell"
     ],
     "effects": [
      {
@@ -1971,7 +2049,14 @@
            "Suppressing Vein",
            "Killing Line",
            "Binding Array",
-           "Sealing Gate Pattern"
+           "Sealing Gate Pattern",
+           "Crooked Floor",
+           "Paper Wall",
+           "Counting Frame",
+           "Drum Under the Floor",
+           "Double in the Pond",
+           "Long Corridor",
+           "Second Bell"
           ],
           "once": "turn"
          }
@@ -2015,7 +2100,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -2618,7 +2705,14 @@
        "Killing Line",
        "Binding Array",
        "Sealing Gate Pattern",
-       "Law of the Shattered Formation"
+       "Law of the Shattered Formation",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn"
      }
@@ -3329,6 +3423,10 @@
   },
   "effects": [
    {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
     "type": "save",
     "ability": "str",
     "dc": "technique_save_dc",
@@ -3392,7 +3490,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -3443,7 +3543,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "fire",
     "effects": [
@@ -3643,7 +3745,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "water",
     "effects": [
@@ -3843,7 +3947,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "earth",
     "effects": [
@@ -4042,7 +4148,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "lightning",
     "effects": [
@@ -4241,7 +4349,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "thunder",
     "effects": [
@@ -4440,7 +4550,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "radiance",
     "effects": [
@@ -4639,7 +4751,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "shadow",
     "effects": [
@@ -4851,7 +4965,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "poison",
     "effects": [
@@ -5063,7 +5179,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "pick": "force",
     "effects": [
@@ -5503,6 +5621,10 @@
   },
   "effects": [
    {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
     "type": "save",
     "ability": "cha",
     "dc": "technique_save_dc",
@@ -5562,7 +5684,9 @@
      "FORMATIONS_BASE_SET_ARRAY",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "effects": [
      {
@@ -6768,7 +6892,14 @@
        "Suppressing Vein",
        "Killing Line",
        "Binding Array",
-       "Sealing Gate Pattern"
+       "Sealing Gate Pattern",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn"
      },
@@ -6781,7 +6912,14 @@
        "Suppressing Vein",
        "Killing Line",
        "Binding Array",
-       "Sealing Gate Pattern"
+       "Sealing Gate Pattern",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn"
      },
@@ -6794,7 +6932,14 @@
        "Suppressing Vein",
        "Killing Line",
        "Binding Array",
-       "Sealing Gate Pattern"
+       "Sealing Gate Pattern",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn",
       "state": "third_layer"
@@ -7206,7 +7351,14 @@
        "Suppressing Vein",
        "Killing Line",
        "Binding Array",
-       "Sealing Gate Pattern"
+       "Sealing Gate Pattern",
+       "Crooked Floor",
+       "Paper Wall",
+       "Counting Frame",
+       "Drum Under the Floor",
+       "Double in the Pond",
+       "Long Corridor",
+       "Second Bell"
       ],
       "once": "turn"
      }
@@ -7307,7 +7459,14 @@
            "suppressing_vein",
            "killing_line",
            "binding_array",
-           "sealing_gate"
+           "sealing_gate",
+           "crooked_floor",
+           "paper_wall",
+           "counting_frame",
+           "drum_under_the_floor",
+           "double_in_the_pond",
+           "long_corridor",
+           "second_bell"
           ]
          }
         ]
@@ -7402,7 +7561,14 @@
            "FORMATIONS_BASE_VEILED_ROAD",
            "FORMATIONS_BASE_NOURISHING_CYCLE",
            "FORMATIONS_BASE_SUPPRESSING_VEIN",
-           "FORMATIONS_BASE_KILLING_LINE"
+           "FORMATIONS_BASE_KILLING_LINE",
+           "FORMATIONS_BASE_CROOKED_FLOOR",
+           "FORMATIONS_BASE_PAPER_WALL",
+           "FORMATIONS_BASE_COUNTING_FRAME",
+           "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR",
+           "FORMATIONS_BASE_DOUBLE_IN_THE_POND",
+           "tianxia.talent.formations.new_pattern_layers_layering#long_corridor",
+           "tianxia.talent.formations.new_pattern_layers_layering#second_bell"
           ]
          }
         ]
@@ -7429,77 +7595,12 @@
   "upgrades": [
    {
     "of": [
-     "FORMATIONS_BASE_BASIC_PATTERNS",
-     "FORMATIONS_BASE_COLLAPSE_ARRAY",
-     "FORMATIONS_BASE_COMBAT_ARRAY",
-     "FORMATIONS_BASE_KILLING_LINE",
-     "FORMATIONS_BASE_LOCKING_GATE",
-     "FORMATIONS_BASE_NOURISHING_CYCLE",
-     "FORMATIONS_BASE_PREPARED_ARRAY",
-     "FORMATIONS_BASE_PULSE_ARRAY",
-     "FORMATIONS_BASE_SENSING_EYE",
      "FORMATIONS_BASE_SET_ARRAY",
-     "FORMATIONS_BASE_SUPPRESSING_VEIN",
-     "FORMATIONS_BASE_VEILED_ROAD",
-     "tianxia.talent.formations.additional_pattern_repeatable",
-     "tianxia.talent.formations.awakened_array_scripture_automatic_realm_evolution_at_cl_5",
-     "tianxia.talent.formations.collapsing_exit_gate",
      "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
-     "tianxia.talent.formations.expanded_geometry_node_up_to_2",
-     "tianxia.talent.formations.flow_line_strike_pulse",
-     "tianxia.talent.formations.formation_compass_disrupt_node_breaking",
-     "tianxia.talent.formations.formation_compass_disrupt_node_breaking#disrupt_node",
-     "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass",
-     "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass_disrupt_node",
-     "tianxia.talent.formations.gate_keeper_gate",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#array_repair",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_thread_relay",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#reflecting_gate",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#self_sustaining_circuit",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#shifting_gates",
-     "tianxia.talent.formations.gate_pulse_prepared_mastery#vein_tapping_anchors",
-     "tianxia.talent.formations.grand_infrastructure_nascent_soul",
-     "tianxia.talent.formations.grand_infrastructure_nascent_soul#formation_spirit",
-     "tianxia.talent.formations.grand_infrastructure_nascent_soul#heavenly_grand_formation",
-     "tianxia.talent.formations.grand_infrastructure_nascent_soul#star_vein_astrolabe",
-     "tianxia.talent.formations.grandmaster_array_soul_automatic_realm_evolution_at_cl_15",
-     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
-     "tianxia.talent.formations.hidden_nodes_triggered_array_borrowed_geometry_prepared",
-     "tianxia.talent.formations.line_array_node",
-     "tianxia.talent.formations.master_of_nine_palaces_automatic_realm_evolution_at_cl_10",
-     "tianxia.talent.formations.new_pattern_layers_layering",
-     "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
-     "tianxia.talent.formations.new_pattern_layers_layering#elemental_killing_array",
-     "tianxia.talent.formations.new_pattern_layers_layering#harmonized_pulse",
-     "tianxia.talent.formations.new_pattern_layers_layering#layered_pattern",
-     "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern",
-     "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal",
-     "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#array_that_swallows_the_attack",
-     "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#mountain_sealing_great_array",
-     "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#nine_palaces_killing_array",
-     "tianxia.talent.formations.nine_palaces_killing_array_mountain_sealing_great_array_battlefield_reversal#turn_the_battlefield_inside_out",
-     "tianxia.talent.formations.node_mastery_sect_infrastructure",
-     "tianxia.talent.formations.node_mastery_sect_infrastructure#eye_of_the_formation_master",
-     "tianxia.talent.formations.node_mastery_sect_infrastructure#hidden_world_gate",
-     "tianxia.talent.formations.node_mastery_sect_infrastructure#linked_formation_network",
-     "tianxia.talent.formations.node_mastery_sect_infrastructure#sect_formation_design",
-     "tianxia.talent.formations.rapid_array_node",
-     "tianxia.talent.formations.reinforced_nodes_node",
      "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#array_within_array",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_devours_technique",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#formation_maze",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#sovereign_pulse",
-     "tianxia.talent.formations.sovereign_pulse_array_within_array_formation_maze#spirit_lock_array",
-     "version.formations.diagram_bound_scripture",
-     "version.formations.flag_bound_lineage",
-     "version.formations.immovable_eye",
-     "version.formations.obvious_geometry",
-     "version.formations.sect_architect_scripture",
-     "version.formations.single_pattern_orthodoxy"
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
     ],
     "numbers": {
      "save_dc": 1
@@ -7691,6 +7792,1504 @@
      "from_cl": 1
     }
    ]
+  }
+ },
+ "FORMATIONS_BASE_CROOKED_FLOOR": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "crooked_floor"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10
+     }
+    ],
+    "on_success": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_crooked_floor",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Crooked Floor Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Crooked Floor",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crooked_floor",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Crooked Floor"
+       },
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "ring_step",
+            "applies_to": "target",
+            "distance_ft": 5
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_crooked_floor"
+ },
+ "FORMATIONS_BASE_READ_GATES": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_action",
+    "applies_to": "self",
+    "read": true,
+    "harmful": false,
+    "feet": 60
+   }
+  ]
+ },
+ "tianxia.talent.formations.name_the_gate": {
+  "activation": {
+   "economy": "bonus_action",
+   "requires_state": "array_stands"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_action",
+    "applies_to": "self",
+    "feet": 120,
+    "choices": [
+     "Harm",
+     "Block",
+     "Fright",
+     "Death"
+    ],
+    "override": "enemy",
+    "double": true
+   }
+  ]
+ },
+ "tianxia.talent.formations.one_door_is_real": {
+  "activation": {
+   "economy": "action",
+   "requires_state": "array_stands"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_action",
+    "applies_to": "self",
+    "feet": 120,
+    "choices": [
+     "Rest",
+     "Life",
+     "Harm",
+     "Block",
+     "View",
+     "Death",
+     "Fright",
+     "Open"
+    ],
+    "override": "escape",
+    "burst": [
+     12,
+     10
+    ],
+    "save": "CON"
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "tianxia.talent.formations.the_ring_runs_backwards": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.two_gates_have_moved": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.something_in_the_ground": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.i_have_been_here_before": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.dig_where_it_hurts": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.the_sky_is_a_lid": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "FORMATIONS_BASE_PAPER_WALL": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "paper_wall"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "ring_wall",
+    "applies_to": "self",
+    "zone": {
+     "name": "Paper Wall",
+     "shape": "cube",
+     "size_ft": 5,
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     },
+     "triggers": [],
+     "inside": [],
+     "wall": {
+      "blocks_movement": true,
+      "see_through": false,
+      "cover": "total",
+      "height_ft": 10,
+      "length_ft": 20,
+      "thick_ft": 1,
+      "material": "paper",
+      "object": {
+       "ac": 13,
+       "hp": "2*cl",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_paper_wall",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Paper Wall Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Paper Wall",
+      "effects": [
+       {
+        "type": "state",
+        "name": "paper_wall",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Paper Wall"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "shot_cover": [
+       {
+        "who": "ally",
+        "cover": 2,
+        "into": true,
+        "while": "paper_wall"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_paper_wall"
+ },
+ "FORMATIONS_BASE_COUNTING_FRAME": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "counting_frame"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "ring_beads",
+    "applies_to": "target"
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_counting_frame",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Counting Frame Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Counting Frame",
+      "effects": [
+       {
+        "type": "state",
+        "name": "counting_frame",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Counting Frame"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "inside": [
+       {
+        "id": "counting_frame",
+        "name": "Counting Frame",
+        "while": "counting_frame",
+        "who": "hostile",
+        "rule": {
+         "beads": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_counting_frame"
+ },
+ "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "drum_under_the_floor"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "target_reaction",
+    "applies_to": "target",
+    "options": [
+     {
+      "label": "Attack with a weapon",
+      "when": "weapon_target",
+      "effects": [
+       {
+        "type": "granted_weapon_attack"
+       }
+      ]
+     },
+     {
+      "label": "Attack with an Aspect",
+      "effects": [
+       {
+        "type": "cast_technique",
+        "name": "Drum Under the Floor",
+        "attack": true,
+        "any": true,
+        "max_cp": 0,
+        "economies": [
+         "ACTION",
+         "BONUS_ACTION"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_drum_under_the_floor",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Drum Under the Floor Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Drum Under the Floor",
+      "effects": [
+       {
+        "type": "state",
+        "name": "drum_under_the_floor",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Drum Under the Floor"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "duration": "until_end_of_current_turn"
+         }
+        ],
+        "while": "drum_under_the_floor"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_drum_under_the_floor"
+ },
+ "FORMATIONS_BASE_DOUBLE_IN_THE_POND": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "double_in_the_pond"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "ally",
+    "mark": "Double in the Pond",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Double in the Pond",
+      "applies_to": "target"
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "ally",
+    "mark": "Double in the Pond",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Double in the Pond",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Double in the Pond",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "target",
+    "roll_target": {
+     "kind": "incoming_attack"
+    },
+    "shared_next_attack": true,
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_double_in_the_pond",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Double in the Pond Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Double in the Pond",
+      "effects": [
+       {
+        "type": "state",
+        "name": "double_in_the_pond",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Double in the Pond"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "inside": [
+       {
+        "id": "double_in_the_pond",
+        "name": "Double in the Pond",
+        "while": "double_in_the_pond",
+        "who": "ally",
+        "rule": {
+         "decoy": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_double_in_the_pond"
+ },
+ "tianxia.talent.formations.new_pattern_layers_layering#long_corridor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "long_corridor"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "movement_bar",
+      "applies_to": "target",
+      "avoid": "any",
+      "area": "array",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_long_corridor",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Long Corridor Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Long Corridor",
+      "effects": [
+       {
+        "type": "state",
+        "name": "long_corridor",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Long Corridor"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "inside": [
+       {
+        "id": "long_corridor",
+        "name": "Long Corridor",
+        "while": "long_corridor",
+        "who": "hostile",
+        "rule": {
+         "long_way": 15
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_long_corridor"
+ },
+ "tianxia.talent.formations.new_pattern_layers_layering#second_bell": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "requires_state": "second_bell"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "inside": "array"
+  },
+  "effects": [
+   {
+    "type": "ring_turn",
+    "applies_to": "self"
+   },
+   {
+    "type": "ring_again",
+    "applies_to": "target"
+   },
+   {
+    "type": "state",
+    "name": "array_pulsed",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Array Pulsed"
+   },
+   {
+    "type": "state",
+    "name": "pulsed_second_bell",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Second Bell Pulsed"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY"
+    ],
+    "options": [
+     {
+      "label": "Second Bell",
+      "effects": [
+       {
+        "type": "state",
+        "name": "second_bell",
+        "applies_to": "self",
+        "duration": "concentration",
+        "label": "Second Bell"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "FORMATIONS_BASE_SET_ARRAY",
+     "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "tianxia.talent.formations.sovereign_of_the_world_diagram_domain_architect_apex",
+     "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
+     "tianxia.talent.formations.the_ground_i_carry",
+     "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "inside": [
+       {
+        "id": "second_bell",
+        "name": "Second Bell",
+        "while": "second_bell",
+        "who": "hostile",
+        "rule": {
+         "second_gate_save": "DISADVANTAGE"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "unless_state": "pulsed_second_bell"
+ },
+ "tianxia.talent.formations.stand_where_i_tell_you": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs": [
+    "people for a ring"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ring_people",
+    "applies_to": "target"
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.formations.stand_where_i_tell_you"
+    ],
+    "from_cl": 5,
+    "before_cl": 10,
+    "set": {
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.formations.stand_where_i_tell_you"
+    ],
+    "from_cl": 10,
+    "before_cl": 15,
+    "set": {
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.formations.stand_where_i_tell_you"
+    ],
+    "from_cl": 15,
+    "before_cl": 41,
+    "set": {
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 10
+       }
+      ]
+     ]
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Hand the Gates On",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "ring_people_turn",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.formations.a_thumb_on_the_ring": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.two_hands_on_one_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.one_ring_inside_another": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.the_country_has_a_ring": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.formations.wear_this_door": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ring_door",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.formations.crack_the_vein": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_crack",
+    "applies_to": "self",
+    "feet": 120,
+    "length": 60,
+    "dice": [
+     9,
+     8
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.formations.the_ground_i_carry": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "gates_free",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Everything you can put into an array, at no cost"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "profile": {
+     "counts_as": "array"
+    },
+    "at_once": "array_load"
+   },
+   {
+    "type": "state",
+    "name": "array_stands",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "label": "Formation Array"
+   },
+   {
+    "type": "bound_object",
+    "name": "Array Eye",
+    "kind": "eye",
+    "material": "jade",
+    "ac": 15,
+    "hp": "5*cl",
+    "guards_zone": true,
+    "native_lifecycle": true,
+    "immune": [
+     "POISON",
+     "PSYCHIC"
+    ],
+    "applies_to": "area"
+   },
+   {
+    "type": "choose_effects",
+    "applies_to": "self",
+    "name": "Pattern Layers",
+    "inscribe": true,
+    "result": "is inscribed",
+    "added_to": "FORMATIONS_BASE_SET_ARRAY",
+    "count": 2,
+    "lasting": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "gates_hung",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "The gates hang",
+    "ends": [
+     "gates_free"
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
+  }
+ },
+ "tianxia.talent.formations.cut_a_gate_out": {
+  "activation": {
+   "economy": "action",
+   "requires_state": "array_stands"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_cut",
+    "applies_to": "self",
+    "feet": 120,
+    "dice": [
+     20,
+     10
+    ],
+    "on_return": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 20,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.formations.the_gate_nobody_hung": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ring_ninth",
+    "applies_to": "self",
+    "feet": 120,
+    "dice": [
+     38,
+     10
+    ]
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "version.formations.doorless_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.formations.a_thumb_on_the_ring"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.formations.drillmasters_lineage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": [
+    "FORMATIONS_BASE_SET_ARRAY",
+    "FORMATIONS_BASE_COMBAT_ARRAY"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.formations.stand_where_i_tell_you"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.formations.stand_where_i_tell_you"
+    ],
+    "set": {
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.formations.the_sky_is_a_lid#count_to_eight": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "under_the_lid",
+      "applies_to": "self",
+      "duration": "end_of_current_turn",
+      "label": "You look up and count"
+     },
+     {
+      "type": "cast_technique",
+      "paid": true,
+      "anywhere": true,
+      "name": "The Sky Is a Lid",
+      "of": [
+       "tianxia.talent.formations.the_sky_is_a_lid#the_lid"
+      ]
+     },
+     {
+      "type": "state",
+      "name": "lid_laid",
+      "applies_to": "self",
+      "duration": "end_of_current_turn",
+      "label": "It was there already",
+      "ends": [
+       "under_the_lid"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.formations.the_sky_is_a_lid#the_lid": {
+  "activation": {
+   "economy": "action",
+   "requires_state": "under_the_lid"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "hours",
+   "amount": 8
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "gates_free",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "Everything you can put into an array, at no cost"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": {
+     "kind": "hours",
+     "amount": 8
+    },
+    "profile": {
+     "counts_as": "array"
+    },
+    "at_once": "array_load"
+   },
+   {
+    "type": "state",
+    "name": "array_stands",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 8
+    },
+    "label": "Formation Array"
+   },
+   {
+    "type": "bound_object",
+    "name": "Array Eye",
+    "kind": "eye",
+    "material": "jade",
+    "ac": 13,
+    "hp": "5+cl",
+    "guards_zone": true,
+    "native_lifecycle": true,
+    "immune": [
+     "POISON",
+     "PSYCHIC"
+    ],
+    "applies_to": "area"
+   },
+   {
+    "type": "choose_effects",
+    "applies_to": "self",
+    "name": "Pattern Layers",
+    "inscribe": true,
+    "result": "is inscribed",
+    "added_to": "FORMATIONS_BASE_SET_ARRAY",
+    "count": 2,
+    "lasting": {
+     "kind": "hours",
+     "amount": 8
+    }
+   },
+   {
+    "type": "state",
+    "name": "gates_hung",
+    "applies_to": "self",
+    "duration": "end_of_current_turn",
+    "label": "The gates hang",
+    "ends": [
+     "gates_free"
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
   }
  }
 }

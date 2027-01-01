@@ -572,6 +572,17 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     answers: list[dict[str, Any]] = []
     if creature is None or roll not in ROLLS:
         return answers
+    from .tempers import active
+    if roll == "save" and against:
+        held = active(creature)
+        change = sum(n for label, name, n in (("frightened", "Skittish", -1), ("charmed", "Headstrong", 1),
+                                              ("stunned", "Drowsy", 1)) if label in against and name in held)
+        if change:
+            answers.append({"amount": change, "mode": None, "source_id": source})
+    if roll == "check" and "Nosy" in active(creature):
+        change = {"perception": 2, "stealth": -2}.get(str(check).lower(), 0)
+        if change:
+            answers.append({"amount": change, "mode": None, "source_id": source})
     sources = (source, ability_of(engine, source))  # a scope names the action, or the ability it belongs to
     records = [(held, dict(held.data or {})) for held in creature.conditions.values() if held.condition_id == ROLL_RECORD]
     # An area gives those inside it its rule's "rolls" records for as long as they stay ("+2 to attack rolls").
@@ -672,7 +683,8 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")
-    data = {**({"ablative": row["ablative"]} if "ablative" in row else {}), "amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
+    data = {**{key: row[key] for key in ("melee_only", "ranged_only", "return_damage", "against_attack", "reflect") if row.get(key)},
+            **({"ablative": row["ablative"]} if "ablative" in row else {}), "amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
     for subject in effect_subjects(ctx, row, harmful=False):
@@ -686,12 +698,29 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
 
 def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
     """The held reductions on ``target`` against one damage type, as defense rows for typed_reactions._defenses."""
+    from .attack_provenance import current
+
+    def matches(data):
+        if data.get("against_attack"):
+            attack = current(engine)
+            return attack and attack["target_id"] == target.entity_id and attack["source"] == data["against_attack"]
+        if not (data.get("melee_only") or data.get("ranged_only")):
+            return True
+        attack = current(engine)
+        if not attack or attack["target_id"] != target.entity_id:
+            return False
+        from .attack_delivery import is_ranged
+        typed = attack["context"].typed
+        ranged = is_ranged(attack["effect"].get("attack_kind"), typed.get("range_ft"), typed.get("weapon"),
+                           engine._distance_actor_to_actor(attack["context"].actor, target))
+        return ranged == bool(data.get("ranged_only"))
+
     return [{"kind": ("reduction_before_resistance" if data.get("before_resistance") else "reduction"),
              "amount": int(data.get("amount") or 0), "damage_types": [kind],
              "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id, "grantor": held.source_actor_id,
              **({"spends": held.instance_id} if data.get("next") or data.get("ablative") else {})}
             for held in target.conditions.values() if held.condition_id == DEFENSE_RECORD
-            for data in [held.data or {}] if not data.get("damage_types") or kind in data["damage_types"]]
+            for data in [held.data or {}] if (not data.get("damage_types") or kind in data["damage_types"]) and matches(data)]
 
 
 

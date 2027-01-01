@@ -12,6 +12,7 @@ DATA = APP / "authority/typed_mechanics"
 sys.path.insert(0, str(APP))
 
 from non_aspect_authority.subpath_excerpts import bible_section, bible_section_at_line, bible_sections
+from combat.typed_executor import slug
 from tools.typed_mechanics_helpers import CATALOG, heading_tags, sources
 
 NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
@@ -42,9 +43,10 @@ def register_bible_section(sections: dict, book: str, heading_or_line: str | int
 
 def compile_catalog_sections(sections: dict) -> None:
     """Register the Methods, printed tool citations and Book 2 packet sources."""
-    book = "04_methods_and_foundations/01_cultivation_methods_catalog.md"
-    for heading in bible_sections(book, level=3):
-        register_bible_section(sections, book, heading, heading.split(" — ", 1)[0])
+    from non_aspect_authority.book import METHODS_BOOKS
+    for book in METHODS_BOOKS:
+        for heading in bible_sections(book, level=3):
+            register_bible_section(sections, book, heading, heading.split(" — ", 1)[0])
 
     # Register the printed sections cited by the Tool Proficiency Registry.
     from character_creation.starting_proficiency_authority import tool_proficiency_registry
@@ -104,6 +106,23 @@ def native_path_texts(sections: dict) -> dict[str, str]:
     return texts
 
 
+def table_rows(text: str, column: str):
+    """(name, words) of each table row that prints a rule. The column holds its name, alone or as "**Name.** words"."""
+    head = None
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.strip("|").split("|")] if line.startswith("|") else None
+        if not (cells and head):
+            head = cells
+        elif column in head and not set(line) <= set("|-: "):
+            _, name, words = re.fullmatch(r"(\*\*)?(.+?)\.?(?:\*\*(.*))?", cells[head.index(column)]).groups(default="")
+            fields = {title: re.sub(r"^\*\*([^*]+)\*\*$", r"\1", cell) for title, cell in zip(head, cells)
+                      if title != column and not re.fullmatch(r"d\d+", title)}
+            if not words and len(fields) == 1:
+                words = fields.popitem()[1]
+            yield name, "\n".join([*([words.strip().rstrip(".") + "."] if words else []),
+                                   *(f"**{title}:** {cell}" for title, cell in fields.items())])
+
+
 def bible_rules_texts(source_rows: list[dict], native_texts: dict[str, str]) -> dict[str, str]:
     """Printed text, including option and native Path entries with separate locators."""
     texts = {row["id"]: row["text"] for row in source_rows}
@@ -115,12 +134,17 @@ def bible_rules_texts(source_rows: list[dict], native_texts: dict[str, str]) -> 
         parent = bible_section(book, spec["within"]) if "within" in spec else None
         section = bible_section(book, spec["heading"], within=parent)
         text = section.text
+        if "rows" in spec:
+            # Each row of the section's tables is a rule of its own, and its key ends in its name.
+            also = [bible_section(book, heading).text.replace("### ", "#### ") for heading in spec.get("also", ())]
+            texts.update((key + slug(name), "\n\n".join((f"### {name}\n{words}", *also))) for name, words in table_rows(text, spec["rows"]))
+            continue
         if "item" in spec:
             label = f"- **{spec['item']}:**"
             matches = [line.strip() for line in text.splitlines() if line.lstrip().startswith(label)]
             if len(matches) != 1:
                 raise ValueError(f"{key}: expected one {label} in {book}:{section.line_start}")
-            text = matches[0]
+            text = f"### {spec['item']}\n{matches[0].removeprefix(label).strip()}"
         texts[spec.get("record", key)] = text
     texts.update(native_texts)
     return texts
@@ -170,12 +194,28 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
             raise ValueError(f"Duplicate abilities in {path.name}: {sorted(duplicates)}")
         records.update(book)
 
+    living = json.loads((DATA / "living_aspects.json").read_bytes())
+    for aspect, entry in living.items():
+        aspect_names[aspect] = entry["name"]
+        section = bible_section(entry["book"], entry["heading"].removeprefix("### "))
+        for key in [entry["base"], *entry["lessons"]]:
+            name = records[key]["name"]
+            records[key]["family"] = entry["family"]
+            line = (section.text.split("\n\n")[1] if key == entry["base"] else
+                    next(line for line in section.text.splitlines() if line.startswith(f"- **{name}**")))
+            # "- **Heavy Hand** *(Wild)* **Action** | **Range:** 30 ft. When ...": a record of its own has its name and its fields on top.
+            own = re.sub(r"^(?:- )?\*\*.+?\*\* \*\(.+?\)\* ", "", line)
+            texts[key] = f"### {name}\n" + re.sub(r"^(.*\| \*\*\w+:\*\* [^.|\n]+)\. ", r"\1\n", own)
+            rows.append({"id": key, "name": name, "kind": "base_ability" if key == entry["base"] else "talent",
+                         "aspect_id": aspect, "text": texts[key], "bible": True,
+                         "source": {"path": "authority/bible/" + entry["book"], "line": section.line_start,
+                                    "end_line": section.line_end, "text_sha256": section.section_sha256}})
     identities = {}
     for row in rows:
         identity = row.copy()
         key = identity.pop("id")
         identity.pop("text")
-        identity["name"] = row["name"].rstrip(":")
+        identity["name"] = re.sub(r"\s*\*\([^)]*\)\*", "", row["name"]).rstrip(":")
         identity["source"] = {k: v for k, v in row["source"].items() if k != "file_sha256"}
         identities[key] = identity
 
@@ -222,6 +262,7 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
     return {
         "release": "R1",
         "aspect_names": dict(sorted(aspect_names.items())),
+        "living_aspects": living,
         "resources": json.loads((DATA / "resources.json").read_bytes()),
         "talents_without_source_text": sorted(row["canonical_talent_id"] for row in catalog["talents"]
                                               if not texts.get(row["canonical_talent_id"])),

@@ -77,13 +77,13 @@ class Workshop:
         self.mechanics, self.who, self.numbers = {(name := names.get(key, key)): {**row, "mechanic_id": name} for key, row in made["mechanics"].items()}, made["who"], made["numbers"]
         self.names = made["aspect_names"]
         self.forged = {names.get(row["technique_id"], row["technique_id"]): row["primary_aspect_effect"]["talent_id"] for row in immortal.techniques(sheet)}
-        self.places = max(0, self.who["cl"] - 14)
+        self.places, _ = immortal.art_slots(sheet)
         block = sheet["aspects_and_talents"]
         self.aspects = block["aspect_record_ids"]
         self.main = self.aspects[0] if self.aspects else ""
         self.weapon = 5 + self.who["mod"] + (4 if self.who["cl"] >= 11 else 0)
         self.swing = 5 + self.who["cl"] + self.who["mod"]  # the damage of one good action: the measure of everything that is not damage
-        self.sources = {key: source for mechanic in self.mechanics.values() for key in immortal.source_ways(mechanic)
+        self.sources = {key: source for mechanic in self.mechanics.values() if "stock" not in mechanic for key in immortal.source_ways(mechanic)  # a Gu teaches no Art
                         if immortal.carries(source := immortal.source_of(key, self.mechanics))}
         self.marks = {row["mark"].replace("_", " ") for mechanic in self.mechanics.values() for row in immortal._walk([*mechanic.values()]) if row.get("type") == "mark"}
         self._made: dict[str, Any] = {}

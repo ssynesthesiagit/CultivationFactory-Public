@@ -47,6 +47,7 @@ def counters():
 
 def build(data, *, actors=7, records=300):
     from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
+    from combat.tabletop import ButtonStore
     rng = random.Random(17016)
     ids = [f'speedbench-{i}' for i in range(actors)]
     for i, pid in enumerate(ids):
@@ -60,6 +61,7 @@ def build(data, *, actors=7, records=300):
         path = data / 'character_sheets' / f'{pid}.json'
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(doc))
+        ButtonStore(data / 'tabletop_buttons').save_reactions(pid, {'all': 'auto', 'each': {}, 'options': {}}, [])  # no questions
     combat = CombatService(ROOT, data)
     walls = [{'id': str(i), 'shape': 'line', 'points': points,
               'blocks': 'sight_and_movement', 'height_ft': 10}

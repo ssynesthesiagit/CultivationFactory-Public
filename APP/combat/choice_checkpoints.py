@@ -36,12 +36,11 @@ def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=
         from .needle import asked_options
         from .effect_kinds import options as paid_options
         from .save_adjustments import repeat_choices
-        from .alternative_payments import options as spend_options
         from .targeting import willing_options
         args = (engine, intent, checkpoint, reactor_id, reaction_id, trigger)
         specs = [spec for spec in (
             asked_options(engine, reactor_id, trigger), paid_options(*args),
-            repeat_choices(*args), spend_options(*args), willing_options(*args)) if spec is not None]
+            repeat_choices(*args), willing_options(*args)) if spec is not None]
     if not specs:
         return False, None
     if len(specs) != 1:

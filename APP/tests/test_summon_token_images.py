@@ -61,9 +61,10 @@ def _engine_for(groups: list[str]):
 
 
 def _rule_kinds() -> list[str]:
-    """Every creature kind a compiled character can bring: the creatures and the companions in summons.json."""
+    """Every creature kind a compiled character can bring: the creatures, the companions and the changing forms in summons.json."""
     table = summons.rules()
-    return sorted(set(table["creatures"]) | set(table["beasts"]))
+    forms = {kind for family in table["form_families"].values() for kind in family["forms"]}
+    return sorted(set(table["creatures"]) | set(table["beasts"]) | forms)
 
 
 def _png_bytes() -> bytes:

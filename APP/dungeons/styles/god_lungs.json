@@ -1,0 +1,337 @@
+{
+ "name": "Two Harvests of Yellow",
+ "about": "Families fly kites through the warm pollen storms and beat the yellow dust into cakes. The wind has turned and a whole crop is coming back in the faces of the pickers.",
+ "color": "#d7b84e",
+ "look": "honey light through thin silk and drifts of yellow dust",
+ "land": "ocean",
+ "habitat": "height",
+ "shape": "gallery",
+ "places": [
+  "meadow",
+  "heights",
+  "rope_gorge",
+  "field",
+  "cliff_camp"
+ ],
+ "layouts": [
+  "spokes",
+  "twin",
+  "spine",
+  "islands"
+ ],
+ "hazards": [
+  "deep_sand",
+  "fire"
+ ],
+ "denizens": [
+  "relay_kennels",
+  "storm_chasers",
+  "herd_and_hunter",
+  "hive",
+  "beast_tamers"
+ ],
+ "aspects": [
+  "Air",
+  "Flowers",
+  "Weather"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "plots": [
+  "burning",
+  "rescue",
+  "the_hunt",
+  "lost_expedition",
+  "plague_ward",
+  "waking_beast"
+ ],
+ "rooms": [
+  "Kite Orchard",
+  "Flour Cut",
+  "Cough Bridge",
+  "Bee Paddock",
+  "Kite Tail Bazaar",
+  "Sneeze Shrine",
+  "Dust Press",
+  "Bumblebee Cut",
+  "Twelve Sail Fence",
+  "Sleeve Mill"
+ ],
+ "details": [
+  "A yellow cloud comes apart around a single wet finger.",
+  "The same straw hat sails past twice.",
+  "Two grandmothers shake a kite into a wok.",
+  "A porter sneezes a clean window in a dusty screen.",
+  "A warm draught fills a pair of trousers till they stand.",
+  "The bees cling to the downwind side of a mule.",
+  "A cart stands buried to its axles in yellow dust. The donkey has eaten a way out.",
+  "Sparks crawl along a silk line as it pays out.",
+  "A child has drawn a face on the back of his veil for the return wind.",
+  "An orchard keeper ties each flower shut against the return wind.",
+  "A rooster tries to crow into the gale. Only his tail makes a sound.",
+  "A torn kite jerks on the horns of a goat.",
+  "An empty sack strains at a hitching post like a hungry dog.",
+  "A woman shakes a gourd of loose teeth at the crows. She still has three of her own."
+ ],
+ "finds": [
+  "a little kite sewn from a school shirt",
+  "a brick of bitter yellow pollen",
+  "a bee veil with a drinking tube",
+  "a swallow feather on a spinning pin",
+  "a thumb ring for flying line",
+  "a pair of nose plugs on a chain",
+  "a greased silk collecting tail",
+  "a wooden cake stamp cut like a cloud",
+  "a jar of honey with a drowned flower",
+  "a silk wind sock with a mouth at each end",
+  "a skein of crackling ramie",
+  "a fan dusted with the print of a bee"
+ ],
+ "lords": [
+  {
+   "name": "Kite Granny",
+   "sign": "A kite with a patched grey braid dips among the others.",
+   "aim": "cut the lines before the pickers go up with them"
+  },
+  {
+   "name": "The Bee Cousin",
+   "sign": "A beekeeper kneels at a wicker cage and passes cakes between the bars.",
+   "aim": "ransom the only queen that can find her way home against the wind"
+  },
+  {
+   "name": "The Man Who Counts Sneezes",
+   "sign": "A tally board shows a copper beside each dab of yellow.",
+   "aim": "tax the harvest still up people's noses"
+  },
+  {
+   "name": "The Bride of Fair Weather",
+   "sign": "Scarlet streamers fly back into a bridal chair.",
+   "aim": "carry a wedding party home on the return wind"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A cooking spark skips toward a thick cloud of powder blowing across the path.",
+   "skills": [
+    "Nature",
+    "Survival"
+   ],
+   "answer": "A wet coat smothers the brazier as the yellow cloud rolls over it."
+  },
+  "barrier": {
+   "text": "A huge silk tail is wound tight around the crossing, drawing the rails together.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "A loop slips over a post and the rails spring apart."
+  },
+  "lock": {
+   "text": "The pollen chest opens on a sequence of pulls on its kite strings.",
+   "skills": [
+    "Sleight of Hand",
+    "Performance"
+   ],
+   "answer": "A wooden bird hops off its perch and the lid rises.",
+   "clue": "The song for opening the chest goes Short, long, long, short."
+  },
+  "puzzle": {
+   "text": "The wind always reverses at the next heave. Loose dust is flying toward the windpipe now. Which net will catch a fresh load released just after the next turn?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "The fresh dust blows away from the windpipe into the open bag.",
+   "options": [
+    "The net away from the windpipe",
+    "The net toward the windpipe",
+    "The net across the side gully"
+   ]
+  },
+  "trial": {
+   "text": "One flyer must reel in a live hive on a broken kite without shaking it loose.",
+   "skills": [
+    "Animal Handling",
+    "Sleight of Hand"
+   ],
+   "answer": "The hive settles upright in a winnowing tray. One bee comes out to look."
+  },
+  "bargain": {
+   "text": "A sifter offers a tent lined with wet cloth for any find. She lets her bees inspect all purchases.",
+   "skills": [
+    "Persuasion",
+    "Nature"
+   ],
+   "answer": "She pats the seams with a wet towel until the last yellow thread of dust stops blowing through."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Kite Tail Casket",
+   "look": "A long bamboo case floats waist high at the end of a train of silk bows.",
+   "close": "The last bow has pulled so hard on its peg that the wood has grown hot."
+  },
+  {
+   "kind": "container",
+   "name": "Cake Drum",
+   "look": "A broad flour drum sits in a ring of stones with a rolling pin across the lid.",
+   "close": "Round prints all over the lid show where the cook sits to keep breakfast down."
+  },
+  {
+   "kind": "container",
+   "name": "Bee Master's Satchel",
+   "look": "A stiff bag of yellow hide wears a fringe of little wax people.",
+   "close": "Each has both hands over its mouth and a bee hole in its hat."
+  },
+  {
+   "kind": "remains",
+   "name": "High Picker",
+   "look": "A kite trails a dead picker in wide circles just above his ladder.",
+   "close": "On each low pass his toes brush a little more yellow off the top rung."
+  },
+  {
+   "kind": "remains",
+   "name": "Buried Baker",
+   "look": "A baker lies dead under a drift that keeps the shape of his last great sneeze.",
+   "close": "The clean fan in front of his face reaches all the way to the cold stove."
+  },
+  {
+   "kind": "records",
+   "name": "Family Recipe",
+   "look": "Big brown letters baked into a sheet of cake hang from a line under the eaves.",
+   "close": "Hungry mouths have taken the margin right up to the first pinch of salt.",
+   "reads": "My daughters, before you wet the flour, see which way your sleeves are blowing."
+  },
+  {
+   "kind": "records",
+   "name": "Flyer's Almanac",
+   "look": "A row of bamboo strips turns in the wind to show a second set of dates.",
+   "close": "The day of the big blow has a scorch across both sides.",
+   "reads": "I set down what came back over the ridge for those born after the wind turned."
+  },
+  {
+   "kind": "plant",
+   "name": "Throat Pears",
+   "look": "Small yellow pears swell in the lee of a stone till the skins go clear.",
+   "close": "The juice in a split one sets hard round a struggling bee."
+  },
+  {
+   "kind": "plant",
+   "name": "Thunder Comb",
+   "look": "Dark honeycomb hangs between two flying lines that crackle in the dry air.",
+   "close": "Small blue sparks run from cell to cell where a knife has cut the wax."
+  },
+  {
+   "kind": "person",
+   "name": "Kite Aunt",
+   "look": "A woman winds silk round her waist while a dozen kites pull her plait straight up.",
+   "close": "Her husband sits on a corner of her skirt with both hands clapped over his nose.",
+   "says": "If he sneezes again I'll be taking the house with me.",
+   "wants": "a heavy stone"
+  },
+  {
+   "kind": "person",
+   "name": "Miller's Little Ox",
+   "look": "A boy with a pair of buns for horns walks a stone wheel through the dust.",
+   "close": "Each horn lacks one bite on the side away from the miller's window.",
+   "says": "Mind you moo if he looks out, I'm due a rest.",
+   "wants": "a lick of molasses"
+  },
+  {
+   "kind": "perilous",
+   "name": "Embroidered Wing",
+   "look": "A wing sewn with seed pearls flaps among taut lines that slice the flying chaff in half.",
+   "close": "A pearl drops at each gust and bounces away into the yellow."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Cake Mould",
+   "look": "A silver mould rocks on the hot stone under a press that falls with every gust.",
+   "close": "The last cake lies flat as paper with the cook's tongs stamped into it."
+  },
+  {
+   "kind": "spring",
+   "name": "Flower Thimble",
+   "look": "A great blue flower tips a cup of cool nectar toward the shade.",
+   "close": "Yellow dust gathers on the lip and swells to a plug at the first drop."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Clear Air",
+   "look": "A little clay nose rises above a tray of offerings on the windy side of a wall.",
+   "close": "The left nostril draws in a slow thread of smoke from a cold stick of incense."
+  },
+  {
+   "kind": "machine",
+   "name": "Gale Organ",
+   "look": "A bank of bamboo pipes feeds a pair of leather bellows under a treadle.",
+   "close": "The long pipe has coughed a heap of yellow meal over the far end of the lever."
+  },
+  {
+   "kind": "statue",
+   "name": "Old Man Autumn",
+   "look": "A straw giant with an amber tooth bites down on a whole sheaf of kites.",
+   "close": "The farmers have tied his jaw shut with the strongest line they make."
+  },
+  {
+   "kind": "vantage",
+   "name": "Sky Fisher's Hood",
+   "look": "A silk hood with a clear pane of mica turns on a pole above the drift.",
+   "close": "The wind scours a wider view through the mica every day and now the middle bends."
+  },
+  {
+   "kind": "nest",
+   "name": "Flour Bat",
+   "look": "A small bat sleeps inside a rolled kite with its nose tucked in a fold.",
+   "close": "A pink wing opens just far enough to sweep the yellow off a row of pups."
+  },
+  {
+   "kind": "game",
+   "name": "Which Way First",
+   "look": "Two teams of beetles wait on a silk ribbon with a purse at either end.",
+   "close": "The dealer rubs peach skin on the purse that lies upwind."
+  },
+  {
+   "kind": "vault",
+   "name": "Crop Chest",
+   "look": "A low chest of waxed elm sits under a millstone with a narrow cut through both.",
+   "close": "A brass wing lines each side of the cut and meets its mate at the tip.",
+   "key": "Cicada of Brass"
+  },
+  {
+   "kind": "cache",
+   "name": "Picker's Lunch Kite",
+   "look": "A tiny kite flies upside down below the lip of a cliff with a bundle for ballast.",
+   "close": "A loop in its tail fits the crook of a picker too hungry to climb."
+  },
+  {
+   "kind": "trace",
+   "name": "Cough Rings",
+   "look": "Rings of damp flour mark a path along the sheltered edge of the drifts.",
+   "close": "Each wet ring is a little smaller than the last and the gaps grow longer."
+  },
+  {
+   "kind": "echo",
+   "name": "Wind Master's Mat",
+   "look": "A woven mat rises at the corners while the dust lies still in its lap.",
+   "close": "You feel a whole hillside of kites tug at the roots of your hair."
+  },
+  {
+   "kind": "bell",
+   "name": "Bee Horn",
+   "look": "A horn of rolled bark points into the wind from a mound of old hive stands.",
+   "close": "The mouthpiece is wide enough to blow through with both cheeks full of cake.",
+   "call": "A deep buzz climbs until the kite lines sing along."
+  }
+ ],
+ "stairs": [
+  "A stair dips under a drift and every gust sends a soft yellow footfall down ahead of you.",
+  "Warm wind blows up through the slats of a ladder with the smell of cake just starting to burn.",
+  "Loose silk snaps below the ledge where the steps turn the colour of honey."
+ ]
+}

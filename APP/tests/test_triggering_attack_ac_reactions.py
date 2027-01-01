@@ -74,7 +74,7 @@ MECHANIC = {
 def _compiled_rows() -> list[dict]:
     bundle = compile_character(SHEET, actor_id=REACTOR,
                                typed_authority={"mechanics": {TEST_ID: MECHANIC}},
-                               reaction_plan={"ask": True})
+                               reaction_plan={"all": "ask"})
     rows = [row for row in bundle["typed_reactions"] if row.get("feature_id") == TEST_ID]
     for row in rows:  # the Ask-me plan metadata the compiler stamps on player-decision rows
         row["ask"] = True
@@ -133,7 +133,7 @@ def test_attack_only_ac_option_still_grants_ac_against_the_triggering_attack():
     reactor, ally, foe = (engine.state.actors[x] for x in (REACTOR, ALLY, FOE))
     spec = {"attack_bonus": 0, "range_ft": 5,
             "source_definition_id": "test:foe_strike", "action_name": "Test strike"}
-    typed_reactions._offer_ally_attacked(engine, ally, foe, spec, None)
+    typed_reactions.on_attacked(engine, foe, ally, spec)
     assert spec["attack_only_ac"] == [(ally.entity_id, TEST_ID, 2)]
     assert not reactor.reaction_available
 

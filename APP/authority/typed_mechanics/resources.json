@@ -1063,7 +1063,9 @@
   "max": "none",
   "start": 0,
   "duration": "persistent",
-  "owners": ["Aspect: Way of Alchemy"]
+  "owners": [
+   "Aspect: Way of Alchemy"
+  ]
  },
  "impurity": {
   "name": "Impurity",
@@ -2377,6 +2379,17 @@
   "duration": "until_removed",
   "owners": [
    "Subpath: tianxia.tradition.spirit.choir_of_the_unopened_eye"
+  ]
+ },
+ "openings": {
+  "name": "Openings",
+  "kind": "pool",
+  "max": 7,
+  "start": 0,
+  "per_creature": true,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Primal Chaos"
   ]
  }
 }

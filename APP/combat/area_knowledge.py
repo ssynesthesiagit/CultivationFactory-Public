@@ -54,9 +54,15 @@ def needs_sight(engine, action):
 
 
 def origin_allowed(engine, actor, action, destination):
-    """A zone may require one of ``ground_state`` at the aim (["natural 0 wood"]) or one of ``own_ground`` on the user's square (["wielding staff"])."""
+    """A zone may require one of ``ground_state`` at the aim (["natural 0 wood"]) or one of ``own_ground`` on the user's square (["wielding staff"]);
+    an area ``on_pickup`` is aimed at one of the user's own pickups."""
     from .event_filters import _in_state
 
+    if ((action.parameters.get("typed") or {}).get("area") or {}).get("on_pickup"):
+        from .field_pickups import PICKUPS
+        from .needle import cell_id
+        if cell_id(destination) not in actor.turn_flags.get(PICKUPS, ()):
+            return False
     zone = (action.parameters.get("typed") or {}).get("zone_spec") or {}
     if zone.get("ground_state"):
         aim = actor.model_copy(update={"position": destination})

@@ -57,7 +57,7 @@ test("action summary and reaction help explain costs, saves and player control",
   assert.match(summary, /^Action · Cost: 2 Stamina/);
   assert.match(summary, /Strength or Dexterity save, DC 14/);
   assert.match(summary, /On failure/);
-  assert.match(reactionHelp(), /Ask me.*Use or Pass.*automatic reactions.*AI-controlled/);
+  assert.match(reactionHelp(), /Ask stops the fight.*Auto is decided for you.*Off is never used/);
 });
 
 test("reaction help stands in the summary of a reaction only", () => {
@@ -65,8 +65,8 @@ test("reaction help stands in the summary of a reaction only", () => {
   const summary = actionSummary(reaction);
   assert.match(summary, /Cost: 2 Stamina/);
   assert.match(summary, /Reduce the triggering damage/);
-  assert.match(summary, /Ask me.*Use or Pass.*automatic reactions.*AI-controlled/);
-  assert.doesNotMatch(actionSummary({...reaction, economy: "ACTION"}), /Ask me/);
+  assert.match(summary, /Ask stops the fight.*Auto is decided for you.*Off is never used/);
+  assert.doesNotMatch(actionSummary({...reaction, economy: "ACTION"}), /set to Ask/);
 });
 
 test("floating action disclosure contains the complete rules", () => {

@@ -19,7 +19,8 @@ def reaction_completed(engine, actor, source, *, consumes_reaction=True, already
     if actor.active and actor.life_state is None and not denied:
         return True
     if consumes_reaction:
-        actor.reaction_available = False
+        from .reaction_spent import take
+        take(engine, actor, source)
     benefit = 'reaction' if consumes_reaction else 'benefit'
     engine._append_event('PASSIVE_TRIGGERED', source, actor_id=actor.entity_id,
         payload={'log': f'{actor.display_name} cannot finish this {benefit} after paying its cost.'})

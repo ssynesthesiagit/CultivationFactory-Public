@@ -37,7 +37,7 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
             sheet_file = scratch / "character_sheets" / f"{IDS[n].split('.')[-1]}.json"
             sheet_file.parent.mkdir(parents=True, exist_ok=True)
             sheet_file.write_text(json.dumps(doc))
-        bundles = [compile_character(doc, actor_id=aid, reaction_plan={'ask': True}) for aid, doc in zip(IDS, docs)]
+        bundles = [compile_character(doc, actor_id=aid, reaction_plan={"all": "ask"}) for aid, doc in zip(IDS, docs)]
         svc = CombatService(APP, scratch)
         table = TabletopService(svc, scratch)
         arena = svc.tabletop_maps.save({'display_name': 'Focused open yard', 'width_squares': 12, 'height_squares': 10, 'walls': [], 'starts': {'team1': [[4, 3], [4, 4]], 'team2': [[3, 3], [10, 7]]}})

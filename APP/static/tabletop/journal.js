@@ -1,5 +1,7 @@
 // The sheet's cultivation journal: the Aspects this character knows, what it saw in its last fight, and what else it has come across (creation/journal.py). Only that is offered when it gains levels.
 
+import {relayed} from "./dom.js?v=tablelook1";
+
 export function initJournal({h, $, send, url, toast, roll}) {
   const root = $("journal-root");
   const ask = (path, body = {}) => send(url(`advancement/ways/${path}`), body);
@@ -68,7 +70,7 @@ export function initJournal({h, $, send, url, toast, roll}) {
         open.length ? h("ul", null, ...open.map(met)) : h("p", null, "Nothing yet.")),
       group("witnessed", "Seen in a fight", "You know what it does, and not yet how. A sect's library or a bookseller may have a manual on it."),
       group("heard", "Only heard of", "Somebody who has it could show you, or a manual on it."),
-      h("section", null, h("h2", null, "Write down what you came across"), form()));
+      relayed() ? "" : h("section", null, h("h2", null, "Write down what you came across"), form()));
   }
 
   return async () => {

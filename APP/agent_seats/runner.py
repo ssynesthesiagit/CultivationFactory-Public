@@ -1082,9 +1082,7 @@ class SeatRunner:
                 raise TabletopError("TABLETOP_STALE", "The fight moved on; the table has refreshed.", 409)
             if not raw:
                 raise TabletopError("TABLETOP_STALE", "The saved choice has changed. Reopen the table.", 409)
-        # reaction_choices lists alternative menu contexts for the table's prompt; the
-        # primary context is the only one the answer contract validates against.
-        context = ReactionContext.model_validate({k: v for k, v in raw.items() if k != "reaction_choices"})
+        context = ReactionContext.model_validate(raw)
         if not owner:
             if (context.choice_trigger or {}).get("gm_adjudication"):
                 return None

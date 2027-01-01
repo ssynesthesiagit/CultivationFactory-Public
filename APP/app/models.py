@@ -42,11 +42,15 @@ class CombatCreatureRequest(StrictModel):
     """A creature of the bestiary for a fight (creatures/beast.py build)."""
 
     animal: str
+    gu: str | None = None
+    mountain: str | None = None
     great: str | None = None
     adult: bool = False
     template: str | None = None
     core: str = "base"
     divine: str | None = None
+    labyrinth: dict | None = None
+    seed: int | None = None
     cl: int = 0
     name: str | None = None
 
@@ -132,10 +136,10 @@ class TabletopActRequest(TabletopCandidateRequest):
     source: str
     destination: dict[str, StrictInt] | None = None
     after: int = Field(default=0, ge=0)
-    # Repeat explicit action selections unchanged when answering a saved Ask me prompt.
+    # Repeat explicit action selections unchanged when answering a saved reaction question.
     option_ids: list[str] | None = None
     composition: TabletopCompositionRequest | None = None
-    # Answers to the Ask me reaction prompts this action raised so far: ReactionDecision rows.
+    # Answers to the reaction questions this action raised so far: ReactionDecision rows.
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)
     # A question comes back without reserving the action, so the player can still cancel it.
     gather: StrictBool = False
@@ -320,15 +324,10 @@ class TabletopSummonsRequest(StrictModel):
 
 
 class TabletopReactionsRequest(StrictModel):
-    """Which reactions a character uses, most important first, and which never;
-    mode "auto" lets combat decide. ``hold`` is the first version's single held reaction."""
+    """How a character uses its reactions (combat/reaction_plan.py)."""
 
-    mode: Literal["auto", "custom", "ask"] = "auto"
-    order: list[str] = Field(default_factory=list, max_length=60)
-    off: list[str] = Field(default_factory=list, max_length=60)
-    hold: str | None = Field(default=None, max_length=240)
-    # A "Choose one" reaction's picked option, by reaction id; kept in either mode.
-    options: dict[str, int] = Field(default_factory=dict)
+    all: Literal["ask", "auto", "off"]
+    each: dict[str, Literal["ask", "auto", "off"]] = Field(default_factory=dict, max_length=200)
 
 
 class TabletopPoweringRequest(StrictModel):

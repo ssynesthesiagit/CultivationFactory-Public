@@ -103,27 +103,27 @@ def typed_numbers(value, key=""):
 
 
 def unprinted_numbers():
-    """record id -> the typed numbers neither its Bible section (heading to heading) prints nor one whose name or heading it names."""
+    """record id -> the typed numbers neither its Bible section (heading to heading) prints nor one whose name or heading it names, capitals and all."""
     authority = json.loads((APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))
     pages, result, texts = {}, {}, {}
-    named = {"iron fist dice": {12}, "tug the joint": {60}}  # 40_iron_fist.md:21, from Nascent Soul on; 53_puppetry.md:26, the Control Threads
+    named = {"Iron Fist Dice": {12}, "Tug the Joint": {60}}  # 40_iron_fist.md:21, from Nascent Soul on; 53_puppetry.md:26, the Control Threads
     for record_id, record in authority["mechanics"].items():
         source = record.get("source") or {}
         if not source.get("path", "").startswith("authority/bible"):
             continue
         if source["path"] not in pages:
-            pages[source["path"]] = (APP / source["path"]).read_text(encoding="utf-8").lower().replace(",", "").splitlines()
+            pages[source["path"]] = (APP / source["path"]).read_text(encoding="utf-8").replace(",", "").splitlines()
         lines, first, last = pages[source["path"]], source["line"] - 1, source["end_line"]
         while first and not re.match("#{1,3} ", lines[first]):
             first -= 1
         while last < len(lines) and not re.match("#{1,3} ", lines[last]):
             last += 1
-        text = "\n".join(lines[first:last])
+        texts[record_id] = "\n".join(lines[first:last])
+        text = texts[record_id].lower()
         printed = {int(number) for number in re.findall(r"\d+", text)}
         printed |= {WORD_NUMBERS[word] for word in re.findall("[a-z]+", text) if word in WORD_NUMBERS}
         printed |= {fewer for most in re.findall("up to ([a-z]+)", text) for fewer in range(1, WORD_NUMBERS.get(most, 0))}
-        texts[record_id] = text
-        for name in [record["name"].lower(), *re.findall("^####+ (.+)$", text, re.M)]:
+        for name in [record["name"].replace(",", ""), *re.findall("^####+ (.+)$", texts[record_id], re.M)]:
             if " " in name:
                 named.setdefault(name, set()).update(printed)
         levels = printed.union(*(found for name, found in REALM_LEVELS.items() if re.search(rf"\b{name}\b", text)))
@@ -134,7 +134,7 @@ def unprinted_numbers():
             result[record_id] = missing
     for record_id in result:
         for name, printed in named.items():
-            if name in texts[record_id]:
+            if name in texts[record_id] and re.search(rf"{re.escape(name)}(?![a-z])", texts[record_id]):  # "Winter Store" is not "Winter Stores the Blow"
                 result[record_id] -= printed
     return {record_id: sorted(missing) for record_id, missing in result.items() if missing}
 

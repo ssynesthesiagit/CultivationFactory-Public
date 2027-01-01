@@ -126,6 +126,11 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
     )
     if kind == "condition":
         engine._reconcile_reaction_after_condition_removal(holder, [row])
+        if (row.data.get("rule") or {}).get("fatal_expiry"):
+            from .life_state import die
+            from .history_feed import note
+            note(engine, source, holder, f"{row.data['label']} ends. {holder.display_name} dies.")
+            die(engine, holder, "expired", row.source_definition_id)
     if kind == "condition" and (expiring or row.data.get("also_on_removal")) and row.data.get("on_expire"):
         from .typed_executor import expired
 
@@ -1589,9 +1594,11 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     ``dealt`` limits a state family to what the target inflicted; ``remove_condition`` reads its suffix as ``$ended``.
     ``companions`` ends effects ``of`` the listed abilities from the same maker and activation when the ended technique
     is among the ``records`` of the user's ``recorded_in`` state.
+    ``newest: n`` ends the n latest of those that have a duration.
     ``remember: true`` lets a later repeat_save with ``conditions: "ended"`` repeat only the condition actually ended in this use."""
     from . import typed_executor
     from .area_safety import resists_cleansing
+    from .concentration import made_at
     from .source_expressions import can_dispel
 
     if grip := eff.get("remember_holders"):
@@ -1684,6 +1691,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                             and not (kind == "condition" and item.condition_id.removeprefix(CONDITION_PREFIX).startswith(_BOOKKEEPING))]
             else:
                 eligible = [row for row in eligible if row[2] is chosen]
+        elif eff.get("newest"):
+            eligible = sorted((row for row in eligible if row[2].expires_on), key=lambda row: made_at(row[1], row[2]) or 0)[-eff["newest"]:]
         elif not all_instances:
             eligible = eligible[:1]
         if resist := eff.get("resist"):

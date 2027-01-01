@@ -47,7 +47,7 @@ def limit_for_cl(cl: int, configured: dict[str, Any] | None = None) -> int | Non
     for lowest, count in configured.get("limits_by_cl") or [[1, 1]]:
         if int(cl) >= int(lowest):
             best = int(count)
-    return max(1, best)
+    return max(configured.get("linked", 1), best)
 
 
 def rules_for_bundle(bundle: dict[str, Any]) -> dict[str, Any]:
@@ -93,7 +93,7 @@ def upkeep(engine: Any, actor: Any, *, failed: bool = False) -> bool:
     if waived and not failed:
         return False
     covered = sources(actor)[-2:]
-    options = [*(["pay"] if not failed and actor.resources.get(rule["resource_id"], 0) >= rule["upkeep"] else []), *covered]
+    options = [*(["pay"] if not failed and engine._can_pay(actor, [(rule["resource_id"], rule["upkeep"])]) else []), *covered]
     chosen = pick(engine, actor, "spare_concentration", rule["name"], options, subject=actor, optional=False, preferred=options[:1],
                   labels={"pay": f"Spend {rule['upkeep']} Qi and keep them all", **{source: f"End {_name(engine, source)}" for source in covered}},
                   trigger="Failed Concentration save" if failed else f"{rule['name']}: your turn begins")
@@ -104,6 +104,11 @@ def upkeep(engine: Any, actor: Any, *, failed: bool = False) -> bool:
                    if state and state.source_definition_id == chosen[0])
     end_copy(engine, actor, started, "FAILED_DAMAGE_CHECK" if failed else "DISMISSED")
     return True
+
+
+def linked(engine, actor):
+    return any(b["actor_id"] == actor.entity_id and rules_for_bundle(b).get("linked")
+               for b in getattr(engine, "typed_bundle_documents", ()) or ())
 
 
 def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool = True) -> int:

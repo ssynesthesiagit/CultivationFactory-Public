@@ -117,12 +117,22 @@ def granted(engine, attacker_id, target, ranged=False, origins=()):
     return cover
 
 
+def in_cloud(engine, target, viewer=None):
+    return any(body.active and opposed(body, target) and (viewer is None or opposed(body, viewer))
+               and (radius := c.data.get("rule", {}).get("cloud_radius"))
+               and engine._distance_actor_to_actor(body, target) <= radius
+               and (viewer is None or engine._distance_actor_to_actor(body, viewer) <= radius)
+               for body in engine.state.actors.values() for c in body.conditions.values())
+
+
 def reduction(engine, attacker, target, cover, mode=None):
     from .shot_geometry import action
     from .typed_reactions import attack_defenses
     current = action(engine, attacker)
     if current is None or not cover or cover > 5:
         return None
+    if cover == 2 and in_cloud(engine, target):
+        return 1
     typed = current.parameters.get('typed') or {}
     from .attack_modes import next_attack_marks
     if any(shot.get("ignore_cover") for _, shot in next_attack_marks(attacker, target)):

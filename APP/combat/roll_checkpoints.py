@@ -297,10 +297,19 @@ def end_auspice(engine: Any, bearer: Any, condition: Any, why: str) -> None:
 
 def _release(engine: Any, actor: Any, roll: Any, dc: int | None) -> int | None:
     """A bearer within range of the ally's check Releases the Auspice when that turns the ally's failure into a success."""
-    from . import typed_reactions
+    from .reaction_moment import Moment
 
     if dc is None or roll.total >= dc:
         return None
+    return Moment(engine, CHECKPOINT, _release_answers, {"actor_id": actor.entity_id, "target_id": actor.entity_id, "roll_kind": "check"},
+                  actor=actor, roll=roll, dc=dc).run()
+
+
+def _release_answers(m: Any) -> Any:
+    from . import typed_reactions
+    from .reaction_moment import Answer
+
+    engine, actor, roll, dc = m.engine, m.actor, m.roll, m.dc
     for bearer in sorted(engine.state.actors.values(), key=lambda row: row.entity_id):
         if bearer.entity_id == actor.entity_id or bearer.team_id != actor.team_id:
             continue
@@ -312,12 +321,11 @@ def _release(engine: Any, actor: Any, roll: Any, dc: int | None) -> int | None:
             if not reach or roll.natural_result >= floor or roll.total + floor - roll.natural_result < dc:
                 continue
             row = {"feature_id": condition.source_definition_id, "ask": True}
-            if (engine._distance_actor_to_actor(bearer, actor) > reach or not typed_reactions._can_react(engine, bearer, row)
-                    or not typed_reactions._consent(engine, row, bearer, CHECKPOINT)):
+            if engine._distance_actor_to_actor(bearer, actor) > reach or not typed_reactions._can_react(engine, bearer, row) \
+                    or not (yield Answer(row, bearer, name="Release the Auspice")):
                 continue
             with activation(engine, bearer, condition.source_definition_id):
                 typed_reactions._open(engine, row, bearer, (actor.entity_id,), CHECKPOINT)
-                bearer.reaction_available = False
                 note(engine, condition.source_definition_id, bearer,
                      f"{bearer.display_name} releases the Auspice: {actor.display_name}'s d20 {roll.natural_result} counts as {floor}.", (actor,))
                 end_auspice(engine, bearer, condition, "RELEASED")

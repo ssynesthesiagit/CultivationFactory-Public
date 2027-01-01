@@ -1,0 +1,337 @@
+{
+ "name": "Snow School",
+ "about": "On the frozen lake apprentices sell reminders to masters who forget their last knack at each thump. The thaw has washed all the lessons off the ice just as the sawyers begin to sink.",
+ "color": "#8babc7",
+ "look": "cold blue through scored ice and pine shavings",
+ "land": "ocean",
+ "habitat": "snow",
+ "shape": "gallery",
+ "places": [
+  "frozen_lake",
+  "snow_village",
+  "frozen_falls",
+  "pine_forest",
+  "ice_cave"
+ ],
+ "layouts": [
+  "loop_of_loops",
+  "islands",
+  "maze",
+  "spine"
+ ],
+ "hazards": [
+  "ice",
+  "rubble"
+ ],
+ "denizens": [
+  "relay_kennels",
+  "ice_born",
+  "exiles",
+  "hermit_and_beasts",
+  "oathkeepers"
+ ],
+ "aspects": [
+  "Ice",
+  "the Axe",
+  "the Jester"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "plots": [
+  "rescue",
+  "last_disciple",
+  "lost_expedition",
+  "flooding",
+  "trial_of_the_dead",
+  "two_masters"
+ ],
+ "rooms": [
+  "Ice Alphabet",
+  "Tuition Hole",
+  "Snow Desk",
+  "Pine Slip",
+  "Runners of Ink",
+  "Riddle Bank",
+  "Master's Seat",
+  "Chisel Dock",
+  "Dunce Ferry",
+  "Lesson Cut"
+ ],
+ "details": [
+  "A wet black sum runs down the side of an ice block.",
+  "A master bows to a boy still picking his nose.",
+  "Someone has stitched the first stroke of a saw into both mittens.",
+  "A pine log knocks from under the ice. A boy knocks back the rhythm of a sawing lesson.",
+  "The school roof is made of ladders. A fresh gap lets in a sheet of snow.",
+  "A woman shouts the next line of a song to a man halfway across a crack.",
+  "A kettle stands in a circle of melted instructions.",
+  "A line of sled dogs sits down at the sight of a school bell.",
+  "The word for rope has drifted away on a slab of ice.",
+  "A bright red scarf runs back and forth through a log in the teeth of a saw.",
+  "Two men argue over which end of the boat is already built.",
+  "A man unrolls a lesson stitched inside his sleeve. The last line is still on the other bank.",
+  "A boy takes a copper from his teacher and gives him back his own name in writing.",
+  "A hand sticks through the ice and feels for the rung of a ladder."
+ ],
+ "finds": [
+  "a mitten embroidered with a saw cut",
+  "a strip of birch bark covered in sums",
+  "a thumb of frozen ink",
+  "a whistle for calling an apprentice",
+  "a copper stamped with the price of one hint",
+  "a saw tooth in a fur pouch",
+  "a pine tally of debts to children",
+  "a waxed cord frozen in a half tied knot",
+  "a little slate tied to a spoon",
+  "a first lesson in making oars",
+  "a dog's school bell",
+  "a stocking of charcoal with a sum on the sole"
+ ],
+ "lords": [
+  {
+   "name": "The Small Headmaster",
+   "sign": "Chairs have been sawn down to a child's height.",
+   "aim": "collect the back wages of every apprentice before the lake gives way"
+  },
+  {
+   "name": "The Ice Mother",
+   "sign": "Holes in the ice are circled in red yarn.",
+   "aim": "pull her three old teachers out in order of seniority"
+  },
+  {
+   "name": "The Saw Doctor",
+   "sign": "A line of saws wears wooden gums.",
+   "aim": "stop the cutting until the lake freezes thick again"
+  },
+  {
+   "name": "The Examiner in Fur",
+   "sign": "A passing grade glows in red ink on one line of trees. The other line ends in water.",
+   "aim": "reserve the only safe road for graduates"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A lesson cut right through the ice is opening under the whole class.",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "A long pine bench drops flat across the split and takes the weight."
+  },
+  "barrier": {
+   "text": "An ice raft of school desks has jammed in the cut. Their legs point every way.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "One desk comes out by the ink well. The rest turn with the current."
+  },
+  "lock": {
+   "text": "A teacher keeps the only dry copies of the lessons in a box under a counting frame. Three rows of beads slide left.",
+   "skills": [
+    "History",
+    "Sleight of Hand"
+   ],
+   "answer": "The beads settle into sockets. A roll of dry birch bark springs out under its own curl.",
+   "clue": "A pupil has copied the box setting from top to bottom. Two left, five left, one left."
+  },
+  "puzzle": {
+   "text": "The thump takes only the last knack used until the next thump. A sawyer must keep both swimming and sawing ready after it. Which practice order works?",
+   "skills": [
+    "Investigation",
+    "Survival"
+   ],
+   "answer": "The sawyer forgets the whistle and swims out with the saw.",
+   "options": [
+    "Swim, saw, whistle",
+    "Whistle, swim, saw",
+    "Saw, whistle, swim"
+   ]
+  },
+  "trial": {
+   "text": "A lone apprentice must teach a shivering master to tie a rescue loop using a cord stiff with frost.",
+   "skills": [
+    "Performance",
+    "Survival"
+   ],
+   "answer": "The master repeats the knot with eyes shut and hauls a log ashore."
+  },
+  "bargain": {
+   "text": "A tutor will make room in a hut of packed snow for any find to set as tomorrow's examination.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The tutor seals the draughts with wads of failed essays."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Schoolmaster's Lunch Box",
+   "look": "A pine box wears a leather strap marked with careful drawings of a buckle coming undone.",
+   "close": "A second lesson starts on the underside with a man licking his fingers."
+  },
+  {
+   "kind": "container",
+   "name": "Sawyer's Long Case",
+   "look": "A case with a handle at each end bridges a blue crack in the lake.",
+   "close": "One handle bears the word Pull and the other shows a little man falling backwards."
+  },
+  {
+   "kind": "container",
+   "name": "Tuition Gourd",
+   "look": "A fat gourd hangs neck down over a hole cut neatly through a desk.",
+   "close": "A ring of small knees has polished the ice under the hole to a blue shine."
+  },
+  {
+   "kind": "remains",
+   "name": "Master of Knots",
+   "look": "A drowned man lies on a raft of pine with his beard tied in a perfect bow.",
+   "close": "The rope round the logs ends in a tangle a child could pick apart."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Skater",
+   "look": "A dead woman in iron skates sits stiff against a bank of shavings.",
+   "close": "A row of little hands has pushed the frost off her back to give her a start."
+  },
+  {
+   "kind": "records",
+   "name": "Copybook of Cuts",
+   "look": "Long cuts run across a pine board with a short line of advice under each.",
+   "close": "The last stroke goes right through the advice and halfway into the bench.",
+   "reads": "When my hands go ahead of my head I look here first."
+  },
+  {
+   "kind": "records",
+   "name": "Winter Examination",
+   "look": "A sheet of pale bark nailed to the ice carries a single question in large black strokes.",
+   "close": "A warm palm has melted a peephole under the answer on the back.",
+   "reads": "Young sir, what would you tell your master if he came to this place alone?"
+  },
+  {
+   "kind": "plant",
+   "name": "Ink Berries",
+   "look": "Blue berries hang under the ice on stems that poke through like brush tips.",
+   "close": "Black juice from a bruised one spells the start of a word on the current."
+  },
+  {
+   "kind": "plant",
+   "name": "Hot Pitch Blisters",
+   "look": "Amber beads rise on a pine stump in the middle of the ice.",
+   "close": "A mitten stuck fast to the largest bead is slowly filling with meltwater."
+  },
+  {
+   "kind": "person",
+   "name": "Swimming Tutor",
+   "look": "A small girl lies across a bench and kicks up a storm of pine chips.",
+   "close": "A grey beard made of shavings lets the back row see which way to lift the chin.",
+   "says": "Tell me quick, do you breathe in before or after your face goes under?",
+   "wants": "a dry towel"
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Bad Habits",
+   "look": "An old sawyer practises spitting through a gap in his teeth at a knot of pine.",
+   "close": "A row of frozen misses runs down the front of his coat.",
+   "says": "All those years my wife begged me to forget how.",
+   "wants": "a mouthful of tea"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Ice Hooks",
+   "look": "A pair of silver hooks slides round a turning floe under the teeth of a working saw.",
+   "close": "Strips of wet school uniform cling to the barbs on the inside of each hook."
+  },
+  {
+   "kind": "perilous",
+   "name": "Master's Fur Cap",
+   "look": "A sable cap sits on the point of a pine trunk bobbing up through jagged ice.",
+   "close": "A gold pin holds a scrap of bark with a drawing of a man ducking."
+  },
+  {
+   "kind": "spring",
+   "name": "Thaw Spoon",
+   "look": "Warm sap drips down a pine tap into a spoon carved from clear ice.",
+   "close": "A drop hangs at the tip and the handle grows shorter while you watch."
+  },
+  {
+   "kind": "altar",
+   "name": "Seat of Gratitude",
+   "look": "A low stool faces a tall one across a saucer of hot dumplings.",
+   "close": "The steam has thawed two deep places for an old man's knees before the little stool."
+  },
+  {
+   "kind": "machine",
+   "name": "Lesson in Levers",
+   "look": "A long pole rests on a stump with a stone pupil tied to the high end.",
+   "close": "The teacher's end has struck a deep slot through the ice between a pair of boots."
+  },
+  {
+   "kind": "statue",
+   "name": "First Carpenter",
+   "look": "A man of carved pine squints along a plank through a lens of yellow topaz.",
+   "close": "The plank goes crooked just beyond the reach of his hand."
+  },
+  {
+   "kind": "vantage",
+   "name": "Ruler Fence",
+   "look": "Tall rulers planted in the snow leave a narrow view across the lake between their edges.",
+   "close": "A pupil has marked the height of the far bank for every day of the thaw."
+  },
+  {
+   "kind": "nest",
+   "name": "Tutor's Magpie",
+   "look": "A magpie stands guard over a nest of bent fish hooks on a school roof.",
+   "close": "It whistles the opening bar of a lesson and waits with one foot out for pay."
+  },
+  {
+   "kind": "game",
+   "name": "Sum on the Run",
+   "look": "Counters skid down an icy sum toward holes cut under the answers.",
+   "close": "The hole marked None has a copper lip worn down by desperate thumbs."
+  },
+  {
+   "kind": "vault",
+   "name": "House of Degrees",
+   "look": "A pine door sinks below the ice behind a row of upright saws.",
+   "close": "A gap in the row fits a blade with teeth facing both ways.",
+   "key": "Double Cut Saw"
+  },
+  {
+   "kind": "cache",
+   "name": "Snow Desk Footrest",
+   "look": "A roll of waxed felt sticks out of the snow where the tallest pupil rests his feet.",
+   "close": "A traveller has pinned it down with the point of a broken ski."
+  },
+  {
+   "kind": "trace",
+   "name": "Broadening Stride",
+   "look": "A trail of pine splinters leads across the ice in ever wider zigzags.",
+   "close": "Each turn starts with the deep bite of a skate and ends in a seat print."
+  },
+  {
+   "kind": "echo",
+   "name": "Master's Last Stroke",
+   "look": "One long sweep of a brush stays black on the lake while the water runs over it.",
+   "close": "Your wrist knows how to finish the stroke until the first knock comes up through your feet."
+  },
+  {
+   "kind": "bell",
+   "name": "End of Lessons",
+   "look": "Three loose saw blades hang in a frame beside a mallet of hard ice.",
+   "close": "The youngest pupils have piled up snow to reach the blade that ends the day.",
+   "call": "A bright clang runs under the ice and comes up everywhere."
+  }
+ ],
+ "stairs": [
+  "Steps cut into blue ice lead down beside a saw rasping away in the dark.",
+  "A ladder dips through the thaw where an old voice below recites the names of the rungs.",
+  "Pine shavings curl down a steep chute and a class at the bottom draws breath together."
+ ]
+}

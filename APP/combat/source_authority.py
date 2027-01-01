@@ -12,11 +12,18 @@ def scene_conditions_end(engine):
                     from .typed_executor import expired
                     expired(engine, holder, condition)
                 engine._remove_condition_instance(holder, key, "system:scene_end", expected=condition)
+        if holder.active and holder.summon:
+            from .field_pickups import went_home
+            went_home(engine, holder)
 
 
 def effective_level(engine, actor):
     from .prefight import numbers
-    return int(numbers(engine, actor).get("cl") or 1)
+    level = int(numbers(engine, actor).get("cl") or 1)
+    if engine.state.zones:
+        from .formation_people import bonus
+        level += bonus(engine, actor)
+    return level
 
 
 def damage_multiplier(dealer_level, target_level):

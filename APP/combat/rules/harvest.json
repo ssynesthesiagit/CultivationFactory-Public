@@ -1,0 +1,2067 @@
+{
+  "materials": {
+    "Kettle-moss": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Mends",
+      "nature": "Still",
+      "hour": "dawn dew",
+      "line": "Scrape it off a hearthstone. Pulled, it comes away as dust."
+    },
+    "Doorstep thistle": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Metal",
+      "temper": 0,
+      "virtue": "Opens",
+      "nature": "Still",
+      "hour": "dawn dew",
+      "line": "Must be cut from the outside of the door."
+    },
+    "Beggar's burr": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Wood",
+      "temper": -1,
+      "virtue": "Binds",
+      "nature": "Still",
+      "hour": "noon",
+      "line": "Walk through it in old trousers."
+    },
+    "Kiln clay": {
+      "kind": "stone",
+      "step": 1,
+      "phase": "Earth",
+      "temper": 1,
+      "virtue": "Binds",
+      "nature": "Still",
+      "hour": "noon",
+      "line": "Dig below the frost and above the water."
+    },
+    "Cockcrow pepper": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Fire",
+      "temper": 2,
+      "virtue": "Wakes",
+      "nature": "Still",
+      "hour": "dawn dew",
+      "line": "Cut before the first rooster. After that it is a vegetable."
+    },
+    "Pillow grass": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Wood",
+      "temper": -1,
+      "virtue": "Stills",
+      "nature": "Still",
+      "hour": "midnight",
+      "line": "Cut it standing up."
+    },
+    "Ox-knee root": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Earth",
+      "temper": 0,
+      "virtue": "Hardens",
+      "nature": "Still",
+      "hour": "noon",
+      "line": "Needs a spade, a back and an hour."
+    },
+    "Ditch hemlock": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Kills",
+      "nature": "Still",
+      "hour": "first rain",
+      "line": "Wash your hands. Then wash them again."
+    },
+    "Blind-fish scale": {
+      "kind": "beast",
+      "step": 1,
+      "phase": "Water",
+      "temper": 0,
+      "virtue": "Hides",
+      "nature": "Still",
+      "hour": "midnight",
+      "line": "One scale from each fish. They do not see you, so they will not hold it against you."
+    },
+    "Lantern berry": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Fire",
+      "temper": 1,
+      "virtue": "Shows",
+      "nature": "Still",
+      "hour": "midnight",
+      "line": "Goes out when touched with iron."
+    },
+    "Swallow-nest straw": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Carries",
+      "nature": "Still",
+      "hour": "first frost",
+      "line": "Only after they have left."
+    },
+    "Field spirit rice": {
+      "kind": "plant",
+      "step": 1,
+      "phase": "Earth",
+      "temper": 1,
+      "virtue": "Feeds",
+      "nature": "Still",
+      "hour": "noon",
+      "line": "A farmer grew this. Pay the farmer."
+    },
+    "Tadpole jelly": {
+      "kind": "beast",
+      "step": 1,
+      "phase": "Water",
+      "temper": 1,
+      "virtue": "Turns",
+      "nature": "Still",
+      "hour": "first rain",
+      "line": "Before the legs."
+    },
+    "Newt-of-the-well tail": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Mends",
+      "nature": "Runner",
+      "hour": "asleep",
+      "line": "It drops the tail itself when startled. Startle it kindly and it will do so again next year."
+    },
+    "Widow's yarrow": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Earth",
+      "temper": 1,
+      "virtue": "Mends",
+      "nature": "Mourner",
+      "hour": "full moon",
+      "line": "Grows on graves that somebody visits. Ask the visitor."
+    },
+    "River otter's gall": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Water",
+      "temper": 1,
+      "virtue": "Opens",
+      "nature": "Biter",
+      "hour": "fed",
+      "line": "The otter is attached to it."
+    },
+    "Latch-beetle": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Metal",
+      "temper": -1,
+      "virtue": "Opens",
+      "nature": "Hider",
+      "hour": "midnight",
+      "line": "Lives in locks. You need the lock, and the owner needs to be asleep."
+    },
+    "Pond-spider silk": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Water",
+      "temper": 0,
+      "virtue": "Binds",
+      "nature": "Hider",
+      "hour": "asleep",
+      "line": "Wind it slowly. She will mend the web while you wait, if you are polite about it."
+    },
+    "Bell-ore": {
+      "kind": "stone",
+      "step": 2,
+      "phase": "Metal",
+      "temper": 1,
+      "virtue": "Wakes",
+      "nature": "Screamer",
+      "hour": "noon",
+      "line": "Wrap the pick in wool."
+    },
+    "Drum nettle": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Wood",
+      "temper": 2,
+      "virtue": "Wakes",
+      "nature": "Biter",
+      "hour": "thunder",
+      "line": "Grows where an army camped. Approach in step."
+    },
+    "Toad's pearl": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Earth",
+      "temper": -2,
+      "virtue": "Stills",
+      "nature": "Haggler",
+      "hour": "first rain",
+      "line": "The toad will part with it for company. It tells long stories."
+    },
+    "Creek jade": {
+      "kind": "stone",
+      "step": 2,
+      "phase": "Earth",
+      "temper": -1,
+      "virtue": "Hardens",
+      "nature": "Still",
+      "hour": "first rain",
+      "line": "Wade with bare feet. The good ones are the cold ones."
+    },
+    "Boar's shoulder-plate": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Metal",
+      "temper": 0,
+      "virtue": "Hardens",
+      "nature": "Biter",
+      "hour": "asleep",
+      "line": "He rubs it off on the same tree every spring. Find the tree."
+    },
+    "Hornet wax": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Fire",
+      "temper": 1,
+      "virtue": "Kills",
+      "nature": "Biter",
+      "hour": "midnight",
+      "line": "From the middle comb."
+    },
+    "Corpse-candle cap": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Earth",
+      "temper": -2,
+      "virtue": "Kills",
+      "nature": "Mourner",
+      "hour": "midnight",
+      "line": "Glows where a body was not found. Find the body first."
+    },
+    "Fogwort": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Hides",
+      "nature": "Hider",
+      "hour": "dawn dew",
+      "line": "You can only see it in fog, which is where you can't see anything."
+    },
+    "Cuckoo orchid": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Wood",
+      "temper": 1,
+      "virtue": "Hides",
+      "nature": "Liar",
+      "hour": "noon",
+      "line": "Flowers as another plant. Count the petals twice."
+    },
+    "Mirror mica": {
+      "kind": "stone",
+      "step": 2,
+      "phase": "Metal",
+      "temper": -1,
+      "virtue": "Shows",
+      "nature": "Liar",
+      "hour": "noon",
+      "line": "Lift the sheet without looking at who is in it."
+    },
+    "Salmon's last muscle": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Water",
+      "temper": 1,
+      "virtue": "Carries",
+      "nature": "Runner",
+      "hour": "first rain",
+      "line": "From a fish that got home. Wait until it has."
+    },
+    "Tumble-sage": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Earth",
+      "temper": 1,
+      "virtue": "Carries",
+      "nature": "Runner",
+      "hour": "noon",
+      "line": "Goes where the wind goes, at the speed of the wind."
+    },
+    "One-tree honey": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Fire",
+      "temper": 0,
+      "virtue": "Feeds",
+      "nature": "Biter",
+      "hour": "fed",
+      "line": "Bees that visited a single tree all summer. Leave a third for the winter."
+    },
+    "Mare's-milk cap": {
+      "kind": "plant",
+      "step": 2,
+      "phase": "Wood",
+      "temper": 1,
+      "virtue": "Feeds",
+      "nature": "Twin",
+      "hour": "dawn dew",
+      "line": "Grows under mares. Mind the mare."
+    },
+    "Silkmoth's shut door": {
+      "kind": "beast",
+      "step": 2,
+      "phase": "Fire",
+      "temper": 0,
+      "virtue": "Turns",
+      "nature": "Mourner",
+      "hour": "asleep",
+      "line": "Cut the empty cocoon and it is silk. Cut the full one and it is this."
+    },
+    "Fool's ore": {
+      "kind": "stone",
+      "step": 2,
+      "phase": "Metal",
+      "temper": 0,
+      "virtue": "Turns",
+      "nature": "Liar",
+      "hour": "noon",
+      "line": "Is gold while you are watching."
+    },
+    "Seam-gum pine": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Wood",
+      "temper": 1,
+      "virtue": "Mends",
+      "nature": "Screamer",
+      "hour": "dawn dew",
+      "line": "One cut, a hand wide, closed with clay before the pine has finished shouting."
+    },
+    "First-crack ice": {
+      "kind": "weather",
+      "step": 3,
+      "phase": "Water",
+      "temper": -2,
+      "virtue": "Opens",
+      "nature": "Still",
+      "hour": "first frost",
+      "line": "Exists for one sound. You have to be standing on it."
+    },
+    "Unforced gate-iron": {
+      "kind": "stone",
+      "step": 3,
+      "phase": "Metal",
+      "temper": -2,
+      "virtue": "Binds",
+      "nature": "Mourner",
+      "hour": "first frost",
+      "line": "From a gate that held until everybody inside had starved."
+    },
+    "Dawn-hare's blood": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Fire",
+      "temper": 1,
+      "virtue": "Wakes",
+      "nature": "Runner",
+      "hour": "dawn dew",
+      "line": "Three drops from the ear. It must still be able to run home."
+    },
+    "Truce snow": {
+      "kind": "weather",
+      "step": 3,
+      "phase": "Water",
+      "temper": -2,
+      "virtue": "Stills",
+      "nature": "Mourner",
+      "hour": "first frost",
+      "line": "Fell on a battle and stopped it. Gather between the two lines."
+    },
+    "Mountain's eyelid": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Earth",
+      "temper": -1,
+      "virtue": "Stills",
+      "nature": "Hider",
+      "hour": "asleep",
+      "line": "A lichen. Peel it while the mountain is not looking, and it is usually looking."
+    },
+    "Ironbark heartwood": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Hardens",
+      "nature": "Still",
+      "hour": "first frost",
+      "line": "Nine days with a good saw, and it must be one person's work."
+    },
+    "Centipede's last tooth": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Metal",
+      "temper": -1,
+      "virtue": "Kills",
+      "nature": "Biter",
+      "hour": "fed",
+      "line": "It keeps one back. Let it bite something else until it gets to that one."
+    },
+    "Smiling aconite": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Wood",
+      "temper": -2,
+      "virtue": "Kills",
+      "nature": "Liar",
+      "hour": "dawn dew",
+      "line": "Looks exactly like the herb you came for, whatever you came for."
+    },
+    "Shadow-moth dust": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Earth",
+      "temper": -1,
+      "virtue": "Hides",
+      "nature": "Runner",
+      "hour": "new moon",
+      "line": "Comes to a lamp that is not lit."
+    },
+    "Stone snake's shirt": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Metal",
+      "temper": 0,
+      "virtue": "Hides",
+      "nature": "Hider",
+      "hour": "its birthday",
+      "line": "The shed skin of something that looks like a wall. Lean on nothing."
+    },
+    "Owl's second eyelid": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Shows",
+      "nature": "Haggler",
+      "hour": "asleep",
+      "line": "An owl can spare one, and knows what it is worth."
+    },
+    "Well-star lotus": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Water",
+      "temper": -2,
+      "virtue": "Shows",
+      "nature": "Twin",
+      "hour": "full moon",
+      "line": "One flower in the well, one in the sky. Cut the lower one."
+    },
+    "Tattletale vine": {
+      "kind": "plant",
+      "step": 3,
+      "phase": "Wood",
+      "temper": 2,
+      "virtue": "Shows",
+      "nature": "Screamer",
+      "hour": "asleep",
+      "line": "Repeats what was said under it. First to you, then to everybody."
+    },
+    "Lead goose's pinion": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Metal",
+      "temper": 1,
+      "virtue": "Carries",
+      "nature": "Mourner",
+      "hour": "first frost",
+      "line": "The flock turns around once if you take it. Look away."
+    },
+    "Stone marrow": {
+      "kind": "stone",
+      "step": 3,
+      "phase": "Earth",
+      "temper": 0,
+      "virtue": "Feeds",
+      "nature": "Hider",
+      "hour": "full moon",
+      "line": "The soft part of a spirit vein. Spoon, no steel."
+    },
+    "Wolf-mother's milk": {
+      "kind": "beast",
+      "step": 3,
+      "phase": "Water",
+      "temper": 1,
+      "virtue": "Feeds",
+      "nature": "Biter",
+      "hour": "asleep",
+      "line": "There are cubs. Do not be between them and her."
+    },
+    "Walking mercury": {
+      "kind": "stone",
+      "step": 3,
+      "phase": "Metal",
+      "temper": -2,
+      "virtue": "Turns",
+      "nature": "Runner",
+      "hour": "full moon",
+      "line": "Runs downhill and toward thieves. Be neither."
+    },
+    "Strolling ginseng": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Earth",
+      "temper": 2,
+      "virtue": "Mends",
+      "nature": "Runner",
+      "hour": "midnight",
+      "line": "It has legs and opinions. Put the snare where it was yesterday."
+    },
+    "Split-heart oak": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Wood",
+      "temper": 2,
+      "virtue": "Opens",
+      "nature": "Mourner",
+      "hour": "thunder",
+      "line": "Struck once and alive. Climb in and cut from inside."
+    },
+    "Married fig": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Binds",
+      "nature": "Twin",
+      "hour": "full moon",
+      "line": "A strangler and the tree it loved. Both trunks in one stroke."
+    },
+    "Unslept amber": {
+      "kind": "odd",
+      "step": 4,
+      "phase": "Earth",
+      "temper": 0,
+      "virtue": "Wakes",
+      "nature": "Hider",
+      "hour": "midnight",
+      "line": "Something in it is awake. Do not hold it up to your eye for long."
+    },
+    "Drowned bellflower": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Stills",
+      "nature": "Screamer",
+      "hour": "new moon",
+      "line": "Rings under water. Hold the clapper, then cut."
+    },
+    "Ember coral": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Fire",
+      "temper": 0,
+      "virtue": "Hardens",
+      "nature": "Twin",
+      "hour": "full moon",
+      "line": "Grows in hot springs under the sea, always in pairs, back to back."
+    },
+    "King's arsenic": {
+      "kind": "stone",
+      "step": 4,
+      "phase": "Metal",
+      "temper": 2,
+      "virtue": "Kills",
+      "nature": "Haggler",
+      "hour": "new moon",
+      "line": "Found in old palaces, behind the wallpaper. It asks who it is for."
+    },
+    "Moonless truffle": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Earth",
+      "temper": -2,
+      "virtue": "Hides",
+      "nature": "Hider",
+      "hour": "new moon",
+      "line": "Pigs refuse to find it. Follow the place where they will not dig."
+    },
+    "Noonstone": {
+      "kind": "stone",
+      "step": 4,
+      "phase": "Fire",
+      "temper": 2,
+      "virtue": "Shows",
+      "nature": "Still",
+      "hour": "noon",
+      "line": "Casts light where the sun stood once. Blindfold yourself for it."
+    },
+    "Wind with a knot in it": {
+      "kind": "weather",
+      "step": 4,
+      "phase": "Wood",
+      "temper": -1,
+      "virtue": "Carries",
+      "nature": "Runner",
+      "hour": "thunder",
+      "line": "Tied by a sailor who did not come back. A snare with no net in it."
+    },
+    "Ash rose": {
+      "kind": "plant",
+      "step": 4,
+      "phase": "Fire",
+      "temper": -2,
+      "virtue": "Turns",
+      "nature": "Liar",
+      "hour": "new moon",
+      "line": "A flower of fire that is cold. Burns whoever believes it."
+    },
+    "Phoenix ash": {
+      "kind": "odd",
+      "step": 5,
+      "phase": "Fire",
+      "temper": 2,
+      "virtue": "Mends",
+      "nature": "Haggler",
+      "hour": "its birthday",
+      "line": "Still warm and still deciding. Take a third, and the rest can get up again."
+    },
+    "Stone from under a gate": {
+      "kind": "stone",
+      "step": 5,
+      "phase": "Earth",
+      "temper": 0,
+      "virtue": "Opens",
+      "nature": "Haggler",
+      "hour": "its birthday",
+      "line": "The gate falls when it is taken. Somebody always lives behind the gate."
+    },
+    "Anchor-weed": {
+      "kind": "plant",
+      "step": 5,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Binds",
+      "nature": "Biter",
+      "hour": "new moon",
+      "line": "Grows at 300 feet and has ships in it."
+    },
+    "Bolt-glass": {
+      "kind": "weather",
+      "step": 5,
+      "phase": "Metal",
+      "temper": 2,
+      "virtue": "Wakes",
+      "nature": "Runner",
+      "hour": "thunder",
+      "line": "Lies where lightning went in, and cools for nine breaths. Be there before the ninth."
+    },
+    "Star dew": {
+      "kind": "weather",
+      "step": 5,
+      "phase": "Metal",
+      "temper": -2,
+      "virtue": "Stills",
+      "nature": "Runner",
+      "hour": "new moon",
+      "line": "Falls upward again at first light."
+    },
+    "Dragon blood jade": {
+      "kind": "stone",
+      "step": 5,
+      "phase": "Earth",
+      "temper": 2,
+      "virtue": "Hardens",
+      "nature": "Biter",
+      "hour": "asleep",
+      "line": "A dragon bled here. It remembers where, and comes to look."
+    },
+    "Whale-road ambergris": {
+      "kind": "beast",
+      "step": 5,
+      "phase": "Water",
+      "temper": 0,
+      "virtue": "Carries",
+      "nature": "Person",
+      "hour": "its birthday",
+      "line": "She has been everywhere twice. Bring her news from a place she can't go."
+    },
+    "Old mother pear": {
+      "kind": "plant",
+      "step": 5,
+      "phase": "Wood",
+      "temper": 0,
+      "virtue": "Feeds",
+      "nature": "Person",
+      "hour": "its birthday",
+      "line": "She decides who is hungry."
+    },
+    "Tribulation wood": {
+      "kind": "plant",
+      "step": 5,
+      "phase": "Wood",
+      "temper": 2,
+      "virtue": "Turns",
+      "nature": "Haggler",
+      "hour": "thunder",
+      "line": "Struck nine times and kept growing. Go when the tenth is due."
+    }
+  },
+  "unique": {
+    "The Last Grain of the First Field": {
+      "step": 6,
+      "phase": "Earth",
+      "temper": 0,
+      "virtue": "Feeds",
+      "place": "Under a throne. The king does not know why kings sit there.",
+      "effect": "Planted in the open, ends a famine in one region within a year.",
+      "use": {
+        "title": "Plant it in the open",
+        "spent": true,
+        "message": "You plant it in the open and walk away from a fortune.",
+        "world": {
+          "ends": "famine",
+          "within_days": 365
+        }
+      }
+    },
+    "The River's Collarbone": {
+      "step": 6,
+      "phase": "Water",
+      "temper": -1,
+      "virtue": "Opens",
+      "place": "In the one bend where a great river flows uphill for eleven paces.",
+      "effect": "Whoever carries it is let through by every river, lake and sea.",
+      "use": {
+        "carried": "Every river, lake and sea lets you through."
+      }
+    },
+    "The Tree That Was Sued": {
+      "step": 6,
+      "phase": "Wood",
+      "temper": -2,
+      "virtue": "Binds",
+      "place": "In the yard of a closed courthouse. It lost, and is still under oath.",
+      "effect": "A promise made beneath it can't be broken by either side for a year.",
+      "use": {
+        "title": "Make a promise beneath it",
+        "message": "You give your word beneath the branches, and both of you feel it close.",
+        "world": {
+          "promise_binds_days": 365
+        }
+      }
+    },
+    "The Thunder That Arrived First": {
+      "step": 6,
+      "phase": "Metal",
+      "temper": 2,
+      "virtue": "Wakes",
+      "place": "In a nailed-up drum, on an island where nobody makes music.",
+      "effect": "Beaten once, it wakes everything asleep, sealed or petrified within a mile.",
+      "use": {
+        "title": "Beat the drum",
+        "spent": true,
+        "message": "You beat the drum once. Everything that slept is awake.",
+        "world": {
+          "ends": [
+            "sleep",
+            "sealed",
+            "Petrified"
+          ],
+          "miles": 1
+        }
+      }
+    },
+    "The Orphan Vein": {
+      "step": 6,
+      "phase": "Metal",
+      "temper": 0,
+      "virtue": "Feeds",
+      "place": "Three feet of spirit vein that belong to no mountain. It moves at night, looking.",
+      "effect": "In a bed, it gives Spirit Stones worth 1,000 GT each year and has no Breath to lose."
+    },
+    "Snow With a Name": {
+      "step": 6,
+      "phase": "Water",
+      "temper": -2,
+      "virtue": "Shows",
+      "place": "On a pass where one flake has been falling since before there were roads.",
+      "effect": "On your palm it tells the truth about one person, and melts.",
+      "use": {
+        "title": "Let it melt on your palm",
+        "spent": true,
+        "message": "You ask about one person, and the flake tells you before it melts.",
+        "world": {
+          "truth_about": 1
+        }
+      }
+    },
+    "The Other Half of the Egg": {
+      "step": 6,
+      "phase": "Fire",
+      "temper": 0,
+      "virtue": "Mends",
+      "place": "On a ledge inside a volcano. Something hatched from the first half, and comes to check.",
+      "effect": "Kept warm for seven years it hatches too, and takes you for its mother.",
+      "use": {
+        "title": "Keep it warm",
+        "timer": 2555,
+        "message": "You put it under your coat, next to the skin.",
+        "hatches": "The shell gives way. Something looks at you and decides that you are its mother."
+      }
+    },
+    "Grandmother Ginger": {
+      "step": 6,
+      "phase": "Earth",
+      "temper": 2,
+      "virtue": "Mends",
+      "place": "She runs an inn at a crossroads and is a hundred and twenty thousand years old. Order the soup.",
+      "effect": "Once a year a bowl of it counts as a Long Rest and ends every disease, poison and Hidden Injury.",
+      "use": {
+        "title": "Order the soup",
+        "every": 365,
+        "message": "You finish the bowl, and nothing hurts any more.",
+        "rest": "long",
+        "ends": [
+          "disease",
+          "poison",
+          "Hidden Injury"
+        ]
+      }
+    },
+    "The Seed Nobody Would Plant": {
+      "step": 6,
+      "phase": "Wood",
+      "temper": -2,
+      "virtue": "Kills",
+      "place": "In a monastery library, catalogued as a book, never lent.",
+      "effect": "Nothing else has ever grown within ten miles of where it does.",
+      "use": {
+        "title": "Plant it in the open",
+        "spent": true,
+        "message": "You plant it. By morning you can hear how quiet it has become.",
+        "world": {
+          "barren_miles": 10
+        }
+      }
+    },
+    "The Skin the Horizon Shed": {
+      "step": 6,
+      "phase": "Metal",
+      "temper": -1,
+      "virtue": "Hides",
+      "place": "At dusk in the deep desert, as a line that hangs a little too low.",
+      "effect": "A camp behind it can't be seen from outside.",
+      "use": {
+        "carried": "Your camp can't be seen from outside."
+      }
+    },
+    "The Drop That Would Not Fall": {
+      "step": 6,
+      "phase": "Water",
+      "temper": 0,
+      "virtue": "Stills",
+      "place": "On a cave ceiling, for forty thousand years. There is a temple under it, with a bowl.",
+      "effect": "While it hangs in your Ground, no plant there grows a day older unless you wish it."
+    },
+    "The Twelfth Weed": {
+      "step": 6,
+      "phase": "Wood",
+      "temper": 2,
+      "virtue": "Turns",
+      "place": "In every famous garden, in turn. It has been pulled up eleven times by people who were sorry afterward.",
+      "effect": "The bed it stands in turns into the Phase its neighbours need most: both of them are fed."
+    },
+    "The Name of a Mountain": {
+      "step": 6,
+      "phase": "Earth",
+      "temper": 1,
+      "virtue": "Carries",
+      "place": "The mountain has forgotten it. An old goat has not.",
+      "effect": "Say it, and the mountain moves one mile, once.",
+      "use": {
+        "title": "Say the name",
+        "spent": true,
+        "message": "You say it aloud, and the mountain gets up.",
+        "world": {
+          "mountain_moves_miles": 1
+        }
+      }
+    },
+    "The One Who Stayed": {
+      "step": 6,
+      "phase": "Earth",
+      "temper": -1,
+      "virtue": "Turns",
+      "place": "A harvester who ripened, and never gave the leaf away. On a hill, facing the road.",
+      "effect": "Asks everybody who comes whether they would like to take over. It is a real offer.",
+      "use": {
+        "title": "Take over from them",
+        "spent": true,
+        "message": "You say yes. They hand you the leaf, get up from the hill and do not look back.",
+        "ripens": true
+      }
+    }
+  },
+  "hours": {
+    "dawn dew": {
+      "number": 1,
+      "wait": "tomorrow",
+      "days": 1
+    },
+    "thunder": {
+      "number": 7,
+      "wait": "in 3d10 days",
+      "dice": [
+        3,
+        10
+      ]
+    },
+    "noon": {
+      "number": 2,
+      "wait": "in 1d4 days",
+      "dice": [
+        1,
+        4
+      ]
+    },
+    "first frost": {
+      "number": 8,
+      "wait": "on the first night of winter",
+      "winter": true
+    },
+    "midnight": {
+      "number": 3,
+      "wait": "tonight",
+      "days": 0
+    },
+    "asleep": {
+      "number": 9,
+      "wait": "in 1d4 days",
+      "dice": [
+        1,
+        4
+      ]
+    },
+    "new moon": {
+      "number": 4,
+      "wait": "in 1d28 days",
+      "dice": [
+        1,
+        28
+      ]
+    },
+    "fed": {
+      "number": 10,
+      "wait": "at once, for a Lot of the Phase that feeds it, else in 1d6 days",
+      "dice": [
+        1,
+        6
+      ],
+      "takes": "feeds"
+    },
+    "full moon": {
+      "number": 5,
+      "wait": "in 1d28 days",
+      "dice": [
+        1,
+        28
+      ]
+    },
+    "hurt": {
+      "number": 11,
+      "wait": "at once, for a Lot of the Phase that breaks it, else in 2d6 days",
+      "dice": [
+        2,
+        6
+      ],
+      "takes": "breaks"
+    },
+    "first rain": {
+      "number": 6,
+      "wait": "in 1d12 days",
+      "dice": [
+        1,
+        12
+      ]
+    },
+    "its birthday": {
+      "number": 12,
+      "wait": "in 1d12 months",
+      "dice": [
+        1,
+        12
+      ],
+      "times": 30
+    }
+  },
+  "natures": {
+    "Still": {
+      "sign": "You see fresh growth.",
+      "right": "none",
+      "wrong": "none",
+      "answer": "You spoil the lot.",
+      "risk": "The Lot is spoiled."
+    },
+    "Runner": {
+      "sign": "You see loose soil on one side.",
+      "right": "Snare",
+      "wrong": "Word",
+      "answer": "You find an empty hole where the roots were. You can look again in a month.",
+      "does": {
+        "gone": 30
+      },
+      "risk": "It is gone for a month, and harder to take after that."
+    },
+    "Hider": {
+      "sign": "You count again and come up one short.",
+      "right": "Patience",
+      "wrong": "Blade",
+      "answer": "You cut, and it comes away in your hand.",
+      "does": {
+        "false": 5,
+        "until": "rest"
+      },
+      "risk": "You may be holding its neighbour and not know it."
+    },
+    "Liar": {
+      "sign": "You see exactly what you hoped to find.",
+      "right": "Word",
+      "wrong": "Patience",
+      "answer": "You have it in your hand, and it is smiling.",
+      "does": {
+        "false": 2,
+        "until": "used"
+      },
+      "risk": "You may be holding something two Grades lower and not know it."
+    },
+    "Screamer": {
+      "sign": "You hear no birds.",
+      "right": "Blade",
+      "wrong": "Snare",
+      "answer": "You hear a scream that carries for a mile. You are hurt and company is coming.",
+      "does": {
+        "hurts": true,
+        "company": true
+      },
+      "risk": "It hurts you, and everyone within a mile hears."
+    },
+    "Haggler": {
+      "sign": "You find small coins among the roots.",
+      "right": "Word",
+      "wrong": "Blade",
+      "answer": "You hear the price double.",
+      "does": {
+        "price": 2
+      },
+      "risk": "Its price for you is doubled for good."
+    },
+    "Biter": {
+      "sign": "You see small bones among the roots.",
+      "right": "Snare",
+      "wrong": "Patience",
+      "answer": "You feel its teeth and it turns to fight.",
+      "does": {
+        "hurts": true,
+        "fights": true
+      },
+      "risk": "It hurts you, and it fights."
+    },
+    "Mourner": {
+      "sign": "You see uncut grass all around it.",
+      "right": "Patience",
+      "wrong": "Blade",
+      "answer": "You feel its grief weigh on you. You need to spend a night beside it.",
+      "does": {
+        "grief": 1
+      },
+      "risk": "You carry its grief until you spend a night beside it."
+    },
+    "Twin": {
+      "sign": "You see it leaning toward something out of sight.",
+      "right": "Blade",
+      "wrong": "Word",
+      "answer": "You hear its twin call out. Others of its kind will resist you here.",
+      "does": {
+        "twin": 365
+      },
+      "risk": "For a year everything of its Phase here is harder to take."
+    },
+    "Person": {
+      "sign": "You notice that someone swept the yard.",
+      "right": "Word",
+      "wrong": "Blade",
+      "answer": "You hear it call you a murderer. It strikes you and stands its ground.",
+      "does": {
+        "hurts": true,
+        "fights": true,
+        "account": -3
+      },
+      "risk": "It hurts you, it fights, and the land takes its side."
+    }
+  },
+  "creatures": {
+    "Beast": {
+      "parts": [
+        "hide",
+        "gall",
+        "heart-bone"
+      ],
+      "phase": "see below",
+      "gift": "shed horn, milk, a whelp's first tooth",
+      "virtue": "Feeds"
+    },
+    "Monstrosity": {
+      "parts": [
+        "venom sac",
+        "plate",
+        "second stomach"
+      ],
+      "phase": "Metal",
+      "gift": "a moulted shell",
+      "virtue": "Hardens"
+    },
+    "Dragon": {
+      "parts": [
+        "scale",
+        "marrow",
+        "pearl"
+      ],
+      "phase": "see below",
+      "gift": "a scale it picks itself",
+      "virtue": "Wakes"
+    },
+    "Plant creature": {
+      "parts": [
+        "sap",
+        "knot",
+        "heartwood"
+      ],
+      "phase": "Wood",
+      "gift": "a graft",
+      "virtue": "Mends"
+    },
+    "Elemental": {
+      "parts": [
+        "its crust",
+        "its ember",
+        "its name"
+      ],
+      "phase": "see below",
+      "gift": "an hour of its company, bottled",
+      "virtue": "Turns"
+    },
+    "Ooze": {
+      "parts": [
+        "skin",
+        "acid",
+        "the thing it ate"
+      ],
+      "phase": "Water",
+      "gift": "half of itself, which it does not miss",
+      "virtue": "Opens"
+    },
+    "Fey": {
+      "parts": [
+        "a wing",
+        "a laugh",
+        "its shadow"
+      ],
+      "phase": "Wood",
+      "gift": "the true half of a promise",
+      "virtue": "Hides"
+    },
+    "Fiend": {
+      "parts": [
+        "claw",
+        "tongue",
+        "contract"
+      ],
+      "phase": "Fire",
+      "gift": "a debt it owes somebody else",
+      "virtue": "Binds"
+    },
+    "Celestial": {
+      "parts": [
+        "feather",
+        "light",
+        "oath"
+      ],
+      "phase": "Metal",
+      "gift": "the feather it was going to lose",
+      "virtue": "Shows"
+    },
+    "Undead": {
+      "parts": [
+        "grave earth",
+        "jaw",
+        "last thought"
+      ],
+      "phase": "Earth",
+      "gift": "what it was waiting to say",
+      "virtue": "Stills"
+    },
+    "Giant": {
+      "parts": [
+        "nail",
+        "sinew",
+        "kneestone"
+      ],
+      "phase": "Earth",
+      "gift": "its snoring, in a jar",
+      "virtue": "Carries"
+    },
+    "Aberration": {
+      "parts": [
+        "eye",
+        "nerve",
+        "the part that hums"
+      ],
+      "phase": "Metal",
+      "gift": "a part it has two of",
+      "virtue": "Opens"
+    },
+    "Construct": {
+      "parts": [
+        "spring",
+        "plate",
+        "the part that hums"
+      ],
+      "phase": "Metal",
+      "gift": "a part it has two of",
+      "virtue": "Opens"
+    }
+  },
+  "depths": [
+    {
+      "name": "Turned",
+      "beds": 3,
+      "speed": 2,
+      "oldest": 2,
+      "bury": null
+    },
+    {
+      "name": "Fed",
+      "beds": 4,
+      "speed": 4,
+      "oldest": 3,
+      "bury": {
+        "step": 1,
+        "pure": false
+      }
+    },
+    {
+      "name": "Black",
+      "beds": 5,
+      "speed": 8,
+      "oldest": 3,
+      "bury": {
+        "step": 2,
+        "pure": false
+      }
+    },
+    {
+      "name": "Warm at Night",
+      "beds": 6,
+      "speed": 15,
+      "oldest": 4,
+      "bury": {
+        "step": 2,
+        "pure": true
+      }
+    },
+    {
+      "name": "Has a Pulse",
+      "beds": 7,
+      "speed": 30,
+      "oldest": 4,
+      "bury": {
+        "step": 3,
+        "pure": false
+      }
+    },
+    {
+      "name": "Knows Your Step",
+      "beds": 8,
+      "speed": 60,
+      "oldest": 5,
+      "bury": {
+        "step": 3,
+        "pure": true
+      }
+    },
+    {
+      "name": "Has Its Own Weather",
+      "beds": 9,
+      "speed": 100,
+      "oldest": 5,
+      "bury": {
+        "step": 4,
+        "pure": false
+      }
+    },
+    {
+      "name": "Talks in Its Sleep",
+      "beds": 10,
+      "speed": 200,
+      "oldest": 6,
+      "bury": {
+        "step": 5,
+        "pure": false
+      }
+    },
+    {
+      "name": "Awake",
+      "beds": 12,
+      "speed": 400,
+      "oldest": 6,
+      "bury": {
+        "step": 5,
+        "pure": true
+      }
+    }
+  ],
+  "ranks": [
+    {
+      "name": "Gleaner",
+      "deed": "Bring in one Lot of each Phase.",
+      "opens": "Your Ground, and a Herbal to write in."
+    },
+    {
+      "name": "Basket",
+      "deed": "Take a Rare or older source at its Hour with the right Hand.",
+      "opens": "Every successful Reading also shows the Hour."
+    },
+    {
+      "name": "Clean Hand",
+      "deed": "Finish three Takings of Rare or older in a row without a failed pull.",
+      "opens": "Your cuttings keep a quarter of the parent's years."
+    },
+    {
+      "name": "Night Watch",
+      "deed": "Stand through a ripening and be the one who cuts.",
+      "opens": "You know each visitor one night before they come."
+    },
+    {
+      "name": "Named",
+      "deed": "Fill a blank square of the Herbal.",
+      "opens": "Each strain you named that stands in your Ground at Rare or older brings 50 GT a year in fees, for up to PB strains."
+    },
+    {
+      "name": "Asked For",
+      "deed": "Be given a Lot by a Person who was paid for it.",
+      "opens": "Hagglers and Persons roll two prices, and you choose."
+    },
+    {
+      "name": "Mountain's Guest",
+      "deed": "Bring an account to +9.",
+      "opens": "Every region you enter opens your account at +3."
+    },
+    {
+      "name": "Old Root",
+      "deed": "Keep one Heirloom through three Realms of yours.",
+      "opens": "Once a month, touch any plant of a strain you named and step out in your Ground, with up to PB willing companions."
+    },
+    {
+      "name": "The Hand That Feeds",
+      "deed": "Bring home something that exists once and leave it alive.",
+      "opens": "Once a year say the name of any square in your Herbal. In the morning one Pure Legendary Lot of it lies on your doorstep."
+    }
+  ],
+  "visitors": {
+    "6": {
+      "text": "You see a hungry beast approach.",
+      "fight": {
+        "grade": -1
+      },
+      "beast": true,
+      "may": [
+        "fight",
+        "leave"
+      ]
+    },
+    "7": {
+      "text": "You meet another harvester who wants the same crop.",
+      "fight": {},
+      "may": [
+        "contest",
+        "fight",
+        "leave"
+      ]
+    },
+    "8": {
+      "text": "You meet the family that watered it for three generations. They ask for one lot.",
+      "may": [
+        "give",
+        "promise",
+        "refuse"
+      ]
+    },
+    "9": {
+      "text": "You see three people with a written claim. They offer you half the price.",
+      "fight": {
+        "count": 3
+      },
+      "may": [
+        "accept",
+        "fight"
+      ],
+      "half_price": true
+    },
+    "10": {
+      "text": "You see two parties arrive with competing claims.",
+      "fight": {
+        "count": 6
+      },
+      "may": [
+        "persuade",
+        "fight"
+      ]
+    },
+    "11": {
+      "text": "You meet the beast that grew old beside the plant.",
+      "fight": {
+        "add": 2
+      },
+      "beast": true,
+      "may": [
+        "fight",
+        "leave"
+      ]
+    },
+    "12": {
+      "text": "You are offered another lot of the same grade if you leave now.",
+      "fight": {
+        "grade": 1
+      },
+      "may": [
+        "accept",
+        "fight"
+      ]
+    }
+  },
+  "underground": [
+    {
+      "text": "You hear only your own footsteps.",
+      "to": 5
+    },
+    {
+      "text": "You see water pour in. You will spend next week pumping.",
+      "to": 7,
+      "save": "strength",
+      "damage": 1,
+      "type": "Cold",
+      "pump": true
+    },
+    {
+      "text": "You smell foul air.",
+      "to": 9,
+      "save": "constitution",
+      "exhaustion": 1
+    },
+    {
+      "text": "You scramble back up as the roof falls.",
+      "to": 11,
+      "save": "dexterity",
+      "damage": 2,
+      "type": "Bludgeoning",
+      "up": true
+    },
+    {
+      "text": "You tell the old miners who won. They show you a seam.",
+      "to": 13,
+      "lot": true
+    },
+    {
+      "text": "You see a stone eater turn toward your lamp.",
+      "to": 15,
+      "fight": 0
+    },
+    {
+      "text": "You find a guarded lot behind a door. Taking it means a fight.",
+      "to": 17,
+      "decide": "door"
+    },
+    {
+      "text": "You see the vein turn and look at you. You have an hour to get out.",
+      "to": 99,
+      "decide": "eye"
+    }
+  ],
+  "prices": [
+    {
+      "text": "A Lot of the Phase that feeds it, one Grade below its own.",
+      "lot": 1
+    },
+    {
+      "text": "Spirit Stones worth half the Lot.",
+      "half_price": 1
+    },
+    {
+      "text": "A cup of blood. A quarter of your maximum Hit Points is gone for a week.",
+      "blood": 0.25
+    },
+    {
+      "text": "A week of your company.",
+      "days": 7
+    },
+    {
+      "text": "The end of an enemy, which is a creature of the lowest level of its Grade.",
+      "enemy": 1
+    },
+    {
+      "text": "A year of your life.",
+      "life": 1
+    }
+  ],
+  "orders": [
+    {
+      "text": "Its weight in Spirit Stones: 1,000 GT.",
+      "gt": 1000
+    },
+    {
+      "text": "Another thing of this kind. Begin a second Order, DC 20.",
+      "order": 20
+    },
+    {
+      "text": "The truth about a dead relative. Finding it takes one more lead.",
+      "lead": 1
+    },
+    {
+      "text": "You are to lose to them at One Pear, Two Ladders, before witnesses.",
+      "lose": true
+    },
+    {
+      "text": "A plant from your Ground. They choose.",
+      "plant": true
+    },
+    {
+      "text": "One year of work, or the same year of your life.",
+      "days": 365,
+      "or_life": 1
+    },
+    {
+      "text": "They do not know what they have. You must tell them, or your account there falls by 3.",
+      "tell": true
+    },
+    {
+      "text": "Nothing. They were waiting for somebody to ask."
+    }
+  ],
+  "values": [
+    0.25,
+    10,
+    50,
+    250,
+    1000
+  ],
+  "damage": [
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      20,
+      10
+    ]
+  ],
+  "fed_years": [
+    1,
+    2,
+    25,
+    250,
+    2500,
+    25000
+  ],
+  "picked_again": [
+    91,
+    91,
+    365,
+    3650,
+    36500,
+    36500
+  ],
+  "nobody": "Nobody comes. You hear about it later.",
+  "settled": {
+    "fight": [
+      "Fight for it",
+      "You stand between them and the plant."
+    ],
+    "leave": [
+      "Let them have it",
+      "You step back and let them take it."
+    ],
+    "contest": [
+      "One pear, two ladders",
+      "You agree to settle it under a pear tree."
+    ],
+    "give": [
+      "Give them one Lot",
+      "You give the family one Lot, and they thank you."
+    ],
+    "promise": [
+      "Promise them one Lot",
+      "You promise the family a share of what you bring in."
+    ],
+    "refuse": [
+      "Refuse them",
+      "You refuse the family its share. The land remembers."
+    ],
+    "accept": [
+      "Take their offer",
+      "You accept the offer and leave the plant to them."
+    ],
+    "persuade": [
+      "Turn them on each other",
+      "You get the two parties to turn on each other."
+    ],
+    "won": [
+      "You won",
+      "You are the one still standing beside it."
+    ],
+    "lost": [
+      "You lost",
+      "You watch them carry it away."
+    ]
+  },
+  "account": [
+    {
+      "low": -9,
+      "high": -9,
+      "name": "Collected",
+      "words": "You wake with a leaf under a fingernail."
+    },
+    {
+      "low": -8,
+      "high": -6,
+      "name": "Refused",
+      "words": "Water tastes of iron. Rest here takes no Exhaustion away, and your Ground here works at half Speed."
+    },
+    {
+      "low": -5,
+      "high": -3,
+      "name": "Smelled",
+      "words": "The first pull of every Taking here is harder."
+    },
+    {
+      "low": -2,
+      "high": 2,
+      "name": "Even",
+      "words": "The land has no opinion of you."
+    },
+    {
+      "low": 3,
+      "high": 5,
+      "name": "Greeted",
+      "words": "Once a day a Reading here succeeds by itself."
+    },
+    {
+      "low": 6,
+      "high": 8,
+      "name": "Sheltered",
+      "words": "You leave no tracks, always find food and water, and no beast attacks you first."
+    },
+    {
+      "low": 9,
+      "high": 9,
+      "name": "Fed",
+      "words": "Some night a source will come and sit down by your fire."
+    }
+  ],
+  "scriptures": {
+    "Mortal Agrarian": [
+      "Farmer's Eye",
+      5,
+      "Sect Medicine-Field Steward"
+    ],
+    "Wild Herb-Seeker": [
+      "Common Herbcraft",
+      5,
+      "Hidden Herb Scent"
+    ],
+    "Beast-Carver": [
+      "Simple Beast Dressing",
+      5,
+      "Beast-Core Dressing"
+    ],
+    "Root-Respecting": [
+      "Root-Left-Alive Method",
+      10,
+      "Source-Sparing Harvest"
+    ],
+    "Sect Tithe": [
+      "Field Ledger",
+      5,
+      "Medicine Mountain Map"
+    ],
+    "Hazard-Taker": [
+      "Bitter-Spore Caution",
+      5,
+      "Hazardous Harvest"
+    ],
+    "Other People's Orchards": [
+      "Forager's Quiet Step",
+      10,
+      "Formation-Ward Harvest"
+    ]
+  },
+  "projects": {
+    "A hearth": {
+      "years": 100,
+      "eats": [
+        "Fire",
+        "Wood"
+      ],
+      "gives": "Ash from a hearth that burned for a hundred years"
+    },
+    "A pot of broth": {
+      "years": 300,
+      "eats": [
+        "Fire",
+        "Wood"
+      ],
+      "gives": "Broth that has simmered since before the dynasty"
+    },
+    "A lizard": {
+      "years": 500,
+      "gives": "The tail of a lizard as old as a town"
+    },
+    "A peach stone": {
+      "years": 3000,
+      "depth": 6,
+      "gives": "A peach that took three thousand years"
+    }
+  },
+  "surveys": {
+    "Rare Site Survey": {
+      "title": "Survey the region for an hour",
+      "hours": 1,
+      "steps": [
+        3,
+        3
+      ],
+      "dice": [
+        1,
+        4
+      ],
+      "every": 91,
+      "known": [
+        "years",
+        "nature"
+      ]
+    },
+    "Hidden Herb Scent": {
+      "title": "Follow your nose for ten minutes",
+      "minutes": 10,
+      "steps": [
+        1,
+        2
+      ],
+      "every": 1,
+      "miles": 1
+    },
+    "Thousand-Mile Forager": {
+      "title": "Read the country as you walk",
+      "steps": [
+        1,
+        3
+      ],
+      "every": 1,
+      "known": [
+        "nature"
+      ]
+    }
+  },
+  "compass": [
+    "north",
+    "north-east",
+    "east",
+    "south-east",
+    "south",
+    "south-west",
+    "west",
+    "north-west"
+  ],
+  "rooted": {
+    "ripened": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "initiative",
+          "by": "self",
+          "effects": [
+            {
+              "type": "state",
+              "applies_to": "self",
+              "name": "ripened",
+              "label": "Ripened",
+              "duration": "until_removed"
+            }
+          ]
+        }
+      ]
+    },
+    "deals": {
+      "Wood": [
+        "PIERCING"
+      ],
+      "Fire": [
+        "FIRE"
+      ],
+      "Earth": [
+        "BLUDGEONING"
+      ],
+      "Metal": [
+        "SLASHING"
+      ],
+      "Water": [
+        "COLD"
+      ]
+    },
+    "Mends": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "own_turn_start",
+          "by": "self",
+          "effects": [
+            {
+              "type": "if_target_state",
+              "applies_to": "self",
+              "states": [
+                "bloodied"
+              ],
+              "effects": [
+                {
+                  "type": "healing",
+                  "applies_to": "self",
+                  "flat": "*pb"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Opens": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "initiative",
+          "by": "self",
+          "effects": [
+            {
+              "type": "advantage",
+              "applies_to": "self",
+              "on": "checks to escape",
+              "duration": "until_removed",
+              "hazards": [
+                "grappled",
+                "restrained"
+              ],
+              "roll_target": {
+                "kind": "check",
+                "checks": [
+                  "ALL"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "block": "defense",
+          "defenses": [
+            {
+              "kind": "save_advantage",
+              "against": [
+                "grappled",
+                "restrained"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Binds": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "own_hit",
+          "by": "self",
+          "of": [
+            "HARVESTING_GATHERING_BASE_REAPING_STROKE"
+          ],
+          "effects": [
+            {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": "*-10",
+              "duration": "until_start_of_your_next_turn"
+            }
+          ]
+        }
+      ]
+    },
+    "Wakes": {
+      "blocks": [
+        {
+          "block": "condition_immunity",
+          "conditions": [
+            "surprised"
+          ]
+        },
+        {
+          "block": "initiative",
+          "bonus": "*pb"
+        }
+      ]
+    },
+    "Stills": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "initiative",
+          "by": "self",
+          "effects": [
+            {
+              "type": "state",
+              "applies_to": "self",
+              "name": "stilled",
+              "label": "Advantage on Concentration saves",
+              "duration": "until_removed",
+              "rule": {
+                "concentration_mode": "ADVANTAGE"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "Hardens": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "initiative",
+          "by": "self",
+          "effects": [
+            {
+              "type": "ac_bonus",
+              "applies_to": "self",
+              "flat": "*1",
+              "duration": "until_removed"
+            }
+          ]
+        }
+      ]
+    },
+    "Kills": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "own_hit",
+          "by": "self",
+          "of": [
+            "HARVESTING_GATHERING_BASE_REAPING_STROKE"
+          ],
+          "effects": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "flat": "*pb",
+              "damage_types": [
+                "poison"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Hides": {
+      "name": "Hide (Bonus Action)",
+      "activation": {
+        "economy": "bonus_action"
+      },
+      "effects": [
+        {
+          "type": "basic_action",
+          "action": "hide"
+        }
+      ]
+    },
+    "Shows": {
+      "effects": [
+        {
+          "type": "on_event",
+          "event": "initiative",
+          "by": "self",
+          "effects": [
+            {
+              "type": "gain_sense",
+              "applies_to": "self",
+              "sense": "see_invisible",
+              "range_ft": "*30",
+              "duration": "until_removed"
+            }
+          ]
+        }
+      ]
+    },
+    "Carries": {
+      "blocks": [
+        {
+          "block": "motion",
+          "rules": [
+            {
+              "kind": "speed_bonus",
+              "ft": "*15"
+            }
+          ]
+        }
+      ]
+    },
+    "Feeds": {},
+    "Turns": {
+      "blocks": [
+        {
+          "block": "resistance",
+          "damage_types": [
+            "$resist"
+          ],
+          "keeps_compiling": true
+        }
+      ]
+    }
+  }
+}

@@ -1892,7 +1892,8 @@
     ]
    }
   ],
-  "free": true
+  "free": true,
+  "optional": true
  },
  "tianxia.talent.smoke.draw_the_cinders_in": {
   "activation": {

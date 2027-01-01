@@ -1,5 +1,10 @@
 {
  "features": {
+  "version.formations.drillmasters_lineage": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [{"kind": "technique_cheaper", "of": ["tianxia.talent.formations.stand_where_i_tell_you"], "amount": 1, "minimum": 1, "once": "always"}]
+  },
   "version.fire.wildfire_heart": {
    "block": "passive_traits",
    "keeps_compiling": true,

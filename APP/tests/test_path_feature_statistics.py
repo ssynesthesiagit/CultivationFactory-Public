@@ -133,7 +133,11 @@ def test_every_path_index_and_master_row_lists_exactly_the_bible_key_abilities()
         printed[cells[0].strip("*")] = [word for word in re.findall(r"[A-Z][a-z]+", cells[1]) if word in names]
     assert printed == {"Body Refining": ["Strength", "Dexterity", "Constitution"],
                        "Qi Cultivation": ["Intelligence", "Charisma"], "Spirit Awakening": ["Wisdom"]}
-    printed["Chakra"] = ["Constitution", "Wisdom"]
+    for row in path_keys.PATHS.values():
+        if row["name"] not in printed:
+            chapter = (AUTHORITY.parents[1] / row["index"]["source"]["factory_path"]).read_text()
+            ability = next(line.split("|")[2] for line in chapter.splitlines() if line.startswith("| **Key Ability**"))
+            printed[row["name"]] = [word for word in re.findall(r"[A-Z][a-z]+", ability) if word in names]
     master = json.loads((AUTHORITY / "Tianxia_Path_Index_Master_P2A.json").read_text(encoding="utf-8"))
     indexes = sorted(AUTHORITY.glob("*.path_index.p2a.json"))
     assert len(indexes) == len(master["paths"]) == len(path_keys.PATHS)
@@ -340,7 +344,7 @@ def _rows(node):
 def _record_costs(record: dict) -> list[tuple[str, int]]:
     parts = []
     for row in _rows(record):
-        for alternative in [*(row.get("cost") or []), *(row.get("ways") or [])]:
+        for alternative in [*(row.get("cost") or []), *(row.get("ways") or []), row.get("costs") or []]:
             for part in alternative if isinstance(alternative, list) else ():
                 if isinstance(part, dict) and part.get("amount") is not None:
                     name = str(part.get("resource") or part.get("resource_id") or "").rsplit(".", 1)[-1]
