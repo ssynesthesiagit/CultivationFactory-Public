@@ -429,6 +429,11 @@ class Menus:
         walk.show("origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
                   line="Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
 
+    def does(self, record_id: str) -> dict[str, str]:
+        """What a base ability to pick from does, in a line: the longest of its text, past the action, range and cost."""
+        shown = record_display(record_id)
+        return {"line": clip(plain_text(max(shown["text"].split("\n"), key=len)))} if shown else {}
+
     def text(self, record_id: str) -> dict[str, str]:
         from combat.spiritual_bodies import BODIES
         if body := BODIES.get(record_id.partition(":")[0]):

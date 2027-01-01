@@ -52,7 +52,6 @@ def routes(creation: Creation) -> APIRouter:
 
     @router.get("/start")
     def start() -> JSONResponse:
-        mind.warm(creation.rules(), creation.writer())
         return JSONResponse({**core.start(creation.rules()), "drafts": drafts.list()})
 
     @router.post("/look")

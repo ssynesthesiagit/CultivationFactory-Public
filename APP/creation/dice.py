@@ -7,7 +7,7 @@ from typing import Any
 from combat import manuals
 from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
-from combat.table_advance import base_ability_index, default_spread
+from combat.table_advance import default_spread
 from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
 from factory_authoring import names, path_access
 
@@ -81,7 +81,7 @@ class Dice:
     @staticmethod
     def lacks(walk: Any) -> list[str]:
         """The jobs of a fight that nothing the character has does yet (creation/menus.py JOBS)."""
-        known = [*walk.features, *walk.have["talents"], *(key for aspect in walk.have["aspects"] for key in base_ability_index().get(aspect, ()))]
+        known = [*walk.features, *walk.have["talents"]]
         done = {job for key in known for job in jobs(key)}
         return [job for job in JOBS if job not in done]
 

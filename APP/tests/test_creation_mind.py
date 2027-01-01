@@ -6,6 +6,7 @@ import re
 import pytest
 
 from app.api import create_app
+from character_creation import feature_choices
 from combat import table_advance
 from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
@@ -15,6 +16,7 @@ from creation.forging import LISTS
 from creation.immortal import Workshop
 from creation.leveling import Leveling
 from creation.menus import finds, jobs
+from story import models
 from story.body import Bodies
 from creation.rows import numbers
 from creation.walk import BUDGET, POINTS, Walk
@@ -64,10 +66,10 @@ def careless(rng):
 
 def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_keeps(catalog_environment, monkeypatch):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
-    qwen, deepseek = (next(row for row in mind.models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
+    qwen, deepseek = (next(row for row in models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
     for seed, (level, power, model, hand) in enumerate([(1, "heroic", qwen, writer), (8, "rival/boss", qwen, writer), (20, "supporting", qwen, writer), (20, "heroic", deepseek, careless), (40, "heroic", qwen, writer)]):
         random.seed(seed)
-        monkeypatch.setattr(mind.models, "ask", hand(random.Random(seed)))
+        monkeypatch.setattr(models, "ask", hand(random.Random(seed)))
         draft = {"id": "x", "level": level, "power": power, "idea": "a ferryman who fights with his oar", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
         heard = []
         made = mind.imagine(rules, draft, heard.append, model)
@@ -90,7 +92,7 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         person = mind.imagine(rules, made, heard.append, model, chapters=["person"])
         assert {slot for slot, picks in person["choices"].items() if picks != made["choices"][slot]} == set()
 
-    monkeypatch.setattr(mind.models, "ask", lambda *asked, **how: "I cannot help with that.")
+    monkeypatch.setattr(models, "ask", lambda *asked, **how: "I cannot help with that.")
     with pytest.raises(OSError):  # an answer without a single line of the design is none
         mind.imagine(rules, draft, heard.append, deepseek)
 
@@ -317,6 +319,35 @@ def test_a_version_of_an_aspect_closes_what_it_gives_up_and_brings_its_gift(cata
     closed, = (row for key, row in offered.items() if "flash_step" in key and row["aspect_id"] == home)
     others = [row for key, row in offered.items() if key.startswith("version.athletics.")]
     assert "closed by Pure Physical Discipline" in closed["reasons"] and not any(row["legal"] for row in others)
+
+
+def test_only_the_picked_package_comes_along_and_who_never_picked_is_asked(catalog_environment):
+    """Otherwise a tamer who wanted beasts rides into the fight with the other package for free, or is never asked at all."""
+    state = create_app(catalog_environment["settings"]).state
+    rules, pick = state.creation.rules(), "pick:BEASTMASTERY_BASE_RIDER_PACKAGE"
+    chosen = {"path": ["tianxia.path.body_refining"], "aspect": ["tianxia.aspect.beastmastery"], pick: ["BEASTMASTERY_BASE_TAMER_PACKAGE"], "training:1": []}  # no more arts: one of them brings the other package
+    project = state.creation.make(core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": chosen}, seed=3))
+    sheet = state.agent_seats.table.combat._factory_owner_sheet(project)
+    rides = lambda: "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding" in json.dumps(compile_character(sheet, actor_id=project)["typed_passives"])
+    assert "BEASTMASTERY_BASE_TAMER_PACKAGE" in table_advance.known(sheet)["talents"] and not rides() and not feature_choices.acquisition_menu(sheet)
+    del sheet["aspects_and_talents"]["beastmastery_packages"]
+    asked, = feature_choices.acquisition_menu(sheet)
+    assert rides()
+    assert [option["name"] for option in asked["options"]] == ["Rider", "Tamer"]
+    # The Story asks it too, and offers no art that needs the form somebody cannot have.
+    ways = Bodies(state, state.agent_seats.table).offer("Abandoned Orphan", ["Way of Beastmastery", "Way of the Sword"])["ways"]
+    assert {form["name"] for asks in ways["Way of Beastmastery"]["Body Refining"]["firsts"].values() for form in asks} == {"Rider", "Tamer"}
+    assert [path for path, row in ways["Way of the Sword"].items() if "TAL_SWORD_DUAL_PRACTICE" in row["arts"]] == ["Qi Cultivation", "Spirit Awakening"]
+
+
+def test_a_way_begins_with_what_its_page_names(catalog_environment):
+    """Otherwise a player starts with Harmonic and no other Aspect to blend, or with a talent of a Package they do not have."""
+    rules, pick = create_app(catalog_environment["settings"]).state.creation.rules(), "pick:TAL_QIWEAVING_UNWEAVE_PATTERN"
+    weaver = lambda **more: Walk(rules, rules.menus, {"level": 1, "power": "heroic", "choices": {"path": ["tianxia.path.qi_cultivation"], "aspect": ["tianxia.aspect.qiweaving"], **more}})
+    assert [row["why"] for row in weaver(**{pick: ["QIWEAVING_BASE_HARMONIC_PACKAGE"]}).dropped] == ["Needs 2 other Aspects."]
+    bond, field = ["TAL_QIWEAVING_QI_BOND"], [feature_choices.begins("TAL_QIWEAVING_TURBULENT_FIELD")[0]]
+    assert weaver(**{pick: bond, "aspect_talent": field}).dropped and not weaver(**{pick: bond, "aspect_talent": ["TAL_QIWEAVING_READ_CURRENT"]}).dropped
+    assert weaver(aspect_talent=field).taught["qiweaving_packages"] == ["TAL_QIWEAVING_TURBULENT_FIELD"]
 
 
 def test_an_art_that_holds_several_names_them_all(catalog_environment):

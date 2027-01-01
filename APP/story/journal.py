@@ -363,7 +363,7 @@ def view(scene) -> dict | None:
     def ready(key: str) -> dict:
         kind, shut = manuals.kind_of(key), _shut(scene, key)
         return {"shut": shut} if shut else {"shut": "", "said": _learns(key), "dc": manuals.shown_dc(one, kind, _subject(key))[0], "days": one["data"].get("halves", {}).get(key, 0),
-                                            "firsts": [arts.art(each, *walks) for each in scene.world.bodies.first(one, key)] if kind == "way" else []}
+                                            "firsts": [{**arts.art(each, *walks), "asks": asks} for each, asks in scene.world.bodies.first(one, key).items()] if kind == "way" else []}
 
     read = [manuals.describe(has["written"][key]) if key in has.get("written", {}) else _subject(key) for key in has.get("books", ())]
     return {"books": [{"name": book["name"], "about": book["says"]} for book in read],

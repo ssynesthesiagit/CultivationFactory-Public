@@ -96,6 +96,7 @@ class Walk:
         self.scores = numbers(self.wanted.get("scores", []))
         self.built: dict[str, dict[str, str]] = {}
         self.taught: dict[str, list[str]] = {}
+        self.forms: dict[str, list[str]] = {}  # by Aspect: the picked form of it, or those that are open
         self.armed: set[str] = set()  # what the kit has put into the pack already
         self.founded = False  # whether the Foundation has been asked for
         self.books: list[str] = []  # the manuals it owns, and the techniques it has learned out of them
@@ -421,11 +422,12 @@ class Walk:
     def talent_slot(self, chapter: str, name: str, label: str, cl: int, aspect_id: str | None = None, **more: Any) -> None:
         options = [self.menus.talents[key]["option"] for key in self.near(aspect_id)] if self.quiet else self.menus.talent_options
         extra = {"group": self.menus.names[aspect_id]} if aspect_id else more
+        firsts = aspect_id and feature_choices.first_talents(aspect_id, self.forms.get(aspect_id, ()), [key for key in self.near(aspect_id) if self.why_talent(key) is None])
 
         def why(key: str) -> str | None:
             if aspect_id and self.menus.talents[key]["aspect"] != aspect_id:
                 return f"Not a talent of {self.menus.names[aspect_id]}."
-            return self.why_talent(key)
+            return self.why_talent(key) or (f"{self.menus.names[aspect_id]} does not begin with it. You can learn it later." if aspect_id and key not in firsts else None)
 
         for record_id in self.slot(chapter, name, label, options, why=why, shared="talents", level=cl, **extra):
             self.learn_talent(record_id, cl)
@@ -621,7 +623,9 @@ class Walk:
             return f"Needs {row['option']['group']}."
         if row["minimum"] > self.have["cl"]:
             return f"Needs level {row['minimum']}."
-        record = row["record"]
+        record, contract = row["record"], feature_choices.contracts().get(record_id) or {}
+        if contract.get("acquisition") and all(closed := [form["why"] for form in self.open_forms(contract).values()]):
+            return closed[0] if closed else "You have learned all of it."
         if wheels := record.get("required_wheels"):
             opened = feature_choices.wheels(self.built, self.have["cl"])["open"]
             if len(wheels.intersection(opened)) < record["wheel_count"]:
@@ -663,6 +667,13 @@ class Walk:
         self.have["talents"].update(table_advance.base_ability_index().get(aspect_id, []))
         self.learned(aspect_id, self.have["cl"])
 
+    def settle_bases(self) -> None:
+        """The base abilities of the known Aspects, of those to pick from only the picked ones."""
+        every = [key for aspect_id in self.have["aspects"] for key in table_advance.base_ability_index().get(aspect_id, [])]
+        picked = feature_choices.picked_components({"automatic_aspect_component_record_ids": every, "cultivation_insight_record_ids": self.insights, **self.taught})
+        self.have["talents"] -= {*every} - {*picked}
+        self.have["talents"] |= {*picked} - aspect_versions.given_up(self.have["talents"])
+
     def learn_talent(self, record_id: str, cl: int) -> None:
         self.have["talents"].add(record_id)
         self.learned(record_id, cl)
@@ -680,12 +691,25 @@ class Walk:
         """Which of several forms was learned: a formation pattern, a saber method."""
         field = contract["acquisition"]["field"]
         known = self.taught.setdefault(field, [])
-        options = [{"id": option["id"], "name": option["name"]} for option in contract["options"] if not set(option["grants"][field]) & set(known)]
-        picked = self.slot("arts", f"pick:{key}", contract["name"], options, level=cl)
+        rows, name, aspect_id = self.open_forms(contract), f"pick:{key}", contract["acquisition"].get("aspect_id")
+        legal = [form for form, row in rows.items() if not row["why"]]
+        began = [*self.wanted.get("aspect_talent", ()), *self.wanted.get(f"bonus:{aspect_id}", ())]
+        if name not in self.wanted and (fits := [form for form in legal if set(began) & set(feature_choices.begins(form))]):
+            self.wanted = {**self.wanted, name: fits}  # the first talent, chosen already, says which form it belongs to
+        picked = self.slot("arts", name, contract["name"], [{"id": form, "name": row["name"], **self.menus.does(form)} for form, row in rows.items()], why=lambda form: rows[form]["why"], level=cl)
+        if aspect_id:
+            self.forms[aspect_id] = picked or legal
         if not picked:
             chosen = {choice for name, picks in self.wanted.items() if name.startswith("pick:") for choice in picks}
-            picked = self.assumed[f"pick:{key}"] = [next(option["id"] for option in options if option["id"] not in chosen)]
+            picked = self.assumed[name] = [next(form for form in legal if form not in chosen)]
         known += [value for option in contract["options"] if option["id"] in picked for value in option["grants"][field]]
+        self.settle_bases()
+
+    def open_forms(self, contract: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        """The forms not learned yet, each with ``why`` it cannot be learned now."""
+        field = contract["acquisition"]["field"]
+        return {option["id"]: {"name": option["name"], "why": feature_choices.unmet(option, self.have["paths"], self.have["aspects"])}
+                for option in contract["options"] if not set(option["grants"][field]) & set(self.taught.get(field, ()))}
 
     # ------------------------------------------------------------------ the answer
 

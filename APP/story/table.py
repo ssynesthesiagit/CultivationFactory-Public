@@ -1343,8 +1343,8 @@ class Table:
         one, land, marks = scene.actor, scene.land, []
         data, name = one["data"], one["name"]
         aspect, path, scripture, option, taught, *learned, said = (part.strip() for part in chosen.split("|", 7))
-        way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught)
-        gear, coin, picks = mortal.kit(data["background"], path, option, [*wants, *(item["name"] for item in scene.items(one["id"]))], [home["art"], *learned], [way["record"], home["aspect"]])
+        way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught.partition("=")[0])
+        gear, coin, picks = mortal.kit(data["background"], path, option, [*wants, *(item["name"] for item in scene.items(one["id"]))], [home["art"], *(art.partition("=")[0] for art in learned)], [way["record"], home["aspect"]])
         method = dao.methods()[scripture]
         given = ", ".join([*([] if "book" in data else [f"the first pages of a scripture, the {method['name']}, to be learned by heart and given back"]), *gear, coin])
         if land["key"] == "jungle":
@@ -1727,7 +1727,7 @@ class Table:
         return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},
                 "ways": [{**way, "paths": sorted((path for path in first["ways"][way["name"]] if not book or path in book["paths"]), key=lambda path: (path in odd, -data["abilities"][rests[path]])), "opens": first["ways"][way["name"]], "scriptures": {path: [book] if book else dao.suited(way["name"], path, "way" in data) for path in first["ways"][way["name"]]}} for way in ways],
                 "homes": first["homes"],
-                "arts": {path: {key: arts.art(key, ("tianxia.path." + mortal.slug(path),)) for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
+                "arts": {path: {key: {**arts.art(key, ("tianxia.path." + mortal.slug(path),)), "asks": first["asks"][path].get(key, [])} for key in {key for keys in opens for key in keys}} for path in dao.PATHS},
                 "kits": {path: mortal.kits(path) for path in dao.PATHS}}
 
     def about(self) -> dict:

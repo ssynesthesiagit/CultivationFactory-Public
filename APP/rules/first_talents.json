@@ -1,0 +1,85 @@
+{
+ "tianxia.aspect.berserker": [
+  "TAL_BERSERKER_BERSERK",
+  "TAL_BERSERKER_DREADNOUGHT",
+  "TAL_BERSERKER_JUGGERNAUT",
+  "TAL_BERSERKER_MARAUDER"
+ ],
+ "tianxia.aspect.equipment": [
+  "tianxia.talent.equipment.proficiencies_mobility",
+  "tianxia.talent.equipment.robes_concealment_reactive_guard"
+ ],
+ "tianxia.aspect.fate": [
+  "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp",
+  "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp",
+  "tianxia.talent.fate.words_action_30_ft_unique"
+ ],
+ "tianxia.aspect.iron_fist": [
+  "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike"
+ ],
+ "tianxia.aspect.jester": [
+  "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition"
+ ],
+ "tianxia.aspect.pressure_points": [
+  "tianxia.talent.pressure_points.breath_catching_point",
+  "tianxia.talent.pressure_points.grip_severing_point",
+  "tianxia.talent.pressure_points.stance_breaking_point",
+  "tianxia.talent.pressure_points.speech_knot_point",
+  "tianxia.talent.pressure_points.eye_watering_point",
+  "tianxia.talent.pressure_points.weak_pulse_point"
+ ],
+ "tianxia.aspect.retribution": [
+  "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike",
+  "tianxia.talent.retribution.headfake_guard",
+  "tianxia.talent.retribution.intercepting_strike_guard",
+  "tianxia.talent.retribution.tight_guard_guard"
+ ],
+ "tianxia.aspect.scoundrel": [
+  "TAL_SCOUNDREL_CLEANED_OUT",
+  "TAL_SCOUNDREL_FANCY_FOOTWORK",
+  "TAL_SCOUNDREL_RANGED_TRICKERY",
+  "TAL_SCOUNDREL_SWITCHEROO",
+  "TAL_SCOUNDREL_TWIST_THE_KNIFE",
+  "TAL_SCOUNDREL_DISTRACTING_TRICKERY",
+  "TAL_SCOUNDREL_FILTHY_DISTRACTION",
+  "tianxia.talent.scoundrel.double_dip_expend_focus"
+ ],
+ "tianxia.aspect.sniper": [
+  "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot"
+ ],
+ "tianxia.aspect.void": [
+  "tianxia.talent.void.hollow_touch_action_60_ft_2_cp_stamina",
+  "tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina",
+  "tianxia.talent.void.erode_technique_reaction_within_60_ft_when_foe_gains_temp_hp_dr_ac_bonus_speed_bonus_resistance_invisibility_or_cost_reduction_1_cp_stamina",
+  "tianxia.talent.void.void_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp_stamina",
+  "tianxia.talent.void.quiet_gap_action_60_ft_10_ft_radius_conc_1_min_2_cp_stamina",
+  "tianxia.talent.void.cost_denying_needle_barrier_gnaw",
+  "tianxia.talent.void.hollow_rebuke_reaction_when_hollowed_foe_hits_you_ally_within_60_ft_1_cp_stamina",
+  "tianxia.talent.void.still_talisman_action_touch_10_min_2_cp"
+ ],
+ "TAL_QIWEAVING_UNWEAVE_PATTERN": [
+  "tianxia.talent.qiweaving.dazing_unweave_1_cp_on_successful_counter",
+  "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter",
+  "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn"
+ ],
+ "TAL_QIWEAVING_QI_BOND": [
+  "TAL_QIWEAVING_READ_CURRENT",
+  "tianxia.talent.qiweaving.feed_current_action_or_bonus_action",
+  "tianxia.talent.qiweaving.draw_current_action_0_cp",
+  "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp"
+ ],
+ "QIWEAVING_BASE_MINOR_QI_ARTS": [
+  "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+  "tianxia.talent.qiweaving.distant_modulation_1_cp",
+  "tianxia.talent.qiweaving.quiet_modulation_1_cp",
+  "tianxia.talent.qiweaving.stable_modulation_1_cp"
+ ],
+ "QIWEAVING_BASE_HARMONIC_PACKAGE": [
+  "tianxia.talent.qiweaving.paired_resonance_harmonic",
+  "tianxia.talent.qiweaving.shared_cost_scripture_harmonic"
+ ],
+ "TAL_QIWEAVING_TURBULENT_FIELD": [
+  "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp",
+  "tianxia.talent.qiweaving.friend_in_the_storm_turbulence"
+ ]
+}
