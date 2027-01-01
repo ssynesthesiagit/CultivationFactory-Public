@@ -55,6 +55,7 @@ from .body_variants import BESIDE, REACH, far, inward, path_synergies, reach_of_
 from .chosen_system import system_of
 from .borrowed_abilities import held_record, with_expressions, with_imprints
 from .prefight import is_rite
+from .reaction_plan import mark, player_decision, ranking, setting
 from .action_variants import choice, cost_delta, variant, variant_name
 from factory_authoring.typed_mechanics import dice_for_cl
 from non_aspect_authority import method_mechanics
@@ -4191,13 +4192,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                       **({"made": made_weapons} if (made_weapons := [row.source_definition_id for row in actions if ".made." in row.source_definition_id]) else {}),
                       "reach_ft": int(opportunity.range_ft or 5)}]
     _event_zones([*reaction_rows, *blocks["passives"]], mechanics, authority.get("aspect_names") or {}, numbers)
-    reactions, reaction_plan = _reaction_plan(reaction_rows,
-                                              reaction_plan or ({"hold": reaction_hold} if reaction_hold else None), mechanics)
+    reactions, marks, reaction_plan = _reaction_plan(reaction_rows,
+                                                     reaction_plan or ({"hold": reaction_hold} if reaction_hold else None), mechanics)
     blocks["passives"] = [*(row for row in blocks["passives"] if row not in paid_events),
                           *(row for row in reactions if row["block"] == "on_event")]
-    reactions = [row for row in reactions if row["block"] != "on_event"]
-    if reaction_plan["mode"] == "ask":
-        blocks["passives"] = [{**row, "ask": True} if row["block"] == "d20_rewrite" else row for row in blocks["passives"]]
+    reactions, blocks["passives"] = mark([row for row in reactions if row["block"] != "on_event"], blocks["passives"], marks)
     # Value the delivered effects after weapon binding, variants and extension
     # transforms. Saved bundles are deserialized by register_bundle unchanged;
     # this hint is published only when a character is freshly compiled.
@@ -6260,21 +6259,6 @@ def _improvised_weapon(short: str, actor_id: str, numbers: dict[str, int], pb: i
     ]
 
 
-def _spends_reaction(row: dict[str, Any]) -> bool:
-    """Whether a reaction row uses the character's Reaction (a Foundation's free trigger and a
-    "no Reaction" save rescue do not)."""
-    if row.get("block") == "generic":
-        return not row.get("free")
-    if row.get("block") == "save_rescue":
-        return bool(row.get("reaction", True))
-    return True
-
-
-def _player_decision(row: dict[str, Any]) -> bool:
-    """Reaction plans also govern optional paid triggers that use no Reaction."""
-    return _spends_reaction(row) or bool(row.get("optional"))
-
-
 # When each reaction answers (for the sheet's ordering list): the attack sequence is attack declared ->
 # hit -> damage; the rest answer their own events.
 _REACTION_WHEN = {
@@ -6297,23 +6281,19 @@ def _reaction_kind(row: dict[str, Any]) -> str:
 
 
 def _reaction_plan(reactions: list[dict[str, Any]], plan: dict[str, Any] | None,
-                   mechanics: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Which reactions the character uses and in what order of importance. ``plan`` is Auto (empty) or
-    {"order": [ids, most important first], "off": [ids]}; the first version's {"hold": id} is "that one
-    first, the rest off". A reaction set to off is held back; the others get a ``priority`` rank that
-    combat/typed_reactions.py follows: at one moment the higher rank is tried first, and a lower-ranked
-    reaction waits when a higher-ranked one can still answer the same attack later. Mandatory free
-    triggers are never ranked or held back; optional paid triggers share the consent plan without
-    spending a Reaction. Auto leaves the rows alone (its own rules are in typed_reactions.py).
+                   mechanics: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    """(the rows with their alternative payments, the plan to mark them with, the plan as the sheet shows it).
+    What a plan means for a row is in combat/reaction_plan.py, for a new character and for a running fight alike;
+    the first version's {"hold": id} is "that one first, the rest off".
     ``substitute`` offers a free response for ``less`` (e.g. 1) of its price and the listed payment effects.
-    ``plan["options"]`` ({id: option index}, step 14) is read by _generic_reaction in either mode; the returned
-    plan lists each "Choose one" reaction's menu and the option it runs. {"ask": true} is Ask me (step 16)."""
+    ``plan["options"]`` ({id: option index}, step 14) is read by _generic_reaction in either mode; the shown
+    plan lists each "Choose one" reaction's menu and the option it runs."""
     names: dict[str, str] = {}
     kinds: dict[str, str] = {}
     menus: dict[str, dict[str, Any]] = {}
     alternatives = []
     for row in reactions:
-        if _player_decision(row) and row.get("feature_id"):
+        if player_decision(row) and row.get("feature_id"):
             key = row["feature_id"]
             names.setdefault(key, row.get("name") or (mechanics.get(key) or {}).get("name")
                              or key.rsplit(".", 1)[-1].replace("_", " ").title())
@@ -6337,23 +6317,11 @@ def _reaction_plan(reactions: list[dict[str, Any]], plan: dict[str, Any] | None,
     if plan.get("hold") and not plan.get("order"):
         # A hold the character no longer has (a talent changed) is Auto, not "everything off".
         plan = {"order": [plan["hold"]], "off": [key for key in names if key != plan["hold"]]} if plan["hold"] in names else {}
-    ask = bool(plan.get("ask"))
-    order = [] if ask else [key for key in dict.fromkeys(plan.get("order") or []) if key in names]
-    off = [] if ask else [key for key in names if key in set(plan.get("off") or []) and key not in order]
-    custom = bool(order or off)
-    if ask:
-        # Ask me (step 16): while a player controls this character, each of these reactions stops the fight for a
-        # Use or Pass (combat/typed_reactions.py _consent); under AI control they react as Auto.
-        reactions = [{**row, "ask": True} if _player_decision(row) and row.get("feature_id") in names else row for row in reactions]
-    if custom:
-        ranked = order + [key for key in names if key not in order and key not in off]
-        rank = {key: index for index, key in enumerate(ranked)}
-        reactions = [({**row, "held_back": True} if row["feature_id"] in off else {**row, "priority": rank[row["feature_id"]]})
-                     if _player_decision(row) and row.get("feature_id") in names else row for row in reactions]
+    order, off = ranking(plan, names), [key for key in names if setting(plan, key) == "off"]
     auto_order = sorted(names, key=lambda key: _AUTO_RANK.get(kinds[key], 3))
-    return reactions, {
-        "mode": "ask" if ask else ("custom" if custom else "auto"),
-        "order": (order + [key for key in names if key not in order and key not in off]) if custom else auto_order,
+    return reactions, plan, {
+        "mode": "ask" if plan.get("ask") else "custom" if order or off else "auto",
+        "order": order if order or off else auto_order,
         "off": off,
         "choices": [{"id": key, "name": names[key], "when": _REACTION_WHEN.get(kinds[key], ""), **menus.get(key, {})} for key in names],
         "options": {key: menu["option"] for key, menu in menus.items() if key in set((plan.get("options") or {}))},

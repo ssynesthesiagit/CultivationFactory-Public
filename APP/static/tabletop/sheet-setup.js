@@ -9,7 +9,8 @@ const REACTION_NOTES = {
   custom: "Most important first. When a reaction’s moment comes, it waits if one higher on the list can still answer the same attack (a hit, the damage); if that one can’t (no stamina left, damage too small), the lower one fires. Unticked reactions are never used; free triggers still happen. A reaction that answers only your marked creature keeps your Reaction for it (while it stands) from those ranked below it.",
   auto: "Auto uses a reaction when its trigger comes up, but keeps your Reaction for a damage soak or reduction (like Stamina Guard) instead of spending it on one that fires before the attack roll or only strikes back. An answer that stops all of the damage goes first. While a creature bearing your mark stands, a reaction that answers only that creature keeps your Reaction for it. Choose My order to rank them yourself.",
 };
-const REACTIONS_SAVED = {custom: "Your order is used in new fights.", ask: "You’ll be asked at the table in new fights.", auto: "Auto picks your reactions."};
+const REACTIONS_NEXT = "Applies at once, also in a fight already under way.";
+const REACTIONS_SAVED = {custom: "Your order is used from now on.", ask: "You’ll be asked at the table from now on.", auto: "Auto picks your reactions from now on."};
 
 export function initSetup(page) {
   const {h, $, toast, url, send, sheet} = page;
@@ -42,7 +43,7 @@ export function initSetup(page) {
     const ranked = (list, without) => saveAs({mode: "custom", order: list.filter(id => !without.has(id)), off: list.filter(id => without.has(id))});
     const move = (id, step) => { const list = [...ids], at = list.indexOf(id); list.splice(at + step, 0, ...list.splice(at, 1)); ranked(list, off); };
     const kept = plan.mode === "custom" ? {order: plan.order, off: plan.off} : {};
-    return part("Reactions", `${REACTION_NOTES[plan.mode] || REACTION_NOTES.auto} ${NEXT}`,
+    return part("Reactions", `${REACTION_NOTES[plan.mode] || REACTION_NOTES.auto} ${REACTIONS_NEXT}`,
       line("Use my Reaction by", pick("How your Reaction is used", plan.mode, [["auto", "Auto (recommended)"], ["custom", "My order"], ["ask", "Ask me"]],
         mode => saveAs({mode, order: mode === "custom" ? plan.order : []}))), // My order starts from Auto's own order
       plan.mode === "custom" && h("ol", {class: "ranking"}, ids.map((id, i) => h("li", {class: off.has(id) && "is-off"},

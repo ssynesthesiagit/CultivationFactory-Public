@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
 
-from . import creatures
+from . import creatures, reaction_plan
 from .canonical import canonical_bytes, canonical_sha256
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
@@ -607,7 +607,8 @@ class CombatService:
         # Control mode changes the movement menu (manual jumps versus AI ground
         # movement) without advancing the journal. Keep those menus distinct.
         modes = tuple(sorted(getattr(session.engine, "typed_control_modes", {}).items()))
-        return session.match_id, (loaded[0], modes)
+        plans = json.dumps(getattr(session.engine, "reaction_plans", {}), sort_keys=True)  # so do the reaction plans
+        return session.match_id, (loaded[0], modes, plans)
 
     def presentation_session(self, session: Gate4PersistentSession):
         """The engine that just played a step, for drawing its result, unless someone else's step is saved after it
@@ -982,6 +983,7 @@ class CombatService:
         # Area defaults depend on who controls the caster. Read existing metadata
         # directly: legacy metadata synthesis can write files during a load.
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
+        reaction_plan.apply(session.engine, (metadata or {}).get("reaction_plans") or {})
         session.engine.computer_skill = (metadata or {}).get("computer_skill") or {}
         session.engine.computer_players = (metadata or {}).get("computer_players") or {}
         session.engine.more_fights = bool((metadata or {}).get("more_fights"))
@@ -1744,6 +1746,12 @@ class CombatService:
         session.engine.typed_control_modes = dict(modes)
         return self._match_view(session, metadata)
 
+    def set_reaction_plan(self, match_id: str, actor_id: str, plan: dict[str, Any]) -> None:
+        """How this fighter uses its reactions from now on (combat/reaction_plan.py); what it was compiled with stays."""
+        metadata = self._read_metadata(match_id)
+        metadata["reaction_plans"] = {**(metadata.get("reaction_plans") or {}), actor_id: plan}
+        self._write_metadata(match_id, metadata)
+
     def change_side(self, session: Gate4PersistentSession, actor_id: str, team_id: str) -> None:
         """Somebody joins another side or becomes neutral, at once and at no cost; what they command goes along."""
         from .relation_models import RelationChange
@@ -2141,6 +2149,7 @@ class CombatService:
         clone.typed_ask_reactors = getattr(engine, "typed_ask_reactors", frozenset())
         clone.typed_control_modes = dict(getattr(engine, "typed_control_modes", {}) or {})
         clone.placement_policies = dict(getattr(engine, 'placement_policies', {}) or {})
+        reaction_plan.apply(clone, getattr(engine, "reaction_plans", {}))
         return clone
 
     def _validate_supplied(self, context: ReactionContext, decision: ReactionDecision) -> None:

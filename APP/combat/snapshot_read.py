@@ -1,6 +1,7 @@
 """The fight as the pages draw it: read from its files without the writer lock, for looking only, never for acting."""
 from dataclasses import dataclass
 
+from . import reaction_plan
 from .gate3_storage import Gate3MatchStore
 
 
@@ -26,6 +27,7 @@ def load(combat, match_id):
     metadata = (combat._read_metadata(match_id) if combat._metadata_path(match_id).exists()
                 else combat._metadata_readonly(match_id, state.model_dump(mode='json')))
     engine.typed_control_modes = dict(metadata.get('participant_control_modes') or {})
+    reaction_plan.apply(engine, metadata.get('reaction_plans') or {})
     if combat._fingerprint(match_id) != before:
         return None
     return PresentationSession(match_id, engine)

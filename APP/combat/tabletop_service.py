@@ -441,11 +441,14 @@ class TabletopService:
     def _pending_action_path(self, match_id: str) -> Path:
         return self._match_dir(match_id) / _PENDING_FILE
 
-    def _pending_action(self, match_id: str, menu: dict[str, Any] | None) -> dict[str, Any] | None:
+    def _saved_question(self, match_id: str) -> dict[str, Any] | None:
         try:
-            value = json.loads(self._pending_action_path(match_id).read_text(encoding="utf-8"))
+            return json.loads(self._pending_action_path(match_id).read_text(encoding="utf-8"))
         except (FileNotFoundError, OSError, json.JSONDecodeError):
             return None
+
+    def _pending_action(self, match_id: str, menu: dict[str, Any] | None) -> dict[str, Any] | None:
+        value = self._saved_question(match_id)
         if not isinstance(value, dict) or value.get("schema") not in {"TabletopPendingAction.v1", "TabletopPendingAction.v2"}:
             return None
         request = value.get("request") or {}
@@ -2724,12 +2727,28 @@ class TabletopService:
         return self.buttons.save(project_id, document, known)
 
     def save_reactions(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
-        """The reaction order; applies to fights started after this is saved."""
+        """How the character uses its reactions, in new fights and in the ones it is fighting now."""
         _sheet, bundle, _summary = self._bundle_and_summary(project_id)
         choices = (bundle.get("reaction_plan") or {}).get("choices") or []
         holdable = {row["id"] for row in choices}
         menus = {row["id"]: len(row["options"]) for row in choices if row.get("options")}
-        return self.buttons.save_reactions(project_id, document, holdable, menus)
+        saved = self.buttons.save_reactions(project_id, document, holdable, menus)
+        actor_id = FACTORY_PREFIX + project_id
+        for fight in self.combat.list_matches():
+            if fight["status"] == "ACTIVE" and actor_id in fight["participant_control_modes"]:
+                self._plan_reactions(fight["match_id"], actor_id, saved["reactions"])
+        return saved
+
+    @_one_at_a_time
+    @_pending_writer
+    def _plan_reactions(self, match_id, actor_id, plan):
+        """A question still open for a fighter that no longer wants to be asked is withdrawn: nothing of that step has
+        happened yet, so it is taken again under the new setting."""
+        self.combat.set_reaction_plan(match_id, actor_id, plan)
+        asked = ((self._saved_question(match_id) or {}).get("reaction") or {}).get("context") or {}
+        if not plan.get("ask") and f"{asked.get('reactor_id')}.".startswith(actor_id + "."):  # or a creature of its own
+            self._save_pending_action(match_id, None)
+        fight_stream.publish_changed(match_id)
 
     def _equipment(self, sheet: dict[str, Any], project_id: str, left_behind: list[str], attuned: list[str] | None = None) -> dict[str, Any]:
         from factory_authoring.owner_items import OwnerItemStore
