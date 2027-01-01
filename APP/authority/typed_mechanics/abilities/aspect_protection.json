@@ -3303,5 +3303,44 @@
    }
   ],
   "version": {}
+ },
+ "tianxia.talent.protection.sudden_aegis_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 30 feet is hit by an attack roll",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 30,
+     "includes_self": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 5,
+    "duration": "until_start_of_next_turn"
+   }
+  ]
  }
 }

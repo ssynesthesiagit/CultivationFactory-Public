@@ -84,6 +84,11 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
 - **Repel Spirit-Kin *(Ward, 0 CP)*:** Choose Celestials, Fiends, Fey, or Undead—must pass a Cha save to cross the Ward's perimeter.
 - **Community *(Passive)*:** Whenever an Aegis-bearer takes damage, freely transfer **up to half the damage** to another willing Aegis-bearer (retaining damage type, no Action).
 
+### Sudden Aegis *(Reaction)*
+**Prerequisite:** CL 5+ | **Reaction** | **Range:** 30 ft | **Cost:** 2 CP
+**Trigger:** You or an ally within range is hit by an attack roll
+A pane of golden Ward Qi snaps into place. The creature that was hit gains **`+5 AC`** until the start of its next turn, including against the triggering attack, which misses if the new AC is higher than its roll. It needs no Aegis on the creature and spends none.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
