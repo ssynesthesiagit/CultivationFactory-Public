@@ -276,10 +276,11 @@ def special_attack_made(engine: Any, actor: Any, economy: str, source_definition
     if is_continuation(action.parameters):
         actor.turn_flags[FLAG] = max(0, int(actor.turn_flags.get(FLAG) or 0) - _slots(action) - forgone)
         return
-    if (str(economy).upper() != "ACTION" or str(action.economy).upper() != "ACTION"
-            or not (_special(action) or action.parameters.get("begins_attack_action"))):
+    if str(economy).upper() != "ACTION" or str(action.economy).upper() != "ACTION":
         return
     attacks = attacks_of(engine, actor)
+    if attacks <= 1 or not (action.parameters.get("begins_attack_action") or _special(action)):
+        return
     own = _slots(action)
     left = attacks - own - forgone
     if left <= 0:

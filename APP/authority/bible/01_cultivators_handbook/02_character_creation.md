@@ -111,6 +111,9 @@ Choose **exactly one Origin Insight** from Chapter 14. Your Origin Insight repre
 - It grants its printed benefit and skill choice (if it duplicates a skill you already have, you **may** turn that skill into **Expertise**, doubling your Proficiency Bonus on checks with it).
 - Your Origin Insight stays with you permanently across all Realms.
 
+#### Spiritual Bodies *(Very Rare — Optional)*
+A **Spiritual Body** is a **very rare** innate constitution or hard-won transformation—completely separate from your Origin Insight, Foundation, Cultivation Insights, and Core (you keep all of those). One character may hold **at most one Spiritual Body**, chosen at the end of character creation at any level (for a rare birth, great find, or ordeal) or claimed at a later level-up only after an in-play find (such as a relic, or surviving all three waves of a Mythic tribulation site without outside help on the board). Each Spiritual Body grants a once-per-fight gift that scales by Realms reached alongside an always-on price, plus a named Mastery ordeal. The twelve Spiritual Bodies are **Ferry Bones**, **Bell Marrow**, **Borrowed Heart**, **Winter Well**, **Rain Jar Lungs**, **Moth Soul**, **Crane Tendons**, **Silt Blood**, **Echo Throat**, **Orchard Flesh**, **Lodestone Teeth**, and **Pilgrim Skin** *(full rules in Book 7: Immortal Arts & Mythic Realms — When the Dao Stands Up)*.
+
 ### 5. Method & Path Initiation
 Every character starts with all four Paths (**Body Refining, Qi Cultivation, Spirit Awakening, Chakra**) at **level 0**. Level 0 Paths grant no features.
 

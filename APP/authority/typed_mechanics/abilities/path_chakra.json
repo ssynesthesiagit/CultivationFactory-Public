@@ -1378,6 +1378,7 @@
     "damage_types": [
      "BLUDGEONING"
     ],
+    "through_after_move": true,
     "name": "Open Palm"
    }
   ]
@@ -1408,6 +1409,7 @@
     "abilities": [
      "$key"
     ],
+    "reuse_concentration": true,
     "unless_proficient": true,
     "bonus": "pb"
    }
@@ -1420,6 +1422,9 @@
   "cost": [],
   "duration": {
    "kind": "instant"
+  },
+  "circuit": {
+   "read": "tianxia.path.chakra.feature.pulse_reading"
   },
   "effects": [
    {
@@ -1453,7 +1458,7 @@
   },
   "effects": [],
   "circuit": {
-   "read": "tianxia.path.chakra.feature.pulse_reading"
+   "deep_read": true
   },
   "upgrades": [
    {
@@ -1512,6 +1517,9 @@
   }
  },
  "tianxia.path.chakra.feature.extra_attack": {
+  "circuit": {
+   "between": true
+  },
   "activation": {
    "economy": "passive"
   },
@@ -1530,6 +1538,9 @@
   ]
  },
  "tianxia.path.chakra.feature.chakra_forging": {
+  "circuit": {
+   "forged_type": "BLUDGEONING"
+  },
   "activation": {
    "economy": "passive"
   },
@@ -1674,6 +1685,7 @@
   },
   "effects": [],
   "circuit": {
+   "trade_step_ft": 10,
    "hit": {
     "type": "damage",
     "applies_to": "target",

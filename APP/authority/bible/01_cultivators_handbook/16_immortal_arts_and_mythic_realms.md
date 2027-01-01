@@ -30,9 +30,9 @@ Mythic progression is enabled by default in Tianxia. Crossing CL 20 moves a cult
 | Overall CL | Mythic Realm | Proficiency Bonus | Ability Cap | Conc. Limit | Realm Gift & Identity |
 |---:|---|---:|---:|---:|---|
 | **21–25** | **Void Realm** | +7 | 28 | 6 | **Dao Body:** Your body is your Dao—always-on damage types, movement, local aura, and vacuum/Void survival (replaces the earlier CL 25 Void Bubble stub) |
-| **26–30** | **Dao Lord Realm** | +8 | 30 | 7 | **Dao Territory:** Your Aspect's Domain is permanent around you (120-ft radius, no Concentration, 0 cost) |
+| **26–30** | **Dao Lord Realm** | +8 | 30 | 7 | **Dao Territory:** Your Aspect's Domain is permanent around you (120-ft radius, no Concentration, 0 cost); crushes enemies three or more CL below you (`15d10` floor), while other enemies suffer only the base Domain's printed effects and allies keep all benefits |
 | **31–35** | **Heavenly Emperor Realm** | +9 | 32 | 8 | **Decree:** Your Aspect's Reality Principle becomes a mandatory law enemies inside your Territory must obey |
 | **36–39** | **Primordial Realm** | +10 | 34 | 9 | **Origin:** Immunity to your Aspect's damage types, pierce Resistance and Immunity, and remove your Secret Inheritance's weekly or per-rest limit |
 | **40** | **Transcendence** | +10 *(+2 Mythic)* | 40 | 10 | **Dao World:** Your Territory becomes a portable pocket world where your Decree has no exceptions |
 
-*(Every Mythic Realm gift is always on at 0 cost with no per-rest or weekly limits. Full Dao blending, Dao-Profile tribulations, Path Mythic expressions, and post-20 damage scaling live in **Book 7, Chapter 4**, and every Aspect's bespoke Mythic Realms block lives in **Book 2**.)*
+*(Every Mythic Realm gift is always on at 0 cost with no per-rest or weekly limits. Full Dao blending, tactical Mythic Trigram Tribulations, Path Mythic expressions, and post-20 damage scaling live in **Book 7, Mythic Realms**; Presence and Dao Images, the twelve very rare Spiritual Bodies, the Escaping Soul, breakable terrain, and Immortal Manners live in **Book 7, When the Dao Stands Up**; and every Aspect's bespoke Mythic Realms block lives in **Book 2**.)*

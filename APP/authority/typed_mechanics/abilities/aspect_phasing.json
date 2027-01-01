@@ -228,6 +228,25 @@
               "condition": "state.half_there"
              },
              {
+              "type": "choose_effects",
+              "name": "Recenter",
+              "count": 1,
+              "allow_decline": true,
+              "options": [
+               {
+                "label": "Trade places without Opportunity Attacks",
+                "while_target": "ally",
+                "effects": [
+                 {
+                  "type": "swap_places",
+                  "applies_to": "target"
+                 }
+                ],
+                "while": "crossed enemy"
+               }
+              ]
+             },
+             {
               "type": "temp_hp",
               "applies_to": "target",
               "formula": "2*pb+key_mod",
@@ -302,6 +321,25 @@
       "type": "remove_condition",
       "applies_to": "self",
       "condition": "state.half_there"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Recenter",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Trade places without Opportunity Attacks",
+        "while_target": "ally",
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "target"
+         }
+        ],
+        "while": "crossed enemy"
+       }
+      ]
      },
      {
       "type": "temp_hp",
@@ -799,6 +837,25 @@
             "type": "remove_condition",
             "applies_to": "self",
             "condition": "state.half_there"
+           },
+           {
+            "type": "choose_effects",
+            "name": "Recenter",
+            "count": 1,
+            "allow_decline": true,
+            "options": [
+             {
+              "label": "Trade places without Opportunity Attacks",
+              "while_target": "ally",
+              "effects": [
+               {
+                "type": "swap_places",
+                "applies_to": "target"
+               }
+              ],
+              "while": "crossed enemy"
+             }
+            ]
            },
            {
             "type": "temp_hp",
@@ -3116,10 +3173,38 @@
     "bloodied": true,
     "effects": [
      {
-      "type": "temp_hp",
-      "applies_to": "self",
-      "formula": "pb",
-      "duration": "one_minute"
+      "type": "choose_effects",
+      "name": "Half-There while Bloodied",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain PB Temporary HP",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "pb",
+          "duration": "one_minute"
+         }
+        ]
+       },
+       {
+        "label": "End one grapple on you",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "self",
+          "conditions": [
+           "grappled"
+          ],
+          "select": "any",
+          "count": 1,
+          "choose_instance": true
+         }
+        ],
+        "while": "grappled"
+       }
+      ]
      }
     ]
    }

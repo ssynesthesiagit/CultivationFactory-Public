@@ -92,7 +92,7 @@
       "source": {
         "factory_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
         "corpus_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
-        "sha256": "332120570b7be6d6d56bcfc38cd469fa227ff855e00e845dd3ac6f693703906e",
+        "sha256": "1b3d187005af153b2acb141357319b30f53e530d9b82cfb774ce96e7090df588",
         "bytes": 17657,
         "line_count": 234
       }
@@ -1293,9 +1293,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 51,
-      "source_line_end": 61
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_palm": {
       "path_id": "tianxia.path.chakra",
@@ -1306,9 +1304,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 51,
-      "source_line_end": 61
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.chakra_response": {
       "path_id": "tianxia.path.chakra",
@@ -1319,9 +1315,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 51,
-      "source_line_end": 61
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.pulse_reading": {
       "path_id": "tianxia.path.chakra",
@@ -1332,9 +1326,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 89,
-      "source_line_end": 92
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.vital_assimilation": {
       "path_id": "tianxia.path.chakra",
@@ -1345,9 +1337,7 @@
         2
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 94,
-      "source_line_end": 100
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.retained_wheel_foundation": {
       "path_id": "tianxia.path.chakra",
@@ -1358,9 +1348,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 112,
-      "source_line_end": 118
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.extra_attack": {
       "path_id": "tianxia.path.chakra",
@@ -1371,9 +1359,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 112,
-      "source_line_end": 118
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.chakra_forging": {
       "path_id": "tianxia.path.chakra",
@@ -1384,9 +1370,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 112,
-      "source_line_end": 118
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.vital_grounding": {
       "path_id": "tianxia.path.chakra",
@@ -1397,9 +1381,7 @@
         7
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 129,
-      "source_line_end": 134
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.living_circuit": {
       "path_id": "tianxia.path.chakra",
@@ -1410,9 +1392,7 @@
         10
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 140,
-      "source_line_end": 146
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.stable_wheel_circuit": {
       "path_id": "tianxia.path.chakra",
@@ -1423,9 +1403,7 @@
         11
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 148,
-      "source_line_end": 156
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_authority": {
       "path_id": "tianxia.path.chakra",
@@ -1436,9 +1414,7 @@
         13
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 158,
-      "source_line_end": 160
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.inner_mandala": {
       "path_id": "tianxia.path.chakra",
@@ -1449,9 +1425,7 @@
         15
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 162,
-      "source_line_end": 164
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.name_held_in_the_body": {
       "path_id": "tianxia.path.chakra",
@@ -1462,9 +1436,7 @@
         17
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 166,
-      "source_line_end": 172
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.living_mandala": {
       "path_id": "tianxia.path.chakra",
@@ -1475,9 +1447,7 @@
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 174,
-      "source_line_end": 178
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.deepen_primary_wheel": {
       "path_id": "tianxia.path.chakra",
@@ -1488,9 +1458,7 @@
         3
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.deepen_foundation_wheel": {
       "path_id": "tianxia.path.chakra",
@@ -1501,9 +1469,7 @@
         6
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.deep_pulse_reading": {
       "path_id": "tianxia.path.chakra",
@@ -1514,9 +1480,7 @@
         9
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 136,
-      "source_line_end": 138
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.deepen_all_open_wheels": {
       "path_id": "tianxia.path.chakra",
@@ -1527,9 +1491,7 @@
         14
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.ability_score_improvement_or_cultivation_insight": {
       "path_id": "tianxia.path.chakra",
@@ -1544,9 +1506,7 @@
         19
       ],
       "feature_kind": "advancement_choice",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 20,
-      "source_line_end": 47
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.primary_wheel": {
       "path_id": "tianxia.path.chakra",
@@ -1557,9 +1517,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_2": {
       "path_id": "tianxia.path.chakra",
@@ -1570,9 +1528,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.foundation_wheel": {
       "path_id": "tianxia.path.chakra",
@@ -1583,9 +1539,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 112,
-      "source_line_end": 118
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_3": {
       "path_id": "tianxia.path.chakra",
@@ -1596,9 +1550,7 @@
         10
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_4": {
       "path_id": "tianxia.path.chakra",
@@ -1609,9 +1561,7 @@
         15
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_5": {
       "path_id": "tianxia.path.chakra",
@@ -1622,9 +1572,7 @@
         15
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_6": {
       "path_id": "tianxia.path.chakra",
@@ -1635,9 +1583,7 @@
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.open_wheel_7": {
       "path_id": "tianxia.path.chakra",
@@ -1648,9 +1594,7 @@
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.apex_wheel": {
       "path_id": "tianxia.path.chakra",
@@ -1661,9 +1605,7 @@
         18
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 63,
-      "source_line_end": 81
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.second_apex": {
       "path_id": "tianxia.path.chakra",
@@ -1674,9 +1616,7 @@
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 174,
-      "source_line_end": 178
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.mandala_center": {
       "path_id": "tianxia.path.chakra",
@@ -1687,9 +1627,7 @@
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 174,
-      "source_line_end": 178
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.first_breath": {
       "path_id": "tianxia.path.chakra",
@@ -1700,9 +1638,7 @@
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 83,
-      "source_line_end": 87
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.rising_and_falling": {
       "path_id": "tianxia.path.chakra",
@@ -1713,9 +1649,7 @@
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 120,
-      "source_line_end": 127
+      "index_file": "chakra.path_index.p2a.json"
     },
     "tianxia.path.chakra.feature.burning_blood": {
       "path_id": "tianxia.path.chakra",
@@ -1726,9 +1660,7 @@
         3
       ],
       "feature_kind": "path_feature",
-      "index_file": "chakra.path_index.p2a.json",
-      "source_line_start": 102,
-      "source_line_end": 110
+      "index_file": "chakra.path_index.p2a.json"
     }
   },
   "canonical_ids": {

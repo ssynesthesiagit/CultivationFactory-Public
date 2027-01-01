@@ -24,6 +24,24 @@ from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mech
 DUEL = {"foe_cl", "surprised", "method", "picks", "primary", "seed", "dc", "key", "body_key", "score", "kit", "name", "foundation", "forged", "arts"}
 
 
+RAY = "FIRE_TAL_SCORCHING_RAY_ART"  # a CP attack technique, for "when you pay for a technique"
+
+
+def _fighter(f):
+    """Every ability id the character fights with: its buttons, its reactions and its lasting rules."""
+    return " ".join([*f.e.action_catalog, *(str(r.get("feature_id")) for r in (*f.e.typed_reaction_rows[ME], *f.e.typed_passive_rows[ME]))])
+
+
+def _stand(f):
+    for who, x, y in ((f.me, 3, 6), (f.ally, 3, 7), (f.foe, 4, 6)):
+        who.position = who.position.model_copy(update={"x": x, "y": y})
+        who.current_hp = who.maximum_hp
+
+
+def _no_faults(f, caplog):
+    assert [e.payload["rider"] for e in f.e.events if "could not" in str((e.payload or {}).get("rider"))] == [] and not caplog.records
+
+
 class Fight:
     def __init__(self, fid, stage="Awakened", held=0, cl=None, loud=False, **kw):
         self.loud = loud

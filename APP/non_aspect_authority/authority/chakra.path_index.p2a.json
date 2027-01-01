@@ -8,9 +8,9 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
-    "sha256": "332120570b7be6d6d56bcfc38cd469fa227ff855e00e845dd3ac6f693703906e",
-    "bytes": 17657,
-    "line_count": 234
+    "sha256": "1b3d187005af153b2acb141357319b30f53e530d9b82cfb774ce96e7090df588",
+    "bytes": 18912,
+    "line_count": 240
   },
   "path_profile": {
     "key_ability": {
@@ -809,9 +809,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Chakra Awakening",
-          "source_line_start": 51,
-          "source_line_end": 61
+          "source_heading": "CL 1 — Chakra Awakening"
         }
       ],
       "shared_rule_id": null,
@@ -830,9 +828,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Chakra Awakening",
-          "source_line_start": 51,
-          "source_line_end": 61
+          "source_heading": "CL 1 — Chakra Awakening"
         }
       ],
       "shared_rule_id": null,
@@ -851,9 +847,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Chakra Awakening",
-          "source_line_start": 51,
-          "source_line_end": 61
+          "source_heading": "CL 1 — Chakra Awakening"
         }
       ],
       "shared_rule_id": null,
@@ -872,9 +866,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Pulse Reading",
-          "source_line_start": 89,
-          "source_line_end": 92
+          "source_heading": "CL 1 — Pulse Reading"
         }
       ],
       "shared_rule_id": null,
@@ -893,9 +885,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 2 — Vital Assimilation",
-          "source_line_start": 94,
-          "source_line_end": 100
+          "source_heading": "CL 2 — Vital Assimilation"
         }
       ],
       "shared_rule_id": null,
@@ -914,9 +904,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 3 — Burning Blood",
-          "source_line_start": 102,
-          "source_line_end": 110
+          "source_heading": "CL 3 — Burning Blood"
         }
       ],
       "shared_rule_id": null,
@@ -935,9 +923,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 112,
-          "source_line_end": 118
+          "source_heading": "CL 5 — Retained Wheel Foundation"
         }
       ],
       "shared_rule_id": null,
@@ -956,9 +942,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 112,
-          "source_line_end": 118
+          "source_heading": "CL 5 — Retained Wheel Foundation"
         }
       ],
       "shared_rule_id": null,
@@ -977,9 +961,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 112,
-          "source_line_end": 118
+          "source_heading": "CL 5 — Retained Wheel Foundation"
         }
       ],
       "shared_rule_id": null,
@@ -998,9 +980,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 7 — Vital Grounding",
-          "source_line_start": 129,
-          "source_line_end": 134
+          "source_heading": "CL 7 — Vital Grounding"
         }
       ],
       "shared_rule_id": null,
@@ -1019,9 +999,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 10 — Living Circuit",
-          "source_line_start": 140,
-          "source_line_end": 146
+          "source_heading": "CL 10 — Living Circuit"
         }
       ],
       "shared_rule_id": null,
@@ -1040,9 +1018,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 11 — Stable Wheel Circuit",
-          "source_line_start": 148,
-          "source_line_end": 156
+          "source_heading": "CL 11 — Stable Wheel Circuit"
         }
       ],
       "shared_rule_id": null,
@@ -1061,9 +1037,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 13 — Open Wheel Authority",
-          "source_line_start": 158,
-          "source_line_end": 160
+          "source_heading": "CL 13 — Open Wheel Authority"
         }
       ],
       "shared_rule_id": null,
@@ -1082,9 +1056,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 15 — Inner Mandala",
-          "source_line_start": 162,
-          "source_line_end": 164
+          "source_heading": "CL 15 — Inner Mandala"
         }
       ],
       "shared_rule_id": null,
@@ -1103,9 +1075,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 17 — Name Held in the Body",
-          "source_line_start": 166,
-          "source_line_end": 172
+          "source_heading": "CL 17 — Name Held in the Body"
         }
       ],
       "shared_rule_id": null,
@@ -1124,9 +1094,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 174,
-          "source_line_end": 178
+          "source_heading": "CL 20 — Living Mandala"
         }
       ],
       "shared_rule_id": null,
@@ -1145,9 +1113,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1166,9 +1132,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1187,9 +1151,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 9 — Deep Pulse Reading",
-          "source_line_start": 136,
-          "source_line_end": 138
+          "source_heading": "CL 9 — Deep Pulse Reading"
         }
       ],
       "shared_rule_id": null,
@@ -1208,9 +1170,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1233,9 +1193,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "Chakra Progression",
-          "source_line_start": 20,
-          "source_line_end": 47
+          "source_heading": "Chakra Progression"
         }
       ],
       "shared_rule_id": "tianxia.shared.advancement.ability_score_improvement_or_cultivation_insight",
@@ -1254,9 +1212,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1275,9 +1231,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1296,9 +1250,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 112,
-          "source_line_end": 118
+          "source_heading": "CL 5 — Retained Wheel Foundation"
         }
       ],
       "shared_rule_id": null,
@@ -1317,9 +1269,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1338,9 +1288,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1359,9 +1307,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1380,9 +1326,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1401,9 +1345,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1422,9 +1364,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — Opening Wheels",
-          "source_line_start": 63,
-          "source_line_end": 81
+          "source_heading": "CL 1 — Opening Wheels"
         }
       ],
       "shared_rule_id": null,
@@ -1443,9 +1383,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 174,
-          "source_line_end": 178
+          "source_heading": "CL 20 — Living Mandala"
         }
       ],
       "shared_rule_id": null,
@@ -1464,9 +1402,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 174,
-          "source_line_end": 178
+          "source_heading": "CL 20 — Living Mandala"
         }
       ],
       "shared_rule_id": null,
@@ -1485,9 +1421,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 1 — First Breath",
-          "source_line_start": 83,
-          "source_line_end": 87
+          "source_heading": "CL 1 — First Breath"
         }
       ],
       "shared_rule_id": null,
@@ -1506,9 +1440,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "CL 5 — Rising and Falling",
-          "source_line_start": 120,
-          "source_line_end": 127
+          "source_heading": "CL 5 — Rising and Falling"
         }
       ],
       "shared_rule_id": null,

@@ -259,7 +259,9 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
             index = path["index"]
             section = next(row["source_sections"][0] for row in index["features"] if row["canonical_id"] == key)
             source = section.get("factory_path", index["source"]["factory_path"])
-            part = bible_line_span(source.removeprefix("authority/bible/"), section["source_line_start"], section["source_line_end"], root=root, pin_list=pin_list)
+            book = source.removeprefix("authority/bible/")
+            part = (bible_line_span(book, section["source_line_start"], section["source_line_end"], root=root, pin_list=pin_list)
+                    if "source_line_start" in section else bible_section(book, section["source_heading"], root=root, pin_list=pin_list))
             return part.text, {"path": source, "line": part.line_start, "end_line": part.line_end,
                                "file_sha256": part.file_sha256, "text_sha256": part.section_sha256}
     if key.startswith(("tianxia.subpath.", "tianxia.tradition.")):

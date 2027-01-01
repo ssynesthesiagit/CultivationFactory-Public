@@ -808,6 +808,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         _, _, feet, name = state.split(" ", 3)
         return any(c.condition_id == mark_condition_id(name, owner.entity_id) and (zone := engine.state.zones[c.data["origin_zone"]]).active
                    and engine._distance_actor_to_cell(who, zone.center) <= int(feet) for c in who.conditions.values())
+    if state.startswith("other end "):
+        from .typed_executor import active
+        link = active(engine, owner, state[10:])
+        return bool(link and link.data["other_end"] == who.entity_id)
     if state.startswith("original of "):
         from .typed_executor import active
         entry = active(engine, owner, "kept_" + state[12:])
@@ -898,6 +902,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return all(engine.cover_from(engine._actor_volume(enemy), enemy.entity_id, who)["bonus"] >= 5
                    or not engine._line_of_sight_actor_to_actor(enemy, who)
                    for enemy in foes(engine, who) if engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]))
+    if state == "crossed enemy":
+        return any(opposed(who, other) and who.turn_flags.get("crossed:" + other.entity_id) for other in engine.state.actors.values())
     if state == "crossed":
         return bool(owner.turn_flags.get("crossed:" + who.entity_id))
     if state == "hidden":
@@ -1079,12 +1085,28 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return not walked_ft(engine, who)
     if state.startswith("charged "):
         return straight_ft(engine, who) >= int(state[8:])
+    if state == "passenger nearby":
+        return any(a.active and a is not who and a.team_id == who.team_id and engine._distance_actor_to_actor(who, a) <= 5
+                   and _in_state(engine, who, a, "passenger") for a in engine.state.actors.values())
+    if state == "passenger":
+        from .creature_attachment import carrier
+        from .dynamic_size import current_category, CATEGORIES
+        return (CATEGORIES.index(current_category(engine, who)) <= CATEGORIES.index(current_category(engine, owner))
+                and not carrier(engine, who) and not carrier(engine, owner)
+                and not any(carrier(engine, other) is owner for other in engine.state.actors.values()))
+    if state == "standing partner":
+        from .posture import prone_conditions, standing_cost
+        down, up = (owner, who) if prone_conditions(owner) else (who, owner)
+        return not prone_conditions(up) and up.current_hp > 0 and standing_cost(engine, down, cost=0) is not None
     if state == "last_standing":  # nobody else of its side is still up
         return not any(other.active and other.current_hp > 0 and other.team_id == who.team_id and other.entity_id != who.entity_id
                        for other in engine.state.actors.values())
     if state == "can hide":
         from .stealth import can_hide
         return can_hide(engine, who)
+    if state == "three quarters cover":
+        return any(foe.active and opposed(foe, who) and engine._cover_bonus_actor_to_actor(foe, who) == 5
+                   for foe in engine.state.actors.values())
     if state == "covered":  # behind cover from an enemy
         return any(foe.active and opposed(foe, who) and engine._cover_bonus_actor_to_actor(foe, who)
                    for foe in engine.state.actors.values())

@@ -30,12 +30,14 @@ def contained(engine, actor, other):
 def cling(ctx, row):
     from .mounts import mount_of, unbind
     engine, climber, host = ctx.engine, ctx.actor, ctx.target
+    if row.get("passenger"):
+        climber, host = host, climber
     if mount := mount_of(engine, climber):
         unbind(engine, climber, mount)  # it leaps from the saddle; the mount stays where it stands
     if held := receipt(climber):
         engine._remove_condition(climber, CONDITION, held.source_definition_id)  # it lets go of the last one
     before = climber.position
-    bind(engine, climber, host, ctx.source, bool(row.get('guarded')), row.get('share_space', False))
+    bind(engine, climber, host, ctx.source, bool(row.get('guarded')), row.get('share_space', False), row.get('passenger', False))
     x, y, z = min(engine._actor_volume(host), key=lambda cell: max(abs(cell[0] - before.x), abs(cell[1] - before.y), abs(cell[2] - before.z)))
     climber.position = before.model_copy(update={'x': x, 'y': y, 'z': z})
     engine._append_event('MOVEMENT_COMMITTED', ctx.source, actor_id=climber.entity_id, payload={
@@ -44,17 +46,18 @@ def cling(ctx, row):
 
 
 def attack_mode(engine, actor, target):
-    if carrier(engine, actor) is target and not receipt(actor).data.get('share_space'):
+    if carrier(engine, actor) is target and not (receipt(actor).data.get('passenger') or receipt(actor).data.get('share_space')):
         return 'ADVANTAGE'
     if carrier(engine, target) is actor and receipt(target).data['guarded']:
         return 'DISADVANTAGE'
 
 
-def bind(engine, actor, other, source, guarded=False, share_space=False):
+def bind(engine, actor, other, source, guarded=False, share_space=False, passenger=False):
     engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
         data={'carrier_id': other.entity_id, 'guarded': guarded, 'share_space': share_space, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
-              'name': 'Sharing space' if share_space else 'Clinging',
-              'label': f'Sharing space with {other.display_name}' if share_space else f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
+              'name': 'Passenger' if passenger else 'Sharing space' if share_space else 'Clinging',
+              'label': f'Sharing space with {other.display_name}' if share_space else f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.',
+              **({'passenger': True, 'label': f'Carried on {other.display_name}’s back'} if passenger else {})})
 
 
 def shared(engine, left, right):

@@ -276,3 +276,53 @@ def test_burning_adds_one_same_type_component_across_two_hits():
     assert fire["damage_type"] == "FIRE" and f.me.current_hp == f.me.maximum_hp // 2 - 8
     assert first["rolled_or_pending_damage"] == base["amount"] + fire["amount"] + 12
     assert "damage_components" not in second
+
+
+def test_rescued_total_only_covers_damage_from_that_save():
+    from combat import typed_executor
+    with picking("wait"):
+        f = bout(5, ["root", "water"])
+    e = f.e
+    e._active_intent = f._intent(h.FOE, h.ME)
+    e._start_concentration(f.me, "test:ice")
+    h.script(e, [12, 1])
+    ctx = typed_executor.context(e, f.foe, "test:blast", [f.me], {"save_dc": 16, "pb": 3})
+    typed_executor.block_save(ctx, {"type": "save", "ability": "wis", "applies_to": "target",
+        "on_fail": [{"type": "damage", "flat": 20, "damage_types": ["fire"], "applies_to": "target"}],
+        "on_success": [{"type": "half_damage", "applies_to": "target"}]})
+    assert f.me.concentration and f.pool("chakra") == 14 and f.me.current_hp == f.me.maximum_hp - 10
+    e._concentration_check(f.me, 10, source_actor_id=h.FOE, damage_source_id="test:blast")
+    assert not f.me.concentration
+
+
+def test_through_strike_needs_a_line_and_only_hits_the_far_creature_once():
+    with picking("wait"):
+        f = bout(5, ["root", "water"])
+    f.foe.position = f.foe.position.model_copy(update={"x": 5})
+    button = "Open Palm attack through a creature"
+    h.use(f.e, "Sink the Heel")
+    assert button not in {c.display_name for c in f.e.legal_candidates()}
+    f.ally.position = f.ally.position.model_copy(update={"x": 4, "y": 6})
+    h.script(f.e, [17, 5, 17, 5])
+    events = h.use(f.e, button, h.FOE)
+    assert [e.target_ids for e in events if e.event_type == "DAMAGE_COMMITTED"] == [(h.FOE,)]
+    h.ready(f.e)
+    assert button not in {c.display_name for c in f.e.legal_candidates()}
+
+
+def test_bonus_move_between_attacks_spends_the_bonus_and_can_stow_one_weapon():
+    original = combat._sheet
+    def armed(aspect, talents, kit, **kw):
+        return original(aspect, talents, combat.AXE_KIT, **kw)
+    with patch.object(combat, "_sheet", armed), picking("wait"):
+        f = bout(5, ["root", "water"])
+    default = save_context.ask
+    def answer(*args, **kw):
+        if "between attacks" in kw.get("prompt", ""):
+            return [key for key, label in kw["labels"].items() if label.startswith("Slip the Net: Slip through")][:1]
+        return default(*args, **kw)
+    start = f.me.position
+    with patch.object(save_context, "ask", answer):
+        f.me_hits("Open Palm attack")
+    assert not f.me.bonus_action_available and f.me.position != start
+    assert list(f.me.equipment_readiness.values()) == [0]

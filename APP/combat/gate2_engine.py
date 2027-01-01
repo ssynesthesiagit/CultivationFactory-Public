@@ -1862,8 +1862,11 @@ class Gate2Engine:
         if any(not row.get("in") or _in_state(self, actor, actor, row["in"]) for row in _traits(self, actor, "drags_freely")):
             return 1
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying", "dragging"})
+        from .creature_attachment import receipt
+        passengers = (a for a in self.state.actors.values() if (c := receipt(a)) and c.data.get("passenger")
+                      and c.data["carrier_id"] == actor.entity_id)
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
-                        for other, _ in self._dragged_by(actor)) else 1
+                        for other in [*(a for a, _ in self._dragged_by(actor)), *passengers]) else 1
 
     def _drag_along(self, actor: ActorState) -> tuple[dict[str, list[Position]], bool]:
         """Pull each grappled creature one square at a time toward its grappler until it is back within reach."""
@@ -3669,6 +3672,10 @@ class Gate2Engine:
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
+        if pending and (dealer := self.state.actors.get(source_actor_id)):
+            for held in list(dealer.conditions.values()):
+                if (held.data.get("rule") or {}).get("ends_on_dealing_damage"):
+                    self._remove_condition_instance(dealer, held.instance_id, held.source_definition_id)
         if hp_damage >= target.current_hp > 0:
             from .creature_types import matches
             from .typed_reactions import _typed
@@ -3907,12 +3914,14 @@ class Gate2Engine:
     def _concentration_check(self,actor:ActorState,hp_damage:int, *, source_actor_id=None, damage_source_id=None,
                              owed_sequence: int | None = None) -> None:
         dc=max(10,hp_damage//2)
+        from .save_context import use_held_save
+        held = use_held_save(self, actor, source_actor_id, damage_source_id, dc)
         from . import concentration  # Advantage/Disadvantage on Concentration saves (Breath Seal ...)
         mode_sources = []
         # owed_sequence: the save was already due when this damage landed (combat/attached_concentration.py);
         # a one-use mode applied after that moment belongs to the following save.
-        modes = concentration.save_contributions(self, actor, reasons=mode_sources, owed_sequence=owed_sequence)
-        roll=self._roll_save(actor,"CON",dc,SYSTEM_CONCENTRATION,
+        modes = () if held else concentration.save_contributions(self, actor, reasons=mode_sources, owed_sequence=owed_sequence)
+        roll = held or self._roll_save(actor,"CON",dc,SYSTEM_CONCENTRATION,
                             roll_context={"source_actor_id": source_actor_id, "damage_source_id": damage_source_id,
                                           "save_modes": sorted(modes), 'mode_sources': mode_sources})
         # Native Concentration consumes the same explicit result override as typed saves.
@@ -4249,7 +4258,7 @@ class Gate2Engine:
             from .attack_modes import crossing_cover
             crossed, sheltered = crossing_cover(self, actor, target, source_id)
             cover = max(cover, self._raw_cover_bonus_actor_to_actor(actor, target), crossed)
-        cover = max(cover, spec.get("declaration_cover", 0))
+        cover = max(cover, spec.get("declaration_cover", 0), max((r.get("attack_cover", 0) for r in condition_rules(target)), default=0))
         if cover == 2 and any(rule.get("half_cover_is") for rule in condition_rules(target)):
             cover = 5
         from .shot_geometry import reduce_cover, route
@@ -4496,6 +4505,8 @@ class Gate2Engine:
             settled = self._typed_roll_outcome.get(target.entity_id)
             failed = settled == "failure" if settled in ("success", "failure") else roll.total < dc
             if outcome_receipt is not None:
+                if not failed and "held_save" in self._d20_scopes[-1]:
+                    outcome_receipt["held_save"] = roll.total
                 outcome_receipt["total_before_outcome"] = roll.total
                 outcome_receipt["heal_instead"] = self._d20_scopes[-1].get("heal_instead")
             self._append_event("SAVE_ROLLED",receipt_source_id or source_id,actor_id=target.entity_id,payload={**roll.model_dump(mode="json"),"dc":dc,"source_actor_id":source_actor_id,"success":(self._typed_roll_outcome.get(target.entity_id) == "success"

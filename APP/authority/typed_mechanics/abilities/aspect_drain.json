@@ -343,7 +343,8 @@
         "applies_to": "self",
         "name": "fed_fire",
         "duration": "until_end_of_your_next_turn",
-        "rule": {}
+        "rule": {},
+        "other_end": "target"
        }
       ],
       "wheel": "furnace"
@@ -469,6 +470,40 @@
     "event": "hit",
     "by": "self",
     "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Furnace",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Pull the source 10 feet",
+        "while_target": "other end fed_fire",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "label": "Trade places with the source",
+        "while_target": [
+         "other end fed_fire",
+         "within 5",
+         "not larger 1"
+        ],
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
      {
       "type": "damage",
       "applies_to": "target",
@@ -2223,7 +2258,19 @@
       "formula": "pb",
       "duration": "one_minute"
      }
-    ]
+    ],
+    "instead": [
+     {
+      "type": "state",
+      "name": "stolen_heartbeat",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "traced": 30
+      }
+     }
+    ],
+    "label": "Give up PB Temporary HP to hear the source within 30 feet"
    }
   ],
   "wheel_power": true

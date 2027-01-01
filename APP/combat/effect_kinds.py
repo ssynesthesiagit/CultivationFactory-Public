@@ -1116,16 +1116,17 @@ def ground_ward(ctx, row):
 
 
 def draw_weapon(ctx, row):
-    from .carry import grip_unavailability, set_weapon_readiness
+    from .carry import grip_unavailability, set_weapon_readiness, weapon_grips
     from .save_context import pick
     from .typed_executor import effect_subjects
     for actor in effect_subjects(ctx, row, harmful=False):
         choices = {g["weapon"]: action.display_name for action in ctx.engine.action_catalog.values()
-                   if (g := action.parameters.get("equipment_grip")) and g["held"]
-                   and grip_unavailability(ctx.engine, actor, action) is None}
+                   if action.owner_id == actor.entity_id and (g := action.parameters.get("equipment_grip"))
+                   and (g["held"] or row.get("stow")) and grip_unavailability(ctx.engine, actor, action) is None}
         if choices and (chosen := pick(ctx.engine, actor, "draw", ctx.action.display_name, list(choices),
                                      subject=actor, labels=choices)):
-            set_weapon_readiness(ctx.engine, actor, chosen[0], True, source=ctx.source, source_actor_id=ctx.actor.entity_id)
+            set_weapon_readiness(ctx.engine, actor, chosen[0], chosen[0] not in weapon_grips(ctx.engine, actor),
+                                 source=ctx.source, source_actor_id=ctx.actor.entity_id)
 
 
 def swap_places(ctx: Any, eff: dict[str, Any]) -> None:

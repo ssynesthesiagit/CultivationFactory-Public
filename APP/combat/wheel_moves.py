@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from .save_context import pick, pick_creature
 from .creature_types import matches
+from .control_modes import ai_controlled
 from .target_knowledge import can_see
 from .read_queries import shared_query
 
@@ -127,7 +128,6 @@ def heat(ctx, subject, kind, *, strike=None, melee=False):
 
 def prices(engine, actor, source, costs):
     """Move prices after waivers. The last HP is never available."""
-    from .control_modes import ai_controlled
     from .typed_reactions import _holds
     blood = costs and burning(engine, actor)
     if not blood or source not in rules(engine, actor)["moves"] or actor.turn_flags.get(CREDIT) == source:
@@ -140,7 +140,6 @@ def prices(engine, actor, source, costs):
 
 
 def payment(engine, actor, name, options, *, reaction=False, attack=False):
-    from .control_modes import ai_controlled
     if not reaction and len(options) == 1:
         return next(iter(options))
     if ai_controlled(engine, actor):
@@ -245,7 +244,8 @@ def buttons(engine, actor, wheels, paid, extra, pay, between):
             continue
         if between:
             offer = button.parameters.get("free_use")
-            if offer and _available_grant(engine, actor, offer):
+            if (between == "bonus" and button.economy == EconomyKind.BONUS_ACTION
+                    or between == "free" and offer and _available_grant(engine, actor, offer)):
                 yield button
         elif button.economy == EconomyKind.BONUS_ACTION and (paid is None or form["paid_form"] == paid):
             form = {**form, "extra_use": extra}
@@ -273,7 +273,7 @@ def grant(engine, actor, wheels, name, *, paid=False, victim=None, extra=False, 
         return False
     choice = list(options) if victim and not pay else pick(
         engine, actor, "between" if between else "move", name, list(options), labels=labels,
-        subject=actor, prompt=prompt, automatic=not between)
+        subject=actor, prompt=prompt, automatic=not between or ai_controlled(engine, actor))
     if not choice:
         return False
     action, candidate = options[choice[0]]
@@ -317,6 +317,9 @@ def begin(ctx, source):
     now, last = rule["moves"][source], flags.get(LAST)
     direction = _direction(ctx, rule, last, now, order)
     flags[LAST] = now
+    flags["used_move"] = True
+    if rule.get("forged_type"):
+        flags["next_forged_type"] = rule["forged_type"]
     flags["once_per_round:moved_since"] = actor.turns_started + (engine.state.current_actor_id != actor.entity_id)
     if direction:
         flags["once_per_round:" + direction] = turn
@@ -381,7 +384,11 @@ def finish(ctx, move):
                          and engine._distance_actor_to_actor(actor, a) <= action.range_ft and (actor is a or can_see(engine, actor, a))])
         if target:
             actor.turn_flags["once_per_round:read"] = engine.state.round_number
-            run_effects(_context(engine, actor, action, target), action.parameters["typed"]["effects"])
+            reading = _context(engine, actor, action, target)
+            run_effects(reading, action.parameters["typed"]["effects"])
+            if not rule.get("deep_read") and 0 < target.current_hp * 2 <= target.maximum_hp:
+                from .granted_movement import step
+                step(reading, {"now": True, "distance_ft": 5, "toward": "target", "closer": True, "no_oa": True})
 
 
 def answer(engine, actor, row, target):
@@ -453,7 +460,22 @@ def melee_hit(engine, actor, target, critical):
         from .typed_executor import run_effects
         flags["circuit_hit"] = True
         ctx = _context(engine, actor, _action(engine, actor, next(iter(rule["moves"]))), target)
-        run_effects(replace(ctx, critical_hit=critical), [rule["hit"], *rule.get("splash", []), *rule.get("after_hit", [])])
+        hit = rule["hit"]
+        if feet := rule.get("trade_step_ft"):
+            from .granted_movement import step
+            allies = [a for a in engine.state.actors.values() if a.active and a is not actor and a.team_id == actor.team_id
+                      and engine._distance_actor_to_actor(a, target) <= feet]
+            move = {"now": True, "no_oa": True, "distance_ft": feet, "beside_target": "melee", "label": "Move into melee reach"}
+            eligible = []
+            for ally in allies:
+                offer = {}
+                step(replace(ctx, actor=ally), {**move, "offer": offer})
+                if offer:
+                    eligible.append(ally)
+            if ally := _target(ctx, f"Give up one die for an ally to move up to {feet} feet into melee reach?", eligible):
+                hit = {**hit, "dice": {**hit["dice"], "count": hit["dice"]["count"] - 1}}
+                step(replace(ctx, actor=ally), move)
+        run_effects(replace(ctx, critical_hit=critical), [hit, *rule.get("splash", []), *rule.get("after_hit", [])])
 
 
 def watch(engine, mover):
@@ -546,8 +568,13 @@ def decree(ctx, row):
 
 
 def between_attacks(ctx):
-    """Offer only the still-legal free-economy copies, including their normal CP prices."""
-    rule = rules(ctx.engine, ctx.actor)
-    if rule and rule.get("waive"):
-        grant(ctx.engine, ctx.actor, rule["order"], ctx.action.display_name, between=True,
-              prompt="Use a Move between attacks without a Bonus Action?")
+    engine, actor = ctx.engine, ctx.actor
+    rule = rules(engine, actor)
+    if not rule or not rule.get("between"):
+        return
+    start = actor.position
+    free = rule.get("waive") and any(buttons(engine, actor, rule["order"], None, False, True, "free"))
+    if grant(engine, actor, rule["order"], ctx.action.display_name, between="free" if free else "bonus",
+             prompt="Use a Move between attacks without a Bonus Action?" if free else "Use a Bonus Action Move between attacks?") and actor.position != start:
+        from .effect_kinds import draw_weapon
+        draw_weapon(ctx, {"applies_to": "self", "stow": True})

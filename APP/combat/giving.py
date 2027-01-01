@@ -132,7 +132,17 @@ def after_gift(ctx, row, given, paid, group, amount):
     if given:
         te.run_effects(ctx, row.get("after_gift", []))
     if given or row.get("reaction_step") and ctx.target is not ctx.actor:
-        beat = next_beat(ctx, row, given=given, paid=paid)
+        from .path_numbers import _rows
+        from .event_filters import _in_state
+        recipient = ctx.target
+        if given and (relay := _rows(ctx.engine, ctx.actor, "pass_beat")):
+            nearby = {a.entity_id: "Pass the Next beat to " + a.display_name for a in ctx.engine.state.actors.values()
+                      if a.active and _in_state(ctx.engine, ctx.target, a, ["ally", "living"])
+                      and ctx.engine._distance_actor_to_actor(ctx.target, a) <= relay[0]["range_ft"]}
+            if nearby and (pick := save_context.pick(ctx.engine, ctx.target, "pass_beat", row["beat"]["name"],
+                                                   list(nearby), labels=nearby, subject=ctx.target, intent=ctx.intent)):
+                recipient = ctx.engine.state.actors[pick[0]]
+        beat = next_beat(replace(ctx, target=recipient, targets=[recipient]), row, given=given, paid=paid, passed=recipient is not ctx.target)
         if given and row.get("spread"):
             share_gift(ctx, row, group, amount, beat)
 
@@ -149,7 +159,7 @@ def share_gift(ctx, row, group, amount, beat):
             next_beat(act, row, repeat=beat)
 
 
-def next_beat(ctx, row, *, given=True, paid=False, repeat=None):
+def next_beat(ctx, row, *, given=True, paid=False, repeat=None, passed=False):
     from .effect_choose_from import picked_options
     from .effect_kinds import _WHEN
     from .granted_movement import step_choices
@@ -157,8 +167,13 @@ def next_beat(ctx, row, *, given=True, paid=False, repeat=None):
     menu = row["beat"]
     selected = None
     for patient in te.default_subjects(ctx, {"applies_to": row.get("applies_to", "target")}):
-        if patient is ctx.actor or patient.current_hp <= 0:
+        if patient is ctx.actor and not passed or patient.current_hp <= 0:
             continue
+        if label := row.get("spend_die"):
+            if not hit_dice_left(ctx.engine, ctx.actor) or not save_context.pick(
+                    ctx.engine, ctx.actor, "spend_die", menu["name"], [label], subject=patient, intent=ctx.intent):
+                continue
+            te._spent_hit_dice(ctx, {"hit_dice": 1, "maximum": True}, ctx.actor)
         act = replace(ctx, target=patient, targets=[patient])
         both = row.get("both") or any(c.source_actor_id == ctx.actor.entity_id and c.data.get("rule", {}).get("both") for c in patient.conditions.values())
         options = []

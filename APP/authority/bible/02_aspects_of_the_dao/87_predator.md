@@ -233,7 +233,7 @@ Before it leaves, make a melee Cultivation Attack against it with an outstretche
 
 - **Chakra — Constitution:** When you finish *Close the Distance* within 5 feet of your Prey, gain PB Temporary HP until the start of your next turn, or twice PB in place of the usual amount if the Bloodied stage is open.
 - **Chakra — Wisdom:** You may track your Prey with Wisdom (Perception), keeping Advantage. When you roll Initiative with a Prey, you may immediately use one open hunt move within the usual limit.
-- **Furnace as Primary or Foundation Wheel:** Once per turn when you hit your Bloodied Prey with *Killing Pounce*, add PB Fire damage to the hit.
+- **Furnace as Primary or Foundation Wheel:** Once per turn when you hit your Bloodied Prey with *Killing Pounce*, add PB Fire damage to the hit. You may give up the extra Fire damage to ring your Prey in flame. You can then use **Alone** as your hunt move for this hit even if the stage is closed.
 
 ---
 
@@ -249,7 +249,7 @@ Before it leaves, make a melee Cultivation Attack against it with an outstretche
 
 - **Mark:** `Damage Types:` Slashing or Piercing | `Effect:` Reduce the target's Speed by 20 feet, to a minimum of 0, until the start of your next turn.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` 26d10 Slashing or Piercing once per turn as a hit floor | `Movement:` +40 ft Speed and a Climb Speed equal to your Speed | `Aura:` Your Prey cannot Hide or benefit from being Invisible against you within 30 feet.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *The Tiger's Beat*, permanent 120-ft radius | `Damage:` Enemies that first enter willingly on a turn or start their turn inside make a Dexterity save against 30d10 Slashing damage, half on a success. `Effect:` If your Prey fails this save, it also falls Prone.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *The Tiger's Beat*, permanent 120-ft radius | `Damage:` Enemies three or more levels below you that first enter willingly on a turn or start their turn inside make a Dexterity save against 15d10 Slashing damage, half on a success. `Effect:` If your Prey fails this save, it also falls Prone.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Trigger:` Your Prey willingly takes a step inside your Territory that increases its distance from you. `Punishment:` It takes 34d10 Piercing damage and is Restrained until the end of its next turn.
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Slashing and Piercing damage. Your attacks, techniques, Territory and Decrees of those types ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *Manticore King's Killing Spine* loses its weekly limit. Raise the primary damage to `38d10` and extend the range to your entire Dao Territory. *Red Moon Pack Scripture* also loses its weekly limit and deals `38d10` Thunder damage.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` A flooded forest dotted with dry islands. | `World Law:` Your Prey leaves a visible trail. You and your allies always see it inside this world, and its Speed is halved. Your Decree ignores cover and lower-Realm immunities and deals `44d10` damage without a save.

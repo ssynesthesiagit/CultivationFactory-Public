@@ -3623,6 +3623,13 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             owner_id=actor_id, economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
             parameters={"typed": typed, "expected_damage": attacks * ((dice.count * (dice.sides + 1)) // 2 + bonus) + on_hit_average(extra_hits)},
         ))
+        if row.get("through_after_move"):
+            strike = actions[-1]
+            actions.append(strike.model_copy(update={
+                "source_definition_id": strike.source_definition_id + ".through", "range_ft": 10,
+                "display_name": strike.display_name + " through a creature",
+                "parameters": {"typed": {**typed, "through_after_move": True},
+                               "expected_damage": strike.parameters["expected_damage"] // attacks}}))
         far = row.get("marked_reach")  # this strike reaches farther to the creature that bears the user's mark: a button of its own
         if far:
             from .typed_amounts import by_cl
@@ -3943,6 +3950,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                        command.model_copy(update={"parameters": {**command.parameters, "inert": True}}))
     carrying = _carrying(identity, kit, owner_items or [], scores.get("STR", 10), armor_choice_ac, mods,
                          armour.carried_note(armor_choice_ac, kit, mods), worn_treasures=tuple(attuning["worn"]), metal_weight=equipment.metal_weight)
+    for trait in blocks["passives"]:
+        if trait.get("kind") == "carrying_capacity":
+            carrying["capacity_lb"] *= trait["times"]
+            carrying["over"] = float(carrying["weight_lb"]) > carrying["capacity_lb"]
     carrying["attunement"] = {"used": attuning["used"], "max": attuning["max"], "attuned": attuning["attuned"]}
     for item in carrying["items"]:
         if item.get("attunement_slots"):
@@ -4069,6 +4080,15 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             alternate = extend_variant(base, option)
             actions.append(alternate.model_copy(update={"source_definition_id": base.source_definition_id + "+" + key,
                                                          "costs": tuple(price), "display_name": base.display_name + " + " + option.label}))
+            if cure := trade.get("cure"):
+                price = [*base.costs, (stock["resource_id"], 1)]
+                option = payment_choice("payment", key + ".cure", mechanics[key]["name"] + " — end " + cure.title(), cost_delta(price, base.costs))
+                alternate = extend_variant(base, option)
+                heal = {"type": "end_effect", "applies_to": "self", "conditions": [cure], "select": "any", "count": "all"}
+                params = {**alternate.parameters, "needs": [*base.parameters.get("needs", ()), cure],
+                          "typed": {**typed, "on_payment": [heal]}}
+                actions.append(alternate.model_copy(update={"source_definition_id": base.source_definition_id + "+" + key + ".cure",
+                    "parameters": params, "costs": tuple(price), "display_name": base.display_name + " + " + option.label}))
     from .action_publication import has_resolution
     publication_info = {"owner_sheet": owner_sheet, "owned_ids": owned_ids, "mechanics": mechanics,
                         "actor_id": actor_id, "implemented_action_ids": implemented_action_ids}

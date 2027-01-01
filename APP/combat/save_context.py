@@ -45,6 +45,16 @@ def damage_scope(ctx, subject):
         _DAMAGE_SAVE.reset(token)
 
 
+def use_held_save(engine, actor, caster, source, dc):
+    frame = _DAMAGE_SAVE.get()
+    if frame and frame[0] is engine and (save := frame[1]) and not save.failed and (
+            save.target_id, save.actor_id, save.source_id) == (actor.entity_id, caster, source):
+        total = frame[3].origin_save.get("held_save")
+        if total and pick(engine, actor, "held_save", save.action_name, [str(total)], subject=actor,
+                          automatic=total >= dc, prompt=f"Use your save total of {total} for Concentration (DC {dc})?"):
+            return frame[3].save_result
+
+
 def spatial_context(ctx):
     """Freeze the actual typed origin, never an unrelated active intent's aim."""
     from .action_geometry import point, record_for

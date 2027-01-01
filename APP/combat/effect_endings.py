@@ -1606,6 +1606,10 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     for holder in holders:
         if holder is None or not holder.active:
             continue
+        if need := eff.get("holder_requires"):
+            from .event_filters import _in_state
+            if not _in_state(ctx.engine, ctx.actor, holder, need):
+                continue
         eligible = [row for row in found(ctx.engine, holder, eff) if (not eff.get("tried") or row[1] == ctx.typed["tried"])
                     and ((check or {}).get("only_secret") or can_dispel(ctx.engine, ctx.numbers, row[2]))]
         if eff.get("known_only"):

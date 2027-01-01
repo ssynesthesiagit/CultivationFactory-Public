@@ -8,14 +8,14 @@
   },
   "waves":["Outer Trial","Inner Trial","Dao-Law Judgment"],
   "trigrams": {
-    "qian":{"name":"Qian (Heaven)", "save":"CHA", "damage":"RADIANT", "fail":{"heaven":{"next_save":"DISADVANTAGE","strip":true}}},
-    "kun":{"name":"Kun (Earth)", "save":"STR", "damage":"BLUDGEONING", "fail":{"prone":{}, "earth":{"speed_halved":true,"flight_disabled":true}}},
-    "zhen":{"name":"Zhen (Thunder)", "save":"DEX", "damage":"LIGHTNING", "fail":{"stunned":{}}, "pass":{"thunder":{"no_reactions":true}}},
-    "xun":{"name":"Xun (Wind)", "save":"CON", "damage":"SLASHING", "fail":{"silenced":{"silenced":true,"concentration_mode":"DISADVANTAGE"}}},
-    "kan":{"name":"Kan (Water)", "save":"CON", "damage":"COLD", "fail":{"restrained":{}, "water":{"healing_denied":true}}},
-    "li":{"name":"Li (Fire)", "save":"DEX", "damage":"FIRE", "fail":{"blinded":{},"burning":{"burn":4}}},
-    "gen":{"name":"Gen (Mountain)", "save":"STR", "damage":"BLUDGEONING", "fail":{"mountain":{"speed_zero":true,"no_teleport":true,"condition_immunities":["forced_movement"]}}},
-    "dui":{"name":"Dui (Lake)", "save":"WIS", "damage":"PSYCHIC", "fail":{"dazed":{"one_act":true,"one_move_or_act":true,"no_reactions":true}}}
+    "qian":{"name":"Heaven", "save":"CHA", "damage":"RADIANT", "fail":{"heaven":{"next_save":"DISADVANTAGE","strip":true}}},
+    "kun":{"name":"Earth", "save":"STR", "damage":"BLUDGEONING", "fail":{"prone":{}, "earth":{"speed_halved":true,"flight_disabled":true}}},
+    "zhen":{"name":"Thunder", "save":"DEX", "damage":"LIGHTNING", "fail":{"stunned":{}}, "pass":{"thunder":{"no_reactions":true}}},
+    "xun":{"name":"Wind", "save":"CON", "damage":"SLASHING", "fail":{"silenced":{"silenced":true,"concentration_mode":"DISADVANTAGE"}}},
+    "kan":{"name":"Water", "save":"CON", "damage":"COLD", "fail":{"restrained":{}, "water":{"healing_denied":true}}},
+    "li":{"name":"Fire", "save":"DEX", "damage":"FIRE", "fail":{"blinded":{},"burning":{"burn":4}}},
+    "gen":{"name":"Mountain", "save":"STR", "damage":"BLUDGEONING", "fail":{"mountain":{"speed_zero":true,"no_teleport":true,"condition_immunities":["forced_movement"]}}},
+    "dui":{"name":"Lake", "save":"WIS", "damage":"PSYCHIC", "fail":{"dazed":{"one_act":true,"one_move_or_act":true,"no_reactions":true}}}
   },
   "eye": {
     "identity":{"name":"Heaven's Eye","display_name":"Heaven's Eye","path":"Qi Cultivation","key_ability":"INT","proficiency_bonus":2,"creature_type":"Construct"},

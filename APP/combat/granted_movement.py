@@ -1487,8 +1487,10 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     if row.get("exact_cell"):
         options = {key: c for key, c in options.items() if c.destination == row["exact_cell"]}
     if row.get('beside_target') and ctx.target is not None:
+        from .attack_reach import melee_reach
+        reach = melee_reach(engine, actor) if row['beside_target'] == 'melee' else engine.grid.square_size_ft
         options = {key: candidate for key, candidate in options.items()
-                   if engine._distance_actor_to_actor(actor, ctx.target, actor_position=candidate.destination) <= engine.grid.square_size_ft}
+                   if engine._distance_actor_to_actor(actor, ctx.target, actor_position=candidate.destination) <= reach}
     if row.get('way') and ctx.target is not None:  # approached, orbited or departed: this step goes that way around the target
         from .movement_history import goes
         options = {key: candidate for key, candidate in options.items()

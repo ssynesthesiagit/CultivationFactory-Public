@@ -31,10 +31,10 @@ def test_every_aspect_gives_its_six_gifts_at_level_40():
         assert [name.rpartition(": ")[2] for name in shown[:6]] == list(mythic.GIFTS), aspect
 
 
-def test_the_territory_strikes_once_and_one_walk_breaks_the_decree_once():
+def test_the_territory_spares_an_equal_and_one_walk_breaks_the_decree_once():
     fight = Fight(_talents("shadow", 8), cl=40)
     engine = fight.e
-    assert _lost(fight, lambda: _turn_of(engine, FOE)) > 0  # its turn starts in the Territory
+    assert not _lost(fight, lambda: _turn_of(engine, FOE))  # its turn starts in the Territory
     def walk():
         at = fight.foe.position
         step = next(c for c in engine.legal_candidates() if c.actor_id == FOE and c.destination and (c.destination.x, c.destination.y) == (at.x + 3, at.y))
@@ -42,6 +42,12 @@ def test_the_territory_strikes_once_and_one_walk_breaks_the_decree_once():
                                            actor_id=FOE, target_ids=(), destination=step.destination))
     lost = _lost(fight, walk)
     assert 44 <= lost <= 440  # the Decree of level 40: 44d10, once for the fifteen feet
+
+
+def test_the_territory_crushes_only_three_levels_below_and_leaves_others_the_domain():
+    for foe_cl, least, most in ((38, 1, 24), (37, 25, 174)):  # the Domain's own 3d8, then 15d10 more
+        fight = Fight(_talents("air", 8), cl=40, foe_cl=foe_cl, seed="b")
+        assert least <= _lost(fight, lambda: _turn_of(fight.e, FOE)) <= most, foe_cl
 
 
 def test_a_natural_five_makes_a_foe_of_the_jester_stumble():

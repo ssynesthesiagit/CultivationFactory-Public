@@ -4480,7 +4480,7 @@ Your heart has put down a taproot between your lungs. A little green fruit swell
 - **Awakened:**
   - **Orchard Physician:** You have Advantage on Medicine checks. During each Short Rest, choose one creature resting with you to add your Proficiency Bonus to one Hit Die it spends to heal.
   - **Split the Fruit:** *Bonus Action*, spend 1 Jade Fruit and choose a willing ally within 30 feet. The ally may spend one Hit Die, rolling it and regaining Hit Points equal to the roll plus its Constitution modifier plus your Proficiency Bonus, minimum 1. If it does, you may choose a different ally within 30 feet of you to regain Hit Points equal to the number on the die.
-  - **Green Bark:** *Reaction*, when a hostile creature damages an ally within 30 feet, spend 1 Jade Fruit. Reduce the damage by PB d6 + your Chakra key ability modifier.
+  - **Green Bark:** *Reaction*, when a hostile creature damages an ally within 30 feet, spend 1 Jade Fruit. Reduce the damage by PB d6 + your Chakra key ability modifier. If the ally is still standing after taking any remaining damage, green sap seals the wound and ends Bleeding on them.
   - **First Blossom:** *No Action*, after you use your seated Wheel’s Move, one ally within 30 feet may move 10 feet without provoking Opportunity Attacks.
 - **Refined:**
   - **Refined: Sweet Stone:** The second recipient of Split the Fruit also adds your Proficiency Bonus to the healing and ends Poisoned. That ally may plant the stone in its space, gaining Half Cover until it leaves that space or your next turn starts.
@@ -5159,7 +5159,7 @@ Three green plates lie folded under your shoulder blades. Each slides into place
 ### Features
 - **Awakened:**
   - **Load Bearer:** Count as one size larger when you carry, push, drag or lift. You have Advantage on saves against disease and Poisoned.
-  - **Cast a Plate:** *No Action*, when a hostile creature damages you, spend 1 Shell Plate. Reduce the damage by PB d6. You may cast only one plate against each instance of damage.
+  - **Cast a Plate:** *No Action*, when a hostile creature damages you, spend 1 Shell Plate. Reduce the damage by PB d6. You may cast only one plate against each instance of damage. If it stops all the damage, you may flip the plate over one ally within 5 feet of you. They gain Half Cover against the next attack that targets them before the start of your next turn.
   - **Scrape Clean:** *No Action*, when you fail a Constitution save, spend 1 Shell Plate to add your Proficiency Bonus to the roll. If it succeeds, end Poisoned on yourself.
   - **Green Edge:** *No Action*, once on your turn when you hit a hostile creature within 5 feet with a melee attack, spend 1 Shell Plate. Deal PB d6 extra Slashing damage and push it 10 feet away from you.
 - **Refined:**
@@ -5233,7 +5233,7 @@ A thread as fine as the hairs on a lotus stem runs from the roof of your mouth t
 
 ### Features
 - **Awakened:**
-  - **Bath Physician:** Once per Short Rest, you or one ally resting with you may reroll a Hit Die spent to heal and use the higher roll.
+  - **Bath Physician:** Once per Short Rest, when you or one ally resting with you spends a Hit Die to heal, roll it twice and use the higher roll. If the lower roll is a 1, you draw poison out on a silk thread. The patient may end Poisoned.
   - **Close the Seam:** *Bonus Action*, if you have not moved this turn, spend 1 Silk to wrap yourself until your next turn starts. Your Speed becomes 0 and you have Resistance to all damage while wrapped. When the wrap ends, regain PB d6 Hit Points and gain Resistance to Cold, Fire or Poison (your choice) for 1 minute or until wrapped again.
   - **Silk Dressing:** *Reaction*, when an ally within 15 feet takes damage, spend 1 Silk. Reduce the damage by PB d6 + your Chakra key ability modifier. The ally has Advantage on its next Constitution save before your next turn starts.
   - **Wet Thread:** *No Action*, after you use your seated Wheel’s Move, end Grappled or Restrained on one ally within 10 feet.
@@ -5615,7 +5615,7 @@ A little black toad squats under your liver. It swallows the bitter part of a fe
 - **Awakened:**
   - **Swamp Belly:** You have Advantage on saves against poison and disease. While you hold Black Gall your Speed is reduced by 5 feet.
   - **Bottle the Fever:** *Reaction*, when you fail a save against disease or Poisoned while your gall is empty, add your Proficiency Bonus + your Chakra key ability modifier to the roll. When you fill your gall from Acid, Poison or Necrotic damage, gain temporary Hit Points equal to your Proficiency Bonus + your Chakra key ability modifier after taking the damage.
-  - **Bitter Draught:** *No Action*, when you use a technique of this Foundation costing at least 2 Chakra Points, spend 1 Black Gall to reduce its cost by 1 Chakra Point.
+  - **Bitter Draught:** *No Action*, when you use a technique of this Foundation costing at least 2 Chakra Points, spend 1 Black Gall to reduce its cost by 1 Chakra Point. If you’re Poisoned, you may spend the gall on a cure instead. Pay the full cost and end Poisoned before the technique takes effect.
   - **Spit Black:** *Bonus Action*, spend 1 Black Gall on a hostile creature you see within 15 feet. It makes a Constitution save against your Chakra Save DC, taking PB d8 Acid damage on a failure or half on a success. On a failure it also cannot regain Hit Points until your next turn starts.
   - **Clear the Gall:** *No Action*, when you use your seated Wheel’s Move (Stoke the Coals or Slip the Net), spend 1 Black Gall to regain PB d6 Hit Points and end Poisoned on yourself.
 - **Refined:**
@@ -5766,7 +5766,7 @@ At a soldier’s funeral they dance until the drumhead goes slack. Your blood ke
 
 ### Features
 - **Awakened:**
-  - **Dancer’s Blood:** While Bloodied, you have Advantage on Performance checks and saves against being Frightened.
+  - **Dancer’s Blood:** While Bloodied, you have Advantage on Performance checks and saves against being Frightened. Once per round when you use your seated Wheel’s Move while Bloodied, you may take the hand of a willing ally within 5 feet. If one of you is standing and the other is Prone, the standing dancer may pull the other upright for free.
   - **Gather Beat:** Gain 1 Beat or refresh yours after a listed trigger.
   - **Crossed Petals:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Beat and roll PB d6. Deal that much extra Slashing damage to the target or split it, at least 1 each, between it and a second enemy within 5 feet of a willing ally you see within 15 feet. That ally delivers the second cut without an action and may step up to 10 feet without provoking Opportunity Attacks.
   - **Barefoot Courage:** *Bonus Action*, spend 1 Beat and stamp beside one willing ally within 10 feet. End Frightened on yourself and that ally, then you and that ally in turn may move up to 10 feet without provoking Opportunity Attacks.
@@ -5994,7 +5994,7 @@ Green paths run from your jaw to your fingertips. Click your teeth and distant h
 
 ### Features
 - **Awakened:**
-  - **Porter’s Jaw:** Double your carrying capacity and the weight you can push, drag or lift.
+  - **Porter’s Jaw:** Double your carrying capacity and the weight you can push, drag or lift. When you clench your jaw, jade ants knit a sling across your back. You can carry one willing or Unconscious ally your size or smaller in it with both hands free.
   - **Gather Signal:** Gain 1 Signal or refresh yours after a listed trigger.
   - **Clear the Tunnel:** *Bonus Action* or *No Action* when you use your seated Wheel’s Move, spend 1 Signal to point out an enemy you see within 30 feet. Choose one or two willing allies within 30 feet who hear you. You can take one of their places. Each may move up to 10 feet without provoking Opportunity Attacks to finish within 5 feet of the enemy.
   - **Shoulder In:** If a creature chosen for Clear the Tunnel is now within 5 feet of the enemy, the enemy makes a Strength save against your Chakra Save DC, with Disadvantage if both are there. On a failure it takes PB d6 Bludgeoning damage and you push it 10 feet away from one of the chosen creatures beside it. On a success it takes half damage only.
@@ -6535,7 +6535,7 @@ When you crouch against a leaf, its veins run straight across your back. A frien
 
 ### Features
 - **Awakened:**
-  - **Leaf Veins:** You have Advantage on Dexterity (Stealth) checks in water or while you have cover.
+  - **Leaf Veins:** You have Advantage on Dexterity (Stealth) checks in water or while you have cover. Once per round, if you finish your seated Wheel’s Move in water or behind Three-Quarters Cover, you may turn clear as glass to one creature you can see. You’re Invisible to it until the start of your next turn. Moving, attacking or dealing damage ends this effect early.
   - **Gather Clear Pulse:** Gain 1 Clear Pulse or refresh yours after a listed trigger.
   - **Borrow a Back:** *Bonus Action* or *No Action* when you use your seated Wheel’s Move, Hide behind a willing ally within 5 feet who is your size or larger, treating that ally as Total Cover for the check. On success you are Hidden until you attack, deal damage, are detected or move more than 5 feet apart.
   - **Green Ambush:** *No Action*, when you hit a hostile creature within 30 feet from hiding, spend 1 Clear Pulse. Deal PB d6 extra Piercing damage and move up to 10 feet without provoking Opportunity Attacks. If you finish within 5 feet of a different willing ally your size or larger, you may immediately use Borrow a Back without a Bonus Action, once per turn.
@@ -6772,7 +6772,7 @@ Silver galleries fill your bones. Lay your palm against a wall and a thousand ti
   - **Stand a Slab:** *No Action*, when you use your seated Wheel’s Move or Loose Flagstone, you may raise a stone slab along one 5-foot edge of a ground space within 10 feet of you. The slab gives Half Cover across that edge until your next turn starts or you raise another. It is a Barrier with AC 15 and Hit Points equal to twice your Chakra CL.
   - **Gather Knock:** Gain 1 Knock or refresh yours after a listed trigger.
   - **Hollow the Beam:** *Bonus Action*, spend 1 Knock to strike a Barrier within 5 feet that has Hit Points. It takes PB d10 Thunder damage. If this breaks it, you may move up to 10 feet through the breach without provoking Opportunity Attacks.
-  - **Hold the Roof:** *Reaction*, when a Barrier within 5 feet would take damage, spend 1 Knock to brace it. Reduce that damage by PB d10 plus your Chakra key ability modifier.
+  - **Hold the Roof:** *Reaction*, when a Barrier within 5 feet would take damage, spend 1 Knock. Reduce the damage by PB d10 + your Chakra key ability modifier. If the Barrier is your slab and it survives, one willing ally within 5 feet of it may immediately move up to 10 feet through it without provoking Opportunity Attacks. They must end in an empty space on the other side.
   - **Loose Flagstone:** *No Action*, when you hit a hostile creature standing on the ground within 5 feet, spend 1 Knock to stamp beneath it. The hit deals PB d6 extra Thunder damage and the ground in its space becomes Difficult Terrain until your next turn starts.
 - **Refined:**
   - **Refined: Prop and Wedge:** Hold the Roof also grants the Barrier Resistance to all damage until the start of your next turn, after the triggering damage resolves.

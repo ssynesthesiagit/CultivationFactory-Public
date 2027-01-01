@@ -4375,7 +4375,7 @@
    "aspect_id": "tianxia.aspect.chakra_imbuement",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
-    "heading": "- **Crude Battle Battery Method.** You can charge only weapons, wraps, armor and shields. Add `1d10` to Strike-Surge damage and Guard-Surge Temporary HP from those vessels."
+    "heading": "- **Crude Battle Battery Method.** You can charge only weapons, wraps, armor and shields. Add `1d10` to Strike-Surge damage or Guard-Surge Temporary HP from these vessels. The bearer may give up that die to make another vessel Brimming. They must carry it, and it must still hold one of your charges."
    },
    "kind": "aspect_version"
   },
@@ -4402,7 +4402,7 @@
    "aspect_id": "tianxia.aspect.chakra_imbuement",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
-    "heading": "- **Chakra.** If Heart is an Open Wheel, an ally who uses your Motion-Surge gains your **PB** in Temporary HP."
+    "heading": "- **Chakra.** If Heart is an Open Wheel, an ally who uses your Motion-Surge gains your **PB** in Temporary HP. If that ally ends the move within 5 feet of you, you may immediately hand them a vessel you hold."
    },
    "kind": "path_synergy",
    "path_id": "tianxia.path.chakra"
@@ -4469,7 +4469,7 @@
    "aspect_id": "tianxia.aspect.drain",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
-    "heading": "- **Chakra.** When you feed your Foundation Wheel, add PB to the Temporary HP it grants you or gain PB Temporary HP for 1 minute if it grants you none."
+    "heading": "- **Chakra.** When you feed your Foundation Wheel, add PB to any Temporary HP it grants you. If it grants you none, gain PB Temporary HP for 1 minute. You may give up the PB bonus to hear the stolen heartbeat through walls. Until the end of your next turn, you know the source’s location while it’s alive and within 30 feet of you."
    },
    "kind": "path_synergy",
    "path_id": "tianxia.path.chakra"

@@ -36,7 +36,7 @@ Your Mythic Dao is never picked from a menu—it emerges directly from the Aspec
 | Cultivation Level | Mythic Realm | Realm Gift | Proficiency Bonus | Ability Score Cap | Max Simultaneous Concentrations | Realm-Entry Breakthrough DC (`10 + 2 × CL`) | Mythic Damage Floor | Immortal Art Mandate Threshold |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | **CL 21–25** | **Void Realm** | **Dao Body** | `+7` | `28` | `6` | `DC 52` *(CL 20 → 21)* | **`26d10`** | `9` |
-| **CL 26–30** | **Dao Lord Realm** | **Dao Territory** | `+8` | `30` | `7` | `DC 62` *(CL 25 → 26)* | **`30d10`** | `12` |
+| **CL 26–30** | **Dao Lord Realm** | **Dao Territory** | `+8` | `30` | `7` | `DC 62` *(CL 25 → 26)* | **`30d10`** *(Territory: **`15d10`**)* | `12` |
 | **CL 31–35** | **Heavenly Emperor Realm** | **Decree** | `+9` | `32` | `8` | `DC 72` *(CL 30 → 31)* | **`34d10`** | `15` |
 | **CL 36–39** | **Primordial Realm** | **Origin** | `+10` | `34` | `9` | `DC 82` *(CL 35 → 36)* | **`38d10`** | `18` |
 | **CL 40** | **Transcendence** | **Dao World** | `+10` *(+2 Mythic = `+12`)* | `40` | `10` | `DC 90` *(CL 39 → 40)* | **`44d10`** | `21` |
@@ -47,7 +47,7 @@ Your Mythic Dao is never picked from a menu—it emerges directly from the Aspec
 
 ### Additive Inheritance Rule (Inherit, Never Replace)
 - **Domains & Secret Inheritances:** Every Aspect's **Dao Territory** row **adds to and upgrades** that Aspect's existing printed Domain, and every **Origin** row **adds to and upgrades** that Aspect's existing printed Secret Inheritance. A Mythic row **never replaces or strips** any existing mode, secondary effect, damage-type choice, passed-save or miss result, special-target multiplier, cost discount, or resistance/immunity bypass printed on the base ability. Where the base ability already has a broader damage-type choice, a stronger bypass (such as Blacksmith's construct Immunity-ignore), or additive bonus dice (such as Unmaking's Fault Amplification), both apply and the stronger benefit wins.
-- **Damage Floor Unit & Order of Operations:** No post-20 Mythic hit or surge deals less than **`24d10`**, and each Realm sets a strictly higher benchmark (**Void `26d10` → Dao Lord `30d10` → Heavenly Emperor `34d10` → Primordial `38d10` → Transcendence `44d10`**). The benchmark applies **before rolling and before saves or mitigation** to the primary damage roll of that Realm's gift (use the higher of the base technique's own primary roll or the Realm benchmark, then add any separate bonus dice, multipliers, or modifiers). Origin's penetration applies in one ordered pass: ignore Resistance completely, and downgrade Immunity to Resistance (counted once).
+- **Damage Floor Unit & Order of Operations:** No post-20 Mythic hit or surge deals less than **`24d10`**, and each Realm sets a strictly higher benchmark (**Void `26d10` → Dao Lord `30d10` → Heavenly Emperor `34d10` → Primordial `38d10` → Transcendence `44d10`**). **Dao Territory** has its own floor of **`15d10`** against hostile creatures three or more cultivation levels below you (standing areas are not doubled by Gap of Cultivation), while hits and techniques keep Dao Lord's **`30d10`** benchmark. The benchmark applies **before rolling and before saves or mitigation** to the primary damage roll of that Realm's gift (use the higher of the base technique's own primary roll or the Realm benchmark, then add any separate bonus dice, multipliers, or modifiers). Origin's penetration applies in one ordered pass: ignore Resistance completely, and downgrade Immunity to Resistance (counted once).
 
 ### No Recursive Triggers (Consequence Provenance)
 - Every **Mark** effect, **Dao Territory** tick, **Decree** punishment, and **Dao World** consequence is a **consequence** of the triggering event that caused it and **can never itself trigger any Decree, Mark, Territory tick, or pre-resolution reaction** (yours or another creature's).
@@ -89,7 +89,7 @@ Every Aspect in **Book 2: Aspects of the Dao** ends with a standardized **`## My
 ### Dao Lord Realm (CL 26–30) — DAO TERRITORY
 *Wherever you walk, your Aspect's Domain opens permanently around you.*
 - **Permanent Expanded Domain:** Your Aspect's **Domain** (upgrading the existing printed Domain with all its modes, secondary effects, and bypasses—or activating the Aspect's newly defined Domain in Book 2) is **permanently active** in a **120-ft radius** centered on you (or `max(120 ft, 2 × base radius)` for larger circular Domains), requiring **no Concentration** and **0 cost**. You may exclude chosen allies or fold the hostile edge inward outside combat at will.
-- **Territory Floor:** Hostile creatures that voluntarily enter your Dao Territory for the first time on a turn or start their turn inside suffer your Domain's printed effects plus its Territory damage floor of **`30d10`** of your Aspect's damage types (**half damage on a passed save**).
+- **Territory Floor:** Your Territory crushes the weak. A hostile creature three or more cultivation levels below you that voluntarily enters your Dao Territory for the first time on a turn or starts its turn inside suffers your Domain's printed effects plus **`15d10`** damage of your Aspect's damage types (**half damage on a passed save**). To every other enemy your Territory is only the Domain you already had: its printed effects, and nothing the Territory adds. Your allies always keep their benefits.
 - **Restricted Divinity Access:** Your Immortal Art Mandate Threshold rises to **12**. For Immortal Arts whose Base Source Effect comes from your **Leading Dao or a Major Dao**, the campaign-review unlock gate on **Restricted Dao Divinities** (*Fate, Time, Soul, Heaven*) is lifted and the Restricted Divinity's Base Mandate Cost drops by **1** (min 1; legal source correspondence, Factor costs, CP costs, and Burdens still apply).
 
 ### Heavenly Emperor Realm (CL 31–35) — DECREE
@@ -124,40 +124,77 @@ Each core Path gains one permanent post-20 rule when that Path reaches **CL 21+*
 
 ---
 
-## 6. Dao-Profile Breakthroughs & Trigram Tribulations
+## 6. Dao-Profile Breakthroughs & Trigram Tribulations *(Heaven Comes Down)*
 
-Crossing into a Mythic Realm (CL 21, 26, 31, 36, 40) for the first time runs strictly by rules from your **Leading Dao's Dao Profile** and your **strongest Major Dao** (if two Major Daos tie in Dao Weight, choose one before starting; this replaces Chapter 10's optional post-check *Unsettled Ascension* rule for Mythic entries). A second Path catching up into a Mythic Realm your Overall CL has already attained skips Steps 1–2 and rolls only the Breakthrough Check in Step 3.
+Crossing into a Mythic Realm (CL 21, 26, 31, 36, 40) for the first time runs strictly by rules from your **Leading Dao's Dao Profile** and your **strongest Major Dao** (choose among tied Majors before the first wave; this replaces Chapter 10's optional post-check *Unsettled Ascension* rule for Mythic entries). A second Path catching up into a Mythic Realm your Overall CL has already attained skips Steps 1–2 and rolls only the Breakthrough Check in Step 3.
 
-1. **Required Deed (`Dao Trail` — Checkable Test):** Before initiating the tribulation, satisfy **one** verifiable criterion aligned with your Leading Dao's `Dao Trail` (printed in Book 2):
-   - **(a) Trial in Action:** Defeat, seal, save, or resolve a hostile creature, rival, or hazard of **CL >= your current Overall CL − 2** using a talent from your Leading Dao; **OR**
-   - **(b) Dao Trail Meditation:** Complete **10 uninterrupted hours** of meditation at a site matching your Leading Dao and succeed on a **`DC = 10 + current CL`** Cultivation Check (`d20 + PB + Path Key Ability Modifier`, no outside rerolls).
+### 1. Required Deed (`Dao Trail`)
+Before initiating the tribulation, complete your Leading Dao's **Required Deed** (aligned with its `Dao Trail` printed in Book 2):
 
-2. **Three Escalating Tribulation Waves (`Testing` Trigrams):** Once your Required Deed is complete, you endure **3 consecutive solo waves** (1 round per wave; you have 1 normal turn between waves for self-healing, stances, and preparation; no external creature may take a save or damage on your behalf, and Enlightenment Dice apply only to Step 3's Breakthrough Check). Each wave consists of **one named saving throw**, **one damage roll** (half damage on a passed save), and **one failure consequence** lasting until the start of the next wave:
+| Dao Trail | Required Deed |
+|---|---|
+| **Trial in Action** | Use a Leading Dao talent to defeat, seal, save, or resolve a foe, rival, or hazard no more than two CL below you or of higher CL. |
+| **Meditation** | Spend ten uninterrupted hours at a matching site. Pass a Cultivation Check against `DC 10 + current CL` without outside rerolls. |
 
-| Wave | Trigram Source | Save DC | Wave Damage by Entering Realm (Void / Dao Lord / Emperor / Primordial / Transcendence) |
-|---|---|---:|---|
-| **Wave 1 (Outer Trial)** | 1st `Testing` Trigram of **Leading Dao** | `Entry DC − 6` | `24d10` / `26d10` / `30d10` / `34d10` / `38d10` |
-| **Wave 2 (Inner Trial)** | 1st `Testing` Trigram of **strongest Major Dao** *(or 2nd of Leading Dao if none)* | `Entry DC − 3` | `25d10` / `28d10` / `32d10` / `36d10` / `41d10` |
-| **Wave 3 (Dao-Law Judgment)** | **Primary:** 2nd `Testing` Trigram of **Leading Dao** *(or 3rd if no Major Dao)*; **Secondary:** if you have a Major Dao, its 2nd `Testing` Trigram adds only its failure consequence on a failed save (using the stricter Speed cap if both reduce Speed; still **one save and one damage roll** using the Primary Trigram) | `Entry DC` | `26d10` / `30d10` / `34d10` / `38d10` / `44d10` |
+### 2. Three Escalating Tribulation Waves (`Testing` Trigrams)
+Mark the square where you begin with the foe you defeated, the face you saved, or your meditation seat. Fight alone or with allies and intruders. The sky darkens each round. You have three rounds. *(Surviving all three waves without outside help on the board lets you claim the Spiritual Body named at a tribulation site; see **When the Dao Stands Up**, §2.)*
+
+| Gate | Wave DCs in Order | Wave Damage in Order | Breakthrough DC |
+|---:|---|---|---:|
+| **CL 21 (Void)** | `46 / 49 / 52` | `24d10 / 25d10 / 26d10` | `52` |
+| **CL 26 (Dao Lord)** | `56 / 59 / 62` | `26d10 / 28d10 / 30d10` | `62` |
+| **CL 31 (Heavenly Emperor)** | `66 / 69 / 72` | `30d10 / 32d10 / 34d10` | `72` |
+| **CL 36 (Primordial)** | `76 / 79 / 82` | `34d10 / 36d10 / 38d10` | `82` |
+| **CL 40 (Transcendence)** | `84 / 87 / 90` | `38d10 / 41d10 / 44d10` | `90` |
+
+- **Show the Eyes:** Each wave comes through one or two **Eyes**. If you saved someone or meditated, choose the first approach. Otherwise begin north. Turn a quarter turn clockwise each later round. A second Eye opens a quarter turn clockwise from the first. Place each Eye **six squares** from the deed, stopping at the map edge. Show its straight approach line, Trigram, and remaining HP. Eyes float through walls.
+
+| Gate | Eyes in Waves 1 / 2 / 3 | HP of Each Eye |
+|---:|---|---:|
+| **CL 21** | `1 / 1 / 1` | `27` |
+| **CL 26** | `1 / 2 / 1` | `148` |
+| **CL 31** | `2 / 2 / 1` | `148` |
+| **CL 36** | `2 / 2 / 2` | `140` |
+| **CL 40** | `2 / 2 / 2` | `146` |
+
+- **Trigram Assignment:** Roll only **one save** and **one damage roll** per wave. Use the stricter Speed limit if two apply.
+
+| Wave | With a Major Dao | Without a Major Dao |
+|---|---|---|
+| **Wave 1 (Outer Trial)** | Leading Dao's first Testing Trigram | Leading Dao's first Testing Trigram |
+| **Wave 2 (Inner Trial)** | Strongest Major Dao's first Testing Trigram | Leading Dao's second Testing Trigram |
+| **Wave 3 (Dao-Law Judgment)** | Leading Dao's second Testing Trigram, adding the strongest Major Dao's second failure effect on failure | Leading Dao's third Testing Trigram |
+
+- **Answer:** You take the first turn each round. Everyone else follows in Initiative order. Only you can damage an Eye. It has **AC 15** and returns whole each round. Treat it as a structure of your CL. Double damage to structures never applies to it.
+- **Intercept:** Stand on the line between an Eye and the deed when the wave strikes. You can hold only one line, so break the other Eye. On the deed itself you are too late. Allies can clear a path, carry you, or fight intruders. An enemy can shove you aside or break the ground beneath you. Nobody can take your save or your damage.
+- **Strike:** After everyone acts, each intact Eye rushes to the deed, stopping if it meets you on its line. It breaks the first breakable section it crosses. The wave finds you wherever you are, even if you shattered every Eye. The Eyes share its damage equally. It bypasses your Dao Image.
+
+| Where an Eye Ended | Its Share Before Your Save |
+|---|---|
+| **Reached the deed** | Full |
+| **Met you on its line or was broken** | Half, once |
+
+A successful save halves the remaining damage (round down). Apply the Trigram even when you broke every Eye. Effects last until the next wave starts, or one round for the last wave.
 
 ### Eight-Trigram Tribulation Hazard Table
 
 | Testing Trigram | Save | Damage Type | Failure Consequence *(until start of next wave)* |
 |---|---|---|---|
-| **Qian (Heaven)** | `CHA` | Radiant or Force | Your most recently activated non-Mythic buff ends, and you have Disadvantage on the next wave save |
-| **Kun (Earth)** | `STR` | Bludgeoning or Force | Knocked **Prone**, Speed halved, and cannot fly |
-| **Zhen (Thunder)** | `DEX` | Lightning or Thunder | **Stunned** *(on a passed save, lose your Reaction until the start of the next wave)* |
-| **Xun (Wind)** | `CON` | Slashing or Force | **Silenced** and Disadvantage on Concentration saves |
-| **Kan (Water)** | `CON` | Cold or Necrotic | **Restrained** and cannot regain HP |
-| **Li (Fire)** | `DEX` | Fire or Radiant | **Blinded** and **Burning** (take `4 × PB` Fire damage at the start of the next wave) |
-| **Gen (Mountain)** | `STR` | Bludgeoning or Force | Speed becomes **0** and cannot teleport or escape via forced movement |
-| **Dui (Lake)** | `WIS` | Psychic | **Dazed** (no Reactions; only move, Action, or Bonus Action—not more than one) |
+| **Qian (Heaven)** | `CHA` | Radiant | End your newest non-Mythic buff. Take Disadvantage on the next wave save. |
+| **Kun (Earth)** | `STR` | Bludgeoning | Fall **Prone**, halve Speed, and lose flight. |
+| **Zhen (Thunder)** | `DEX` | Lightning | **Stunned**. Even on success lose your Reaction until the next wave. |
+| **Xun (Wind)** | `CON` | Slashing | **Silenced**, with Disadvantage on Concentration saves. |
+| **Kan (Water)** | `CON` | Cold | **Restrained** and unable to regain HP. |
+| **Li (Fire)** | `DEX` | Fire | **Blinded** and **Burning**. Take `4 × PB` Fire damage when the next wave starts. |
+| **Gen (Mountain)** | `STR` | Bludgeoning | Speed **0**. You cannot teleport or escape by forced movement. |
+| **Dui (Lake)** | `WIS` | Psychic | **Dazed**. Lose Reactions and choose only one of movement, Action, or Bonus Action. |
 
-- **Falling to 0 HP Mid-Waves:** If a wave reduces you to **0 HP** and no legal survival feature (such as *Body Recalls Life*, *Continue Without the Body*, or *Unbroken Sovereign Stand*) keeps you standing, the tribulation immediately halts: you drop **Unconscious** and stabilize at **0 HP** with **3 levels of Exhaustion** and **1 Hidden Injury**, your routed AP drops to **half the required threshold** (per Chapter 10), and you do not roll Step 3 (nor earn a Mythic Enlightenment Die). Excess single-wave damage exceeding your maximum HP below 0 kills you outright unless a resurrection or soul-continuity feature intervenes.
+- **Fall (Dropping to 0 HP Mid-Waves):** If a wave drops you and no legal survival feature (such as *Body Recalls Life*, *Continue Without the Body*, or *Unbroken Sovereign Stand*) keeps you standing, the trial ends. Excess damage beyond your maximum HP kills you outright unless a return or soul feature intervenes. Otherwise stabilize **Unconscious** at **0 HP** with **3 levels of Exhaustion** and **1 Hidden Injury**. Routed AP falls to **half the required threshold** (Chapter 10). Make no Breakthrough Check and gain no Enlightenment Die.
 
-3. **Breakthrough Check & Outcome:** Immediately after surviving Wave 3, roll your **Breakthrough Check** (`d20 + PB + Path Key Ability Modifier + permanent Enlightenment Dice + preparation bonuses`) against the **Realm-Entry Breakthrough DC**:
-   - **Success:** Ascend immediately to the new Mythic Realm, restoring full HP and Path resources and activating all newly unlocked Realm gifts.
-   - **Failure (`Shadow` Consequence):** You do not ascend; routed AP drops to **half the required threshold** (Chapter 10), and your Leading Dao's **`Shadow`** manifests as an active **Dao Shadow Burden**:
-     - **Mechanical Penalty:** **`−2`** to Breakthrough Checks and **Disadvantage on all Cultivation Checks and Aspect checks using your Leading Dao's Path Key Ability** (replaces any prior Dao Shadow Burden rather than stacking).
-     - **Clearing Condition:** Clear the Burden by completing either a **24-hour Dao Trail Cleansing Rite** (uninterrupted meditation + one successful `DC = 10 + current CL` Cultivation Check) OR a new verifiable **Required Deed** from Step 1.
-     - **Failure Enlightenment:** Surviving all 3 waves on a failed check grants **1 permanent Mythic Enlightenment Die (`1d10`)** the first time you fail that specific Realm gate (maximum 1 earned per Realm entry).
+### 3. Stand (Breakthrough Check & Outcome)
+Survive the third wave and immediately roll the usual **Breakthrough Check** (`d20 + PB + Path Key Ability Modifier + permanent Enlightenment Dice + preparation bonuses`) against the **Realm-Entry Breakthrough DC**. Spend Enlightenment Dice only here.
+- **Success:** Restore all HP and Path resources and open the new Mythic Realm, activating all newly unlocked Realm gifts.
+- **Failure (`Shadow` Consequence):** Set routed AP to **half the required threshold** (Chapter 10) and take your Leading Dao's **Dao Shadow Burden** (replacing any earlier burden):
+  - **Mechanical Penalty:** **`−2`** on Breakthrough Checks and **Disadvantage on Cultivation and Aspect checks using that Dao's Path Key Ability**.
+  - **Failure Enlightenment:** The first time you survive and fail at each gate, keep **1 permanent `d10` Mythic Enlightenment Die**.
+  - **Clearing the Burden:** Clear the burden with another **Required Deed** from Step 1, or spend **24 uninterrupted hours** in a **Dao Trail Cleansing Rite** and pass a Cultivation Check against `DC 10 + current CL`.

@@ -37560,6 +37560,20 @@
      "sides": 6
     },
     "formula": "key"
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "ally",
+    "conditions": [
+     "bleeding"
+    ],
+    "select": "any",
+    "count": "all",
+    "after_damage": true,
+    "holder_requires": [
+     "not down",
+     "not prone"
+    ]
    }
   ]
  },
@@ -41177,6 +41191,28 @@
      "count_formula": "pb",
      "sides": 6
     }
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "exclude_self": true,
+    "range_ft": 5,
+    "sight": false,
+    "prefer": "all",
+    "choice_prompt": "Flip the plate over an ally for Half Cover against the next attack?",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Shell Plate",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "attack_cover": 2
+      }
+     }
+    ],
+    "only_if_zero": true
    }
   ],
   "free": true
@@ -43943,7 +43979,8 @@
       "kind": "exchange_cost",
       "pool": "resource:core.chakra",
       "amount": 1,
-      "minimum": 1
+      "minimum": 1,
+      "cure": "poisoned"
      }
     ]
    }
@@ -44687,7 +44724,49 @@
   "duration": {
    "kind": "instant"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "seated_move",
+    "by": "self",
+    "self": "bloodied",
+    "once": "round",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "exclude_self": true,
+      "range_ft": 5,
+      "sight": false,
+      "prefer": "all",
+      "choice_prompt": "Take an ally’s hand and pull the prone dancer upright?",
+      "effects": [
+       {
+        "type": "if_state",
+        "states": [
+         "prone"
+        ],
+        "effects": [
+         {
+          "type": "stand_up",
+          "applies_to": "self"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "stand_up",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "willing": true,
+      "requires_state": "standing partner"
+     }
+    ]
+   }
+  ],
   "blocks": [
    {
     "block": "defense",
@@ -44698,6 +44777,26 @@
        "frightened"
       ],
       "requires_self": "bloodied"
+     }
+    ]
+   },
+   {
+    "block": "d20_rewrite",
+    "rules": [
+     {
+      "name": "Dancer’s Blood",
+      "op": "advantage",
+      "bonus": [],
+      "reaction": false,
+      "costs": [],
+      "rolls": [
+       "check"
+      ],
+      "skills": [
+       "performance"
+      ],
+      "when": "before",
+      "self": "bloodied"
      }
     ]
    }
@@ -45972,7 +46071,11 @@
  },
  "foundation.jade_ant_legion_nerves.porter_s_jaw": {
   "activation": {
-   "economy": "passive"
+   "economy": "no_action",
+   "button": true,
+   "needs": [
+    "passenger nearby"
+   ]
   },
   "cost": [],
   "range": {
@@ -45981,24 +46084,33 @@
   "duration": {
    "kind": "instant"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "exclude_self": true,
+    "range_ft": 5,
+    "sight": false,
+    "prefer": "all",
+    "choice_prompt": "Carry one ally on your back with both hands free?",
+    "effects": [
+     {
+      "type": "cling",
+      "passenger": true
+     }
+    ],
+    "requires_state": "passenger",
+    "willing": true
+   }
+  ],
   "blocks": [
    {
-    "block": "d20_rewrite",
-    "rules": [
+    "block": "passive_trait",
+    "passive_traits": [
      {
-      "name": "Porter’s Jaw",
-      "op": "advantage",
-      "bonus": [],
-      "reaction": false,
-      "costs": [],
-      "rolls": [
-       "check"
-      ],
-      "skills": [
-       "athletics"
-      ],
-      "when": "before"
+      "kind": "carrying_capacity",
+      "times": 2
      }
     ]
    }
@@ -49269,14 +49381,51 @@
   "duration": {
    "kind": "instant"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "seated_move",
+    "by": "self",
+    "self": "1 of in_water|three quarters cover",
+    "once": "round",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": 1,
+      "exclude_self": true,
+      "range_ft": 0,
+      "sight": false,
+      "prefer": "hostile_or_decline",
+      "choice_prompt": "Turn clear as glass to which creature?",
+      "effects": [
+       {
+        "type": "state",
+        "name": "Clear as glass",
+        "applies_to": "self",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "veil": "attack",
+         "veil_ends": "move",
+         "ends_on_dealing_damage": true,
+         "veil_sense": "sight",
+         "unsearchable": true
+        },
+        "veil_target": true
+       }
+      ],
+      "requires_perception": true
+     }
+    ]
+   }
+  ],
   "blocks": [
    {
     "block": "motion",
     "rules": [
      {
       "kind": "hide_advantage",
-      "while": "sheltered"
+      "self": "1 of in_water|covered"
      }
     ]
    }
@@ -50584,7 +50733,8 @@
      "count_formula": "pb",
      "sides": 10
     },
-    "formula": "key"
+    "formula": "key",
+    "cross_if_kept": "Stand a Slab"
    }
   ]
  },
