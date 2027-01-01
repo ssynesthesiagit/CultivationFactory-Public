@@ -48,6 +48,8 @@ test('shows recorded numbers per fighter, team totals, winner and highlights', (
   assert.match(html, /Most damage dealt<\/span><strong>Name &lt;b&gt;<\/strong>/);
   assert.match(html, /Most healing<\/span><strong>Name &lt;c&gt;<\/strong>/);
   assert.doesNotMatch(html, /Most damage taken/);   // nobody: zero-valued highlights are left out
+  assert.doesNotMatch(html, /dungeon/);
+  assert.match(fightSummaryHtml(summary, {...ctx, dungeon: '7e36'}), /^<p><a [^>]*run=7e36">Back to the dungeon/);   // the summary covers the table's own button
 });
 
 test('summons follow their summoner and names are escaped', () => {

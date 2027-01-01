@@ -553,7 +553,7 @@ You get four rolls of the dice. Write one idea for each, as a player says it to 
 - 5 to 12 plain, easy words. The friend knows at once what kind of fighter this is: what is in their hands, or what they have power over.
 - Who it is, is a trade, an age or a fault that everybody knows. Take it from the roll and say it in your own words: a registry debtor is a clerk who owes money.
 - One small thing in it is odd, funny or sad, and nobody has seen it before. It is a fact, not a comparison.
-- No names, no ages in numbers, no chosen ones, no revenge, no destiny, and nothing that only the rules call so.
+- No names, no ages in numbers, no chosen ones, no revenge, no destiny, nothing sexual, and nothing that only the rules call so.
 - The level says how large the deed is: at 1 one good trick, from 15 on something that changes a battlefield. A rival or boss is somebody one does not want to meet.
 - Each is built another way: "A calligrapher whose ink wasps sting", "Lost both hands, throws knives anyway", "The tax collector's widow, still collecting, now with a spear". Never write about these three.
 

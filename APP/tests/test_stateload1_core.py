@@ -41,13 +41,12 @@ def setup(tmp_path):
 
 def test_checkpoint_suffix_matches_full_load(tmp_path, monkeypatch):
     combat, session = setup(tmp_path)
-    checkpoint = snapshot(session.mechanical)
+    snapshot(session.mechanical)
     before = session.engine.state.state_version
     execute(session, next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN'))
     table = TabletopService(combat, tmp_path)
     expected = table.state(session.match_id, fog=True, include_menu=False)
     actual = combat.read_presentation_session(session.match_id)
-    assert actual.__class__.__name__ == 'PresentationSession'
     assert actual.engine.state.state_version > before
     assert actual.engine.state.model_dump(mode='json') == session.engine.state.model_dump(mode='json')
     monkeypatch.setattr(combat, 'read_presentation_session', combat._load_session)

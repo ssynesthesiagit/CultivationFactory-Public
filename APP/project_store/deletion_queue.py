@@ -51,52 +51,22 @@ def hidden_project_ids(db):
         )}
 
 
-def _mentions_project(value, project_id):
-    if isinstance(value, dict):
-        return any(_mentions_project(k, project_id) or _mentions_project(v, project_id) for k, v in value.items())
-    if isinstance(value, list):
-        return any(_mentions_project(v, project_id) for v in value)
-    return value in (project_id, "actor:factory." + project_id) if isinstance(value, str) else False
-
-
 def project_matches(db, project_ids):
-    """Read persisted fight bindings without loading/replaying or repairing saves.
+    """The fights these characters began, each with whether it is over.
 
-    MatchLock/Genesis cover portable combatants; FactoryIntegration covers
-    factory teams (including opponents). A file that cannot be read names nobody,
-    and a fight saved by an earlier version cannot be finished any more, so it
-    never holds a deletion up.
+    The lock of a fight names everybody who began it. A fight saved by an
+    earlier version cannot be finished any more, so it counts as over and never
+    holds a deletion up.
     """
-    if not project_ids:
-        return {}
     from combat.gate3_models import STORAGE_SCHEMA_VERSION
-    root = PermanentProjectDeletion(db)
-    directory = root.checked("Combat/Matches")
     result = {pid: [] for pid in project_ids}
-    if not directory.exists():
-        return result
-    for match in sorted(directory.iterdir()):
-        root.checked(match.relative_to(root.root))
-        if not match.is_dir():
-            continue
-        documents = {}
-        for name in ("MatchLock.json", "GenesisState.json", "FactoryIntegration.json", "PortableRuntimeAuthority.json"):
-            try:
-                documents[name] = json.loads(root.checked((match / name).relative_to(root.root)).read_bytes())
-            except (ValueError, OSError):
-                pass
-        members = [pid for pid in project_ids if any(_mentions_project(doc, pid) for doc in documents.values())]
-        if not members:
-            continue
-        complete = documents.get("MatchLock.json", {}).get("storage_schema_version") != STORAGE_SCHEMA_VERSION
-        if not complete:
-            path = root.checked((match / "Manifest.json").relative_to(root.root))
-            try:
-                complete = json.loads(path.read_bytes()).get("status") == "COMPLETE"
-            except (ValueError, OSError):
-                complete = False
-        for pid in members:
-            result[pid].append((match.name, complete))
+    for path in sorted((db.settings.data_dir / "Combat/Matches").glob("*/MatchLock.json")):
+        lock = json.loads(path.read_bytes())
+        if members := result.keys() & {actor_id.removeprefix("actor:factory.") for actor_id in lock["actor_ids"]}:
+            complete = (lock["storage_schema_version"] != STORAGE_SCHEMA_VERSION
+                        or json.loads(path.with_name("Manifest.json").read_bytes())["status"] == "COMPLETE")
+            for pid in members:
+                result[pid].append((path.parent.name, complete))
     return result
 
 

@@ -2804,6 +2804,9 @@
  "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
   "activation": {
    "economy": "bonus_action",
+   "needs": [
+    "unwatched 120"
+   ],
    "modifies": null,
    "requirement": null,
    "trigger": null,
@@ -2811,10 +2814,7 @@
   },
   "cost": [],
   "use_limit": null,
-  "range": {
-   "feet": 120,
-   "kind": "feet"
-  },
+  "range": null,
   "area": null,
   "duration": {
    "amount": null,
@@ -2822,8 +2822,7 @@
    "kind": "instant"
   },
   "target": {
-   "kind": "self",
-   "requires_condition": "hidden"
+   "kind": "self"
   },
   "effects": [
    {

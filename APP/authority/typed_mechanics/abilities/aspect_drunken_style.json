@@ -2189,6 +2189,25 @@
     "label": "Knock the attacker Prone",
     "effects": [
      {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
       "type": "condition",
       "applies_to": "attacker",
       "flat": 0,
@@ -2205,6 +2224,25 @@
    {
     "label": "Strip its Reactions",
     "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
      {
       "type": "reaction_denied",
       "applies_to": "attacker",
@@ -2223,6 +2261,25 @@
     "label": "Shift 15 ft freely",
     "effects": [
      {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
       "type": "movement",
       "applies_to": "self",
       "flat": 0,
@@ -2239,6 +2296,25 @@
    {
     "label": "Make 1 immediate melee attack against it",
     "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
      {
       "type": "attack",
       "attack_kind": "cultivation_melee",

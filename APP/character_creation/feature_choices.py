@@ -341,12 +341,13 @@ def picked_components(block):
     ids = list(block.get("automatic_aspect_component_record_ids") or [])
     insights, due = set(block.get("cultivation_insight_record_ids") or []), gained(block)
     for contract in contracts().values():
-        options = [option["id"] for option in contract["options"]]
+        records = {option["id"]: option.get("record", option["id"]) for option in contract["options"]}
+        options = list(records.values())
         if contract.get("acquisition") and options[0] in ids:
             field = contract["acquisition"]["field"]
-            made = list(block.get(field) or [])
+            made = [records[key] for key in block.get(field) or []]
             picked = [*[*made, *(key for key in options if key not in made)][:max(1, len(made), len(due.get(field, ())))],
-                      *(option["id"] for option in contract["options"] if insights.intersection(option.get("with", ())))]
+                      *(records[option["id"]] for option in contract["options"] if insights.intersection(option.get("with", ())))]
             ids = [key for key in ids if key.split("#")[0] not in options or key.split("#")[0] in picked]
     return ids
 

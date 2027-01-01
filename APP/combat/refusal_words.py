@@ -203,6 +203,7 @@ _FORMS = tuple((re.compile(pattern), said) for pattern, said in (
     (r"above ally (\d+) (\d+)", lambda up, feet: f"be {up} feet above an ally within {feet} feet"),
     (r"corpse (\d+)", lambda n: f"have a corpse within {n} feet"),
     (r"crowded (\d+)", lambda n: f"have another enemy of yours within {n} feet"),
+    (r"unwatched (\d+)", lambda n: f"have no enemy within {n} feet that can see you"),
     (r"guarded (\d+)", lambda n: f"have an ally of its own within {n} feet"),
     (r"barrier within (\d+)", lambda n: f"have a barrier within {n} feet"),
     (r"repairable (\d+)", lambda n: "have a damaged structure in reach"),

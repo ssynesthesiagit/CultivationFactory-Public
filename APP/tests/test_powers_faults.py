@@ -97,7 +97,7 @@ def test_an_area_talent_adds_its_printed_price(base, talent, extra, shaped):
 
 @pytest.mark.parametrize("ids,name,squares", [
     (["FIRE_BASE_CONFLAGRATION", FIRE + "wildfire_trail_conflagration_talent"], "Conflagration + Wildfire Trail at", 6),
-    (["FORMATIONS_BASE_SET_ARRAY", PALACES], "Set Array: Killing Line + Master of Nine Palaces", 3),
+    (["FORMATIONS_BASE_SET_ARRAY", PALACES], "Set Array: Locking Gate + Master of Nine Palaces", 3),
 ])
 def test_every_piece_of_ground_is_a_question_of_its_own(ids, name, squares):
     """The second square was given the answer of the first one, which is no choice any more, and the fight stopped."""

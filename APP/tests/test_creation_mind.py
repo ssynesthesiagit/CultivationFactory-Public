@@ -377,6 +377,10 @@ def test_only_the_picked_package_comes_along_and_who_never_picked_is_asked(catal
     asked, = feature_choices.acquisition_menu(sheet)
     assert rides()
     assert [option["name"] for option in asked["options"]] == ["Rider", "Tamer"]
+    # A Formation pattern is picked by its own name, which is not the name of its record.
+    parts = [f"FORMATIONS_BASE_{name}" for name in ("LOCKING_GATE", "SET_ARRAY", "VEILED_ROAD", "PAPER_WALL")]
+    assert feature_choices.picked_components({"aspect_record_ids": ["tianxia.aspect.formations"], "formation_patterns": ["veiled_road", "paper_wall"],
+                                              "automatic_aspect_component_record_ids": parts}) == parts[1:]
     # The Story asks it too, and offers no art that needs the form somebody cannot have.
     ways = Bodies(state, state.agent_seats.table).offer("Abandoned Orphan", ["Way of Beastmastery", "Way of the Sword"])["ways"]
     assert {form["name"] for asks in ways["Way of Beastmastery"]["Body Refining"]["firsts"].values() for form in asks} == {"Rider", "Tamer"}

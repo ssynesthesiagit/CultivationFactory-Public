@@ -10,6 +10,7 @@ areas are the Base Form's printed use, and every option names its table row.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import random
 import re
@@ -18,7 +19,7 @@ from typing import Any, Mapping, Sequence
 
 from app.core import FoundryError, canonical_json, sha256_json
 from combat.forged import price
-from combat.typed_numbers import authority_mechanics as design_mechanics
+from combat.typed_numbers import authority_mechanics
 
 from .forging_authority import (
     augment as _augment_row,
@@ -51,6 +52,15 @@ _FORM_ACTION = {
 _TECHNIQUE_ID_PREFIX = "tianxia.constructed.forged_technique."
 _REST_DRAWBACKS = frozenset({"once_per_short_rest", "once_per_long_rest"})
 _ACTIVATION_AUGMENTS = frozenset({"bonus_action_activation", "reaction_activation"})
+
+
+@functools.cache
+def design_mechanics() -> dict[str, dict[str, Any]]:
+    """The printed records as designs are made of them: what an art takes over from another one is written out in it."""
+    from combat.factory_compiler import with_repeats
+
+    printed = authority_mechanics()
+    return with_repeats([key for key, record in printed.items() if record.get("aspect_id")], printed)
 
 
 def _redundant_rest_drawbacks(rows: Sequence[Mapping[str, Any]]) -> bool:
