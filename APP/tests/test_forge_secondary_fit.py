@@ -153,3 +153,25 @@ def test_forged_sun_keeps_the_dark_art():
 
 def test_forged_zone_keeps_the_first_different_art():
     assert _sun_visual("DARK_BASE_SHADOW_BOLT", PRIMARY, AREA)["secondary"] == "fire"
+
+
+def test_a_ward_forged_to_answer_being_targeted_stands_before_the_roll():
+    """It guards whoever was aimed at, you or a friend, and the AC of an answer to a hit counts against the blow that set it off."""
+    from tests.foundation_fight import ALLY, FOE, ME, Fight
+    from tests.h1_support import script, use
+
+    skin = "tianxia.talent.metal.iron_skin_moment_reaction_when_hit_1_cp"
+    for trigger, aimed_at, ac in (("A foe within 30 feet targets you with an attack or a technique", ME, 18),
+                                  ("A foe within 30 feet targets you or an ally with an attack", ALLY, None)):
+        f = Fight([skin], cl=12, qi=30, allies=[skin], forged=[{
+            "technique_id": "forged:ward", "name": "Iron Ward", "base_form": {"form_id": "ward"}, "action_type": "reaction",
+            "primary_aspect_effect": {"talent_id": skin}, "augments": [{"augment_id": "reaction_activation"}], "trigger": trigger}])
+        guarded = f.e.state.actors[aimed_at]
+        for actor, steps in ((f.foe, 1), (f.ally, 2)):
+            actor.position = f.me.position.model_copy(update={"x": f.me.position.x + steps})
+        f.me.reaction_available = f.foe.action_available = True
+        f.e.state.current_actor_id = FOE
+        script(f.e, [2])
+        rolled, = [e.payload for e in use(f.e, "Unarmed Strike", aimed_at, actor_id=FOE) if e.event_type == "ATTACK_ROLLED"]
+        assert guarded.temporary_hp == 4 and not f.me.reaction_available
+        assert ac in (None, rolled["target_ac"])
