@@ -8,6 +8,7 @@ the same menu/resolver, projecting only the source-authored character fields.
 """
 import copy
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,12 +16,92 @@ from app.core import FoundryError
 from path_keys import path_name
 from rule_files import rule_json
 
+from .starting_proficiency_authority import _tool_key
+
+RULES = Path(__file__).resolve().parents[1] / "rules"
+
 
 @lru_cache(maxsize=1)
 def contracts():
-    rows = json.loads((Path(__file__).resolve().parents[1] / "rules/feature_build_choices.json").read_text())
+    rows = json.loads((RULES / "feature_build_choices.json").read_text())
     return {key: {**row, "options": rows[row["options_of"]]["options"]} if row.get("options_of")
-            else {**row, "options": _techniques(**row["options_from"])} if row.get("options_from") else row for key, row in rows.items()}
+            else {**row, "options": _techniques(**row["options_from"])} if row.get("options_from") else row for key, row in rows.items()} | _gifts()
+
+
+def _gifts():
+    """What each Aspect teaches by itself (rules/way_gifts.json), each as a choice: ``one_of`` the trainings it prints, and for
+    somebody who has ``talent_from`` of them a Mortal Realm talent, or for one who has them all something ``else``."""
+    from combat.borrowed_abilities import _realm
+    from combat.typed_numbers import AUTHORITY_PATH, authority_mechanics
+
+    talents = {}
+    for key, record in authority_mechanics().items():
+        if record.get("kind") == "talent" and "#" not in key and _realm(record) == "Mortal":
+            talents.setdefault(record["aspect_id"], []).append((key, record["name"]))
+    out = {}
+    for aspect_id, gifts in rule_json(RULES / "way_gifts.json").items():
+        for number, gift in enumerate(gifts):
+            key = f"{aspect_id}.training{number or ''}"
+            name = f"Training in the {rule_json(AUTHORITY_PATH)['aspect_names'][aspect_id]}"
+            trainings = [(re.sub(r"\W+", "_", each.lower()), each) for each in (*gift["one_of"], *gift.get("else", ()))]
+            arts = [row for row in talents[aspect_id] if row[0] not in gift.get("without", ()) and (not gift.get("first_talents") or row[0] in begins(aspect_id))] if "talent_from" in gift else []
+            out[key] = {"source_id": aspect_id, "name": name, "prompt": f"{name}: choose one", "gift": gift, "acquisition": {"aspect_id": aspect_id, "field": key},
+                        "options": [{"id": each, "name": label, "grants": {key: [each]}} for each, label in (*trainings, *sorted(arts, key=lambda row: row[1]))]}
+    return out
+
+
+def trainings(block):
+    """The names of what the Aspects have trained somebody in, out of their ``aspects_and_talents``."""
+    return [option["name"] for key, contract in contracts().items() if "gift" in contract and block.get(key)
+            for option in contract["options"] if option["id"] in block[key] and option["name"] in (*contract["gift"]["one_of"], *contract["gift"].get("else", ()))]
+
+
+def open_gifts(contract, trained, paths, talents):
+    """What an Aspect still has to teach somebody ``trained`` in all this, who knows these ``talents``. Where that is one thing, nobody is asked."""
+    from combat.factory_compiler import weapon_classes
+
+    gift, held = contract["gift"], {_tool_key(name) for name in trained}
+    if "martial" in weapon_classes(paths, trained):
+        held.add("martial weapons")
+    lacks = lambda names: [name for name in names if not held & {_tool_key(name), _tool_key(gift.get("known_by", name))}]
+    new = lacks(gift["one_of"])
+    had = len(gift["one_of"]) - len(new)
+    names = {*(gift["one_of"] if gift.get("still") else new), *(lacks(gift.get("else", ())) if not new else ())}
+    printed = len(gift["one_of"]) + len(gift.get("else", ()))
+    return [option for at, option in enumerate(contract["options"])
+            if (option["name"] in names if at < printed else had >= gift["talent_from"] and option["id"] not in talents)]
+
+
+def untaught(sheet):
+    """What the Aspects of this sheet have still to teach by themselves."""
+    block = sheet.get("aspects_and_talents") or {}
+    return [key for key, contract in contracts().items() if "gift" in contract and contract["source_id"] in (block.get("aspect_record_ids") or ()) and not block.get(key)]
+
+
+def _left(sheet, contract):
+    """The same for somebody with a sheet."""
+    from combat.table_growth import training
+
+    block, paths = sheet.get("aspects_and_talents") or {}, (sheet.get("identity") or {}).get("path_ids") or (sheet.get("path_and_subpath") or {}).get("path_record_ids") or []
+    return open_gifts(contract, training(sheet), paths, {*(block.get("learned_talent_record_ids") or ()), block.get("background_talent_record_id")})
+
+
+def _train(sheet, feature_id, option):
+    """One thing that an Aspect has taught, in its place on the sheet: a skill with its bonus, or a talent. A tool stands in the Aspect's own field."""
+    from combat.ability_checks import proficiency_rank
+    from combat.sheet_fields import canonical_skill_name, decode, skill_ability
+
+    name, block, stats = option["name"], sheet["aspects_and_talents"], sheet.get("ability_scores_and_statistics") or {}
+    if name not in trainings({feature_id: [option["id"]]}):
+        learned = block.setdefault("learned_talent_record_ids", [])
+        learned += [option["id"]] * (option["id"] not in learned)
+    elif ability := skill_ability(name):
+        rows = decode(stats.get("skills")) or []
+        if not any(canonical_skill_name(row["skill"]) == name and proficiency_rank(row) for row in rows):
+            modifier = next(row["modifier"] for row in stats["abilities"] if row["ability"] == ability)
+            stats["skills"] = [*(row for row in rows if canonical_skill_name(row["skill"]) != name),
+                               {"skill": name, "ability": ability, "sources": [contracts()[feature_id]["source_id"]], "proficiency": "proficient",
+                                "proficiency_multiplier": 1, "bonus": modifier + sheet["identity"]["proficiency_bonus"]}]
 
 
 def _techniques(realms, max_cp=None):
@@ -282,7 +363,7 @@ def unmet(option, paths, aspects):
 
 def begins(owner):
     """The talents that the page of an Aspect names for the first one: for the Aspect, or for one of the forms to pick from."""
-    return rule_json(Path(__file__).resolve().parents[1] / "rules/first_talents.json").get(owner, ())
+    return rule_json(RULES / "first_talents.json").get(owner, ())
 
 
 def first_talents(aspect_id, forms, talents):
@@ -323,6 +404,10 @@ def acquisition_menu(sheet, record_id=None, *, replay=False):
             row["exhausted_reason"] = "All options for " + row["name"] + " are already known."
             row["options"] = [o for o in row["options"]
                               if not set(o["grants"][field]).intersection(recorded[field]) and (replay or not unmet(o, paths, aspects))]
+            if "gift" in contract and not replay:
+                row["options"] = _left(sheet, contract)
+                if len(row["options"]) < 2:
+                    continue
             if row["options"] or record_id is not None:
                 result.append(row)
     return result
@@ -391,20 +476,27 @@ def normalize_acquisition_occurrences(sheet):
     return sheet
 
 
-def project_acquisitions(sheet, answers=()):
-    """Project validated acquisition history into its sole character-owned field.
+def project_acquisitions(sheet, answers=None):
+    """Project validated acquisition history into its sole character-owned field. Without ``answers`` the table has yet to
+    lay its own over this sheet.
 
     Used by the creation sheet producer and table growth replay. No combat option
     or separate feature-choice store is consulted to decide what is known.
     """
     normalize_acquisition_occurrences(sheet)
     block = sheet.setdefault("aspects_and_talents", {})
-    for answer in answers:
+    for answer in answers or ():
         feature_id = answer["feature_id"]
         rows = [r for r in acquisition_menu(sheet, replay=True) if r["feature_id"] == feature_id]
         grant = _resolve_menu(rows, {feature_id: answer["choice"]})[feature_id]
         field = contracts()[feature_id]["acquisition"]["field"]
         block.setdefault(field, []).extend(grant[field])
+        if "gift" in contracts()[feature_id]:
+            _train(sheet, feature_id, next(option for option in contracts()[feature_id]["options"] if option["id"] == answer["choice"]))
+    for feature_id in untaught(sheet) if answers is not None else ():
+        if len(left := _left(sheet, contracts()[feature_id])) == 1:  # nobody was asked
+            block[feature_id] = [left[0]["id"]]
+            _train(sheet, feature_id, left[0])
     pending = acquisition_menu(sheet)
     known = known_acquisitions(sheet)
     if pending or known or "pending_feature_choices" in block:

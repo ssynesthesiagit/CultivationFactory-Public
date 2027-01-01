@@ -4,6 +4,7 @@ from __future__ import annotations
 import random
 from typing import Any
 
+from character_creation import feature_choices
 from combat import manuals
 from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
@@ -162,7 +163,9 @@ class Dice:
         return (6.0 if option["group"] == "Open" else 1.0) * (0.2 + len(walk.menus.subpath_aspects[option["id"]] & walk.have["aspects"]))
 
     def _skills(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        return 1.3 ** walk.scores[SKILL_ABILITY[option["id"]]]
+        """What an Aspect will train the character in is left to the Aspect."""
+        chosen = {name for key, picks in walk.wanted.items() if key.startswith("pick:") for name in feature_choices.trainings({key[5:]: picks})}
+        return 1e-6 if option["id"] in chosen else 1.3 ** walk.scores[SKILL_ABILITY[option["id"]]]
 
     def _rise(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         if option["id"] in walk.menus.talents:

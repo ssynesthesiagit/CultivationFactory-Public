@@ -104,7 +104,7 @@ def _path_trained(path_id: str | None) -> set[str] | None:
     from pathlib import Path as _Path
 
     rules = json.loads((_Path(__file__).resolve().parents[1] / "combat" / "rules" / "weapon_specials.json").read_text(encoding="utf-8"))
-    return set(((rules.get("proficiency") or {}).get("classes_by_path") or {}).get(path_id) or [])
+    return set(((rules.get("proficiency") or {}).get("classes") or {}).get(path_id) or [])
 
 
 def heavy_unfit(row: Mapping[str, Any], scores: Mapping[str, Any] | None) -> bool:

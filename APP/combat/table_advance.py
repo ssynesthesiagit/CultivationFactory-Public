@@ -977,7 +977,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")):
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
         return sheet
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
@@ -1038,6 +1038,15 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     if table["insights"] or table["immortal_arts"]:
         from .table_growth import project
         project(out, table)
+    if table["talents"]:
+        # The CL each talent was added at, so the sheet's Abilities tab can badge table additions like
+        # build ones (combat/tabletop.py sheet_library). Integers only, so it survives a table save/reload.
+        out.setdefault("table_advancement", {})["talent_cls"] = {row["id"]: row.get("cl") for row in table["talents"] if row.get("id")}
+    # General source-bound acquisition seam: creation and table gains share the
+    # menu/resolver and project only the fields named by the source contract.
+    answers = [*table["feature_choices"], *(answer for kind in ("aspects", "talents")
+               for row in table[kind] for answer in row.get("feature_choices") or [])]
+    feature_choices.project_acquisitions(out, answers)
     if table["feature_picks"]:
         # Build picks made at the table for owned features that have none recorded (a character levelled before the
         # pick existed). Only owned features with a pick option are applied; the same resolver as level-up.
@@ -1048,16 +1057,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         picks = {key: value for key, value in table["feature_picks"].items() if key in owed}
         built.update(resolve_feature_choices([{"canonical_id": key, "display_name": key} for key in owed], picks,
                                              required=False, existing=built))
-    if table["talents"]:
-        # The CL each talent was added at, so the sheet's Abilities tab can badge table additions like
-        # build ones (combat/tabletop.py sheet_library). Integers only, so it survives a table save/reload.
-        out.setdefault("table_advancement", {})["talent_cls"] = {row["id"]: row.get("cl") for row in table["talents"] if row.get("id")}
-    # General source-bound acquisition seam: creation and table gains share the
-    # menu/resolver and project only the fields named by the source contract.
-    answers = [*table["feature_choices"], *(answer for kind in ("aspects", "talents")
-               for row in table[kind] for answer in row.get("feature_choices") or [])]
     open_wheels(out)
-    return feature_choices.project_acquisitions(out, answers)
+    return out
 
 
 def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: Iterable[dict[str, Any]], *, project_id: str,

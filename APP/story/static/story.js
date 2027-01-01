@@ -628,7 +628,7 @@ function reading() {
     el("span", {}, el("strong", {}, title), text));
   const books = el("fieldset"), kit = el("fieldset"), known = el("textarea", { id: "known", rows: 2, maxLength: 240 }), none = el("textarea", { id: "none", rows: 2, maxLength: 600 });
   const path = pick(Object.values(ways[0].scriptures)[0][0].paths.length > 1 ? "The path you begin with" : "Your path", [], () => paths());
-  const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", [], () => arts());
+  const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", [], () => arts()), trains = el("div"), trained = new Map();
   const left = { home: pick("Of these, yours", [], () => arts()), first: pick("Of these, yours", [], () => arts()), second: pick("Of these, yours", []) };  // what the three leave open
   /** What hangs on the path: the scriptures, and the gear. */
   function paths() {
@@ -647,6 +647,14 @@ function reading() {
     const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art, ...not].includes(key)).map(key => known[key]);
     first.fill(free(Object.keys(open().firsts)).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
     second.fill([...free(open().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts[path.chosen], first.chosen).map(one => priced(one, pool, of.way))]);
+    const drills = Object.fromEntries([...of.trains[path.chosen], ...open().trains].map(ask => [ask.id, ask])), learned = [of.art, first.chosen, second.chosen];
+    trains.replaceChildren(...Object.values(drills).map(ask => {
+      const box = trained.get(ask.id) || pick(ask.name, []);
+      trained.set(ask.id, box);
+      box.fill(ask.options.filter(one => !learned.includes(one.id)).map(one => known[one.id] ? { ...priced(known[one.id], pool), name: `${one.name}, one more art` } : { key: one.id, name: one.name }));
+      box.ask = ask.id;
+      return box;
+    }));
     const both = of.way === way().name, had = () => [left.home.chosen, left.first.chosen];
     left.home.fill(both ? [] : asked({ asks: of.asks[path.chosen] }));
     left.first.fill(asked({ asks: open().firsts[first.chosen] }));
@@ -658,9 +666,9 @@ function reading() {
   el("fieldset", {}, el("legend", {}, "These Ways come closest to who you are. Take one, or say that none of them is yours."), ways.map((one, at) => card("way", one.name, !at, `${one.name}, ${one.kind === "plain" ? "a plain skill" : "a power"}`,
     one.why && el("span", { className: "deed" }, one.why), el("span", {}, one.does), el("span", { className: "muted" }, `When it goes wrong: ${one.wrong}`)))),
   el("div", { className: "group" }, el("label", { htmlFor: "none" }, "None of them is yours? Say what you want instead, and others come. Or ask about any Way."), none, button("Say it", () => none.value.trim() ? send("you", plainly(none.value)) : none.focus())),
-  path, books, kit, home, left.home, first, left.first, second, left.second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
+  path, books, kit, home, left.home, first, left.first, second, left.second, trains, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
   form.dataset.decision = "vow";
-  form.marked = () => ({ vow: [taken("way"), path.chosen, taken("book"), taken("kit"), ...Object.entries({ home, first, second }).map(([name, art]) => [art.chosen, left[name].chosen].filter(Boolean).join("=")), plainly(known.value)].join(" | ") });
+  form.marked = () => ({ vow: [taken("way"), path.chosen, taken("book"), taken("kit"), ...Object.entries({ home, first, second }).map(([name, art]) => [[art.chosen, left[name].chosen].filter(Boolean).join("="), ...name === "second" ? [...trains.children].map(box => `${box.ask}=${box.chosen}`) : []].join(" ")), plainly(known.value)].join(" | ") });
   turn();
   return form;
 }
