@@ -172,5 +172,170 @@
    ],
    "answer": "He draws the reed blinds and leaves a jug of tea."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Pilot's Buoy",
+   "look": "A round red buoy with a hinged belly bobs on the heat above the mud.",
+   "close": "A priest has painted a face on it and given it a place among the river gods."
+  },
+  {
+   "kind": "container",
+   "name": "Passenger's Mud Trunk",
+   "look": "A square trunk of baked silt waits at the very edge of the old bank.",
+   "close": "The owner's name runs across the seam in strokes the river left before it turned."
+  },
+  {
+   "kind": "container",
+   "name": "Oar Locker",
+   "look": "A narrow cupboard lies on its side between the ribs of a stranded barge.",
+   "close": "The handle sits at the old water line where a swimmer could reach it."
+  },
+  {
+   "kind": "remains",
+   "name": "Swimmer in the Sand",
+   "look": "A skeleton cuts a fine stroke through the sand with its head turned for air.",
+   "close": "A clay ticket tied round his neck pays for the trip back."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Net Priest",
+   "look": "Dry reeds hold a priest's bones upright in robes of knotted cord.",
+   "close": "The wind plays through the holes where fish once nibbled his sleeves."
+  },
+  {
+   "kind": "records",
+   "name": "Petition of the West Bank",
+   "look": "A strip of river clay curls up at the ends like a scroll.",
+   "close": "A long line of webbed feet signs for the creatures too small to hold a brush.",
+   "reads": "We ask that the river come home before our young hatch."
+  },
+  {
+   "kind": "records",
+   "name": "Pilot's Oar",
+   "look": "Blue letters run the length of an oar hung blade up in the sun.",
+   "close": "The pilot keeps his private notes below the point where wet wood once turned black.",
+   "reads": "If the passenger casts no shadow, take the fare before you push off."
+  },
+  {
+   "kind": "plant",
+   "name": "Walking Reeds",
+   "look": "A clump of reeds inches east on a fringe of bare roots.",
+   "close": "Behind it little round holes hold the last of the morning dew."
+  },
+  {
+   "kind": "plant",
+   "name": "Silt Ink",
+   "look": "Blue nodules rise through the cracked bed wherever a name has flaked away.",
+   "close": "A single drop of sweat brings a lost stroke to the surface of each stone."
+  },
+  {
+   "kind": "person",
+   "name": "Passenger Without a Name",
+   "look": "A broad man fans a damp patch of bank with his ticket.",
+   "close": "The patch bears a fine portrait of him right down to the mole on his cheek.",
+   "says": "Mother could draw a face in mud before she could walk, but she never learned her letters.",
+   "wants": "a lesson in writing"
+  },
+  {
+   "kind": "person",
+   "name": "Girl Who Sells Ripples",
+   "look": "A girl shakes a hoop of blue silk over the side of the ferry.",
+   "close": "The hem still smells of the river a mile east.",
+   "says": "For a copper I do a breeze and for a tael I'll make the pilot sick.",
+   "wants": "a length of blue thread"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pilot's Silver Hat",
+   "look": "A silver hat skims the lip of a deep whirlpool of fine sand.",
+   "close": "The chin cord drags up tiny shells from a bed far below the temple."
+  },
+  {
+   "kind": "perilous",
+   "name": "Carved Ivory Rudder",
+   "look": "An ivory rudder juts from under the stern of a barge balanced on one loose roller.",
+   "close": "The last carver has left his chisel in the middle of a wave."
+  },
+  {
+   "kind": "spring",
+   "name": "Well of One Oar",
+   "look": "A blade of wet wood rises slowly out of a narrow well in the dry bed.",
+   "close": "A lip cut in the blade pours a mouthful into the palm of a waiting hand."
+  },
+  {
+   "kind": "altar",
+   "name": "Fare for the River",
+   "look": "A pair of open stone hands reaches west from a bank of blue tile.",
+   "close": "Offerings small enough to slip between the fingers leave wet rings on the dry ground below."
+  },
+  {
+   "kind": "machine",
+   "name": "Temple Tow Drum",
+   "look": "A sweep of polished wood sticks out from a drum wound with miles of ferry rope.",
+   "close": "Small footprints worn into the circle beside the large ones show where the pilot's family helped pull."
+  },
+  {
+   "kind": "statue",
+   "name": "Carp of the Bend",
+   "look": "A long clay carp bends east round a post with a pearl between its gills.",
+   "close": "Its tail still points back to the house where the river used to sleep."
+  },
+  {
+   "kind": "vantage",
+   "name": "High Water Pulpit",
+   "look": "A reed pulpit rises on legs marked with the heights of great floods.",
+   "close": "Through the gap for the preacher's feet you can see past the shrine roofs to the far bank."
+  },
+  {
+   "kind": "nest",
+   "name": "Mudskipper's Fort",
+   "look": "A fish with stout fins guards a ring of wet mud in the dry channel.",
+   "close": "In the ditch outside the fort a beetle crew rows a pea pod with six legs."
+  },
+  {
+   "kind": "game",
+   "name": "Sink the Ferry",
+   "look": "A chip of bark floats in a bowl beside a pile of copper fares.",
+   "close": "The smallest coins bear a thick coat of mud on the side the other player cannot see."
+  },
+  {
+   "kind": "vault",
+   "name": "Bank of Names",
+   "look": "A wall of fired tiles parts round a hollow shaped like the river before it moved.",
+   "close": "A little spur fits the stream that once ran through the priest's own kitchen.",
+   "key": "Old Course Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Double Sail Hem",
+   "look": "A heavy fold in the ferry sail drags a line through the silt.",
+   "close": "A traveller has stitched a row of little loops inside the fold for fingers pulling from below."
+  },
+  {
+   "kind": "trace",
+   "name": "Prints of a Pole",
+   "look": "Deep round holes cross the old bed against the drift of the sand.",
+   "close": "A broken tip leaves a crescent of blue paint on the far side of each hole."
+  },
+  {
+   "kind": "echo",
+   "name": "Seat of the River Sage",
+   "look": "A man's shape stays wet on a bench in the full white sun.",
+   "close": "Sit beside him and a mile of dry land runs like water through your hands."
+  },
+  {
+   "kind": "bell",
+   "name": "Hollow Ferry Post",
+   "look": "A bone mallet hangs in a notch on a tall post at the old landing.",
+   "close": "A low hole in the post carries sound along the bed to the other bank.",
+   "call": "Wood knocks on wood and a pilot calls for the last name."
+  }
+ ],
+ "stairs": [
+  "A flight of blue tiles runs down into cracked mud where oarlocks creak in the heat.",
+  "Dust pours over the steps in little falls and you hear a boat scrape bottom below.",
+  "The tow rope dips down a stair of packed clay and someone below calls your name."
+ ]
 }

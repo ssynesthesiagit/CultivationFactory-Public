@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Buyer of Blank Land",
- "aim": "buy every field that loses its deed"
+ "aim": "buy every field that loses its deed",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Surveyor’s Long Gourd",
+   "look": "A gourd trained to grow straight as a rule has a screw cap at either end.",
+   "close": "Field widths run along one side in ink and along the other in much shorter cuts."
+  },
+  {
+   "kind": "container",
+   "name": "Mill Cat’s Hamper",
+   "look": "A covered hamper on high feet has a little cat door in the wicker.",
+   "close": "Someone has nailed a tax notice across the door and the cat has filed an appeal in claw marks."
+  },
+  {
+   "kind": "container",
+   "name": "White Sheet Coffin",
+   "look": "A coffin made of stiff white sheets rests on a pair of threshing poles.",
+   "close": "The mourners give the late village a fine long name that takes both sides to write."
+  },
+  {
+   "kind": "remains",
+   "name": "Fisher of Boundaries",
+   "look": "A drowned farmer trails a line of braided mulberry bark from his fist.",
+   "close": "The hook at the end has caught the blue bend of his own stream."
+  },
+  {
+   "kind": "remains",
+   "name": "Clerk in the Press",
+   "look": "A dead clerk lies flat between felt mats with his face turned to the sun.",
+   "close": "His cheek bears the order to pulp the deeds in crisp red strokes."
+  },
+  {
+   "kind": "records",
+   "name": "Rag Picker’s Quilt",
+   "look": "Patches cut from old work shirts carry scraps of maps stitched edge to edge.",
+   "close": "The maker keeps a long tear open down the middle for the mill race.",
+   "reads": "Here is our town by the hands that work it."
+  },
+  {
+   "kind": "records",
+   "name": "Order for Fine Paper",
+   "look": "A fresh order on the wall shines white enough to hurt your eyes.",
+   "close": "Held against the light, the sheet shows a farmer’s angry reply in the grain.",
+   "reads": "The office pays by weight and deducts the full price for any trace of a name."
+  },
+  {
+   "kind": "plant",
+   "name": "Widow’s Pear Shoot",
+   "look": "A pear shoot lifts a wet map off the drying bed on its first pair of leaves.",
+   "close": "Its white roots follow the old orchard wall down to the last turn."
+  },
+  {
+   "kind": "plant",
+   "name": "Sizing Slime",
+   "look": "Clear ropes of gum stretch between sliced roots and the lip of a pot.",
+   "close": "Little islands of ink ride the ropes with all their field lines still straight."
+  },
+  {
+   "kind": "person",
+   "name": "Boy with a Sieve",
+   "look": "A boy wears a kitchen sieve on his head and picks at it with chopsticks.",
+   "close": "Bits of his village dry across his brow with the shrine just above his nose.",
+   "says": "Mind telling me if I’ve got a pigsty on my head again?",
+   "wants": "a scrap of school yard"
+  },
+  {
+   "kind": "person",
+   "name": "Bride of Blank Land",
+   "look": "A woman in red pins fresh deeds to her train with sharp survey stakes.",
+   "close": "Each deed gives her a new husband and the same rich strip of river bank.",
+   "says": "I marry at noon and sell at dusk, so make it quick.",
+   "wants": "a seal with a new name"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Rent Bar",
+   "look": "A silver bar glints on a paddle of the turning mill wheel above the wash race.",
+   "close": "The grooves divide it into months with a deep cut for the hungry season."
+  },
+  {
+   "kind": "perilous",
+   "name": "Orchard Roll",
+   "look": "A deed bound in pear silk hangs from a drying pole bent low over a boiling vat.",
+   "close": "Little girls have tied their best hair ribbons round the split in the pole."
+  },
+  {
+   "kind": "spring",
+   "name": "Mulberry Ice",
+   "look": "A block of pink ice melts into a drinking bowl under a stack of damp felt.",
+   "close": "A mill hand has pressed a berry into each spot where the next cup will thaw."
+  },
+  {
+   "kind": "altar",
+   "name": "Field God’s Furrow",
+   "look": "A strip of real earth runs the length of a table with a dish at its head.",
+   "close": "A tiny plough turns up rolled prayers in place of worms."
+  },
+  {
+   "kind": "machine",
+   "name": "Bark Stripper",
+   "look": "A toothed roller grips a strip of bark that runs through a row of wall slots.",
+   "close": "On the pale wood beneath the bark a mill hand draws which beams rise when the teeth bite."
+  },
+  {
+   "kind": "statue",
+   "name": "Mother of Sheets",
+   "look": "A pale figure of pressed pulp wrings a blue stone drop from her long hair.",
+   "close": "Under the white skin of her wrists run the names of streams that feed the mill."
+  },
+  {
+   "kind": "vantage",
+   "name": "Thin Spot",
+   "look": "A round patch in a wall of wet paper lets the colours of the far side through.",
+   "close": "A trail of small muddy knees leads right up to the spot where the paste tastes sweet."
+  },
+  {
+   "kind": "nest",
+   "name": "Deed Crabs",
+   "look": "A red crab stands guard over a mud bank roofed with scraps of tax paper.",
+   "close": "Little claws inside trim every sheet to the same neat square the clerks use."
+  },
+  {
+   "kind": "game",
+   "name": "Draw the Dike",
+   "look": "A sand tray holds two toy farms on either side of a line of silver stakes.",
+   "close": "A hidden slope under the sand lets the tax man’s flood run uphill."
+  },
+  {
+   "kind": "vault",
+   "name": "Buyer’s Cornerstone",
+   "look": "An iron door set low in a white cornerstone bears a notch shaped like a hoe.",
+   "close": "A whole farm fits under the buyer’s thumb on the tiny plan beside the notch.",
+   "key": "Black Iron Hoe"
+  },
+  {
+   "kind": "cache",
+   "name": "Pilgrim’s Rag Bundle",
+   "look": "A bundle tied with pilgrim bells lies well back from the edge of the rag pile.",
+   "close": "Wads of felt keep the bells still while the owner slips a hand through the folds."
+  },
+  {
+   "kind": "trace",
+   "name": "Trails of Lime",
+   "look": "Chalky drops cross the boards in two lines that draw together at each turn.",
+   "close": "The drops fall farther apart where a man stretches his arms to keep a wet deed whole."
+  },
+  {
+   "kind": "echo",
+   "name": "Master’s Dipping Frame",
+   "look": "A bamboo frame rocks in still water and your hands know how to lift a sheet thin as breath.",
+   "close": "Through the mesh you feel his shame at how easily a lifetime of work comes apart."
+  },
+  {
+   "kind": "bell",
+   "name": "Mill Dinner Clappers",
+   "look": "A pair of wooden clappers hangs from a cord of twisted rent bills.",
+   "close": "The handles bear the first short lines of a song about making soup from the tax man.",
+   "call": "Hard knocks bring a hungry chorus of bowls and spoons."
+  }
+ ],
+ "stairs": [
+  "Wet pages peel away from a steep plank path to the steady thump of mallets below.",
+  "A stair cut through bales of rags leads down to the sound of women reading names aloud.",
+  "Sunlit strips of deed drift down a chute where a farmer calls out each bend of his brook."
+ ]
 }

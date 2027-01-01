@@ -171,5 +171,170 @@
    ],
    "answer": "The guard hauls up the ladder behind the last boot."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Peel Peddler's Drum",
+   "look": "A round tin with a shoulder strap rolls back and forth between two fig roots.",
+   "close": "Red jaws have pinched the rim into a neat pie crust."
+  },
+  {
+   "kind": "container",
+   "name": "Brood Cart",
+   "look": "A domed wicker cart stands on six little wheels cut from the same green branch.",
+   "close": "A nurse has lined the shafts with silk where they rub her shell."
+  },
+  {
+   "kind": "container",
+   "name": "Truce Casket",
+   "look": "Black and red ants meet nose to nose on the lid of a white clay box.",
+   "close": "Someone has drawn a little knife behind each back."
+  },
+  {
+   "kind": "remains",
+   "name": "Bark Stitcher",
+   "look": "A dead man hangs in his belt from a seam sewn up the side of the fig.",
+   "close": "His last stitch goes through his coat."
+  },
+  {
+   "kind": "remains",
+   "name": "Fallen Standard Bearer",
+   "look": "A red soldier lies with all six legs curled round a stalk of mint.",
+   "close": "High above the mint that hides his scent, his little flag of peel still draws a crowd."
+  },
+  {
+   "kind": "records",
+   "name": "Price of Passage",
+   "look": "Two long sums in berry juice run down opposite sides of a split leaf.",
+   "close": "Fold the leaf back together and both sums end at the same fat thumbprint.",
+   "reads": "For the use of the west root, payable at either end in ripe fruit."
+  },
+  {
+   "kind": "records",
+   "name": "Nurse's Horn Book",
+   "look": "Pictures cut into a broad horn show how to carry an egg through a fight.",
+   "close": "The nurse in the last picture carries a soldier twice her size.",
+   "reads": "When the roof gives way, take the soft ones first."
+  },
+  {
+   "kind": "plant",
+   "name": "Shield Curl",
+   "look": "A tight fist of new leaves pushes through a pile of spent shields.",
+   "close": "The youngest blades already bear the round holes where the troops bite out arm grips."
+  },
+  {
+   "kind": "plant",
+   "name": "Sap Pearls",
+   "look": "Amber beads stand on the lips of axe cuts in the fig.",
+   "close": "A black worker keeps turning one with her tongue to make it round."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain Tongue",
+   "look": "A long pink petal feeds rain into a cup made from half a beetle.",
+   "close": "Feet of both colours wait their turn in the mud round the cup."
+  },
+  {
+   "kind": "altar",
+   "name": "Mother of Lost Legs",
+   "look": "A stump in a skirt of cast ant legs holds out a broad chip of bark.",
+   "close": "The newest gift is a crutch small enough for a man."
+  },
+  {
+   "kind": "machine",
+   "name": "Marching Comb",
+   "look": "A rake with a peel tooth and a sap tooth hangs over twin belts of sand.",
+   "close": "Boot heels have worn a deep brace hole behind the handle."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Wing Queen",
+   "look": "A queen of baked earth spreads green stone wings across the fork of a root.",
+   "close": "A thumb has smoothed away the clay that once held her down by the waist."
+  },
+  {
+   "kind": "vantage",
+   "name": "Woodpecker's Gallery",
+   "look": "A run of beak holes admits thin shafts of green light above the trails.",
+   "close": "Each hole has a little shade to keep the shine off a scout's face."
+  },
+  {
+   "kind": "nest",
+   "name": "Honey Herd",
+   "look": "A black herder stands guard over a clutch of swollen green lice on a twig.",
+   "close": "One louse wears a tiny braid of grass round its neck."
+  },
+  {
+   "kind": "person",
+   "name": "Scent Judge",
+   "look": "A man with a plug in each nostril weighs two smears of tree gum.",
+   "close": "One plug bears a red stripe and the other a black one.",
+   "says": "I judge by weight these days. My nose took a bribe last spring.",
+   "wants": "a lump of clean wax"
+  },
+  {
+   "kind": "person",
+   "name": "Grub Auntie",
+   "look": "A woman in a leaf hat rocks a white grub in the crook of each arm.",
+   "close": "She has let out her sleeves twice to fit their growing heads.",
+   "says": "Mind your teeth when you smile, dear. These two know what teeth are for.",
+   "wants": "soft fruit for weaning"
+  },
+  {
+   "kind": "game",
+   "name": "Race Round the Fig",
+   "look": "Little clay riders straddle live weevils at a starting line of white pith.",
+   "close": "The favourite has a whole fig seed tied under his belly for spite."
+  },
+  {
+   "kind": "perilous",
+   "name": "Marshal's Belt",
+   "look": "A belt of beaten gold hangs from a thorn over a mass of wrestling ants.",
+   "close": "A black head still grips the buckle by its prong."
+  },
+  {
+   "kind": "perilous",
+   "name": "Green Balsam",
+   "look": "A pot of prized green salve tilts on a split twig high above a pit of biting grubs.",
+   "close": "A long strip of bandage trails from its foot like a kite tail."
+  },
+  {
+   "kind": "vault",
+   "name": "Heartwood Gate",
+   "look": "Two slabs of living wood grow together round a socket shaped like a crooked jaw.",
+   "close": "Year by year the tree rolls its bark over the brass trim.",
+   "key": "Old Queen's Fang"
+  },
+  {
+   "kind": "cache",
+   "name": "Sand Bath Bundle",
+   "look": "A corner of oiled cloth peeps from under a scout's sand bath.",
+   "close": "A long loop lets a scout hook the bundle with one toe while he scrubs."
+  },
+  {
+   "kind": "trace",
+   "name": "Six Red Dots",
+   "look": "Little groups of red dots cross the bark in great leaps.",
+   "close": "A lame sixth foot drags a thread of berry pulp between each set."
+  },
+  {
+   "kind": "echo",
+   "name": "Still Point of Battle",
+   "look": "Waves of red and black feet part round a bare patch of warm earth.",
+   "close": "Sit here and you can taste both trails through the feet of a thousand scouts."
+  },
+  {
+   "kind": "bell",
+   "name": "Hollow War Gourd",
+   "look": "A wooden jaw swings beside a gourd as big as a sow.",
+   "close": "Old blows have knocked the painted teeth out of its grin.",
+   "call": "A great dry clack sets a thousand jaws clicking."
+  }
+ ],
+ "stairs": [
+  "A stair chewed down the pith bends under a green arch loud with feeding grubs.",
+  "Loose fig seeds patter down a steep run of steps between the two colours of earth.",
+  "Below the bark lip, a file of nurses taps its way down a spiral root."
+ ]
 }

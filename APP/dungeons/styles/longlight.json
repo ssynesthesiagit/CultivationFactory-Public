@@ -172,5 +172,170 @@
    ],
    "answer": "Thick curtains close around a cool bunk."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Keeper's Sea Chest",
+   "look": "A ship's chest rocks in time with waves that break far below.",
+   "close": "Salt has eaten the brass off the side that faces the reef."
+  },
+  {
+   "kind": "container",
+   "name": "Wick Drum",
+   "look": "A drum of tarred hide hangs from the oil lift by a wick thick as rope.",
+   "close": "The lid has a little roof to shed the drips from the next landing."
+  },
+  {
+   "kind": "container",
+   "name": "Surveyor's Folding Case",
+   "look": "A case of jointed bamboo folds back on itself round the stair post.",
+   "close": "Its maker has added seven joints in wood still green enough to bend."
+  },
+  {
+   "kind": "remains",
+   "name": "Keeper Between Floors",
+   "look": "A pair of legs in oilskins dangles from a ceiling barely a hand thick.",
+   "close": "In the polished tiles below you see the rest of him still climbing."
+  },
+  {
+   "kind": "remains",
+   "name": "Drowned Lookout",
+   "look": "A drowned sailor lies tangled in the rigging of a ship painted on the wall.",
+   "close": "The paint runs wet where his fingers have tried to part the waves."
+  },
+  {
+   "kind": "records",
+   "name": "Watchman's Quilt",
+   "look": "Rows of short and long stitches march across a quilt hung up to air.",
+   "close": "Each row ends in a little ship with its keel up or down.",
+   "reads": "I sew what I see from my bunk when they think me sound asleep."
+  },
+  {
+   "kind": "records",
+   "name": "Survey in Whitewash",
+   "look": "A scale drawing of the tower shows through wet lime beside the stair.",
+   "close": "The brush strokes grow wild where the surveyor tries to fit the last landing under the roof.",
+   "reads": "I take my height from the sea at low water and swear to it before the harbour court."
+  },
+  {
+   "kind": "plant",
+   "name": "Lamp Lace",
+   "look": "Fine lace grows round the mouths of the oil jars and trails sparks in the wind.",
+   "close": "Tiny moths press their wings flat to the lace to fill out the pattern."
+  },
+  {
+   "kind": "plant",
+   "name": "Cliff Pepper",
+   "look": "A pepper bush pokes through a slit too narrow for the gull that tends it.",
+   "close": "The ripest berries turn red only when the false light passes."
+  },
+  {
+   "kind": "person",
+   "name": "Keeper Off Duty",
+   "look": "A man with a blanket round his head holds a rooster firmly under one arm.",
+   "close": "A tiny black hood slips down over the bird's eyes at each turn of the lamp.",
+   "says": "He's called dawn twenty times tonight and I owe the cook an egg for each.",
+   "wants": "a dark place to sleep"
+  },
+  {
+   "kind": "person",
+   "name": "Wrecker's Daughter",
+   "look": "A girl splices a white strip into a long red signal flag.",
+   "close": "The white silk bears a farewell poem in the hand of a sailor.",
+   "says": "My father says a pay ship draws too much water to come this close on its own.",
+   "wants": "a needle fit for sailcloth"
+  },
+  {
+   "kind": "perilous",
+   "name": "Captain's Gold Chain",
+   "look": "A gold chain glints on a spar that punches through the window with each swell.",
+   "close": "A bit of the captain's blue collar still flaps from the clasp."
+  },
+  {
+   "kind": "perilous",
+   "name": "True Lamp's Prism",
+   "look": "A clear prism rides the rim of a spinning lens above the open weight well.",
+   "close": "Light passing through it picks out a strip of calm sea between the rocks."
+  },
+  {
+   "kind": "spring",
+   "name": "Fog Catcher",
+   "look": "A net of silver hair combs the sea fog into a trickle of water.",
+   "close": "The net hangs from the long teeth of a comb marked for the night watch."
+  },
+  {
+   "kind": "altar",
+   "name": "Harbour of Small Boats",
+   "look": "An oil basin holds paper boats just big enough to take a gift.",
+   "close": "The boats all turn their bows away from the brightest flame."
+  },
+  {
+   "kind": "machine",
+   "name": "Shutter Organ",
+   "look": "A row of wooden keys rises and falls as the great shutters turn.",
+   "close": "One key stays down under a lump of pitch cut from a wreck."
+  },
+  {
+   "kind": "statue",
+   "name": "Lady of Safe Return",
+   "look": "A stone woman holds a white gem high above a fleet of little boats.",
+   "close": "Someone has turned her head inland and filled the gap at her neck with putty."
+  },
+  {
+   "kind": "vantage",
+   "name": "Seventh Window",
+   "look": "Through a round window you see the back of a keeper at his post.",
+   "close": "He raises a hand when you do and a dozen landings open up between you."
+  },
+  {
+   "kind": "nest",
+   "name": "Gull's Double Nest",
+   "look": "A gull sits on a heap of wick ends with its twin just below the mirror line.",
+   "close": "The lower bird gets up from time to time to look under the upper one."
+  },
+  {
+   "kind": "game",
+   "name": "Landfall Dice",
+   "look": "Six faces of a bone die show six windows above a ring of little brass ships.",
+   "close": "The cup bears a promise of double pay for landing at a window the tower lacks."
+  },
+  {
+   "kind": "vault",
+   "name": "Lamp Tax Strongroom",
+   "look": "A round door in the weight well bears a socket shaped like a split beam.",
+   "close": "Soot in one fork spells out the name of a ship still due in port.",
+   "key": "Fork of Light"
+  },
+  {
+   "kind": "cache",
+   "name": "Smuggler's Stair Number",
+   "look": "A thick tile with a bright new number stands proud of the stair wall.",
+   "close": "A strip of sailcloth pulls out of the gap just far enough to take a parcel."
+  },
+  {
+   "kind": "trace",
+   "name": "Backward Oil Trail",
+   "look": "Oily heel marks run up the wall and turn onto the underside of the stair.",
+   "close": "The heels point toward the oil lift even where the toes point down."
+  },
+  {
+   "kind": "echo",
+   "name": "Blind Man's Rest",
+   "look": "A smooth hollow in the rail holds a patch of dark no lamp can cross.",
+   "close": "Close your eyes there and the coast lies under your fingers from cape to cape."
+  },
+  {
+   "kind": "bell",
+   "name": "Fog Horn's Little Brother",
+   "look": "A short horn of green brass points into the hollow centre of the tower.",
+   "close": "A row of felt plugs hangs beside it on a string marked for ears.",
+   "call": "A calf bawls once and its great dam answers from below."
+  }
+ ],
+ "stairs": [
+  "With each tick of the chain the moon drops another step down the mirror stair.",
+  "You hear surf below the spiral and see the same gull fall past every gap.",
+  "A white beam sweeps down the stair and the horn sounds much too close."
+ ]
 }

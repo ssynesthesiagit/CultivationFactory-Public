@@ -172,5 +172,170 @@
    "sign": "A heavy chain has worn a groove across the tiles.",
    "aim": "bring the judges to trial in their own court"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Clerk's Lunch Stack",
+   "look": "A stack of lacquer bowls stands among the case rolls under an official seal.",
+   "close": "A little dab of mustard serves where the court requires red wax."
+  },
+  {
+   "kind": "container",
+   "name": "Petition Drum",
+   "look": "A drum with a narrow slot in its skin sits by the prisoners' rail.",
+   "close": "The rim has tooth marks where men in chains must lift the lid."
+  },
+  {
+   "kind": "container",
+   "name": "Judge's Sleeve Chest",
+   "look": "A sandalwood chest wears a pair of long black sleeves in place of handles.",
+   "close": "One cuff shines with the silver dust of bribes slipped up it."
+  },
+  {
+   "kind": "remains",
+   "name": "Standing Witness",
+   "look": "A dry corpse in a witness gown stands on a low stool.",
+   "close": "A nail through the hem keeps the witness from leaving before the verdict."
+  },
+  {
+   "kind": "remains",
+   "name": "Juror Under the Bench",
+   "look": "A skeleton in a juror's cap lies curled up under the bench.",
+   "close": "A bit of cushion fills each ear against the endless reading of the charge."
+  },
+  {
+   "kind": "records",
+   "name": "Bone Deposition",
+   "look": "Fine letters run down the ribs of a man laid out in court order.",
+   "close": "A scrape on the last rib takes out the word freely.",
+   "reads": "I speak of my own will and in full sight of those who put me here."
+  },
+  {
+   "kind": "records",
+   "name": "Rejected Appeal",
+   "look": "A sheet of thin silk clings to the underside of the chief judge's chair.",
+   "close": "The ink bites so deep that the words stand up on the seat.",
+   "reads": "If it please the court to rise for just a moment, I submit this fact."
+  },
+  {
+   "kind": "plant",
+   "name": "Ink Caps",
+   "look": "Black mushrooms rise like a crowd of little hats from a bed of damp petitions.",
+   "close": "One cap sheds a perfect drop of ink into a waiting brush pot."
+  },
+  {
+   "kind": "plant",
+   "name": "Seal Wax Hive",
+   "look": "Tiny white bees work a red comb under the seal press.",
+   "close": "Each cell bears the last stroke of the judge's name."
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Fresh Ink",
+   "look": "A girl in mourning grinds ink with both hands on a great round stone.",
+   "close": "She sets a small place for herself at the table of the dead.",
+   "says": "If I sleep and they wake, who will give them ink?",
+   "wants": "a stick of lampblack"
+  },
+  {
+   "kind": "person",
+   "name": "Witness for Hire",
+   "look": "A smiling man changes his hat each time he crosses the rail.",
+   "close": "His left sleeve lists the names he answers to on the prison side.",
+   "says": "Which end of the quarrel do you want me to remember?",
+   "wants": "a little silver in advance"
+  },
+  {
+   "kind": "perilous",
+   "name": "Bailiff's Gold Whistle",
+   "look": "A gold whistle dangles from a chain that whips across the aisle whenever a chair rocks.",
+   "close": "A deep bite almost pinches the mouthpiece shut."
+  },
+  {
+   "kind": "perilous",
+   "name": "Pardon Scroll",
+   "look": "A silk pardon drifts in the hot air above a pit of burning pleas.",
+   "close": "The red tail of the last stroke curls brown in the heat."
+  },
+  {
+   "kind": "spring",
+   "name": "Oath Basin",
+   "look": "Cold water wells up between the lips of a bronze mouth.",
+   "close": "A groove slopes back towards the basin to catch what liars spit out."
+  },
+  {
+   "kind": "altar",
+   "name": "Bench of Lesser Pleas",
+   "look": "A low bench holds a row of open palms in fired clay.",
+   "close": "The poorest hand has a little hole through which a gift can reach the prisoner below."
+  },
+  {
+   "kind": "machine",
+   "name": "Sentence Press",
+   "look": "A long beam lifts a stone seal the size of a coffin lid.",
+   "close": "A groove in the bed fits a neck just as well as a roll of silk."
+  },
+  {
+   "kind": "statue",
+   "name": "Judge of Two Minds",
+   "look": "Two ivory heads on one robe share a single amethyst eye.",
+   "close": "The necks show years of wear from turning to face each other."
+  },
+  {
+   "kind": "vantage",
+   "name": "Witness Screen",
+   "look": "A black screen admits a strip of violet light at the height of a kneeling face.",
+   "close": "The weave lets a witness see the court while the court sees only black silk."
+  },
+  {
+   "kind": "nest",
+   "name": "Archive Mouse School",
+   "look": "A grey mouse leads a file of young along the edge of a case roll.",
+   "close": "Each pupil gnaws a tidy square round one word of the verdict."
+  },
+  {
+   "kind": "game",
+   "name": "Blind Verdict",
+   "look": "Black and white stones sit in a judge's cap beside a tray of stakes.",
+   "close": "The black stones carry little bumps a blind judge could count."
+  },
+  {
+   "kind": "vault",
+   "name": "Hall of Final Copies",
+   "look": "A bronze door bears a deep square cut crossed by half a name.",
+   "close": "The other half prints backwards on the palm of anyone who knocks.",
+   "key": "Broken Name Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Raised Kneeling Tile",
+   "look": "One tile rises a little above its neighbours in the long row before the bench.",
+   "close": "A prisoner's bent spoon serves as a lever under the lip."
+  },
+  {
+   "kind": "trace",
+   "name": "Trailing Red Thread",
+   "look": "A red thread unwinds from a pair of case rolls across the floor.",
+   "close": "A rat with red thread round its middle lies stiff at the first bend."
+  },
+  {
+   "kind": "echo",
+   "name": "Place of Silence",
+   "look": "A patch of still air holds the smoke straight above an unclaimed chair.",
+   "close": "You feel the weight of a word that can send a whole family to the grave."
+  },
+  {
+   "kind": "bell",
+   "name": "Roll Call Block",
+   "look": "A block of dark wood waits at the end of a judge's long reach.",
+   "close": "Each blow drives a little more of the block into the desk.",
+   "call": "One sharp crack and the dead answer to their names."
+  }
+ ],
+ "stairs": [
+  "A pale flight of steps leads under the bench where a clerk reads out the charges against the judges.",
+  "A black cord runs down the stair and a chain below takes up the slack.",
+  "Ash blows up a narrow stair to the sound of a thousand pages turning at once."
  ]
 }

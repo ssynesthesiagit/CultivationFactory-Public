@@ -169,5 +169,170 @@
    ],
    "answer": "A few strokes close the cove against the current."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Rain Scholar's Satchel",
+   "look": "A flat black satchel swells into a round one wherever the rain hits it.",
+   "close": "A little roof is drawn over the buckle in a more careful hand."
+  },
+  {
+   "kind": "container",
+   "name": "Pot of Evening",
+   "look": "The lid of a blue pot cuts the setting sun neatly in half.",
+   "close": "A long red smear shows where someone tried to push the halves together."
+  },
+  {
+   "kind": "container",
+   "name": "Ferry Toll Box",
+   "look": "A red cash box sits astride the line between the painted bank and bare paper.",
+   "close": "On the paper side its brass feet turn into the words for brass feet."
+  },
+  {
+   "kind": "remains",
+   "name": "Blotted Boatman",
+   "look": "A dead boatman lies spread across the reeds in a great black splash.",
+   "close": "His straw cape still holds the fine white gaps between each thread of rain."
+  },
+  {
+   "kind": "remains",
+   "name": "Visitor at the Edge",
+   "look": "Real bones poke from a tear in the white margin.",
+   "close": "A brush loaded with flesh pink lies a finger short of the skull."
+  },
+  {
+   "kind": "records",
+   "name": "Far Bank Praise",
+   "look": "A poem descends a cliff in strokes broad enough to walk on.",
+   "close": "A muddy heel has turned a verse in praise of the governor into a recipe for pork.",
+   "reads": "Ten thousand boats may pass this way and each will bring my mother home."
+  },
+  {
+   "kind": "records",
+   "name": "Fisherman's Corrections",
+   "look": "A charcoal hand adds small notes to the grand names of the river bends.",
+   "close": "Under the Jade Palace one blunt stroke puts back the privy.",
+   "reads": "I fish these waters every day and beg leave to set the master straight."
+  },
+  {
+   "kind": "plant",
+   "name": "Ink Lotus",
+   "look": "Black lotus buds open into pools of clean white paper.",
+   "close": "At the heart of each lies a speck the painter missed."
+  },
+  {
+   "kind": "plant",
+   "name": "Red Seal Weed",
+   "look": "Square red leaves grow along the edge of a half drowned seal.",
+   "close": "Each stem steals a little red from the owner's name."
+  },
+  {
+   "kind": "spring",
+   "name": "Brush Rest Falls",
+   "look": "A clear stream spills between the peaks of a porcelain brush rest.",
+   "close": "A blue ring on the lowest peak marks the flood that washed the sky clean."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine to Blank Space",
+   "look": "A little gate of black brush strokes frames the only bare patch on a crowded bank.",
+   "close": "The white has spread in the shape of the pears once set before it."
+  },
+  {
+   "kind": "machine",
+   "name": "Margin Windlass",
+   "look": "A crank of yellow wood turns a roller that takes up whole fields of paper.",
+   "close": "The nearest farmer has roped his ox to the frame."
+  },
+  {
+   "kind": "statue",
+   "name": "General in Profile",
+   "look": "A paper general holds a real emerald between two flat fingers.",
+   "close": "From the side his whole army fits behind his ear."
+  },
+  {
+   "kind": "vantage",
+   "name": "Hole in the Moon",
+   "look": "A ragged hole in a white moon looks through to another turn of the scroll.",
+   "close": "A child's blue lashes ring the edge where the moon serves as an eye."
+  },
+  {
+   "kind": "nest",
+   "name": "Swallow's Signature",
+   "look": "A pair of swallows nests in the loop at the end of a great man's name.",
+   "close": "Their little beaks have picked his finest flourish to shreds."
+  },
+  {
+   "kind": "person",
+   "name": "Lady Without Sleeves",
+   "look": "A lady holds her arms out while two wet clouds drift past her bare shoulders.",
+   "close": "The clouds still bear the plum blossom print of her gown.",
+   "says": "Be quick with that brush, dear. My left cuff is over the hills already.",
+   "wants": "a strip of blue sky"
+  },
+  {
+   "kind": "person",
+   "name": "River Copyist",
+   "look": "A man on a stool paints the same carp again and again into the stream.",
+   "close": "Every carp has his own long nose and sour mouth.",
+   "says": "My brother asked for a river full of fools. I only know the one face.",
+   "wants": "a fresh face to draw"
+  },
+  {
+   "kind": "game",
+   "name": "Cricket Strokes",
+   "look": "Two ink dots sprout legs and square off in a ring of copper coins.",
+   "close": "A wet brush waits to give the smaller cricket a longer reach."
+  },
+  {
+   "kind": "perilous",
+   "name": "Orchard Peach",
+   "look": "A single peach of solid gold weighs down a branch above a rip widening in the page.",
+   "close": "A ladder drawn in haste goes down the tear rung by rung."
+  },
+  {
+   "kind": "perilous",
+   "name": "Swordsman's Fan",
+   "look": "A fan edged in fine steel spins in a whirl of wet black rapids.",
+   "close": "Its painted swordsman clings to a rib with both hands."
+  },
+  {
+   "kind": "vault",
+   "name": "Mountain Seal House",
+   "look": "A red square door sits flush with a dry stroke of mountain.",
+   "close": "A wedge cut from the seal leaves the stone lion short a paw.",
+   "key": "Lion's Vermilion Paw"
+  },
+  {
+   "kind": "cache",
+   "name": "Folded Picnic",
+   "look": "A fold in the riverbank bulges under a tiny painting of people at lunch.",
+   "close": "Only their chopsticks reach across the crease into the real world."
+  },
+  {
+   "kind": "trace",
+   "name": "Walking Rain",
+   "look": "A pair of dry foot shapes moves through a field of slanting rain strokes.",
+   "close": "Tiny toe marks in the wash give away the walker under the missing ink."
+  },
+  {
+   "kind": "echo",
+   "name": "Painter's Elbow",
+   "look": "The paper dips in a broad hollow at the foot of the sky.",
+   "close": "Rest here and the river takes its first bend from the turn of your wrist."
+  },
+  {
+   "kind": "bell",
+   "name": "Ferry Gong",
+   "look": "A circle of thick bronze paint hangs from a stroke of willow.",
+   "close": "The centre wears thin where a dry oar end has beaten it back to paper.",
+   "call": "A deep gong rolls the length of the river."
+  }
+ ],
+ "stairs": [
+  "A line of ink steps runs down the page to the slap of oars.",
+  "Beyond a curled corner, paper rustles under the feet of porters on a long descent.",
+  "A blue stair winds into a painted gorge where a waterfall roars louder than its size allows."
+ ]
 }

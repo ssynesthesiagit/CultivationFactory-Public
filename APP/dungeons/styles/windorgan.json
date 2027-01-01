@@ -171,5 +171,170 @@
    ],
    "answer": "The shepherd pegs the tent door shut against the gusts."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Shearer's Saddlebag",
+   "look": "A bulging saddlebag bucks on a pipe that gives the call for a gallop.",
+   "close": "A few white hairs cling to the buckle where the shearer tries his edge."
+  },
+  {
+   "kind": "container",
+   "name": "Butter Crock",
+   "look": "A tall crock of blue clay turns slowly in the fork of a wind vane.",
+   "close": "A curl of butter on the lid shivers at the first note of the milking call."
+  },
+  {
+   "kind": "container",
+   "name": "Merchant's Counting Ram",
+   "look": "A hollow brass ram with a latch in its belly nods at each passing sheep.",
+   "close": "A small wheel behind its ear counts the fat ones twice."
+  },
+  {
+   "kind": "remains",
+   "name": "Piper in the Grass",
+   "look": "A dead piper lies face down where the tall grass bends away from the dry valley.",
+   "close": "Green paint on his cuffs matches the handprints round the throat of the summer pipe."
+  },
+  {
+   "kind": "remains",
+   "name": "Wolf Nurse",
+   "look": "A skeleton in a coat of grey pelts curls round a little horn cut with tooth marks.",
+   "close": "A row of milk teeth hangs from the neck cord in order of size."
+  },
+  {
+   "kind": "records",
+   "name": "Pasture Blanket",
+   "look": "A felt blanket spread across the ridge shows streams in blue wool and pipes in white.",
+   "close": "Someone has pulled the river thread out of its bed and stitched a fence with it.",
+   "reads": "Here is the summer road my mother sings to the ewes."
+  },
+  {
+   "kind": "records",
+   "name": "Reed Knife's Confession",
+   "look": "A split cane unfurls in the wind to show a letter cut into the soft pith.",
+   "close": "The writer stops twice to hone the blade on the back of the cane.",
+   "reads": "I take the merchant’s silver for a small change to the call."
+  },
+  {
+   "kind": "plant",
+   "name": "Whistling Oats",
+   "look": "Wild oats pipe through little holes bored by weevils along the stems.",
+   "close": "A shepherd knots the stalks that give the sweetest call to a lost lamb."
+  },
+  {
+   "kind": "plant",
+   "name": "Wind Combed Wool",
+   "look": "Soft gold fleece grows in tufts on the thorns beside a great air scoop.",
+   "close": "Each gust spins another inch of thread onto a spindle left in the grass."
+  },
+  {
+   "kind": "person",
+   "name": "Shepherd of Wolves",
+   "look": "A lean girl in a sheepskin whistles through a gap in her teeth at a ring of yellow eyes.",
+   "close": "She has a scrap of wool tied to each wrist for the pups to chase.",
+   "says": "My flock comes when I call and so does everybody else’s.",
+   "wants": "a whistle only wolves hear"
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Winter",
+   "look": "An old rider sits on a frost white pipe with both boots in its mouth.",
+   "close": "A line of snow runs down his stirrup leather and melts in the summer grass.",
+   "says": "I can hold winter back till supper if someone brings it here.",
+   "wants": "a hot meat pie"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Ewe Bell",
+   "look": "A silver bell shines on the far side of a narrow cut packed with charging rams.",
+   "close": "Its leather collar bears the brand of the flock that should be at the river."
+  },
+  {
+   "kind": "perilous",
+   "name": "Fine Wool Cloak",
+   "look": "A fine cloak strains across the mouth of a wind scoop that sucks stones off the ridge.",
+   "close": "The clasp bites deep into a bent copper lip with every gust."
+  },
+  {
+   "kind": "spring",
+   "name": "Travelling Dew",
+   "look": "Dew runs along the backs of the cool pipes and meets in a polished horn.",
+   "close": "A lamb can reach the low end while a rider drinks from the high one."
+  },
+  {
+   "kind": "altar",
+   "name": "Dish of First Grass",
+   "look": "A turf altar holds a stone dish facing the last green patch in the valley.",
+   "close": "The ends of a gift of grass stick out between the teeth of a carved ewe."
+  },
+  {
+   "kind": "machine",
+   "name": "Season Wheel",
+   "look": "A great wheel of horn turns the pipe mouths on a bed of greased sheep bones.",
+   "close": "A strip of merchant’s cloth jams the spoke marked Summer against the stop."
+  },
+  {
+   "kind": "statue",
+   "name": "Copper Sheepdog",
+   "look": "A copper dog with a bright amber eye stands between two roads with one paw raised.",
+   "close": "The paw wears a groove from generations of shepherds shaking it goodbye."
+  },
+  {
+   "kind": "vantage",
+   "name": "Vane Basket",
+   "look": "A lookout basket swings round the tallest pipe on the long arm of a vane.",
+   "close": "Through a gap in the weave even the far pen fits between your thumbs."
+  },
+  {
+   "kind": "nest",
+   "name": "Marmot Bellows",
+   "look": "A round brown head pops out of a torn leather bellows each time the wind drops.",
+   "close": "Little paws have packed the folds with sweet grass from the river."
+  },
+  {
+   "kind": "game",
+   "name": "Knucklebone Fold",
+   "look": "Sheep bones rattle in a little pen of reeds with a coin at each gate.",
+   "close": "The black bone has a lead plug that keeps it close to the wolf gate."
+  },
+  {
+   "kind": "vault",
+   "name": "Summer Toll Gate",
+   "look": "An iron gate shuts off a little stone room built across the mouth of a dead pipe.",
+   "close": "A pair of grooves in the iron curls in tighter than any living ram’s horns.",
+   "key": "Twisted Twin Horns"
+  },
+  {
+   "kind": "cache",
+   "name": "Dog's Cairn",
+   "look": "A bundle in a bladder skin pokes out of a low cairn marked with a paw.",
+   "close": "A human hand has put the stones back in a hurry over fresh claw marks."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Burrs",
+   "look": "Prickly burrs bounce along the pass against the wind in a ragged line.",
+   "close": "A thread of almost invisible wool pulls tight between them when the flock turns."
+  },
+  {
+   "kind": "echo",
+   "name": "Breath Stone",
+   "look": "A stone under the pipes swells and sinks with the breath of a sleeping giant.",
+   "close": "Deep in your ribs the first piper tries to call the rain back to the valley."
+  },
+  {
+   "kind": "bell",
+   "name": "Mother Call",
+   "look": "A small reed with a tuft of wool at its tip trembles inside a vast horn.",
+   "close": "A shepherd has bound the reed with the red ribbon of his best ewe.",
+   "call": "A single bleat swells until the whole pass answers."
+  }
+ ],
+ "stairs": [
+  "A green stair drops between the bass pipes and the grass hums against your shins.",
+  "Down the slope a trail of hoofprints sinks into sand where a thirsty flock cries out.",
+  "A ladder leans into the throat of a great horn and warm wind booms up the rungs."
+ ]
 }

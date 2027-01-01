@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Buyer Behind Silk",
- "aim": "own the only way out"
+ "aim": "own the only way out",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Widow's Dowry Chest",
+   "look": "A red chest stands on its end so the painted bride can bid with her raised sleeve.",
+   "close": "Someone has painted a black sash over the groom's red wedding coat."
+  },
+  {
+   "kind": "container",
+   "name": "Sample Snuff Tin",
+   "look": "A scrap of red silk flutters under the lid of a tin on the sample block.",
+   "close": "Fine print round the rim sets a separate price for the silk."
+  },
+  {
+   "kind": "container",
+   "name": "Porters' Pay Cabinet",
+   "look": "The drawers of a tall pay cabinet bear portraits of men carrying doors.",
+   "close": "One man has grown a long white beard over the course of twelve drawers."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Under Mahogany",
+   "look": "A pair of silk shoes sticks out from under a door still in its frame.",
+   "close": "The dead man's toes poke through the silk where he tried to push the sill away."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Bidder",
+   "look": "A dry hand grows out of a hill of candle wax, one finger held high.",
+   "close": "The bidder's other hand cups a little hollow round the flame that killed him."
+  },
+  {
+   "kind": "records",
+   "name": "Clerk's Cuff",
+   "look": "A long white cuff trails from the clerk's stool, black with neat rows of bids.",
+   "close": "The writing turns upside down where a second clerk took over at the elbow.",
+   "reads": "For the eye of whoever buys my coat, the house cheats here."
+  },
+  {
+   "kind": "records",
+   "name": "Terms of Removal",
+   "look": "A sheet of costly gold paper curls round the foot of a door rack.",
+   "close": "Someone has spent a whole stick of ink striking out the word guests.",
+   "reads": "With the frame go the hinges, with the hinges the door, and with the door all those within."
+  },
+  {
+   "kind": "plant",
+   "name": "Wax Pears",
+   "look": "Fat yellow pears hang from a vine that feeds on spent candles.",
+   "close": "A bit of wick grows through the heart of each fallen pear."
+  },
+  {
+   "kind": "plant",
+   "name": "Paddle Moss",
+   "look": "Blue moss spells out a bid on a stack of old wooden paddles.",
+   "close": "The bottom paddle bears the same sum in a dead man's hand."
+  },
+  {
+   "kind": "person",
+   "name": "Lady with Bound Hands",
+   "look": "A lady in plum silk holds out wrists bound with her own sash.",
+   "close": "The knot has a long loop she can reach with her teeth.",
+   "says": "My sons tie me up for these sales and still I come home with horses.",
+   "wants": "a good sharp hairpin"
+  },
+  {
+   "kind": "person",
+   "name": "Boy Under the Rail",
+   "look": "A boy crawls along the rail sizing up the buyers' feet with a strip of bamboo.",
+   "close": "His strip bears little cuts for the widths of all the doors.",
+   "says": "How broad is your friend there if he breathes all the way out?",
+   "wants": "a pair of soft shoes"
+  },
+  {
+   "kind": "perilous",
+   "name": "Prize Fan",
+   "look": "A gold fan spins at the far end of a beam that tilts with each new bid.",
+   "close": "The weights at this end bear the names of families ruined here."
+  },
+  {
+   "kind": "perilous",
+   "name": "Lot Above the Flame",
+   "look": "A string of fine jade rings hangs in the hot draft above a vat of burning wax.",
+   "close": "Black hooks on the rings fit the ends of the caller's long nails."
+  },
+  {
+   "kind": "spring",
+   "name": "Throat Tea",
+   "look": "Steam rises from a pot with a spout long enough to reach the caller's perch.",
+   "close": "A row of tooth marks climbs the spout as the stool below wears down."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine to the Undersold",
+   "look": "A low shelf holds little paper doors with gaps for gifts beneath them.",
+   "close": "Behind each gap a painted family waits in its best clothes."
+  },
+  {
+   "kind": "machine",
+   "name": "Lot Hoist",
+   "look": "A door swings by its top hinge from a pulley with a tasseled pull.",
+   "close": "The porter who painted the weight limit counts a grown man as half a door."
+  },
+  {
+   "kind": "statue",
+   "name": "God of Fair Prices",
+   "look": "A bronze judge weighs a ruby against his own tongue.",
+   "close": "His thumb rests lightly on the rim of the ruby pan."
+  },
+  {
+   "kind": "vantage",
+   "name": "Knot in the Panelling",
+   "look": "A green eye in a wood knot blinks out when the next lot goes up.",
+   "close": "A hole slopes down through a whole row of private boxes."
+  },
+  {
+   "kind": "nest",
+   "name": "Purse Rat's Bower",
+   "look": "A long rat sews the mouths of stolen purses together with its teeth.",
+   "close": "Each purse still trails a fine cord cut to the same length as a man's sleeve."
+  },
+  {
+   "kind": "game",
+   "name": "Wick Race",
+   "look": "Two candles lie on their sides with a lane of copper coins between them.",
+   "close": "Tiny paper riders on the wicks lean forward to catch the first spark."
+  },
+  {
+   "kind": "vault",
+   "name": "House Share",
+   "look": "A square iron door under the block bears the print of a merchant's shoe.",
+   "close": "A little nail still sticks out where the merchant once put his foot down too hard.",
+   "key": "Merchant's Iron Sole"
+  },
+  {
+   "kind": "cache",
+   "name": "False Armrest",
+   "look": "A padded arm comes loose from the cheapest seat in the house.",
+   "close": "A thief has stitched a silk pocket where only a left hand can reach."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Pink Wax",
+   "look": "Drops of pink wax run in a straight line until they meet a wall.",
+   "close": "There the drops turn into smears the width of a door dragged on its side."
+  },
+  {
+   "kind": "echo",
+   "name": "Master's Bidding Mat",
+   "look": "On a reed mat a man's shadow sits quite still while its hand goes up and up.",
+   "close": "Sit where his knees wore through and you feel how badly he wants to get home."
+  },
+  {
+   "kind": "bell",
+   "name": "Buyer's Clapper",
+   "look": "Two slabs of sandalwood hang together on the cord for calling porters.",
+   "close": "A porter has carved the words my aching back where the two slabs meet.",
+   "call": "A sharp crack and a dozen men shout, 'Which door?'"
+  }
+ ],
+ "stairs": [
+  "A carpet rolls down the steps ahead of you to the sound of a fresh round of bids.",
+  "Behind a door marked Sold, bare feet patter down a stair slick with wax.",
+  "The stair winds round a candle thick as a tree and someone below keeps blowing."
+ ]
 }

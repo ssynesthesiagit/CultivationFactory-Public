@@ -172,5 +172,170 @@
    ],
    "answer": "The sorter swings a cot out over the cool earth."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Seed Sorter's Cabinet",
+   "look": "A cabinet of narrow drawers stands on clay feet in saucers of water.",
+   "close": "A single ant floats a leaf across the last inch to the peas."
+  },
+  {
+   "kind": "container",
+   "name": "Iron Bound Gourd",
+   "look": "A huge gourd grows right through the handle of its own iron lid.",
+   "close": "The gardener trains the stem into a loop just big enough for a carrying pole."
+  },
+  {
+   "kind": "container",
+   "name": "Piston Grease Tin",
+   "look": "A copper tin bucks on the end of a long pump beam.",
+   "close": "A clever thumb has pressed a dimple in each side for greasy hands."
+  },
+  {
+   "kind": "remains",
+   "name": "Wheel Climber",
+   "look": "A dead man in a climbing belt turns slowly past on a wooden sail.",
+   "close": "He still has a split pin between his teeth."
+  },
+  {
+   "kind": "remains",
+   "name": "Weeder in the Cane",
+   "look": "A clump of cane holds a woman's bones upright against the pump.",
+   "close": "The roots run through the eye of the hoe she still grips."
+  },
+  {
+   "kind": "records",
+   "name": "Water Court Tiles",
+   "look": "Rows of clay tiles record the pleas of each terrace in the dry months.",
+   "close": "A fresh tile for the sick ward goes up over the melons.",
+   "reads": "By agreement of all who draw from the one deep well, let this be known."
+  },
+  {
+   "kind": "records",
+   "name": "Grafting Book",
+   "look": "Pressed leaves stick out of a book bound in soft pump leather.",
+   "close": "A dead twig on the last page puts out a single green bud.",
+   "reads": "For my pupil when the wind fails and the master has to go below."
+  },
+  {
+   "kind": "plant",
+   "name": "Fever Fans",
+   "look": "Blue leaves unfold one rib at a time under a pinhole leak.",
+   "close": "The sick leave little twists of blue thread round the stems they mean to pick."
+  },
+  {
+   "kind": "plant",
+   "name": "Brass Pump Pears",
+   "look": "Hard little pears ring against one another in time with the wheel.",
+   "close": "The fruit takes its golden skin from the filings under the forge spout."
+  },
+  {
+   "kind": "person",
+   "name": "Melon Nurse",
+   "look": "A man in a straw cape rocks a striped melon against his shoulder.",
+   "close": "A cloth sling leaves both hands free to swat flies.",
+   "says": "Hear that little slosh inside her? The whole family gets a drink tonight.",
+   "wants": "a length of soft net"
+  },
+  {
+   "kind": "person",
+   "name": "Woman at the Tap",
+   "look": "A thin woman holds a cup under a tap with both hands.",
+   "close": "She marks the rise of the water against the lines on her wedding finger.",
+   "says": "They eat our wedding figs for twenty years and now they want the water back.",
+   "wants": "water for one tree"
+  },
+  {
+   "kind": "perilous",
+   "name": "Engineer's Tool Roll",
+   "look": "A roll of fine steel tools bounces between the teeth of two turning gears.",
+   "close": "A twist of blue twine holds the torn strap together for one more turn."
+  },
+  {
+   "kind": "perilous",
+   "name": "White Fig Cutting",
+   "look": "A fresh graft sprouts above a thicket of thorns that drip yellow sap.",
+   "close": "A gardener paints a blue cross on the bark for the fever ward."
+  },
+  {
+   "kind": "spring",
+   "name": "Leaf Cups",
+   "look": "Water spills down a stair of broad leaves into a green curl at the bottom.",
+   "close": "Someone props up the last leaf with a forked twig just at a child's height."
+  },
+  {
+   "kind": "altar",
+   "name": "Bed for the Rain",
+   "look": "A little plot of bare soil stands higher than all the watered beds.",
+   "close": "A clay farmer on his knees holds out a tiny spade for the first gift."
+  },
+  {
+   "kind": "machine",
+   "name": "Terrace Tongue",
+   "look": "A copper chute on a swivel feeds one of a fan of thirsty pipes.",
+   "close": "A length of wire pulls hard towards the private orchard."
+  },
+  {
+   "kind": "statue",
+   "name": "Emerald Locust",
+   "look": "A carved locust the size of a goat grips a bright emerald grain.",
+   "close": "Farmers file the jaws down a little farther each year."
+  },
+  {
+   "kind": "vantage",
+   "name": "Wind Wheel Seat",
+   "look": "A wicker seat hangs level inside the rim of the wind wheel.",
+   "close": "Every rise parts the vine leaves on a fresh stretch of garden."
+  },
+  {
+   "kind": "nest",
+   "name": "Pipe Swallows",
+   "look": "Mud cups cling to the elbow of a pipe where it shivers against a wall.",
+   "close": "The chicks open their mouths in time with the squeak of the pump."
+  },
+  {
+   "kind": "game",
+   "name": "How Many Seeds",
+   "look": "A knife stands upright in a fat melon surrounded by scraps of paper and small bets.",
+   "close": "The man who writes the highest guess leaves a listening horn by the rind."
+  },
+  {
+   "kind": "vault",
+   "name": "Deep Seed Bank",
+   "look": "A cool brick arch shelters a bronze door with the hollow of a split bean.",
+   "close": "The two halves bear the thumb marks of rival masters.",
+   "key": "Twin Bean Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Mended Watering Can",
+   "look": "A patch on a battered can sits well above the highest water mark.",
+   "close": "The wire holding it on ties off in a seed merchant's parcel knot."
+  },
+  {
+   "kind": "trace",
+   "name": "Thirsty Furrow",
+   "look": "A thin green line snakes across the dry path away from the beds.",
+   "close": "Heel marks tamp the earth over a stolen trickle."
+  },
+  {
+   "kind": "echo",
+   "name": "Master's Treadmill",
+   "look": "Bare footprints go round a wooden drum that turns against the wind.",
+   "close": "Your legs burn with the work of keeping a valley green through a windless summer."
+  },
+  {
+   "kind": "bell",
+   "name": "Brass Rain Tree",
+   "look": "A spray of brass leaves hangs under a bucket high on the chain.",
+   "close": "Little dents show where the sharpest drops strike at the turn of the wheel.",
+   "call": "A sudden downpour drums on a roof of metal."
+  }
+ ],
+ "stairs": [
+  "The steps follow a plunging chain of buckets into a well loud with frogs.",
+  "Red clay crumbles down a shaft where the pump rod groans on its upward stroke.",
+  "A green tunnel slopes under the roots and somewhere below a thirsty pipe gulps air."
+ ]
 }

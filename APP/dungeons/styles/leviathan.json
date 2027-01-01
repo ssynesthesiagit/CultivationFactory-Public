@@ -174,5 +174,170 @@
    ],
    "answer": "The raft rides high above the slick."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Swallowed Post Box",
+   "look": "A brass box with a fish for a handle sticks out of the stomach wall.",
+   "close": "The coastal post still promises delivery before dark in letters the acid barely spares."
+  },
+  {
+   "kind": "container",
+   "name": "Skin Drum",
+   "look": "A vat sewn from fresh hide bulges against hoops of black cane.",
+   "close": "A jagged scar on the hide does duty for half the seam."
+  },
+  {
+   "kind": "container",
+   "name": "Lamp Tender's Caddy",
+   "look": "A long tin caddy travels up and down a rib on a greasy string.",
+   "close": "Sooty fingers draw a nose on the lid and pinch it shut."
+  },
+  {
+   "kind": "remains",
+   "name": "Cutter in the Fold",
+   "look": "A white apron shows between tight folds of red flesh.",
+   "close": "The dead man's blade falls a finger short of the cord that binds him to his work."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Iron Rider",
+   "look": "A skull in a bronze helm rides the blunt end of a harpoon deep in a scar.",
+   "close": "White bone cups the rider's knees where the wound heals round him."
+  },
+  {
+   "kind": "records",
+   "name": "Lot Map",
+   "look": "A map cut straight into the fat stretches with each roll of the bay.",
+   "close": "A new red boundary gives the chief all the best cuts.",
+   "reads": "To the crews who come aboard on the night tide, take heed."
+  },
+  {
+   "kind": "records",
+   "name": "Sewn Prayer",
+   "look": "Black sinew spells a prayer across a great wound near the heart.",
+   "close": "At the end the stitches turn into a fine surgeon's hand.",
+   "reads": "Forgive me, great brother, for the work of my knife and for what I tell these men."
+  },
+  {
+   "kind": "plant",
+   "name": "Grey Sea Apples",
+   "look": "Waxy lumps of ambergris cling to a twist of gut.",
+   "close": "Sharp squid beaks jut through the sweet grey rind."
+  },
+  {
+   "kind": "plant",
+   "name": "Lampwick Weed",
+   "look": "Long cords of pale weed trail from the roof into a pool of oil.",
+   "close": "The very tips are black where a spark runs up and dies."
+  },
+  {
+   "kind": "person",
+   "name": "Boy in the Bucket",
+   "look": "A boy peers over the rim of a bucket dangling halfway down a bloody shaft.",
+   "close": "His toes stick through holes in the bottom to steer him clear of bone.",
+   "says": "Give the rope a twitch now and then or they'll think I'm oil.",
+   "wants": "a clean rag"
+  },
+  {
+   "kind": "person",
+   "name": "Scar Midwife",
+   "look": "An old cutter eases a pair of tongs into a puckered scar.",
+   "close": "She swaddles each lump of iron she draws out in its own little cloth.",
+   "says": "This poor thing carries more iron than the fleet that hunts her.",
+   "wants": "a dab of salve"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl on the Snag",
+   "look": "A white pearl winks from a barbed spearhead across a slick sheet of sloping fat.",
+   "close": "A rough groove runs downhill where the last man's hook slips."
+  },
+  {
+   "kind": "perilous",
+   "name": "Saint's Burning Crown",
+   "look": "A circlet of gold floats in a tub of oil ringed by small blue flames.",
+   "close": "Wick holes round the band give the wearer a halo at sea."
+  },
+  {
+   "kind": "spring",
+   "name": "Whale's Tear",
+   "look": "A clear drop gathers in the corner of an eye the size of a boat.",
+   "close": "A bamboo gutter leads from the lower lid to a sick man's pallet."
+  },
+  {
+   "kind": "altar",
+   "name": "Wick Raft",
+   "look": "A raft of little clay lamps bumps against the wall of the heart.",
+   "close": "Each lamp takes the shape of a calf swimming tight against its mother."
+  },
+  {
+   "kind": "machine",
+   "name": "Gut Windlass",
+   "look": "A length of pink gut winds round a drum of pale wood.",
+   "close": "A cleaver hangs within easy reach of the man who turns the drum."
+  },
+  {
+   "kind": "statue",
+   "name": "Patron of Butchers",
+   "look": "A figure of pressed tallow holds up a ruby axe.",
+   "close": "The heat of the body gives the patron a long and mournful face."
+  },
+  {
+   "kind": "vantage",
+   "name": "Blowhole Shelf",
+   "look": "A ridge of gristle curls up towards a circle of sky.",
+   "close": "From the lip you can see down the cuts the crews make from above."
+  },
+  {
+   "kind": "nest",
+   "name": "Tooth Crab Court",
+   "look": "A crab in a hollow tooth drags its tall house over a bed of shells.",
+   "close": "A row of lesser crabs sports thimbles from the same sewing kit."
+  },
+  {
+   "kind": "game",
+   "name": "First to Roll",
+   "look": "Two pots for wagers hang over a plumb line marked Belly and Back.",
+   "close": "The fellow who paints Belly adds a little man running for his life."
+  },
+  {
+   "kind": "vault",
+   "name": "Chief's Pay Barge",
+   "look": "A low iron barge wedged between ribs bears a hatch scored like a fish spine.",
+   "close": "A smear of red wax preserves the fine cuts of the missing teeth.",
+   "key": "Baleen Comb"
+  },
+  {
+   "kind": "cache",
+   "name": "Loose Patch of Hide",
+   "look": "A square of dark skin sits a shade too high on a pale stretch of flank.",
+   "close": "A raft man's quick stitch lets the whole patch lift from one corner."
+  },
+  {
+   "kind": "trace",
+   "name": "Climbing Oil Prints",
+   "look": "Oily prints climb the wall and carry on across the roof.",
+   "close": "A heel full of square nails stamps the chief cutter's mark in oil."
+  },
+  {
+   "kind": "echo",
+   "name": "Deep Sounding",
+   "look": "The bone underfoot gives a long groan that makes your eyes water.",
+   "close": "For a breath you know the weight of a mile of sea on your back."
+  },
+  {
+   "kind": "bell",
+   "name": "Throat Bladder",
+   "look": "A red bag tied to a slit in the windpipe swells on each wave.",
+   "close": "A little bone peg holds the last great breath behind a reed.",
+   "call": "A calf calls for its mother through miles of water."
+  }
+ ],
+ "stairs": [
+  "A throat net sags into the red dark where a boat scrapes bone.",
+  "A flight of axe cuts leads down through fat that squeaks under the heel.",
+  "Oil drips past the foot of a ladder and lands far below with a soft plop."
+ ]
 }

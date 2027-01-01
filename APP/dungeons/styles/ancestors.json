@@ -171,5 +171,170 @@
   }
  ],
  "lord": "Elder of the Main Line",
- "aim": "keep the estate in the eldest son's hands"
+ "aim": "keep the estate in the eldest son's hands",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Red Comb Case",
+   "look": "A long red case wears a plait of black hair for a handle.",
+   "close": "A scrap of wedding silk binds the cut end in the knot mothers use for school."
+  },
+  {
+   "kind": "container",
+   "name": "Rice Chest on Runners",
+   "look": "A rice chest sits on sled runners beside a rut in the mats.",
+   "close": "At each end of the rut a different branch of the family has nailed down a stop."
+  },
+  {
+   "kind": "container",
+   "name": "Twins’ Egg Jar",
+   "look": "Two fat chicks chase each other round a blue jar with a straw cap.",
+   "close": "The brush that adds a long crane neck to one chick gives the other one stilts."
+  },
+  {
+   "kind": "remains",
+   "name": "Kneeling Steward",
+   "look": "A dead steward still holds the ends of a measuring cord against his knees.",
+   "close": "The knots give each son a field and each daughter the width of a grave."
+  },
+  {
+   "kind": "remains",
+   "name": "Grandmother Under Silk",
+   "look": "A white braid trails from the shroud of a woman laid out on a supper bench.",
+   "close": "Her sons bind her jaw with the sash she once used to tie them together on market days."
+  },
+  {
+   "kind": "records",
+   "name": "Kitchen Wall",
+   "look": "Whole years of supper orders march up the plaster in charcoal.",
+   "close": "Beside one winter the cook draws a little bowl and dares anyone to rub it out.",
+   "reads": "I buy for every mouth that calls me Uncle, and I keep my own count."
+  },
+  {
+   "kind": "records",
+   "name": "Witness Fan",
+   "look": "Thumb seals bloom like red plums across the folds of a court fan.",
+   "close": "One print has the forked scar of the man who signs for both sides.",
+   "reads": "We of the west wing set down what we see through the slats."
+  },
+  {
+   "kind": "plant",
+   "name": "Supper Peas",
+   "look": "Pea vines climb a row of chopsticks stuck upright in cold rice.",
+   "close": "The tendrils tie pairs together across the gaps between place mats."
+  },
+  {
+   "kind": "plant",
+   "name": "Incense Pearls",
+   "look": "Amber beads of sap swell on the cut ends of the cedar name shelf.",
+   "close": "Each bead holds the backward shape of a letter cut from the wood."
+  },
+  {
+   "kind": "person",
+   "name": "Uncle With Tongs",
+   "look": "A lank uncle fishes scraps of burnt paper out of a brazier with cake tongs.",
+   "close": "He pieces the scraps together on his bald knee with spit.",
+   "says": "Your eyes look young enough to tell a bit of girl from a bit of goose.",
+   "wants": "a dab of good paste"
+  },
+  {
+   "kind": "person",
+   "name": "Borrowed Sister",
+   "look": "A girl in court sleeves stands on two bricks to reach the family seal.",
+   "close": "The hire price still hangs from her belt beside a list of kin to kiss.",
+   "says": "For a tael I weep at graves too, but I draw the line at open ones.",
+   "wants": "her fare home"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl Hair Fork",
+   "look": "A pearl fork pins a mourning veil to the far end of a split roof beam.",
+   "close": "A sister’s black thread runs through both pearls so they can never roll apart."
+  },
+  {
+   "kind": "perilous",
+   "name": "Deed in the Coals",
+   "look": "A gold deed plate rests on a bed of coals under a sagging iron pot.",
+   "close": "Bright curls of gold cling to the fresh cuts that grant the whole orchard to the eldest boy."
+  },
+  {
+   "kind": "spring",
+   "name": "Birthday Steam Pot",
+   "look": "Sweet steam pours from a kettle in the shape of a peach.",
+   "close": "Two spouts let a pair of children drink nose to nose."
+  },
+  {
+   "kind": "altar",
+   "name": "Little Right Hand",
+   "look": "A small bronze hand reaches palm up from the right arm of a high chair.",
+   "close": "A dark ring on the wrist marks where a naming cord once cut deep."
+  },
+  {
+   "kind": "machine",
+   "name": "Serving Drum",
+   "look": "A crank sticks out of a round wall panel painted with the back of a cook.",
+   "close": "Grease marks show where small feet brace to turn a whole feast through the wall."
+  },
+  {
+   "kind": "statue",
+   "name": "First Mother",
+   "look": "A wooden matron with a jade eye opens her coat to a flock of birds.",
+   "close": "One bird has a real wishbone for legs and stands a head above its brothers."
+  },
+  {
+   "kind": "vantage",
+   "name": "Kite in the Partition",
+   "look": "A silk kite patches a hole in the wall just above a child’s pillow.",
+   "close": "The tail winds round a peg within reach of a child too sick to sit up."
+  },
+  {
+   "kind": "nest",
+   "name": "Crane’s Wig Basket",
+   "look": "A grey crane settles its long shins into a wicker tray of false hair.",
+   "close": "It lines the rim with the stiff white brows of the oldest masks."
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Uncle",
+   "look": "Painted noses lie beside a row of noseless clay heads and a stake bowl.",
+   "close": "A wart slips from nose to nose on a tiny pin."
+  },
+  {
+   "kind": "vault",
+   "name": "Orchard Strongbox",
+   "look": "A squat iron box bears a plum branch with one flower cut clean through the lid.",
+   "close": "A garden boy has scratched the yield of each tree into the iron beneath its bloom.",
+   "key": "Fifth Plum Blossom"
+  },
+  {
+   "kind": "cache",
+   "name": "Guest’s Spare Knee",
+   "look": "One kneeling pad bulges under a square of cloth from a travelling coat.",
+   "close": "A loop of pack cord lets a departing guest pull the patch free in passing."
+  },
+  {
+   "kind": "trace",
+   "name": "Black Heel Prints",
+   "look": "A trail of black heels and clean toes crosses the white borders of the mats.",
+   "close": "The first print starts in the ink stone under the family tree."
+  },
+  {
+   "kind": "echo",
+   "name": "Sword Aunt’s Apron",
+   "look": "An apron hangs spread on the wall and your hands recall the weight of two blades.",
+   "close": "Between the cuts in the hem you feel her delight at hearing a girl ask to learn."
+  },
+  {
+   "kind": "bell",
+   "name": "Supper Fish",
+   "look": "A hollow wooden fish hangs by its tail with a ladle between its lips.",
+   "close": "The cook has wrapped the grip in cloth against the sting of calling such a large house.",
+   "call": "Chairs scrape back all down the hall."
+  }
+ ],
+ "stairs": [
+  "White socks step down the dark stair ahead of you, and a woman counts the feet in pairs.",
+  "A rail of joined table legs runs downhill to the clack of supper trays.",
+  "Through a square in the mats you see candle smoke rise and hear a child recite her kin."
+ ]
 }

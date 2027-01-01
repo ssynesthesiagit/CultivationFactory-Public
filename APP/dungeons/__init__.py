@@ -44,7 +44,7 @@ DIFFICULTIES = {
 }
 
 
-def generate(style, seed, level, size=10, difficulty="standard", plot="", layout="", lord="", denizens="", place="", *, challenges=events.RECIPES):
+def generate(style, seed, level, size=10, difficulty="standard", plot="", layout="", lord="", denizens="", place="", *, challenges=events.OBSTACLES):
     rng = Random(f"{style}/{seed}")
     t = STYLES[style].copy()
     # Draw every part even when pinned, so pinning the result replays the same floor.
@@ -91,7 +91,7 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
         pair = rng.sample(ordinary, 2)
         secret["requires"] = [r["id"] for r in pair]
         for r in pair:
-            r.update(reveals=secret["id"], clue="A torn half of a passage plan.")
+            r.update(reveals=secret["id"], clue="A torn half of a passage plan. The other half cannot be far.")
     events.place(rng, t, level, rooms, challenges)
     for room in rooms:
         if room["challenge"] and (role := events.fight_role(room["challenge"])):

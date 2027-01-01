@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Seller of Pardons",
- "aim": "leave with the gate money"
+ "aim": "leave with the gate money",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Visiting Day Hen",
+   "look": "A wicker hen with a lid under each wing sits in a square of sunlight.",
+   "close": "The bird's feet fit the bars so a visitor can slide it up to a high cell."
+  },
+  {
+   "kind": "container",
+   "name": "Turnkey's Hat Box",
+   "look": "A black hat box hangs from a chain just out of a tall man's reach.",
+   "close": "The rim bears a row of small cuts from the hooks of hopeful men."
+  },
+  {
+   "kind": "container",
+   "name": "Six Family Pot",
+   "look": "Six colours of cord bind the lid of a great soup pot.",
+   "close": "Each knot sits on top of the next in the order the families arrive."
+  },
+  {
+   "kind": "remains",
+   "name": "Freed Man",
+   "look": "A skeleton in clean travelling clothes sits with its back against the gatepost.",
+   "close": "A slip on the collar charges rent for each day he waits for his name."
+  },
+  {
+   "kind": "remains",
+   "name": "Silent Witness",
+   "look": "A dead clerk lies under a screen with a red brush tucked behind one ear.",
+   "close": "The last stroke of his name runs from the brick to the sole of a guard's boot."
+  },
+  {
+   "kind": "records",
+   "name": "Wall of Receipts",
+   "look": "Squares of paper pasted to a wall show the same date under six different sums.",
+   "close": "Pin holes line up where the seller copies the seal through the whole stack.",
+   "reads": "For the sum paid in full this morning, I grant the bearer one release at dusk upon these terms."
+  },
+  {
+   "kind": "records",
+   "name": "Chain Maker's Epitaph",
+   "look": "Lines of tiny script run round an iron collar nailed over a grave brick.",
+   "close": "The last line curls inside the collar where only a man bent double can read it.",
+   "reads": "I make each chain to fit its man, and I take this small revenge upon the yard."
+  },
+  {
+   "kind": "plant",
+   "name": "Cell Dates",
+   "look": "A date tree no taller than a bowl bears a heavy crop of wrinkled fruit.",
+   "close": "Its roots wind through the remains of a straw mat rolled tight for a pot."
+  },
+  {
+   "kind": "plant",
+   "name": "Iron Lace",
+   "look": "Fine orange lace spreads from a rusted shackle into the cracks in the brick.",
+   "close": "A prisoner has scraped enough off the edges to paint a sunset on his wall."
+  },
+  {
+   "kind": "person",
+   "name": "Professional Brother",
+   "look": "A fellow in mourning white practises weeping into a square of cloth.",
+   "close": "Six strips of paper on his sleeve remind him who calls him elder brother.",
+   "says": "Tell me which family sent you so I can get the tears right.",
+   "wants": "an onion"
+  },
+  {
+   "kind": "person",
+   "name": "Gate Shadow Keeper",
+   "look": "An old prisoner crouches over a thread stretched across a bar of sun.",
+   "close": "A day's worth of short lines crowds the last inch before the thread.",
+   "says": "When it touches, I have just time to say goodbye through the hatch.",
+   "wants": "a message carried outside"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pardon Broker's Purse",
+   "look": "A silk purse hangs from a spike above a wall slick with the waste of the chain bath.",
+   "close": "The cords carry little lead seals from pawnshops all over the capital."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Ankle Ring",
+   "look": "A silver ring glints at the bottom of a pit where the guards drop hot rivets.",
+   "close": "One end flares out to spare the bone of a lame man's ankle."
+  },
+  {
+   "kind": "spring",
+   "name": "Visitor's Tea Pipe",
+   "look": "A length of bamboo carries warm jasmine tea through a hole in the visiting screen.",
+   "close": "The visitor has carved a little pair of lips on the end that reaches her husband."
+  },
+  {
+   "kind": "altar",
+   "name": "Threshold of Mercy",
+   "look": "A strip of doorstep stands alone on bricks with nail holes for offerings.",
+   "close": "A thousand fingers have traced the grain of the wood out towards the street."
+  },
+  {
+   "kind": "machine",
+   "name": "Head Count Rail",
+   "look": "One by one the iron heads on a rack nod above a heavy foot bar.",
+   "close": "A smith has slipped a second chin under the head that wears the chief guard's cap."
+  },
+  {
+   "kind": "statue",
+   "name": "Stone Substitute",
+   "look": "A kneeling stone man wears a real neck board with an opal set in the name slot.",
+   "close": "The back is carved with thanks from men whose beatings he takes."
+  },
+  {
+   "kind": "vantage",
+   "name": "Charge Board Knothole",
+   "look": "A curl of daylight shines through the middle of the word Theft.",
+   "close": "On the far side a painted pupil turns the hole into the eye of the law."
+  },
+  {
+   "kind": "nest",
+   "name": "Yard Kite",
+   "look": "High on a rack of leg irons a red kite spreads its wings over a twist of straw.",
+   "close": "A half plucked pigeon still wears the green thread of a family messenger."
+  },
+  {
+   "kind": "game",
+   "name": "Sundown Sweep",
+   "look": "Bits of broken tile bear the faces of the six men due out at dusk.",
+   "close": "A seventh tile under the cup shows the seller running off with the stakes."
+  },
+  {
+   "kind": "vault",
+   "name": "Confiscation Well",
+   "look": "An iron cap across a brick well bears a groove in the shape of a tongue.",
+   "close": "The groove begins between the grinning teeth of the prison seal.",
+   "key": "Tongue of Justice"
+  },
+  {
+   "kind": "cache",
+   "name": "Loose Sentence Brick",
+   "look": "One brick in a list of crimes stands a finger out from its fellows.",
+   "close": "The mason sets a loop of new twine in the mortar just below the word Escape."
+  },
+  {
+   "kind": "trace",
+   "name": "Dragging Brush",
+   "look": "A line of red ink skips across the bricks in little hops the length of a chain.",
+   "close": "A few black bristles cling to a link caught between the bricks."
+  },
+  {
+   "kind": "echo",
+   "name": "Patience Mat",
+   "look": "A rush mat casts the shadow of a seated monk against the light.",
+   "close": "As your knees meet the worn spots a lifetime in irons passes between two breaths."
+  },
+  {
+   "kind": "bell",
+   "name": "Release Rattle",
+   "look": "A bundle of old cuffs hangs on a cord beside the gate rope.",
+   "close": "Every cuff has a name filed off save one that reads Tomorrow.",
+   "call": "The irons clash and six families shout six names at once."
+  }
+ ],
+ "stairs": [
+  "A strip of sunset falls down the steps and a voice below begs it to stay.",
+  "A guard counts backwards under the stair while keys scrape along the underside of each tread.",
+  "The steps follow a chain down into brickwork where a smith is closing links."
+ ]
 }

@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Master of Edges",
- "aim": "keep the stones turning for the army"
+ "aim": "keep the stones turning for the army",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Split Bamboo Sword Tube",
+   "look": "A bamboo tube long enough for a spear rides on little flour cart wheels.",
+   "close": "The porter's end has a shoulder pad cut from a general's banner."
+  },
+  {
+   "kind": "container",
+   "name": "Cricket Oil Pot",
+   "look": "An earthen cricket clings upside down to the stopper of a squat oil pot.",
+   "close": "Boys bet on which clay leg will snap next when the big wheel jumps."
+  },
+  {
+   "kind": "container",
+   "name": "Widow's Toll Box",
+   "look": "A black box bears a rice measure on one face and crossed swords on the other.",
+   "close": "The slot on the sword side takes a whole tael at once."
+  },
+  {
+   "kind": "remains",
+   "name": "Sack Stitcher",
+   "look": "A dead woman sits against the boards with a sail needle clenched between her teeth.",
+   "close": "Her last row of stitches runs through her apron and into the sack."
+  },
+  {
+   "kind": "remains",
+   "name": "Wheel Challenger",
+   "look": "A young man's bones lie in a neat arc round the iron foot of a shaft.",
+   "close": "The sole of each boot bristles with nails set point out for grip."
+  },
+  {
+   "kind": "records",
+   "name": "Revised Flour Rates",
+   "look": "A sheet of white mulberry paper hangs over the old prices by a single sword tang.",
+   "close": "Held against the sparks, the thin paper shows a second column meant for the captain.",
+   "reads": "For each cart sworn to carry millet only, the driver shall know the following."
+  },
+  {
+   "kind": "records",
+   "name": "Grinder's Palm Book",
+   "look": "A fan of wooden slips opens out in the shape of a left hand.",
+   "close": "The last two fingers are short, even in the drawings of his youth.",
+   "reads": "My son, you can hear a bad stone through your elbow, and there is more to learn."
+  },
+  {
+   "kind": "plant",
+   "name": "Wheel Beard",
+   "look": "Black threads grow from a damp beam and lean towards each blade that goes by.",
+   "close": "Little twists of the stuff bind the cracks in the miller's iron comb."
+  },
+  {
+   "kind": "plant",
+   "name": "Flour Pearls",
+   "look": "Round white mushrooms push through a seam of old dough in the floor.",
+   "close": "A kitchen lad has pressed a dumpling stamp into the fattest cap."
+  },
+  {
+   "kind": "person",
+   "name": "Scabbard Peddler",
+   "look": "A thin man holds a row of wooden mouths up to the passing steel.",
+   "close": "His sleeves bear the names of towns in the order the river reaches them.",
+   "says": "Downstream they pay me to put these on before the swords get there.",
+   "wants": "a length of dry wood"
+  },
+  {
+   "kind": "person",
+   "name": "Brake Girl",
+   "look": "A girl in a wet headcloth stands on tiptoe to read the river gauge.",
+   "close": "She has drawn her own red line well below the army's mark.",
+   "says": "At my line the grain still goes through and the swords stick fast.",
+   "wants": "a heavy shoe"
+  },
+  {
+   "kind": "perilous",
+   "name": "Kingfisher Pin",
+   "look": "A bright feather pin bobs on the far end of a belt that dips under a grinding wheel.",
+   "close": "The bent silver beak still grips a strand of grey hair."
+  },
+  {
+   "kind": "perilous",
+   "name": "Prize Cutting Silk",
+   "look": "A bolt of red silk hangs beyond a row of blades that kick back with each stroke.",
+   "close": "The winning cut splits a gold thread down its length without nicking the red beneath."
+  },
+  {
+   "kind": "spring",
+   "name": "Stone Cooler's Gourd",
+   "look": "A split gourd catches a thin jet of water from the heart of a spinning stone.",
+   "close": "The rim has a notch for a man who drinks through a wire face guard."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Lost Fingers",
+   "look": "Little clay fingers stand upright in a bed of millet before a blunt knife.",
+   "close": "One wears a tiny copper ring with a wedding date inside."
+  },
+  {
+   "kind": "machine",
+   "name": "Mule Head Clutch",
+   "look": "A wooden mule bites a strap that runs through a slit in the planks.",
+   "close": "Years of flour paste gum up the hinge where its jaw meets its ear."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Apron Saint",
+   "look": "A stone cook in a jade apron holds a sword by the edge and offers you the hilt.",
+   "close": "Under his thumb the blade still has the square back of a kitchen cleaver."
+  },
+  {
+   "kind": "vantage",
+   "name": "Sieve Loft",
+   "look": "A flour sieve big enough to sleep in hangs just below a gap in the rafters.",
+   "close": "Knee dents in the mesh face the gap across a spill of melon shells."
+  },
+  {
+   "kind": "nest",
+   "name": "Quench Toad",
+   "look": "With each shower of sparks a broad toad blinks inside a curl of blue steel.",
+   "close": "The miller has set a little slate roof over its eggs to keep off hot filings."
+  },
+  {
+   "kind": "game",
+   "name": "Edge Lottery",
+   "look": "A wheel of painted sword guards turns past a goose quill fixed to the bench.",
+   "close": "The quill bends just enough to skip the fat purse painted in red."
+  },
+  {
+   "kind": "vault",
+   "name": "Imperial Grit Safe",
+   "look": "A block of black iron has a hollow shaped like a butterfly with one wing folded.",
+   "close": "The same butterfly marks the stones too fine for village knives.",
+   "key": "Folded Butterfly"
+  },
+  {
+   "kind": "cache",
+   "name": "False Flour Blister",
+   "look": "A hump in the white crust on the wall has a stitched edge.",
+   "close": "A scout's short arrow serves as a pin through both ends of the seam."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Half Soles",
+   "look": "Flour prints end at the ball of each foot and start again a stride away.",
+   "close": "A fresh slice of straw sandal lies beside the first print."
+  },
+  {
+   "kind": "echo",
+   "name": "Master's Honing Hollow",
+   "look": "Each passing blade draws the same high note from a shallow dip in the bench.",
+   "close": "Rest your palm in the dip and an old man's wrist guides yours through a turn."
+  },
+  {
+   "kind": "bell",
+   "name": "Dinner Cleaver",
+   "look": "A great cleaver hangs by its ring beside a dented brass rice pot.",
+   "close": "The handle bears deep bites where a mill hand with both arms full can grip it.",
+   "call": "Brass clangs above the grind and a hundred bowls scrape wood."
+  }
+ ],
+ "stairs": [
+  "A stair dips under the axle where a blade taps the handrail on every turn.",
+  "Wet steps lead down beside a chute that spits out curls of sackcloth with a hiss.",
+  "Below the last patch of flour a man beats steel flat in the dark."
+ ]
 }

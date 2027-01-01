@@ -171,5 +171,170 @@
    "sign": "Iron balls roll overhead at every quiet line.",
    "aim": "drown out the last confession"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "General's Beard Box",
+   "look": "A long box of black lacquer sports a fine pair of whiskers at the join.",
+   "close": "The ends curl from years of winding round a dresser's little finger."
+  },
+  {
+   "kind": "container",
+   "name": "Paper Palace",
+   "look": "A whole palace of painted paper folds down to the size of a supper tray.",
+   "close": "The grand doors open on hinges cut from the tickets for opening night."
+  },
+  {
+   "kind": "container",
+   "name": "Thunder Master's Hat",
+   "look": "An iron hat with a lid for a brim hangs above the quiet seats.",
+   "close": "A helpful hand paints the word Duck where the front row can read it."
+  },
+  {
+   "kind": "remains",
+   "name": "Dead Man in Silk",
+   "look": "A splendid corpse in a silk robe lies on a chalk cross.",
+   "close": "Layers of fresh rouge build up on the cheekbones of a bare skull."
+  },
+  {
+   "kind": "remains",
+   "name": "Forgotten Prompter",
+   "look": "A skeleton crouches under a sloping desk with one finger raised.",
+   "close": "Its jaw rests in a velvet sling to spare the teeth the long speeches."
+  },
+  {
+   "kind": "records",
+   "name": "Villain's Sleeve",
+   "look": "Fine black lines wind down the white lining of a trailing sleeve.",
+   "close": "The part where he begs forgiveness runs right off the cuff onto his glove.",
+   "reads": "My lord, before the thunder takes my voice again, hear the whole truth."
+  },
+  {
+   "kind": "records",
+   "name": "Notice to the Company",
+   "look": "A red notice hangs crooked over a heap of torn endings.",
+   "close": "An actor's knife pins a scrap of a happier ending over the director's name.",
+   "reads": "By order of the director, the following must never reach the ears of the house."
+  },
+  {
+   "kind": "plant",
+   "name": "Footlight Roses",
+   "look": "Wax roses flower in the heat of the pink lamps.",
+   "close": "A row of petal prints crosses the boards where the leading lady dies each night."
+  },
+  {
+   "kind": "plant",
+   "name": "Velvet Moths",
+   "look": "Gold cocoons glitter in a bare patch of black curtain.",
+   "close": "Each moth spins the pattern of the robe it eats."
+  },
+  {
+   "kind": "person",
+   "name": "Back of the Horse",
+   "look": "A pair of padded hind legs backs into view and asks for directions.",
+   "close": "A hole at the base of the tail gives the rider inside a poor view of the play.",
+   "says": "Where's my front half? I'm due to trample the general any breath now.",
+   "wants": "a handful of stage grass"
+  },
+  {
+   "kind": "person",
+   "name": "Retired Child Star",
+   "look": "An old man in tiny red shoes practises a skip by the curtain.",
+   "close": "His white beard tucks neatly into a bib embroidered with ducks.",
+   "says": "Let them try and find another babe who can hit that note.",
+   "wants": "a pear for his throat"
+  },
+  {
+   "kind": "perilous",
+   "name": "Moon Lady's Pin",
+   "look": "A silver hairpin catches on a painted cloud above a row of upright spears.",
+   "close": "Several strands of white silk still tether the pin to the moon."
+  },
+  {
+   "kind": "perilous",
+   "name": "Real Jade Cup",
+   "look": "A jade cup rattles in the path of the iron balls that make the storm.",
+   "close": "A chipped place on the rim shows green all the way through."
+  },
+  {
+   "kind": "spring",
+   "name": "Singer's Steam Bowl",
+   "look": "Pear steam curls from a bowl on a brazier behind the curtain.",
+   "close": "A lip of folded paper directs the steam into a singer's open mouth."
+  },
+  {
+   "kind": "altar",
+   "name": "First Bow Cushion",
+   "look": "A red cushion faces a single paper fan propped up in the front row.",
+   "close": "The fan lists the names of all who die before their first applause."
+  },
+  {
+   "kind": "machine",
+   "name": "Revolving Mountain",
+   "look": "A lever sticks out of a green peak that runs on wooden wheels.",
+   "close": "Boot scuffs trace the shortcut the hero takes through the heart of the mountain."
+  },
+  {
+   "kind": "statue",
+   "name": "Coral Crown Empress",
+   "look": "A paper empress holds court in a crown of red coral.",
+   "close": "A long strip of real skin joins the paper fingers where the hands clap."
+  },
+  {
+   "kind": "vantage",
+   "name": "Eye of the Moon",
+   "look": "A round hole in the painted moon lets a shaft of pink light through.",
+   "close": "A perch behind the hole gives the moon a fine view into the wings."
+  },
+  {
+   "kind": "nest",
+   "name": "Mask Loft Bats",
+   "look": "A fox mask yawns and a row of little black faces yawns with it.",
+   "close": "The bats hang by their toes from a carefully waxed moustache."
+  },
+  {
+   "kind": "game",
+   "name": "Death Scene Pool",
+   "look": "Actors' portraits sit beside bowls of silver under a sign asking who dies last.",
+   "close": "The clown has a bowl deep enough to wash his face in."
+  },
+  {
+   "kind": "vault",
+   "name": "Director's Private Box",
+   "look": "A gold rail bars a velvet booth with a small hand cut out of the gilding.",
+   "close": "A real palm leaves room for one more finger in the cut.",
+   "key": "Six Fingered Glove"
+  },
+  {
+   "kind": "cache",
+   "name": "False Wound",
+   "look": "A bright red silk wound sticks out of a suit of stage armour.",
+   "close": "A neat purse string draws the edges shut for the next battle."
+  },
+  {
+   "kind": "trace",
+   "name": "Runaway Snow",
+   "look": "Little drifts of paper snow lead away from a winter scene into painted summer.",
+   "close": "A square heel stamps each flake with a smear of white face paint."
+  },
+  {
+   "kind": "echo",
+   "name": "Centre Board",
+   "look": "A single bare board sings when the rest of the stage falls still.",
+   "close": "Your chest fills with a dying woman's joy at the sight of a full house."
+  },
+  {
+   "kind": "bell",
+   "name": "Clapper Boy's Shoes",
+   "look": "Wooden shoes on strings wait poised above a sounding board.",
+   "close": "A frayed string lets one shoe come down a little late for comic effect.",
+   "call": "Two smart taps and the whole company draws breath."
+  }
+ ],
+ "stairs": [
+  "A stair of painted clouds dives under the boards where a lonely voice rehearses the last line.",
+  "The aisle slopes into black velvet and a great crowd coughs below.",
+  "Paper snow blows up through a square hole to the scrape of a ladder sliding into place."
  ]
 }

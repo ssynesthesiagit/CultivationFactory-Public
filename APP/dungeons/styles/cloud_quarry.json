@@ -170,5 +170,170 @@
    ],
    "answer": "The bunk swings in the lee of a cloud block."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Ballast Trunk",
+   "look": "An iron trunk floats a finger off the ground on runners of white mist.",
+   "close": "A child's chalk drawing of the valley covers the underside, right down to the last cow."
+  },
+  {
+   "kind": "container",
+   "name": "Hail Cook's Steamer",
+   "look": "A bamboo steamer wears a thick coat of ice right over the hearth.",
+   "close": "A spoon frozen to the lid bears the cook's boast that he can boil a storm."
+  },
+  {
+   "kind": "container",
+   "name": "Sky Bride's Wardrobe",
+   "look": "A tall red wardrobe hangs by its handles from the eaves of a drifting house.",
+   "close": "A wedding date on the door moves back a month with every coat of paint."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Under the Curb",
+   "look": "A pair of crushed legs in crane boots sticks out from under a wet street corner.",
+   "close": "Rain has washed a blue stencil off the curb onto his shins."
+  },
+  {
+   "kind": "remains",
+   "name": "High Saw Apprentice",
+   "look": "A dead youth floats face up on a narrow ribbon of cloud.",
+   "close": "A perfect curl of mist still rises from the plane strapped to his palm."
+  },
+  {
+   "kind": "records",
+   "name": "Gutter Deed",
+   "look": "A brass plate runs the length of a rain gutter and curls down the spout.",
+   "close": "The small print at the bend grants the buyer every drop that falls on a neighbour's roof.",
+   "reads": "This sale extends to rain driven sideways by the wind."
+  },
+  {
+   "kind": "records",
+   "name": "Cuts of the Season",
+   "look": "Thin slices of weather hang like pages from a rod beside a saw.",
+   "close": "One slice holds the red sun of the day the crew went on strike.",
+   "reads": "Let the new foreman learn the colours of a bad cut."
+  },
+  {
+   "kind": "plant",
+   "name": "Thunder Flint",
+   "look": "Purple chips spit sparks in a deep blue seam of storm cloud.",
+   "close": "A trail of burnt beard hairs curls away from the richest patch."
+  },
+  {
+   "kind": "plant",
+   "name": "Anchor Vine",
+   "look": "A vine sends fat white roots down through a cloud to grope for stone.",
+   "close": "One tip holds a pebble so tight the root has grown knuckles."
+  },
+  {
+   "kind": "spring",
+   "name": "First Drops",
+   "look": "A hat of cool mist sheds clear beads into a cutter's upturned goggles.",
+   "close": "A fine line of salt marks the side the crew drinks from."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Good Landings",
+   "look": "A clay valley lies spread below a tray on knotted cords.",
+   "close": "Tiny fields of real rice grow round the dent of a fallen palace."
+  },
+  {
+   "kind": "machine",
+   "name": "Street Rudder",
+   "look": "A long tiller runs out through a hole in the paving to a great silk fan.",
+   "close": "A tavern sign serves as a patch where the fan once scraped a roof."
+  },
+  {
+   "kind": "statue",
+   "name": "Lady of Fair Weight",
+   "look": "A bronze lady weighs a blue gem against a tuft of fog.",
+   "close": "The little finger under the fog pan bends up on a hidden hinge."
+  },
+  {
+   "kind": "vantage",
+   "name": "Survey Kite",
+   "look": "A broad kite with a belly sling strains to rise above the blocks.",
+   "close": "A ring of red paint on the sling frames the view straight down."
+  },
+  {
+   "kind": "nest",
+   "name": "Roof Swifts",
+   "look": "Swifts dart in and out of a ball of spit and straw that hangs in open sky.",
+   "close": "The roof they built it on drifts a little farther off with every gust."
+  },
+  {
+   "kind": "person",
+   "name": "Cloud Mason",
+   "look": "A mason kneads a handful of fog and pats it into a gap between his front teeth.",
+   "close": "The other teeth bear little blue quarry stamps.",
+   "says": "Fine work costs extra. I can fit you a tooth that rains when you lie.",
+   "wants": "a good sharp edge"
+  },
+  {
+   "kind": "person",
+   "name": "Stranded Tea Seller",
+   "look": "A woman in an apron stands on a lone doorstep with a tray of hot tea.",
+   "close": "A row of damp rings ends in midair where her counter broke away.",
+   "says": "Take a cup while it's hot. My shop is three hills ahead by now.",
+   "wants": "news from the valley"
+  },
+  {
+   "kind": "game",
+   "name": "Last Drop Pool",
+   "look": "A ring of bettors watches the last bead of water creep down a cloud saw.",
+   "close": "All the big bets lie on the tooth the foreman rubs with grease."
+  },
+  {
+   "kind": "perilous",
+   "name": "Sunset Cut",
+   "look": "A block of rare red cloud twists on the far end of a whipping saw wire.",
+   "close": "A rich man's seal burns gold each time the cut turns west."
+  },
+  {
+   "kind": "perilous",
+   "name": "Crane Driver's Pay",
+   "look": "A purse of silver dangles from the hook of a crane swinging wide over the valley.",
+   "close": "An open palm in blue paint on the hook marks the exact spot to stand on payday."
+  },
+  {
+   "kind": "vault",
+   "name": "Bonded Sky Dock",
+   "look": "A bronze hatch in the clouds bears the deep print of a closed parasol.",
+   "close": "The tip of the print goes right through a map of the capital.",
+   "key": "Rain Dealer's Parasol"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Chimney",
+   "look": "A cloth parcel sits in the crook of a chimney laid aside for the next street.",
+   "close": "The wrapping bears a plea to leave this flue cold till payday."
+  },
+  {
+   "kind": "trace",
+   "name": "Little Showers",
+   "look": "A row of tiny rainstorms drips along the rail at shoulder height.",
+   "close": "Each falls from a tuft snagged on a nail by someone hauling fresh cloud in a hurry."
+  },
+  {
+   "kind": "echo",
+   "name": "Seat Above Thunder",
+   "look": "Lightning forks away from a rush mat at the heart of a black block.",
+   "close": "A breath on the mat fills your chest with the weight of a whole town waiting to land."
+  },
+  {
+   "kind": "bell",
+   "name": "Fog Bull",
+   "look": "A huge horn of rolled tin points into a bank of milk white cloud.",
+   "close": "A long wet beard of mist hangs from the mouth of the horn.",
+   "call": "A bull lows and the high wires hum in reply."
+  }
+ ],
+ "stairs": [
+  "White steps sink one by one below the rail to the hiss of fresh rain.",
+  "A rope stair drops past lit kitchen windows where bowls knock together in the wind.",
+  "Far down a blue cut, each blow of a mallet sends a puff of hail up the ladder."
+ ]
 }

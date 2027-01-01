@@ -172,5 +172,170 @@
    ],
    "answer": "The boatman banks the fire and draws the awning close."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Widow’s Stove Chest",
+   "look": "A little stove on four brass feet has a chest lid for a cooktop.",
+   "close": "A wedding date runs round the hinge in two hands, one in ink and one in soot."
+  },
+  {
+   "kind": "container",
+   "name": "Salt Porter’s Drum",
+   "look": "A round hide case swings on a carrying pole white with sea salt.",
+   "close": "On the hide a porter offers to carry goods for anyone who burns him a new back."
+  },
+  {
+   "kind": "container",
+   "name": "Mourning Sleeve Rack",
+   "look": "A stand of long black sleeves has a purse clasp at each cuff.",
+   "close": "The dearest sleeve costs a winter of tears and comes with a lace edge."
+  },
+  {
+   "kind": "remains",
+   "name": "Late Fare",
+   "look": "A man dead by the tide line grips a paper copy of himself.",
+   "close": "The copy has much better shoes and a smile full of teeth."
+  },
+  {
+   "kind": "remains",
+   "name": "Burnt Matchmaker",
+   "look": "A charred skeleton bends over a pair of red candles joined at the wick.",
+   "close": "Her finger bones still hold the ends apart while the flames lean in for a kiss."
+  },
+  {
+   "kind": "records",
+   "name": "Ash Tariff",
+   "look": "White letters rise out of a bed of ash on a black counter.",
+   "close": "The fee for a house goes up each time a roof curls in the fire.",
+   "reads": "By order of the Collector even gifts between husband and wife must pay their due."
+  },
+  {
+   "kind": "records",
+   "name": "Ferryman’s Ear",
+   "look": "A huge pink paper ear hangs from a post with writing tucked into every fold.",
+   "close": "The smallest script lies deep in the curl where passengers lean in to tell a secret.",
+   "reads": "The dead tell me all sorts once the lights of shore go out."
+  },
+  {
+   "kind": "plant",
+   "name": "Candle Mushrooms",
+   "look": "Waxy caps grow from the stumps of candles in a pan of fat.",
+   "close": "A dead moth walks in circles on each cap, looking for the flame."
+  },
+  {
+   "kind": "plant",
+   "name": "Sea Money",
+   "look": "Green weed with leaves like round coins spills over the lip of a pawn scale.",
+   "close": "Square holes grow in the leaves where the broker threads them on a string."
+  },
+  {
+   "kind": "person",
+   "name": "Half a Tailor",
+   "look": "A tailor ends at the waist in a fringe of sparks.",
+   "close": "He keeps a paper pair of legs pinned to his apron well clear of the puddles.",
+   "says": "My nephew burnt my new trousers one leg at a time and now they walk different ways.",
+   "wants": "a coal that will last"
+  },
+  {
+   "kind": "person",
+   "name": "Seller of Roosters",
+   "look": "A girl with plugs in her ears holds up a cage of paper roosters with their bills bound shut.",
+   "close": "A row of angry ghosts has clawed deep grooves in the price board.",
+   "says": "Buy dawn by the bird and go home early for once.",
+   "wants": "a waking man’s breakfast"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearls on the Tide",
+   "look": "A strand of sea pearls rides a burning paper raft between the teeth of two grinding boats.",
+   "close": "Each pearl bears the bite of a bidder keen to prove it real."
+  },
+  {
+   "kind": "perilous",
+   "name": "Prince’s Red Purse",
+   "look": "A red purse hangs on the tip of a paper spear in a rank of lunging guards.",
+   "close": "A wet cord ties the purse to this shore while the spear burns down to its haft."
+  },
+  {
+   "kind": "spring",
+   "name": "Tea for Two Shores",
+   "look": "A spout sends tea down into a cup and steam up into its twin.",
+   "close": "A living lip leaves rouge below and a dead one leaves salt above."
+  },
+  {
+   "kind": "altar",
+   "name": "Poor Man’s Hearth",
+   "look": "A clay hearth the size of a palm stands under a sign offering free passage for gifts.",
+   "close": "A hundred different hands have rubbed the same short prayer into its bricks."
+  },
+  {
+   "kind": "machine",
+   "name": "Auction Fan",
+   "look": "A foot treadle drives a great fan of pawn tickets above a bed of sparks.",
+   "close": "Bidders have slipped little paper tongues between the ribs to shout their offers with each stroke."
+  },
+  {
+   "kind": "statue",
+   "name": "Lady of Returns",
+   "look": "A lacquer lady holds a ruby tear above a tray of goods too wet to burn.",
+   "close": "A trader has painted a smile on the side that faces the buyers."
+  },
+  {
+   "kind": "vantage",
+   "name": "Lantern Seller’s Lens",
+   "look": "A round drop of lamp oil hangs in a hoop above the stall roofs.",
+   "close": "Turn your head and a whole row of stalls stands upright in the drop."
+  },
+  {
+   "kind": "nest",
+   "name": "Cinder Gull",
+   "look": "A gull with smoking tail feathers sits in a heap of burnt straw hats.",
+   "close": "Each time it shifts, a bald ghost below reaches up for his hat."
+  },
+  {
+   "kind": "game",
+   "name": "Last Flake Standing",
+   "look": "Paper wrestlers stand on a hot plate with bets laid round the rim.",
+   "close": "The little one sweats beads of alum through his thick coat of paste."
+  },
+  {
+   "kind": "vault",
+   "name": "House Deed Kiln",
+   "look": "An iron kiln bears the street plan of a town that lies under the sea.",
+   "close": "One roof lifts a finger’s width above the rest and lacks its ridge pole.",
+   "key": "Sunken Ridge Pole"
+  },
+  {
+   "kind": "cache",
+   "name": "Smuggler’s Cold Brick",
+   "look": "A brick wrapped in wet felt stands out among the hot stones of a fire pit.",
+   "close": "A thief’s hook fits the little loop of wire on the cool side."
+  },
+  {
+   "kind": "trace",
+   "name": "Walking Embers",
+   "look": "A line of red sparks hops away from a pair of burnt paper sandals.",
+   "close": "Every few steps the left foot stops to grind a spark out of its heel."
+  },
+  {
+   "kind": "echo",
+   "name": "Broker’s Breath",
+   "look": "A long breath hangs white over a bid slip and draws your lungs along with it.",
+   "close": "For one breath you know the price he pays each year to hear his mother scold him."
+  },
+  {
+   "kind": "bell",
+   "name": "Ferry Conch",
+   "look": "A green conch points inland from a bed of wet funeral flags.",
+   "close": "The lip has worn thin where the ferryman bites down to keep his voice from breaking.",
+   "call": "The sea draws back and a thousand fares call out together."
+  }
+ ],
+ "stairs": [
+  "Steps of burnt paper fold down to the hiss of a tide too hot for fish.",
+  "A trail of green lamps sinks below the pier where a trader calls the price of daylight.",
+  "Below a flap of black cloth, shoes walk down a white stair with no feet in them."
+ ]
 }

@@ -172,5 +172,170 @@
    ],
    "answer": "A fresh place at the table opens a room with clean sheets."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Travelling Cupboard",
+   "look": "A cedar cupboard walks the length of the table on four carved duck feet.",
+   "close": "One foot wears a felt slipper to spare the boards at night."
+  },
+  {
+   "kind": "container",
+   "name": "Pleated Hatbox",
+   "look": "A paper hatbox rises a fold each time a guest takes off a hat.",
+   "close": "A faded funeral band hides under the bright new wedding ribbon."
+  },
+  {
+   "kind": "container",
+   "name": "Leftovers Crock",
+   "look": "A brown crock has a lid wide enough to seat a family.",
+   "close": "Sauce rings round the rim mark where the poor relations eat."
+  },
+  {
+   "kind": "remains",
+   "name": "Guest Between Rooms",
+   "look": "A dead guest lies pressed thin as a fan in a cedar screen.",
+   "close": "One ear still sticks out on the side where the supper gossip comes through."
+  },
+  {
+   "kind": "remains",
+   "name": "Pantry Runner",
+   "look": "A skeleton in a serving coat sprawls at the foot of a mile post.",
+   "close": "A slice of cold roast lies in each shoe where the leather wore through."
+  },
+  {
+   "kind": "records",
+   "name": "Tablecloth Chronicle",
+   "look": "A family tree in brown sauce stretches across acres of white linen.",
+   "close": "One branch forks off at a gravy stain and takes half the silver with it.",
+   "reads": "Here sit the children of the uncle who came to borrow a chair."
+  },
+  {
+   "kind": "records",
+   "name": "Linen Keeper's Round",
+   "look": "A list of beds winds round a wooden wheel on the laundry cart.",
+   "close": "A red thread stitched through the names leads back to the bed nearest the stove.",
+   "reads": "Turn once for every guest who asks for another quilt."
+  },
+  {
+   "kind": "plant",
+   "name": "Bedside Plums",
+   "look": "A plum tree grows sideways out of a crack in a headboard.",
+   "close": "The nearest fruit bears a full set of bites from someone too sleepy to sit up."
+  },
+  {
+   "kind": "plant",
+   "name": "Supper Mushrooms",
+   "look": "Little brown caps push up in a line along the oldest leaf of the table.",
+   "close": "A cook has tucked a pinch of chopped greens under each cap."
+  },
+  {
+   "kind": "spring",
+   "name": "Long Spout Teapot",
+   "look": "A porcelain spout comes through the wall and dips low over a row of cups.",
+   "close": "Mended joints show how often the kitchen has moved away."
+  },
+  {
+   "kind": "altar",
+   "name": "First Guest's Place",
+   "look": "A single bowl of white jade stands on a mat worn to lace.",
+   "close": "The roots of the house grow up through the mat and curl round the bowl."
+  },
+  {
+   "kind": "machine",
+   "name": "Banquet Treadle",
+   "look": "A foot pedal under the host's chair works a rack of spare place settings.",
+   "close": "A child's block tied on top lets short legs reach all the way to the guest wing."
+  },
+  {
+   "kind": "statue",
+   "name": "Smiling Door Boy",
+   "look": "A carved boy in a page's cap holds out a garnet on a tray.",
+   "close": "Hundreds of coats have brushed the tips off his wooden ears."
+  },
+  {
+   "kind": "vantage",
+   "name": "Only Window",
+   "look": "One square window fills with a different room at each tilt of the latch.",
+   "close": "Outside, a sparrow has learnt to duck when the handle moves."
+  },
+  {
+   "kind": "nest",
+   "name": "Pillow Fort",
+   "look": "A fat dormouse sleeps on a pile of feather pillows the size of dumplings.",
+   "close": "Its tooth marks run round the little spoon that keeps its bedroom door in place."
+  },
+  {
+   "kind": "person",
+   "name": "Cousin at Large",
+   "look": "An old man wheels a stool with his place setting tied to the seat.",
+   "close": "A whole room on little brass wheels trails behind him at the end of his sash.",
+   "says": "I like the view from the east wing and the smell from the west. Make way.",
+   "wants": "a dab of wheel grease"
+  },
+  {
+   "kind": "person",
+   "name": "Banished Cook",
+   "look": "A cook in a paper hat fries cakes on a warming pan in the passage.",
+   "close": "The family has struck her name off her bowl but the grease still spells it out.",
+   "says": "Tell them I can smell the rice burning from a mile away.",
+   "wants": "a seat at supper"
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Guest",
+   "look": "A row of shoes pokes out below a screen beside a dish of stakes.",
+   "close": "The same pair of hairy ankles peeps through every gap in the silk."
+  },
+  {
+   "kind": "perilous",
+   "name": "Aunt's Gold Comb",
+   "look": "A gold comb glints between the snapping teeth of a room folding into a hairpin box.",
+   "close": "Long grey hairs stretch tight from wall to wall."
+  },
+  {
+   "kind": "perilous",
+   "name": "Flying Dumpling Tray",
+   "look": "A silver tray sails high above a shaft where hot steam bursts from the kitchens.",
+   "close": "The scald marks on the rail fit a pair of eager hands."
+  },
+  {
+   "kind": "vault",
+   "name": "Dowry Hall",
+   "look": "A double door of red lacquer has a deep notch shaped like a pair of joined cups.",
+   "close": "Two family crests meet at the notch and quarrel over the last inch.",
+   "key": "Twin Wedding Cups"
+  },
+  {
+   "kind": "cache",
+   "name": "False Table Leg",
+   "look": "A bundle in a napkin props up the short leg of a side table.",
+   "close": "A guest has drawn the missing bit of leg on the cloth in brown ink."
+  },
+  {
+   "kind": "trace",
+   "name": "Soup Trail",
+   "look": "A line of soup spots crosses the ceiling and runs down the far wall.",
+   "close": "Each spot holds a little star of fat from the host's own bowl."
+  },
+  {
+   "kind": "echo",
+   "name": "Host's Cushion",
+   "look": "A deep dent in a silk cushion faces every seat in the house at once.",
+   "close": "From here each guest is a hungry child and you know just how much rice is left."
+  },
+  {
+   "kind": "bell",
+   "name": "Second Helping Clapper",
+   "look": "A pair of giant chopsticks hangs on cords above a bronze rice bowl.",
+   "close": "Little hands have tied knots all the way down to the floor.",
+   "call": "Two sharp knocks and a rush of slippers."
+  }
+ ],
+ "stairs": [
+  "Down a flight of cedar steps a maid calls for more stairs and the boards oblige.",
+  "A carpet rolls downhill ahead of you with a soft thud at each new landing.",
+  "The banister dives under the table and a hundred spoons scrape bowls somewhere below."
+ ]
 }

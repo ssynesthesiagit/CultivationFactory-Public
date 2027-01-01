@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Master of Small Change",
- "aim": "buy the harvest before the coins split"
+ "aim": "buy the harvest before the coins split",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Fortune Pig",
+   "look": "A fat brass pig holds a copper disc over each eye with its front feet.",
+   "close": "The slit along its spine grows wider with each change of reign."
+  },
+  {
+   "kind": "container",
+   "name": "Moneyer's Lunch Stack",
+   "look": "A tower of round steam baskets has an iron bar thrust through both handles.",
+   "close": "A charred bun print on the lid fits the great seal of the mint."
+  },
+  {
+   "kind": "container",
+   "name": "Scrap Dealer's Boot",
+   "look": "A copper boot with a hinged sole stands waist high on the floor.",
+   "close": "The price per pound climbs the shin in chalk and drops to nothing at the knee."
+  },
+  {
+   "kind": "remains",
+   "name": "Last in Line",
+   "look": "An old man lies curled round a wooden tally at the foot of the wall.",
+   "close": "The tally grants him first place when the gates open tomorrow."
+  },
+  {
+   "kind": "remains",
+   "name": "Furnace Thief",
+   "look": "An iron scoop sewn to one sleeve holds a blackened skeleton on a hook above the coals.",
+   "close": "A clay shield over the heart bears a prayer against burns in a mother's hand."
+  },
+  {
+   "kind": "records",
+   "name": "Bread Peel Decree",
+   "look": "A long baker's peel bears a decree in soot on the broad end.",
+   "close": "The seal is a real loaf pressed flat against the wood by the coin press.",
+   "reads": "We who feed the city put this to the men who feed the fire."
+  },
+  {
+   "kind": "records",
+   "name": "Clay Master's Fractions",
+   "look": "Rows of little circles dwindle to dots across a slab of wet clay.",
+   "close": "A nail draws the chief weigher's share so large it runs off the edge.",
+   "reads": "Honoured partner, when you lay aside the copper we save on each string, bear this in mind."
+  },
+  {
+   "kind": "plant",
+   "name": "Furnace Hens",
+   "look": "Fans of green copper bloom in the cracks round an old pouring mould.",
+   "close": "The smith has clipped the tips in pairs to make feathers for a wedding comb."
+  },
+  {
+   "kind": "plant",
+   "name": "Bread Mother",
+   "look": "A skin of gold yeast creeps over the rim of a warm dough trough.",
+   "close": "Each baker in the queue has left a dab from home on the growing skin."
+  },
+  {
+   "kind": "person",
+   "name": "Coin Listener",
+   "look": "A blind man spins coins on a drum stretched tight across his knees.",
+   "close": "His best ear has a copper hood that turns on a pin.",
+   "says": "Hear that little cough at the end of the ring, friend?",
+   "wants": "a coin from better days"
+  },
+  {
+   "kind": "person",
+   "name": "Starved Pay Clerk",
+   "look": "A clerk in a fine gauze hat chews on a strip of his own wage roll.",
+   "close": "There is a neat bite out of every feast day.",
+   "says": "I can write you rich in the time it takes to swallow.",
+   "wants": "half a hot bun"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Sprue",
+   "look": "A branch of silver sticks out over a trench where hot slag breaks through its crust.",
+   "close": "Tiny leaves on the branch bear the faces of the treasurer's daughters."
+  },
+  {
+   "kind": "perilous",
+   "name": "Baker's Jade Weight",
+   "look": "A jade weight slides back and forth under a press that falls without a sound.",
+   "close": "A grain of rice cut into the base bears the guild's promise of full measure."
+  },
+  {
+   "kind": "spring",
+   "name": "Snow Tea Kettle",
+   "look": "Steam spills from a kettle nested in a heap of hot blanks.",
+   "close": "The handle reads One Sip Per Hour and a thirsty hand has changed Hour to Breath."
+  },
+  {
+   "kind": "altar",
+   "name": "Hunger Bowl",
+   "look": "A clay mouth at the base of a shrine opens wide enough for a loaf.",
+   "close": "Copper leaf lines the throat all the way down to a pair of real teeth."
+  },
+  {
+   "kind": "machine",
+   "name": "Great Counting Frame",
+   "look": "Beads the size of melons hang on rods that pass through the ceiling.",
+   "close": "The bottom bead has a saddle where a boy can ride it down."
+  },
+  {
+   "kind": "statue",
+   "name": "Lord of Plenty",
+   "look": "A bronze man tips an endless stream of carved coins from a mouth set with diamonds.",
+   "close": "From below you can see the ribs the sculptor hides under his robe."
+  },
+  {
+   "kind": "vantage",
+   "name": "Cooling Flue",
+   "look": "Through a flue that smells of burnt crust you catch a sliver of the floor beyond.",
+   "close": "A polished pan at the bend gives a second view behind the wall."
+  },
+  {
+   "kind": "nest",
+   "name": "Treasury Tortoise",
+   "look": "A squat tortoise spreads its legs over a bed of warm coppers.",
+   "close": "Every plate on its shell bears a different clerk's attempt to stamp it as money."
+  },
+  {
+   "kind": "game",
+   "name": "Blind Cash Wager",
+   "look": "Strings of bright cash hang behind a screen with holes just big enough for a fist.",
+   "close": "Grease on the shortest string makes it slide through the hand like a fortune."
+  },
+  {
+   "kind": "vault",
+   "name": "First Die Block",
+   "look": "A cube of dark steel bears a square hole with a stalk of wheat cut down one side.",
+   "close": "Where the first grain should sit a single bead of pure copper shines.",
+   "key": "Wheat Stem Punch"
+  },
+  {
+   "kind": "cache",
+   "name": "Dough Plug",
+   "look": "A round of floury dough seals a gap behind the pay grille.",
+   "close": "In place of a price the baker has pricked a little open hand into the crust."
+  },
+  {
+   "kind": "trace",
+   "name": "Copper Sneezes",
+   "look": "Little fans of green powder spot the wall at the height of a porter's nose.",
+   "close": "Each burst points farther from a torn sack marked Fine White Flour."
+  },
+  {
+   "kind": "echo",
+   "name": "Palm of Equal Weight",
+   "look": "A bronze palm floats level between the pans of a broken scale.",
+   "close": "Lay your hand beneath it and you feel the exact weight of every hungry mouth in the city."
+  },
+  {
+   "kind": "bell",
+   "name": "Payday Spout",
+   "look": "A tall brass funnel ends in a row of thin copper tongues.",
+   "close": "Every tongue bears the round dent of a month's pay dropped all at once.",
+   "call": "Coins sing down the chute and clogs race towards the sound."
+  }
+ ],
+ "stairs": [
+  "A stair winds down round a screw that groans with each blow of the press.",
+  "Warm crumbs tumble down the steps to a crowd chanting for full weight.",
+  "Below the copper grate a red stair rings under the boots of men carrying clay."
+ ]
 }

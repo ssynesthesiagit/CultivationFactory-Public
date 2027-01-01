@@ -173,5 +173,170 @@
    "sign": "A second moon rolls in the shadow of the first.",
    "aim": "lead the raiders to a well full of dust"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Sunset Coffer",
+   "look": "A half round brass coffer sinks to its waist in a slot of red sand.",
+   "close": "The maker paints a line of kneeling camels where the lid meets the dunes."
+  },
+  {
+   "kind": "container",
+   "name": "Lens Keeper’s Turban",
+   "look": "A tall turban of blue cloth has a hard round cap sewn into its crown.",
+   "close": "Each fold bears the perfect black circle of a sun caught for an instant too long."
+  },
+  {
+   "kind": "container",
+   "name": "Travelling Well",
+   "look": "A tiny well of green tile rides in a leather sling with a stopper for a roof.",
+   "close": "Its crank winds a single hair long enough to reach the water at the end of summer."
+  },
+  {
+   "kind": "remains",
+   "name": "Man of Noon",
+   "look": "A dry corpse casts a sharp shadow across the hours cut into a stone floor.",
+   "close": "The sand under his heels shows how far he walks each winter to keep good time."
+  },
+  {
+   "kind": "remains",
+   "name": "Lost Well Diver",
+   "look": "A woman’s bones hang upside down in a diving harness high above the sand.",
+   "close": "A string of little shells round her neck ends in a freshwater snail still feeling its way."
+  },
+  {
+   "kind": "records",
+   "name": "Eclipse Cloth",
+   "look": "Pale words shine through pinholes in a great black cloth drawn over the brass sky.",
+   "close": "Somebody adds dots with a thorn to turn the reader’s high title into a rude one.",
+   "reads": "While the moon hides the price of water, read what the well men know."
+  },
+  {
+   "kind": "records",
+   "name": "Caravan Drumhead",
+   "look": "A road in blue ink runs across a drumhead from one camp mark to the next.",
+   "close": "A dark patch at each halt shows where the guide beats out the hours to water.",
+   "reads": "I give this road to my daughters who know the sound of thirst."
+  },
+  {
+   "kind": "plant",
+   "name": "Compass Thorns",
+   "look": "A clump of yellow thorns turns to follow a blue star across the roof.",
+   "close": "Old cuts in the stalk ooze a drop of water just before the star changes course."
+  },
+  {
+   "kind": "plant",
+   "name": "Night Sand",
+   "look": "A patch of black grains gives off the cold of a desert night in the beam of noon.",
+   "close": "A lens grinder presses the hot tips of his fingers here and leaves ten little pools of stars."
+  },
+  {
+   "kind": "person",
+   "name": "Moon Polisher",
+   "look": "A round man with a silver rag runs after the smaller of two moons.",
+   "close": "A pale stripe runs from nose to ear where he checks his face in the shine.",
+   "says": "Which one did I just do?",
+   "wants": "something that leaves a mark"
+  },
+  {
+   "kind": "person",
+   "name": "Aunt of the Wells",
+   "look": "A woman with blue fingers ties a wet knot in a long veil.",
+   "close": "The dry knots pull her head a little lower each time a brass star goes out.",
+   "says": "Take my veil to the surface and half the desert will fight to marry you.",
+   "wants": "a taste of snow"
+  },
+  {
+   "kind": "perilous",
+   "name": "Blue Star Pin",
+   "look": "A blue enamel pin sticks out of a brass star racing between the teeth of two gears.",
+   "close": "A tiny bucket on the head tips over each time the star passes a well."
+  },
+  {
+   "kind": "perilous",
+   "name": "Desert Rose",
+   "look": "A rose of clear crystal grows at the bottom of a funnel of sinking sand.",
+   "close": "Light through its petals draws a ring of green tents on the sliding slope."
+  },
+  {
+   "kind": "spring",
+   "name": "Moon Sweat",
+   "look": "Cold drops gather on the dark side of a brass moon and fall into a blue cup.",
+   "close": "A dozen thin copper tongues guide the last drops past the reach of the sun."
+  },
+  {
+   "kind": "altar",
+   "name": "Thirsty Horizon",
+   "look": "A slit of gold at the foot of the sky waits above a shallow plate.",
+   "close": "The names on the underside belong to men who turn back a day short of the well."
+  },
+  {
+   "kind": "machine",
+   "name": "Cradle of Noon",
+   "look": "A bronze cradle rocks on two curved rails with a sundial for a footboard.",
+   "close": "A heel worn smooth in the brass shows where a watching father nudges the sky along."
+  },
+  {
+   "kind": "statue",
+   "name": "Water Bearer",
+   "look": "A sandstone giant bends under the weight of a sapphire jar no bigger than a date.",
+   "close": "Tiny figures climb his back with cups to catch the one drop painted on the lip."
+  },
+  {
+   "kind": "vantage",
+   "name": "Bent Ray",
+   "look": "Two long mirrors meet at an angle and carry a slice of distant floor across the sand.",
+   "close": "A spy has ruled the lower mirror in camel lengths to judge the size of a raid."
+  },
+  {
+   "kind": "nest",
+   "name": "Lizard’s Little Sun",
+   "look": "A gold lizard hugs a hot brass ball among the bones of beetles.",
+   "close": "The tips of her toes fit the holes where the astronomer mounts the stars of summer."
+  },
+  {
+   "kind": "game",
+   "name": "Race the Shadow",
+   "look": "A small clay caravan stands at the edge of a moving shadow with stakes on each camel.",
+   "close": "The last camel has a rider with a very long stick to push the finish line."
+  },
+  {
+   "kind": "vault",
+   "name": "Well of Midnight",
+   "look": "A disc of black stone seals a shaft with a notch the shape of a falling drop.",
+   "close": "A rim of white salt marks how high the water once rose against the stone.",
+   "key": "Teardrop of Noon"
+  },
+  {
+   "kind": "cache",
+   "name": "Guide’s False Dune",
+   "look": "A little dune keeps its sharp crest while the sand blows away on either side.",
+   "close": "One tug on a loop of camel rein lifts a flap of hide at the base."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Small Eclipses",
+   "look": "Black circles cross the floor where a moving beam of light strikes drops of tar.",
+   "close": "The tar still smells of the brush that blots the names of wells off the sky."
+  },
+  {
+   "kind": "echo",
+   "name": "Astronomer’s Ear Rest",
+   "look": "A brass cup fits your ear and the deep sand ticks with a thousand drops of rain.",
+   "close": "You share the old reader’s joy at the first small splash beneath a hundred years of drought."
+  },
+  {
+   "kind": "bell",
+   "name": "Thirst Flute",
+   "look": "A flute of blue tile stands in the path of the wind from a spinning sky.",
+   "close": "The lowest hole has a leather flap made from the last skin of a lost caravan.",
+   "call": "A well rope squeals and a bucket hits deep water."
+  }
+ ],
+ "stairs": [
+  "Sand runs down a stair of smoked glass and a brass moon grinds along beneath your feet.",
+  "A rope drops past the rim of a painted well where the wind counts out the hours.",
+  "The shadow of a camel walks down the ramp ahead and its load of water sloshes."
  ]
 }

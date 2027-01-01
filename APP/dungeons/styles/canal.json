@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Mayor of the Roofs",
- "aim": "charge for every dry crossing"
+ "aim": "charge for every dry crossing",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Floating Dough Trough",
+   "look": "A lidded dough trough rides at anchor on a baker’s belt.",
+   "close": "Flour handprints climb its sides to a pair of small knee prints on the lid."
+  },
+  {
+   "kind": "container",
+   "name": "Barber’s Bamboo Roll",
+   "look": "A fat bamboo tube hangs by a shaving strap from the new road.",
+   "close": "A painted chin on the cap sprouts real stubble through holes in the bamboo."
+  },
+  {
+   "kind": "container",
+   "name": "Blue Tile Cupboard",
+   "look": "Someone has built a cupboard out of roof tiles with the house numbers facing out.",
+   "close": "Every door has a different number and the same forwarding address, first chimney past the ducks."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Lamplighter",
+   "look": "A drowned man hangs from a lamp pole by the crook of his iron arm.",
+   "close": "His good hand still cups a dry patch on the wick."
+  },
+  {
+   "kind": "remains",
+   "name": "Woman in the Net",
+   "look": "A dead woman lies in a torn fishing net stretched between two eaves.",
+   "close": "She has cut footholds up the mesh with the sharp edge of a broken bangle."
+  },
+  {
+   "kind": "records",
+   "name": "Chimney Gazette",
+   "look": "A sheet of oiled silk flaps from a chimney with news in big black strokes.",
+   "close": "The latest lines run uphill as the writer loses her footing.",
+   "reads": "All who can read must shout this down the nearest flue."
+  },
+  {
+   "kind": "records",
+   "name": "Eel Shop Menu",
+   "look": "New words shine through the grease on a board shaped like an eel.",
+   "close": "The old price for a bowl of broth now buys a ride in the soup pot.",
+   "reads": "Our boys go under the awnings every morning and bring back word."
+  },
+  {
+   "kind": "plant",
+   "name": "Roof Leeks",
+   "look": "Bright leeks poke through the toes of work boots nailed along a ridge.",
+   "close": "The biggest boot still kicks at anyone who comes near the shoots."
+  },
+  {
+   "kind": "plant",
+   "name": "Dyer’s Blue Crust",
+   "look": "A thick blue crust curls off a line of washing where the dye vats went under.",
+   "close": "A white carp shape cuts across six shirts and half a pair of pants."
+  },
+  {
+   "kind": "person",
+   "name": "Toll Boy",
+   "look": "A boy on a chimney lowers a purse on a bamboo pole to each person crossing the seam.",
+   "close": "He draws the mayor’s moustache on his own lip with a wet finger dipped in soot.",
+   "says": "Pay me half and I turn the sign round so you’re coming back.",
+   "wants": "a dry stick of ink"
+  },
+  {
+   "kind": "person",
+   "name": "Auntie on Skates",
+   "look": "A woman slides along the seams on a pair of split bamboo ends.",
+   "close": "Her sash trails a train of needles towing red thread through the sailcloth.",
+   "says": "Lift your foot, dear, or you’ll be going to the hill with us.",
+   "wants": "wax for her runners"
+  },
+  {
+   "kind": "perilous",
+   "name": "Gold Shop Carp",
+   "look": "A gold carp swings from a shop hook above the sucking mouth of a drain.",
+   "close": "The smith puts his own round face on the fish and gives it his wife’s fine brows."
+  },
+  {
+   "kind": "perilous",
+   "name": "Seamstress’s Pay",
+   "look": "A string of silver hangs halfway down an awning that tears a little wider with each gust.",
+   "close": "Small knots divide the pay into shares by the length of each woman’s stitch."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain Beard",
+   "look": "Rain trickles down the clay beard of a roof god into a dipper.",
+   "close": "Someone combs the beard into fine channels with a fish spine still caught under the chin."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Dry Feet",
+   "look": "A pair of huge straw sandals stands on end before a dish of copper cash.",
+   "close": "Mud from the hill clings to the soles in little cakes stamped with prayers for land."
+  },
+  {
+   "kind": "machine",
+   "name": "Laundry Windlass",
+   "look": "A bed frame turns on an axle wound with miles of wet sash.",
+   "close": "The posts carry dents from the shoulders of four neighbours pushing at once."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Throat Cormorant",
+   "look": "A bronze fishing bird spreads its wings over a gutter with a jade ring round its neck.",
+   "close": "Tiny silver fish crowd its open bill all the way back to the ring."
+  },
+  {
+   "kind": "vantage",
+   "name": "Clear Stripe",
+   "look": "A strip of bare silk runs along the canvas road between two bands of tar.",
+   "close": "Round prints of wet noses mark the best spots to watch the street below."
+  },
+  {
+   "kind": "nest",
+   "name": "Otter’s Sedan Chair",
+   "look": "An otter in a tipped bridal chair chews the fringe off the red curtains.",
+   "close": "She tucks each bit of red round a pup till only its whiskers stick out."
+  },
+  {
+   "kind": "game",
+   "name": "Gutter Regatta",
+   "look": "Walnut boats line up behind a chopstick gate in a slanting gutter beside a row of bets.",
+   "close": "One captain feeds crumbs to a water beetle hitched under his hull."
+  },
+  {
+   "kind": "vault",
+   "name": "Mayor’s Toll Drum",
+   "look": "A copper drum on cork floats bears a slot the shape of a ladder.",
+   "close": "The bottom rides just high enough to show the old town seal upside down.",
+   "key": "Brass Ladder Brooch"
+  },
+  {
+   "kind": "cache",
+   "name": "Runner’s False Eave",
+   "look": "A short length of eave tied to a pack frame juts past the roof.",
+   "close": "The chalk sign for dry lodging points straight at a flap under the tiles."
+  },
+  {
+   "kind": "trace",
+   "name": "Roe Trail",
+   "look": "Orange beads of fish roe lead across the canvas in long wet streaks.",
+   "close": "At each seam the trail breaks where someone lifts a split eel basket over the stitches."
+  },
+  {
+   "kind": "echo",
+   "name": "Boatman’s Standing Stone",
+   "look": "A mooring stone sticks through a roof and your knees take the sway of a distant sea.",
+   "close": "In the hollows of his feet you feel the old master try to lift the street on his back."
+  },
+  {
+   "kind": "bell",
+   "name": "School Gong Raft",
+   "look": "A school gong bobs on a raft with a paddle poised over its rim.",
+   "close": "Little teeth marks run up the cord to the height of the flood.",
+   "call": "A deep clang rolls across the roofs and ducks take flight."
+  }
+ ],
+ "stairs": [
+  "Green light ripples up a stair of window ledges to the slap of waves against shutters.",
+  "A line of knotted sheets drops through a roof where somebody below is calling the roll.",
+  "Wet tiles slope down under the striped road and a boat scrapes their tips."
+ ]
 }

@@ -172,5 +172,170 @@
    ],
    "answer": "The innkeeper sets out the usual slippers."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Blue Wedding Trunk",
+   "look": "A blue trunk with a pair of gilt ducks stands ready for the road.",
+   "close": "One duck wears a patch of new gold where a porter rests his thumb each morning."
+  },
+  {
+   "kind": "container",
+   "name": "Farewell Sweet Jar",
+   "look": "A fat jar on the porch wears a paper cap tied with a hundred bows.",
+   "close": "The ribbon ends bear tooth marks from a guest too old to work the knots."
+  },
+  {
+   "kind": "container",
+   "name": "Travelling Writing Desk",
+   "look": "A folding desk on a camel saddle faces the sunset.",
+   "close": "The inkwell leaves a perfect black ring on the map around the inn."
+  },
+  {
+   "kind": "remains",
+   "name": "Guest of Honour",
+   "look": "A grinning skull in a festival hat presides over a fresh pot of tea.",
+   "close": "A servant keeps the chin up with a stack of unpaid bills."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Beneath the Arch",
+   "look": "Bones in road clothes lie just across a line of green paint.",
+   "close": "His arm stretches back to plant a knife in the sill on the inn side."
+  },
+  {
+   "kind": "records",
+   "name": "Roll of Departures",
+   "look": "A long roll of silk unwinds from a beam and runs out the door.",
+   "close": "One name grows shakier at every farewell until a thumbprint takes its place.",
+   "reads": "I sign this morning for the last time and leave this word for my son."
+  },
+  {
+   "kind": "records",
+   "name": "Kitchen Slate",
+   "look": "Chalk covers a slab where the cook works out how much rice to steam.",
+   "close": "A single stroke moves the whole wedding party from supper to breakfast.",
+   "reads": "Before the guests get back, remind the new hands of the house custom."
+  },
+  {
+   "kind": "plant",
+   "name": "Homeward Dates",
+   "look": "Long stems bend under dates that ripen from green to gold and back again.",
+   "close": "A tiny green arrow shows through the skin of each ripe fruit."
+  },
+  {
+   "kind": "plant",
+   "name": "Traveller's Mint",
+   "look": "Mint grows in the damp prints of sandals all along the pool.",
+   "close": "The oldest patch still holds the shape of a little foot with a crooked toe."
+  },
+  {
+   "kind": "person",
+   "name": "Porter in Mourning",
+   "look": "A porter dabs his eyes with a damp sleeve while he waves to an open gate.",
+   "close": "Half an onion peeps out of his cuff.",
+   "says": "A good farewell ought to hurt a bit, don't you think?",
+   "wants": "a pinch of pepper"
+  },
+  {
+   "kind": "person",
+   "name": "Woman in Wedding Red",
+   "look": "A woman in faded red tries to work a wedding bangle over her knuckles.",
+   "close": "A young bride in the porch painting has the same gap between her teeth.",
+   "says": "We can still make the feast if you know a road that goes somewhere.",
+   "wants": "news from another town"
+  },
+  {
+   "kind": "perilous",
+   "name": "Sunken Gold Pointer",
+   "look": "A gold arrow shines on the pool bed under a tangle of roots that reach for passing fish.",
+   "close": "Its tip points straight up through the water at the north star."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silk Road Map",
+   "look": "A silk map flaps from a burning awning high above the kitchen fires.",
+   "close": "A brown scorch eats its way towards the pass out of the valley."
+  },
+  {
+   "kind": "spring",
+   "name": "Endless Teapot",
+   "look": "A thin stream of tea pours from a pot tipped on its side.",
+   "close": "A dark stain runs from cup to cup right round the table."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine to Short Stays",
+   "look": "A palm stump holds a begging bowl under a roof of worn straw hats.",
+   "close": "One sandal sits in the bowl and its mate points down the road."
+  },
+  {
+   "kind": "machine",
+   "name": "Road Painter's Mill",
+   "look": "A crank turns a line of wet green arrows on a rack.",
+   "close": "One turn gives a traveller a choice of six roads to the same stable."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Welcoming Boy",
+   "look": "A smiling boy of white stone offers a peach of yellow jade.",
+   "close": "A second smile on the back of his head bids departing guests good luck."
+  },
+  {
+   "kind": "vantage",
+   "name": "Lantern Pool",
+   "look": "A black pool reflects roofs and alleys far beyond the palm tops.",
+   "close": "The view travels down the road when you shade the nearest lantern."
+  },
+  {
+   "kind": "nest",
+   "name": "Camel Sparrow Lodge",
+   "look": "A flock of sparrows has built a small inn in a patient camel's mane.",
+   "close": "Even the tiniest nest has a porch of woven date stems."
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Guest",
+   "look": "Painted tiles of travellers lie face down by a purse marked First Through the Gate.",
+   "close": "Every tile has a different hat on the same bald head."
+  },
+  {
+   "kind": "vault",
+   "name": "House of Left Luggage",
+   "look": "A wall of brass tags parts at a tall door with a single bare hook.",
+   "close": "The bare patch under the hook has the twin towers of the west gate.",
+   "key": "West Gate Tag"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Turban",
+   "look": "A roll of white cloth sits on a peg behind the farewell banner.",
+   "close": "A smuggler's neat slit runs under the fold that touches the brow."
+  },
+  {
+   "kind": "trace",
+   "name": "Dripping Brush Marks",
+   "look": "Green drops lead away from a sign that still smells of pine oil.",
+   "close": "A fan of specks marks each place the painter stops to look behind him."
+  },
+  {
+   "kind": "echo",
+   "name": "First Guest's Cushion",
+   "look": "A cushion under the palms holds the deep print of a seated man.",
+   "close": "You miss a house beyond the pass so badly you can count its roof tiles."
+  },
+  {
+   "kind": "bell",
+   "name": "Supper Fish",
+   "look": "A hollow wooden fish hangs over the gate with a spoon in its mouth.",
+   "close": "The camels prick up their ears at the least stir of the spoon.",
+   "call": "A brisk clatter and a chorus of delighted groans."
+  }
+ ],
+ "stairs": [
+  "Beyond a fringe of gold tassels the stairs wind down to the sound of polite applause.",
+  "The road dips below its own bridge where a porter calls out your name.",
+  "Stone steps sink into a pool and dry sandals slap the steps beneath the water."
+ ]
 }

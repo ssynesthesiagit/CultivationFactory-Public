@@ -1,11 +1,13 @@
-"""Actions shared by Story sites and practice expeditions."""
+"""Obstacles and things are played by the same recipes. An obstacle holds the doors, a thing never does."""
 import json
 from pathlib import Path
 
 from story import arts, mortal, roads
 
 
-RECIPES = json.loads(Path(__file__).with_name("events.json").read_text())
+OBSTACLES = json.loads(Path(__file__).with_name("events.json").read_text())
+THINGS = json.loads(Path(__file__).with_name("things.json").read_text())
+RECIPES = OBSTACLES | THINGS["kinds"]
 
 
 def fight_role(event):
@@ -71,7 +73,7 @@ def _fork(room, rooms):
     return []
 
 
-def place(rng, style, level, rooms, kinds=RECIPES):
+def place(rng, style, level, rooms, kinds=OBSTACLES):
     """Deal without replacement. Only the plan carries answers and unused branches."""
     by_id = {r["id"]: r for r in rooms}
     sources = [r for r in rooms if r["kind"] not in ("lord", "secret", "challenge")]
@@ -133,69 +135,78 @@ def _payment(party):
 
 def _moves(event, party):
     for move in RECIPES[event["kind"]]["choices"]:
-        who = move.get("who")
-        skill = move.get("skill")
-        key = move["id"]
+        who, skill, key, label = (move.get(k) for k in ("who", "skill", "id", "label"))
+        tests = skill if isinstance(skill, list) else event["skills"] if skill in ("skills", "best") else [skill]
         if who == "volunteer":
             for i, hero in enumerate(party):
-                test = max(event["skills"], key=lambda s: mortal.able(hero, s)[2]) if skill else None
-                yield f"{key}:{i}", move, hero, test, hero["name"]
+                test = max(tests, key=lambda s: mortal.able(hero, s)[2]) if skill else None
+                yield f"{key}:{i}", move, hero, test, label.format(who=hero["name"]) if label else hero["name"]
         elif who == "answer":
-            for i, label in enumerate(event["options"]):
-                yield f"{key}:{i}", move, party[0], None, label
+            for i, option in enumerate(event["options"]):
+                yield f"{key}:{i}", move, party[0], None, option
         elif who == "route":
             for d in event["ways"]:
-                yield f"{key}:{d}", move, party[0], None, move["label"].format(direction=d.lower())
+                yield f"{key}:{d}", move, party[0], None, label.format(direction=d.lower())
         elif skill == "skills":
-            for test in event["skills"]:
+            for test in tests:
                 yield f"{key}:{test}", move, best(party, test, event["level"]), test, test
         elif move.get("price") == "pool":
             if payment := _payment(party):
-                yield key, move, payment[0], None, move["label"]
+                yield key, move, payment[0], None, label
+        elif skill:
+            hero, test = max(((best(party, s, event["level"]), s) for s in tests),
+                             key=lambda row: mortal.able(*row)[2] - roads.hard(event["level"], row[0]))
+            yield key, move, hero, test, label
         else:
-            hero = best(party, skill, event["level"]) if skill else party[0]
-            yield key, move, hero, skill, move["label"]
+            yield key, move, party[0], None, label
 
 
-def choices(event, party, keyed, tribute):
+def choices(event, party, purse):
+    """What can be done with it now. The purse says for each kind of price what the party has to pay with."""
     actions = []
     for key, move, hero, skill, label in _moves(event, party):
-        price = move.get("price")
-        detail = move.get("detail", "")
-        if price == "key":
-            if not keyed:
-                continue
-            detail = event["clue"]
-        elif price == "empty" and tribute:
+        price, known = move.get("price"), event.get("known")
+        if (key in event.get("tried", ()) or known and move.get("unknown")
+                or price and price != "pool" and not purse.get(price) or move.get("needs") and not purse.get(move["needs"])):
             continue
-        elif price == "item":
-            if not tribute:
-                continue
-            detail = "Give " + tribute
-        elif price == "pool":
+        detail = move.get("detail", "")
+        if price == "pool":
             _, pool, left = _payment(party)
             detail = f"{hero['name']} · Spend 1 of {left} {pool}"
+        elif known and move.get("known"):
+            detail = "You know what to look out for"
         elif skill:
-            detail = " · ".join(s for s in (hero["name"], skill, detail) if s and s != label)
-        actions.append(dict(id=key, label=label, detail=detail))
+            detail = " · ".join(s for s in (hero["name"], skill, detail) if s and s not in label)
+        if price and price not in ("pool", "empty"):
+            detail = " · ".join(filter(None, [purse[price], detail]))
+        actions.append(dict(id=key, label=label, detail=detail, stir=move.get("stir", 0)))
     return actions
 
 
 def attempt(event, action, party, check, state, shut):
-    """Return immediate effects for the caller. Carry lasting effects in the expedition."""
+    """Roll, tell it, and do what it does to the party. What concerns the floor and the bag is left in ``effects``."""
     _, move, hero, skill, label = next(row for row in _moves(event, party) if row[0] == action)
     price = move.get("price")
     if price == "pool":
         _, pool, _ = _payment(party)
         spent = hero["data"].setdefault("spent", {})
         spent[pool] = spent.get(pool, 0) + 1
-    success = label == event["correct"] if move.get("who") == "answer" else not skill or check(hero, skill)
-    text, *effects = move["pass" if success else "fail"]
+    success = (label == event["correct"] if move.get("who") == "answer" else
+               not skill or bool(event.get("known") and move.get("known")) or check(hero, skill, move.get("hard", 0)))
+    text, *written = move["pass" if success else "fail"]
+    words, effects = [mortal.chance.choice(text) if isinstance(text, list) else text], []
+    for effect in written:
+        more = {"state": event.get("opens"), "extra": event.get("extra") and event["opens"], "does": event.get("does")}
+        if effect not in more:
+            effects.append(effect)
+        elif more[effect]:
+            words.append(more[effect][0])
+            effects += more[effect][1:]
     if "reveal" in effects:
-        text += " " + event["map"]
+        words.append(event["map"] + ".")
     if "open" in effects and shut:
         shut.clear()
-        text += " The return gate lifts in the distance."
+        words.append("The return gate lifts in the distance.")
     if "close" in effects:
         to = event["ways"][action.partition(":")[2]]
         shut[to] = event["origin"]
@@ -210,7 +221,17 @@ def attempt(event, action, party, check, state, shut):
             state["edge"] = int(value)
         elif name == "curse":
             state["curse"] = True
-    hurt = party if "harm_all" in effects else [hero] if "harm" in effects else []
-    return dict(success=success and "forgo" not in effects, text=text.format(answer=event["answer"]), hurt=hurt, rest="rest" in effects,
-                give=event["item"] if "give" in effects else event["find"] if "salvage" in effects else "",
-                take=price == "item", fight=fight, solo=hero if "solo" in effects else None)
+        elif name == "kindness":
+            state["kindness"] = state.get("kindness", 0) + 1
+        elif name == "heal_all":
+            for one in state["party"]:
+                mortal.heal(one, one["body"]["hp"] // 4)
+        elif name == "points":
+            for one in party:
+                spent = one["data"].get("spent", {})
+                for pool in spent:
+                    spent[pool] = max(0, spent[pool] - one["body"]["level"])
+    hurt = party * effects.count("harm_all") + [hero] * effects.count("harm")
+    return dict(success=success and "forgo" not in effects, failed=not success, text=" ".join(words).format(**event, who=hero["name"]), hurt=hurt,
+                rest="rest" in effects, give=event["item"] if "give" in effects else event["find"] if "salvage" in effects else "",
+                price=price, fight=fight, solo=hero if "solo" in effects else None, effects=effects, stir=move.get("stir", 0))

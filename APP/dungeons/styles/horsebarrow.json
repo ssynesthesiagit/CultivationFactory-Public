@@ -172,5 +172,170 @@
    ],
    "answer": "The groom pours the milk beside a bed of straw."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Foal Skin Pouch",
+   "look": "A soft pouch with white ears hangs at muzzle height from a turf peg.",
+   "close": "One ear has been sucked down to the bare hide."
+  },
+  {
+   "kind": "container",
+   "name": "Round Dowry Chest",
+   "look": "A round red chest rolls in a cradle of antlers.",
+   "close": "The bride on the lid rides ahead of the lord and has the better bow."
+  },
+  {
+   "kind": "container",
+   "name": "Potter's Last Egg",
+   "look": "A great clay egg stands on end with a lid cut in a jagged line.",
+   "close": "A hoof stamped in the wet clay spoils the potter's boast of a perfect fit."
+  },
+  {
+   "kind": "remains",
+   "name": "Kneeling Suitor",
+   "look": "Still in soft boots, a man's bones kneel with both hands cupped to take a foot.",
+   "close": "A scrap of gold cloth on his brow bears the mark of the ruling house."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Greyhound",
+   "look": "A long dog's ribs make a cage round the leg of a clay groom.",
+   "close": "The silver hairs under its jaw still lie flat where the boy strokes its chin."
+  },
+  {
+   "kind": "records",
+   "name": "Mane Ribbon Song",
+   "look": "A ribbon winds down a post with a black word at every turn.",
+   "close": "A singer has sewn in little red knots where the mare likes a pause.",
+   "reads": "When the white one drops her head, sing low and tell her what the grass tells me."
+  },
+  {
+   "kind": "records",
+   "name": "Brands of Succession",
+   "look": "The flanks of a rawhide herd bear lines of script burnt deep into the hair.",
+   "close": "A hot spoon has turned one son's proud hawk into a plucked duck.",
+   "reads": "By the brands we know the sons of the lord, and by this we know his will."
+  },
+  {
+   "kind": "plant",
+   "name": "Burial Buttercups",
+   "look": "Fat yellow flowers grow upside down from the turf over a pool of lamp fat.",
+   "close": "Each stem bends round a thumb of wax left by a mourner."
+  },
+  {
+   "kind": "plant",
+   "name": "Thunder Salt",
+   "look": "A blue seam of salt splits the earth in the shape of a forked tongue.",
+   "close": "Great flat teeth have scored the salt right down to the root of the seam."
+  },
+  {
+   "kind": "person",
+   "name": "Little Saddle Judge",
+   "look": "A child in a wolf cap weighs handfuls of earth against a silver spur.",
+   "close": "The earth comes from a row of heel prints left by men of rank.",
+   "says": "Too heavy, all of them, and that one even took off his hat.",
+   "wants": "something lighter than a spur"
+  },
+  {
+   "kind": "person",
+   "name": "Mourner with Shears",
+   "look": "A woman clips the long fringe off a black felt tent no bigger than a stool.",
+   "close": "Behind her ear she keeps a tuft of hair the colour of new snow.",
+   "says": "I cut a door for him each night and each dawn I sew it up.",
+   "wants": "black thread"
+  },
+  {
+   "kind": "perilous",
+   "name": "Sky Bow",
+   "look": "A bow of pale horn rests on a ledge above a shaft of crumbling turf.",
+   "close": "The grip bears a child's crooked drawing of the mare with wings."
+  },
+  {
+   "kind": "perilous",
+   "name": "Gilded Nose Bag",
+   "look": "A nose bag sewn with gold lies between the stamping feet of a bronze team.",
+   "close": "A square of the lord's own funeral robe patches the hole her teeth wear through."
+  },
+  {
+   "kind": "spring",
+   "name": "Buried Milk Churn",
+   "look": "A tall churn knocks softly in its pit though nobody works the pole.",
+   "close": "The white foam at the lip carries the scent of the lord's summer pasture."
+  },
+  {
+   "kind": "altar",
+   "name": "Rider's Supper Table",
+   "look": "A low table has a hollow for a bowl and a deep cut for the end of a lance.",
+   "close": "A small second place is scratched in beside the lord's at dog height."
+  },
+  {
+   "kind": "machine",
+   "name": "Hide Windlass",
+   "look": "A drum wrapped in horsehide pulls on ropes that vanish into the turf.",
+   "close": "A row of wooden pegs lets a rider work the drum with a boot."
+  },
+  {
+   "kind": "statue",
+   "name": "Amber Eyed Archer",
+   "look": "A clay archer looks back over his shoulder through a single eye of amber.",
+   "close": "His thumb still draws a bowstring made of hair from his own topknot."
+  },
+  {
+   "kind": "vantage",
+   "name": "Fox Earth",
+   "look": "A fox hole breaks through the turf above a slope of packed hoof marks.",
+   "close": "Two little elbows have worn the lip smooth on either side of the hole."
+  },
+  {
+   "kind": "nest",
+   "name": "Burrowing Owl",
+   "look": "A speckled owl sits on a heap of dung in the hood of a buried cart.",
+   "close": "Hare bones line the rim with the long ones laid across the draught."
+  },
+  {
+   "kind": "game",
+   "name": "Knuckle Herd",
+   "look": "Sheep knuckles stand in a ring of felt round a lone white piece.",
+   "close": "The white piece has a flat side shaved thin enough to show light."
+  },
+  {
+   "kind": "vault",
+   "name": "Lord's Stone Pillow",
+   "look": "A neck rest the size of a coffin bears a deep slot like a swallow's tail.",
+   "close": "The lord in the burial painting wears the missing tail at his belt.",
+   "key": "Swallow Tail Clasp"
+  },
+  {
+   "kind": "cache",
+   "name": "Travellers' Turf Roll",
+   "look": "A neat roll of turf rests green side down against the brown wall.",
+   "close": "Fresh spade cuts stop at a strip of felt marked with the road sign for friends."
+  },
+  {
+   "kind": "trace",
+   "name": "Oats in Wax",
+   "look": "Single grains of oats stand on end in a winding drip of butter wax.",
+   "close": "The pointed ends all lean away from a lamp crushed under a heel."
+  },
+  {
+   "kind": "echo",
+   "name": "Breathing Grass",
+   "look": "A patch of short grass bends under the breath of many horses you cannot see.",
+   "close": "With your cheek to the grass you know every beast by the beat of its heart."
+  },
+  {
+   "kind": "bell",
+   "name": "Mare's Throat Flute",
+   "look": "A flute of yellow bone hangs from a leather wind bag at the end of a rein.",
+   "close": "Small tooth marks run round the mouthpiece where a groom learns the call before he can walk.",
+   "call": "A foal cries once and the turf shakes under running hooves."
+  }
+ ],
+ "stairs": [
+  "The steps sink through bands of summer grass and a mare blows hard below.",
+  "A row of little clay riders descends into a pit loud with the creak of leather.",
+  "Under a lifted flap of felt, hoofbeats run down a ramp too narrow for a horse."
+ ]
 }

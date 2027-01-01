@@ -171,5 +171,170 @@
    "sign": "Black cloth plugs even the smallest cracks.",
    "aim": "keep every seed below ground"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Blindfolded Melon",
+   "look": "A huge dried melon with a hinged rind wears a strip of black silk over each eye.",
+   "close": "New eyes keep budding along the edge of the silk."
+  },
+  {
+   "kind": "container",
+   "name": "Cider King's Throne",
+   "look": "A high seat made from a whole barrel has a little brass latch under the cushion.",
+   "close": "The wood smells of sour apples where the king drums his fingers."
+  },
+  {
+   "kind": "container",
+   "name": "Graft Nurse's Box",
+   "look": "A white box rides in the fork of a branch grown to fit its corners.",
+   "close": "A tiny white pillow keeps the tender tip of the branch from rubbing on the latch."
+  },
+  {
+   "kind": "remains",
+   "name": "Sun Smuggler",
+   "look": "A dead gardener lies under a split in the hill with both palms clapped over his eyes.",
+   "close": "Thin blades of grass grow from the seams of his coat in a perfect stripe."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in Amber",
+   "look": "A picker hangs in a fall of hard sap halfway down a length of knotted vine.",
+   "close": "His mouth still holds the shape of a bite missing from a nearby pear."
+  },
+  {
+   "kind": "records",
+   "name": "Family Tree",
+   "look": "A living scroll of bark joins the names of fruit to the names of their gardeners.",
+   "close": "A new twig splits the line where a plum takes a pear for a husband.",
+   "reads": "From the first tree down, let each new branch inherit the debts of both parents."
+  },
+  {
+   "kind": "records",
+   "name": "Night Watch Rind",
+   "look": "A long coil of apple peel bears pinprick letters that shine green through the skin.",
+   "close": "A guard has pinned the fresh end down with the point of his knife.",
+   "reads": "At each change of watch I count the holes that let in day."
+  },
+  {
+   "kind": "plant",
+   "name": "Lantern Loquats",
+   "look": "Yellow fruits light up one by one as a grub moves along the stem.",
+   "close": "A little shade of folded leaf directs the light onto a graft too small to see by day."
+  },
+  {
+   "kind": "plant",
+   "name": "Blind Man's Ginger",
+   "look": "Knuckles of white ginger tap at the boards from below.",
+   "close": "A cook has knocked back hard enough to leave the print of a cleaver handle."
+  },
+  {
+   "kind": "person",
+   "name": "Root Barber",
+   "look": "A thin man kneels with a pair of shears under a curtain of talking roots.",
+   "close": "The roots on his own chin end in little bows.",
+   "says": "They all ask for a trim and then they all scream.",
+   "wants": "a dab of clove oil"
+  },
+  {
+   "kind": "person",
+   "name": "Bride of the Dark",
+   "look": "A bride in a gown of pressed flowers waits with a spade across her lap.",
+   "close": "Her red veil has a black lining on the side toward the hilltop.",
+   "says": "I marry the next man who digs us a house with no windows.",
+   "wants": "a second spade"
+  },
+  {
+   "kind": "perilous",
+   "name": "Hook of White Jade",
+   "look": "A jade hook bobs on a thorn whip that lashes out whenever a drop of sap falls.",
+   "close": "Young thorns curl into hooks of their own along the handle."
+  },
+  {
+   "kind": "perilous",
+   "name": "Cider King's Crown",
+   "look": "A gold crown floats between the great wooden jaws of a working cider press.",
+   "close": "A plum stone sits in the socket meant for the largest jewel."
+  },
+  {
+   "kind": "spring",
+   "name": "Honey Root",
+   "look": "A thick root bends over a stone cup and weeps a clear sweet stream.",
+   "close": "Round scars along its length mark the cups of earlier harvests."
+  },
+  {
+   "kind": "altar",
+   "name": "Burial Bed",
+   "look": "A patch of turned earth holds a row of little headstones for seeds that taste the sun.",
+   "close": "A gardener has set a black parasol over the newest mound."
+  },
+  {
+   "kind": "machine",
+   "name": "Pollination Fan",
+   "look": "A giant moth wing stretches across the spokes of a wheel linked to a hand pump.",
+   "close": "Pollen clogs the carved nostrils of the dragon that blows on the wheel."
+  },
+  {
+   "kind": "statue",
+   "name": "Founder in Pearwood",
+   "look": "A pearwood woman cups a green jade seed against her heart.",
+   "close": "Her arms grow a little tighter each spring and the stone cuts into the grain."
+  },
+  {
+   "kind": "vantage",
+   "name": "Hollow Taproot",
+   "look": "A shaft of amber light runs through the core of a great root into the orchard below.",
+   "close": "Pickers have cut chin rests in the lip at different heights."
+  },
+  {
+   "kind": "nest",
+   "name": "Pulp Nursery",
+   "look": "A fat white moth fans a hollow in a pear big enough to shelter a child.",
+   "close": "Small jaws have eaten a ring of lace round the edge."
+  },
+  {
+   "kind": "game",
+   "name": "Pip Market",
+   "look": "Players’ stakes sit in little scales beside a row of numbered oranges.",
+   "close": "One orange wears a fine seam of yellow thread under its leaf."
+  },
+  {
+   "kind": "vault",
+   "name": "Heartwood Room",
+   "look": "A round iron door sits deep in the rings of the oldest trunk.",
+   "close": "A narrow hole through the door forks like the first roots of a seed.",
+   "key": "Sprouting Bronze Bean"
+  },
+  {
+   "kind": "cache",
+   "name": "False Graft",
+   "look": "A swollen knot of wax on a low bough has a cloth pull tab.",
+   "close": "The branch under the wax still bears the mark of a hungry picker’s teeth."
+  },
+  {
+   "kind": "trace",
+   "name": "Pollen Smears",
+   "look": "A trail of red pollen brushes the undersides of leaves just above your knees.",
+   "close": "Under the lowest bough the red streak splits into the marks of two crawling elbows."
+  },
+  {
+   "kind": "echo",
+   "name": "Pruner's Scar",
+   "look": "A cut the size of a gate beats slowly under a sheet of new bark.",
+   "close": "Your arm lifts with the old gardener’s dread of making the first cut."
+  },
+  {
+   "kind": "bell",
+   "name": "Ripe Fruit Gong",
+   "look": "A heavy gourd swings by its stem beside a copper disc green with sap.",
+   "close": "A deep round dent fits the gourd at the height of harvest.",
+   "call": "A ripe thud rolls through the roots and ladders come down."
+  }
+ ],
+ "stairs": [
+  "A stair winds down inside a root and the wood creaks with the weight of fruit below.",
+  "White petals drift up through the slats of a ladder to the buzz of waking bees.",
+  "Below the press a dark run of steps smells of apples and rings with the bite of saws."
  ]
 }

@@ -174,5 +174,170 @@
    ],
    "answer": "The family rigs hammocks under a patched awning."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Hawser House",
+   "look": "A little tin house travels between wrecks on a rope with its chimney for a handle.",
+   "close": "The door bears a rent demand from each end of the rope."
+  },
+  {
+   "kind": "container",
+   "name": "Cooper's Pet Barrel",
+   "look": "A short barrel on four carved legs trots back and forth on a leash with the swell.",
+   "close": "A boy has chalked a name on its collar and a curly tail on the bung."
+  },
+  {
+   "kind": "container",
+   "name": "School Map Chest",
+   "look": "A chest wide enough for a sail has the whole town painted across its lid.",
+   "close": "Little brass hinges let the schoolmaster move a street when it drifts too far."
+  },
+  {
+   "kind": "remains",
+   "name": "Bridge Keeper",
+   "look": "A dead man hangs by his elbows between the rails of a bridge with no planks.",
+   "close": "The fare board at his feet still offers half price to swimmers."
+  },
+  {
+   "kind": "remains",
+   "name": "Chapel Carpenter",
+   "look": "A woman's bones lie in the curve of a half built boat small enough for one.",
+   "close": "She has carved a seat in the bow for the little god from the chapel roof."
+  },
+  {
+   "kind": "records",
+   "name": "Soup Treaty",
+   "look": "A strip of sail nailed to a bread board carries the seals of the hungry streets.",
+   "close": "A splash of broth makes the terms of surrender clear through the back of the sail.",
+   "reads": "Until the cooks bring our hearths back alongside, we the undersigned agree to the following."
+  },
+  {
+   "kind": "records",
+   "name": "Lessons in Knots",
+   "look": "A child's brushwork runs in loops round a great knot drawn on a door.",
+   "close": "A small hand has rubbed out the part where the town comes to pieces.",
+   "reads": "Teacher says to tell a big knot by the little knots that hold it, so I start here."
+  },
+  {
+   "kind": "plant",
+   "name": "Roof Melons",
+   "look": "Green melons swing in old hair nets from a vine that spans two roofs.",
+   "close": "One net stretches tight enough to pull a roof tile loose with every swell."
+  },
+  {
+   "kind": "plant",
+   "name": "Pitch Honey",
+   "look": "Black honey beads on a slab of comb under a seam of warm tar.",
+   "close": "The bees seal each cell with a fleck of sailcloth from a different ship."
+  },
+  {
+   "kind": "person",
+   "name": "Street Angler",
+   "look": "A stout man fishes with a grappling hook from a stool bolted to a door.",
+   "close": "The hook fits an iron eye set into the far end of his front steps.",
+   "says": "Mind your feet, neighbour, I'm about to reel in the lane.",
+   "wants": "a straight iron hook"
+  },
+  {
+   "kind": "person",
+   "name": "Bride of Two Streets",
+   "look": "Between two wedding candles that keep drifting apart, a bride in red fights to shield both flames.",
+   "close": "A single red thread runs from her wrist across the gap to a man's sleeve.",
+   "says": "We had one house when we started the vows.",
+   "wants": "a plank long enough for two"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Soup Boat",
+   "look": "A little silver boat circles in a whirl of scalding broth below a split kitchen floor.",
+   "close": "A spoon sticks up for a mast with the cooks' flag tied to its handle."
+  },
+  {
+   "kind": "perilous",
+   "name": "Mayor's Gold Chain",
+   "look": "A gold chain stretches between two mastheads that bang together without warning.",
+   "close": "Every street has its own link and the tavern has quietly taken two."
+  },
+  {
+   "kind": "spring",
+   "name": "Cloud Catcher",
+   "look": "A fine net combs the mist into drops that roll down a cord to a cup.",
+   "close": "A knot in the cord lets the next house have a turn when the cup tips over."
+  },
+  {
+   "kind": "altar",
+   "name": "Lost Streets Hearth",
+   "look": "A clay stove at the edge of the deck has a mouth that faces out to sea.",
+   "close": "Names of streets that drift away run round the rim in rings of soot."
+  },
+  {
+   "kind": "machine",
+   "name": "Neighbour Wheel",
+   "look": "Every front door on a length of rope jumps when a ship's wheel turns a finger's width.",
+   "close": "Deep heel marks show how many neighbours it takes to bring the grocer close."
+  },
+  {
+   "kind": "statue",
+   "name": "Old Mother Prow",
+   "look": "A carved woman with a garnet nose leans out of the wall to spit into the sea.",
+   "close": "Below her chin a painted warning tells new tenants when to duck."
+  },
+  {
+   "kind": "vantage",
+   "name": "Inn Sign Perch",
+   "look": "A broad wooden wine jar swings out over the lane on a pair of long hooks.",
+   "close": "The back has a seat cut just wide enough for the innkeeper to watch for debtors."
+  },
+  {
+   "kind": "nest",
+   "name": "Cat of Nine Roofs",
+   "look": "A brindled cat lies across a row of mooring ropes with a paw on each loose end.",
+   "close": "Nine little bells on its collar carry nine names for the same cat."
+  },
+  {
+   "kind": "game",
+   "name": "Anchor Toss",
+   "look": "Little lead anchors on strings lie round a tub of floating model houses.",
+   "close": "The house with the richest prize has a strip of soap along the eaves."
+  },
+  {
+   "kind": "vault",
+   "name": "Common Anchor Chest",
+   "look": "A chest bolted through two keels bears a hollow like a many pointed star.",
+   "close": "The points trace the shape of the great knot seen from the top of the mast.",
+   "key": "Star of Ropes"
+  },
+  {
+   "kind": "cache",
+   "name": "Mock Mooring",
+   "look": "Both ends of a thick coil vanish into the same nail hole in the deck.",
+   "close": "A ferryman's mark on the boards tells friends to lift the whole coil like a lid."
+  },
+  {
+   "kind": "trace",
+   "name": "White Axe Prints",
+   "look": "Little white crescents mark the ropes from one house to the next.",
+   "close": "The cuts grow deeper as the white paint wears off the blade."
+  },
+  {
+   "kind": "echo",
+   "name": "Knot Master's Hammock",
+   "look": "The whole town rolls round one perfectly still hammock.",
+   "close": "One touch and you feel the pull of every home in town on a single finger."
+  },
+  {
+   "kind": "bell",
+   "name": "Fire Drum",
+   "look": "A drum made from the bottom of a wine vat hangs above a rack of buckets.",
+   "close": "A burnt patch on the hide shows how close the last fire came.",
+   "call": "The drum booms and buckets clatter from roof to roof."
+  }
+ ],
+ "stairs": [
+  "A stair folds down between two hulls with a creak like a mast in a gale.",
+  "Below a trapdoor marked Lower Market, fish swim past the steps and hawkers sing out their prices.",
+  "Lanterns on the ladder knock against a sunken roof where someone is still cooking."
+ ]
 }

@@ -170,5 +170,170 @@
    "sign": "A lone set of prints crosses each scorch mark.",
    "aim": "beat the bolt across the longest span"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Kite Post Cylinder",
+   "look": "A copper cylinder rides down a sloping wire in little spurts of blue fire.",
+   "close": "The end cap bears the valley forge’s mark burnt clean through a strip of rain hide."
+  },
+  {
+   "kind": "container",
+   "name": "Drummer's Storm Chest",
+   "look": "A chest of stitched oxhide jumps in time with the thunder on four short springs.",
+   "close": "A row of old drumheads makes up the lid with the split parts neatly staggered."
+  },
+  {
+   "kind": "container",
+   "name": "Victor's Cloud",
+   "look": "A bronze trophy shaped like a storm cloud hangs low over the rail at the turn.",
+   "close": "Each name cut into the lid trails a little bolt down the side."
+  },
+  {
+   "kind": "remains",
+   "name": "Runner in the Rock",
+   "look": "A dead runner lies in a black groove across the ridge with his hair still standing up.",
+   "close": "The hand stretched out ahead of him falls a finger short of a copper print."
+  },
+  {
+   "kind": "remains",
+   "name": "Tail Cutter",
+   "look": "A charred body swings in a great knot of kite tails below the mast.",
+   "close": "The shears at its belt have melted into a single silver blade."
+  },
+  {
+   "kind": "records",
+   "name": "Strike Cloth",
+   "look": "A white silk strip hangs between posts with forks of black writing burnt down it.",
+   "close": "A little red runner marks the point where each fork overtakes the crew.",
+   "reads": "Lay this silk against the ridge at noon to read the course of the bolt."
+  },
+  {
+   "kind": "records",
+   "name": "Forge Receipt",
+   "look": "A thin sheet of hammered copper curls back on itself when the sky lights up.",
+   "close": "The smith punches a hole beside each charge that reaches the valley hot enough to weld.",
+   "reads": "To the captain above the clouds, I pay for fire delivered to my anvil."
+  },
+  {
+   "kind": "plant",
+   "name": "Thunder Pearls",
+   "look": "Blue beads of melted sand pop out of the grounding pit in the rain.",
+   "close": "A ring of little pits shows where the last crew digs them out with bare nails."
+  },
+  {
+   "kind": "plant",
+   "name": "Storm Tea",
+   "look": "Black tea leaves on the edge of the walk turn silver one breath before a flash.",
+   "close": "Old runners pinch off just the tips that point away from the mast."
+  },
+  {
+   "kind": "person",
+   "name": "Start Line Granny",
+   "look": "A woman in a coat of clay discs holds her braid straight out to test the air.",
+   "close": "The last inch of hair burns with a blue flame that leaves no ash.",
+   "says": "When I say go, you should already be gone.",
+   "wants": "a pot of hair oil"
+  },
+  {
+   "kind": "person",
+   "name": "Tailor of Tails",
+   "look": "A man sits astride a mast sewing red silk to the back of a copper ray.",
+   "close": "His needle trails a spark all the way through the cloth.",
+   "says": "Give me a tail long enough and I can sew two storms together.",
+   "wants": "a bolt of red silk"
+  },
+  {
+   "kind": "perilous",
+   "name": "Gold Relay Rod",
+   "look": "A gold rod lies halfway across a wire span where white fire races from post to post.",
+   "close": "The grip holds the prints of two hands passing it on too late."
+  },
+  {
+   "kind": "perilous",
+   "name": "Storm Falcon's Hood",
+   "look": "A jewelled hood flaps from a hook beyond the reach of a wildly swinging mast ladder.",
+   "close": "Fine brass mesh over the eyes bears a tiny burn at the centre of each hole."
+  },
+  {
+   "kind": "spring",
+   "name": "Cloud Sponge",
+   "look": "A great grey sponge drinks the passing cloud and drips into a runner’s open flask.",
+   "close": "The neck of the flask bends sideways for a mouth going by at speed."
+  },
+  {
+   "kind": "altar",
+   "name": "First Flash Cairn",
+   "look": "A bowl of black sand sits on a cairn of clay shoes pointing toward the storm.",
+   "close": "Melted coins join heel to toe all the way round."
+  },
+  {
+   "kind": "machine",
+   "name": "Thunder Shuttle",
+   "look": "A clay lever slides a copper shuttle between wires leading off opposite sides of the peak.",
+   "close": "The wire toward the forge shines from use while a spider spins across the other."
+  },
+  {
+   "kind": "statue",
+   "name": "Boy on the Bolt",
+   "look": "A bronze boy rides a jagged bar of light with a yellow diamond between his teeth.",
+   "close": "His maker gives him a trailing foot just touching the back of the runner ahead."
+  },
+  {
+   "kind": "vantage",
+   "name": "Eye of the Kite",
+   "look": "A great round hole in a grounded kite frames the walks when the wind lifts its head.",
+   "close": "A lookout has sewn an eyelid on a cord to cut the glare."
+  },
+  {
+   "kind": "nest",
+   "name": "Spark Swifts",
+   "look": "Little birds streak blue between a nest of fine wire and the tip of the spire.",
+   "close": "Each chick opens its bill for the spark on its mother’s tongue."
+  },
+  {
+   "kind": "game",
+   "name": "Bet on Thunder",
+   "look": "Two copper cups marked Near and Far jump on a strip of hide beside the stakes.",
+   "close": "The twins who keep the stakes have scratched each other’s names off the cups."
+  },
+  {
+   "kind": "vault",
+   "name": "Chest of the White Bolt",
+   "look": "A white iron chest hangs clear of the rock on thick ropes of dry silk.",
+   "close": "A scar with six sharp bends runs from the highest corner into the keyhole.",
+   "key": "Crooked Sky Nail"
+  },
+  {
+   "kind": "cache",
+   "name": "Relay Post Collar",
+   "look": "A clay collar slips down a relay post to show a roll of dry hide.",
+   "close": "The runner who stows it leaves a little thumb hook on the uphill side."
+  },
+  {
+   "kind": "trace",
+   "name": "Burning Raindrops",
+   "look": "Drops of rain hiss into steam along a narrow path across the wet stone.",
+   "close": "Small flecks of copper mark where a frayed tail drags behind its owner."
+  },
+  {
+   "kind": "echo",
+   "name": "Gap in the Rain",
+   "look": "Rain parts round the shape of a runner bent low for the start.",
+   "close": "You feel his first wild hope when the bolt hangs still and his foot comes down."
+  },
+  {
+   "kind": "bell",
+   "name": "Thunder Sheet",
+   "look": "A broad sheet of beaten tin bows in the wind under a short tug rope.",
+   "close": "The edges curl round the finger holes where the caller takes hold in a gale.",
+   "call": "Two quick peals of false thunder bring a shout from the relay."
+  }
+ ],
+ "stairs": [
+  "Steps cut into black stone drop through the cloud to the snap of wet kite silk.",
+  "Rain steams on the first rung and a drum below beats faster with each flash.",
+  "A copper line dives beside the stair, buzzing high enough to hurt your teeth."
  ]
 }

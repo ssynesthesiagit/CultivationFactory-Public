@@ -30,7 +30,7 @@ USED = TEXT["USED"].rstrip("\n")
 SEARCHES = TEXT["SEARCHES"].rstrip("\n")
 REST = re.compile(r" (?:of|for|that|who|you|with|without|on|in|from|off|to|the|nobody|everyone|heard|looking|fed|cut|signed|dated|broken in)\b.*", re.I)
 HEALS = re.compile(r"regains? `?(\d+d\d+(?: \+ \d+)?)`? Hit Points")
-RETURNS = re.compile(r"Regain expended CP, Stamina, or Resonance equal to (twice )?your Proficiency Bonus")
+RETURNS = re.compile(r"Regain expended Stamina, Qi, Resonance, or Chakra Points equal to (twice )?your Proficiency Bonus")
 
 
 @lru_cache(maxsize=1)
@@ -574,6 +574,30 @@ def fought(scene, one: dict, pieces: dict[str, int]) -> list[dict]:
     return marks
 
 
+def swallow(one: dict, item: dict, heals: int) -> list[dict]:
+    """What a pill does for the body outside a fight."""
+    data, marks = one["data"], []
+    if item["name"] == "Nine-Revolution Restoration Pill":
+        if data.get("restored"):
+            return marks
+        data["restored"] = True
+    if heals:
+        mortal.heal(one, heals)
+        marks.append({"type": "heal", "text": f"{one['name']} recovers {heals}: {mortal.hp(one)} of {one['body']['hp']} HP"})
+    if item["name"] == "Imperial Feast of Returning Spring":
+        data["feast"] = True
+    if (returns := RETURNS.search(text(item))) and (spent := data.get("spent")):
+        key = "elixir" if returns[1] else "returned"
+        if data.get(key):
+            return marks
+        data[key] = True
+        pool = max(spent, key=spent.get)
+        back = min(spent[pool], one["body"]["pb"] * (2 if returns[1] else 1))
+        spent[pool] -= back
+        marks += [{"type": "heal", "text": f"+{back} {pool}"}] * (back > 0)
+    return marks
+
+
 def spend(scene, use: dict) -> list[dict]:
     """One use of it is gone, and what it did for the body of a player's character counts."""
     one, item = next((one for one in scene.living if one["id"] == use["on"]), None), scene.world.thing(use["item"])
@@ -591,24 +615,8 @@ def spend(scene, use: dict) -> list[dict]:
             data["pills"] = max(0, data.get("pills", 0) - 1)
             if mark := next((mark for mark in data.get("marks", []) if mark["from"] == "pill"), None):
                 marks += scars.eases(one, mark)
-    if one and item["name"] == "Nine-Revolution Restoration Pill":
-        if one["data"].get("restored"):
-            return marks
-        one["data"]["restored"] = True
-    if one and use["heals"]:
-        mortal.heal(one, use["heals"])
-        marks.append({"type": "heal", "text": f"{one['name']} recovers {use['heals']}: {mortal.hp(one)} of {one['body']['hp']} HP"})
-    if one and item["name"] == "Imperial Feast of Returning Spring":
-        one["data"]["feast"] = True
+    if one:
+        marks += swallow(one, item, use["heals"])
     if one and item["name"] == "Clear-Mind Study Incense":
         one["data"]["incense"] = scene.world.now + 60
-    if one and (returns := RETURNS.search(text(item))) and (spent := one["data"].get("spent")):
-        key = "elixir" if returns[1] else "returned"
-        if one["data"].get(key):
-            return marks
-        one["data"][key] = True
-        pool = max(spent, key=spent.get)
-        back = min(spent[pool], one["body"]["pb"] * (2 if returns[1] else 1))
-        spent[pool] -= back
-        marks += [{"type": "heal", "text": f"+{back} {pool}"}] * (back > 0)
     return marks

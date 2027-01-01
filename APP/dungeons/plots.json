@@ -967,14 +967,13 @@
     },
     "horn": {
       "clock": "Hunting horn",
-      "hunt": true,
       "loss": "The long note sounds. A net drops from above and the hunter draws the corners tight.",
       "lines": [
         "A little brass horn taps against a buckle.",
         "A short length of chain drags over the floor.",
         "The hunter gives a soft rising whistle."
       ],
-      "warning": "A hunter follows the trail. Double back into the hunter and the net drops."
+      "warning": "A hunter follows your trail and is in no hurry."
     },
     "gate": {
       "clock": "Gate gives way",
