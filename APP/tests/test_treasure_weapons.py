@@ -24,12 +24,12 @@ def test_weapon_and_armour_are_of_the_level_and_wealth_decides_the_rest():
     from factory_authoring.treasure_armor import armor_grade
     from factory_authoring.treasure_catalog import treasure_plan
 
-    for level, weapon, armour in ((2, "Spiritual", None), (3, "Spiritual", "Spiritual"), (5, "Saint", "Spiritual"), (8, "Saint", "Saint"), (10, "Saint", "Saint"),
+    for level, weapon, armour in ((2, "Spiritual", "Spiritual"), (3, "Spiritual", "Spiritual"), (5, "Saint", "Spiritual"), (8, "Saint", "Saint"), (10, "Saint", "Saint"),
                                   (13, "Sovereign", "Saint"), (15, "Sovereign", "Saint"), (18, "Imperial", "Sovereign"), (20, "Imperial", "Sovereign")):
         for background in (ORPHAN, HEIR):
             assert weapon_grade(level, background)["grade"] == weapon
-            assert (armor_grade(level, background) or {"grade": None})["grade"] == armour
-        assert 0 <= treasure_plan(level, ORPHAN, BODY)["purse_gt"] < treasure_plan(level, HEIR, BODY)["purse_gt"]
+            assert armor_grade(level, background)["grade"] == armour
+        assert 0 <= treasure_plan(level, ORPHAN, BODY, armor_taken=level > 2)["purse_gt"] < treasure_plan(level, HEIR, BODY)["purse_gt"]
 
 
 def test_enchantments_fill_but_never_exceed_capacity():
@@ -52,10 +52,8 @@ def test_armor_follows_the_path_kit():
     assert {row["armor_category"] for row in chassis_options(BODY)} == {"light", "medium", "shield"}
 
 
-def test_purchases_respect_budget_signature_grade_and_attunement():
-    from factory_authoring.treasure_catalog import (
-        ATTUNEMENT_SLOTS, consumable_options, resolve_treasure_catalog, treasure_plan, wondrous_options,
-    )
+def test_only_the_purse_and_the_grade_of_the_realm_limit_what_is_bought():
+    from factory_authoring.treasure_catalog import consumable_options, resolve_treasure_catalog, treasure_plan, why_not, wondrous_options
 
     plan = treasure_plan(18, HEIR, BODY)
     wondrous: list[str] = []
@@ -65,8 +63,9 @@ def test_purchases_respect_budget_signature_grade_and_attunement():
     while options := consumable_options(plan, consumables, wondrous):
         consumables.append(max(options, key=lambda row: row["batch_price_gt"])["consumable_id"])
     resolved = resolve_treasure_catalog(target_cl=18, background_id=HEIR, path_id=BODY, wondrous_ids=wondrous, consumable_ids=consumables)
-    assert all(row["grade"] != "Imperial" for row in resolved["wondrous"])
-    assert plan["attunement_used"] + sum(row["attunement_slots"] for row in resolved["wondrous"]) <= ATTUNEMENT_SLOTS
+    assert [row["grade"] for row in resolved["wondrous"]].count("Imperial") == 4
+    low = treasure_plan(13, HEIR, BODY)
+    assert why_not(low, "wondrous", wondrous[0], low["purse_gt"]) == "100,000 gold taels. Imperial: from level 15 on."
     assert resolved["wondrous_value_gt"] + resolved["consumable_value_gt"] <= plan["purse_gt"]
     with pytest.raises(FoundryError):
         resolve_treasure_catalog(target_cl=18, background_id=ORPHAN, path_id=BODY, wondrous_ids=wondrous, consumable_ids=[])
@@ -88,6 +87,20 @@ def test_whoever_goes_without_keeps_the_money_and_the_poor_buy_treasures_too():
     spent = wonder["value_gt"] + pill["batch_price_gt"]
     bought = {"target_cl": 15, "wondrous_ids": [wonder["treasure_id"]], "consumable_ids": [pill["consumable_id"]]}
     assert coin(treasure_purchases=bought) - coin() == round((12100 - spent) * 100)
+
+
+def test_a_lower_grade_leaves_the_difference_and_a_kit_without_a_choice_keeps_its_id():
+    from character_creation.constructed_arts.records import construct_starting_kit
+
+    def kit(**grade):
+        weapon = {"target_cl": 15, "chassis_id": JIAN, "material_id": material_options("Sovereign")[0]["material_id"], "enchantment_ids": [], **grade}
+        return construct_starting_kit(background_id=HEIR, path_id=BODY, path_option="option_b", picks={}, seed="purse", treasure_weapon=weapon,
+                                      treasure_purchases={"target_cl": 15, "wondrous_ids": [], "consumable_ids": []})
+
+    best, lower = kit(), kit(grade="Saint")
+    assert "grade" not in best["treasure_weapon"]
+    assert lower["resolved"]["treasure_weapon"]["grade"] == "Saint"
+    assert lower["resolved"]["coin_cc"] - best["resolved"]["coin_cc"] == (20000 - 2000) * 100
 
 
 def test_heaven_mark_holds_one_more():

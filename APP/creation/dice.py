@@ -10,7 +10,7 @@ from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
 from combat.table_advance import default_spread
 from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
-from factory_authoring import names, path_access
+from factory_authoring import names, path_access, treasure_catalog
 
 from .menus import JOBS, jobs
 from .rows import ABILITIES, SKILL_ABILITY, numbers
@@ -39,7 +39,7 @@ class Dice:
         if name == "people":
             return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = self.found(walk.level) if name == "manuals" else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger") or name.startswith("raise:") else 1
+            needs = self.found(walk.level) if name == "manuals" else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -158,6 +158,30 @@ class Dice:
             return 1.5 ** (self.hand(walk, option["line"]) - 10) if option["group"] == "Weapons" else 0.02
         made_for = set(walk.menus.treasures[option["id"]].get("aspect_influences") or ()) & {path_access.access()[key]["name"] for key in walk.have["aspects"]}
         return {"Mortal": 0.02, "Spiritual": 3.0, "Saint": 9.0, "Sovereign": 27.0, "Imperial": 81.0}[option["group"]] * (10.0 if made_for else 1.0) * 10.0 ** len(set(jobs(option["id"])) & set(self.lacks(walk)))
+
+    @staticmethod
+    def worth(rows: list[dict[str, Any]], kind: str, purse: float, left: float) -> list[str]:
+        """What is left goes into goods worth a good part of the whole purse: a few fine things, not many trifles."""
+        key, price = treasure_catalog.GOODS[kind]
+        return [row[key] for row in rows if purse / 20 <= row[price] <= left]
+
+    def wonders(self, walk: Any, plan: dict[str, Any], chosen: list[str], supplies: list[str], slots: int) -> list[str]:
+        """The best treasure for the key ability that the purse pays for, then others that can be worn and attuned beside it.
+        After the first a tenth stays for supplies, unless the player chose them already."""
+        mine = [treasure_catalog.goods("wondrous")[key] for key in chosen]
+        slots -= sum(row["attunement_slots"] for row in mine)
+        worn, raises = [row["body_slot"] for row in mine], lambda row: (row.get("ability_enhancement") or {}).get("ability")
+        raised = {raises(row) for row in mine} - {None}
+        rows = [row for row in treasure_catalog.wondrous_options(plan, chosen, supplies) if row["attunement_slots"] <= slots and raises(row) not in raised
+                and (not row["body_slot"] or worn.count(row["body_slot"]) < 1 + (row["body_slot"] == "Fingers"))]
+        key = [row for row in rows if raises(row) == walk.choices[f"key:{walk.have['paths'][0]}"][0]]
+        if key:
+            return [max(key, key=lambda row: row["value_gt"])["treasure_id"]]
+        spare = plan["purse_gt"] / 10 if chosen and not supplies else 0
+        return self.worth(rows, "wondrous", treasure_catalog.left_gt(plan, [], supplies), treasure_catalog.left_gt(plan, chosen, supplies) - spare)
+
+    def supplies(self, plan: dict[str, Any], wonders: list[str], chosen: list[str]) -> list[str]:
+        return self.worth(treasure_catalog.consumable_options(plan, chosen, wonders), "consumables", treasure_catalog.left_gt(plan, wonders, []), treasure_catalog.left_gt(plan, wonders, chosen))
 
     def _subpath(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return (6.0 if option["group"] == "Open" else 1.0) * (0.2 + len(walk.menus.subpath_aspects[option["id"]] & walk.have["aspects"]))

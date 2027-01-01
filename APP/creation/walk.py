@@ -4,7 +4,6 @@
 """
 from __future__ import annotations
 
-import re
 from typing import Any, Callable, Iterable
 
 import path_keys
@@ -22,7 +21,7 @@ from proficiency_bonus import ability_cap, proficiency_bonus
 from stage2.ability_changes import ability_change_rule, published_path_records
 
 from .dice import Dice
-from .menus import SCORE_RISES, kit_label, line, weapon_line
+from .menus import SCORE_RISES, gold, kit_label, treasure_rows, weapon_line
 from .rows import ABILITIES, numbers, path_level
 
 CHAPTERS = (("idea", "Idea"), ("path", "Path"), ("dao", "Dao"), ("origin", "Origin"), ("body", "Body"), ("arts", "Arts"), ("gear", "Gear"), ("person", "Person"))
@@ -40,16 +39,6 @@ Why = Callable[[str], str | None]
 def sentence(reasons: list[str]) -> str:
     words = "; ".join(dict.fromkeys(reason.removeprefix("GM: ") for reason in reasons)).rstrip(".")
     return words[:1].upper() + words[1:] + "."
-
-
-def treasure_rows(rows: list[dict[str, Any]], key: str, text: str = "text", price: str = "") -> list[Option]:
-    """Treasury and Armory entries as options: grade, price and the first words of what each does, past the title it opens with."""
-    return [{"id": row[key], "name": row["name"], "line": (f"{gold(row[price])}. " if price else "") + line(re.sub(r"^\*\*[^*]+\*\*\s*", "", row[text])),
-             "group": row.get("grade") or row.get("minimum_grade") or ""} for row in rows]
-
-
-def gold(amount: float) -> str:
-    return f"{amount:,.10g} gold taels"
 
 
 def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -> list[dict[str, str]]:
@@ -95,6 +84,7 @@ class Walk:
         self.features: list[str] = []  # what its Paths and Subpaths have taught it
         self.stood: dict[str, int] = {}  # the level of each Path
         self.scores = numbers(self.wanted.get("scores", []))
+        self.shelves: dict[str, dict[str, dict[str, Any]]] = {}  # the treasures and supplies out of reach, and why
         self.built: dict[str, dict[str, str]] = {}
         self.taught: dict[str, list[str]] = {}
         self.forms: dict[str, list[str]] = {}  # by Aspect: the picked form of it, or those that are open
@@ -435,19 +425,21 @@ class Walk:
         for record_id in self.slot(chapter, name, label, options, why=why, shared="talents", level=cl, **extra):
             self.learn_talent(record_id, cl)
 
-    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]], rolled: int = 99, **extra: Any) -> list[str]:
-        """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse."""
+    def stack(self, chapter: str, name: str, label: str, options: list[Option], needs: int, legal: Callable[[list[str]], list[str]],
+              why: Callable[[str, list[str]], str | None] = lambda key, chosen: "No room or budget left for it.", rolled: Callable[[list[str]], list[str]] | None = None, shared: str | None = None, **extra: Any) -> list[str]:
+        """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse. ``rolled``: what the dice would take next."""
         names = {row["id"]: row["name"] for row in options}
         picked: list[str] = []
         for record_id in self.wanted.get(name, []):
             if record_id in legal(picked):
                 picked.append(record_id)
             else:
-                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""), "why": "No room or budget left for it."})
-        while self.rolls(chapter, optional=True) and name not in self.wanted and len(picked) < min(needs, rolled) and (left := set(legal(picked))):
+                self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""),
+                                     "why": why(record_id, picked) if record_id in names else "Not one of the choices here any more."})
+        while self.rolls(chapter, optional=True) and name not in self.wanted and len(picked) < needs and (left := set((rolled or legal)(picked))):
             picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
-        open_ids = set() if self.quiet else {*legal(picked), *picked}
-        return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else "No room or budget left for it.", True, None, **extra)
+        open_ids = set() if self.quiet or shared else {*legal(picked), *picked}
+        return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else why(key, picked), True, shared, **extra)
 
     def versions(self, began: int = 0) -> None:
         """A version for each Aspect that has none yet, once its other arts are known, and the talents that versions bring.
@@ -540,15 +532,20 @@ class Walk:
         def left(chosen: list[str]) -> int:
             return purse - sum(goods[key]["price"] for key in chosen if key in goods)
 
-        bought = self.stack("gear", "bought", "Bought with silver", self.menus.goods, 12,
-                          lambda chosen: [key for key, row in goods.items() if key not in chosen and row["price"] <= left(chosen)], rolled=3)
+        def paid(chosen: list[str]) -> list[str]:
+            return [key for key, row in goods.items() if key not in chosen and row["price"] <= left(chosen)]
+
+        bought = self.stack("gear", "bought", "Bought with silver", self.menus.goods, 12, paid, rolled=lambda chosen: paid(chosen) if len(chosen) < 3 else [])
         if not self.quiet:
             self.chapters["gear"][-1]["line"] = f"{left(bought) / 10:g} of {purse / 10:g} silver taels left."
         return bought
 
     def treasures(self, path_id: str, background_id: str) -> None:
         """What the starting budget of a higher level buys: a weapon, armour, wonders and supplies. The rest stays money."""
-        plan = treasure_catalog.treasure_plan(self.level, background_id, path_id)
+        def split(**taken: Any) -> dict[str, Any]:
+            return treasure_catalog.treasure_plan(self.level, background_id, path_id, **taken)
+
+        plan, begun = split(), len(self.chapters["gear"])
         budget = gold(plan["budget_gt"])
 
         def handled(aspects: Iterable[str]) -> set[str]:
@@ -557,41 +554,67 @@ class Walk:
 
         # Whoever is too weak for the weapons of their Aspects carries one that their Path trains.
         fits = handled(self.have["aspects"]) or handled(())
-        grade = plan["weapon_grade"]
+        grade = self.treasure_grade("weapon", treasure_weapons.authority(), plan, plan["budget_gt"])
+        plan = split(weapon_grade=grade)
         weapons = [{"id": row["item_id"], "name": row["name"], "line": weapon_line(row), "group": "Suits the character" if row["item_id"] in fits else "Other weapons"}
                    for row in treasure_weapons.chassis_options()]
-        trained = treasure_armor.chassis_options(path_id)
-        later = "" if plan["armor_grade"] or not trained else " Treasure armour beside it begins at level 3."
-        line = (f"You begin level {self.level} with {budget}: {plan['baseline_gt']:,} for the level, times {plan['budget_gt'] / plan['baseline_gt']:g} for your {plan['wealth_tier']} background. "
-                f"A treasure weapon takes {plan['weapon_gt']:,.10g} of it. Go without one and you keep the money.{later}")
-        weapon = self.slot("gear", "treasure_weapon", f"{grade} treasure weapon", weapons, optional=True, level=self.level, line=line)
+        bare = " That leaves too little for treasure armour." if plan["armor_grade"] and plan["budget_gt"] - plan["weapon_gt"] < plan["armor_gt"] else ""
+        weapon = self.slot("gear", "treasure_weapon", "Treasure weapon", weapons, optional=True, level=self.level,
+                           line=f"Of {grade} grade, it takes {plan['weapon_gt']:,.10g} of your {budget}.{bare} Go without it and you keep the money.")
+        if not self.quiet:
+            top = self.chapters["gear"][begun]
+            top["line"] = (f"You begin level {self.level} with {budget}: {plan['baseline_gt']:,} for the level, times {plan['budget_gt'] / plan['baseline_gt']:g} "
+                           f"for your {plan['wealth_tier']} background. {top['line']}")
         if weapon:
             material = self.slot("gear", "treasure_weapon_material", "Material of the weapon", treasure_rows(treasure_weapons.material_options(grade), "material_id", "property_text"), level=self.level)
             if material:
                 self.stack("gear", "treasure_weapon_enchantments", "Enchantments of the weapon", treasure_rows(treasure_weapons.authority()["enchantments"], "enchantment_id"), 6,
                            lambda chosen: [row["enchantment_id"] for row in treasure_weapons.enchantment_options(weapon[0], material[0], grade, chosen)], level=self.level)
-        armour = []
-        if plan["armor_grade"]:
-            grade = plan["armor_grade"]
-            armours = [{"id": row["item_id"], "name": row["name"], "line": f"Armor Class {row['armor_class']}."} for row in trained]
-            armour = self.slot("gear", "treasure_armor", f"{grade} treasure armour", armours, optional=True, level=self.level,
-                               line=f"It takes {plan['armor_gt']:,.10g} of your {budget}. Go without it and you keep the money.")
+        taken = {"weapon_taken": bool(weapon), "weapon_grade": grade}
+        armour, finest = [], None
+        left = split(**taken, armor_taken=False)["purse_gt"]
+        if plan["armor_grade"] and plan["armor_gt"] <= left:
+            finest = self.treasure_grade("armor", treasure_armor.authority(), plan, left)
+            plan = split(**taken, armor_grade=finest)
+            armours = [{"id": row["item_id"], "name": row["name"], "line": f"Armor Class {row['armor_class']}."} for row in treasure_armor.chassis_options(path_id)]
+            armour = self.slot("gear", "treasure_armor", "Treasure armour", armours, optional=True, level=self.level,
+                               line=f"Of {finest} grade, it takes {plan['armor_gt']:,.10g} of the {gold(left)} left. Go without it and you keep the money.")
             if armour:
-                stuff = self.slot("gear", "treasure_armor_material", "Material of the armour", treasure_rows(treasure_armor.material_options(grade, armour[0]), "material_id", "property_text"), level=self.level)
+                stuff = self.slot("gear", "treasure_armor_material", "Material of the armour", treasure_rows(treasure_armor.material_options(finest, armour[0]), "material_id", "property_text"), level=self.level)
                 if stuff:
                     self.stack("gear", "treasure_armor_enhancements", "Enhancements of the armour", treasure_rows(treasure_armor.authority()["enhancements"], "enhancement_id"), 6,
-                               lambda chosen: [row["enhancement_id"] for row in treasure_armor.enhancement_options(armour[0], stuff[0], grade, chosen)], level=self.level)
-        plan = treasure_catalog.treasure_plan(self.level, background_id, path_id, weapon_taken=bool(weapon), armor_taken=bool(armour))
+                               lambda chosen: [row["enhancement_id"] for row in treasure_armor.enhancement_options(armour[0], stuff[0], finest, chosen)], level=self.level)
+        plan = split(**taken, armor_taken=bool(armour), armor_grade=finest)
+        slots = 5 if "tianxia.subpath.qi.artifact_cultivator.feature.treasure_resonance" in self.features else treasure_catalog.ATTUNEMENT_SLOTS
         kept = [key for key in self.wanted.get("consumables", []) if key in {row["consumable_id"] for row in treasure_catalog.consumable_options(plan, [])}]
-        # The dice leave a tenth for supplies; the player spends it all as they please.
-        frugal = {**plan, "purse_gt": plan["purse_gt"] * 0.9} if self.rolls("gear", optional=True) and not kept else plan
-        wonders = self.stack("gear", "wondrous", "Wondrous treasures", treasure_rows(treasure_catalog.authority()["wondrous"], "treasure_id", price="value_gt"), treasure_catalog.MAX_WONDROUS,
-                   lambda chosen: [row["treasure_id"] for row in treasure_catalog.wondrous_options(frugal, chosen, kept)], level=self.level)
-        supplies = self.stack("gear", "consumables", "Pills, talismans and other supplies", treasure_rows(treasure_catalog.authority()["consumables"], "consumable_id", price="batch_price_gt"), treasure_catalog.MAX_CONSUMABLE_BATCHES,
-                   lambda chosen: [row["consumable_id"] for row in treasure_catalog.consumable_options(plan, chosen, wonders)], level=self.level)
-        if not self.quiet:
-            for slot in self.chapters["gear"][-2:]:
-                slot["line"] = f"{treasure_catalog.left_gt(plan, wonders, supplies):,.10g} of your {budget} left. What you don't spend stays with you as money."
+        shelf = self.menus.lists["wondrous"]
+        wonders = self.stack("gear", "wondrous", "Wondrous treasures", shelf, len(shelf), lambda chosen: [row["treasure_id"] for row in treasure_catalog.wondrous_options(plan, chosen, kept)],
+                             lambda key, chosen: treasure_catalog.why_not(plan, "wondrous", key, treasure_catalog.left_gt(plan, chosen, kept)),
+                             rolled=lambda chosen: self.dice.wonders(self, plan, chosen, kept, slots - bool(weapon) - bool(armour)), shared="wondrous", level=self.level)
+        shelf = self.menus.lists["consumables"]
+        supplies = self.stack("gear", "consumables", "Pills, talismans and other supplies", shelf, len(shelf), lambda chosen: [row["consumable_id"] for row in treasure_catalog.consumable_options(plan, chosen, wonders)],
+                              lambda key, chosen: treasure_catalog.why_not(plan, "consumables", key, treasure_catalog.left_gt(plan, wonders, chosen)),
+                              rolled=lambda chosen: self.dice.supplies(plan, wonders, chosen), shared="consumables", level=self.level)
+        if self.quiet:
+            return
+        left = treasure_catalog.left_gt(plan, wonders, supplies)
+        for slot in self.chapters["gear"][-2:]:
+            slot["line"] = f"{left:,.10g} of your {budget} left. What you don't spend stays with you as money."
+            self.shelves[slot["slot"]] = {key: {"legal": False, "why_not": why} for key in treasure_catalog.goods(slot["slot"]) if (why := treasure_catalog.why_not(plan, slot["slot"], key, left))}
+        self.chapters["gear"][-2]["line"] += f" You can attune to {'five' if slots == 5 else 'four'} at once, weapon and armour included, and choose them anew before each fight."
+
+    def treasure_grade(self, what: str, rules: dict[str, Any], plan: dict[str, Any], left: float) -> str:
+        """The grade of the treasure weapon or armour: what the player chose. Until they do, the usual one stands."""
+        usual, kinds = plan[f"{what}_grade"], {grade: rules["grades"][grade] for grade in treasure_weapons.grades_up_to(rules, plan["realm_cap"])}
+        if len(kinds) == 1:
+            return usual
+        prices = {grade: row["appraisal_gt"] * plan["rate"] for grade, row in kinds.items()}
+        options = [{"id": grade, "name": grade, "line": f"{gold(prices[grade])}. +{row['refinement_bonus']}, with room for enchantments worth +{row['enchantment_capacity']}."} for grade, row in kinds.items()]
+        picked = self.slot("gear", f"treasure_{what}_grade", f"Grade of the treasure {'weapon' if what == 'weapon' else 'armour'}", options, optional=True, level=self.level,
+                           why=lambda grade: treasure_catalog.too_dear(prices[grade], left), line="A lower grade leaves you more money for everything else.")
+        if not picked and not self.quiet:
+            self.chapters["gear"][-1].update(picked=[usual], suggested=True)
+        return (picked or [usual])[0]
 
     # ------------------------------------------------------------------ what may be learned
 
@@ -746,7 +769,7 @@ class Walk:
             return {"legal": False, "why_not": why(record_id), **waits}
 
         lists = {
-            "backgrounds": {}, "origins": {},
+            "backgrounds": {}, "origins": {}, **self.shelves,
             "aspects": {row["id"]: state(row["id"], self.why_aspect) for row in self.menus.aspects},
             "talents": {key: state(key, self.why_talent) for key in self.near()},
             "manuals": {row["id"]: {"cl": 1} for row in self.menus.manuals if self.have["paths"] and self.why_manual(row["id"]) is None},

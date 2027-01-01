@@ -22,15 +22,19 @@ export function pinButton(actions, slot, what) {
   }};
 }
 
-/** A group is {title, hint, options, unfolded, tabs: [{label, slots}]}: one list, and the places a tap can fill, one tab at a time. */
+/** What an option is filtered by, one list for each row of filters. */
+const tagsOf = option => option.tags || [option.does ? [option.does] : []];
+
+/** A group is {title, hint, options, unfolded, whole, search, tabs: [{label, slots}]}: one list, and the places a tap can fill, one tab at a time.
+    ``whole``: what is not open stands among the rest, with its reason. */
 export function createPicker(title, actions) {
   let group = null, slots = [], options = [], choices = {}, byId = new Map(), query = "", does = "", closedToo = false, drawn = "", opened = null, waiting = 0, at = 0, pins = [], pinned = null, together = false, folded = true;
-  const rows = new Map(), toggled = new Map(), picks = slot => choices[slot.slot] || [];
+  const rows = new Map(), toggled = new Map(), picks = slot => choices[slot.slot]?.length ? choices[slot.slot] : slot.suggested ? slot.picked : [];
   const tally = h("span", {class: "tally"}), headPin = h("span"), hint = h("p", {class: "hint"}), tabs = h("div", {class: "tabs", role: "group", "aria-label": title}), places = h("ul", {class: "places"}), list = h("div", {class: "groups"}), note = h("p", {class: "note", role: "status"});
   const levels = h("dl"), byLevel = h("details", {class: "by-level", ontoggle: () => drawLevels()}, h("summary", null, "What you have, level by level"),
     h("button", {type: "button", class: "btn", onclick: () => { actions.clear(slots, id => byId.has(id)); node.focus({preventScroll: true}); }}, "Let all of them go"), levels);
   const search = h("input", {type: "search", class: "input", placeholder: "Search", "aria-label": `Search ${title}`, oninput: () => { query = words(search.value); draw(); }});
-  const kinds = h("div", {class: "kinds", role: "group", "aria-label": "What it does"});
+  const kinds = h("div", {class: "kind-rows", role: "group", "aria-label": "What it does"});
   const closed = h("input", {type: "checkbox", onchange: () => { closedToo = closed.checked; draw(); }}), closedText = h("span"), closedLine = h("label", {class: "closed-line"}, closed, closedText);
   const both = h("input", {type: "checkbox", onchange: () => { together = both.checked; }}), bothLine = h("label", {class: "closed-line"}, both, h("span", null, "Walk more than one Path"));
   const toldText = h("div", {class: "printed"}), told = h("details", {class: "told"}, h("summary", null, "What each one does"), toldText);
@@ -80,8 +84,8 @@ export function createPicker(title, actions) {
     opened = was === row ? null : row;
     if (!opened) return;
     const change = h("p", {class: "change"}), body = h("div", {class: "printed"}), option = row.option;
-    row.takeButton = h("button", {type: "button", class: "btn btn-accent", onclick: () => take(row.option)});
-    row.more = h("div", {class: "option-more"}, isClosed(option) ? null : h("div", {class: "option-act"}, row.takeButton, row.pinSpot = h("span"), change), body);
+    row.takeButton = isClosed(option) ? null : h("button", {type: "button", class: "btn btn-accent", onclick: () => take(row.option)});
+    row.more = h("div", {class: "option-more"}, row.takeButton && h("div", {class: "option-act"}, row.takeButton, row.pinSpot = h("span"), change), body);
     row.node.append(row.more);
     row.node.classList.add("is-open");
     row.head.setAttribute("aria-expanded", "true");
@@ -129,8 +133,8 @@ export function createPicker(title, actions) {
     const isOpen = toggled.get(name) ?? (isFirst || few || Boolean(query));
     const box = h("div", {class: "options"}), node = h("details", {class: "group", open: isOpen}, h("summary", {onclick: () => toggled.set(name, !node.open)}, h("span", null, name), h("span", {class: "count"})), box);
     node.count = () => {
-      const mine = members.filter(option => holder(option.id)).length, since = group.since?.get(name);
-      put(node.querySelector(".count"), [`${mine ? `${mine} of ${members.length} chosen` : `${members.filter(option => !isClosed(option)).length || "none"} to choose from`}`, since].filter(Boolean).join(", "));
+      const mine = members.filter(option => holder(option.id)).length, since = group.since?.get(name), open = members.filter(option => !isClosed(option)).length || "none";
+      put(node.querySelector(".count"), [mine ? `${mine} of ${members.length} chosen` : `${open}${group.whole ? ` of ${members.length}` : ""} to choose from`, since].filter(Boolean).join(", "));
     };
     node.count();
     const show = () => { if (node.open && !box.childElementCount) box.append(...members.map(option => rowOf(option, name === GOOD ? GOOD + option.id : option.id).node)); };
@@ -142,12 +146,13 @@ export function createPicker(title, actions) {
   function draw() {
     const long = options.length > SHORT, open = options.filter(o => !isClosed(o)), later = options.length - open.length;
     tools.hidden = options.length <= LONG;
-    closedLine.hidden = !later;
+    closedLine.hidden = !later || group.whole;
+    search.placeholder = group.search || "Search";
     put(closedText, `Also show the ${later} not open to you, and why`);
-    const all = closedToo || options.length <= LONG ? options : open;
-    const types = [...new Set(all.map(o => o.does).filter(Boolean))].sort();
-    kinds.replaceChildren(...types.length > 1 ? types.map(type => h("button", {type: "button", class: "filter", "aria-pressed": String(type === does), onclick: () => { does = type === does ? "" : type; draw(); }}, type)) : []);
-    const shown = all.filter(o => (!does || o.does === does) && (!query || words(`${o.name} ${o.line} ${o.group || ""}`).includes(query)));
+    const all = group.whole || closedToo || options.length <= LONG ? options : open;
+    const tags = all.map(tagsOf), types = [0, 1].map(i => [...new Set(tags.flatMap(rows => rows[i] || []))].sort()).filter(row => row.length);
+    kinds.replaceChildren(...types.flat().length > 1 ? types.map(row => h("div", {class: "kinds"}, row.map(type => h("button", {type: "button", class: "filter", "aria-pressed": String(type === does), onclick: () => { does = type === does ? "" : type; draw(); }}, type)))) : []);
+    const shown = all.filter(o => (!does || tagsOf(o).flat().includes(does)) && (!query || words(`${o.name} ${o.line} ${o.group || ""} ${o.aspects || ""}`).includes(query)));
     const groups = new Map(), best = long && all.some(o => o.best);
     for (const option of shown) {
       for (const name of [...best && option.best ? [GOOD] : [], long && option.group || (best ? "All" : "")]) {
@@ -155,12 +160,12 @@ export function createPicker(title, actions) {
         groups.get(name).push(option);
       }
     }
-    const first = name => name === GOOD ? 2 : Number(Boolean(group.since?.has(name))), sorted = [...groups].sort(([a], [b]) => first(b) - first(a));
+    const first = name => name === GOOD ? 2 : Number(Boolean(group.since?.has(name))), sorted = [...groups].sort(([a], [b]) => first(b) - first(a)), top = group.whole ? sorted.findIndex(([, members]) => members.some(o => !isClosed(o))) : 0;
     opened = null;
     rows.forEach(row => { row.more?.remove(); row.takeButton = null; row.node.classList.remove("is-open"); row.head?.setAttribute("aria-expanded", "false"); });
     list.classList.toggle("is-plain", shown.every(o => !o.line));
     list.replaceChildren(...!shown.length ? [h("p", {class: "muted"}, query || does ? "Nothing here matches. Try fewer letters or another kind." : group.empty || "Nothing is open yet.")]
-      : sorted.length === 1 && !sorted[0][0] ? [h("div", {class: "options"}, shown.map(option => rowOf(option).node))] : sorted.map((entry, i) => fold(entry, !i, shown.length <= 60)));
+      : sorted.length === 1 && !sorted[0][0] ? [h("div", {class: "options"}, shown.map(option => rowOf(option).node))] : sorted.map((entry, i) => fold(entry, i === top, shown.length <= 60)));
   }
 
   /** The rules changed the list: the open card stays open and the focus where it was. */

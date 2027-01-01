@@ -737,6 +737,7 @@ def construct_starting_kit(
     its treasure armour (Chapter 3); ``treasure_purchases`` ({wondrous_ids,
     consumable_ids, target_cl}) Wondrous Treasures and consumables (Chapters 4-5);
     what the budget of that level has left after all of these is coin.
+    Weapon and armour are of the best grade the level buys unless they name a ``grade``.
     ``wielded`` is the weapon in hand when a fight begins: an item of the kit,
     "treasure_weapon", or "unarmed".
     """
@@ -768,6 +769,7 @@ def construct_starting_kit(
             "material_id": treasure_weapon["material_id"],
             "enchantment_ids": list(treasure_weapon["enchantment_ids"]),
             "target_cl": int(treasure_weapon["target_cl"]),
+            **({"grade": treasure_weapon["grade"]} if treasure_weapon.get("grade") else {}),
             "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         }
     if treasure_armor:
@@ -778,6 +780,7 @@ def construct_starting_kit(
             "material_id": treasure_armor["material_id"],
             "enhancement_ids": list(treasure_armor["enhancement_ids"]),
             "target_cl": int(treasure_armor["target_cl"]),
+            **({"grade": treasure_armor["grade"]} if treasure_armor.get("grade") else {}),
             "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         }
     if treasure_purchases:
@@ -802,6 +805,7 @@ def construct_starting_kit(
                 chassis_id=weapon["chassis_id"],
                 material_id=weapon["material_id"],
                 enchantment_ids=weapon["enchantment_ids"],
+                grade=weapon.get("grade"),
             )
         if "treasure_armor" in inputs:
             from factory_authoring.treasure_armor import resolve_treasure_armor
@@ -814,6 +818,7 @@ def construct_starting_kit(
                 chassis_id=armor["chassis_id"],
                 material_id=armor["material_id"],
                 enhancement_ids=armor["enhancement_ids"],
+                grade=armor.get("grade"),
             )
         if "treasure_purchases" in inputs:
             from factory_authoring.treasure_catalog import resolve_treasure_catalog
@@ -827,6 +832,8 @@ def construct_starting_kit(
                 consumable_ids=bought["consumable_ids"],
                 weapon_taken="treasure_weapon" in inputs,
                 armor_taken="treasure_armor" in inputs,
+                weapon_grade=inputs.get("treasure_weapon", {}).get("grade"),
+                armor_grade=inputs.get("treasure_armor", {}).get("grade"),
             )
             resolved["coin_cc"] += round(resolved["treasure_purchases"]["left_gt"] * 100)
     except (FoundryError, KeyError, TypeError, ValueError) as exc:

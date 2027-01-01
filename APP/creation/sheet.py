@@ -61,7 +61,8 @@ def starting_kit(draft: dict[str, Any], seed: str) -> dict[str, Any]:
     def treasure(slot: str, extras: str) -> dict[str, Any] | None:
         if not choices.get(slot) or not choices.get(f"{slot}_material"):
             return None
-        return {**bought, "chassis_id": choices[slot][0], "material_id": choices[f"{slot}_material"][0], f"{extras[:-1]}_ids": choices.get(f"{slot}_{extras}", [])}
+        return {**bought, "chassis_id": choices[slot][0], "material_id": choices[f"{slot}_material"][0], f"{extras[:-1]}_ids": choices.get(f"{slot}_{extras}", []),
+                **({"grade": choices[f"{slot}_grade"][0]} if choices.get(f"{slot}_grade") else {})}
 
     held = choices.get("wielded")
     shopping = {"wondrous_ids": choices.get("wondrous", []), "consumable_ids": choices.get("consumables", [])}

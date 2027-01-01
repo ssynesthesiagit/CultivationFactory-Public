@@ -615,9 +615,7 @@ def _actions(run, floor, room):
 
 def _door_rows(run, floor, room):
     rows, shared = [], _floor(run, floor)
-    for direction, to in _doors(run, room).items():
-        if room["challenge"] and room["id"] not in run["solved"] and to not in run["seen"]:
-            continue
+    for direction, to in parties.doors(shared, run).items():
         there = floor["rooms"][to]
         seen, dark = to in run["seen"], to not in run["seen"] or parties.guarded(shared, there) and to not in run["passed"]
         actions = [dict(id="go:" + direction, label="Go " + direction.lower(), detail="", stir=0)]

@@ -18,13 +18,13 @@ SPECIALISTS = {
 }
 
 
-def company(rng, style, key):
+def company(rng, style, key, people=()):
     """This state belongs to one call of generate, never to the style."""
     folk = DENIZENS[key]
     sides = [folk]
     if "feud" in folk["formations"]:
         sides = rng.sample([DENIZENS[k] for k in style["denizens"] if k != key], 2)
-    return dict(folk=folk, sides=sides, names=set(), seen={}, formations=set(), signs=[])
+    return dict(folk=folk, sides=sides, people=people, names=set(people), seen={}, formations=set(), signs=[])
 
 
 def _levels(rng, style, band, level, count, role):
@@ -103,7 +103,7 @@ def group(rng, style, denizens, level, difficulty, role):
     band = company(rng, style, denizens) if isinstance(denizens, str) else denizens
     _, _, count, weights = DIFFICULTIES[difficulty]
     form, levels = _levels(rng, style, band, level, count, role)
-    foes, row, names = [], (), set()
+    foes, row, names = [], (), set(band["people"])
     for i, cost in enumerate(levels):
         folk = band["sides"][i % len(band["sides"])]
         seed = rng.randrange(1 << 30)
@@ -130,11 +130,11 @@ def group(rng, style, denizens, level, difficulty, role):
             pick = rng.choice(pool)
         seen.add(pick)
         row += (pick,)
-        available = [name for name in folk["names"] if name not in names]
-        fresh = [name for name in available if name not in band["names"]]
-        if not fresh:
-            fresh = [n for group in style["denizens"] for n in DENIZENS[group]["names"] if n not in band["names"]]
-        name = style["lord"] if lord else rng.choice(fresh or available)
+        everyone = [n for group in style["denizens"] for n in DENIZENS[group]["names"]]
+        # A name of this folk, else of any folk here, and only when all are borne a second bearer in another room.
+        fresh = next(filter(None, ([n for n in own if n not in borne] for own, borne in
+                                   ((folk["names"], band["names"]), (everyone, band["names"]), (everyone, names)))))
+        name = style["lord"] if lord else rng.choice(fresh)
         band["names"].add(name)
         names.add(name)
         if wild:

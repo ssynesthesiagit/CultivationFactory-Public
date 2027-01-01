@@ -1262,7 +1262,8 @@ class SeatRunner:
             return None
         if mid not in self._to_end and fight_stream.abandoned(mid) and all(ai_controlled(session.engine, actor) for actor in session.engine.state.actors.values() if actor.active):
             return None  # nobody watches and nobody plays; the page starts it again when it is opened
-        decision = self.table.combat.decision(mid, session=session, table_header=True)
+        # Who decides, in which state: a person's turn ends the loop here, and the page asks for its own menu.
+        decision = self.table.combat.decision_header(mid, session) or self.table.combat.decision(mid, session=session, table_header=True)
         context = decision["context"]
         pending = self.table._pending_action(mid, context)
         actor_id = context["active_actor_id"]

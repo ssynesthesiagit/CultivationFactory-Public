@@ -2,7 +2,7 @@
 
 Order: chassis -> Primary Material -> finished grade (Refinement
 Bonus, enchantment capacity) -> enchantments -> final entry.  The finished grade
-is what the CL treasure budget buys within the Realm cap.  Chassis, material and
+is the best that the CL treasure budget buys within the Realm cap, or a lower one the player chose.  Chassis, material and
 enchantments are closed menus the local model picks from.
 """
 
@@ -46,10 +46,10 @@ def _step(table: Sequence[Sequence[Any]], cl: int) -> Any:
     return value
 
 
-def weapon_grade(target_cl: int, background_id: str) -> dict[str, Any]:
-    """The finished grade of this character's weapon: the best that the book's treasure budget of their level buys.
+def weapon_grade(target_cl: int, background_id: str, grade: str | None = None) -> dict[str, Any]:
+    """The finished grade of this character's weapon: the one chosen, else the best that the book's treasure budget of their level buys.
 
-    It follows the level alone. The wealth of the Background decides what they own beside weapon and armour.
+    That best one follows the level alone. The wealth of the Background decides what they own beside weapon and armour.
     """
     from factory_authoring.starting_kits import background_kit, wealth_tier_multipliers
 
@@ -57,14 +57,18 @@ def weapon_grade(target_cl: int, background_id: str) -> dict[str, Any]:
     cap, baseline = _step(data["realm_cap_by_cl"], int(target_cl)), _step(data["budget_gt_by_cl"], int(target_cl))
     tier = background_kit(background_id)["wealth_tier"]
     wealth = {"wealth_tier": tier, "multiplier": wealth_tier_multipliers()[tier]}
-    grade = affordable_grade(data, cap, baseline)
+    grade = grade or affordable_grade(data, cap, baseline)
     return {"grade": grade, "realm_cap": cap, "baseline_gt": baseline, "budget_gt": round(baseline * wealth["multiplier"], 2), "wealth": wealth, **data["grades"][grade]}
 
 
 def affordable_grade(data: Mapping[str, Any], cap: str, silver: float) -> str | None:
     """The finest grade up to the Realm's cap that this much pays for."""
-    order = data["grade_order"]
-    return next((grade for grade in reversed(order[: order.index(cap) + 1]) if data["grades"][grade]["appraisal_gt"] <= silver), None)
+    return next((grade for grade in grades_up_to(data, cap) if data["grades"][grade]["appraisal_gt"] <= silver), None)
+
+
+def grades_up_to(data: Mapping[str, Any], cap: str) -> list[str]:
+    """The finest grade first."""
+    return data["grade_order"][data["grade_order"].index(cap)::-1]
 
 
 def chassis_options() -> list[dict[str, Any]]:
@@ -210,9 +214,10 @@ def resolve_treasure_weapon(
     chassis_id: str,
     material_id: str,
     enchantment_ids: Sequence[str],
+    grade: str | None = None,
 ) -> dict[str, Any]:
     """Validate the choices and compile the final weapon entry (Chapter 2A Step 5)."""
-    grade_info = weapon_grade(target_cl, background_id)
+    grade_info = weapon_grade(target_cl, background_id, grade)
     grade = grade_info["grade"]
     chassis = _by_id("chassis", "item_id").get(chassis_id)
     material = _by_id("materials", "material_id").get(material_id)
