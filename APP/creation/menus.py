@@ -26,8 +26,8 @@ from stage2.insight_authority import compile_insight_stage2_authority
 from .rows import ABILITIES
 
 POWERS = [
-    {"id": "supporting", "name": "Supporting character", "line": "Learns one or two extra arts at each level."},
-    {"id": "heroic", "name": "Hero", "line": "Learns two extra arts at each level."},
+    {"id": "supporting", "name": "Supporting character", "line": "Learns one to three extra arts at each level."},
+    {"id": "heroic", "name": "Hero", "line": "Learns two to five extra arts at each level."},
     {"id": "rival/boss", "name": "Rival or boss", "line": "Learns five extra arts at each level."},
 ]
 

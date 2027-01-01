@@ -126,6 +126,21 @@ def bible_rules_texts(source_rows: list[dict], native_texts: dict[str, str]) -> 
     return texts
 
 
+def add_granted_sections(rows: list[dict], texts: dict[str, str]) -> None:
+    """A feature that only says "You gain A and B" carries the sections of its own chapter part that print them."""
+    for row in rows:
+        gained = re.search(r"(?m)^You gain ([A-Z][^.\n]*)\.$", texts.get(row["id"], ""))
+        if not gained:
+            continue
+        book = (APP / row["source"]["path"]).read_text(encoding="utf-8").split("\n")
+        start = max((n for n in range(row["source"]["line"]) if book[n].startswith("## ")), default=0)
+        end = next((n for n in range(start + 1, len(book)) if book[n].startswith(("# ", "## "))), len(book))
+        part = "\n".join(book[start:end])
+        for name in re.split(r",? and |, ", gained[1]):
+            if found := re.search(rf"(?ms)^### {re.escape(name)}\n.*?(?=^#{{1,3}} |\Z)", part):
+                texts[row["id"]] += "\n\n" + found[0].strip()
+
+
 def check_area_recipients(key, node, inherited=False):
     """Options can share the parent's geometry; a zone trigger is its own delivery."""
     if isinstance(node, list):
@@ -178,7 +193,7 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
                 line, texts[key] = next((n, text.strip()) for n, text in enumerate(chapter, 1)
                                         if text.strip().startswith(part["core_rule"]))
                 source = {**source, "line": line, "end_line": line}
-            elif "text_lines" in part:
+            else:
                 texts[key] = "\n".join(lines[n] for n in part["text_lines"])
             identities[key] = {"name": part["name"], "kind": base["kind"], "aspect_id": base["aspect_id"],
                                "source": source, "split_of": parent}
@@ -220,6 +235,7 @@ def main() -> int:
     compile_catalog_sections(sections)
     rows = sources()
     texts = bible_rules_texts(rows, native_texts)
+    add_granted_sections(rows, texts)
     data = build(rows, texts)
     payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     OUTPUT.write_bytes(payload)

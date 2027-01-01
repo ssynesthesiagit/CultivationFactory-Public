@@ -313,6 +313,9 @@ def plugin_denial(point, engine, actor, action, *args, stage=1):
                                        regain_refused(engine, actor, *args, action),
                                        rest_left_explained(engine, actor, *args, action))
                    if reply is not None]
+        if not replies and args and query[action.source_definition_id].get('stage', -1) < stage:
+            from .refusal_words import why
+            replies = [reply for reply in (why(engine, actor, args[0], action),) if reply]
     for reply in replies:
         if not isinstance(reply, str) or not reply.strip():
             raise ValueError(f'{point} requires a nonempty player-facing string or None')
@@ -491,7 +494,8 @@ def _answer(copied, actor_id, source_id, available, observation):
     distance = range_reason(copied, actor, action)
     if distance is not None:
         return no('TARGET_RANGE', distance)
-    return no('NO_CANDIDATE', 'No eligible target or position is currently available for this action.')
+    from .refusal_words import unoffered
+    return no('NO_CANDIDATE', unoffered(copied, actor, action) or 'No eligible target or position is currently available for this action.')
 
 
 def range_reason(engine, actor, action):

@@ -5874,6 +5874,10 @@ def ranged_attack_now(ctx: Context) -> bool:
 
 OPEN_THE_GATE = CONDITION_PREFIX + "open_the_gate"
 GATE_CHOICES = {"centerline": "Centerline Impact", "hooking": "Hooking Step", "shift": "Hooking Step: shift it", "breath": "Breath-Checking Strike"}
+GATE_WORDS = {"centerline": "Your Opening deals extra damage equal to your proficiency bonus.",
+              "hooking": "Your Opening gives you 5 feet of movement that does not provoke from the Opened creature.",
+              "shift": "Your Opening shifts the creature 5 feet, if it is no more than one size larger than you.",
+              "breath": "The creature you Open cannot make opportunity attacks until the start of your next turn."}
 NO_OPPORTUNITY = CONDITION_PREFIX + "no_opportunity_attacks"
 
 

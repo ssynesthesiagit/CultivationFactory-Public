@@ -647,3 +647,4 @@ APP/tests/test_dao_image.py	The Image takes blows first, sweeps and shields, bre
 APP/tests/test_fleeing_soul.py	A soul leaves the body, can be held, sealed or freed, and ends what the body kept up	APP/combat/souls.py
 APP/tests/test_spiritual_bodies.py	One gift a fight, prices that never kill, and a body kept through growth	APP/combat/spiritual_bodies.py
 APP/tests/test_tribulation.py	Three waves, the Eye, standing between it and the deed, and ascending	APP/combat/tribulation.py
+APP/tests/tooltip_reach.test.mjs	a card is reached by Tab, and a card for something inside a window opens inside that window	hovercard.js:createHoverCard; dom.js:h
