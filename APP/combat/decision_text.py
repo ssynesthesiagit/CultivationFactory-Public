@@ -581,9 +581,9 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
         actor_id = actor_id or event.get("actor_id")
     target_id = target_id or next(iter(event.get("target_ids") or []), None)
     action = trigger.get("action_name") or definitions.get(source_id, "") or prompt.get("action", "")
-    if moment == "GRAPPLE_FAILED" and trigger.get("trigger_kind") == "grapple_failed":
-        # on_own_event names the reactor first and the attempted grappler second.
-        # Present the failed attempt with the defender as subject and grappler as cause.
+    if trigger.get("trigger_kind") in ("grapple_failed", "own_save_succeeded", "own_d20_fail"):
+        # on_own_event names the reactor first and who caused the roll second.
+        # Present the reactor as subject and the other one as cause.
         actor_id, target_id = target_id, actor_id
     actor = actors.get(actor_id, "") or ("" if explicit else prompt.get("trigger_actor") or prompt.get("by", ""))
     # A prompt must never show a raw actor id to a player; resolve the reactor's name too.

@@ -140,6 +140,37 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
     assert found == set(beast.TEMPLATES)
 
 
+def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environment):
+    from random import Random
+    from combat import creatures
+    from app.api import create_app
+    from creation import gu, sheet
+    from creatures import beast
+
+    nests, keeper = set(), None
+    for style in (s for s in STYLES.values() if "mountain" in s):
+        for band in style["denizens"]:
+            for seed in range(6):
+                group, _ = foes.group(Random(seed), style, band, 12, "dire", "fight")
+                for foe in group:
+                    build = foe.get("build", {})
+                    if build.get("animal") in beast.GU_WILDS:
+                        assert beast.GU_WILDS[build["animal"]]["mountain"] == style["mountain"]
+                    elif "gu" in build and build["gu"] not in nests:
+                        nests.add(build["gu"])
+                        page = creatures.sheet(build)
+                        assert len(page["gu"]) == gu.INDEX["stages"][build["gu"]]["count"]
+                        assert page["identity"]["cultivation_level"] <= foe["level"]
+                    elif foe.get("path") == "Gu":
+                        keeper = keeper or foe
+    assert nests == set(foes.NESTS["dire"])
+    home = gu.INDEX["mountains"][keeper["mountain"].lower()]
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    page = sheet.grown(rules, foes.draft(rules, keeper), "actor:factory.guest-1")[0]
+    own = [gu.KINDS[row["kind"]]["family"] in home for row in page["gu"]]
+    assert sum(own) * 2 > len(own)  # most of them were bred at home
+
+
 def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
     floor = things.furnish(generate("kiln", "fire", 3, 7))
     held = next(r for r in floor["rooms"].values() if r["kind"] == "battle")

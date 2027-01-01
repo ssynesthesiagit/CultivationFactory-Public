@@ -641,7 +641,7 @@ APP/tests/test_turn_prices.py	Later hits, area reach, held dice, unarmed sequenc
 APP/tests/test_chakra_path.py	Burning starts at half, removes only own shelter, adds to a single hit and cannot spend the last HP	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:102
 APP/tests/test_story_caves.py	Seeded caves, patrols, lasting discoveries, delivery and heart choices	APP/story/delves.py
 APP/tests/test_finding_arts.py	Ten finding arts in creation and training, who can locate hidden creatures and when the effect ends	APP/combat/senses.py
-APP/tests/test_dungeons.py	Seed replay, challenges and their costs, secret routes, retreat, party condition, beast strength, keys within reach, finds on the sheet and lost with the party	APP/dungeons/__init__.py, APP/dungeons/events.py, APP/dungeons/run.py, APP/dungeons/things.py, APP/dungeons/bag.py
+APP/tests/test_dungeons.py	Seed replay, challenges and their costs, secret routes, retreat, party condition, beast strength, Gu mountains, keys within reach, finds on the sheet and lost with the party	APP/dungeons/__init__.py, APP/dungeons/events.py, APP/dungeons/run.py, APP/dungeons/things.py, APP/dungeons/bag.py
 APP/tests/test_cloud_pass.py	Breaking a pier drops its span, a breach stays open after saving, the painting is kept	APP/combat/objects.py
 APP/tests/test_dao_image.py	The Image takes blows first, sweeps and shields, breaks at a price, and survives saving	APP/combat/dao_image.py
 APP/tests/test_fleeing_soul.py	A soul leaves the body, can be held, sealed or freed, and ends what the body kept up	APP/combat/souls.py

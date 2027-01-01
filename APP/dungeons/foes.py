@@ -4,6 +4,7 @@ from pathlib import Path
 from random import Random
 
 from combat import creatures
+from creation import gu
 from creatures import beast
 from factory_authoring import path_access
 from story import beasts, body, dao
@@ -17,6 +18,11 @@ SPECIALISTS = {
     "guard": ["the Shield", "the Guardian", "Protection", "the Spear"],
     "archer": ["the Sniper", "the Barrage"],
 }
+# What the Gu have made of an ordinary animal on their mountains, and the sign of it.
+NESTS = {"easy": [None, None, "bitten"], "standard": [None, "bitten", "nested", "riddled"],
+         "hard": ["bitten", "nested", "riddled", "riddled"], "dire": ["bitten", "nested", "riddled", "hive"]}
+WRONG = {"bitten": "One thing about {} is wrong.", "nested": "{} stands still, and the skin goes on moving.",
+         "riddled": "{} has a wound that should have been the last one and does not mind.", "hive": "You hear {} long before you see anything."}
 
 
 def company(rng, style, key, people=()):
@@ -59,6 +65,8 @@ def _levels(rng, style, band, level, count, role):
 
 def _animals(style, folk, form, first, level):
     pool = folk["animals"]
+    if "mountain" in pool:
+        pool = pool + [a for a, b in beast.GU_WILDS.items() if b["mountain"] == style["mountain"]]
     if form == "herd" and first:
         pool = ["meat", "wolf", "lynx", "panther", "dire_wolf", "shadow_panther"]
     choices = [a for a in pool if a in BODIES]
@@ -128,6 +136,8 @@ def group(rng, style, denizens, level, difficulty, role):
             pick = max(pool, key=COST.get)
         elif wild and "spirits" in folk["animals"] and not i:
             pick = rng.choice([a for a in pool if a in beast.SPIRITS] or pool)
+        elif wild and "mountain" in folk["animals"]:
+            pick = rng.choice([a for a in pool if a in beast.GU_WILDS] or pool)
         else:
             pick = rng.choice(pool)
         seen.add(pick)
@@ -145,7 +155,14 @@ def group(rng, style, denizens, level, difficulty, role):
                 templates = set(folk["templates"]).intersection(style["templates"])
                 template, cl = _leader(templates, weights, pick, seed, cost, lord)
             name = f"{name} · {BODIES[pick]['name']}"
+            nest = None
+            if "mountain" in style and not template and pick not in beast.GU_WILDS and not pick.startswith("swarm_"):
+                nest = rng.choice([s for s in NESTS[difficulty] if not s or cl - gu.INDEX["stages"][s]["levels"] >= COST[pick]])
+                cl -= gu.INDEX["stages"][nest]["levels"] if nest else 0
             build = dict(animal=pick, seed=seed, cl=cl if pick in beast.SPIRITS or COST[pick] < cl else 0)
+            if nest:
+                name += " · " + nest.title()
+                build.update(gu=nest, mountain=style["mountain"])
             if template:
                 name += " · " + beast.TEMPLATES[template]["name"]
                 build["template"] = template
@@ -156,6 +173,10 @@ def group(rng, style, denizens, level, difficulty, role):
             rank = job.title() if job in SPECIALISTS else rng.choice(folk["ranks"])
             if not lord:
                 name = f"{rank} {name}"
+            if folk["paths"] == ["Gu"]:
+                foes.append(dict(name=name, seed=seed, level=cost, aspect=None, subpath=pick, mountain=style["mountain"],
+                                 path="Gu", role="lord" if lord else job))
+                continue
             aspect = "Way of " + pick
             paths = [p for p in folk["paths"] if path_access.can_learn(dao.aspects()[aspect]["record"], [body._id(p)], taught=True)]
             foes.append(dict(name=name, seed=seed, level=cost, aspect=aspect,
@@ -175,6 +196,9 @@ def group(rng, style, denizens, level, difficulty, role):
             line = f"The {foes[0]['court']} wait at the doors."
     if template := foes[0].get("build", {}).get("template"):
         line += " " + beast.TEMPLATES[template]["sign"]
+    if nests := [foe for foe in foes if "gu" in foe.get("build", ())]:
+        worst = max(nests, key=lambda foe: list(WRONG).index(foe["build"]["gu"]))
+        line += " " + WRONG[worst["build"]["gu"]].format(worst["name"].split(" · ")[0])
     if layer:
         from combat.divinity import inhabitant, signs
         for foe in foes:
@@ -199,6 +223,9 @@ def draft(rules, foe):
     choices = {"path": [body._id(path)]}
     if aspect:
         choices.update(aspect=[dao.aspects()[aspect]["record"]], method=[rng.choice(dao.suited(aspect, path))["id"]])
+    if "mountain" in foe:
+        choices.update({"clan_families": gu.INDEX["mountains"][foe["mountain"].lower()],
+                        f"subpath:{body._id(path)}": ["tianxia.subpath.gu." + foe["subpath"]]})
     if foe["role"] == "archer":
         from factory_authoring import treasure_weapons
         choices["treasure_weapon"] = [rng.choice([row["item_id"] for row in treasure_weapons.chassis_options()
