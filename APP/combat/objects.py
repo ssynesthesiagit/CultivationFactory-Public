@@ -323,14 +323,15 @@ def paid_attacks(info: dict[str, Any], action: Any, group: str) -> list[Any]:
                 None, group, "melee" if action.parameters["typed"]["object_melee"] else None):
             continue
         slug = re.sub(r"\W+", "_", str(rider["feature_id"]).lower())
-        # "1 CP" is the character's own primary pool.
-        paid = {info.get("primary") or "qi" if way == "cp" else way: amount for way, amount in reversed(rider["ways"])}
+        # "1 CP" is the character's own pool.
+        own = {"cp", *(info.get("pools") or ())}
+        paid = {info.get("primary") or "qi" if way in own else way: amount for way, amount in reversed(rider["ways"])}
         for way, amount in reversed(paid.items()):
             pool = RESOURCE_IDS.get(way) or (way if way.startswith("resource:") else None)
             if pool:
                 out.append(action.model_copy(update={
                     "source_definition_id": f"{action.source_definition_id}+{slug}.{way.rpartition('.')[2]}",
-                    "display_name": f"{action.display_name} + {rider.get('label')} ({amount} {way.rpartition('.')[2].replace('_', ' ')})",
+                    "display_name": f"{action.display_name} + {rider.get('label')} ({amount} {'CP' if way == 'cp' else way.rpartition('.')[2].replace('_', ' ')})",
                     "costs": ((pool, int(amount)),),
                     "parameters": {**action.parameters, "typed": {**action.parameters["typed"], "object_rider": rider["feature_id"]}}}))
     return out

@@ -17,6 +17,8 @@ from typing import Any, Iterable
 from rule_files import rule_json
 
 LIBRARY = Path(__file__).resolve().parent / "rules" / "manuals.json"
+#: So many manuals somebody can live by: the first technique out of each of them costs nothing.
+ACTIVE = 5
 
 
 @lru_cache(maxsize=1)
@@ -62,6 +64,11 @@ def dice(cl: int) -> int:
 def studied(rows: list[dict[str, Any]], keys: Iterable[str]) -> list[dict[str, Any]]:
     """The manuals somebody owns, with these techniques learned out of them too."""
     return [{**row, "learned": [*row["learned"], *(key for key in keys if techniques()[key]["book"] == row["id"])]} if "learned" in row else row for row in rows]
+
+
+def price(opened: set[str], books: list[str]) -> int:
+    """How many of these techniques take the place of an extra art, for somebody who has learned out of the ``opened`` books already."""
+    return len(books) - min(max(ACTIVE - len(opened), 0), len(set(books) - opened))
 
 
 def learned(sheet: dict[str, Any]) -> list[str]:

@@ -45,7 +45,7 @@ def test_a_reaction_runs_one_option_the_default_answering_its_trigger():
     row, choice = _row()
     assert _types(row["effects"]) == ["damage_modifier"]  # a hit: the damage reduction answers it, not both options
     assert row["option_labels"] == ["Strike Back", "Brace"] and row["option"] == 1
-    assert choice == {"id": "MENU", "name": "Menu Guard", "when": "A creature hits you with a melee attack", "takes_reaction": True,
+    assert choice == {"id": "MENU", "name": "Menu Guard", "when": "A creature hits you with a melee attack", "takes_reaction": True, "paid_by": None,
                       "price": "", "setting": "auto"}
 
 

@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
 
-from . import creatures, reaction_plan
+from . import creatures, paying, reaction_plan
 from .canonical import canonical_bytes, canonical_sha256
 from .choice_authority import canonicalize_option_selection, validate_option_selection
 from .diagnostics import ActionRefused, CombatGate1Error
@@ -605,7 +605,7 @@ class CombatService:
         # Control mode changes the movement menu (manual jumps versus AI ground
         # movement) without advancing the journal. Keep those menus distinct.
         modes = tuple(sorted(getattr(session.engine, "typed_control_modes", {}).items()))
-        plans = json.dumps(getattr(session.engine, "reaction_plans", {}), sort_keys=True)  # so do the reaction plans
+        plans = json.dumps([getattr(session.engine, name, {}) for name in ("reaction_plans", "paying")], sort_keys=True)  # so do these
         return session.match_id, (loaded[0], modes, plans)
 
     def presentation_session(self, session: Gate4PersistentSession):
@@ -994,6 +994,7 @@ class CombatService:
         session.engine.typed_ask_reactors = frozenset(
             actor_id for actor_id in state.actors
             if self._mode_for_actor(metadata, session, actor_id) in MANUAL_SUBMIT_MODES) if metadata else frozenset()
+        paying.refresh(session.engine, (metadata or {}).get("paying") or {}, session.engine.typed_ask_reactors)
 
     def _reconstructed_inputs(self, engine):
         """Pure load/recovery inputs, without recursively opening persistence."""
@@ -1756,10 +1757,11 @@ class CombatService:
         session.engine.typed_control_modes = dict(modes)
         return self._match_view(session, metadata)
 
-    def set_reaction_plan(self, match_id: str, actor_id: str, plan: dict[str, Any]) -> None:
-        """How this fighter uses its reactions from now on (combat/reaction_plan.py); what it was compiled with stays."""
+    def set_for_fighter(self, match_id: str, actor_id: str, name: str, value: dict[str, Any]) -> None:
+        """A setting of this fighter from now on: its ``reaction_plans`` (combat/reaction_plan.py) or which pools are ``paying``
+        (combat/paying.py); what it was compiled with stays."""
         metadata = self._read_metadata(match_id)
-        metadata["reaction_plans"] = {**(metadata.get("reaction_plans") or {}), actor_id: plan}
+        metadata[name] = {**(metadata.get(name) or {}), actor_id: value}
         self._write_metadata(match_id, metadata)
 
     def set_reaction_quiet(self, match_id: str, actor_id: str, passed: dict[str, Any], session: Gate4PersistentSession) -> None:
@@ -2169,6 +2171,7 @@ class CombatService:
         clone.typed_control_modes = dict(getattr(engine, "typed_control_modes", {}) or {})
         clone.placement_policies = dict(getattr(engine, 'placement_policies', {}) or {})
         reaction_plan.apply(clone, getattr(engine, "reaction_plans", {}), getattr(engine, "reaction_quiet", {}))
+        paying.apply(clone, getattr(engine, "paying", {}))
         return clone
 
     def _validate_supplied(self, context: ReactionContext, decision: ReactionDecision) -> None:

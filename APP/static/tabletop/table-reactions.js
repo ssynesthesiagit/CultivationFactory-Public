@@ -3,15 +3,16 @@
 import {api, enc} from "./api.js?v=menuspeed6f3";
 import {h, icon} from "./dom.js?v=tablelook1";
 import {askWindow} from "./reaction-window.js";
+import {reprice} from "./paying.js";
 import {adopt, choose, createReactions, reactionLine, sign} from "./reactions.js";
 import {rulesTextFor} from "./rules.js?v=tablelook1";
 
 const $ = selector => document.querySelector(selector);
 
-/** `table`: {app, actors, holds(actor), panelActor, sheetOf(id), projectOf, faceOf, toast, frame}; `holds`: this screen answers for the fighter. */
-export function createTableReactions({app, actors, holds, panelActor, sheetOf, projectOf, faceOf, toast, frame}) {
-  const unsaved = new Set(), seen = new Set(); // seen: the notes put away
-  let sending = Promise.resolve(), list = null, question = null, drawn = "";
+/** `table`: {app, actors, holds(actor), panelActor, sheetOf(id), projectOf, faceOf, toast, frame, repriced(id)}; `holds`: this screen answers for the fighter. */
+export function createTableReactions({app, actors, holds, panelActor, sheetOf, projectOf, faceOf, toast, frame, repriced}) {
+  const unsaved = new Set(), pools = new Map(), seen = new Set(); // pools: picked and not sent yet; seen: the notes put away
+  let sending = Promise.resolve(), picks = 0, list = null, question = null, drawn = "";
   const actorOf = id => actors().find(actor => actor.entity_id === id);
   const planOf = id => projectOf(id) && sheetOf(id)?.reaction_plan || null;
   const several = () => actors().filter(holds).length > 1;
@@ -24,21 +25,43 @@ export function createTableReactions({app, actors, holds, panelActor, sheetOf, p
     update();
   }
 
+  /** Keep which pool pays these abilities of the fighter (paying.js). */
+  function savePools(id, choices) {
+    picks += 1;
+    pools.set(id, {...pools.get(id), ...choices});
+    update();
+  }
+
+  /** Its prices now. */
+  async function readPrices(id) {
+    reprice(sheetOf(id), await api(`/api/tabletop/characters/${enc(projectOf(id))}/sheet`));
+    repriced(id);
+    update();
+  }
+
   // Saving takes back an open question of the fighter, so what is set during one is kept until its step is done.
   function send() {
     if (app.state?.pending_action || app.waitingReaction?.reserved) return;
+    const mine = picks, keep = (id, what, body, after) => {
+      sending = sending.then(() => api(`/api/tabletop/characters/${enc(projectOf(id))}/${what}`, {body})).then(after)
+        .catch(error => { toast(error.message, true); app.sheets.delete(projectOf(id)); update(); });
+    };
     for (const id of unsaved) {
       const {all, each} = planOf(id);
-      sending = sending.then(() => api(`/api/tabletop/characters/${enc(projectOf(id))}/reactions`, {body: {all, each}}))
-        .catch(error => { toast(error.message, true); app.sheets.delete(projectOf(id)); update(); });
+      keep(id, "reactions", {all, each});
     }
+    for (const [id, choices] of pools) keep(id, "powering", {choices}, () => {
+      app.channel?.postMessage({type: "pools", actor_id: id});
+      return mine === picks && readPrices(id); // not while a newer pick is on its way
+    });
     unsaved.clear();
+    pools.clear();
   }
 
   function open(id) {
     const plan = planOf(id), sheet = sheetOf(id), panel = $("#ttReactions");
     if (!plan || question) return;
-    list = {id, plan, ...createReactions(plan, {save: () => save(id), rules: key => rulesTextFor(sheet, {id: `act:${key}`})})};
+    list = {id, plan, ...createReactions(plan, {save: () => save(id), savePools: choices => savePools(id, choices), rules: key => rulesTextFor(sheet, {id: `act:${key}`})})};
     panel.replaceChildren(h("h2", {tabindex: "-1"}, faceOf(actorOf(id)), "Reactions",
       h("button", {type: "button", class: "icon-btn", "aria-label": "Close", onclick: close}, icon("close"))), h("div", {class: "inside"}, list.node));
     panel.onkeydown = event => { if (event.key === "Escape") close(); };
@@ -87,7 +110,7 @@ export function createTableReactions({app, actors, holds, panelActor, sheetOf, p
         h("button", {type: "button", class: "btn", onclick: away}, row ? "Keep Auto" : "Close"))];
   }
 
-  return {ask, open, save, update,
+  return {ask, open, save, savePools, readPrices, update,
     /** Set on the fighter's sheet in another window. */
     heard({actor_id, all, each}) { const plan = planOf(actor_id); if (plan) { adopt(plan, {all, each}); update(); } },
     /** The fight is closed. */

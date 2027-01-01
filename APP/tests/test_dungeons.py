@@ -171,7 +171,7 @@ def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environmen
     assert sum(own) * 2 > len(own)  # most of them were bred at home
 
 
-def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
+def test_a_deleted_fight_starts_over_and_a_drawn_one_sends_the_party_back_a_room(tmp_path, monkeypatch):
     floor = things.furnish(generate("kiln", "fire", 3, 7))
     held = next(r for r in floor["rooms"].values() if r["kind"] == "battle")
     before, other = [key for key in held["exits"].values() if key != floor["end"]]
@@ -179,7 +179,8 @@ def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
     saved = _expedition(floor, [hero], seen=[floor["entrance"], before, other], here=before, solved=[other])
     result = SimpleNamespace(winning_team_id=None, reason="Maximum round limit reached.")
     engine = SimpleNamespace(state=SimpleNamespace(actors={}, terminal_result=result))
-    state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path, _load_session=lambda match: SimpleNamespace(engine=engine)))
+    state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path, _load_session=lambda match: SimpleNamespace(engine=engine),
+                                                   _match_dir=lambda match: tmp_path / match))
     from combat.tabletop_service import TabletopService
     state.agent_seats = SimpleNamespace(table=TabletopService(None, tmp_path))
     monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
@@ -188,6 +189,10 @@ def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
     run._save(state, saved)
     move = next("go:" + d for d, k in floor["rooms"][before]["exits"].items() if k == held["id"])
     assert run.act(state, "r", move)["facing"] == "seen"
+    assert run.act(state, "r", "attack")["match"] == "m"
+    page = run.view(state, "r")
+    assert (page["here"], page["match"], page["actions"][0]["id"]) == (held["id"], None, "attack")
+    (tmp_path / "m").mkdir()
     assert run.act(state, "r", "attack")["match"] == "m"
     page = run.view(state, "r")
     assert (page["here"], page["status"], page["match"]) == (before, "exploring", None)
@@ -339,13 +344,15 @@ def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, mo
         party = dict(party=[], cover={}, opened=[], id="run", style="glacier", seed="3")
         run._fight(state, party, room)
         faces = matches[0]["battlefield"]["tabletop"]["dungeon_tokens"]
-        assert party["match"] == "battle" and not table._tokens_for(list(faces), faces)
+        assert party["match"] == "battle"
+        assert all("/creature_icons/" in url for url in table._tokens_for(list(faces), faces).values())  # until its own is painted
     finally:
         release.set()
         worker.join(10)
     assert not worker.is_alive()
     assert paints == [foe["seed"] for foe in foes]
-    assert len(table._tokens_for(list(faces), faces)) == len(room["foes"])
+    painted = table._tokens_for(list(faces), faces)
+    assert len(painted) == len(room["foes"]) and all("/token.png" in url for url in painted.values())
     for foe in foes:
         with Image.open(table.token_path(tokens.key(foe))) as picture:
             assert picture.size == (512, 512) and picture.getpixel((0, 0))[3] == 0

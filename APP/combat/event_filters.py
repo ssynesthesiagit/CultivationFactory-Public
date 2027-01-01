@@ -946,9 +946,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
                    or not engine._line_of_sight_actor_to_actor(enemy, who)
                    for enemy in foes(engine, who) if engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]))
     if state.startswith("unwatched "):
-        from .stealth import foes
+        from .stealth import watchers
         from .target_knowledge import can_see
-        return not any(engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]) and can_see(engine, enemy, who) for enemy in foes(engine, who))
+        return not any(engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]) and can_see(engine, enemy, who) for enemy in watchers(engine, who))
     if state == "crossed enemy":
         return any(opposed(who, other) and who.turn_flags.get("crossed:" + other.entity_id) for other in engine.state.actors.values())
     if state == "crossed":

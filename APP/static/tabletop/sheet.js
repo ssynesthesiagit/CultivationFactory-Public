@@ -9,6 +9,7 @@
 import {createFight, createVitals, drawChecks} from "./character-sheet.js?v=tablerules1";
 import {armTips, h, icon, put, relayed} from "./dom.js?v=tablelook1";
 import {playerError, sheetLoadMessage} from "./error-text.js?v=olddata1";
+import {reprice} from "./paying.js";
 import {adopt} from "./reactions.js";
 import {PresetQueue} from "./preset-queue.mjs?v=live-b3";
 
@@ -41,7 +42,7 @@ async function send(address, body) {
 
 function draw() {
   vitals = createVitals(sheet, press);
-  view = createFight(sheet, {press, presets, saveReactions});
+  view = createFight(sheet, {press, presets, saveReactions, savePools});
   vitals.update(actor);
   view.update(actor, looking);
   $("numbers").replaceChildren(vitals.numbers);
@@ -118,6 +119,20 @@ function saveReactions() {
   post({type: "reactions", all, each});
   paintReactions();
   saving = saving.then(() => send(url("reactions"), {all, each})).catch(error => { toast("error", "Not saved", error.message); void page.reloadSheet(); });
+}
+
+// Which pool pays an ability, from now on and in the fight on the table. The prices follow once no newer pick is on its way.
+let picks = 0;
+function savePools(choices) {
+  const mine = ++picks;
+  saving = saving.then(() => send(url("powering"), {choices})).then(() => { post({type: "pools"}); if (mine === picks) return readPrices(); })
+    .catch(error => { toast("error", "Not saved", error.message); void page.reloadSheet(); });
+}
+
+async function readPrices() {
+  reprice(sheet, await fetchJson(url("sheet")));
+  view.repriced();
+  paintReactions();
 }
 
 // The Fight tab and the Set up tab show the same plan.
@@ -237,6 +252,8 @@ function hear(message) {
   } else if (message.type === "reactions") {
     adopt(sheet.reaction_plan, message);
     paintReactions();
+  } else if (message.type === "pools") {
+    void readPrices();
   } else if (message.type === "result") {
     const label = view.byId.get(message.button_id)?.label;
     if (message.ok) toast("ok", message.message || `${label || "Done"}.`);
@@ -250,7 +267,7 @@ function hear(message) {
 // ------------------------------------------------------------------ tabs
 // What the tabs' modules are given. `sheet` and `view` are functions: a reload replaces both.
 // redraw() draws the sheet again after a change made here; reloadSheet() asks the server for it first.
-const page = {h, $, fetchJson, toast, press, roll, url, send, saveReactions, projectId: () => projectId, sheet: () => sheet, live: () => actor, view: () => view, onLive: paint => onLive.push(paint),
+const page = {h, $, fetchJson, toast, press, roll, url, send, saveReactions, savePools, projectId: () => projectId, sheet: () => sheet, live: () => actor, view: () => view, onLive: paint => onLive.push(paint),
   redraw: async () => { draw(); for (const tab of ["abilities", "setup"]) (await opened[tab])?.(); },
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded

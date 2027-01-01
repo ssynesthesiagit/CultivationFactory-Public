@@ -138,7 +138,8 @@ phone = createPhone({app, board, actors: () => actors(), actorById: id => actorB
   choices: group => expandGroup(group), press: (row, node) => app.docks.get(app.menu.actor_id).press(row, node)});
 
 const reactions = createTableReactions({app, actors: () => actors(), holds: actor => holds(actor), panelActor: () => panelActor(), sheetOf: id => loadedSheet(id),
-  projectOf: id => projectOf(id), faceOf: actor => faceOf(actor), toast: (...words) => toast(...words), frame: (fighters, panel) => phone.on && phone.frame(fighters, panel)});
+  projectOf: id => projectOf(id), faceOf: actor => faceOf(actor), toast: (...words) => toast(...words), frame: (fighters, panel) => phone.on && phone.frame(fighters, panel),
+  repriced: id => app.docks.get(id)?.view.repriced()});
 
 // The ruler reads the same squares the
 // engine measures from, using the engine's own distance rule (ruler.js), and writes nothing.
@@ -1573,7 +1574,7 @@ function dockFor(actor) {
   };
   // A setting of an attack goes to the fight at once here; the pop-out sheet keeps a queue of them.
   const presets = {value: (key, picked) => picked, edit: (key, buttonId) => void pressButton({id: buttonId, label: "This choice", combat: {source_definition_id: buttonId.slice(4)}}, id)};
-  const view = createFight(sheet, {press, presets, openReactions: () => reactions.open(id), saveReactions: () => reactions.save(id)});
+  const view = createFight(sheet, {press, presets, openReactions: () => reactions.open(id), saveReactions: () => reactions.save(id), savePools: choices => reactions.savePools(id, choices)});
   view.turn.querySelector(".btn-accent").title = "Space";
   const dock = {sheet, view, press, note: h("span", {class: "tt-muted"}), controls: h("div", {class: "tt-moving"})};
   dock.node = h("div", {class: "tt-dock"}, view.quick, h("button", {type: "button", class: "btn tt-phone", "data-opens": "list", "aria-expanded": "false"}, "Abilities"),
@@ -3838,6 +3839,8 @@ app.channel?.addEventListener("message", async event => {
     app.channel.postMessage({type: "result", actor_id: message.actor_id, button_id: message.button_id, ok: result.ok, message: result.message});
   } else if (message.type === "reactions") {
     reactions.heard(message);
+  } else if (message.type === "pools" && actorById(message.actor_id)) {
+    void reactions.readPrices(message.actor_id);
   } else if (message.type === "roll" && actorById(message.actor_id)) {
     appendTableLine(`${actorById(message.actor_id).display_name} rolled ${message.label}: ${message.result?.total}`);
   }

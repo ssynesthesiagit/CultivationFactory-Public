@@ -331,6 +331,6 @@ class TabletopReactionsRequest(StrictModel):
 
 
 class TabletopPoweringRequest(StrictModel):
-    """Which Path pool pays each choosable ability: action id -> pool name."""
+    """Which pool pays these abilities from now on (combat/paying.py): {key: pool}."""
 
-    choices: dict[str, str] = Field(default_factory=dict, max_length=200)
+    choices: dict[str, str] = Field(max_length=200)

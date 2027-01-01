@@ -5,6 +5,7 @@
 // What each button is, costs and refuses is read in entries.js; DESIGN.md ("Showing a character in a fight") has the rules.
 import {attackSource, attackTally, readAttack} from "./attack-groups.js?v=variants1";
 import {h, icon, put, relayed, signed} from "./dom.js?v=tablelook1";
+import {payFrom} from "./paying.js";
 import {createReactions, reactionLine} from "./reactions.js";
 import {rulesTextFor} from "./rules.js?v=tablelook1";
 import {ASKED, buildEntries, copiesOf, facts, idName, readWay, refuser, SECTIONS, UNSAID, versionsOf} from "./entries.js?v=tablelook1";
@@ -167,10 +168,10 @@ export function drawChecks(sheet, press) {
 /**
  * The turn, and everything the character can do. `presets` keeps the choices an attack remembers (preset-queue.mjs).
  * `saveReactions` keeps the changed sheet.reaction_plan (without it the reactions are not set here), `openReactions` shows them
- * (without it: the section here).
- * {turn, fight, update(actor, looking), sent(row), layout(saved), settings(), byId, library, refusal(row), known(row)}
+ * (without it: the section here). `savePools` keeps which pool pays (paying.js); `repriced` draws the sheet's new prices.
+ * {turn, fight, update(actor, looking), sent(row), layout(saved), settings(), repriced(), byId, library, refusal(row), known(row)}
  */
-export function createFight(sheet, {press, presets, saveReactions, openReactions}) {
+export function createFight(sheet, {press, presets, saveReactions, savePools, openReactions}) {
   const buttons = sheet.buttons, byId = new Map(buttons.map(b => [b.id, b]));
   const library = new Map((sheet.library?.groups || []).flatMap(g => [...(g.entries || []), ...(g.aspects || []).flatMap(a => a.entries)]).map(item => [item.id, item]));
   let actor = null, refuse = refuser(null, byId), shown = "all", query = "";
@@ -209,7 +210,7 @@ export function createFight(sheet, {press, presets, saveReactions, openReactions
   }));
   // The reactions with a setting stand in their own list, not among the buttons.
   const plan = saveReactions && sheet.reaction_plan?.choices.length ? sheet.reaction_plan : null, settable = new Set(plan?.choices.map(row => `act:${row.id}`));
-  const reactions = plan && createReactions(plan, {save: saveReactions, rules: id => rulesTextFor(sheet, {id: `act:${id}`})});
+  const reactions = plan && createReactions(plan, {save: saveReactions, savePools, rules: id => rulesTextFor(sheet, {id: `act:${id}`})});
   const isSet = entry => entry.section === "reactions" && [...entry.ways, ...entry.tools, ...entry.options].every(way => way.rows.every(row => settable.has(row.id)));
   if (reactions) sections.get("reactions").node.append(reactions.node);
   function showReactions() {
@@ -330,6 +331,8 @@ export function createFight(sheet, {press, presets, saveReactions, openReactions
       }
     }
     if (tools.length && ways.length === 1) parts.push(h("div", {class: "tools"}, ready));
+    entry.pay = payFrom([...ways, ...options].flatMap(way => way.rows), entry.name, savePools);
+    if (entry.pay) parts.push(entry.pay.node);
     if (options.length) {
       entry.active = h("span", {class: "active-names"});
       parts.push(h("details", {class: "options"}, h("summary", null, "Options", entry.active), h("div", null, options.map(way => drawOption(entry, way)))));
@@ -549,6 +552,7 @@ export function createFight(sheet, {press, presets, saveReactions, openReactions
   layout(sheet.layout || {});
   return {turn, fight, byId, library, update, sent, layout, quick: quick.node, showQuick, entries: () => entries,
     refusal: row => refuse(row), known: row => refuse.known(row),
+    repriced() { own.forEach(entry => entry.pay?.paint()); update(actor); },
     // A saved setting changes only the settings on show.
     settings: () => entries.forEach(entry => entry.options.forEach(way => { paintWay(way); paintSelects(way); }))};
 }

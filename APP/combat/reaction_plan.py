@@ -98,7 +98,7 @@ def apply(engine: Any, plans: dict[str, dict[str, Any]], passed: dict[str, dict[
 
 def shown(rows: list[dict[str, Any]], plan: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any]:
     """The plan as the sheet shows it: the switch on top, and each ability that has a setting with its price and its moment."""
-    from . import reaction_words
+    from . import paying, reaction_words
     from .typed_reactions import _uses_reaction
 
     mine: dict[str, list[dict[str, Any]]] = {}
@@ -111,5 +111,8 @@ def shown(rows: list[dict[str, Any]], plan: dict[str, Any], mechanics: dict[str,
         choices.append({"id": key, "name": record.get("name") or parts[0].get("name") or key.rsplit(".", 1)[-1].replace("_", " ").title(),
                         "when": reaction_words.when(parts, (record.get("activation") or {}).get("trigger") or ""),
                         "takes_reaction": any(map(_uses_reaction, parts)), "price": " or ".join(sorted(prices - {""})),
-                        "setting": setting(plan, key)})
-    return {"all": plan["all"], "each": plan.get("each") or {}, "choices": choices}
+                        "setting": setting(plan, key), "paid_by": next(filter(None, map(paying.shown, parts)), None)})
+    # What has no setting and is priced, such as the riders of a hit: only which pool pays is the player's (combat/paying.py).
+    by_itself = {row["feature_id"]: {"id": row["feature_id"], "name": row["name"], "paid_by": paid_by} for row in rows
+                 if row["feature_id"] not in mine and (paid_by := paying.shown(row)) and paid_by["key"] == f"reaction:typed.{row['feature_id']}"}
+    return {"all": plan["all"], "each": plan.get("each") or {}, "choices": choices, "by_itself": list(by_itself.values())}
