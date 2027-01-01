@@ -11,6 +11,7 @@ const base = "/api/tabletop/dungeons";
 const runUrl = id => `/tabletop/dungeons?run=${enc(id)}`;
 const fightUrl = id => `/tabletop?match=${enc(id)}`;
 const terrain = id => catalog.ground.find(row => row.id === id || row.aka?.includes(id));
+const pretty = key => key.replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
 const status = {exploring: "Exploring", fighting: "In a fight", won: "Victory", left: "Walked out", lost: "Expedition ended"};
 const appearance = window.TianxiaAppearance;
 $("look").append(...appearance.STYLES.map(item => new Option(item.name, item.id)));
@@ -18,7 +19,8 @@ $("look").value = appearance.current().style;
 $("look").onchange = () => appearance.setStyle($("look").value);
 appearance.onChange(() => { $("look").value = appearance.current().style; });
 
-async function load(path, body) {
+/** `from`: the control that was pressed. What came of it is shown in the same card. */
+async function load(path, body, from) {
   const main = document.querySelector("main");
   main.inert = true;
   $("error").textContent = "";
@@ -30,8 +32,12 @@ async function load(path, body) {
       window.scrollTo(0, 0);
     }
     if (body && data.match) return location.assign(fightUrl(data.match));
-    showRun(data);
-    if (body) $("message").scrollIntoView({block: "nearest"});
+    const card = from?.closest(".thing, #landing, #bag"), top = card?.getBoundingClientRect().top;
+    showRun(data, card?.id);
+    if (!body) return;
+    const now = $("result").closest(".thing, #landing, #bag");
+    if (now) window.scrollBy(0, now.getBoundingClientRect().top - top);
+    $("result").scrollIntoView({block: "nearest"});
   } catch (error) {
     $("error").textContent = error.message;
     $("error").scrollIntoView({block: "nearest"});
@@ -76,7 +82,6 @@ function setup(data) {
   $("seed").value = data.seed;
   $("level").value = data.level;
   const styles = $("styles");
-  const pretty = key => key.replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
   const groups = new Map();
   for (const row of data.styles) {
     if (!groups.has(row.land)) groups.set(row.land, h("optgroup", {label: pretty(row.land)}));
@@ -161,7 +166,7 @@ function setup(data) {
     for (const run of data.runs) {
       $("saved").append(h("a", {class: "row", href: runUrl(run.id)},
         h("div", {}, h("b", {}, run.title),
-          h("div", {class: "tt-muted"}, `Floor ${run.depth} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`)),
+          h("div", {class: "tt-muted"}, `Floor ${run.depth} · Level ${run.level} · ${pretty(run.difficulty)} · Seed ${run.seed}`)),
         h("span", {}, status[run.status], " ›")));
     }
   }
@@ -191,17 +196,26 @@ async function showFoes(run) {
   }
 }
 
+/** What cannot be undone opens a line with a second button under the first, as in the Workshop. */
+function askFirst(control, open, words, label, go) {
+  document.querySelector(".sure")?.remove();
+  if (open) control.after(h("div", {class: "sure"}, h("p", {}, words), h("button", {class: "tt-tool", onclick: go}, label)));
+}
+
 function member(row) {
   const pools = Object.entries(row.pools).map(([name, value]) => `${name} ${value}`);
-  return h("a", {class: "member", href: `/tabletop/sheet?project=${enc(row.id)}`, target: "_blank"},
-    portrait(row),
-    h("div", {}, h("div", {class: "row"}, h("b", {}, row.name), h("span", {}, `${row.hp} / ${row.max} HP`)),
-      h("progress", {value: row.hp, max: row.max, "aria-label": "Health"}),
+  return h("div", {class: "member"}, portrait(row),
+    h("div", {}, h("div", {class: "row"}, h("a", {href: `/tabletop/sheet?project=${enc(row.id)}`, target: "_blank"}, row.name), player(row)),
+      h("div", {class: "row"}, h("progress", {value: row.hp, max: row.max, "aria-label": "Health"}), h("span", {}, `${row.hp} / ${row.max} HP`)),
       h("div", {class: "tt-muted"}, pools.join(" · ")),
       row.used.length > 0 && h("div", {class: "tt-muted"}, "Spent · ", row.used.join(", "))));
 }
 
-function showRun(run) {
+let stood = "";
+function showRun(run, pressed) {
+  const spot = `${run.depth} ${run.here}`;
+  if (spot !== stood) pressed = null;
+  stood = spot;
   $("setup").hidden = true;
   $("run").hidden = false;
   $("runs").href = "/tabletop/dungeons";
@@ -209,11 +223,12 @@ function showRun(run) {
   document.body.style.setProperty("--stone", run.color);
   document.title = `${run.title} · Tianxia Table`;
   $("title").textContent = run.title;
-  $("description").textContent = `${status[run.status]} · Floor ${run.depth} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
-  $("condition").replaceChildren(...run.party.flatMap(row => [member(row), player(row)]));
+  $("description").textContent = `${status[run.status]} · Floor ${run.depth} · Level ${run.level} · ${pretty(run.difficulty)}`;
+  $("condition").replaceChildren(...run.party.map(member));
   showFoes(run);
   const here = run.rooms.find(room => room.id === run.here);
   $("where").textContent = here.name;
+  $("where").after($("result"));
   $("story").textContent = run.text;
   $("goal").textContent = run.goal;
   $("message").textContent = run.message;
@@ -225,7 +240,7 @@ function showRun(run) {
     if (roll.edge) $("roll").append(h("div", {}, `Rolled ${roll.dice.join(" and ")} with ${roll.edge}.`));
     if (roll.gift) $("roll").append(h("div", {}, roll.gift));
   }
-  const act = action => load(`${base}/${enc(run.id)}/act`, {action});
+  const act = (action, from) => load(`${base}/${enc(run.id)}/act`, {action}, from);
   const button = row => actionButton(run, row, act);
   showStir(run);
   $("actions").replaceChildren(...run.match
@@ -235,20 +250,26 @@ function showRun(run) {
     h("div", {}, h("b", {}, door.direction), door.name && ` · ${door.name}`, door.sign && h("p", {}, door.sign)),
     door.actions.map(button))));
   const stairs = run.landing.filter(row => !row.ware), wares = run.landing.filter(row => row.ware);
-  $("landing").replaceChildren(...[
+  $("landing").replaceChildren(...run.offer.length ? [] : [
     run.stairs && [h("h3", {}, "The way down"), h("p", {}, run.stairs)], stairs.map(button),
     run.pedlar && [h("h3", {}, "A pedlar has spread a cloth by the stairs"), wares.length ? wares.map(button) : h("p", {}, "You cannot pay for anything here.")],
   ].flat(2).filter(Boolean));
+  const card = row => `thing-${row.id}`, over = row => row.done && card(row) !== pressed;
   $("things").replaceChildren(...run.offer.length
-    ? [h("h3", {class: "wide"}, "Take one. The others are lost."), ...run.offer.map(button)]
-    : run.things.toSorted((a, b) => a.done - b.done).map(row => thing(row, button)));
+    ? [h("h3", {}, "Take one. The others are lost."), ...run.offer.map(row => h("div", {class: "offer"}, button(row)))]
+    : run.things.toSorted((a, b) => over(a) - over(b)).map(row => thing(row, button, card(row))));
   showBag(run, act);
+  $(pressed)?.querySelector(":is(h2, h3):last-of-type")?.after($("result"));
   floorPlan(run, here, act);
 }
 
 function actionButton(run, row, act) {
   const heard = run.stir.now + row.stir >= run.stir.full;
-  return h("button", {class: "tt-tool", onclick: () => act(row.id)}, h("span", {}, row.label),
+  const words = row.id === "leave" ? "The dungeon ends here. You cannot come back." : row.id.startsWith("pick:") && "The others are lost.";
+  const press = ({currentTarget: control}) => words
+    ? askFirst(control, !control.nextElementSibling?.matches(".sure"), words, row.id === "leave" ? "Leave" : "Take this one", () => act(row.id, control))
+    : act(row.id, control);
+  return h("button", {class: "tt-tool", onclick: press}, h("span", {}, row.label),
     row.detail && h("small", {class: "tt-muted"}, row.detail),
     row.stir > 0 && h("small", {class: heard ? "noise failed" : "noise"}, heard ? "They will come" : `Noise +${row.stir}`));
 }
@@ -264,9 +285,9 @@ function showStir({stir, hanging}) {
   $("hanging").replaceChildren(...hanging.map(text => h("li", {}, text)));
 }
 
-function thing(row, button) {
-  if (row.done) return h("article", {class: "thing done"}, h("h3", {}, row.name), row.notes.map(text => h("p", {}, text)));
-  return h("article", {class: "thing"}, h("h3", {}, row.name), h("p", {}, row.look), h("p", {}, row.close),
+function thing(row, button, id) {
+  if (row.done) return h("article", {id, class: "thing done"}, h("h3", {}, row.name), row.notes.map(text => h("p", {}, text)));
+  return h("article", {id, class: "thing"}, h("h3", {}, row.name), h("p", {}, row.look), h("p", {}, row.close),
     row.says && h("p", {}, `“${row.says}”`), row.wants && h("p", {}, h("b", {}, "Wants: "), row.wants),
     row.hint && h("p", {class: "hint"}, row.hint), row.notes.map(text => h("p", {class: "note"}, text)),
     row.actions.length ? h("div", {class: "acts"}, row.actions.map(button))
@@ -274,14 +295,16 @@ function thing(row, button) {
 }
 
 function showBag({bag, known, party}, act) {
-  const pick = (label, rows) => rows.length > 0 && h("select", {"aria-label": label, onchange: event => act(event.target.value)},
+  const pick = (label, rows, press) => rows.length > 0 && h("select", {"aria-label": label, onchange: event => press(event.target)},
     new Option(label, ""), rows.map(row => new Option(row.label, row.id)));
+  const give = select => act(select.value, select);
+  const use = row => select => askFirst(select, select.value, `Use ${row.name} on ${select.selectedOptions[0].text}? One use of it is gone then.`, "Use it", () => give(select));
   const holder = id => party.find(row => row.id === id)?.name;
   $("bag").replaceChildren(...[h("h2", {}, "Bag"),
     h("p", {}, [`${bag.coin} silver`, `Provisions for ${bag.provisions} ${bag.provisions === 1 ? "night" : "nights"}`, ...bag.keys].join(" · ")),
     ...bag.treasures.map(row => h("div", {class: "treasure"},
       h("details", {}, h("summary", {}, h("b", {}, row.name), h("span", {class: "tt-muted"}, row.holder ? ` · ${holder(row.holder)}` : " · In the bag")), h("p", {}, row.text)),
-      h("div", {class: "acts"}, pick("Give to", row.give), pick("Use on", row.use)))),
+      pick("Give to", row.give, give), pick("Use on", row.use, use(row)))),
     bag.curios.length > 0 && h("details", {open: bag.curios.some(row => row.wanted)}, h("summary", {}, `Small things to sell · ${bag.curios.reduce((sum, row) => sum + row.worth, 0)} silver`),
       h("ul", {}, bag.curios.map(row => h("li", {}, `${row.name} · ${row.worth}`, row.wanted && h("b", {}, " · Somebody here wants this"))))),
     known.length > 0 && h("details", {open: true}, h("summary", {}, "What you know"), h("ul", {}, known.toReversed().map(text => h("li", {}, text))))].filter(Boolean));

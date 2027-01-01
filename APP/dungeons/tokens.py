@@ -16,7 +16,7 @@ def key(foe):
     # The same roll can buy a different body on another difficulty.
     form = foe.get("build", {}).get("template", "")
     kind = foe.get("animal") or mortal.slug(foe["path"] + foe["aspect"].removeprefix("Way of"))
-    return f"guest-{kind}-{foe['seed']}-{foe['role']}-{foe['level']}" + ("-" + form if form else "")
+    return f"guest-{kind}-{foe['seed']}-{foe['level']}" + ("-" + form if form else "")
 
 
 def nearby(plan):

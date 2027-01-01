@@ -644,7 +644,7 @@ def _stairs(run):
         harder = _next(run)
         rows.append(dict(id="deeper", label="Go deeper", detail=f"Floor {run['depth'] + 1} · Level {harder['level']} · {DIFFICULTIES[harder['difficulty']][0]}"))
         if run["bag"]["provisions"]:
-            rows.append(dict(id="camp", label="Camp here", detail="Costs provisions · A whole night's rest"))
+            rows.append(dict(id="camp", label="Camp here", detail="Costs one night's provisions"))
         if "pedlar" in run:
             rows += [dict(id=f"buy:{i}", label="Buy " + ware["label"], detail=f"{ware['price']} silver · {ware['text']}", ware=True)
                      for i, ware in enumerate(run["pedlar"]) if ware["price"] <= run["bag"]["coin"]]
