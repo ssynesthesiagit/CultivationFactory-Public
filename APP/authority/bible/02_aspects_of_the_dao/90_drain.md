@@ -53,7 +53,7 @@ Choose one Open Wheel below and roll fresh Drain Dice for its effect. Feeding a 
 |---|---|
 | **Root** | Gain Temporary HP equal to your Drain Dice + your key mod. Until the start of your next turn you cannot be pushed or pulled, and the source cannot stand from Prone. |
 | **Water** | End **Grappled** on yourself and move up to 15 feet without provoking Opportunity Attacks. You may pull the source up to 10 feet toward your starting space before you move. |
-| **Furnace** | The next time you hit with a weapon or unarmed strike before the end of your next turn, add your Drain Dice as Fire damage to the hit. |
+| **Furnace** | The next time you hit with a weapon or unarmed strike before the end of your next turn, add your Drain Dice as Fire damage. If you hit the source of the pulse, you may pull it 10 feet toward you before dealing damage. If it’s already within 5 feet and your size or smaller, you may trade places with it instead of pulling it. |
 | **Heart** | One living ally you can see within 30 feet gains Temporary HP equal to your Drain Dice + your key mod. You can choose yourself. The recipient may immediately repeat one save against Frightened, ending it on a success. |
 | **Throat** | End Silenced on yourself, then shout. If the source hears you, it cannot take Reactions until the end of its next turn. |
 | **Eye** | Until the end of your next turn, the source has Disadvantage on its next attack roll and you have Advantage on your next attack roll against it. |
@@ -216,7 +216,7 @@ Spread your toes and pull every loose breath down through the ground. Living ene
 
 Chakra powers Drain. These additional benefits apply when you also cultivate the listed Path.
 
-- **Chakra.** When you feed your Foundation Wheel, add PB to the Temporary HP it grants you or gain PB Temporary HP for 1 minute if it grants you none.
+- **Chakra.** When you feed your Foundation Wheel, add PB to any Temporary HP it grants you. If it grants you none, gain PB Temporary HP for 1 minute. You may give up the PB bonus to hear the stolen heartbeat through walls. Until the end of your next turn, you know the source’s location while it’s alive and within 30 feet of you.
 - **Body Refining.** When you spend a pulse, its source has Disadvantage on checks to escape your grapple until the end of your next turn.
 - **Qi Cultivation.** While you have Qi Armor, you can use Hook the Overflow against an enemy you can see up to 60 feet away.
 - **Spirit Awakening.** When you choose Heart, you can give its Temporary HP to your bonded spirit within 60 feet, even if it is Undead.
@@ -235,7 +235,7 @@ Chakra powers Drain. These additional benefits apply when you also cultivate the
 
 - **Mark:** `Damage Types:` Necrotic, Psychic or Thunder | `Effect:` The marked creature cannot gain Temporary HP until the start of your next turn.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Necrotic, Psychic or Thunder once per turn as a hit floor. `Movement:` Once on your turn you can move up to 30 feet directly toward a Bloodied enemy without spending movement. `Aura:` Living enemies within 30 feet regain only half the HP they would normally regain, rounded down.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Closed Court of Empty Breaths*, permanent 120-ft radius. An enemy that voluntarily enters for the first time on a turn or starts its turn inside makes a **Constitution save**, taking `30d10` Necrotic, Psychic or Thunder damage and becoming Silenced until the end of the turn on a failure, or taking half damage only on a success. Apply the Court's Echo throughout the Territory once per expenditure, even if you have yet to learn the Secret Inheritance.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Closed Court of Empty Breaths*, permanent 120-ft radius. An enemy three or more levels below you that voluntarily enters for the first time on a turn or starts its turn inside makes a **Constitution save**, taking `15d10` Necrotic, Psychic or Thunder damage and becoming Silenced until the end of the turn on a failure, or taking half damage only on a success. Apply the Court's Echo throughout the Territory once per expenditure, even if you have yet to learn the Secret Inheritance.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** When a living enemy inside your Territory regains HP, the returning breath catches in its throat. After the healing it takes `34d10` Necrotic, Psychic or Thunder damage and is **Dazed** until the end of its next turn.
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Necrotic, Psychic, and Thunder damage. Your attacks, techniques, Territory and Decrees of those types ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *Closed Court of Empty Breaths* loses its weekly limit. Raise its primary damage to `38d10`. A living enemy that fails its save against Echo also loses its Reactions until the end of its next turn.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` A reed marsh where every breath bends the grass. | `World Law:` Whenever a living enemy gains Temporary HP, halve the amount, rounding down. You can see the current HP of each living enemy here. Your Decree ignores cover and lower-Realm immunities and deals `44d10` damage without a save.

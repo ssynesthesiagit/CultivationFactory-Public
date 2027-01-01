@@ -4,6 +4,7 @@ Every cultivator begins with **exactly one Origin Insight**—the mortal instinc
 
 - **Skill / Tool Rule:** Each Origin Insight grants proficiency in one option from its list. If you already have that proficiency, you **may** turn it into **Expertise** (doubling your Proficiency Bonus on checks with it).
 - **Permanent Identity:** Your Origin Insight stays with you across every Realm and never consumes a Cultivation Insight milestone slot.
+- **Spiritual Bodies *(Very Rare)*:** Distinct from Origin Insights, a **very rare** character may be born with or later acquire one of the twelve **Spiritual Bodies** (*Ferry Bones, Bell Marrow, Borrowed Heart, Winter Well, Rain Jar Lungs, Moth Soul, Crane Tendons, Silt Blood, Echo Throat, Orchard Flesh, Lodestone Teeth,* or *Pilgrim Skin*). A Spiritual Body never replaces your Origin Insight, Foundation, or Core; full rules live in **Book 7: Immortal Arts & Mythic Realms** (*When the Dao Stands Up*).
 
 ---
 

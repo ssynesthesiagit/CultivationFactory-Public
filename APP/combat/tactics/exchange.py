@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from ..ai_worth import opportunity
+from ..ai_worth import Worth, opportunity
 from ..ai_tactics import damage_factor
 from .bearing import preference
 from .discipline import expression
@@ -412,6 +412,8 @@ def technique(turn, c):
             result.prepares = True
             item = any(pool.startswith("resource:item.") for pool, _ in prices)
             parts["setup"] = 0 if item else (3 + points * 5) * dao.control / (1 + .15 * (turn.ctx.round_number - 1))
+            if info.get("unlocks") and not item:
+                parts["setup"] = Worth(turn.ctx).preparation(c, info, points)
             if info.get("creates_darkness"):
                 parts["shade"] = 4 * dao.shade
     if prices and (result.blows or turn.level >= 5):

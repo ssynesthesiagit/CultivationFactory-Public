@@ -439,7 +439,8 @@ def _offer(ctx, row, subject):
     from .typed_executor import run_effects
 
     scoped = replace(ctx, targets=[subject], target=subject)
-    if subject is not ctx.actor:
+    if subject is not ctx.actor and not (row.get("requires_state") == "passenger" and
+            (subject.life_state or any(c.condition_id.endswith(".unconscious") for c in subject.conditions.values()))):
         accepted = _choose(ctx, subject, "consent", ["accept", "refuse"],
                            {"accept": f"Accept: {ctx.actor.display_name} uses {ctx.action.display_name} on {subject.display_name}",
                             "refuse": f"Refuse: {subject.display_name} is not affected by {ctx.action.display_name}"},

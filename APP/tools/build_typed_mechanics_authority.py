@@ -5,7 +5,6 @@ import hashlib
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
@@ -53,20 +52,10 @@ def compile_catalog_sections(sections: dict) -> None:
     registry = tool_proficiency_registry()
     if registry is None:
         raise ValueError("Cannot register sections for an invalid Tool Proficiency Registry")
-    tool_sections = defaultdict(dict)
-    for row in [*registry["tools"], *registry.get("trades", [])]:
-        record_id = row.get("tool_id") or row.get("trade_id")
+    for row in [*registry["tools"], *registry["trades"]]:
         for citation in row["printed_in"]:
-            path = citation["source_path"]
-            if path.startswith("authority/bible/"):
-                tool_sections[path.removeprefix("authority/bible/")][citation["source_anchor"]] = record_id
-    for book, anchors in tool_sections.items():
-        for heading, section in bible_sections(book, level=3).items():
-            record_id = anchors.pop(f"line:{section.line_start}", None)
-            if record_id:
-                register_bible_section(sections, book, heading, record_id)
-        if anchors:
-            raise ValueError(f"Missing tool proficiency sections in {book}: {sorted(anchors)}")
+            register_bible_section(sections, citation["source_path"].removeprefix("authority/bible/"),
+                                   citation["source_anchor"].removeprefix("heading:"), row.get("tool_id") or row.get("trade_id"))
 
     background_book = "01_cultivators_handbook/13_backgrounds.md"
     for heading in bible_sections(background_book, level=3):

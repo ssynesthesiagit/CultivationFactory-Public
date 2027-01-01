@@ -639,7 +639,7 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
                    for who, spec in ((viewer, pair["viewer"]), (seen, pair["subject"]))):
                 return True
     for held, rule in condition_rule_instances(seen):
-        if rule.get("traced") and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"]):
+        if rule.get("traced") and seen.active and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"]):
             return True
         if rule.get("audible_ft") and _within(engine, viewer, seen, rule["audible_ft"]) and _in_state(engine, seen, viewer, rule["listeners"]):
             return True

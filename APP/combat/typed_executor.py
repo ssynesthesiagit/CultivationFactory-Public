@@ -2998,6 +2998,7 @@ def _settle_saves(ctx, effect, dc, halves, half_riders, failures, results):
         inner = Context(ctx.engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [subject], subject, ctx.damage_cache, failed,
                         effect_resolution=ctx.effect_resolution, area_harmful_scope=ctx.area_harmful_scope,
                         origin_save={"ability": choice, "dc": dc, "heal_instead": outcome_receipt.get("heal_instead"),
+                                     **({"held_save": roll.total} if "held_save" in outcome_receipt else {}),
                                      **({"named": sorted("category:" + tag for tag in effect["save_categories"])}
                                         if effect.get("save_categories") else {})},
                         save_area=effect.get("applies_to") in {
@@ -3394,6 +3395,10 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 ctx.rider(f"{ctx.action.display_name}: {target.display_name} is out of reach now (no attack made).")
                 break
                 break
+            if ctx.typed.get("through_after_move") and ctx.engine._distance_actor_to_actor(ctx.actor, target) > 5:
+                if ctx.actor.turn_flags.get("through_strike"):
+                    break
+                ctx.actor.turn_flags["through_strike"] = True
             weapon = ctx.typed.get("weapon") or {}
             from .attack_declaration import declare
             spec = {}
@@ -3595,6 +3600,10 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                             _own_hit(child, defender, provenance.kind == "ranged", adding=True)
                         from .wheel_moves import heat
                         from .weapon_delivery import is_weapon_hit
+                        if attack_kind == "unarmed" and ctx.typed.get("forged_from") and (kind := attacker.turn_flags.pop("next_forged_type", None)):
+                            if save_context.pick(engine, attacker, "forged_type", ctx.action.display_name, [kind.title()],
+                                                 subject=defender, prompt=f"Change this hit to {kind.title()}?"):
+                                resolved_spec["damage_type"] = resolved_spec["hit_type"] = kind
                         heat(child, defender, resolved_spec["damage_type"], strike=resolved_spec,
                              melee=provenance.kind == "melee" and is_weapon_hit(child, effect))
                         held_damage = sum(int(held["amount"]) for held in held_roll_modifiers(
@@ -3926,10 +3935,13 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                                                attack_damage_context=spec.get('resolved_attack_context'),
                                                attack_defense_spec=spec)
                     # A weapon maneuver (Trip, Grapple, ...) rides one hit of the Attack action.
-                    first = [row for row in on_hit if row is not damage and row.get("first_hit_only")]
+                    riders = on_hit
+                    if converted := spec.get("hit_type"):
+                        riders = [{**r, "damage_types": [converted]} if r is not damage and r["type"] in ("damage", "extra_damage") else r for r in on_hit]
+                    first = [row for row in riders if row is not damage and row.get("first_hit_only")]
                     from .effect_eligibility import attack_damage_occurrence
                     with attack_damage_occurrence(inner):
-                        run_effects(inner, [row for row in on_hit if row is not damage and not row.get("first_hit_only")
+                        run_effects(inner, [row for row in riders if row is not damage and not row.get("first_hit_only")
                                             and (not row.get("later_hits_only") or hit_cache.get("_maneuver_used"))]
                                     + ([] if hit_cache.get("_maneuver_used") else first))
                     if first:
@@ -9079,6 +9091,8 @@ def resolve_typed(engine: Any, actor: ActorState, target: ActorState | None, act
                spend_nick_extra_attack(engine, actor, action))
     if any(started):
         return
+    if effects := typed.get("on_payment"):
+        run_effects(Context(engine, actor, action, intent, typed, [actor], actor), effects)
     if typed.get("use_modifiers") and not typed.get("variant_of"):
         choose_use_modifier(engine, actor, action, intent, typed)
     area = typed.get("area")
@@ -10734,6 +10748,8 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
         payload = {"tie": save_context.pick(ctx.engine, ctx.actor, "tie", name, ties, subject=ctx.target, optional=False)[0]}
     if (cut := (eff.get("rule") or {}).get("cost_cut")) and cut.get("same_target"):
         eff = {**eff, "rule": {**eff["rule"], "cost_cut": {**cut, "same_target": ctx.target.entity_id if cut["same_target"] == "subject" else ctx.intent.target_ids[0]}}}
+    if eff.get("veil_target"):
+        eff = {**eff, "rule": {**eff["rule"], "viewers": [ctx.target.entity_id]}}
     if eff.get("veil_pair"):  # only the original target and the one chosen after it
         eff = {**eff, "rule": {**eff["rule"], "viewers": [ctx.damage_cache["_first_target"], ctx.target.entity_id]}}
     if eff.get("weapon") == "triggering":

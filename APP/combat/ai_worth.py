@@ -325,6 +325,9 @@ class Worth:
         parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp - LIFE * bool(self.saving and info.get("long_rest"))}
         if opportunity(self.context, self.actor, info, candidate, parts):
             return parts
+        if info.get("passenger"):
+            return {"help": CONTROL if any(friend.current_hp <= 0 and _feet(self.actor.position, friend.position) <= 5
+                                       for friend in self.friends.values()) else 0}
         if info.get("bars_offence"):
             return parts  # Scouting leaves the fighter unable to attack or force saves.
         if info.get("return_to_body"):
@@ -370,6 +373,8 @@ class Worth:
             parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
         parts["help"] = sum(self.help(row) * (self.missing if row["target_id"] == self.actor.entity_id and candidate.kind == "ACTION" and "ACTION" in self.offered else 1)
                             for row in facts.get("useful_recovery") or ())
+        if info.get("cleanses"):
+            parts["help"] += CONTROL
         if facts.get("self_harm"):
             parts["own_harm"] = -self.own_harm(max(1, int(facts.get("self_expected_damage") or 0)))
         if facts.get("unavoidable_allies_in_area"):
@@ -448,7 +453,14 @@ class Worth:
                     targets = facts.get("hostile_damage_by_id") or {i: facts.get("expected_damage", move["damage"]) for i in c.target_ids}
                     before = max(before, value(move, targets))
             after = max(value(hit, targets) for targets in aims)
-            best = max(best, (after - before) * self.dao["setup"] - self.own_harm(loss))
+            risk = self.own_harm(loss)
+            if shield := info.get("absorption"):
+                # When the next enemy turns could finish us, compare the damage reaching us with and without protection.
+                incoming = FOE_TURN * self.actor.maximum_hp * sum(self.danger.values())
+                if incoming >= self.actor.current_hp + self.actor.temporary_hp:
+                    through = incoming - shield + loss if incoming >= shield else 0
+                    risk = self.own_harm(through) - self.own_harm(incoming)
+            best = max(best, (after - before) * self.dao["setup"] - risk)
         return best
 
     def lasting(self):
@@ -581,6 +593,10 @@ def effect_worth(ctx, chooser, subject, option):
             continue
         if kind == "damage" and effect.get("applies_to") == "self" and actor is chooser:
             value -= Worth._share(average_amount(effect, numbers), actor.current_hp + actor.temporary_hp, actor.maximum_hp)
+        elif kind == "swap_places" and hostile and engine._distance_actor_to_actor(actor, subject) <= 5:
+            value += side * CONTROL * 3
+        elif kind == "end_effect" and effect.get("applies_to") == "self" and "grappled" in effect.get("conditions", ()):
+            value += side * CONTROL * 4
         elif kind in ("healing", "temp_hp"):
             who = actor if effect.get("applies_to") in (None, "self") else subject
             if who is not chooser and not located(engine, chooser, who):

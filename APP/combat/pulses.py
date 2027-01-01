@@ -154,7 +154,9 @@ def _spend_pulse(ctx, row, use, feed, others):
     effects = use["effects"]
     if use.get("wheel") in feed["foundation"] and (bonus := _rows(engine, actor, "foundation_bonus")):
         first = effects[0]
-        if first["type"] == "temp_hp":
+        if pick(engine, actor, "foundation_bonus", feed["name"], [bonus[0]["label"]], subject=target, intent=ctx.intent):
+            run_effects(ctx, bonus[0]["instead"])
+        elif first["type"] == "temp_hp":
             effects = [{**first, "flat": ctx.numbers["pb"]}, *effects[1:]]
         elif first.get("recipient"):
             grant, *rest = first["effects"]

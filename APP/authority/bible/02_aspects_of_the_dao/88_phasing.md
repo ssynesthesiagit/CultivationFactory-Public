@@ -53,7 +53,7 @@ Choose one way to spend the breath you have left.
 
 - **Pierce.** Move up to your Speed, passing through one closed, nonmagical wooden door or shutter along the way. Leave it shut and stay Half-There, or use *Recenter* on the far side as part of this Action.
 - **Overphase.** Come back with a hand or held weapon inside one creature's guard and make a melee Cultivation Attack against it within 5 feet. On a hit, deal 1d8 + key mod Force damage, adding 1d8 at each of CL 5, 10, 15 and 20. Hit or miss, you may move 10 feet without provoking Opportunity Attacks from that creature.
-- **Recenter.** Come back and give yourself or one ally within 5 feet Temporary HP equal to twice your PB + key mod until the start of your next turn.
+- **Recenter.** Come back and choose yourself or one willing ally within 5 feet. If you chose an ally and passed through an enemy while Half-There this turn, you may trade places with that ally without provoking Opportunity Attacks. The chosen creature gains Temporary HP equal to twice your PB + key mod until the start of your next turn.
 
 *One guard stands between you and the next flagstone. Slip the Body takes you 5 feet into his space and 5 feet out. Come back with Overphase now for Advantage, or stay Half-There to get past the second guard.*
 
@@ -220,7 +220,7 @@ Clap your hands and make your ally Half-There. The attack misses instead and the
 
 ## Path Synergies
 
-- **Chakra — Constitution:** Once per turn when you become Half-There while at or below half your maximum HP, gain PB Temporary HP for 1 minute.
+- **Chakra — Constitution:** Once per turn when you become Half-There while Bloodied, gain PB Temporary HP for 1 minute. Instead, you may let one creature’s grip pass through you, ending its grapple on you.
 - **Chakra — Wisdom:** While Half-There, you have Advantage on Wisdom (Perception) checks and Wisdom saves against Frightened. Once per round when you come back, you can point out one enemy you crossed this turn to an ally within 30 feet who can see you, giving them Advantage on their next attack against it before your next turn.
 - **Root as Primary or Foundation Wheel:** When you use *Half-Phase Guard*, you may ignore a push or pull from the triggering effect even if you take damage.
 
@@ -238,7 +238,7 @@ Clap your hands and make your ally Half-There. The attack misses instead and the
 
 - **Mark:** `Damage Types:` Force or Thunder | `Effect:` The target cannot take Reactions until the start of your next turn.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` 26d10 Force or Thunder once per turn as a hit floor | `Movement:` +30 ft Speed and you may become Half-There at the start of each of your turns | `Aura:` Allies within 30 feet can move through other creatures' spaces at normal cost, ending in open spaces.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *The Hanging Bells*, permanent 120-ft radius | `Damage:` Enemies that first enter willingly on a turn or start their turn inside make a Dexterity save against 30d10 Thunder damage, half on a success. `Effect:` On a failure, they also fall Prone.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *The Hanging Bells*, permanent 120-ft radius | `Damage:` Enemies three or more levels below you that first enter willingly on a turn or start their turn inside make a Dexterity save against 15d10 Thunder damage, half on a success. `Effect:` On a failure, they also fall Prone.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Trigger:` An enemy in your Territory hits a Half-There creature with an attack. `Punishment:` The attacker takes 34d10 Force damage and is Dazed until the end of its next turn.
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Force and Thunder damage. Your attacks, techniques, Territory and Decrees of those types ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *Thunderbird Half-Blink* loses its weekly limit. Raise its primary damage to `38d10`. During the run you can cross nonmagical obstacles, counting each step and ending in an open space. *Seven-Wheel No-Place Body* also loses its weekly limit and deals `38d10` Force damage.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` A temple of hanging bells and doors that swing through one another. | `World Law:` You and your allies can move through creatures and nonmagical solids as if Half-There, counting every step and ending in open spaces. Your Decree ignores cover and lower-Realm immunities and deals `44d10` damage without a save.

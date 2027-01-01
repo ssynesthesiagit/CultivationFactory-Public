@@ -216,6 +216,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             row.update(cost=cost, ac=ac, ranged_only=bool(spec.get("ranged_only")))
             reactions.append(row)
         elif block == "save_rescue":
+            if spec.get("reuse_concentration"):
+                row["reuse_concentration"] = True
             if spec.get("success"):
                 row.update(success=True, once=spec["once"])
             if spec.get("assist_ft"):
@@ -4864,6 +4866,8 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
                     "feature_id": row["feature_id"], "on_success": "none", "on_failure": "none", "damage_types": row.get("spare_damage") if owner is target else None}
             engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=owner.entity_id, target_ids=(target.entity_id,),
                                  payload={"checkpoint": "SAVE_RESULT_BEFORE_DECLARED", "bonus": bonus, "source_save": source_id})
+            if row.get("reuse_concentration") and roll.total >= dc:
+                engine._d20_scopes[-1]["held_save"] = roll.total
             if row.get("assist_success") and roll.total >= dc:
                 save_relay(engine, owner, target, row["feature_id"], row["assist_success"])
             if owner is not target and row.get("shared") and source_actor is not None:
@@ -5100,6 +5104,9 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
 
 def on_attack_rolled(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any, rolled: tuple[int, int, int]) -> int:
     """Answers to the roll ("after": "roll") before it is settled: the armor class they add to this attack."""
+    for held in list(target.conditions.values()):
+        if (held.data.get("rule") or {}).get("attack_cover"):
+            engine._remove_condition_instance(target, held.instance_id, held.source_definition_id)
     before = len(spec.get("attack_only_ac", ()))
     total, natural, armor = rolled
     on_attacked(engine, attacker, target, spec, intent, rolled=(total, natural, armor + _qualified_ac(engine, attacker, target, spec, engine.state.current_actor_id != attacker.entity_id, current_opportunity_attacker(engine) == attacker.entity_id)[0]))

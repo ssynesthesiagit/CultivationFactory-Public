@@ -400,6 +400,12 @@
        "amount": 1
       },
       "shelter": true
+     },
+     {
+      "type": "next_beat",
+      "applies_to": "target",
+      "beat": "$beat",
+      "spend_die": "Spend a Hit Die for a Next beat"
      }
     ]
    }
@@ -2931,7 +2937,13 @@
   "duration": {
    "kind": "instant"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pass_beat",
+    "range_ft": 5
+   }
+  ],
   "version": {},
   "scales_with": "tianxia.path.chakra",
   "upgrades": [

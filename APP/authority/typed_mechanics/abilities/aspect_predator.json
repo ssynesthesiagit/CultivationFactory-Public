@@ -2775,18 +2775,15 @@
   "upgrades": [
    {
     "of": [
-     "tianxia.talent.predator.killing_pounce"
+     "tianxia.talent.predator.name_the_prey"
     ],
-    "attack": {
-     "on_hit": [
-      {
-       "type": "if_target_state",
-       "states": [
-        [
-         "marked Prey",
-         "bloodied"
-        ]
-       ],
+    "rows": {
+     "mark": {
+      "strike": "tianxia.talent.predator.killing_pounce",
+      "trade_stage": {
+       "stage": "Alone",
+       "when": "bloodied",
+       "label": "Alone instead of PB Fire damage",
        "effects": [
         {
          "type": "damage",
@@ -2796,10 +2793,9 @@
           "fire"
          ]
         }
-       ],
-       "otherwise": []
+       ]
       }
-     ]
+     }
     }
    }
   ]

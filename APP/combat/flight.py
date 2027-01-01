@@ -1043,6 +1043,11 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
         return result
     from .falling import supported
     from .creature_passage import endpoint_volumes
+    from .roof_movement import walkways
+    # A vertical rise can only step sideways onto a roof, solid column or raised walkway.
+    raised = engine.grid.roof_surfaces or engine.grid.blocked or walkways(engine)
+    if supported_only and not raised and not gaps:
+        return result
     endpoint_occupied = endpoint_volumes(engine, actor, observed=True)
     footprint = engine._footprint(actor)
     routes = [(actor.position,)] + [route[0] for route in getattr(walking,'runups',()) or walking.values()
@@ -1107,6 +1112,8 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
                     and engine.grid.volume_legal(nxt, footprint=footprint, occupied_cells=endpoint_occupied)
                     and (nxt not in result or result[nxt][1] > paid)):
                 result[nxt] = (tuple(path), paid, "jump")
+            if not raised:
+                continue
             # Keep every supported landing at this attainable height. As with
             # flight/climbing, rise outside the eave before stepping onto it.
             for dx, dy in product((-1, 0, 1), repeat=2):

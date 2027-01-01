@@ -37,8 +37,9 @@ TELEPORT = "tianxia.talent.space.immortal_technique_true_teleport_post_20_immort
 GIFTS = ("Mark", "Dao Body", "Dao Territory", "Decree", "Origin", "Dao World")
 PART = dict(zip(GIFTS, ("mark", "body", "territory", "decree", "origin", "world")))  # their names in rules/mythic_realms.json
 LEVELS = (21, 26, 31, 36, 40)
-DICE = dict(zip(GIFTS[1:], (26, 30, 34, 38, 44)))
+DICE = dict(zip(GIFTS[1:], (26, 15, 34, 38, 44)))
 FOREVER = "until_end_of_scene"
+WEAKER = "lower 3"  # whom a Dao Territory crushes: the gap at which harm is doubled; to others it is the Domain it was
 LASTING = {"zone", "state", "on_event", "speed", "ac_bonus", "advantage", "resistance", "general_flight", "path_passive", "rider_damage_state"}
 OWN_GROUND = {"type", "name", "area", "distance_ft", "duration", "applies_to", "follows_owner", "centered_on_self"}  # what _area says itself
 BODY, QI, SPIRIT = ("tianxia.path." + path for path in ("body_refining", "qi_cultivation", "spirit_awakening"))
@@ -286,7 +287,7 @@ class Dao:
             if "Dao Territory" not in held:
                 continue
             key, name = self.territory_of(aspect)
-            domain, rows, text = mechanics.get(key) or {}, dict(self.rows[aspect]["territory"]), printed(aspect)["Dao Territory"]
+            domain, rows, text = mechanics.get(key) or {}, _crushing(self.rows[aspect]["territory"]), printed(aspect)["Dao Territory"]
             if world := "Dao World" in held and self.rows[aspect]["world"]:
                 rows, text = _joined(rows, world), f"{text}\n{printed(aspect)['Dao World']}"
             size = self.reach_of(aspect)
@@ -304,14 +305,15 @@ class Dao:
                 answers = [*answers, *(row for row in kept if row["type"] == "on_event")]
                 kept = [row for row in kept if row["type"] not in ("zone", "on_event")]
                 triggers = [*own.get("triggers", []), *rows.get("triggers", [])]
-                printed_save = {"on_fail": []}  # the Domain's own save against its enemies becomes the Territory's
+                printed_save = {"on_fail": []}  # against far weaker enemies the Domain's own save becomes the Territory's
                 if struck := next(((trigger, row) for trigger in triggers if trigger.get("who") == "hostile" for row in trigger["effects"] if _saves(row)), None):
                     struck[0]["effects"].remove(struck[1])
+                    triggers.append({**struck[0], "is": "not " + WEAKER, "effects": [struck[1]]})
                     printed_save = struck[1] if struck[1]["type"] == "save" else printed_save
                 harm = [_damage("Dao Territory", types)] if aspect == self.leading else []
                 more = {(row["type"], row.get("condition")) for row in fail}  # the greater push, not both
                 also = [row for row in printed_save["on_fail"] if row["type"] not in ("damage", "extra_damage") and (row["type"], row.get("condition")) not in more]
-                blow = {"who": "hostile", "on": ["enter", "start"], "voluntary": True, "effects": [
+                blow = {"who": "hostile", "is": WEAKER, "on": ["enter", "start"], "voluntary": True, "effects": [
                     self._save(ability, [*harm, *also, *fail], tuple(row for row in printed_save.get("on_success") or () if row["type"] != "half_damage"))]}
                 parts = {part: value for part, value in _joined(own, rows).items() if part not in OWN_GROUND}
                 parts["triggers"] = [blow, *(trigger for trigger in triggers if trigger["effects"])]
@@ -320,6 +322,13 @@ class Dao:
             start = _at_start(*starts[0]) if len(starts) == 1 else _at_start({"type": "choose_effects", "name": name, "count": 1, "options": [
                 {"label": option["label"], "effects": effects} for option, effects in zip(domain["options"], starts)]})
             yield {**domain, **_ability(key, name, text, aspect_id=aspect, effects=[start, *answers]), "area": None, "options": [], "use_limit": None}
+
+
+def _crushing(rows: dict[str, Any]) -> dict[str, Any]:
+    """What a Territory adds to its Domain, with everything it does to enemies kept for the far weaker ones."""
+    def only(row: dict[str, Any]) -> dict[str, Any]:
+        return {**row, "is": [*_listed(row.get("is")), WEAKER]} if row.get("who") == "hostile" and "leave" not in row.get("on", ()) else row
+    return {**rows, **{part: [only(row) for row in rows[part]] for part in ("triggers", "inside") if part in rows}}
 
 
 def _saves(row: dict[str, Any]) -> bool:

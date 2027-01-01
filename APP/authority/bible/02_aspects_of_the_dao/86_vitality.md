@@ -36,7 +36,9 @@ Study one patient you can see within range or one you touch. You can also do thi
 ### Lend Breath
 **Action** | **Range:** Touch | **Cost:** 1 CP
 
-Press a warm palm to one patient. **Restore Pulse** heals the listed HP, or **Shelter Pulse** grants the listed Temporary HP for 1 hour.
+Press a warm palm to one patient. Choose **Restore Pulse** to heal the listed HP or **Shelter Pulse** to grant the listed Temporary HP for 1 hour.
+
+When you use **Shelter Pulse** on another patient, you may spend one of your Hit Dice to give them a **Next beat**. They choose whether to move or take Advantage as usual.
 
 | Chakra CL | Restore Pulse | Shelter Pulse |
 |---|---|---|
@@ -222,7 +224,7 @@ Answer the blow with a shout that shakes the attacker's bones. The attacker make
 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
-- **Overgiver's Hands:** When you use *Lend Breath* on yourself, subtract PB from the HP restored or Temporary HP granted, to a minimum of 1. When you use it on another patient, add PB to the amount instead.
+- **Overgiver's Hands:** When you use *Lend Breath* on yourself, reduce the healing or Temporary HP by PB, to a minimum of 1. When you use it on another patient, add PB instead. When you Overgive, the patient may pass their Next beat to another patient within 5 feet of them.
 - **Medicine Must Touch:** You can use *Lend Breath* and *Stir the Living Wheel* only at Touch range, even with talents or Insights. When you spend CP on either ability, increase the Temporary HP it grants by 2 × PB. If it grants none, give the patient 2 × PB Temporary HP for 1 minute.
 
 ---
@@ -247,7 +249,7 @@ Answer the blow with a shout that shakes the attacker's bones. The attacker make
 
 - **Mark:** `Damage Types:` Force or Thunder | `Effect:` The target is Deafened until the start of your next turn. Once per turn in combat when you mark a hostile creature, one patient of your choice within 15 feet of you regains 2 × PB HP.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` 26d10 Force or Thunder once per turn as a hit floor | `Movement:` +25 ft Speed and a Swim Speed equal to your Speed | `Aura:` Patients within 30 feet regain 3 × PB HP at the start of their turns and immediately stop Bleeding.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` Permanent *Garden of Breaths*, 120-ft radius | `Damage:` Hostile creatures that first enter willingly on a turn or start their turn inside make a Constitution save against 30d10 Force damage, half on a success. `Effect:` Whenever a patient inside spends a Hit Die for healing, use its highest number.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` Permanent *Garden of Breaths*, 120-ft radius | `Damage:` Hostile creatures three or more levels below you that first enter willingly on a turn or start their turn inside make a Constitution save against 15d10 Force damage, half on a success. `Effect:` Whenever a patient inside spends a Hit Die for healing, use its highest number.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Trigger:` An enemy in your Territory damages a patient inside who was Bloodied before the damage. `Punishment:` The offender takes 34d10 Thunder damage and is Silenced until the end of its next turn. Each Bloodied patient harmed by that attack or effect inside the Territory regains 4 × PB HP.
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Force and Thunder damage. Your attacks, techniques, Territory and Decrees of those types ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *Seven-Wheel Life Mandala* loses its weekly limit. Treat every patient in your Dao Territory and extend the protection against dropping to 0 HP through the end of your next two turns. *Pulse of the Last Green Season* also loses its weekly limit and uses one `38d10` roll for damage and healing.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` A river hospital shaded by banyans. | `World Law:` At the start of each patient’s turn, it regains HP equal to your Chakra CL and ends one condition of its choice. Your Decree ignores cover and lower-Realm immunities and deals `44d10` damage without a save.

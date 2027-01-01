@@ -298,3 +298,34 @@ def test_the_snake_drinks_its_own_bite_back():
     assert [c.condition_id for c in f.foe.conditions.values()] == ["condition:typed.poisoned"]
     f.me_uses("Draw Venom: Drink back Silver Fang", FOE)
     assert not f.foe.conditions and f.me.temporary_hp and f.pool() == held
+
+
+def test_a_flipped_plate_covers_only_the_next_attack():
+    f = Fight("emerald_scarab_shell", cl=1, held=1)
+    f.foe_hits(1)
+    f.foe_hits(7, who=ALLY)
+    f.foe_hits(7, who=ALLY)
+    assert [x.payload["cover_bonus"] for x in f.e.events if x.event_type == "ATTACK_ROLLED"] == [0, 2, 0]
+
+
+def test_a_passenger_moves_with_the_carrier_and_fills_the_sling():
+    from combat.carry import occupancy
+
+    f = Fight("jade_ant_legion_nerves", cl=1)
+    hands = occupancy(f.e, f.me)
+    f.me_uses("Porter’s Jaw")
+    f.me_uses("Move to 3,5")
+    assert f.ally.position == f.me.position and occupancy(f.e, f.me) == hands
+    assert not any(c.display_name == "Porter’s Jaw" for c in f.e.legal_candidates())
+
+
+def test_a_cure_spends_the_full_price_even_with_strong_medicine():
+    from tests.foundation_fight import foundation_fight_with
+
+    f = foundation_fight_with("tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield",
+                              "obsidian_toad_gall", "Refined", cl=10, primary="Chakra Points", held=1)
+    f._give(ME, {"type": "condition", "applies_to": "target", "condition": "poisoned", "duration": "one_minute"})
+    offer = next(c for c in f.e.legal_candidates() if "Bitter Draught — end Poisoned" in c.display_name)
+    use(f.e, offer.display_name)
+    assert not any(c.condition_id.endswith(".poisoned") for c in f.me.conditions.values())
+    assert (f.pool(), f.me.resources["resource:core.chakra"]) == (0, 27)

@@ -261,7 +261,7 @@ def _reaches(catalog: Any) -> tuple[dict, dict, dict, dict]:
             longer.setdefault((action.owner_id, rule.get("base")), []).append(rule)
     plain, lengthened = {}, {}
     for action in catalog.values():
-        if (action.parameters or {}).get(MARK) or not _is_melee(action):
+        if (action.parameters or {}).get(MARK) or not _is_melee(action) or (action.parameters.get("typed") or {}).get("through_after_move"):
             continue
         if (action.owner_id, action.source_definition_id) in longer:
             lengthened.setdefault(action.owner_id, []).append(action)
@@ -369,6 +369,15 @@ def melee_reach(engine: Any, actor: Any, *, opportunity: bool = False) -> int:
 
 
 def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action and (action.parameters.get("typed") or {}).get("through_after_move"):
+        flags = actor.turn_flags
+        if not flags.get("used_move") or flags.get("through_strike") or engine.state.current_actor_id != actor.entity_id:
+            return False
+        start, end = actor.position, engine.state.actors[candidate.target_ids[0]].position
+        if engine.grid.distance_ft(start, end) != 10 or not any(
+                a.active and all(2 * getattr(a.position, k) == getattr(start, k) + getattr(end, k) for k in ("x", "y", "z"))
+                for a in engine.state.actors.values()):
+            return False
     if actor.conditions and len(candidate.target_ids) == 1 and candidate.target_ids[0] in engine.state.actors:
         from .typed_executor import condition_rule_instances
 

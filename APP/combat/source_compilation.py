@@ -33,6 +33,7 @@ _FIELDS = {
     "fall_damage_less": frozenset({"kind"}),  # "per_cl" or "amount" (a number or "pb") off the damage of a fall
     "slam_damage_less": frozenset({"kind"}),  # the same off the damage of being driven into something
     "readied_unpaid": frozenset({"kind"}),  # what it readies with a weapon is paid for only when it happens
+    "carrying_capacity": frozenset({"kind", "times"}),
     "drags_freely": frozenset({"kind", "in"}),  # what it drags costs it no movement; "in": only while it is in this state ("in_water")
     "lands_upright": frozenset({"kind"}),  # it lands on its feet from a fall while not Incapacitated
     "jump": frozenset({"kind"}),  # "standing_times": a standing jump keeps this many halves of its distance; "high_ft": it rises this high from any start
@@ -46,7 +47,7 @@ _FIELDS = {
     "aspect_paid_reach": frozenset({"kind", "aspect", "pool", "ft"}),  # Aspect actions paid from pool reach this much farther
     "through_silence": frozenset({"kind", "aspect"}),  # Aspect techniques ignore Silence and Deafened
     "support_bonus": frozenset({"kind", "aspect", "pool", "once_group", "formula"}),  # once-per-turn bonus on Aspect damage reduction rolls
-    "exchange_cost": frozenset({"kind", "pool", "amount", "minimum"}),
+    "exchange_cost": frozenset({"kind", "pool", "amount", "minimum", "cure"}),
     "technique_cheaper": frozenset({"kind", "of", "amount", "minimum"}),  # one technique a turn costs less (cost_reductions.cheaper)
     "authority_contest": frozenset({"kind"}),
     "formation_node": frozenset({"kind"}),

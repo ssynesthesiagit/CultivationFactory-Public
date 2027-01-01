@@ -246,7 +246,8 @@
     "dice": {
      "count": 1,
      "sides": 6
-    }
+    },
+    "pass_on_success": 5
    },
    {
     "type": "path_passive",
@@ -403,7 +404,8 @@
         "saturation": true
        }
       ],
-      "strike": true
+      "strike": true,
+      "brim_push": 10
      }
     ],
     "actor": "can strike with charge",
@@ -1535,7 +1537,8 @@
     },
     "trained": true,
     "initiative": true,
-    "range_ft": 5
+    "range_ft": 5,
+    "pass_on_success": 5
    }
   ],
   "wheel_power": true
@@ -2086,7 +2089,8 @@
      "strike",
      "guard"
     ],
-    "dice": 1
+    "dice": 1,
+    "prime_instead": true
    },
    {
     "type": "path_passive",
@@ -2233,7 +2237,8 @@
       "formula": "pb",
       "duration": "one_minute"
      }
-    ]
+    ],
+    "pass_after_move": 5
    }
   ],
   "wheel_power": true

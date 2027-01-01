@@ -369,7 +369,6 @@
  {"id": "tianxia.talent.chakra_imbuement.living_relic_saturation", "numbers": [15], "reason": "89_chakra_imbuement.md, Motion-Surge moves 15 feet"},
  {"id": "tianxia.talent.chakra_imbuement.medicine_battery", "numbers": [10], "reason": "89_chakra_imbuement.md:30, Saturation Dice are d10s"},
  {"id": "tianxia.talent.chakra_imbuement.pass_the_beat", "numbers": [15], "reason": "89_chakra_imbuement.md, Motion-Surge moves 15 feet"},
- {"id": "tianxia.talent.chakra_imbuement.release_saturation", "numbers": [10], "reason": "89_chakra_imbuement.md:30, Saturation Dice are d10s"},
  {"id": "tianxia.talent.chakra_imbuement.stone_pot_burner", "numbers": [10], "reason": "89_chakra_imbuement.md:30, Saturation Dice are d10s"},
  {"id": "tianxia.talent.drain.draw_breath", "numbers": [8], "reason": "90_drain.md:31, Drain Dice are d8s"},
  {"id": "tianxia.talent.drain.feed_the_open_wheel", "numbers": [8], "reason": "90_drain.md:31, Drain Dice are d8s"},

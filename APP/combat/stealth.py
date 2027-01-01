@@ -101,10 +101,12 @@ def veil(engine, viewer, target, *, search=False, sense="sight"):
 
     for held in target.conditions.values():
         data = held.data
-        if not (data.get("rule") or {}).get("veil") or not opposed(viewer, target):
+        if not (data.get("rule") or {}).get("veil") or not (data["rule"].get("viewers") or opposed(viewer, target)):
             continue
         if any(c.condition_id.startswith("condition:typed.exposed.hidden_or_invisible.") and c.source_actor_id == viewer.entity_id
                for c in target.conditions.values()):
+            continue
+        if search and data["rule"].get("unsearchable"):
             continue
         if (viewers := data["rule"].get("viewers")) and viewer.entity_id not in viewers:
             continue
@@ -186,7 +188,7 @@ def break_veil(engine, actor, when, *, attack=False):
         if not kind or kind == "area":
             continue
         caster = engine.state.actors[layer.source_actor_id]
-        if kind == "attack" and not attack:
+        if kind == "attack" and not attack and when != layer.data["rule"].get("veil_ends"):
             continue
         if kind in (when, "attack") or any(c.source_definition_id == layer.source_definition_id and (c.data.get("rule") or {}).get("veil_ends") == when
                                for c in caster.conditions.values()):

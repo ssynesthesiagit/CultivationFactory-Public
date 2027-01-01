@@ -452,7 +452,14 @@ def advance_mark(ctx, row):
         charged = here and event.get("actor") is owner and data.get("strike") and data["strike"] in str(event.get("source_id"))
         hit = here and kind == "creature_hit" and event["actor"] is owner
         if hit or fled or first and not charged or row.get("borrow") or row.get("offer"):
-            offered_moves(act, data, opened, row, data["hit_options"] if charged and hit else ())
+            trade = data.get("trade_stage") if charged and hit else None
+            if trade and (owner.turn_flags.get("typed_once_turn:trade_stage") or not _in_state(engine, owner, bearer, trade["when"])):
+                trade = None
+            if trade:
+                owner.turn_flags["typed_once_turn:trade_stage"] = True
+            traded = offered_moves(act, data, opened, row, data.get("hit_options", ()) if charged and hit else (), trade)
+            if trade and not traded:
+                run_effects(act, trade["effects"])
         if (not event or any(s["label"] == data.get("share_stage") for s in first)) and data.get("share") and not data.get("solitary"):
             if not owner.turn_flags.get("typed_once_turn:share_mark"):
                 owner.turn_flags["typed_once_turn:share_mark"] = True
@@ -477,7 +484,7 @@ def newly_opened(engine, owner, bearer, row, data, fled):
             (fled if s["opens"] == "fled" else _in_state(engine, owner, bearer, s["opens"]))]
 
 
-def offered_moves(ctx, data, opened, row, additions=()):
+def offered_moves(ctx, data, opened, row, additions=(), trade=None):
     from .effect_choose_from import picked_options
     from .typed_executor import run_effects
     from .stealth import sees
@@ -494,9 +501,11 @@ def offered_moves(ctx, data, opened, row, additions=()):
     if (row.get("borrow") or not actor.turn_flags.get(key)) and ctx.engine._distance_actor_to_actor(actor, ctx.target) <= 60 and (
             sees(ctx.engine, actor, ctx.target) or data.get("sense") in opened):
         for stage in data["stages"]:
-            if stage["label"] not in opened:
-                continue
             option = {**stage, "rider": stage["label"] if paired else key}
+            if stage["label"] not in opened:
+                if not trade or stage["label"] != trade["stage"]:
+                    continue
+                option.update(label=trade["label"], traded=True)
             options.extend(step_choices(act, actor, option) if stage["effects"][0]["type"] == "rider_step" else [option])
     if not options:
         return
@@ -511,6 +520,7 @@ def offered_moves(ctx, data, opened, row, additions=()):
             if not row.get("borrow"):
                 actor.turn_flags[key] = True
         run_effects(act, choice["effects"])
+    return any(choice.get("traded") for choice in selected)
 
 
 def take_over(ctx, bearer, row, data):

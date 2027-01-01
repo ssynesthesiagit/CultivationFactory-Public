@@ -264,9 +264,11 @@ def last(engine, event_type):
     return next(e for e in reversed(engine.events) if e.event_type == event_type)
 
 
-def use(engine, name, target=None, actor_id=ME):
+def use(engine, name, target=None, actor_id=ME, *, candidates=None):
     """The fighter takes the named legal action (a menu button); returns the events it wrote."""
-    matches = [c for c in engine.legal_candidates() if c.display_name == name and c.actor_id == actor_id and (target is None or tuple(c.target_ids) == (target,))]
+    if candidates is None:
+        candidates = engine.legal_candidates()
+    matches = [c for c in candidates if c.display_name == name and c.actor_id == actor_id and (target is None or tuple(c.target_ids) == (target,))]
     assert matches, f"{name!r} is not legal; legal: {sorted({c.display_name for c in engine.legal_candidates() if not c.display_name.startswith('Move')})}"
     candidate = matches[0]
     targets = (target,) if target else (candidate.target_ids or ())

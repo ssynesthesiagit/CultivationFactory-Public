@@ -627,7 +627,8 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
     from .borrowed_abilities import keeps_up
     from .state_events import record_zone_update
 
-    amount = withstands(engine, zone, section, amount, source, kind)
+    blow = {}
+    amount = withstands(engine, zone, section, amount, source, kind, blow)
     if hp := zone.trigger_profile.get("temporary_hp"):
         zone.trigger_profile["temporary_hp"] = max(0, hp - amount)
         amount = max(0, amount - hp)
@@ -674,6 +675,8 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         if not zone.active:
             return
     if left > 0:
+        if "cross" in blow:
+            _cross_section(blow["cross"], section)
         return
     if row["scope"] == "wall":
         zones.remove(engine, zone, "DESTROYED")
@@ -711,7 +714,29 @@ def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = No
     dispatch_creature_reactions(engine, breaker, kind, source_id=zone.source_definition_id, event=told)
 
 
-def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str, kind: str | None = None) -> int:
+def _cross_section(ctx, section):
+    from .granted_movement import CrossingConstraint, routes, resolve_path
+    from .save_context import pick
+    engine, actor, paths = ctx.engine, ctx.actor, {}
+    through = CrossingConstraint(lambda cell: cell[:2] == (section.x, section.y))
+    for ally in engine.state.actors.values():
+        if ally is actor or ally.team_id != actor.team_id or engine._distance_actor_to_cell(ally, section) > 5:
+            continue
+        at = ally.position
+        for end, (path, cost, mode) in routes(engine, ally, 10, crossing=through).items():
+            if (end.x + at.x, end.y + at.y) == (2 * section.x, 2 * section.y):
+                paths[ally.entity_id] = (path, mode)
+    labels = {key: engine.state.actors[key].display_name for key in paths}
+    if paths and (choice := pick(engine, actor, "cross", ctx.action.display_name, list(paths), subject=actor, labels=labels,
+                                prompt="Which ally may cross the slab without provoking Opportunity Attacks?")):
+        ally = engine.state.actors[choice[0]]
+        path, mode = paths[choice[0]]
+        if pick(engine, ally, "across", ctx.action.display_name, ["Cross"], subject=ally,
+                prompt=f"Cross to {path[-1].x},{path[-1].y} without provoking Opportunity Attacks?"):
+            resolve_path(engine, ally, path, ctx.source, feet=10, mode=mode, provokes=False)
+
+
+def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str, kind: str | None = None, blow=None) -> int:
     """What this wall takes of a blow: nothing while its owner's Barriers are unbreakable; and a blow that would break it is
     first answered (structure_would_break), by mending it (``repair``) or by turning the blow."""
     from .typed_executor import condition_rules
@@ -725,7 +750,8 @@ def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str, k
         amount //= 2
     if amount <= 0:
         return amount
-    engine._breaking = blow = {"zone": zone, "section": section, "amount": amount}
+    engine._breaking = blow = {} if blow is None else blow
+    blow.update(zone=zone, section=section, amount=amount)
     try:
         _tell(engine, zone, section, "structure_threatened", damage_type=kind)
         if blow["amount"] >= hit_points_left(zone, section):
@@ -952,6 +978,8 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
     blow = getattr(engine, "_breaking", None)
     if blow is not None:
         if eff.get("reduce_blow"):
+            if eff.get("cross_if_kept") and blow["zone"].owner_id == ctx.actor.entity_id and blow["zone"].trigger_profile["name"] == eff["cross_if_kept"]:
+                blow["cross"] = ctx
             if eff.get("resists"):
                 _protect_barrier(ctx, blow["zone"], eff["resists"])
             blow["amount"] = max(0, blow["amount"] - amount)

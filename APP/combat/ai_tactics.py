@@ -598,6 +598,7 @@ def _followups(engine, actor, actions, offered, locked, foes, known):
                 turns = 1
             rule = (row.get("rule") or {}).get(name, {})
             loss = actor.maximum_hp // rule["break_divisor"] if "break_divisor" in rule else 0
+            actions[key]["absorption"] = rule.get("hp", 0)
             actions[key]["strike_floor"] = floor
             actions[key]["other_benefits"] = any(e["type"] in LASTING_KINDS - {"state", "choose_effects"} for e in effects)
             for aid in locked[name]:
@@ -700,6 +701,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "long_rest": long_rest(typed),
                 "conditions": [c for c in conditions if isinstance(c, str)],
                 **({"commands": True} if "command_summons" in kinds else {}),
+                **({"passenger": True} if any(e.get("passenger") for e in effects) else {}),
+                **({"cleanses": True} if any(e["type"] == "end_effect" for e in typed.get("on_payment", ())) else {}),
                 **({"calls": True} if damage and "summon" in kinds else {}),
                 # It mends whoever it is aimed at: never something to use on a foe.
                 **({"heals": True} if not damage and any(

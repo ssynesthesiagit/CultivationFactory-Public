@@ -54,11 +54,13 @@ A Method that grants Chakra takes you from Chakra CL 0 to 1. A wandering teacher
 
 Add your Proficiency Bonus (PB) and Chakra key ability modifier to your Chakra Cultivation Checks and Cultivation Attack rolls. Your **Chakra Save DC** is `8 + PB + that modifier`. Use this DC for every save against a Wheel. Pay the CP costs of Chakra features and Insights in Chakra Points. Dropping from a positive balance to zero gives you one level of Exhaustion.
 
-**Open Palm.** You can use your Chakra key ability for unarmed attack rolls, dealing `1d6 + that modifier` Bludgeoning damage on a hit.
+**Open Palm.** You may use your Chakra key ability for unarmed attack rolls. On a hit with that ability, deal `1d6 + that modifier` Bludgeoning damage.
+
+Once on your turn after a Move, you may aim an Open Palm strike through a creature within 5 feet of you. Roll to hit only the creature 5 feet directly behind it.
 
 **Chakra Response**  
 **Reaction** | **Range:** Self | **Cost:** 1 CP | **Trigger:** You fail a save using your Chakra key ability  
-Add your PB to the roll, potentially turning failure into success. You can add PB only once to a save.
+Add your PB to the roll. A save can include your PB only once. If you succeed this way, hold that breath. You may use your new save total instead of rolling a Concentration save for damage from the same effect.
 
 ### CL 1 — Opening Wheels
 
@@ -89,12 +91,14 @@ On your first Move each fight, choose Rising or Falling as described below. Whil
 ### CL 1 — Pulse Reading
 
 **Bonus Action** | **Range:** 30 ft  
-Watch one living creature you can see. Learn the percentage of its maximum Hit Points it has left, rounded up, and its current conditions.
+Read the pulse of one living creature you can see in range. Learn its current conditions and the percentage of its maximum HP it has left, rounded up.
+
+Once per round when you use a Move, you may make this reading without a Bonus Action. If you read a Bloodied creature this way, you may step 5 feet toward it without provoking Opportunity Attacks. At CL 9, Deep Pulse Reading gives Advantage in place of the step, even if the creature is at full HP.
 
 ### CL 2 — Vital Assimilation
 
-**No Action** | **Range:** Self | **Trigger:** You finish a Short Rest | **Use Limit:** Once per Long Rest  
-After recovery, regain additional Chakra Points equal to your PB or gain Temporary HP equal to twice your Chakra CL.
+**No Action** | **Range:** Self or one companion resting with you | **Trigger:** You finish a Short Rest | **Use Limit:** Once per Long Rest  
+After recovery, regain extra Chakra Points equal to your PB or gain Temporary HP equal to twice your Chakra CL. You may give those Temporary HP to a companion who rested with you instead. The next time you roll Initiative together, that companion may stand for free.
 
 **No Action** | **Range:** Self | **Trigger:** You roll Initiative | **Use Limit:** Once per scene  
 Use the free form of your Primary Move immediately without a Bonus Action or waive the CP cost of its next paid form this fight. The immediate Move counts as your first Move and spends that Wheel's use for round one.
@@ -113,9 +117,9 @@ It ends at once when you are healed above half.
 
 Open your second Wheel, then choose one Open Wheel as your **Foundation Wheel**. If you chose a Chakra Foundation earlier, open its seated Wheel now if it is still closed. That Wheel must be your Foundation Wheel. If you choose a Chakra Foundation now, seat it in one of its listed Wheels that you have open. Keep the same Foundation if another Path brought you to Foundation Realm first.
 
-**Extra Attack.** Attack twice when you take the Attack action.
+**Extra Attack.** Attack twice when you take the Attack action. Between attacks, you may use one of your Bonus Action Moves at its usual cost. If it moves you, you may draw or stow one weapon as you go.
 
-**Chakra Forging.** Your unarmed strikes count as magical and cultivation-powered against Resistance and Immunity. Use Chapter 9 to forge techniques from Aspects you power with Chakra.
+**Chakra Forging.** Your unarmed strikes count as magical and cultivation-powered against Resistance and Immunity. Use Chapter 9 to forge techniques from Aspects you power with Chakra. After a Move, you may change the damage type of your next forged unarmed hit this turn to Bludgeoning.
 
 ### CL 5 — Rising and Falling
 
@@ -148,7 +152,9 @@ After the middle Move, you may use the free form of the opposite end's Move imme
 ### CL 11 — Stable Wheel Circuit
 
 **No Action** | **Range:** Melee reach | **Trigger:** You hit a creature with a melee attack on your turn | **Use Limit:** Once per turn  
-If you used a Move since the end of your last turn (or since combat began on your first turn), including on this hit, add `2d10` Force damage to the hit (`3d10` at CL 17).
+If you’ve used a Move since your last turn ended, add `2d10` Force damage to the hit (`3d10` at CL 17). A Move on this hit counts. On your first turn, count from the start of combat.
+
+Before rolling, you may give up one of these dice. One ally within 10 feet of the target may then move up to 10 feet without provoking Opportunity Attacks, ending where they can reach the target with a melee attack.
 
 **No Action** | **Range:** 30 ft | **Trigger:** You finish a Full Climb or Full Fall  
 Choose one ally you see in range. On a Climb, that ally may immediately make one weapon attack or unarmed strike. On a Fall, it may immediately move up to its Speed without provoking Opportunity Attacks and gains Resistance to all damage until the start of its next turn.

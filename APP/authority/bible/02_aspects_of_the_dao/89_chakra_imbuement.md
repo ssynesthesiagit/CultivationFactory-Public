@@ -47,11 +47,11 @@ Snap a weapon, wrap or small item in your hand toward one creature you can see a
 
 Spend a charge when you declare a Release, measuring range from the bearer. Techniques that cost both CP and charges draw the charges from one vessel without making a Release.
 
-- **Strike-Surge (weapon or wraps).** **No action** | **Range:** Target hit. When you hit with the weapon or make an unarmed hit with the wraps, add the Saturation Dice as Force damage to that hit.
+- **Strike-Surge (weapon or wraps).** **No action** | **Range:** Target hit. When you hit with the weapon or make an unarmed hit with the wraps, add the Saturation Dice as Force damage to that hit. If the vessel was Brimming, you may push the target 10 feet away from you instead of taking the extra die or the movement from Brimming.
 - **Guard-Surge (armor or shield).** **Reaction** | **Range:** Self or 5 ft. When an attack hits you or an ally within range, give the target Temporary HP equal to the Saturation Dice + key modifier before damage.
 - **Motion-Surge (boots or charm).** **Bonus Action** | **Range:** Self or 5 ft. You or one willing ally within range can immediately move 15 feet, ignoring Difficult Terrain and provoking no Opportunity Attacks.
 - **Medicine-Surge (bowl or charm).** **Action** | **Range:** Touch. Press the vessel to yourself or a living ally to restore HP equal to the Saturation Dice + key modifier.
-- **Tool-Surge (tool or instrument).** **No action** | **Range:** Touch. When you or an ally you touch makes an ability check using the item, add 1d6 after the roll but before the result is declared.
+- **Tool-Surge (tool or instrument).** **No action** | **Range:** Touch. When you or an ally you touch makes an ability check with the item, add 1d6 after the roll but before the result is declared. On a success, you may hand the item to a willing creature within 5 feet of you. If it still has a charge, it becomes Brimming in their hands.
 - **Voice-Surge (drum or bell).** **Bonus Action** | **Range:** 30 ft. Sound the instrument at one enemy that can hear it. On a failed Strength save, push it 15 feet away from you or pull it 15 feet toward you.
 
 ### Pass the Beat
@@ -208,7 +208,7 @@ Strike a shield or suit of armor bearing your charge with an open palm while you
 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
-- **Crude Battle Battery Method.** You can charge only weapons, wraps, armor and shields. Add `1d10` to Strike-Surge damage and Guard-Surge Temporary HP from those vessels.
+- **Crude Battle Battery Method.** You can charge only weapons, wraps, armor and shields. Add `1d10` to Strike-Surge damage or Guard-Surge Temporary HP from these vessels. The bearer may give up that die to make another vessel Brimming. They must carry it, and it must still hold one of your charges.
 - **Breath-Seal Only Method.** You can charge only drums, bells and charms. You can ring a charm for Voice-Surge. Your Voice-Surge pushes or pulls an additional 15 feet and knocks the enemy Prone on a failed save.
 - **Living Vessel Mercy Method.** Your charges allow only Medicine-Surge, Motion-Surge and Guard-Surge. A bearer using one of these Releases can also end **Poisoned** on its recipient.
 
@@ -218,7 +218,7 @@ Strike a shield or suit of armor bearing your charge with an open palm while you
 
 Use Chakra Points for this Aspect. The other Paths give the following benefits when you also cultivate them.
 
-- **Chakra.** If Heart is an Open Wheel, an ally who uses your Motion-Surge gains your **PB** in Temporary HP.
+- **Chakra.** If Heart is an Open Wheel, an ally who uses your Motion-Surge gains your **PB** in Temporary HP. If that ally ends the move within 5 feet of you, you may immediately hand them a vessel you hold.
 - **Body Refining.** Your unarmed strikes with charged wraps gain 5 feet of reach.
 - **Qi Cultivation.** Your Drive the Vessel ignores Half Cover and Three-Quarters Cover.
 - **Spirit Awakening.** You can use a bonded spirit's position to measure the range of Ally Bearer Seal when you can see both the spirit and the bearer.
@@ -237,7 +237,7 @@ Use Chakra Points for this Aspect. The other Paths give the following benefits w
 
 - **Mark:** `Damage Types:` Force or Thunder | `Effect:` The marked creature has Disadvantage on attack rolls against bearers of your charged vessels until the start of your next turn.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Force or Thunder once per turn as a hit floor. `Movement:` You can walk on walls and ceilings while holding a vessel. `Aura:` Each bearer of your charged vessels within 30 feet, including you, gains **+3 AC**.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Armory of the South Bank*, permanent 120-ft radius. When an enemy voluntarily enters for the first time on a turn or starts its turn inside, it makes a **Strength save**, taking `30d10` Force or Thunder damage and falling Prone on a failure, or taking half damage only on a success. Inside, allies may use your Guard-Surge on any ally in the Territory and draw the charge from any of your willing bearers there.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Armory of the South Bank*, permanent 120-ft radius. When an enemy three or more levels below you voluntarily enters for the first time on a turn or starts its turn inside, it makes a **Strength save**, taking `15d10` Force or Thunder damage and falling Prone on a failure, or taking half damage only on a success. Inside, allies may use your Guard-Surge on any ally in the Territory and draw the charge from any of your willing bearers there.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** When an enemy inside your Territory hits a bearer of your charged gear, it takes `34d10` Force or Thunder damage and is pushed 30 feet away from that bearer. After the hit, choose one of your still-charged vessels on the bearer and restore one spent charge, up to its original number.
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Force and Thunder damage. Your attacks, techniques, Territory and Decrees of those types ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *Great Clan Battery Standard* loses its weekly limit. Raise its primary damage to `38d10`. The standard holds four times your PB in shared charges. The shared charges follow the standard’s usual expiry.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` A riverside foundry where every hammer keeps the same beat. | `World Law:` At the start of each of your turns, restore one spent charge to each of your still-charged vessels in this world, up to its original capacity. Your Decree ignores cover and lower-Realm immunities and deals `44d10` damage without a save.

@@ -73,7 +73,7 @@ def protectors(engine, maker, target, use):
                  or group and shared_guard(maker, a) and stores(engine, maker) and a.turn_flags.get("released") != current_turn_key(engine))}
 
 
-def choose(ctx, bearer, choices, prompt, optional=False):
+def choose(ctx, bearer, choices, prompt, optional=False, *, preferred=None):
     from .save_context import pick
     if not choices:
         return None
@@ -81,7 +81,7 @@ def choose(ctx, bearer, choices, prompt, optional=False):
     if len(keys) == 1 and not optional:
         return keys[0]
     return next(iter(pick(ctx.engine, bearer, "equipment", ctx.action.display_name, keys, labels=choices,
-                          subject=bearer, choose=prompt, optional=optional, preferred=keys[:1], intent=ctx.intent)), None)
+                          subject=bearer, choose=prompt, optional=optional, preferred=preferred or keys[:1], intent=ctx.intent)), None)
 
 
 def choose_item(ctx, who, items, optional=False):
@@ -258,12 +258,22 @@ def item_effects(ctx, maker, data, row):
     from copy import deepcopy
     from .effect_rows import walk_effects
     effects = deepcopy(row["effects"])
+    handoff = 0
     for trait in _rows(ctx.engine, maker, "item_bonus"):
         if trait.get("bloodied") and ctx.target.current_hp * 2 > ctx.target.maximum_hp:
             continue
         if trait.get("ally_only") and ctx.actor is maker or trait.get("wheel") and trait["wheel"] not in trait["open_wheels"]:
             continue
         if row["use"] in trait["uses"] and (not trait.get("items") or set(trait["items"]).intersection(data["kinds"])):
+            handoff = trait.get("pass_after_move", handoff)
+            if trait.get("prime_instead"):
+                carried = {i["object"] for i in possessions(ctx.engine, ctx.actor)}
+                others = {v.instance_id: v for v in stores(ctx.engine, maker)
+                          if v.data["vessel"] in carried and v.data["vessel"] != data["vessel"] and not v.data["brim"]}
+                labels = {k: "Make " + v.data["label"] + " Brimming instead of adding 1d10" for k, v in others.items()}
+                if key := choose(ctx, ctx.actor, labels, "Give up the extra die?", True):
+                    change_charge(ctx, maker, others[key], brim=True)
+                    continue
             for effect in walk_effects(effects):
                 if effect.get("saturation"):
                     effect["dice"]["count"] += trait.get("dice", 0)
@@ -284,11 +294,26 @@ def item_effects(ctx, maker, data, row):
     if data["brim"]:
         rolls = [eff for eff in walk_effects(effects) if eff.get("saturation")]
         options = ({"die": "Add 1d10"} if rolls else {}) | {"move": "Move 10 feet"}
-        if choose(ctx, ctx.actor, options, "Spend the Brimming benefit.") == "die":
+        preferred = None
+        if feet := row.get("brim_push"):
+            from .ai_worth import preferred_effects
+            options["push"] = f"Push the target {feet} feet"
+            push = {"type": "forced_movement", "applies_to": "target", "distance_ft": feet}
+            die = {**rolls[0], "dice": {"count": 1, "sides": 10}, "flat": 0}
+            preferred = preferred_effects(ctx, ctx.actor, ctx.target, {"die": {"effects": [die]}, "push": {"effects": [push]}})
+        benefit = choose(ctx, ctx.actor, options, "Spend the Brimming benefit.", preferred=preferred)
+        if benefit == "push":
+            bonus.append(push)
+        elif benefit == "die":
             rolls[0]["dice"]["count"] += 1
         else:
             bonus.append({"type": "rider_step", "applies_to": "self", "now": True, "no_oa": True, "distance_ft": 10})
     run_effects(ctx, effects + bonus)
+    if handoff and ctx.engine._distance_actor_to_actor(maker, ctx.actor) <= handoff:
+        held = {i["object"] for i in held_possessions(ctx.engine, maker)}
+        gifts = {v.data["vessel"]: "Hand over " + v.data["label"] for v in stores(ctx.engine, maker) if v.data["vessel"] in held}
+        if key := choose(ctx, maker, gifts, "Hand a vessel to " + ctx.actor.display_name + "?", True):
+            hand_over(replace(ctx, actor=maker, target=ctx.actor), {"vessel": key})
 
 
 def _striking_items(engine, maker, bearer):
@@ -346,6 +371,13 @@ def discharge(ctx, row, *, maker=None, item=None, relay=True):
     data = item.data
     change_charge(ctx, maker, item, -1)
     item_effects(child, maker, data, row)
+    if reach := row.get("pass_on_success"):
+        allies = {a.entity_id: a.display_name for a in engine.state.actors.values() if a is not bearer and a.active
+                  and a.team_id == bearer.team_id and engine._distance_actor_to_actor(bearer, a) <= reach}
+        if give := choose(child, bearer, allies, "Hand over the tool? Remaining charges make it Brimming.", True):
+            hand_over(replace(child, target=engine.state.actors[give]), data)
+            if data["charges"] > 1:
+                change_charge(child, maker, item, brim=True)
     if data["worn_by"] and row.get("prime_other_mark") and bearer.turn_flags.get("once_per_round:prime_mark") != engine.state.round_number:
         others = [v for v in stores(engine, maker, bearer) if v.data["worn_by"] == bearer.entity_id and v is not item and not v.data["brim"]]
         if other := choose_item(child, bearer, others, optional=True):
@@ -531,7 +563,9 @@ def aid_roll(engine, target, roll, dc, *, tool=None, ability=None):
             effects = rule.get("effects", []) if roll.total + bonus >= dc else []
             if effects and ability and after_save_success(ctx, effects):
                 effects = []
-            discharge(ctx, {"use": rule["use"], "reaction": rule if ability else None, "effects": effects}, maker=maker, item=item)
+            give = rule.get("pass_on_success") if tool and roll.total + bonus >= dc and not item.data["armor"] else None
+            discharge(ctx, {"use": rule["use"], "reaction": rule if ability else None, "effects": effects,
+                            "pass_on_success": give}, maker=maker, item=item)
             return roll.model_copy(update={"modifier": roll.modifier + bonus, "total": roll.total + bonus})
     return roll
 
