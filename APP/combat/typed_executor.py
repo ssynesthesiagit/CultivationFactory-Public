@@ -6778,8 +6778,10 @@ def block_cleave(ctx: Context, effect: dict[str, Any]) -> None:
     previous = getattr(ctx.engine, "_typed_pending_damage_type", None)
     ctx.engine._typed_pending_damage_type = damage_type
     first_event = len(ctx.engine.events)
+    from .attack_provenance import resolving_defenses
     try:
-        hit = ctx.engine._resolve_attack_spec(ctx.actor, second, spec, ctx.intent, source_definition_id=ctx.source, attack_index=99)
+        with resolving_defenses(ctx.engine, spec):  # what the second creature holds against this attack ends with it
+            hit = ctx.engine._resolve_attack_spec(ctx.actor, second, spec, ctx.intent, source_definition_id=ctx.source, attack_index=99)
     finally:
         ctx.engine._typed_pending_damage_type = previous
     for event in ctx.engine.events[first_event:]:

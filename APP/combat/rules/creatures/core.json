@@ -6,7 +6,7 @@
   "Lend Cultivation": {"story": true},
   "Give Life": {"economy": "bonus_action", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "wounded"]}, "options": [{"label": "Give 10 HP", "effects": [{"type": "hp_cost", "amount": 10, "restore_times": 1, "cap_at_missing_hp": true}]}, {"label": "Give 25 HP", "effects": [{"type": "hp_cost", "amount": 25, "restore_times": 1, "cap_at_missing_hp": true}]}, {"label": "Give 50 HP", "effects": [{"type": "hp_cost", "amount": 50, "restore_times": 1, "cap_at_missing_hp": true}]}, {"label": "Give 100 HP", "effects": [{"type": "hp_cost", "amount": 100, "restore_times": 1, "cap_at_missing_hp": true}]}]},
   "Feed the flesh": {"economy": "bonus_action", "needs": "fed", "use_limit": null, "cost": [[{"resource": "hit_dice", "amount": 1}]], "range": {"kind": "self"}, "target": null, "effects": [{"type": "healing", "applies_to": "self", "flat": "$heal"}, {"type": "end_effect", "applies_to": "self", "conditions": ["state.fed"], "select": "any", "count": "all"}]},
-  "Swallow the art": {"economy": "reaction", "use_limit": "once_per_scene", "when": {"kind": "damaged", "where": {"by": "enemy", "powered": true}}, "effects": [
+  "Swallow the art": {"before_resistance": true, "economy": "reaction", "use_limit": "once_per_scene", "when": {"kind": "damaged", "where": {"by": "enemy", "powered": true}}, "effects": [
     {"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": 0},
     {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"},
     {"type": "on_event", "event": "damage_reduced", "by": "self", "of": ["$me"], "answers_own": true, "effects": [{"type": "choose_effects", "name": "Swallow the art", "applies_to": "self", "options": [
@@ -24,6 +24,6 @@
   "break": {"effects": [{"type": "on_event", "event": "own_turn_start", "by": "self", "effects": [{"type": "bearer_action", "name": "$opening", "needs": ["enemy", "owner not undone"], "economy": "action", "effects": [{"type": "state", "name": "undone", "label": "Opening fulfilled", "applies_to": "owner", "duration": "until_end_of_scene"}, {"type": "end_areas", "everywhere": true, "theirs": true, "kinds": ["any"], "applies_to": "owner"}]}]}]}
  },
  "imprint": {
-  "flame.mend": {"economy": "reaction", "when": {"kind": "damaged", "damage_types": ["fire"]}, "effects": [{"type": "immunity", "damage_types": ["fire"]}, {"type": "healing", "applies_to": "self", "formula": "trigger_damage"}, {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]}
+  "flame.mend": {"before_resistance": true, "economy": "reaction", "when": {"kind": "damaged", "damage_types": ["fire"]}, "effects": [{"type": "immunity", "damage_types": ["fire"]}, {"type": "healing", "applies_to": "self", "formula": "trigger_damage"}, {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]}
  }
 }

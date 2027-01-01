@@ -383,3 +383,18 @@ def test_defence_is_worth_using_even_when_it_damages_later():
     parts = plan.ability(form)
     assert not parts["harm"] and sum(parts.values()) > 0
     assert not plan.actions[form.source_definition_id]["attack"]
+
+
+def test_a_recent_wound_matters_even_when_there_is_no_target():
+    from combat.gate4_policy import PolicyLibrary
+    from tests.foundation_fight import Fight, FOE, ME
+    from tests.test_mythic_realms import _talents, _turn_of
+
+    f = Fight(_talents("fire", 5)[-2:], cl=23)
+    f.foe_hits(f.me.current_hp - 4)
+    f.e._apply_condition(f.foe, "condition:typed.invisible", "test:concealment", FOE, expires_on=None)
+    _turn_of(f.e, ME)
+    context = build_decision_context(f.e, PolicyLibrary(ROOT).fallback(), for_ai=True)
+    assert not context.tactics["foes"]
+    image = next(c for c in context.legal_candidates if c.display_name == "Unfold Dao Image")
+    assert sum(Worth(context).ability(image).values()) > 0

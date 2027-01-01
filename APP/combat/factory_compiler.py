@@ -2377,6 +2377,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         "once_group": mechanic.get("once_group"), **({"one_a_turn": True} if mechanic.get("one_a_turn") else {}), "requires_self_mark": mechanic.get("requires_self_mark"),
         # "After the triggering act resolves" (Yang's Overheat Force): run once the attack is over (audit F10).
         "after": mechanic.get("after"),
+        **({"before_resistance": True} if mechanic.get("before_resistance") else {}),
         **({"instead_of": mechanic["instead_of"]} if mechanic.get("instead_of") else {}),
         # Optional recipient selection for a granted condition-reaction attack.
         # Absent metadata preserves source-bound reactions in saved bundles.

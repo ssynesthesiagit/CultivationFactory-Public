@@ -154,7 +154,9 @@ def _spend_pulse(ctx, row, use, feed, others):
     effects = use["effects"]
     if use.get("wheel") in feed["foundation"] and (bonus := _rows(engine, actor, "foundation_bonus")):
         first = effects[0]
-        if pick(engine, actor, "foundation_bonus", feed["name"], [bonus[0]["label"]], subject=target, intent=ctx.intent):
+        from .target_knowledge import located
+        if pick(engine, actor, "foundation_bonus", feed["name"], [bonus[0]["label"]], subject=target,
+                intent=ctx.intent, automatic=not located(engine, actor, target)):
             run_effects(ctx, bonus[0]["instead"])
         elif first["type"] == "temp_hp":
             effects = [{**first, "flat": ctx.numbers["pb"]}, *effects[1:]]

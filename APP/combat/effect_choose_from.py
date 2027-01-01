@@ -450,6 +450,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return not reaching(engine, actor, subject, effect)
     if kind == "choose_system":
         return not _choices(engine, subject, effect)
+    if kind == "forced_movement" and effect.get("direction") == "toward" and not effect.get("on_collision"):
+        return engine._distance_actor_to_actor(actor, subject) <= 5
     if kind == "strip_temp_hp":
         return not subject.temporary_hp
     if kind in ("move_ground", "change_ground"):

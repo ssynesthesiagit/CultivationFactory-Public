@@ -11,7 +11,7 @@ KIT = {"starting_kit": {"items": [
     for key in ("weapon.dao", "armor.shield", "gear.bell")]}}
 
 
-def duel(monkeypatch, cl, *talents):
+def duel(monkeypatch, cl, *talents, foundation="heart"):
     sheet = h.sheet
 
     def chakra(*args, **kw):
@@ -20,7 +20,7 @@ def duel(monkeypatch, cl, *talents):
         data["identity"].update(path="Chakra", path_id="tianxia.path.chakra", path_ids=["tianxia.path.chakra"],
                                 key_ability="CON", proficiency_bonus=2 + (cl - 1) // 4)
         data["path_and_subpath"] = {"wheels": dict(open="root water furnace heart throat eye crown".split() if cl >= 20 else ["root", "heart"], primary=["root"],
-                                                   foundation=["heart"], deepened=[], apex=[], center=[])}
+                                                   foundation=[foundation], deepened=[], apex=[], center=[])}
         data["proficiencies"] = {"armor": ["Shield"]}
         return data
 
@@ -206,3 +206,16 @@ def test_scroll_base_attacks(monkeypatch):
     actions = techniques(f.e, f.me, {"realms": ["base", "Mortal"], "economies": ["ACTION", "BONUS_ACTION"]})
     names = {a.parameters["typed"]["source"].split(".")[-1] for a in actions}
     assert "killing_pounce" in names and "saturate_vessel" not in names
+
+
+def test_adjacent_source_keeps_the_bonus_and_can_trade_places(monkeypatch):
+    f = duel(monkeypatch, 20, "drain.leeching_palm", foundation="furnace")
+    f.e.typed_control_modes = {ME: "LOCAL_AUTO"}
+    h.script(f.e, [1] * 20)
+    with picking("Furnace"):
+        f.me_uses("Draw Breath", FOE)
+    assert f.me.temporary_hp == 6
+    before = f.me.position, f.foe.position
+    with picking("Pull the source"):
+        f.me_hits()
+    assert (f.foe.position, f.me.position) == before

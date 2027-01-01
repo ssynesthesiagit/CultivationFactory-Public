@@ -615,6 +615,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
     missing = [a for a in own_frame.creatures if a.relation == ENEMY and a.mode == "LAST_OBSERVED"] if own_frame else []
+    from .event_filters import _bled
+    under_fire = not foes and _bled(engine, actor, actor)
     guesses = [] if foes else _remembered_guesses(engine, actor, known_actors, own_frame)
     reported = [a.entity_id for a in missing if engine.events[a.observed_sequence - 1].event_type == "TARGETS_OBSERVED"
                 and not any(e.actor_id == actor.entity_id and e.event_type == "INTENT_ACCEPTED"
@@ -740,7 +742,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if need and (strike or control and action.target_kind == "HOSTILE_ENTITY") and not condition_present(actor, need):
                 for state in need.removeprefix("condition:typed.state.").split("|"):
                     locked.setdefault(state, []).append(aid)
-        if locked and foes:
+        if locked and (foes or under_fire):
             _followups(engine, actor, actions, offered, locked, foes, known_actors)
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
@@ -787,6 +789,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     levels = {key: level for key in sorted({actor.entity_id, *(a.entity_id for a in known_actors)})
               if (level := effective_level(engine, engine.state.actors[key])) != 1}
     return {**_soul_moves(engine, actor, foes, candidates), **({"levels": levels} if levels else {}), "map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
+            **({"under_fire": True} if under_fire else {}),
             **({"guards": guards} if guards else {}),
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),
