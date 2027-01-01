@@ -171,5 +171,170 @@
    "sign": "Fresh cuts of meat mark a winding path.",
    "aim": "lure the oldest cat into the royal blind"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Elephant Lunch Pail",
+   "look": "An iron pail big enough to bathe in rocks on a round base.",
+   "close": "The latch takes a trunk tip and the cook’s warning shows a man with a flat hand."
+  },
+  {
+   "kind": "container",
+   "name": "Falconer’s Hood Box",
+   "look": "A slim box of stitched hide wears a crest of bells tied up in grass.",
+   "close": "A falcon has picked the grass apart just far enough to let one bell sing."
+  },
+  {
+   "kind": "container",
+   "name": "Royal Picnic Melon",
+   "look": "A green striped melon splits along a neat brass hinge on a cloth of gold.",
+   "close": "Teeth have tested every stripe except the one that bears the royal seal."
+  },
+  {
+   "kind": "remains",
+   "name": "Master of Many Hounds",
+   "look": "A dead huntsman lies face down with a leash knotted round each ankle.",
+   "close": "A dog keeps bringing back the stick his stiff hand can no longer throw."
+  },
+  {
+   "kind": "remains",
+   "name": "Man on Display",
+   "look": "A man’s skeleton stands on a trophy plinth between a pair of painted reeds.",
+   "close": "A claw has scored out the word stag and drawn a good likeness of a bald man."
+  },
+  {
+   "kind": "records",
+   "name": "Parrot’s Lesson Board",
+   "look": "Rows of commands in red chalk run down a board above a perch.",
+   "close": "The last line bears the crooked strokes of a chalk stick held in a beak.",
+   "reads": "Repeat after me, pretty prince, and never let the men hear you."
+  },
+  {
+   "kind": "records",
+   "name": "Keeper’s Skin Map",
+   "look": "A stretched hide shows the pens in brown spots and the trails in black.",
+   "close": "The map grows a new stripe under your eye as a beast changes its path.",
+   "reads": "Where my hand fails, let the cat finish the work."
+  },
+  {
+   "kind": "plant",
+   "name": "Arrow Grass",
+   "look": "Long grass tipped with barbs grows in the shape of a fallen bow.",
+   "close": "Pale roots grip the rotting shaft of every arrow that falls short of the pens."
+  },
+  {
+   "kind": "plant",
+   "name": "Tiger Salt",
+   "look": "Pink salt flowers spread across a stone licked into the shape of a saddle.",
+   "close": "A single tongue stroke through the crust measures the width of your thigh."
+  },
+  {
+   "kind": "person",
+   "name": "Lord of the Shrubs",
+   "look": "A courtier tucked into a bush waves a white silk flag with his toes.",
+   "close": "He has buttoned his coat round the trunk to keep from falling asleep and rolling out.",
+   "says": "I grant you the entire north wood if you can teach me to smell less like duck.",
+   "wants": "a fist of strong dung"
+  },
+  {
+   "kind": "person",
+   "name": "Hare With a Badge",
+   "look": "A hare on hind legs checks a list with a keeper’s badge pinned through one ear.",
+   "close": "Every man on the list has a little drawing of his tracks beside his name.",
+   "says": "Boots off, please, until we know whose feet those are.",
+   "wants": "news of a missing litter"
+  },
+  {
+   "kind": "perilous",
+   "name": "Ivory Bow",
+   "look": "An ivory bow hangs high in a thorn tree that snaps its branches at passing birds.",
+   "close": "The grip still carries the smell of the honey used to lure the bears."
+  },
+  {
+   "kind": "perilous",
+   "name": "Rider’s Gold Spur",
+   "look": "A gold spur turns in the mud between the stamping feet of a tethered bull.",
+   "close": "The point curls back sharp enough to prick the boot that wears it."
+  },
+  {
+   "kind": "spring",
+   "name": "Doe’s Milk Gourd",
+   "look": "A gourd drips warm milk through a soft leather teat over a bed of straw.",
+   "close": "Hoof marks ring the straw till a row of little paw prints takes their place."
+  },
+  {
+   "kind": "altar",
+   "name": "Stone of First Blood",
+   "look": "A flat stone between two tusks slopes into a copper cup.",
+   "close": "Hunters carve their names on top and something with claws keeps score beneath."
+  },
+  {
+   "kind": "machine",
+   "name": "Beater’s Tail Wheel",
+   "look": "A wheel of striped tails sticks out of a thicket of gate ropes.",
+   "close": "All the tails come close to hand from the low seat of a crouching cat."
+  },
+  {
+   "kind": "statue",
+   "name": "Boar in Court Dress",
+   "look": "A stone boar in court robes wears an emerald button under each ear.",
+   "close": "The sculptor gives him the king’s crooked finger to point out the next kill."
+  },
+  {
+   "kind": "vantage",
+   "name": "Hollow Python",
+   "look": "A long shed skin runs overhead with daylight shining through the scales.",
+   "close": "A keeper has sewn loops inside to pull himself along on his belly."
+  },
+  {
+   "kind": "nest",
+   "name": "Mongoose Armoury",
+   "look": "A mongoose curls up in a war helm among the broken tips of spears.",
+   "close": "Her young practise their pounce on a horsehair plume that twitches in the breeze."
+  },
+  {
+   "kind": "game",
+   "name": "Monkey Archers",
+   "look": "Two monkeys with pea bows take bets on a row of peaches balanced on royal busts.",
+   "close": "One little archer aims a finger lower whenever the king comes round."
+  },
+  {
+   "kind": "vault",
+   "name": "Warden’s Iron Kennel",
+   "look": "An iron kennel has a door with a groove the shape of a curled hound.",
+   "close": "A silver nose print marks the end where the tail should tuck in.",
+   "key": "Sleeping Dog Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Decoy’s Loose Haunch",
+   "look": "A patch on a straw antelope’s rump sticks out in the shape of a traveller’s pack.",
+   "close": "A boot jack under the tail lets a man lift the whole haunch with one foot."
+  },
+  {
+   "kind": "trace",
+   "name": "Backwards Hooves",
+   "look": "Hoofprints lead away through the sand with little fans of grit kicked forward.",
+   "close": "In the deepest print a boot nail shows through the false hoof."
+  },
+  {
+   "kind": "echo",
+   "name": "Trainer’s Red Ring",
+   "look": "A hoop of red cane stands upright and your heart slows to the beat of a tiger’s heart.",
+   "close": "Across the ring you feel the old trainer wait for permission to put down his whip."
+  },
+  {
+   "kind": "bell",
+   "name": "Pack Bone",
+   "look": "A long thigh bone drilled with holes hangs from a hide bladder.",
+   "close": "The smallest hole bears the name of a hound too old to hear the high notes.",
+   "call": "A long howl breaks into the sharp yaps of the young."
+  }
+ ],
+ "stairs": [
+  "Claw rakes run down a ramp of green stone where something big is purring.",
+  "The steps narrow to the width of a paw and a man below begs for a longer lead.",
+  "Through a gap in the bars you see grass bend downhill to the beat of running feet."
  ]
 }

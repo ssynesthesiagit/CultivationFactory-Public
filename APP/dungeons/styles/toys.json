@@ -172,5 +172,170 @@
    ],
    "answer": "She wheels out a bed big enough for people."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Yawning Lion",
+   "look": "A lacquer lion the size of a footstool yawns on hinges with a latch for a tongue.",
+   "close": "Someone has filed down the big teeth and left the tiny ones sharp."
+  },
+  {
+   "kind": "container",
+   "name": "Princess’s Pea Pod",
+   "look": "A long green case on a silk stalk has a row of round lids.",
+   "close": "Each lid wears a bonnet from a set of dolls born on the same day."
+  },
+  {
+   "kind": "container",
+   "name": "Rolling Bath House",
+   "look": "A toy bath house on wheels drags a real wet towel behind it.",
+   "close": "A small sign offers hot baths for wood and a dry rub for tin."
+  },
+  {
+   "kind": "remains",
+   "name": "Royal Tickler",
+   "look": "A dead jester in bells lies under a giant feather with a bent brass stem.",
+   "close": "One hand still holds a note from the prince asking him to try it on himself."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in the Mould",
+   "look": "Human bones fill one side of a wooden mould for casting palace guards.",
+   "close": "Little tin men along the rim all share his broken front tooth."
+  },
+  {
+   "kind": "records",
+   "name": "Dollhouse Petition",
+   "look": "A roll of tiny script spills from a model court into the lap of a full-sized judge.",
+   "close": "The doll who signs at the foot drags both hands through the ink to make her mark.",
+   "reads": "We the small folk beg leave to move our own legs on feast days."
+  },
+  {
+   "kind": "records",
+   "name": "Paint Pot Lessons",
+   "look": "A trail of yellow paint leads round a row of jars with lessons on their bottoms.",
+   "close": "The apprentice paints a fine pair of ears on the jar that tells him to listen.",
+   "reads": "Before you touch a toy, find out where its big brother stands."
+  },
+  {
+   "kind": "plant",
+   "name": "Tassel Tree",
+   "look": "A little tree grows red tassels that swing in time with the great curtains.",
+   "close": "A gardener ties weights to the young shoots to keep the court in shade."
+  },
+  {
+   "kind": "plant",
+   "name": "Hopping Lacquer",
+   "look": "Small beads of red lacquer hop out of a crack in the floor.",
+   "close": "Below the boards a tiny mason stamps his foot each time his fresh coat goes on crooked."
+  },
+  {
+   "kind": "person",
+   "name": "Spare Knees",
+   "look": "A tall puppet holds his knees under one arm while his legs stick straight out.",
+   "close": "The dents on each joint fit the heel of the royal boy who kicks for a bow.",
+   "says": "If you meet my little fellow, tell him we’re done kneeling.",
+   "wants": "a pair of stout pegs"
+  },
+  {
+   "kind": "person",
+   "name": "Court Mouse Catcher",
+   "look": "A woman with a thimble on her head stalks a mouse with a doll’s fishing rod.",
+   "close": "The bait is a tiny cheese tied to a rope as thick as her wrist.",
+   "says": "Laugh when you see how big the other mouse is.",
+   "wants": "a cat that fits her sleeve"
+  },
+  {
+   "kind": "perilous",
+   "name": "Prince’s Gold Button",
+   "look": "A gold button rattles on a drum under the flying sticks of a tin band.",
+   "close": "A loop of red thread leads back to a model prince with his coat wide open."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Kite Reel",
+   "look": "A silver reel spins on a high wire above a row of wooden swords chopping at loose string.",
+   "close": "A child’s mitten goes round with the handle, stuffed with straw to fool the guards."
+  },
+  {
+   "kind": "spring",
+   "name": "Doll Kitchen Teapot",
+   "look": "A thimble of tea tips over and a steaming brown stream pours from the ceiling.",
+   "close": "A toy cook stands on a stool to keep one leaf from blocking the spout."
+  },
+  {
+   "kind": "altar",
+   "name": "Box of Lost Parts",
+   "look": "An open palm on a velvet box waits under a row of dolls with missing hands.",
+   "close": "A tiny brass plate thanks each donor by the part that still works."
+  },
+  {
+   "kind": "machine",
+   "name": "Model Drawbridge",
+   "look": "A toy bridge winds up on a spool and the bricks underfoot rise on edge.",
+   "close": "A little toll man hangs on by his hat where the maker forgets to glue his boots."
+  },
+  {
+   "kind": "statue",
+   "name": "Queen of Tops",
+   "look": "A tall queen balances on a point of ivory with a green jewel set in her waist.",
+   "close": "Under her wide skirt a painted court hangs on to the hem for dear life."
+  },
+  {
+   "kind": "vantage",
+   "name": "General’s Spy Kite",
+   "look": "A paper kite with a round lens in its belly floats high over the model court.",
+   "close": "The general marks the string with the height of each palace wall and his rival’s hat."
+  },
+  {
+   "kind": "nest",
+   "name": "Windup Hen",
+   "look": "A tin hen clucks over a nest of springs that bounce her up to the rafters.",
+   "close": "Down below, a real chick tries to turn the key when its mother slows."
+  },
+  {
+   "kind": "game",
+   "name": "Slap the Minister",
+   "look": "A line of nodding heads faces a padded bat and a tray for bets.",
+   "close": "The minister of war wears a helmet under his wig and grins at the others."
+  },
+  {
+   "kind": "vault",
+   "name": "Throne on Wheels",
+   "look": "A wheeled throne of solid oak has a small door cut to fit a seated man.",
+   "close": "The outline leaves room for a long beard neatly folded into the lap.",
+   "key": "Seated King Block"
+  },
+  {
+   "kind": "cache",
+   "name": "Porter’s Hollow Moon",
+   "look": "A wooden moon hangs over a toy stage with a porter’s shoulder pad strapped across its face.",
+   "close": "A chalk arrow on the back points to a loose crescent that slides out on waxed rails."
+  },
+  {
+   "kind": "trace",
+   "name": "March of Blue Feet",
+   "look": "Little blue footprints run in tight ranks between matching prints the length of a bed.",
+   "close": "One pair breaks rank at both sizes to dance a quick turn round a nail."
+  },
+  {
+   "kind": "echo",
+   "name": "Toy Maker’s Mirror",
+   "look": "A hand mirror shows your fingers carving a smaller mirror down to the last curl of wood.",
+   "close": "Far down the row of hands you feel his fear that someone else moves the first one."
+  },
+  {
+   "kind": "bell",
+   "name": "Crier on a Spring",
+   "look": "A little town crier leans back on a spring with a bronze trumpet twice his height.",
+   "close": "A tiny cork dangles from the bell on a thread just beyond his reach.",
+   "call": "A toy squeak swells into a royal order to assemble."
+  }
+ ],
+ "stairs": [
+  "Tiny steps unfold under a shelf and a whole stair drops into place with a bang.",
+  "A red string winds down a banister where little wooden hands clap at each turn.",
+  "Below a trapdoor a tin parade marches downhill to the boom of a very large drum."
+ ]
 }

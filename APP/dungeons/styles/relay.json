@@ -171,5 +171,170 @@
   }
  ],
  "lord": "Rider of the Red Bag",
- "aim": "deliver the attack order first"
+ "aim": "deliver the attack order first",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Rear Saddle Bag",
+   "look": "A courier bag bumps the chin of a very cross pony at every nod.",
+   "close": "The pony has chewed the tassel on the flap down to a wet stump."
+  },
+  {
+   "kind": "container",
+   "name": "Arrow Post Tube",
+   "look": "A brass tube as long as a spear stands in a rack of practice arrows.",
+   "close": "Its fins bear a plea to send the tube back by horse."
+  },
+  {
+   "kind": "container",
+   "name": "Quartermaster's Hay Bin",
+   "look": "A painted lid gives a plain hay bin the broad roof of a fort.",
+   "close": "In the painted yard a fat officer takes a nap while the horses drill."
+  },
+  {
+   "kind": "remains",
+   "name": "Rider in the Gate",
+   "look": "A dead rider in a red coat hangs by his collar from the gate hook.",
+   "close": "The hook has caught in the loop meant to keep him in the saddle."
+  },
+  {
+   "kind": "remains",
+   "name": "Fallen Grey",
+   "look": "A grey mare lies stiff beside the change rail with both saddlebags cut away.",
+   "close": "Foam has dried in the weave of a victory wreath still green round her neck."
+  },
+  {
+   "kind": "records",
+   "name": "Night Change Roll",
+   "look": "Hoof stamps in mud serve for signatures on a long sheet of straw paper.",
+   "close": "The same split hoof signs out under both orders less than a lamp's burn apart.",
+   "reads": "Charge the night oats to the officer who calls for fresh mounts."
+  },
+  {
+   "kind": "records",
+   "name": "Bugler's Lesson",
+   "look": "A strip of leather bears a row of lips drawn tight or slack for each call.",
+   "close": "A stroke of red swaps the mouths for charge and stand down.",
+   "reads": "Keep your cheeks flat, boy, or you will send the whole fort to bed."
+  },
+  {
+   "kind": "plant",
+   "name": "Road Pepper",
+   "look": "Hot red berries thrive in the dung heap behind the express stalls.",
+   "close": "Only the tallest stems stand clear of the reach of a greedy grey muzzle."
+  },
+  {
+   "kind": "plant",
+   "name": "Wind Grass",
+   "look": "Grass with long white tails grows flat along the track even in still air.",
+   "close": "A rider has plaited a length of it right into a flying horse's shadow."
+  },
+  {
+   "kind": "spring",
+   "name": "Change Cup",
+   "look": "A cold stream runs through a horn cup on a long springy wand.",
+   "close": "The cup swings back to the rail at the height of a rider's mouth."
+  },
+  {
+   "kind": "altar",
+   "name": "First Mile Stone",
+   "look": "A little dish for gifts sits in the hollow of a stone hoof on the road out.",
+   "close": "Half the prayers cut here ask for speed and half for a lame horse."
+  },
+  {
+   "kind": "machine",
+   "name": "Switch Rail",
+   "look": "A red lever at the fork joins two runs of fence by a long iron bar.",
+   "close": "An old groom's boot fits over the handle to keep the iron quiet."
+  },
+  {
+   "kind": "statue",
+   "name": "Heavenly Remount",
+   "look": "A clay horse bares a row of moonstone teeth at the mounting block.",
+   "close": "The sculptor has given it the postmaster's fine thin moustache."
+  },
+  {
+   "kind": "vantage",
+   "name": "Pigeon Door",
+   "look": "A row of low arches opens on the flight paths over the yard.",
+   "close": "Someone has scraped a slit below each perch to see past the birds' bellies."
+  },
+  {
+   "kind": "nest",
+   "name": "Post Yard Magpie",
+   "look": "A magpie stands on a heap of bright buckles high in the fork of a signal pole.",
+   "close": "Every buckle taken from a bridle bears the stamp of the same unlucky groom."
+  },
+  {
+   "kind": "person",
+   "name": "Backwards Rider",
+   "look": "A courier sits facing his horse's tail with his boots jammed tight in the irons.",
+   "close": "A polished spoon on a stick gives him a fine view of the road ahead.",
+   "says": "Laugh all you like. I can shoot behind me better than any man here.",
+   "wants": "a bigger spoon"
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Seals",
+   "look": "A woman rolls red wax between her palms and blows on a brand shaped like a goose.",
+   "close": "Wax geese march up both arms where she tests the heat.",
+   "says": "The general wants his bird to fly east. His wife wants it home by dinner.",
+   "wants": "a word from the fort"
+  },
+  {
+   "kind": "game",
+   "name": "Orders at Dawn",
+   "look": "A blindfolded groom shakes a cup of dice marked with swords and beds in front of a betting crowd.",
+   "close": "The swords have all been filed down to let the boys sleep in."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Stirrup",
+   "look": "A silver stirrup flashes under the hooves of a mule kicking at its own pack.",
+   "close": "The finest work on it is a little mule with its heels high."
+  },
+  {
+   "kind": "perilous",
+   "name": "Fast Mail Kite",
+   "look": "A silk purse flaps on a kite line drawn tight across the practice bow range.",
+   "close": "An arrow pins the drawstring to the red tail."
+  },
+  {
+   "kind": "vault",
+   "name": "War Drum Chest",
+   "look": "An iron drum bears the print of half a tiger where the two skins meet.",
+   "close": "The tiger's broken stripes run on across the rim in gold.",
+   "key": "Left Tiger Tally"
+  },
+  {
+   "kind": "cache",
+   "name": "Fourth Mile Marker",
+   "look": "A square of waxed cloth sticks out of a roadside post much too close to the stables.",
+   "close": "The back gives the true distance in steps from the cook's door."
+  },
+  {
+   "kind": "trace",
+   "name": "Wax Hoof Trail",
+   "look": "Red crescents lead away from the seal stove across the straw.",
+   "close": "In every print the general's goose flies upside down."
+  },
+  {
+   "kind": "echo",
+   "name": "Rider's Dream",
+   "look": "A saddle hangs still in a gale that bends the signal poles.",
+   "close": "Lean close and seven miles of road pass under you in the time it takes to choose a side."
+  },
+  {
+   "kind": "bell",
+   "name": "Post Yard Rattle",
+   "look": "A rack of loose horseshoes hangs from a pole on the signal roof.",
+   "close": "A long cord leads down to a bed where the watch keeps warm.",
+   "call": "Iron hooves thunder out of the sky."
+  }
+ ],
+ "stairs": [
+  "A ramp drops beneath the gate and a horn call breaks off halfway down.",
+  "Straw flies up the steps from a lower yard loud with fresh horses.",
+  "A road cut deep by hooves dips under the hill to the flap of red flags."
+ ]
 }

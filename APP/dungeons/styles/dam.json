@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Head of the High Bank",
- "aim": "empty the lake before the bank splits"
+ "aim": "empty the lake before the bank splits",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Floating Deed Box",
+   "look": "A black tin box rides the rising water up a pole between two fields.",
+   "close": "A farmer has tied his roof to the same pole with a much thinner cord."
+  },
+  {
+   "kind": "container",
+   "name": "Ditch Cook's Hamper",
+   "look": "A broad hamper stands on crab legs cut from the roots of a willow.",
+   "close": "Wet clay plugs the gaps where small hands can reach through the weave."
+  },
+  {
+   "kind": "container",
+   "name": "Water Judge's Tube",
+   "look": "A fat bamboo tube rests across the horns of a mud buffalo carved on the bank.",
+   "close": "The village seals on the caps face each other across a fresh saw cut."
+  },
+  {
+   "kind": "remains",
+   "name": "Keeper of the Ford",
+   "look": "A drowned man in a reed cape lies caught by his braid on the height gauge.",
+   "close": "The last notch he cuts stands a hand above his head."
+  },
+  {
+   "kind": "remains",
+   "name": "Pasture Scout",
+   "look": "A skeleton in a lord’s green livery lies along the line of white ditch stakes.",
+   "close": "Both fists grip grass torn up by the roots."
+  },
+  {
+   "kind": "records",
+   "name": "Rain Debt Book",
+   "look": "A book of oiled cloth hangs open under a broad taro leaf.",
+   "close": "The miller pays his debt in buckets until the ink runs off the page.",
+   "reads": "For every night the mill takes water, the flats shall have their due at dawn."
+  },
+  {
+   "kind": "records",
+   "name": "Instructions for Sons",
+   "look": "Knife cuts crawl up the dry side of the gate post in a shaky hand.",
+   "close": "A smaller hand adds little fish beside the words for deep water.",
+   "reads": "My sons, when the bank starts to sing, leave the ox and heed this."
+  },
+  {
+   "kind": "plant",
+   "name": "Crab Claw Rice",
+   "look": "Fat ears of wild rice bend over the ditch on stems forked like pincers.",
+   "close": "A cook has tied red thread round the stalks that ripen first in flood water."
+  },
+  {
+   "kind": "plant",
+   "name": "Bank Stitch Reed",
+   "look": "Long runners sew the two lips of a crack together with green loops.",
+   "close": "Half a mat still grows from the bank where the weaver leaves off."
+  },
+  {
+   "kind": "person",
+   "name": "Speaker's Boatman",
+   "look": "A boatman squats in a rice tub with a paddle across his knees.",
+   "close": "The names of both towns show through the thin coat of pitch on his fare board.",
+   "says": "I charge the same either way, but upstream you have to paddle.",
+   "wants": "a lump of pitch"
+  },
+  {
+   "kind": "person",
+   "name": "Little Auntie",
+   "look": "A tiny old woman sets her stool squarely in the path of the ditch crew.",
+   "close": "Her skirt spreads over the last square of seed bed on high ground.",
+   "says": "Fetch the lord here and let him show me how to eat grass.",
+   "wants": "a basket of good soil"
+  },
+  {
+   "kind": "perilous",
+   "name": "Kingfisher Hairpin",
+   "look": "A silver bird winks from the far end of a beam splitting under the weight of wet clay.",
+   "close": "A strand of grey hair winds tight round the bird’s feet."
+  },
+  {
+   "kind": "perilous",
+   "name": "Boatman's Wine Gourd",
+   "look": "A red wine gourd spins in a backwash that sucks whole fence posts under the gate.",
+   "close": "Deep tooth marks in the cork tell how the boatman drinks with both hands on the pole."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain Cape Funnel",
+   "look": "A reed cape spread between stakes feeds rain into the green mouth of a bamboo pipe.",
+   "close": "A clay cup for children hangs low enough to reach from a boat."
+  },
+  {
+   "kind": "altar",
+   "name": "Widow of the Sluice",
+   "look": "A straw widow holds out her apron at the foot of the gate.",
+   "close": "The hem sags under the weight of wedding rings sewn into it."
+  },
+  {
+   "kind": "machine",
+   "name": "Ox Tread Pump",
+   "look": "A broad slat wheel stands knee deep in brown water with a yoke at shoulder height.",
+   "close": "Two sets of human footprints fit the place worn smooth by hooves."
+  },
+  {
+   "kind": "statue",
+   "name": "Lord of Dry Feet",
+   "look": "A clay lord with pearl toes sits high on the backs of bent farmers.",
+   "close": "Someone gives each farmer a grin and the lord a fine crack down his seat."
+  },
+  {
+   "kind": "vantage",
+   "name": "Heron Blind",
+   "look": "A slit in a wall of rushes runs level with the top of the bank.",
+   "close": "A line of mud beaks on sticks lets watchers lift the rushes without showing a hand."
+  },
+  {
+   "kind": "nest",
+   "name": "Mud Chimney",
+   "look": "A whiskered nose pokes out of a tower of mud pellets above the flood line.",
+   "close": "Bits of the water pact line the rim with the seals facing out."
+  },
+  {
+   "kind": "game",
+   "name": "Race of the Villages",
+   "look": "Painted cork boats crowd a trough with a copper betting dish at each bend.",
+   "close": "Under the last bend a boy can blow through a reed to give Hill a fair wind."
+  },
+  {
+   "kind": "vault",
+   "name": "Granary on Stilts",
+   "look": "A bronze door fronts a stout loft high above the drowned grain bins.",
+   "close": "The slot in the door follows the bends of the river before the dam.",
+   "key": "Old River Crook"
+  },
+  {
+   "kind": "cache",
+   "name": "Scarecrow's Lunch",
+   "look": "A cloth parcel bulges under the ribs of a scarecrow dressed as the water judge.",
+   "close": "The knot faces the flats where the field hands take their noon rest."
+  },
+  {
+   "kind": "trace",
+   "name": "Escaped Eels",
+   "look": "Eels wriggle in a broken line up the wet path away from the pond.",
+   "close": "A scrap of basket weave grips the fattest eel round the middle."
+  },
+  {
+   "kind": "echo",
+   "name": "River Master's Seat",
+   "look": "Water climbs the stone seat of a man who once made rivers run uphill.",
+   "close": "For one breath you feel the weight of every roof on the bank."
+  },
+  {
+   "kind": "bell",
+   "name": "Gate Goose",
+   "look": "A wooden goose on a float reaches up toward a brass plate with its beak.",
+   "close": "A boy has drawn angry brows over its eyes in lamp soot.",
+   "call": "A harsh honk brings answering calls from both banks."
+  }
+ ],
+ "stairs": [
+  "Water sucks at the lower rungs of a ladder lashed to the black gate timbers.",
+  "A flight of clay steps sinks under the bank where frogs call through the cracks.",
+  "Below a fringe of rice roots, brown foam bursts with a pop on each stone step."
+ ]
 }

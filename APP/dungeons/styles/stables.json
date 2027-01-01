@@ -173,5 +173,170 @@
    ],
    "answer": "Hot rice arrives on a leaf beside the bunk."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Trunk Puzzle Box",
+   "look": "A teak box has sliding knobs big enough for an elephant to pinch.",
+   "close": "The last knob is wet with the breath of a calf still learning the trick."
+  },
+  {
+   "kind": "container",
+   "name": "Paint Master's Coconut",
+   "look": "A coconut on a silver foot wears a screw cap and a pair of red ears.",
+   "close": "The red matches the paint on the brows of bulls chosen for the front line."
+  },
+  {
+   "kind": "container",
+   "name": "Saddle House",
+   "look": "A little house of woven cane hangs by its roof from a pair of saddle hooks.",
+   "close": "Deep cuts across the shutters show where arrows reach a rider even this high up."
+  },
+  {
+   "kind": "remains",
+   "name": "Fallen Spearman",
+   "look": "A dead soldier lies flat under a carpet of fresh green leaves.",
+   "close": "A round wet mark on each leaf shows where a trunk presses it gently into place."
+  },
+  {
+   "kind": "remains",
+   "name": "Veteran Bull",
+   "look": "The bones of a great bull stand braced by posts in a coat of old mail.",
+   "close": "A spearhead lies deep in the bone beneath a medal for the crossing of the river."
+  },
+  {
+   "kind": "records",
+   "name": "Calf School Wall",
+   "look": "A line of small muddy trunk prints runs beneath pictures of the night march.",
+   "close": "The last print covers the picture of a spear with a thick smear of mud.",
+   "reads": "Little ones, follow your aunt down to the reeds and remember what her mother taught her."
+  },
+  {
+   "kind": "records",
+   "name": "Bell Founder's Bill",
+   "look": "A bill on a palm leaf curls round a lump of red casting clay.",
+   "close": "Someone pays extra to have the new bell carry the old dents.",
+   "reads": "My lord, I can fool the men who tend the rack, but the cows know my work by ear."
+  },
+  {
+   "kind": "plant",
+   "name": "Sugar Frost",
+   "look": "White crystals coat a stack of split cane where the juice runs down the wall.",
+   "close": "Little channels in the rind lead the sweetest drops to the calf pen."
+  },
+  {
+   "kind": "plant",
+   "name": "River Balm",
+   "look": "Thick leaves shaped like ears sprout from the mud in a row of deep round prints.",
+   "close": "A young trunk has rolled a leaf into a wad and tucked it into an old cow's print."
+  },
+  {
+   "kind": "person",
+   "name": "Elephant Dentist",
+   "look": "A small man up a ladder holds out a wooden wedge bigger than his head.",
+   "close": "He stills his belt of jingling chisels with a guilty hand.",
+   "says": "She knows me by the sound of these and suddenly her tooth is quite well.",
+   "wants": "a very ripe mango"
+  },
+  {
+   "kind": "person",
+   "name": "Retired Standard Bearer",
+   "look": "A grey woman rolls a red war flag into a tight little stick.",
+   "close": "A pair of wet eyes painted on the silk stare out between her fingers.",
+   "says": "I promised her she'd never have to carry these colours again.",
+   "wants": "a plain length of cotton"
+  },
+  {
+   "kind": "perilous",
+   "name": "Moon Fan",
+   "look": "A fan of white feathers edged in silver hangs beyond the sweep of a bull's sharpened tusks.",
+   "close": "The handle bears a prince's order to keep all flies off his mount."
+  },
+  {
+   "kind": "perilous",
+   "name": "Spice Garland",
+   "look": "A garland of costly cloves drifts towards the mouth of a boiling rice drain.",
+   "close": "Little rings of cane divide the cloves into doses for a sick cow."
+  },
+  {
+   "kind": "spring",
+   "name": "Cool Belly Pot",
+   "look": "A clay pot sweats in the breeze from a fan worked by a swinging tail.",
+   "close": "The dipper has a handle long enough to reach a driver still on his mount."
+  },
+  {
+   "kind": "altar",
+   "name": "Mud Shrine",
+   "look": "A bank of wet mud bears a dozen offerings pressed into the print of a great round foot.",
+   "close": "A tiny bare heel inside the print marks the place where a child stands to pray."
+  },
+  {
+   "kind": "machine",
+   "name": "Tusk Crank",
+   "look": "Two great teak hooks jut from a drum wound with thick chains.",
+   "close": "Scrapes on the hooks show where a young bull tries to lift them before his tusks grow in."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Ear Boy",
+   "look": "In the lap of a carved boy rests a jade elephant ear big enough to bathe in.",
+   "close": "The sculptor has cut the soft folds inside the ear into steps for a sleepy driver."
+  },
+  {
+   "kind": "vantage",
+   "name": "High Feeding Slide",
+   "look": "A sloping tray of polished wood runs from the loft through a wide gap between the pens.",
+   "close": "Two worn grooves show where a boy rides down on his heels with the evening feed."
+  },
+  {
+   "kind": "nest",
+   "name": "One Legged Mynah",
+   "look": "A black mynah hops round a nest in the cup of a brass knee guard.",
+   "close": "The bird has learnt to say Charge in the voice of a man with a cold."
+  },
+  {
+   "kind": "game",
+   "name": "Dung Beetle Derby",
+   "look": "A pair of fat beetles push their loads towards a finish line of red beans.",
+   "close": "The stable boys tuck a grain of sugar into the ball they back."
+  },
+  {
+   "kind": "vault",
+   "name": "Armoury Drum",
+   "look": "A huge bronze cylinder has a narrow slit cut in the shape of a hooked goad.",
+   "close": "The point of the hook stops just short of a raised elephant eye.",
+   "key": "Blunt Parade Goad"
+  },
+  {
+   "kind": "cache",
+   "name": "False Banana Hand",
+   "look": "One bunch in a pile of bananas has seams down the sides of the fruit.",
+   "close": "The stitcher rubs ginger on the cloth to put curious trunks off the scent."
+  },
+  {
+   "kind": "trace",
+   "name": "Missing Beat",
+   "look": "A trail of round prints crosses a stripe of spilled rice with every fourth print bare of grains.",
+   "close": "A scrap of felt caught in the track bears the red braid of a war saddle."
+  },
+  {
+   "kind": "echo",
+   "name": "Old Cow's Listening Post",
+   "look": "A teak post trembles against your ribs long before you hear the herd.",
+   "close": "The worn hollow takes your forehead and a dead driver's joy runs up your bones from the ground."
+  },
+  {
+   "kind": "bell",
+   "name": "River Bell Cradle",
+   "look": "A cradle lined with orchid petals holds a bronze bell shaped like a falling drop.",
+   "close": "A ring of fresh scratches shows where a knife cuts it free from the lead cow's collar.",
+   "call": "A sweet double note brings the slap of feet in mud."
+  }
+ ],
+ "stairs": [
+  "The ramp goes down in wide bends to a low rumble that stirs the straw.",
+  "Below the stair a trunk lifts a lamp and blows it out with a snort.",
+  "Cane ends roll down the steps and crack between great teeth in the dark."
+ ]
 }

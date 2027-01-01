@@ -171,5 +171,170 @@
    "sign": "A knotted cord marks the route to the pass.",
    "aim": "deliver the letter to the one witness still alive"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Petition Chest",
+   "look": "A slot in a long cedar chest is just wide enough for a folded plea.",
+   "close": "The wood below the slot bears little cuts where petitioners try to fish their words back out."
+  },
+  {
+   "kind": "container",
+   "name": "Abbot's Brush Coffin",
+   "look": "A narrow box rests on a bier of worn ink stones between two butter lamps.",
+   "close": "A line of tiny mourning robes hangs ready for the pens."
+  },
+  {
+   "kind": "container",
+   "name": "Practice Shield Pair",
+   "look": "Two round shields fit rim to rim round a brass clasp in the shape of a fist.",
+   "close": "All the spear dents fall on the half painted with the messenger's face."
+  },
+  {
+   "kind": "remains",
+   "name": "Gate Witness",
+   "look": "A dead monk kneels on the frost with one hand raised to swear.",
+   "close": "A red wax cap seals the tip of the finger he would use to sign."
+  },
+  {
+   "kind": "remains",
+   "name": "Runaway Scribe",
+   "look": "A dead scribe lies on the rocks below a rope of torn prayer flags.",
+   "close": "The rope ends a whole storey short of the pass."
+  },
+  {
+   "kind": "records",
+   "name": "Rule on Silence",
+   "look": "A slab of yellow stone bears a single line of law above a thicket of small print.",
+   "close": "Each new abbot finds room for one more excuse to speak.",
+   "reads": "A warning to a sleeping brother counts as speech unless the roof is already alight."
+  },
+  {
+   "kind": "records",
+   "name": "Novice Copy Sheet",
+   "look": "A wet sheet pinned beside the lamps repeats the same vow in shrinking letters.",
+   "close": "At the foot of the page the writer fits a farewell inside the last stroke.",
+   "reads": "I give my hand to the order and my tongue to the mountain."
+  },
+  {
+   "kind": "plant",
+   "name": "Wax Plum",
+   "look": "A plum sapling flowers red where hot seal wax spills into the yard.",
+   "close": "The first open bloom bears the full stamp of the abbot."
+  },
+  {
+   "kind": "plant",
+   "name": "Prayer Wheel Tea",
+   "look": "A tea bush grows round the spindle of a great bronze wheel.",
+   "close": "The leaves curl tight in the one direction the monks forbid."
+  },
+  {
+   "kind": "spring",
+   "name": "Snow Lion's Breath",
+   "look": "Steam pours from the nostrils of a stone lion into a basin of snow.",
+   "close": "The novices have tucked their cold toes into little hollows under its chin."
+  },
+  {
+   "kind": "altar",
+   "name": "Table of Forfeit Words",
+   "look": "A low table holds a balance with a clay tongue in one pan.",
+   "close": "A rich man's gold leaf still lines the pan where he bought back his name."
+  },
+  {
+   "kind": "machine",
+   "name": "Letter Press Beam",
+   "look": "A long beam through the press wall bears the weight of a rack of spears.",
+   "close": "The handles rise a little each time a page slips between the jaws."
+  },
+  {
+   "kind": "statue",
+   "name": "First Keeper",
+   "look": "A sandstone monk holds a crystal to his eye and a closed letter to the light.",
+   "close": "The sculptor has cut a look of deep shame on the side that faces the wall."
+  },
+  {
+   "kind": "vantage",
+   "name": "High Lamp Niche",
+   "look": "A foothold cut above the lamp shelf gives a view along the cloister roofs.",
+   "close": "A little circle of clean stone in the soot fits the round head of a shaved novice."
+  },
+  {
+   "kind": "nest",
+   "name": "Wax Kitchen Marten",
+   "look": "A white marten coils round a litter of kits in a heap of seal trimmings.",
+   "close": "A red print on its rump grants it leave to cross the pass."
+  },
+  {
+   "kind": "person",
+   "name": "Retired Bell Ringer",
+   "look": "A monk with huge forearms knots a cord round his wrist for each word he speaks.",
+   "close": "One arm is bare and the other wears a whole sermon.",
+   "says": "Spare me the long version. I have a song to sing before bed.",
+   "wants": "a little more cord"
+  },
+  {
+   "kind": "person",
+   "name": "Novice Barber",
+   "look": "A girl in a patched robe paints hair back onto a row of shaved heads.",
+   "close": "Her brush gives each small fugitive a different parting.",
+   "says": "Be honest. Would you take this lot for village boys on their way home from market?",
+   "wants": "a pot of lampblack"
+  },
+  {
+   "kind": "game",
+   "name": "Silent Debate",
+   "look": "Two cushions face each other across a row of silver stakes and a dish of sour plums.",
+   "close": "A drawing on the mat shows a man with puckered lips handing over his last coin."
+  },
+  {
+   "kind": "perilous",
+   "name": "Courier's Cloak",
+   "look": "A fine sable cloak flaps from the tip of a spear high above the icy yard.",
+   "close": "The hood still nods in the wind each time the watch bows."
+  },
+  {
+   "kind": "perilous",
+   "name": "Gold Leaf Sutra",
+   "look": "A roll of gold leaf floats on a deep pan of hot sealing wax.",
+   "close": "A red wave slowly climbs the word for mercy."
+  },
+  {
+   "kind": "vault",
+   "name": "Witness Cell",
+   "look": "A door faced in white stone has a slot that takes the shape of a thumb held sideways.",
+   "close": "Fine whorls cut into the stone match the abbot's mark on the orders outside.",
+   "key": "Ivory Thumb"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Kneeler",
+   "look": "A lump sewn under a prayer pad lifts one end well off the floor.",
+   "close": "The only knees to leave dents here point towards the way out."
+  },
+  {
+   "kind": "trace",
+   "name": "Frost Script",
+   "look": "Bare feet have tracked black ink in short strokes over the frost.",
+   "close": "Joined heel to toe they spell the first half of a name struck from the rolls."
+  },
+  {
+   "kind": "echo",
+   "name": "Place of Assent",
+   "look": "A patch of floor stays warm where a thousand disciples once bowed together.",
+   "close": "Here you feel the strain in the neck of the one who kept his head up."
+  },
+  {
+   "kind": "bell",
+   "name": "Iron Prayer Fish",
+   "look": "An iron fish hangs over a wooden hammer set upright in the floor.",
+   "close": "The tail bends down where the smallest novices ride it to make the fish strike.",
+   "call": "A low iron note brings the sound of marching feet."
+  }
+ ],
+ "stairs": [
+  "Below a row of butter lamps the stairs drop into frost and the slow scrape of a pen.",
+  "A file of small sandals leads down to a gate where a bar slides back.",
+  "Warm wax trickles down the steps and a single voice below starts to read aloud."
  ]
 }

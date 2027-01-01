@@ -170,5 +170,170 @@
    ],
    "answer": "She hangs a fresh curtain of flowers across the nook."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Neighbours’ Double Pot",
+   "look": "Two clay pots share a single lid wide enough to span a low fence.",
+   "close": "The handles on opposite sides fit an old man’s fist and a girl’s small fingers."
+  },
+  {
+   "kind": "container",
+   "name": "Sandalwood Log",
+   "look": "A cut log on a trestle has a ring pull set in the heartwood.",
+   "close": "The bark carries a wood seller’s promise of a sweet smell right to the middle."
+  },
+  {
+   "kind": "container",
+   "name": "Sweeper’s Tin Cloud",
+   "look": "A tin case shaped like a cloud rides the handle of a broom.",
+   "close": "The birds scratched on the lid all fly away from a single chimney with a lord’s crest."
+  },
+  {
+   "kind": "remains",
+   "name": "Sleepless Watchman",
+   "look": "A dead man sits braced against a post with his eyelids propped up on bits of wick.",
+   "close": "His chest still heaves each time the bellows at his back draw breath."
+  },
+  {
+   "kind": "remains",
+   "name": "Guest of Many Houses",
+   "look": "A body at the edge of the ash wears a shroud pieced from many shades of white.",
+   "close": "Each neighbour gives a piece as long as the patch of road where he knew the man."
+  },
+  {
+   "kind": "records",
+   "name": "Round of Fire",
+   "look": "A wheel of clay shows each family mark joined to the next by a burnt line.",
+   "close": "The last line bends out to meet the bare thumb of whoever holds the wheel.",
+   "reads": "Start with the house that takes you in and read in the way the flame goes."
+  },
+  {
+   "kind": "records",
+   "name": "Wood Cart Axle",
+   "look": "Words cut into a cart axle come round a line at a time.",
+   "close": "A carter has blacked the cuts with grease so even a mourner with wet eyes can read them.",
+   "reads": "I make this round for the poor at night when the lord is snug in bed."
+  },
+  {
+   "kind": "plant",
+   "name": "Ash Yams",
+   "look": "Purple yam leaves lift grey hills of cold ash between the pyres.",
+   "close": "The fattest root grows round a pair of tongs lost in last year’s fires."
+  },
+  {
+   "kind": "plant",
+   "name": "Sandal Bees",
+   "look": "Pale comb hangs from a stack of split sandalwood in long sweet folds.",
+   "close": "The bees plug the mouths of the cells with ash when the smoke comes near."
+  },
+  {
+   "kind": "person",
+   "name": "Widow on Watch",
+   "look": "An old woman sews a row of white knots down the front of her black coat.",
+   "close": "The knots start a finger apart at sundown and crowd together as she runs short of coat.",
+   "says": "One knot for every lad through that gate who walks like my son.",
+   "wants": "word from the south road"
+  },
+  {
+   "kind": "person",
+   "name": "Seller of Wind",
+   "look": "A man with enormous cheeks blows through a reed at a stubborn coal.",
+   "close": "He keeps a purse tied under his chin so he can take payment without losing a breath.",
+   "says": "Cheap puff or temple gale?",
+   "wants": "a little oil for his lips"
+  },
+  {
+   "kind": "perilous",
+   "name": "Widow’s Arm Ring",
+   "look": "A gold ring slides down a pole that holds back a wall of burning wood.",
+   "close": "A strip of white cloth catches it just short of the fork in the pole."
+  },
+  {
+   "kind": "perilous",
+   "name": "First Light",
+   "look": "A coal bright as dawn rides a cracked dish on top of a swaying stack of urns.",
+   "close": "The top urn bears no mark of kin, just a little clay bird looking down the road."
+  },
+  {
+   "kind": "spring",
+   "name": "Wakeful Lime Drink",
+   "look": "Halves of green lime turn in a tub of well water under a wet cloth.",
+   "close": "A string takes the cup all the way to the hands that tend the last fire."
+  },
+  {
+   "kind": "altar",
+   "name": "Stranger’s Brick",
+   "look": "A brick with a hollow for gifts sits just outside a ring of hearth stones.",
+   "close": "There is room to pull it in if everyone moves a little closer."
+  },
+  {
+   "kind": "machine",
+   "name": "Smoke Shutter Yoke",
+   "look": "A shoulder yoke hangs from two chains that vanish into a bank of smoke.",
+   "close": "The left side rides low from years of a tall wife working beside a short husband."
+  },
+  {
+   "kind": "statue",
+   "name": "Dawn Boy",
+   "look": "A clay boy holds a lump of amber to his lips and blows.",
+   "close": "A potter has patched the backs of his heels where early callers step on his feet."
+  },
+  {
+   "kind": "vantage",
+   "name": "Potter’s Cooling Rack",
+   "look": "A high rack of urns leaves a clear line of sight through a row of handles.",
+   "close": "An old spy cuts a notch for his chin so he can keep watch through the long wakes."
+  },
+  {
+   "kind": "nest",
+   "name": "Coal Toad",
+   "look": "A red toad sits wide over a nest of live coals and swells with each gust.",
+   "close": "Bright flecks under its chin spell out the brands of all the houses it robs for warmth."
+  },
+  {
+   "kind": "game",
+   "name": "Long Wick Wager",
+   "look": "Two tapers lean over a purse with a betting cord tied round each wick.",
+   "close": "The wick on the short one takes a long detour round a lump of clay."
+  },
+  {
+   "kind": "vault",
+   "name": "Private Fire Gate",
+   "look": "A palm of bronze bars a high gate with a narrow slit between finger and thumb.",
+   "close": "The slit widens at the back where the lord tests a coin with his nail.",
+   "key": "Lord’s Split Tael"
+  },
+  {
+   "kind": "cache",
+   "name": "Wood Carrier’s Rest",
+   "look": "A rolled sleeping mat props up a bundle of wood well clear of the sparks.",
+   "close": "The reed ends slip apart along a seam sewn with the cord of a road pack."
+  },
+  {
+   "kind": "trace",
+   "name": "Spilt Milk",
+   "look": "White drops lead through the ash with a skin of soot drawn over each.",
+   "close": "The drops turn pink where the hands that carry the cooling bowl start to blister."
+  },
+  {
+   "kind": "echo",
+   "name": "Last Breath Bench",
+   "look": "A bench stays cool beside the fires and your breath grows long enough to last till dawn.",
+   "close": "In the grain you feel the patience of a master who sits with those who die alone."
+  },
+  {
+   "kind": "bell",
+   "name": "Hearth Chain",
+   "look": "A line of brass cups hangs from a chain that runs from house to house.",
+   "close": "The first cup has a loop for a stranger too cold to close a fist.",
+   "call": "Cup strikes cup till the whole yard rings for fire."
+  }
+ ],
+ "stairs": [
+  "Low steps shine orange at the edges and someone below blows gently on a coal.",
+  "A ramp of packed ash dips under a white arch where cart wheels creak in the dark.",
+  "Garlands hang down a narrow well of stairs and the next house calls for a light."
+ ]
 }

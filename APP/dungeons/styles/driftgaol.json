@@ -171,5 +171,170 @@
    ],
    "answer": "The trusty slips the bolt and lays out clean blankets."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Twin Mess Pail",
+   "look": "A copper pail has a tight lid and two long handles bent in opposite ways.",
+   "close": "Each handle bears the same family name cut in a different hand."
+  },
+  {
+   "kind": "container",
+   "name": "Floating Desk Drawer",
+   "look": "A desk drawer bound in cork bumps along the deck on each roll.",
+   "close": "The clerk has painted his claim to salvage on the underside."
+  },
+  {
+   "kind": "container",
+   "name": "Blue Shore Trunk",
+   "look": "A blue trunk wears a pair of straw sandals under its brass feet.",
+   "close": "Dark trails on the planks show how far it slid before someone shod it."
+  },
+  {
+   "kind": "remains",
+   "name": "Spent Stroke Caller",
+   "look": "A man slumps dead over a bench with both cheeks puffed out.",
+   "close": "Each cheek holds the print of a coin meant to pay his fare across the last river."
+  },
+  {
+   "kind": "remains",
+   "name": "Drowned Relief Guard",
+   "look": "A guard lies face down in a strip of weed high above the bilge.",
+   "close": "His coat has shrunk round a warder's badge still wrapped in shop paper."
+  },
+  {
+   "kind": "records",
+   "name": "Petition in Fish Skin",
+   "look": "Wide strips of dried skin hang from a hook with a thumb mark on each scale.",
+   "close": "A tear runs down the middle where the two banks pull the sheet apart.",
+   "reads": "We agree on this much, though we differ on the matter of which port."
+  },
+  {
+   "kind": "records",
+   "name": "Cook's Pardon Roll",
+   "look": "A greasy scroll curls round the handle of a tin ladle.",
+   "close": "Every name gets a spoonful of ink except the cook's own, which gets a whole bowl.",
+   "reads": "Those who eat tonight should hear what I learn at the warders' table."
+  },
+  {
+   "kind": "plant",
+   "name": "Shackle Coral",
+   "look": "Red coral grows in links along a chain that trails through a drain.",
+   "close": "At the water line a tiny crab wears a loose link like a crown."
+  },
+  {
+   "kind": "plant",
+   "name": "Lime Shoots",
+   "look": "Green spears rise from the cracks in a sour patch of deck by the ration hatch.",
+   "close": "A neat fence of fish bones keeps bare heels off the youngest shoots."
+  },
+  {
+   "kind": "person",
+   "name": "Port Bank Barber",
+   "look": "A bald fellow leans out at the full length of his chain with a razor ready.",
+   "close": "His side of the bench shines with soap while his mate still wears half a beard.",
+   "says": "One more turn to port and he'll have to part his beard at the ear.",
+   "wants": "a strip of sticking plaster"
+  },
+  {
+   "kind": "person",
+   "name": "Harbour Auntie",
+   "look": "An old woman sells little paper boats off a board across her knees.",
+   "close": "The boats all fly the flag of a port scraped off the ship's chart.",
+   "says": "Put your name on the keel, dear, the tide reads better than our clerk.",
+   "wants": "a dab of sealing wax"
+  },
+  {
+   "kind": "perilous",
+   "name": "Warden's Pearl Whistle",
+   "look": "A pearl whistle swings below a hatch where the rowers thrust their oar butts up through the gap.",
+   "close": "A groove in the mouthpiece fits the warden's one front tooth."
+  },
+  {
+   "kind": "perilous",
+   "name": "Tea Brick Raft",
+   "look": "Fine tea bricks float on a plank beyond the sweep of a loose length of anchor chain.",
+   "close": "On the plank a warder leaves written orders to save the tea before the men."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain Sail",
+   "look": "A square of sailcloth sags with rain and feeds a row of little bamboo spouts.",
+   "close": "The shortest spout points through the bars to a cup tied on a stick."
+  },
+  {
+   "kind": "altar",
+   "name": "Ferryman's Knee",
+   "look": "A single bronze knee rises from the deck with a shallow bowl balanced on top.",
+   "close": "Rowers have rubbed the kneecap bright where their own knees ache."
+  },
+  {
+   "kind": "machine",
+   "name": "Bank Switch",
+   "look": "A long tiller under the deck joins two sets of rods by a sliding collar.",
+   "close": "The words for east and west trade places on a scrap of wood pinned over the old marks."
+  },
+  {
+   "kind": "statue",
+   "name": "Judge of Gulls",
+   "look": "A carved gull in a court hat grips a ruby seal in one webbed foot.",
+   "close": "A few strokes of tar give the bird the pardon clerk's fine moustache."
+  },
+  {
+   "kind": "vantage",
+   "name": "Broken Oar Sleeve",
+   "look": "Daylight slants through a leather sleeve where an oar has snapped clean off.",
+   "close": "A spoon props the flap at just the height of a seated rower's eye."
+  },
+  {
+   "kind": "nest",
+   "name": "Drum Skin Brood",
+   "look": "A sea hen spreads her wings over a drum skin slung between two benches.",
+   "close": "With every missed beat she tucks another loose thread under her breast."
+  },
+  {
+   "kind": "game",
+   "name": "Race of Cork Felons",
+   "look": "Little cork men strain at threads across a trough that tips with the ship.",
+   "close": "One wears lead shoes under his stripes and carries the fattest odds."
+  },
+  {
+   "kind": "vault",
+   "name": "Return Bond Strongbox",
+   "look": "A heavy iron box bears a deep print of two wrists touching at the bone.",
+   "close": "A worn line joins the wrists where a warder's chain would hang.",
+   "key": "Joined Wrist Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Seaman's Patch",
+   "look": "A square of new pitch on the hull has a corner that curls like paper.",
+   "close": "The little rope tab behind it uses a knot taught on pirate junks."
+  },
+  {
+   "kind": "trace",
+   "name": "Paired Salt Streaks",
+   "look": "Two white lines wind across the deck a bench width apart.",
+   "close": "At each turn one line doubles back to wait for the other."
+  },
+  {
+   "kind": "echo",
+   "name": "Still Seat",
+   "look": "A bench stays level while every plank around it rolls with the swell.",
+   "close": "For one breath you feel a whole sea held flat beneath your palms."
+  },
+  {
+   "kind": "bell",
+   "name": "Bronze Lung",
+   "look": "A ribbed bronze horn rises out of a bellows worked by a foot strap.",
+   "close": "The strap fits over a cuff and has a rower's sore spot padded with wool.",
+   "call": "At the first deep blast both banks roar out different ports."
+  }
+ ],
+ "stairs": [
+  "The ladder goes down between banks of bare feet that stamp to different drums.",
+  "A strip of sea shows between the steps and rises with a gulp.",
+  "Below a hatch marked Shore Leave, chains drag up one step and slide down two."
+ ]
 }

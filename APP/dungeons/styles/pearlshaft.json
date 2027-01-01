@@ -171,5 +171,170 @@
    ],
    "answer": "The sorter rolls out a mat by the pump."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Floating Strongbox",
+   "look": "A black iron box bobs at the waterline in a collar of cork.",
+   "close": "A tide of little barnacles climbs the side that rides low."
+  },
+  {
+   "kind": "container",
+   "name": "Sorter's Cabinet",
+   "look": "Rows of shell knobs shrink from oyster size to pinheads down a narrow cabinet.",
+   "close": "The smallest drawer has the biggest handle and the brightest polish."
+  },
+  {
+   "kind": "container",
+   "name": "Diver's Lunch Pail",
+   "look": "A lidded pail hangs halfway down a line marked in breaths.",
+   "close": "A prawn has learnt to tap the lid with a claw."
+  },
+  {
+   "kind": "remains",
+   "name": "Pump Hand",
+   "look": "A dead pump hand lies across the beam with his feet still in the stirrups.",
+   "close": "A strip of shirt binds his palms to the grips for the long shift."
+  },
+  {
+   "kind": "remains",
+   "name": "Woman on Red",
+   "look": "A drowned woman in a red belt lies curled in a blue basket.",
+   "close": "Her nails have worked a red thread right through the blue braid."
+  },
+  {
+   "kind": "records",
+   "name": "Prices by Depth",
+   "look": "A trail of silver figures runs down the shaft beside the depth marks.",
+   "close": "The buyer's brush reaches well below the last place a man can draw breath.",
+   "reads": "For all pearls brought up by widows the house pays half again."
+  },
+  {
+   "kind": "records",
+   "name": "Signal Fan",
+   "look": "A fan of thin shell slips shows hands in the act of pulling cords.",
+   "close": "The last hand is drawn with all five fingers wide in alarm.",
+   "reads": "Learn these calls by touch before you go below the light."
+  },
+  {
+   "kind": "plant",
+   "name": "Diver's Ear",
+   "look": "Soft pink fans grow on the wet side of a pump pipe.",
+   "close": "They fold tight at the sound of a cough."
+  },
+  {
+   "kind": "plant",
+   "name": "Chalk Milk",
+   "look": "White paste wells up in the holes left by the old basket hooks.",
+   "close": "Divers have drawn broad white smiles on their dark goggles with a fingerful each."
+  },
+  {
+   "kind": "spring",
+   "name": "Breath Jar",
+   "look": "Sweet air bubbles up under the lip of an upturned jar big enough for a head.",
+   "close": "The rim has a chin rest worn low by men waiting for a lift."
+  },
+  {
+   "kind": "altar",
+   "name": "Widows' Sieve",
+   "look": "A sorting sieve lined with mourning cloth hangs above a black pool.",
+   "close": "A ring of salt preserves the shapes of the small hands that held it steady."
+  },
+  {
+   "kind": "machine",
+   "name": "Crab Drum",
+   "look": "Two toothed claws on a winch reach for the lines on either side.",
+   "close": "A curl of blue hemp lies jammed deep in the red claw."
+  },
+  {
+   "kind": "statue",
+   "name": "Prince of Oysters",
+   "look": "A little bronze prince sleeps between shell lips with a pearl on his tongue.",
+   "close": "A chip in his cheek fits the blunt end of a shucking knife."
+  },
+  {
+   "kind": "vantage",
+   "name": "Dry Eye",
+   "look": "A long tube of jointed cane puts a pair of mirrors just below the ripples.",
+   "close": "A smear of black around the rim gives the next man on watch a fine pair of rings."
+  },
+  {
+   "kind": "nest",
+   "name": "Eel in the Sleeve",
+   "look": "A yellow eel coils in the sleeve of a diving coat hung out to drain.",
+   "close": "A neat round bite in the cuff lets it watch the line of wet feet go by."
+  },
+  {
+   "kind": "person",
+   "name": "Breath Counter",
+   "look": "A lad shifts beans between his cheeks in time with the strokes of the pump.",
+   "close": "One cheek hangs so low he has to hold it up.",
+   "says": "Don't make me laugh. I've got nine men down and a loose tooth.",
+   "wants": "something small to count with"
+  },
+  {
+   "kind": "person",
+   "name": "Shell Midwife",
+   "look": "An old diver spoons sand into the mouths of young oysters in a net.",
+   "close": "She has tied little scraps of silk round the shells that bite.",
+   "says": "They spit the first grain out every time. Stubborn as sons.",
+   "wants": "fine grit from upriver"
+  },
+  {
+   "kind": "game",
+   "name": "Pearl in the Foam",
+   "look": "A brass bead dances among the bubbles from a row of reed pipes beside a pile of bets.",
+   "close": "An extra pipe runs up the dealer's trouser leg."
+  },
+  {
+   "kind": "perilous",
+   "name": "Black Pearl Strand",
+   "look": "A strand of black pearls jerks in the pinch between two loaded basket lines.",
+   "close": "The cord has frayed down to a single strand of gut."
+  },
+  {
+   "kind": "perilous",
+   "name": "Master's Lung",
+   "look": "A fine copper air flask rolls along a ledge swept by hard jets of water.",
+   "close": "Each jet knocks another dent in the boast of a hundred breaths stamped on its side."
+  },
+  {
+   "kind": "vault",
+   "name": "Deep Buyer's Cage",
+   "look": "An iron cage hangs above the shaft with a fish shaped gap in its door.",
+   "close": "Bright lead rubs off the little teeth round the gap.",
+   "key": "Lead Flying Fish"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Weight",
+   "look": "A lump sewn in sailcloth hangs among the lead weights but floats when the water rises.",
+   "close": "The seam comes apart with a tug on a scrap of towel."
+  },
+  {
+   "kind": "trace",
+   "name": "Shell Flour Prints",
+   "look": "White palm prints run along the underside of the haul beam.",
+   "close": "The left hand leaves a clean gap where the knife guard covers the thumb."
+  },
+  {
+   "kind": "echo",
+   "name": "Still Water Hood",
+   "look": "A hood of woven rush hangs over a patch of water untouched by the pump strokes.",
+   "close": "Under it you can lend a breath to a stranger far below and feel him spend it."
+  },
+  {
+   "kind": "bell",
+   "name": "Haul Call",
+   "look": "A copper pipe runs straight down into the well from the puckered lips of a conch.",
+   "close": "The salt has worn away where a hand cups the shell to send a private word below.",
+   "call": "A long sad note breaks up into bubbles."
+  }
+ ],
+ "stairs": [
+  "Wet cane rungs lead down beside a hose that draws a long breath and holds it.",
+  "A stair of white shell winds out of sight to the slow squeal of a loaded drum.",
+  "At the head of the drop a rope hums and a diver's lamp dwindles to a star."
+ ]
 }

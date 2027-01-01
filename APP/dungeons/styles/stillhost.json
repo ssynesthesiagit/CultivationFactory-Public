@@ -172,5 +172,170 @@
    ],
    "answer": "The cook passes a steaming bowl across the fire."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Quartermaster's Bread Sled",
+   "look": "A long chest on runners noses up against the heels of the last rank.",
+   "close": "Each time the line moves a pace the sled carves another slice off a loaf of snow."
+  },
+  {
+   "kind": "container",
+   "name": "Drummer's Spare Drum",
+   "look": "A small drum with a lid of white hide sits between a frozen drummer's knees.",
+   "close": "His mother has sewn the hide on with the same blue stitch that mends his mittens."
+  },
+  {
+   "kind": "container",
+   "name": "Scout's Boot Box",
+   "look": "A tall box shaped like a riding boot stands toe out in a row of real boots.",
+   "close": "A little spur on the heel serves as a handle for the lid."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Who Turned",
+   "look": "A bare skull looks back over a shoulder in a rank of men still pink with cold.",
+   "close": "The shaft of a white flag has snapped off short between his teeth."
+  },
+  {
+   "kind": "remains",
+   "name": "Village Runner",
+   "look": "A dead woman on snowshoes lies just short of the first pike.",
+   "close": "A child's red mitten tied to her wrist points home whenever the wind blows."
+  },
+  {
+   "kind": "records",
+   "name": "Orders in Ice",
+   "look": "Black words hang in blocks of ice stacked on a field desk.",
+   "close": "The ink freezes in midair a finger's breadth from the tip of the general's brush.",
+   "reads": "To the captain at the front, you may disregard every note after the following call."
+  },
+  {
+   "kind": "records",
+   "name": "Names on the Bread Board",
+   "look": "A cook cuts a mark beside each name on a board worn white with flour.",
+   "close": "At the bottom a single hungry man signs again with his other hand.",
+   "reads": "These men still owe me a bowl and some of them owe me an explanation."
+  },
+  {
+   "kind": "plant",
+   "name": "March Grass",
+   "look": "Green blades grow in the small patch of earth beneath each lifted boot.",
+   "close": "The oldest blades have learned to bend forward one pace ahead of the heel."
+  },
+  {
+   "kind": "plant",
+   "name": "Spear Frost",
+   "look": "Blue crystals branch like antlers from the tips of the longest pikes.",
+   "close": "A single warm breath brings out a red tassel deep in each branch."
+  },
+  {
+   "kind": "person",
+   "name": "Bugler's Old Teacher",
+   "look": "An old man works wool into his ears with the thin end of a flute.",
+   "close": "The flute has just one hole left open and a line cut round it for his thumb.",
+   "says": "I taught him every call he knows and kept the one for supper to myself.",
+   "wants": "a pair of warm gloves"
+  },
+  {
+   "kind": "person",
+   "name": "Village Chimney Sweep",
+   "look": "A boy with a face black from soot measures the gap between two spearheads.",
+   "close": "The broom on his back wears a little straw helmet stuffed with snow.",
+   "says": "If I build them a chimney out here do you think they'll stop at it?",
+   "wants": "a few good bricks"
+  },
+  {
+   "kind": "perilous",
+   "name": "Officer's Fox Cloak",
+   "look": "A white fox cloak flaps between the jaws of two war dogs straining against thin ice.",
+   "close": "A silver clasp has caught one grey hair from the general's beard."
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Arrow",
+   "look": "A gold arrow hangs just above a trench where a roof of snow gives way in chunks.",
+   "close": "A line from the shaft to the village gate passes straight through the command tent."
+  },
+  {
+   "kind": "spring",
+   "name": "Soup Under Ice",
+   "look": "A warm smell of lamb comes through a round hole in a cauldron of solid ice.",
+   "close": "The cook has chiselled a little stair down the frozen broth for his ladle."
+  },
+  {
+   "kind": "altar",
+   "name": "Place for the Missing",
+   "look": "A shield laid flat on the snow bears a ring of bowls and one bare spot for gifts.",
+   "close": "The snow in the middle melts in the shape of a man sitting down to eat."
+  },
+  {
+   "kind": "machine",
+   "name": "Pike Rest",
+   "look": "A wooden bar under the front rank of pikes rises a little with each tug on a leather strap.",
+   "close": "A row of small cuts marks how high to lift the points to let a stretcher through."
+  },
+  {
+   "kind": "statue",
+   "name": "General of Snow",
+   "look": "Someone has made a squat general out of snow with a green jewel for a nose.",
+   "close": "A row of tiny fists has punched his fine coat flat below the belt."
+  },
+  {
+   "kind": "vantage",
+   "name": "Horse in Flight",
+   "look": "A bay horse hangs above the line with one stirrup low enough to reach.",
+   "close": "From its saddle the rows of helmets part into lanes all the way to the village."
+  },
+  {
+   "kind": "nest",
+   "name": "Field Mouse Barracks",
+   "look": "A mouse in a scrap of red wool stands watch on a mound of dry oats.",
+   "close": "Rank upon rank of little tunnels follows the folds of a fallen banner."
+  },
+  {
+   "kind": "game",
+   "name": "Closest to Home",
+   "look": "Knucklebones lie on a map of the steppe beside a little pile of pay.",
+   "close": "Every player has moved his own village a little closer to the throwing line."
+  },
+  {
+   "kind": "vault",
+   "name": "Winter Pay Tent",
+   "look": "The flaps of a tent frozen hard as iron meet round a hollow in the shape of a bow.",
+   "close": "The bowstring cuts a line so fine a single horsehair would fill it.",
+   "key": "Bow of Horn"
+  },
+  {
+   "kind": "cache",
+   "name": "Deserter's Bedroll",
+   "look": "A bedroll bound with a white sash lies in the deep rut behind a supply sled.",
+   "close": "A loop left in the knot hangs just high enough to catch from a saddle on the way south."
+  },
+  {
+   "kind": "trace",
+   "name": "Line of Thaw",
+   "look": "A narrow line of dark earth winds through the snow between motionless ranks.",
+   "close": "Small pools form at each place a hot sword tip rests while its bearer catches breath."
+  },
+  {
+   "kind": "echo",
+   "name": "Space Between Calls",
+   "look": "A breath hangs white in front of a captain's lips long after the wind has passed.",
+   "close": "Lean into it and you have a whole winter to think before your foot comes down."
+  },
+  {
+   "kind": "bell",
+   "name": "Horn of Relief",
+   "look": "A curled horn hangs on a bare flagstaff within reach of a frozen hand.",
+   "close": "A warm circle on the mouthpiece fits the lips of the sentry still waiting to go home.",
+   "call": "A low call and the hard crunch of boots in snow."
+  }
+ ],
+ "stairs": [
+  "White steps lead down through a drift and the spear points below scrape forward together.",
+  "The trench sinks under a roof of shields where a bugler takes a long breath.",
+  "A stair of frozen hides drops past rows of iron hooves and you hear a village dog bark."
+ ]
 }

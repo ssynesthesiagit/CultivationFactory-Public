@@ -171,5 +171,170 @@
    ],
    "answer": "The beds make themselves as the innkeeper backs out."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Butter Churn",
+   "look": "A churn dances on its base while the dasher pulls itself up by the handle.",
+   "close": "Greasy fingerprints lift from the wood and curl into the shape of a hand."
+  },
+  {
+   "kind": "container",
+   "name": "Miller's Flour Bin",
+   "look": "A tall bin sheds its white coat in little clouds that fly back to the mill.",
+   "close": "A drawing on the lid shows the miller on a scale balanced by his thumb."
+  },
+  {
+   "kind": "container",
+   "name": "Fair Day Hamper",
+   "look": "A wicker hamper on the grass slowly loses its picnic stains.",
+   "close": "A trail of ants backs away laying crumbs right up to the latch."
+  },
+  {
+   "kind": "remains",
+   "name": "Man at the Well",
+   "look": "A drowned man on the green takes back a mouthful of water with each passing breath of wind.",
+   "close": "A rescuer's knee marks rise out of the mud beside his chest."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Pallbearer",
+   "look": "A dead man lies under a bier that lifts a little higher each moment.",
+   "close": "A snapped pole draws its splinters from his coat and knits itself whole."
+  },
+  {
+   "kind": "records",
+   "name": "Fading School Lesson",
+   "look": "A school slate loses a line of chalk every time the master lifts his cane.",
+   "close": "The clever child at the back writes from the bottom up.",
+   "reads": "Read this bit first before he rubs it back into the chalk."
+  },
+  {
+   "kind": "records",
+   "name": "Mill Complaint",
+   "look": "A long letter draws itself out of the fire one black curl at a time.",
+   "close": "The seal turns from a red puddle to a perfect sheaf of grain.",
+   "reads": "I withdraw my charge against the miller on learning the following."
+  },
+  {
+   "kind": "plant",
+   "name": "Returning Saffron",
+   "look": "Red threads leap from a dyer's apron into crocus cups beside the fair.",
+   "close": "A yellow stain fades on the apron with every thread."
+  },
+  {
+   "kind": "plant",
+   "name": "Unshorn Barley",
+   "look": "Heads of barley dip low to catch grain rising from the threshing floor.",
+   "close": "A field mouse fights to keep the last seed between its paws."
+  },
+  {
+   "kind": "person",
+   "name": "Boy in Grandfather's Cap",
+   "look": "A small boy sits swinging his feet ever farther from the ground.",
+   "close": "His cap slips down over his eyes and he folds the brim up again.",
+   "says": "Please read me my mother's name while I still know the sound of it.",
+   "wants": "a scrap of family news"
+  },
+  {
+   "kind": "person",
+   "name": "Reluctant Bride",
+   "look": "A bride backs down the lane gathering thrown rice in her veil.",
+   "close": "Her lips work hard against a word trying to get back into her mouth.",
+   "says": "Keep me talking till the question goes away.",
+   "wants": "a very long story"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Shears",
+   "look": "Silver shears snap their way backwards through a flying fleece above the mill race.",
+   "close": "The handles keep the shape of a shearer's missing fingers in red wool."
+  },
+  {
+   "kind": "perilous",
+   "name": "Fairground Prize",
+   "look": "A gilt bow hangs beyond a row of targets spitting arrows back at the line.",
+   "close": "A small nick in the grip fits the champion's lucky thumbnail."
+  },
+  {
+   "kind": "spring",
+   "name": "Rising Milk",
+   "look": "A white stream climbs from the paving stones towards a tipped pail.",
+   "close": "A cat below it keeps opening its mouth a moment too late."
+  },
+  {
+   "kind": "altar",
+   "name": "Harvest Hearth",
+   "look": "Smoke lays sticks of incense back together in a bowl before the hearth.",
+   "close": "A farmer's wish for a good year grows legible in the shrinking ash."
+  },
+  {
+   "kind": "machine",
+   "name": "Miller's Back Gear",
+   "look": "A heavy lever bucks while the millstones turn flour back to wheat.",
+   "close": "Fresh wood swells out of an old split in the handle."
+  },
+  {
+   "kind": "statue",
+   "name": "Amber Ram",
+   "look": "A straw ram shakes itself together around a heart of honey amber.",
+   "close": "Its little straw tail wags furiously as the last twist winds tight."
+  },
+  {
+   "kind": "vantage",
+   "name": "Hay Loft Gap",
+   "look": "A gap opens high in the hay as armfuls sail back to the field.",
+   "close": "For a moment the whole lane lies clear between two passing forks."
+  },
+  {
+   "kind": "nest",
+   "name": "Unhatching Ducklings",
+   "look": "Yellow ducklings tuck their tails into eggshells that rock in a basket.",
+   "close": "One sleepy bill pokes out for a last look before the crack closes."
+  },
+  {
+   "kind": "game",
+   "name": "Fairground Hoops",
+   "look": "Bamboo hoops jump off pegs and fly towards a line of painted feet.",
+   "close": "A boy's chalk sums tell how much it pays to catch one."
+  },
+  {
+   "kind": "vault",
+   "name": "Village Buyer's Strongbox",
+   "look": "A box of black iron draws a trail of filings back into a deep slot.",
+   "close": "The filings form the outline of a coin with a square bite gone.",
+   "key": "Clipped Fair Penny"
+  },
+  {
+   "kind": "cache",
+   "name": "Orchard Scarecrow",
+   "look": "Straw pours out of a scarecrow's jacket and lays itself in neat rows.",
+   "close": "A traveller's bundle shows where the round belly draws in."
+  },
+  {
+   "kind": "trace",
+   "name": "Vanishing Jam Spots",
+   "look": "Purple spots leap from the lane one by one into the air.",
+   "close": "The last drop at each turn hangs long enough to show the path of a swinging pail."
+  },
+  {
+   "kind": "echo",
+   "name": "Unsaid Goodbye",
+   "look": "A warm hollow opens in the air between two sets of footprints at the gate.",
+   "close": "Your arms ache to hold someone whose face grows younger every time you blink."
+  },
+  {
+   "kind": "bell",
+   "name": "Rooster on the Granary",
+   "look": "A cord draws the beak of a copper rooster shut on the granary roof.",
+   "close": "Its tail turns east with the sun on the wrong side of the sky.",
+   "call": "A long crow winds itself up into a single cluck."
+  }
+ ],
+ "stairs": [
+  "A stream races up the cellar steps carrying the sound of a mill wheel below.",
+  "Peach light climbs out of a stairwell and the last stroke of noon rings first.",
+  "A ladder sinks back into a pit while a voice below counts up to the start."
+ ]
 }

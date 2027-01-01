@@ -175,5 +175,170 @@
    ],
    "answer": "The surveyor draws the canvas tight against the ash."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Cart Hub Chest",
+   "look": "A wagon hub as wide as a table has a round lid with handles made of ribs.",
+   "close": "The spokes end in clean cuts where a driver saws off his wheels to save his load."
+  },
+  {
+   "kind": "container",
+   "name": "Smith’s Horn Tube",
+   "look": "A long horn with a bronze cap stands on its point in a crack in the glass.",
+   "close": "A smith cuts the turns of the screw so deep that daylight shows through the horn."
+  },
+  {
+   "kind": "container",
+   "name": "Paymaster’s Hopping Box",
+   "look": "A wooden cash box hops forward on the one iron foot it has left.",
+   "close": "A long row of little square dents starts beside a stool with a man still fast asleep on it."
+  },
+  {
+   "kind": "remains",
+   "name": "Archer on the Lip",
+   "look": "A dead archer kneels with a quiver split down the side that faces the pit.",
+   "close": "The shafts still stand in a neat bunch behind him with pale tips where the heads pull free."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Stake Driver",
+   "look": "A skeleton hugs a claim stake bent double over a strip of black glass.",
+   "close": "In the glass beneath his knees a crop of green grass still stands in his shadow."
+  },
+  {
+   "kind": "records",
+   "name": "Weight of a Lie",
+   "look": "A balance beam carries two rows of sums along its flanks.",
+   "close": "The figures grow apart as the iron pan swings round to face the pit.",
+   "reads": "Turn the scales before you sell so you know which way the queen counts."
+  },
+  {
+   "kind": "records",
+   "name": "Hide of the Sky",
+   "look": "White dots on a tent hide trace the path of the star down to a black hole.",
+   "close": "A burn through the hide takes the last dot clean out of the priest’s hands.",
+   "reads": "We who see the sky break set down the shape of each piece."
+  },
+  {
+   "kind": "plant",
+   "name": "Iron Whiskers",
+   "look": "Black whiskers sprout from a seam in the rock and bow towards the crater.",
+   "close": "The ends curl into tiny hooks round the teeth of a broken bone comb."
+  },
+  {
+   "kind": "plant",
+   "name": "Glass Barley",
+   "look": "A patch of barley turned to black glass still bends under the shock of the fall.",
+   "close": "Inside each clear husk a single grain keeps the gold of harvest."
+  },
+  {
+   "kind": "person",
+   "name": "Barefoot Farrier",
+   "look": "A farrier in felt socks fits a patient pony with shoes of carved horn.",
+   "close": "He wears his old nail apron backwards to keep it from running off without him.",
+   "says": "I can shoe the whole camp if somebody gets that goat to part with his horns.",
+   "wants": "a strip of soft hide"
+  },
+  {
+   "kind": "person",
+   "name": "Lady of the Net",
+   "look": "A woman in a wide straw hat pulls a line of spoons out of a ditch.",
+   "close": "She holds each spoon up to a row of faces carved in the handles of her family set.",
+   "says": "That soup spoon owes me a walk of nine miles.",
+   "wants": "a fork with plum flowers"
+  },
+  {
+   "kind": "perilous",
+   "name": "Star’s Bright Heart",
+   "look": "A bright chip clings to the far side of a boulder in a steady hail of iron scrap.",
+   "close": "A scoop cut from a shoulder blade sticks out of the last dent beside it."
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Axle Cap",
+   "look": "A gold cap turns on the wheel of a cart hanging over the pit by a single trace.",
+   "close": "Scratches round the hub show where the driver tries to pay for a rescue in advance."
+  },
+  {
+   "kind": "spring",
+   "name": "Steam Mare",
+   "look": "A hollow of hot stone shaped like a mare’s back lets out long warm breaths.",
+   "close": "Small seats cut along her spine fit a whole shift of aching miners."
+  },
+  {
+   "kind": "altar",
+   "name": "Bowl for the Sky",
+   "look": "A blue bowl on a heap of rubble bears a star-shaped hole in the base.",
+   "close": "The priest keeps moving the bowl to catch the same scrap of sky through the hole."
+  },
+  {
+   "kind": "machine",
+   "name": "Antler Brake",
+   "look": "A fork of antler holds a taut iron chain against a stone drum.",
+   "close": "The grips grow shorter in steps where each new smith cuts away the splinters left by the last."
+  },
+  {
+   "kind": "statue",
+   "name": "Lodestone Monk",
+   "look": "A black stone monk holds a white jade bead between palms bristling with lost needles.",
+   "close": "Two bent needles draw kind brows above the angry eyes the carver gives him."
+  },
+  {
+   "kind": "vantage",
+   "name": "Tilted Weigh Tent",
+   "look": "A weigh tent leans so far over a ridge that its smoke hole looks straight downhill.",
+   "close": "The cook has cut away a strip of felt to keep an eye on his wandering stove."
+  },
+  {
+   "kind": "nest",
+   "name": "Scrap Magpie",
+   "look": "A magpie struts on a nest of bright brass rings tied to a bent spear.",
+   "close": "She kicks each new ring over the edge once to see which ones fly away."
+  },
+  {
+   "kind": "game",
+   "name": "Chase the Nail",
+   "look": "A track of carved bone runs downhill in loops past a betting rail hung with nails.",
+   "close": "One racer wears a thin bronze coat to hide the extra iron in its head."
+  },
+  {
+   "kind": "vault",
+   "name": "Scrap Queen’s Cask",
+   "look": "A great stone cask lies bound in bronze with a deep crown print across the bung.",
+   "close": "The crown has one short point where a flying cleaver takes the top off the queen’s old hat.",
+   "key": "Crown of Tongs"
+  },
+  {
+   "kind": "cache",
+   "name": "Surveyor’s Spare Leg",
+   "look": "A fourth leg lies lashed to a survey stand of polished bone.",
+   "close": "A packer’s knot at the knee lets the lower half slide out under a cloak."
+  },
+  {
+   "kind": "trace",
+   "name": "Flight of the Shears",
+   "look": "A trail of long paired cuts runs through the felt walls of the tents.",
+   "close": "Each cut takes a bite of cloth as the shears clap shut on their way to the pit."
+  },
+  {
+   "kind": "echo",
+   "name": "Smith’s Open Fist",
+   "look": "A handprint in the glass makes every old cut on your fingers sting.",
+   "close": "You feel the master’s fingers open one by one as the star takes his father’s hammer."
+  },
+  {
+   "kind": "bell",
+   "name": "Suspended Anvil",
+   "look": "An anvil hangs sideways from a rawhide sling a finger short of a bronze disc.",
+   "close": "A string of broken striker cords runs from the sling to the shift boss’s perch.",
+   "call": "A great clang sets every loose blade in the bowl singing."
+  }
+ ],
+ "stairs": [
+  "Iron rings skip down a slope of black glass with a sound like hail on a pot.",
+  "A cut through the ridge leads down under a cart whose wheels still turn and squeal.",
+  "Below the last bone peg a red spark jumps with each blow of a distant pick."
+ ]
 }

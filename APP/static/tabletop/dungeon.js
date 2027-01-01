@@ -11,7 +11,7 @@ const base = "/api/tabletop/dungeons";
 const runUrl = id => `/tabletop/dungeons?run=${enc(id)}`;
 const fightUrl = id => `/tabletop?match=${enc(id)}`;
 const terrain = id => catalog.ground.find(row => row.id === id || row.aka?.includes(id));
-const status = {exploring: "Exploring", fighting: "In a fight", won: "Victory", lost: "Expedition ended"};
+const status = {exploring: "Exploring", fighting: "In a fight", won: "Victory", left: "Walked out", lost: "Expedition ended"};
 const appearance = window.TianxiaAppearance;
 $("look").append(...appearance.STYLES.map(item => new Option(item.name, item.id)));
 $("look").value = appearance.current().style;
@@ -31,6 +31,7 @@ async function load(path, body) {
     }
     if (body && data.match) return location.assign(fightUrl(data.match));
     showRun(data);
+    if (body) $("message").scrollIntoView({block: "nearest"});
   } catch (error) {
     $("error").textContent = error.message;
     $("error").scrollIntoView({block: "nearest"});
@@ -160,7 +161,7 @@ function setup(data) {
     for (const run of data.runs) {
       $("saved").append(h("a", {class: "row", href: runUrl(run.id)},
         h("div", {}, h("b", {}, run.title),
-          h("div", {class: "tt-muted"}, `Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`)),
+          h("div", {class: "tt-muted"}, `Floor ${run.depth} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`)),
         h("span", {}, status[run.status], " ›")));
     }
   }
@@ -208,7 +209,7 @@ function showRun(run) {
   document.body.style.setProperty("--stone", run.color);
   document.title = `${run.title} · Tianxia Table`;
   $("title").textContent = run.title;
-  $("description").textContent = `${status[run.status]} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
+  $("description").textContent = `${status[run.status]} · Floor ${run.depth} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
   $("condition").replaceChildren(...run.party.flatMap(row => [member(row), player(row)]));
   showFoes(run);
   const here = run.rooms.find(room => room.id === run.here);
@@ -220,21 +221,70 @@ function showRun(run) {
   $("roll").replaceChildren();
   if (roll) {
     $("roll").append(h("b", {class: roll.passed ? "passed" : "failed"}, roll.passed ? "Success" : "Failure"),
-      ` ${roll.skill} · d20 (${roll.kept}) ${signed(roll.bonus)} → ${roll.total} vs DC ${roll.dc}`);
+      ` ${roll.who} · ${roll.skill} · d20 (${roll.kept}) ${signed(roll.bonus)} → ${roll.total} vs DC ${roll.dc}`);
     if (roll.edge) $("roll").append(h("div", {}, `Rolled ${roll.dice.join(" and ")} with ${roll.edge}.`));
     if (roll.gift) $("roll").append(h("div", {}, roll.gift));
   }
-  $("loot").replaceChildren();
-  if (run.loot.length) $("loot").append(h("h3", {}, "Finds"), h("ul", {}, run.loot.map(item => h("li", {}, item))));
   const act = action => load(`${base}/${enc(run.id)}/act`, {action});
-  if (run.match) {
-    $("actions").replaceChildren(h("a", {class: "tt-tool tt-primary", href: fightUrl(run.match)}, "Go on with the fight"));
-  } else {
-    $("actions").replaceChildren(...run.actions.map(action =>
-      h("button", {class: "tt-tool", onclick: () => act(action.id)}, action.label,
-        action.detail && h("small", {class: "tt-muted"}, action.detail))));
-  }
+  const button = row => actionButton(run, row, act);
+  showStir(run);
+  $("actions").replaceChildren(...run.match
+    ? [h("a", {class: "tt-tool tt-primary", href: fightUrl(run.match)}, "Go on with the fight")]
+    : run.actions.map(button));
+  $("doors").replaceChildren(...run.doors.map(door => h("div", {class: "door"},
+    h("div", {}, h("b", {}, door.direction), door.name && ` · ${door.name}`, door.sign && h("p", {}, door.sign)),
+    door.actions.map(button))));
+  const stairs = run.landing.filter(row => !row.ware), wares = run.landing.filter(row => row.ware);
+  $("landing").replaceChildren(...[
+    run.stairs && [h("h3", {}, "The way down"), h("p", {}, run.stairs)], stairs.map(button),
+    run.pedlar && [h("h3", {}, "A pedlar has spread a cloth by the stairs"), wares.length ? wares.map(button) : h("p", {}, "You cannot pay for anything here.")],
+  ].flat(2).filter(Boolean));
+  $("things").replaceChildren(...run.offer.length
+    ? [h("h3", {class: "wide"}, "Take one. The others are lost."), ...run.offer.map(button)]
+    : run.things.toSorted((a, b) => a.done - b.done).map(row => thing(row, button)));
+  showBag(run, act);
   floorPlan(run, here, act);
+}
+
+function actionButton(run, row, act) {
+  const heard = run.stir.now + row.stir >= run.stir.full;
+  return h("button", {class: "tt-tool", onclick: () => act(row.id)}, h("span", {}, row.label),
+    row.detail && h("small", {class: "tt-muted"}, row.detail),
+    row.stir > 0 && h("small", {class: heard ? "noise failed" : "noise"}, heard ? "They will come" : `Noise +${row.stir}`));
+}
+
+/** How awake the place is, in the steps at which it changes. */
+function showStir({stir, hanging}) {
+  $("stir").replaceChildren(h("div", {class: "row"}, h("b", {}, stir.name), h("span", {class: "tt-muted"}, `Noise ${stir.now} of ${stir.full}`)),
+    h("div", {class: "track"}, Array.from({length: stir.full}, (_, i) => {
+      const step = stir.steps.findLast(row => row.at <= i);
+      return h("i", {class: [i < stir.now && "on", i === step.at && "step"].filter(Boolean).join(" "), title: step.name});
+    })));
+  $("stir").dataset.step = stir.name;
+  $("hanging").replaceChildren(...hanging.map(text => h("li", {}, text)));
+}
+
+function thing(row, button) {
+  if (row.done) return h("article", {class: "thing done"}, h("h3", {}, row.name), row.notes.map(text => h("p", {}, text)));
+  return h("article", {class: "thing"}, h("h3", {}, row.name), h("p", {}, row.look), h("p", {}, row.close),
+    row.says && h("p", {}, `“${row.says}”`), row.wants && h("p", {}, h("b", {}, "Wants: "), row.wants),
+    row.hint && h("p", {class: "hint"}, row.hint), row.notes.map(text => h("p", {class: "note"}, text)),
+    row.actions.length ? h("div", {class: "acts"}, row.actions.map(button))
+      : h("p", {class: "tt-muted"}, row.held ? "Not while they stand here." : "There is nothing you can do with this now."));
+}
+
+function showBag({bag, known, party}, act) {
+  const pick = (label, rows) => rows.length > 0 && h("select", {"aria-label": label, onchange: event => act(event.target.value)},
+    new Option(label, ""), rows.map(row => new Option(row.label, row.id)));
+  const holder = id => party.find(row => row.id === id)?.name;
+  $("bag").replaceChildren(...[h("h2", {}, "Bag"),
+    h("p", {}, [`${bag.coin} silver`, `Provisions for ${bag.provisions} ${bag.provisions === 1 ? "night" : "nights"}`, ...bag.keys].join(" · ")),
+    ...bag.treasures.map(row => h("div", {class: "treasure"},
+      h("details", {}, h("summary", {}, h("b", {}, row.name), h("span", {class: "tt-muted"}, row.holder ? ` · ${holder(row.holder)}` : " · In the bag")), h("p", {}, row.text)),
+      h("div", {class: "acts"}, pick("Give to", row.give), pick("Use on", row.use)))),
+    bag.curios.length > 0 && h("details", {open: bag.curios.some(row => row.wanted)}, h("summary", {}, `Small things to sell · ${bag.curios.reduce((sum, row) => sum + row.worth, 0)} silver`),
+      h("ul", {}, bag.curios.map(row => h("li", {}, `${row.name} · ${row.worth}`, row.wanted && h("b", {}, " · Somebody here wants this"))))),
+    known.length > 0 && h("details", {open: true}, h("summary", {}, "What you know"), h("ul", {}, known.toReversed().map(text => h("li", {}, text))))].filter(Boolean));
 }
 
 function svg(tag, attrs, ...children) {
@@ -252,7 +302,7 @@ function floorPlan(run, here, act) {
   const rooms = run.rooms.filter(room => (room.floor ?? 0) === level);
   const across = Math.max(...rooms.map(r => r.width)) + 8;
   const down = Math.max(...rooms.map(r => r.height)) + 8;
-  const paper = svg("svg", {"aria-label": `Explored floor ${level}`});
+  const paper = svg("svg", {"aria-label": "Map of what you have seen"});
   const size = tile.squares;
   paper.append(svg("defs", {},
     svg("pattern", {id: "ground", patternUnits: "userSpaceOnUse", width: size, height: size},
@@ -262,9 +312,8 @@ function floorPlan(run, here, act) {
   const paths = svg("g", {});
   paper.append(paths);
   const directions = {North: [0,-1], East: [1,0], South: [0,1], West: [-1,0]};
-  const exits = Object.entries(here.exits);
-  function route(node, direction) {
-    const action = !run.match && run.actions.find(item => item.id === "go:" + direction);
+  const way = direction => run.doors.find(door => door.direction === direction)?.actions[0];
+  function route(node, action) {
     if (!action) return;
     node.setAttribute("class", "walk");
     node.append(svg("title", {}, action.label));
@@ -277,11 +326,11 @@ function floorPlan(run, here, act) {
     const group = svg("g", {transform: `translate(${x - w / 2} ${y - h / 2})`});
     const points = room.outline.join(" ");
     const hereNow = room === here;
-    const floor = svg("g", {class: hereNow ? "here" : "seen"},
+    const floor = svg("g", {class: [hereNow ? "here" : "seen", room.held && "held", room.glimpsed && "glimpsed"].filter(Boolean).join(" ")},
       svg("polygon", {points, class: "wall"}), svg("polygon", {points, fill: "url(#grid)"}));
     group.append(floor);
     if (hereNow) current = group;
-    else route(group, exits.find(([, id]) => id === room.id)?.[0]);
+    else route(group, run.walks.find(walk => walk.room === room.id));
     const barred = Object.keys(room.barred ?? {});
     const stairs = [];
     for (const direction of new Set([...Object.keys(room.exits), ...barred])) {
@@ -307,7 +356,7 @@ function floorPlan(run, here, act) {
         if (hereNow) notes.push(`${direction} barred`);
       } else if (!destination) {
         passage.append(svg("path", {class: "arrow", d: `M${end - 2.6} -1.1l1.4 1.1 -1.4 1.1`}));
-        if (hereNow) route(passage, direction);
+        if (hereNow) route(passage, way(direction));
       }
       paths.append(passage);
       floor.append(svg("path", {class: "tunnel", d: `M${w / 2 + dx * (door - 1)} ${h / 2 + dy * (door - 1)}l${dx * 2} ${dy * 2}`}));
@@ -320,6 +369,7 @@ function floorPlan(run, here, act) {
       lines[lines.length - 1] = (lines.at(-1) + " " + word).trim();
     }
     if (hereNow && h > 10) lines.unshift("◆ You");
+    if (!hereNow && room.left) lines.push(`${room.left} left`);
     const top = h / 2 - (lines.length - 1) * 1.2 - (stairs.length ? 2 : 0);
     lines.forEach((line, i) => floor.append(svg("text", {x: w / 2, y: top + .65 + i * 2.4}, line)));
     stairs.forEach(({direction, label}, i) => {
@@ -329,7 +379,7 @@ function floorPlan(run, here, act) {
         svg("rect", {x: x - 4.7, y: y - 2, width: 9.4, height: 4, rx: .65,
           fill: "var(--cf-deep-panel)", stroke: "var(--cf-deep-gold)", "stroke-width": .2}),
         svg("text", {x, y: y + .65}, label));
-      if (hereNow) route(stair, direction);
+      if (hereNow) route(stair, way(direction));
       floor.append(stair);
     });
     paper.append(group);
@@ -343,7 +393,7 @@ function floorPlan(run, here, act) {
     const box = current.getBoundingClientRect(), frame = plan.getBoundingClientRect();
     plan.scrollBy(box.x + box.width / 2 - frame.x - frame.width / 2, box.y + box.height / 2 - frame.y - frame.height / 2);
   }
-  $("position").textContent = [`◆ ${here.name}`, `Floor ${level}`, ...notes].join(" · ");
+  $("position").textContent = [`◆ ${here.name}`, level && `Storey ${level}`, ...notes].filter(Boolean).join(" · ");
   $("fit").onclick = () => {
     const fit = plan.classList.toggle("fit");
     $("fit").setAttribute("aria-pressed", String(fit));

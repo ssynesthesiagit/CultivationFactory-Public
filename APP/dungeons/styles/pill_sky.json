@@ -172,5 +172,170 @@
    ],
    "answer": "The miller sweeps the powder off the cot."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Apothecary's Rain Hat",
+   "look": "A broad straw hat hangs upside down with a fitted lid of oiled paper.",
+   "close": "Each rib carries the name of a herb that must stay dry."
+  },
+  {
+   "kind": "container",
+   "name": "Hail Jar",
+   "look": "A fat jar sits in a padded basket under a dented copper sky.",
+   "close": "The potter has given the jar a pair of hands to hold over its head."
+  },
+  {
+   "kind": "container",
+   "name": "Root Barge",
+   "look": "A little boat with a sliding roof rides the green flood in a gutter.",
+   "close": "The growers burn their marks along the hull right down to the line of last year's fever."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in Sugar",
+   "look": "A cook stands in a block of clear sugar with his ladle raised against the rain.",
+   "close": "All that shows of his face under the sugar is a wide grin of bare teeth."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Taster",
+   "look": "A skeleton sits at a desk with a fine brush caught between its teeth.",
+   "close": "Red pepper stains every bone from the jaw down to the tips of the toes."
+  },
+  {
+   "kind": "records",
+   "name": "Book of Showers",
+   "look": "Leaves of pressed mint turn on a spindle each time the wind changes.",
+   "close": "The miller writes his notes on the bitter side so the rats will leave them be.",
+   "reads": "For fever in the south ward we need a cold rain before the morning meal."
+  },
+  {
+   "kind": "records",
+   "name": "Writing on the Dome",
+   "look": "Steam brings out a ring of giant words across the copper sky.",
+   "close": "In the curve of a ladle the words come down to the right size to read.",
+   "reads": "To my successor in the clouds, a word about the men who sell us fuel."
+  },
+  {
+   "kind": "plant",
+   "name": "Thunder Root",
+   "look": "A yellow root leaps a little way out of its pot at every clap of thunder.",
+   "close": "A cook has tied its ankles together to keep it out of the soup."
+  },
+  {
+   "kind": "plant",
+   "name": "Cinder Plums",
+   "look": "A burnt plum tree puts out white fruit wherever the medicine rain strikes its bark.",
+   "close": "Each plum has a neat little seam for the halves of a pill mould."
+  },
+  {
+   "kind": "person",
+   "name": "Doctor with a Fan",
+   "look": "A thin doctor sorts the falling roots into two piles with a winnowing fan.",
+   "close": "His own name heads the list of patients who can miss a meal.",
+   "says": "Can you smell that broth all the way up here too?",
+   "wants": "a handful of plain rice"
+  },
+  {
+   "kind": "person",
+   "name": "Cook Under a Cloud",
+   "look": "A cook walks fast in a tight circle with a small black cloud on his heels.",
+   "close": "A stray clove of garlic smokes in the fold of his cap.",
+   "says": "I promised my wife I'd be home the minute this lets up.",
+   "wants": "a breath of west wind"
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Strainer",
+   "look": "A gold strainer shines on the far side of a scalding sheet of mint rain.",
+   "close": "A clean oval in the steam shows where a cook held it up to see through."
+  },
+  {
+   "kind": "perilous",
+   "name": "Pill of Clear Skies",
+   "look": "A sky blue pill rolls round the lip of a mortar under a falling stone pestle.",
+   "close": "Each turn leaves a thin band of fair weather in the clouds overhead."
+  },
+  {
+   "kind": "spring",
+   "name": "Rain of Pears",
+   "look": "Cool drops gather in the cup of a pear blossom as wide as a bowl.",
+   "close": "The stalk bends low over a row of little sickbeds painted on the jade."
+  },
+  {
+   "kind": "altar",
+   "name": "Hearth of Kindly Weather",
+   "look": "A small clay hearth takes gifts through a hole in the shape of a cloud.",
+   "close": "Soot on the wall draws a roof over a street of houses in the capital."
+  },
+  {
+   "kind": "machine",
+   "name": "Wind Ladle",
+   "look": "A long handle turns a scoop big enough to catch a passing cloud.",
+   "close": "Green streaks on the rim line up with the mouths of the mint flues."
+  },
+  {
+   "kind": "statue",
+   "name": "Lord of Bitter Draughts",
+   "look": "A jade child sticks out a long tongue tipped with a lump of amber.",
+   "close": "A string of tiny bronze spoons round his neck bears the names of grateful mothers."
+  },
+  {
+   "kind": "vantage",
+   "name": "Swallow's Roost",
+   "look": "A copper perch reaches out above the low banks of steam.",
+   "close": "The brass birds keep a strip clear with their wings all the way to the far flues."
+  },
+  {
+   "kind": "nest",
+   "name": "Honey Bear's Umbrella",
+   "look": "A small brown bear holds a broad leaf over a hive wedged between two hot pipes.",
+   "close": "The leaf has a hole just wide enough to let the honey rain fall on its nose."
+  },
+  {
+   "kind": "game",
+   "name": "Spoonful of Hail",
+   "look": "Porcelain spoons of every size stick out over a row of betting bowls.",
+   "close": "The longest spoon bears a written plea for the cooks to burn smaller roots."
+  },
+  {
+   "kind": "vault",
+   "name": "Dry Shelf",
+   "look": "A bronze cupboard stands on stilts above the clouds with a leaf cut deep into the door.",
+   "close": "The veins branch in the exact pattern frost makes on the first night of autumn.",
+   "key": "First Frost Leaf"
+  },
+  {
+   "kind": "cache",
+   "name": "Medicine Porter's Umbrella",
+   "look": "A folded umbrella hangs under the eaves with its handle still warm from a porter's hand.",
+   "close": "The porter has stitched a second skin under the first to keep his own share dry."
+  },
+  {
+   "kind": "trace",
+   "name": "Sneezing Powder",
+   "look": "Small red fans of pepper dust mark the wall at the height of a crawling man.",
+   "close": "Each fan has a clean gap in the middle the width of a finger held under a nose."
+  },
+  {
+   "kind": "echo",
+   "name": "Physician's Breath",
+   "look": "A patch of clear air expands and shrinks in the steam beside the furnace mouth.",
+   "close": "Breathe with it and you feel the fever of a whole city break against your skin."
+  },
+  {
+   "kind": "bell",
+   "name": "Rain Pan Drum",
+   "look": "A copper rain pan hangs face down with a bundle of hard roots for a beater.",
+   "close": "The cook has drawn the path to shelter on the underside for anyone caught beneath it.",
+   "call": "A rolling boom sends spoons clattering into pans all around."
+  }
+ ],
+ "stairs": [
+  "Green rain runs down the middle of the steps and boils out of sight with a hiss.",
+  "A flight of jade stairs dips into pink steam where a cook shouts the names of herbs.",
+  "Warm hail bounces up from the stairwell to the sound of a great pestle grinding below."
+ ]
 }

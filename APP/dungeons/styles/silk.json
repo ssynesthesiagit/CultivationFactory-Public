@@ -169,5 +169,170 @@
    "sign": "A single pair of feet leaves no dark trace.",
    "aim": "steal a shape that fits"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Mourning Chest",
+   "look": "A white chest casts the long black shadow of a coffin standing on end.",
+   "close": "A silk bow on the lid comes undone in the shadow and ties itself again."
+  },
+  {
+   "kind": "container",
+   "name": "Moth Egg Caddy",
+   "look": "A round tin in a nest of gauze has hundreds of tiny dimples in its lid.",
+   "close": "From below each dimple gives a moth just room to turn its head."
+  },
+  {
+   "kind": "container",
+   "name": "Sleeve Basket",
+   "look": "A wicker hamper wears a pair of sleeves in place of handles.",
+   "close": "One fine cuff still goes through the motions of threading a needle."
+  },
+  {
+   "kind": "remains",
+   "name": "Unpicked Weaver",
+   "look": "A dead weaver sits at her bench with a seam pulled loose down her shadow's back.",
+   "close": "Through the gap shines a patch of morning sun on a kitchen floor."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in Pins",
+   "look": "A man's bones hang on a pattern board held up by long pins through the joints.",
+   "close": "A chalk line gives him the straight spine he never had in life."
+  },
+  {
+   "kind": "records",
+   "name": "Moth Census",
+   "look": "Tiny wing prints fill a ledger bound in scraps of wedding silk.",
+   "close": "A trail of chewed holes runs down the column for brides returned to their families.",
+   "reads": "Count the mothers at dusk before they go to work on the hems."
+  },
+  {
+   "kind": "records",
+   "name": "Shroud Measure",
+   "look": "A tape of white silk bears a line of writing between each pair of knots.",
+   "close": "A new length in cheaper thread allows for the long shadows of late autumn.",
+   "reads": "Take the measure at noon if the family is poor."
+  },
+  {
+   "kind": "plant",
+   "name": "Lamp Wick Fungus",
+   "look": "Little tapers of yellow flesh grow under a cap broad enough to shade a loom.",
+   "close": "Each bears a black curl at the tip where the night shift lights up."
+  },
+  {
+   "kind": "plant",
+   "name": "Silk Sap",
+   "look": "A cut stalk bleeds clear drops that draw out into threads on the breeze.",
+   "close": "Moths have strung a bridge between two stumps with the first night's flow."
+  },
+  {
+   "kind": "spring",
+   "name": "Dawn Dew",
+   "look": "Pink dew gathers in a funnel of leaves above the black dye vats.",
+   "close": "In each drop a tiny sun is just clearing the rim of the grove."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Spare Shapes",
+   "look": "A shelf of folded paper people bows under a tray of snuffed lamps.",
+   "close": "A poor gift of straw has the proud shadow of a man on horseback."
+  },
+  {
+   "kind": "machine",
+   "name": "Heel Loom",
+   "look": "A treadle pulls a row of hooks through the shadows at ankle height.",
+   "close": "One hook has a scrap of black stocking that hops when the treadle lifts."
+  },
+  {
+   "kind": "statue",
+   "name": "Opal Seamstress",
+   "look": "A figure carved from a mushroom stem squints through an opal lens.",
+   "close": "Her lap bristles with real needles left in her care at the end of each shift."
+  },
+  {
+   "kind": "vantage",
+   "name": "Lace Map",
+   "look": "Holes in a hanging of black lace give sharp little views far beyond the silk rails.",
+   "close": "A loop of gold thread picks out the spot where the overseer sits."
+  },
+  {
+   "kind": "nest",
+   "name": "Scissor Spider",
+   "look": "A spider with blades for forelegs guards a web stretched over the mouth of a spool.",
+   "close": "Its young practise cutting little coats from the skins of flies."
+  },
+  {
+   "kind": "person",
+   "name": "Boy With Two Shadows",
+   "look": "A boy stands very still while his shadows wrestle on the floor.",
+   "close": "One has his long braid and the other wears his sister's ribbons.",
+   "says": "Please step on mine. She's tired and he fights dirty.",
+   "wants": "a pin to hold him"
+  },
+  {
+   "kind": "person",
+   "name": "Old Hem Picker",
+   "look": "A stooped woman picks threads from a shroud and winds them round her thumb.",
+   "close": "A thin black cat takes shape at her feet with every turn.",
+   "says": "He used to sleep on my sewing. I think I've got his purr loose now.",
+   "wants": "a saucer of milk"
+  },
+  {
+   "kind": "game",
+   "name": "Shadow Puppets",
+   "look": "A lamp throws the shapes of hands onto a sheet above a bowl of small change.",
+   "close": "The house hand has a spare finger stitched on for making dragons."
+  },
+  {
+   "kind": "perilous",
+   "name": "Moon Thread",
+   "look": "A skein of bright moon thread hangs between the blades of shears that snap at passing shadows.",
+   "close": "Each cut frees a little crescent that fades on the way down."
+  },
+  {
+   "kind": "perilous",
+   "name": "Bride's Mirror",
+   "look": "A silver mirror lies face up on a thin crust of dye over a boiling vat.",
+   "close": "A laughing girl in red beats on the other side with both fists."
+  },
+  {
+   "kind": "vault",
+   "name": "Pattern Keeper's Press",
+   "look": "A broad iron press bears a narrow slot the shape of a shuttle in flight.",
+   "close": "Threads of gold cling to the little eye at one end.",
+   "key": "Shuttle of Noon"
+  },
+  {
+   "kind": "cache",
+   "name": "False Cocoon",
+   "look": "A cocoon with a neat running stitch hangs among the rough spun ones.",
+   "close": "Mud from a traveller's pack flakes off the seam."
+  },
+  {
+   "kind": "trace",
+   "name": "Loose Black Heel",
+   "look": "A strip of shadow shaped like a heel drags itself across the mushroom caps.",
+   "close": "It stops at each bare foot long enough to try the fit."
+  },
+  {
+   "kind": "echo",
+   "name": "Dyer's Stone",
+   "look": "A patch of darkness lies on a grinding stone even in the heart of a lamp flame.",
+   "close": "With your palm on the stone you feel the last tug at your heels before the shears close."
+  },
+  {
+   "kind": "bell",
+   "name": "Shuttle Chime",
+   "look": "Bone shuttles hang like ribs from the rim of a great purple cap.",
+   "close": "A pull on one black thread draws the whole row tight.",
+   "call": "Quick dry taps run from loom to loom in the dark."
+  }
+ ],
+ "stairs": [
+  "A stair of broad caps winds down through gauze to the snip of unseen shears.",
+  "Black thread runs down a ladder and a voice below counts the knots in its sleep.",
+  "The steps grow pale underfoot where a loud tide of wings eats away the dark."
  ]
 }

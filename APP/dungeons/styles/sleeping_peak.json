@@ -169,5 +169,170 @@
    ],
    "answer": "The slings rock gently through the turn."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Chest of Four Lids",
+   "look": "A pine chest fixed in a corner has a lid on every face you can reach.",
+   "close": "The only lid free of boot marks faces a cliff of sheer ice."
+  },
+  {
+   "kind": "container",
+   "name": "Surgeon's Ear Case",
+   "look": "A case of soft hide curls snugly into a fold of warm granite.",
+   "close": "The outer flap bears a sketch of the mountain with a finger pressed to its lips."
+  },
+  {
+   "kind": "container",
+   "name": "Blue Milk Globe",
+   "look": "A blue pot in a ball of willow twigs swings from a shepherd's crook.",
+   "close": "The stopper bears a warning to wait a full turn for the cream to rise."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in the Lake Bed",
+   "look": "A pale skeleton rows a little boat high up the side of a cliff.",
+   "close": "The rope round his waist runs to an anchor still buried in the lake bottom overhead."
+  },
+  {
+   "kind": "remains",
+   "name": "Thorn Hunter",
+   "look": "A climber's bones lie pinned to the rock by a splinter longer than his spear.",
+   "close": "A neat cut near the tip shows how close he came to pulling it free."
+  },
+  {
+   "kind": "records",
+   "name": "Mule Trail Guide",
+   "look": "A hide map stretches between iron pegs on two faces of the rock.",
+   "close": "The mule trails run in brown ink and the places to catch a falling mule in red.",
+   "reads": "When the first nostril sings, put the old grey mule in front."
+  },
+  {
+   "kind": "records",
+   "name": "Surgeon's Bedside Notes",
+   "look": "A line of ink climbs a vein of quartz as thick as a road.",
+   "close": "The brush jumps the width of a ravine at the word sneeze.",
+   "reads": "My patient complains of a sharp pain just north of the pine belt."
+  },
+  {
+   "kind": "plant",
+   "name": "Pillow Down",
+   "look": "White down sprouts between the scales of a pine cone big enough to sleep in.",
+   "close": "A little hollow keeps the shape of a shepherd's head right down to the ears."
+  },
+  {
+   "kind": "plant",
+   "name": "Ear Gold",
+   "look": "Soft gold curls out of a crack that opens wider at the sound of speech.",
+   "close": "The miners leave little picks of padded wood so the mountain can sleep through the work."
+  },
+  {
+   "kind": "person",
+   "name": "Goat on a Rope",
+   "look": "A white goat in a scholar's cap hangs by a rope and recites a poem about falling.",
+   "close": "A beard full of ink drips the last line onto the rock below.",
+   "says": "If you meet my pupils kindly tell them class will be on the other wall today.",
+   "wants": "a mouthful of pine tips"
+  },
+  {
+   "kind": "person",
+   "name": "Lady of the Saddle",
+   "look": "A tiny rider leans her whole weight on a buckle set into the ridge.",
+   "close": "A stirrup the size of a house hangs from the far end of her belt.",
+   "says": "Hold this for me while I go round to the other valley and pull.",
+   "wants": "a stout length of rawhide"
+  },
+  {
+   "kind": "perilous",
+   "name": "Ice Lotus",
+   "look": "A blue lotus roots in a sheet of ice peeling away from the roof.",
+   "close": "A thread of lake mud runs from the stem to the last patch still fast to the rock."
+  },
+  {
+   "kind": "perilous",
+   "name": "Eagle's Silver Anklet",
+   "look": "A silver ring flashes on a pine that lashes back and forth across a snore vent.",
+   "close": "The bird has scratched the falconer's name off the band from the inside."
+  },
+  {
+   "kind": "spring",
+   "name": "Chin Rill",
+   "look": "A warm trickle slips down a groove in the mountain's chin into a stone cup.",
+   "close": "The cup tips sideways at the rim to serve the folk who live on the wall."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Deep Sleep",
+   "look": "A wool slipper big enough for a shrine hangs open to take gifts at the toe.",
+   "close": "Soft felt wraps even the coins the pilgrims leave here."
+  },
+  {
+   "kind": "machine",
+   "name": "Hip Lake Sluice",
+   "look": "A stone lever sticks out between two channels that run at right angles.",
+   "close": "A tiny carved boat on the lever shows which way the lake will pour."
+  },
+  {
+   "kind": "statue",
+   "name": "Monk Who Never Falls",
+   "look": "A monk cast in heavy iron balances on a bead of jade under one heel.",
+   "close": "All round him the rock bears deep dents in the shape of his nose."
+  },
+  {
+   "kind": "vantage",
+   "name": "Gap Between Ribs",
+   "look": "A seam in the rock stretches into a long window on the inward breath.",
+   "close": "The pines beyond bow low enough to show the trails along the next rib."
+  },
+  {
+   "kind": "nest",
+   "name": "Squirrel's Swing",
+   "look": "A red squirrel rides a ball of pine needles slung between the floor and the wall.",
+   "close": "Tiny paws have packed the cracks with wool plucked from sheep on their way past."
+  },
+  {
+   "kind": "game",
+   "name": "Which Cheek",
+   "look": "A pair of round stones rests in a betting tray carved to look like the sleeper's face.",
+   "close": "The right cheek has a dimple just deep enough to stop a stone on a steep tilt."
+  },
+  {
+   "kind": "vault",
+   "name": "Cliff Camp Store",
+   "look": "An oak door bolted flat to the cliff bears a deep notch like a bent knee.",
+   "close": "Both sides of the notch shine where a joint of hard bone rubs against the grain.",
+   "key": "Goat's Knee Bone"
+  },
+  {
+   "kind": "cache",
+   "name": "Shepherd's Spare Shadow",
+   "look": "A shepherd's shadow lies folded in half on the rock where his tent used to stand.",
+   "close": "A flap under the dark wool coat lifts away from the stone at a touch."
+  },
+  {
+   "kind": "trace",
+   "name": "Pitch Streak",
+   "look": "Sticky scuffs run down a pine trunk and straight on across a stretch of bare air.",
+   "close": "Fine hairs caught in the pitch show where an old trail rope spans the gap."
+  },
+  {
+   "kind": "echo",
+   "name": "Dent of a Giant Thumb",
+   "look": "A great whorl winds down into the granite and ends in a seat for one.",
+   "close": "At its centre you feel a tired hand push the whole sky away for another hour."
+  },
+  {
+   "kind": "bell",
+   "name": "Ridge Herd Rattle",
+   "look": "A line of hollow horns hangs across the wind from one lip of a vent to the other.",
+   "close": "A single cord gathers all the tongues where a shepherd can give them a shake.",
+   "call": "Horns clack in a rush and hooves drum on the wall."
+  }
+ ],
+ "stairs": [
+  "The stairs curve into a huge ear and the snore dwindles to a boy's soft breathing.",
+  "An upright trail of steps sinks slowly underfoot as the first whistle dies away.",
+  "Loose stones tumble down a stair of ribs and come rattling back up the wall."
+ ]
 }

@@ -172,5 +172,170 @@
    "sign": "Empty baskets pile up at the furnace mouth.",
    "aim": "cut off the fuel and free the smiths"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Founder's Lunch Pail",
+   "look": "An iron pail with a little chimney hangs over the oldest coals.",
+   "close": "A hundred years of steam have cut a hole through the brick above it."
+  },
+  {
+   "kind": "container",
+   "name": "Hilt Maker's Cabinet",
+   "look": "Stag horns curl out of a low cabinet in place of drawer pulls.",
+   "close": "A strip of hide fits each grip to the hand of the same small swordsman."
+  },
+  {
+   "kind": "container",
+   "name": "First Pour Urn",
+   "look": "Bright streams of bronze run down a clay urn and stop just short of the floor.",
+   "close": "Under the lip the founders have pressed their thumbs together into a single mark."
+  },
+  {
+   "kind": "remains",
+   "name": "Man at the Bellows",
+   "look": "A skeleton leans back against the pull of a great leather lung.",
+   "close": "The pull of the straps has bent both collarbones into hooks."
+  },
+  {
+   "kind": "remains",
+   "name": "Bearer of Bad News",
+   "look": "A courier lies baked into the brickwork with one arm thrust through the wall.",
+   "close": "The hand on the cool side still offers a writ for the return of the deposit."
+  },
+  {
+   "kind": "records",
+   "name": "Bill on an Anvil",
+   "look": "A bill hammered into the face of an anvil runs down both sides and onto its feet.",
+   "close": "The last few charges are for the use of the anvil to write the bill.",
+   "reads": "For a sword fit to cut short the life of a god, payment in full upon delivery."
+  },
+  {
+   "kind": "records",
+   "name": "Coal Mother's Fan",
+   "look": "A broad iron fan hangs by the fire with a line of verse on each blade.",
+   "close": "The strokes go deep where the song names the men on the night shift.",
+   "reads": "Sing this part low, my sons, for the fire has ears."
+  },
+  {
+   "kind": "plant",
+   "name": "Sword Rust",
+   "look": "Bright curls of rust grow from the outline of a blade on a bare stone bench.",
+   "close": "The rust cuts a finer edge than any of the practice blades beside it."
+  },
+  {
+   "kind": "plant",
+   "name": "Coal Peaches",
+   "look": "Black fruit swells on a branch of charcoal caught in a crack in the kiln.",
+   "close": "Sparks fly from the stones where the smiths have spat them into the ash."
+  },
+  {
+   "kind": "person",
+   "name": "Grandson of the Buyer",
+   "look": "A boy with the tall hat of a court official tries to lift a sword mould.",
+   "close": "An order in his grandfather's hand gives the bearer leave to collect one sword and all its sons.",
+   "says": "Grandfather wants his sword before the funeral and it looks like rain.",
+   "wants": "a cart strong enough for iron"
+  },
+  {
+   "kind": "person",
+   "name": "Smith of Crooked Blades",
+   "look": "A smith with one long arm beats a strip of hot iron round his knee.",
+   "close": "A fine ring of scrap steel keeps his bad knee straight when he walks.",
+   "says": "They send me every blade that bends and now the kitchen has a hundred ladles.",
+   "wants": "a straight answer about payday"
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Sword Knot",
+   "look": "A knot of gold wire swings from a hook over a pit of spitting slag.",
+   "close": "The wire forms the sign for long life upside down."
+  },
+  {
+   "kind": "perilous",
+   "name": "Star Iron",
+   "look": "A blue lump of star iron skips about under a hammer that falls of its own weight.",
+   "close": "The hammer face wears a deep blue bruise in the shape of a fist."
+  },
+  {
+   "kind": "spring",
+   "name": "Snow Quench",
+   "look": "A patch of mountain snow holds its shape in a trough beside the roaring kiln.",
+   "close": "The smiths have laid a copper dipper in the hollow of a yak's hoof."
+  },
+  {
+   "kind": "altar",
+   "name": "Brick for Lost Fingers",
+   "look": "A red brick juts from the hearth with five little grooves for gifts.",
+   "close": "One groove runs short and bears the mark of the first master."
+  },
+  {
+   "kind": "machine",
+   "name": "Chain of Moulds",
+   "look": "Clay moulds hang from an endless chain that runs through a slot beside a foot treadle.",
+   "close": "The treadle bears a clean half circle where a smith swings his heel out of the heat."
+  },
+  {
+   "kind": "statue",
+   "name": "Collector at Rest",
+   "look": "A bronze man sleeps upright with a topaz set in his outstretched palm.",
+   "close": "The founders have cast a little bench behind him just too low to sit on."
+  },
+  {
+   "kind": "vantage",
+   "name": "Crack in the Fire Wall",
+   "look": "A crack opens in the brickwork each time the bellows draw breath.",
+   "close": "A pair of clay eye cups keeps the heat off anyone watching the other forges."
+  },
+  {
+   "kind": "nest",
+   "name": "Ember Toad's Bed",
+   "look": "A toad with a red throat sinks belly deep in a bed of hot filings.",
+   "close": "The filings lie in little waves from the force of its snore."
+  },
+  {
+   "kind": "game",
+   "name": "Split the Spark",
+   "look": "A mallet and a flint lie between betting cups marked odd and even.",
+   "close": "Pinpricks of light through the cup bottoms make it hard to count the sparks that fall in."
+  },
+  {
+   "kind": "vault",
+   "name": "Last Wage Door",
+   "look": "An iron door swells red round a slot the length of a sword tang.",
+   "close": "A line of punch marks shows how much shorter the tang gets with every firing.",
+   "key": "Unfinished Sword Tang"
+  },
+  {
+   "kind": "cache",
+   "name": "Charcoal Man's Burden",
+   "look": "A shoulder pole sticks out of the coal slide with a fresh cork in one end.",
+   "close": "The tax man's notch goes halfway through the cork and stops just short of the hollow shaft."
+  },
+  {
+   "kind": "trace",
+   "name": "Cooling Footprints",
+   "look": "Iron boot prints fade from white to cherry red across the ash.",
+   "close": "Each right heel leaves a small round hole where a debt ring drags."
+  },
+  {
+   "kind": "echo",
+   "name": "Silent Hammer Block",
+   "look": "The din of a hundred years stops at the edge of a low oak block.",
+   "close": "Lay your head there and the master draws his arm back for the blow he still cannot strike."
+  },
+  {
+   "kind": "bell",
+   "name": "Cracked Quench Pan",
+   "look": "A huge pan hangs by one handle with a striker wedged in its split rim.",
+   "close": "The smiths have marked the spot to hit with a ring of little suns.",
+   "call": "One hard note hangs on until the hammers fall together."
+  }
+ ],
+ "stairs": [
+  "The steps drop past rows of cooling blades that sing at different pitches.",
+  "A draft pulls hot ash down the stair and a man below calls for more time.",
+  "Under the debt office a bronze stair bends with each blow from the pit."
  ]
 }

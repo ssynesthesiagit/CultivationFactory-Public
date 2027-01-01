@@ -172,5 +172,170 @@
    ],
    "answer": "The guard shakes salt from a blanket and hands it over."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Camel Hump Coffer",
+   "look": "Rain beads on the oiled hide of a coffer shaped to fit between two humps.",
+   "close": "A strip of skin along the base still twitches when a camel calls."
+  },
+  {
+   "kind": "container",
+   "name": "Sawbones Jar",
+   "look": "A man's grin stretches round a white jar with a saw blade for a lid.",
+   "close": "The grin loses a painted tooth for every year the cutters work here."
+  },
+  {
+   "kind": "container",
+   "name": "Taxman's Sunshade",
+   "look": "A folded sunshade stands point down with a brass cap screwed over the silk.",
+   "close": "A bright line round the middle shows where the taxman wears it under his coat."
+  },
+  {
+   "kind": "remains",
+   "name": "First Mason",
+   "look": "Rain lays bare the face of a man built into the foot of the wall.",
+   "close": "The plumb line between his teeth still hangs true though the fort leans out over him."
+  },
+  {
+   "kind": "remains",
+   "name": "Thirsty Scout",
+   "look": "A rider lies dead with his mouth open to the first drops of rain.",
+   "close": "The map on his breast shows a well at every place his knife cuts through the hide."
+  },
+  {
+   "kind": "records",
+   "name": "Rain Ledger",
+   "look": "Wet tracks down a slate cross neat sums in white chalk.",
+   "close": "The sums count lost courses of stone against the captain's pay.",
+   "reads": "To the officer who asks how much of his fort runs down the ditch, I submit this account."
+  },
+  {
+   "kind": "records",
+   "name": "Roadside Oath",
+   "look": "The halves of a split post carry a vow cut deep on the inward faces.",
+   "close": "A different caravan mark stands beside each word from the desert to the sea.",
+   "reads": "We swear by the road under our wheels that no collector shall learn this from our lips."
+  },
+  {
+   "kind": "plant",
+   "name": "Pink Salt Roses",
+   "look": "Sharp pink petals unfurl where the wind dries a trickle of brine.",
+   "close": "A bride's comb lies beside a flower cut flat at the stem."
+  },
+  {
+   "kind": "plant",
+   "name": "Rain Toadstools",
+   "look": "Brown lumps in a strip of camel dung leap up into little parasols under the drops.",
+   "close": "Sand from the last great storm still sits in the folds of the largest cap."
+  },
+  {
+   "kind": "person",
+   "name": "Builder of Wells",
+   "look": "A lean man lowers a brass bucket into a hole in the wall.",
+   "close": "For the first time in years he has no use for the spade at his hip.",
+   "says": "I dig for water all my life and the fort finds it standing up.",
+   "wants": "a sound bit of rope"
+  },
+  {
+   "kind": "person",
+   "name": "Exempt Grandmother",
+   "look": "A toothless woman sits astride a salt slab under a coat of travel passes.",
+   "close": "One pass grants free passage to the mule she has drawn round her own face.",
+   "says": "Be a good lad and tell them you hear me bray.",
+   "wants": "a handful of fodder"
+  },
+  {
+   "kind": "perilous",
+   "name": "Desert King's Opal",
+   "look": "A milky stone shines in the brow of an arch that sheds a block with each gust.",
+   "close": "The gold rim shows a line of tiny men bent under the weight of the arch."
+  },
+  {
+   "kind": "perilous",
+   "name": "Silk Weather Vane",
+   "look": "Beyond a stretch of roof thin enough to see through, fine silk snaps from a pole.",
+   "close": "The owner's mark still reads Damaged by Drought."
+  },
+  {
+   "kind": "spring",
+   "name": "First Rain Cups",
+   "look": "Little clay cups stand in the hollows of a slab of red sandstone.",
+   "close": "Clever lids on cork floats keep the first wash of sand out of the cups."
+  },
+  {
+   "kind": "altar",
+   "name": "Dry God's Sandal",
+   "look": "An immense straw sandal lies sole up with gifts tucked between its plaits.",
+   "close": "Only the heel stays dry under a roof of overlapping toll slips."
+  },
+  {
+   "kind": "machine",
+   "name": "Cart Jack",
+   "look": "A long beam balanced on a wheel hub lifts a whole row of salt teeth.",
+   "close": "Each fresh tax adds a tooth to the row and another hand to the beam."
+  },
+  {
+   "kind": "statue",
+   "name": "Pearl Nosed Camel",
+   "look": "A kneeling camel of white salt wears a black pearl through its nose.",
+   "close": "Rain eats the load off its back faster than the driver can fade."
+  },
+  {
+   "kind": "vantage",
+   "name": "Clear Toll Slice",
+   "look": "A sheet of salt thin as a nail turns the world beyond it pink.",
+   "close": "One spot rubbed with oil shows even the flies on the other side."
+  },
+  {
+   "kind": "nest",
+   "name": "Ditch Jackal",
+   "look": "A jackal with white paws backs into a pipe that smells of dried meat.",
+   "close": "Its tail sweeps a dry patch on the pipe floor round a litter of blind pups."
+  },
+  {
+   "kind": "game",
+   "name": "Gutter Cart Race",
+   "look": "Little clay carts wait at the heads of rain grooves with a coin beside each wheel.",
+   "close": "A streak of tallow leads the toll man's cart straight downhill."
+  },
+  {
+   "kind": "vault",
+   "name": "Drought Reserve",
+   "look": "A round door of fired brick has a deep recess like the print of a cloven hoof.",
+   "close": "In the hoof print a kiln mark promises that this part of the fort will stand up to rain.",
+   "key": "Bronze Hoof Half"
+  },
+  {
+   "kind": "cache",
+   "name": "Spare Axle End",
+   "look": "A wagon axle projects from the wall with a fresh twist of rag in its bore.",
+   "close": "A driver has daubed the rag with bitter herbs to keep the mules away."
+  },
+  {
+   "kind": "trace",
+   "name": "Moving Wall",
+   "look": "A trail of square dry spots crosses the wet ground beyond a gap in the fort.",
+   "close": "At each stop the carriers set the same chipped corner towards the road."
+  },
+  {
+   "kind": "echo",
+   "name": "Desert Dewdrop",
+   "look": "Over a ridge of sand on the sill one drop of rain hangs still.",
+   "close": "In the drop an old hermit walks the dunes and each step takes him past another spring."
+  },
+  {
+   "kind": "bell",
+   "name": "Storm Gong",
+   "look": "A sheet of hammered tin strains against its stays under a growing weight of rain.",
+   "close": "A guard has scraped the drill for a breach into the metal where the striker rests.",
+   "call": "A thunderclap rolls along the wall and men call for shovels."
+  }
+ ],
+ "stairs": [
+  "A pink stream hurries down the steps with the sound of grit in a sieve.",
+  "The stair descends through older toll marks to the slow bite of a saw.",
+  "A rope leads down into a white pit where the rain drums on a cart roof."
+ ]
 }

@@ -171,5 +171,170 @@
    ],
    "answer": "The mender strings the hammock above the steam."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Peacock Starch Tin",
+   "look": "A tin peacock fans its tail across the lid of a blue drum.",
+   "close": "Each eye in the tail shows a different mix of starch and rain on a scrap of silk."
+  },
+  {
+   "kind": "container",
+   "name": "Marching Hamper",
+   "look": "A tall wicker hamper stands on a pair of boots with the toes turned out.",
+   "close": "Fresh soot on the soles makes a fine bold trail for the sergeant to follow."
+  },
+  {
+   "kind": "container",
+   "name": "Button Widow's Cabinet",
+   "look": "Tiny drawers fill the front of a cabinet shaped like a palace gate.",
+   "close": "The drawer marked for the king has a pull made from a common soldier's cuff."
+  },
+  {
+   "kind": "remains",
+   "name": "Bleach Pool Diver",
+   "look": "A dead man in a rope belt lies white to the waist and blue above it.",
+   "close": "A small bronze hook for lifting lost braid replaces his missing forefinger."
+  },
+  {
+   "kind": "remains",
+   "name": "Runner in State",
+   "look": "A slight body lies in a litter borne by four wash bats.",
+   "close": "The crew have laid a strip of every rank across the runner's chest."
+  },
+  {
+   "kind": "records",
+   "name": "Orders in Starch",
+   "look": "White letters come and go on a brown sheet with each breath of steam.",
+   "close": "At the foot of the sheet the royal mark runs into a washer's price per load.",
+   "reads": "By order of the red sash, let all hands learn this before the next rinse."
+  },
+  {
+   "kind": "records",
+   "name": "Mender's Complaint",
+   "look": "A long complaint in chain stitch winds down the leg of a pair of court trousers.",
+   "close": "The last few words run sideways to avoid a darn in the knee.",
+   "reads": "Your servant begs leave to say what she sees from underneath the bench."
+  },
+  {
+   "kind": "plant",
+   "name": "Soap Nut Vine",
+   "look": "A vine heavy with brown nuts climbs a rope and sheds bubbles into the rain.",
+   "close": "A washer has tied the best bunch high above the reach of the cook's goat."
+  },
+  {
+   "kind": "plant",
+   "name": "Blue Leech Moss",
+   "look": "Soft blue pads cling to a wet wall and turn white where the steam hits them.",
+   "close": "The cut edges fit the broad stripes on a pair of drying sleeves."
+  },
+  {
+   "kind": "person",
+   "name": "Morning Captain",
+   "look": "In a dripping red sash a round man drills a line of shirts with a starch brush.",
+   "close": "The pockets of his coat bulge with the tips of wooden pegs.",
+   "says": "I have until this dries to give my sister a day off.",
+   "wants": "a cup of blue dye"
+  },
+  {
+   "kind": "person",
+   "name": "Royal Spotter",
+   "look": "A bent woman holds a yellow cuff to her nose and sniffs twice.",
+   "close": "A green stain under her nose matches the mint she sniffs between coats.",
+   "says": "That's plum sauce, dear, and he swears he's been at the front.",
+   "wants": "a scrap from a feast"
+  },
+  {
+   "kind": "perilous",
+   "name": "Gold Thread Reel",
+   "look": "A reel of gold spins on a spindle between two vats spitting hot lye.",
+   "close": "One thin strand runs to a half sewn sun on the paymaster's coat."
+  },
+  {
+   "kind": "perilous",
+   "name": "King's Rain Hood",
+   "look": "Pearls wink on a hood skimming down a flooded gutter towards the teeth of a drain mill.",
+   "close": "The name sewn inside the brim belongs to a foot soldier."
+  },
+  {
+   "kind": "spring",
+   "name": "Mint Rinse",
+   "look": "Clear drops fall from a twist of mint into a cup on a long pole.",
+   "close": "The cup has a little cloth skirt to catch the drips before they spot a coat."
+  },
+  {
+   "kind": "altar",
+   "name": "Stone of First Colours",
+   "look": "A flat stone bears a rainbow of handprints round a hollow full of rain.",
+   "close": "The smallest hand has a gold nail painted on each finger."
+  },
+  {
+   "kind": "machine",
+   "name": "Drying Kite",
+   "look": "A great cloth kite tugs at a treadle as the wind fills its sleeves.",
+   "close": "A map sewn into its tail shows which lines to pull in a squall."
+  },
+  {
+   "kind": "statue",
+   "name": "Ironing Elephant",
+   "look": "A brass elephant with a moonstone tusk presses a heap of shirts under one foot.",
+   "close": "A mouse in a general's cap peeps from the folds under the heel."
+  },
+  {
+   "kind": "vantage",
+   "name": "Veil of Gauze",
+   "look": "A curtain of wet gauze turns clear in long stripes when the wind pulls it tight.",
+   "close": "Someone has tied a dry corner to the wall for wiping mist from the eyes."
+  },
+  {
+   "kind": "nest",
+   "name": "Pin Thief",
+   "look": "A green parrot crouches in a turban with a brass pin poised in its beak.",
+   "close": "The loose end of the turban bears a careful line of holes the width of a sash."
+  },
+  {
+   "kind": "game",
+   "name": "Bubble Court",
+   "look": "Coloured rings float on suds between little islands of coins.",
+   "close": "The ring called General trails a fine hair back to the dealer's stool."
+  },
+  {
+   "kind": "vault",
+   "name": "Theatre of Rank",
+   "look": "A lacquer chest shows a troupe of monkeys bowing to a gap shaped like a fan.",
+   "close": "Only the hindmost monkey turns his back and offers you a little red tongue.",
+   "key": "Master's Folding Fan"
+  },
+  {
+   "kind": "cache",
+   "name": "Darned Corner",
+   "look": "A square patch stands proud of a sheet too new to need a mend.",
+   "close": "A smuggler's running stitch comes loose with a tug on either end."
+  },
+  {
+   "kind": "trace",
+   "name": "March of Red Drops",
+   "look": "Red drops fall at even gaps along the boards and turn sharply at a post.",
+   "close": "The splashes on the wood are high enough to come from a sash worn round a hat."
+  },
+  {
+   "kind": "echo",
+   "name": "Bottomless Wash Tub",
+   "look": "In a still tub your face looks up through layer on layer of bright cloth.",
+   "close": "An old woman's hands reach out through yours and wring a year's rain from a single thread."
+  },
+  {
+   "kind": "bell",
+   "name": "Order Bat",
+   "look": "A wash bat on a long spring faces a slab of hollow stone.",
+   "close": "A little block under the spring gives the stroke the captain's double tap.",
+   "call": "Two sharp smacks and a dozen voices cry out for orders."
+  }
+ ],
+ "stairs": [
+  "Indigo water streams down the stairs and someone below keeps calling for more white.",
+  "A hot wind lifts the curtain at the stairhead to the slap of cloth on stone.",
+  "The steps descend between rows of caps that drip in time with a march below."
+ ]
 }

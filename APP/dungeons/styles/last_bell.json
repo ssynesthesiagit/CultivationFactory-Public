@@ -172,5 +172,170 @@
    ],
    "answer": "The monitor unrolls the map all the way to the floor."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Confiscation Drum",
+   "look": "A drum with a hinged skin sits on the tutor’s desk under a sign forbidding noise.",
+   "close": "The rim bears a row of tiny portraits of the tutor blowing his nose."
+  },
+  {
+   "kind": "container",
+   "name": "Coming of Age Chest",
+   "look": "A red chest on the prize shelf has sprouted a long white beard of chalk.",
+   "close": "The same pupil’s name appears on the lid in child’s scrawl and a scholar’s fine hand."
+  },
+  {
+   "kind": "container",
+   "name": "Tutor's Spare Head",
+   "look": "A wooden head with a lid across its crown mouths sums at the wall.",
+   "close": "Someone has wedged a counting bean between the teeth at the first wrong answer."
+  },
+  {
+   "kind": "remains",
+   "name": "Late Arrival",
+   "look": "A skeleton leans in at the door with one hand raised for leave to enter.",
+   "close": "The note in his hand asks the tutor to excuse him for the length of a funeral."
+  },
+  {
+   "kind": "remains",
+   "name": "Class Champion",
+   "look": "A dead old woman sits bolt upright with both fists planted in holes in her desk.",
+   "close": "The dents of smaller fists run all the way back to the edge of the seat."
+  },
+  {
+   "kind": "records",
+   "name": "List of Absences",
+   "look": "A paper roll uncoils across the floor from a nail marked Today.",
+   "close": "The ink changes from black to brown and back each time a new monitor takes over.",
+   "reads": "I answer for the absent until the day they come back for their books."
+  },
+  {
+   "kind": "records",
+   "name": "Master Copy",
+   "look": "A single sheet of perfect brushwork hangs behind a curtain of rulers.",
+   "close": "A greasy little nose print points out the one stroke the copies all lack.",
+   "reads": "Let no pupil leave this hall without learning the following by heart."
+  },
+  {
+   "kind": "plant",
+   "name": "Chalk Puffballs",
+   "look": "White balls push through the floor in the exact shape of a sum.",
+   "close": "Each burst cap leaves a neat little zero on the slate."
+  },
+  {
+   "kind": "plant",
+   "name": "Ink Stick Bamboo",
+   "look": "Black bamboo sprouts from the water trough where the class washes brushes.",
+   "close": "The youngest shoots bleed red where the tutor dips his brush."
+  },
+  {
+   "kind": "person",
+   "name": "Junior Uncle",
+   "look": "An old man on a low stool tries to tuck his knees under his chin.",
+   "close": "The seat has a hole cut for the end of his staff.",
+   "says": "My grandson starts here tomorrow and I want him to think I teach.",
+   "wants": "a tutor’s cap"
+  },
+  {
+   "kind": "person",
+   "name": "Yawn Monitor",
+   "look": "A girl with a tally board watches the mouths of the wooden tutors.",
+   "close": "Her own jaw rests on a forked stick padded with a sock.",
+   "says": "That big one yawns every time he says diligence.",
+   "wants": "something sour to chew"
+  },
+  {
+   "kind": "perilous",
+   "name": "Prize Brush",
+   "look": "A brush with a gold shaft rolls between the stamping feet of the practice line.",
+   "close": "The bristles leave a trail of red ticks on the soles of the dummies."
+  },
+  {
+   "kind": "perilous",
+   "name": "Truant's Satchel",
+   "look": "A fine leather satchel dangles beyond the broken spikes on top of the school wall.",
+   "close": "A little ladder of knotted cuffs falls just short of the strap."
+  },
+  {
+   "kind": "spring",
+   "name": "Throat Soother",
+   "look": "Honey water drips from a great pear of brass into a choir cup.",
+   "close": "A long lip on the cup lets the back row drink without breaking song."
+  },
+  {
+   "kind": "altar",
+   "name": "Desk for the Absent",
+   "look": "A bowl of warm ash stands on a desk set for a pupil facing home.",
+   "close": "Every stick of incense leans toward the gate."
+  },
+  {
+   "kind": "machine",
+   "name": "Lesson Roller",
+   "look": "An iron handle sticks out of a long roll of sums behind the blackboard.",
+   "close": "Fingernails have dug a deep groove under the catch marked Tomorrow."
+  },
+  {
+   "kind": "statue",
+   "name": "Model Pupil",
+   "look": "A wax boy sits with a sapphire tear halfway down his cheek.",
+   "close": "He wears the real hair of the first boy to finish the lesson."
+  },
+  {
+   "kind": "vantage",
+   "name": "Map of the Provinces",
+   "look": "Little windows cut through a hanging map show strips of green light between the desks beyond.",
+   "close": "The capital gives the best view of the tutor’s answer book."
+  },
+  {
+   "kind": "nest",
+   "name": "Bookworm Palace",
+   "look": "A pale grub as thick as a wrist peers from a stack of primers.",
+   "close": "The tunnel runs straight through the word obedience on every page."
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Blot",
+   "look": "A blot of wet ink folds itself between two slates beside a row of copper stakes.",
+   "close": "A pair of long ears turns the tutor’s last guess into a donkey."
+  },
+  {
+   "kind": "vault",
+   "name": "Cabinet of Final Marks",
+   "look": "An iron cabinet stands on a dais with a square recess under the word Pass.",
+   "close": "A single red stroke from inside the cabinet runs out through the seam.",
+   "key": "Inspector’s Square Seal"
+  },
+  {
+   "kind": "cache",
+   "name": "Hollow Bench Leg",
+   "look": "A paper twist sticks out of a bench leg just where a bored heel swings.",
+   "close": "A chalk arrow on the floor points it out to the next child in disgrace."
+  },
+  {
+   "kind": "trace",
+   "name": "Walking Punctuation",
+   "look": "Little black stops march out of an essay and across the pale boards.",
+   "close": "Each dot has the print of a bare big toe in its middle."
+  },
+  {
+   "kind": "echo",
+   "name": "Last Recital Step",
+   "look": "A slow breath stirs the chalk on a step worn thin by generations of knees.",
+   "close": "The first pupil still counts the beats between the question and the blow."
+  },
+  {
+   "kind": "bell",
+   "name": "Brass Hand",
+   "look": "A jointed hand poised over a gong wears a bright red school cuff.",
+   "close": "A dozen little strings lead from its wrist to desks all over the class.",
+   "call": "One sharp clang and every bench scrapes back at once."
+  }
+ ],
+ "stairs": [
+  "Green lamps light the stairs from below and a class chants the first line again.",
+  "Past a rail polished by sliding pupils, chalk squeaks on a slate somewhere underfoot.",
+  "The next flight drops behind the tutor’s chair to the slow thump of a wooden foot."
+ ]
 }

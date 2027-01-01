@@ -3,7 +3,14 @@ import json
 from types import SimpleNamespace
 
 from combat.land import build
-from dungeons import STYLES, events, generate, parties, plots, run
+from dungeons import STYLES, bag, events, generate, parties, plots, run, things
+
+
+def _expedition(floor, party, **more):
+    return dict(id="r", floor=floor, style=floor["style"], seed=floor["seed"], level=floor["level"], size=7, difficulty="standard", party=party, status="exploring",
+                match=None, depth=1, count=0, been=[], stir=0, hunts=0, here=floor["entrance"], seen=[floor["entrance"]], roll=None, message="", cover={},
+                bag=json.loads(json.dumps(bag.EMPTY)),
+                **{k: [] for k in ("searched", "rested", "found", "opened", "solved", "passed", "refused", "glimpsed", "known", "offer")}) | more
 
 
 def test_replay_and_reach_the_keeper_without_any_secret():
@@ -40,6 +47,11 @@ def test_replay_and_reach_the_keeper_without_any_secret():
             if choices := plots.actions(plot, saved):
                 plots.advance(plot, saved, choices[0]["id"])
             assert plots.goal(plot, saved) == "won"
+            # A vault without its key, or a wish nobody can grant, would be a promise the floor breaks.
+            dealt = [t for r in things.furnish(plan)["rooms"].values() for t in r["things"]]
+            held = [find for t in dealt for find in t["holds"] + t["under"]]
+            assert {t["key"] for t in dealt if t["kind"] == "vault"} <= {f["key"] for f in held if "key" in f}
+            assert {t["wants"] for t in dealt if t["kind"] == "person"} <= {f["curio"] for f in held if f.get("wanted")}
 
 
 def test_fight_uses_the_room_the_party_walked_into():
@@ -125,12 +137,11 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
 
 
 def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
-    floor = generate("kiln", "fire", 3, 7)
+    floor = things.furnish(generate("kiln", "fire", 3, 7))
     held = next(r for r in floor["rooms"].values() if r["kind"] == "battle")
     before, other = [key for key in held["exits"].values() if key != floor["end"]]
     hero = dict(id="scout-01", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}), data={"project": "scout-01"})
-    saved = dict(id="r", floor=floor, style="kiln", seed="fire", level=3, size=7, difficulty="standard", party=[hero], status="exploring", match=None,
-                 seen=[floor["entrance"], before, other], here=before, cover={}, searched=[], opened=[], rested=[], solved=[other], loot=[], roll=None, message="")
+    saved = _expedition(floor, [hero], seen=[floor["entrance"], before, other], here=before, solved=[other])
     result = SimpleNamespace(winning_team_id=None, reason="Maximum round limit reached.")
     engine = SimpleNamespace(state=SimpleNamespace(actors={}, terminal_result=result))
     state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path, _load_session=lambda match: SimpleNamespace(engine=engine)))
@@ -141,39 +152,76 @@ def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "_fight", lambda state, expedition, room: expedition.update(status="fighting", match="m"))
     run._save(state, saved)
     move = next("go:" + d for d, k in floor["rooms"][before]["exits"].items() if k == held["id"])
-    assert run.act(state, "r", move)["match"] == "m"
+    assert run.act(state, "r", move)["facing"] == "seen"
+    assert run.act(state, "r", "attack")["match"] == "m"
     page = run.view(state, "r")
     assert (page["here"], page["status"], page["match"]) == (before, "exploring", None)
-    assert move in {a["id"] for a in page["actions"]}
+    assert move in {a["id"] for door in page["doors"] for a in door["actions"]}
+
+
+def test_finds_reach_the_heros_sheet_and_go_down_with_the_party(tmp_path, monkeypatch):
+    table = SimpleNamespace(buttons=SimpleNamespace(get=lambda pid: {}), token_urls=lambda ids: {})
+    state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path), agent_seats=SimpleNamespace(table=table))
+    monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
+    floor = things.furnish(generate("kiln", "fire", 3, 7))
+    who = "0" * 8 + "-0000-4000-8000-" + "0" * 12
+    owned = lambda: len(bag._store(state).items(who))
+    saved = _expedition(floor, [dict(_scout(who), portrait="")], stir=7)
+    saved["bag"]["keys"].append("a key of this floor")
+    saved["party"][0]["data"]["hurt"] = 4
+    run._landing(state, saved, saved["floor"])
+    run._save(state, saved)
+    assert run.act(state, "r", "pick:0")["bag"]["treasures"]
+    below = run.act(state, "r", "deeper")
+    assert (below["depth"], below["level"], below["stir"]["now"], below["bag"]["keys"]) == (2, 4, 0, [])
+    assert below["party"][0]["hp"] == 6 and below["bag"]["treasures"] and not owned()
+    assert run.act(state, "r", "leave")["status"] == "left" and owned() == 1
+
+    saved = json.loads(run._file(state, "r").read_text()) | dict(status="exploring")
+    run._fallen(state, saved)
+    assert not owned() and saved["bag"]["coin"] == 0 and saved["status"] == "lost"
+
+
+def test_an_elixir_gives_back_what_the_catalog_says():
+    """The rule reads the catalog's own sentence, and a new wording there once left the elixir empty."""
+    hero = dict(_scout(1), data=dict(spent={"Qi": 9}))
+    hero["body"]["pb"] = 3
+    elixir = bag.treasures.made(dict(kind="consumable", item_name="Meridian-Cleansing Elixir"), 1)
+    elixir["text"] = bag.treasures.text(elixir)
+    assert bag.usable(elixir, hero)
+    bag.treasures.swallow(hero, elixir, 0)
+    assert hero["data"]["spent"] == {"Qi": 3}
 
 
 def test_party_costs_volunteers_and_answers(monkeypatch):
-    party = [dict(name=name, body=dict(hp=20, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10),
+    party = [dict(id=name, name=name, body=dict(hp=20, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10),
                                        pools={"Stamina": 3}), data={}) for name in ("Rain", "Snow")]
     monkeypatch.setattr(run.mortal.chance, "randint", lambda *_: 1)
     cases = [("21", "try:Sleight of Hand", [1, 1]), ("14", "trial:1", [0, 1]),
              ("49", "pay", [0, 0]), ("29", "offer", [0, 0]), ("0", "open", [0, 0]), ("6", "answer", [0, 0])]
     for seed, move, damage in cases:
-        floor = generate("kiln", seed, 3, 7)
+        floor = things.furnish(generate("kiln", seed, 3, 7))
         room = next(r for r in floor["rooms"].values() if r["challenge"])
         event = room["challenge"]
         for hero in party:
             hero["data"] = {}
-        saved = dict(here=room["id"], party=party, status="exploring", level=3, seen=[room["id"]], opened=[], searched=[],
-                     solved=[], rested=[], loot=["a copper tally"], message="")
+        saved = _expedition(floor, party, here=room["id"], seen=[room["id"]])
+        saved["bag"]["curios"].append(dict(curio="a copper tally", worth=5))
+        can = lambda: {a["id"].removeprefix("obstacle:") for a in run._actions(saved, floor, room)}
         if move == "open":
-            assert "open" not in {a["id"] for a in run._actions(saved, room, floor["plot"])}
+            assert "open" not in can()
             saved["seen"].append(event["key_room"])
         if move == "answer":
             move += ":" + str(event["options"].index(event["correct"]))
-        assert move in {a["id"] for a in run._actions(saved, room, floor["plot"])}
+        assert move in can()
         run._challenge(None, saved, floor, room, move)
-        assert [one["data"].get("hurt", 0) for one in party] == damage
-        assert ("rest" in {a["id"] for a in run._actions(saved, room, floor["plot"])}) == (not any(damage))
-        assert ("a copper tally" in saved["loot"]) == (move != "offer")
+        assert [one["data"].get("hurt", 0) > 0 for one in party] == [bool(one) for one in damage]
+        assert ("rest" in can()) == (not any(damage))
+        has = [c["curio"] for c in saved["bag"]["curios"]]
+        assert ("a copper tally" in has) == (move != "offer")
         assert run.arts.left(party[0])["Stamina"] == 3 - (move == "pay")
         if room["stash"]:
-            assert (room["stash"] in saved["loot"]) == (not any(damage))
+            assert (room["stash"] in has) == (not any(damage))
 
 
 def test_each_room_uses_the_partys_current_players_and_leaves_foes_to_the_ai(tmp_path, monkeypatch):
@@ -367,11 +415,11 @@ def test_challenge_spends_time_once_and_reports_the_fallen(monkeypatch):
 
 def test_the_champions_purse_waits_for_the_win(monkeypatch):
     monkeypatch.setattr(run.arena, "uses", lambda *_: {})
-    purse = dict(success=True, text="They square off.", hurt=[], rest=False, give="Purse", take=False, fight="rivals")
+    purse = dict(success=True, text="They square off.", hurt=[], rest=False, give="Purse", take=False, fight="rivals", price="", failed=False)
     for winner, claims in ((None, []), (run.arena.TEAMS[0], ["Purse"])):
         floor = parties.floor(generate("kiln", "21", 3, 7))
         room = next(r for r in floor["rooms"].values() if r["challenge"])
-        room["stash"] = ""
+        room.update(stash="", watch=[{}])
         party = parties.enter(floor, [1], _scout)
         party["here"] = room["id"]
         monkeypatch.setattr(parties.events, "attempt", lambda *_: dict(purse, solo=party["party"][0]))

@@ -15,13 +15,20 @@ from . import foes, layout, plots
 HERE = Path(__file__).parent
 INSTRUCTIONS, SITUATION = (HERE / "invent.md").read_text().split("## Situation")
 CHALLENGE = dict(text="text", skills=["skill", 2], answer="text")
+THING = dict(name="text", look="text", close="text")
+THINGS = dict(container=[THING, 3], remains=[THING, 2], records=[dict(THING, reads="text"), 2], plant=[THING, 2],
+              person=[dict(THING, says="text", wants="text"), 2], perilous=[THING, 2], spring=[THING, 1], altar=[THING, 1],
+              machine=[THING, 1], statue=[THING, 1], vantage=[THING, 1], nest=[THING, 1], game=[THING, 1],
+              vault=[dict(THING, key="text"), 1], cache=[THING, 1], trace=[THING, 1], echo=[THING, 1],
+              bell=[dict(THING, call="text"), 1])
 FORM = dict(name="text", about="text", color="color", look="text", land="land", habitat="habitat",
             shape="shape", places=["place", 5], layouts=["layout", 4], hazards=["hazard", 2],
             denizens=["denizen", 5], aspects=["way", 3], templates=["template", 4], plots=["plot", 6],
             rooms=["text", 10], details=["text", 14], finds=["text", 12],
             lords=[dict(name="text", sign="text", aim="text"), 4],
             challenges=dict(trap=CHALLENGE, barrier=CHALLENGE, lock=dict(CHALLENGE, clue="text"),
-                            puzzle=dict(CHALLENGE, options=["text", 3]), trial=CHALLENGE, bargain=CHALLENGE))
+                            puzzle=dict(CHALLENGE, options=["text", 3]), trial=CHALLENGE, bargain=CHALLENGE),
+            things=THINGS, stairs=["text", 3])
 
 
 def _grammar(form, keys):
@@ -69,7 +76,7 @@ def _ask(row, instructions, question, form, keys):
     talk = [f"{question}\nAllowed keys\n{lists}\nReturn this form\n{json.dumps(form)}"]
     shape = _grammar(form, keys)
     for attempt in range(2):
-        answer = models.ask(row, instructions, talk, shape=shape, limit=3600, heat=.9)
+        answer = models.ask(row, instructions, talk, shape=shape, limit=7500, heat=.9)
         try:
             result = json.loads(answer[answer.index("{"):answer.rindex("}") + 1])
             _check(form, result, keys)
@@ -78,6 +85,11 @@ def _ask(row, instructions, question, form, keys):
             if attempt:
                 raise
             talk.extend([answer, f"{problem}. Send the complete corrected JSON object."])
+
+
+def _grouped(style):
+    return dict(style, things={kind: [{k: t[k] for k in form} for t in style["things"] if t["kind"] == kind]
+                               for kind, (form, _) in THINGS.items()})
 
 
 def invent(row, wish, *, land=None, facts=None, seed):
@@ -92,7 +104,7 @@ def invent(row, wish, *, land=None, facts=None, seed):
                 plot=plots.PLOTS, skill=mortal.SKILLS)
     rng = Random(seed)
     examples = rng.sample(sorted(p.stem for p in (HERE / "styles").glob("*.json")), 2)
-    samples = [json.loads((HERE / "styles" / f"{k}.json").read_text()) for k in examples]
+    samples = [_grouped(json.loads((HERE / "styles" / f"{k}.json").read_text())) for k in examples]
     others = ", ".join(t["name"] for k, t in STYLES.items() if k not in examples)
     if not wish and not facts:
         wish = f"Invent the work done at {rng.choice(list(keys['place']))} and the trouble caused by {rng.choice(list(keys['denizen']))}."
@@ -113,7 +125,8 @@ def invent(row, wish, *, land=None, facts=None, seed):
     plot = hands[text.pop("combination")]
     names = [n for group in style["denizens"] for n in foes.DENIZENS[group]["names"]]
     plot.update(text, names_pool=names, token=rng.choice(style["finds"]), lord=first["name"])
-    return dict(style, place=style["places"][0], lord=first["name"], aim=first["aim"], situation=plot)
+    return dict(style, place=style["places"][0], lord=first["name"], aim=first["aim"], situation=plot,
+                things=[dict(thing, kind=kind) for kind, group in style["things"].items() for thing in group])
 
 
 def _folder(data_dir):

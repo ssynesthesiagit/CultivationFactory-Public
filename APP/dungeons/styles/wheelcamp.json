@@ -172,5 +172,170 @@
    ],
    "answer": "The seller unrolls a thick rug between the bales."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Fiddler's Long Case",
+   "look": "A painted case slides back and forth on a bench in time with the tune outside.",
+   "close": "Wide bands of rosin on the bench slow it just short of either end."
+  },
+  {
+   "kind": "container",
+   "name": "Butter Churn",
+   "look": "A wooden churn bucks on a short tether fixed to the axle.",
+   "close": "The dairy maid counts her miles in pats of butter on a strip of bark."
+  },
+  {
+   "kind": "container",
+   "name": "Prize Judge's Hamper",
+   "look": "A high wicker hamper wears a fine silk sash wide enough for an ox.",
+   "close": "A jealous hand has picked the gold thread out of the word finest."
+  },
+  {
+   "kind": "remains",
+   "name": "Bridge Walker",
+   "look": "A dead acrobat hangs from the end of a bridge by the hooks of his show boots.",
+   "close": "The soles still clap together for their own applause each time the wagons part."
+  },
+  {
+   "kind": "remains",
+   "name": "Wheelwright Under Oak",
+   "look": "A broken spoke pins a grey man to the deck beside his bench.",
+   "close": "His fingers have drawn a small chalk cross on the spoke that got him."
+  },
+  {
+   "kind": "records",
+   "name": "Song of the Teams",
+   "look": "A strip of music flaps from a fiddle bow with a horse painted over each verse.",
+   "close": "A long rest in the middle gives the lead mare time to jump a ditch.",
+   "reads": "Play it slow for the oxen and leave the last verse to the man with the reins."
+  },
+  {
+   "kind": "records",
+   "name": "Fairground Roll",
+   "look": "A long list of wagons unwinds from a spindle and streams out over the grass.",
+   "close": "Someone keeps moving the kitchen to the head of the list in greasy thumb strokes.",
+   "reads": "Before we strike the tents each driver shall name the wagon he means to follow."
+  },
+  {
+   "kind": "plant",
+   "name": "Axle Mushrooms",
+   "look": "Flat brown caps spin on a damp axle under the floorboards.",
+   "close": "The cook has nailed up a small knife that shaves off a slice at every turn."
+  },
+  {
+   "kind": "plant",
+   "name": "Running Wheat",
+   "look": "A strip of green wheat grows along the seam of a split grain sack.",
+   "close": "All the ears bend forward into the teeth of the wind to see who wins."
+  },
+  {
+   "kind": "person",
+   "name": "Prize Ram's Barber",
+   "look": "A man with shears in his belt tries to comb a running ram through the rails.",
+   "close": "He has clipped a bold scene of the hunt into the wool on one side.",
+   "says": "If he turns round before the judges see him the tiger's got no head.",
+   "wants": "a fistful of black wool"
+  },
+  {
+   "kind": "person",
+   "name": "Tea Seller on Skates",
+   "look": "An old woman on little wooden wheels glides past with a tray of full cups.",
+   "close": "A tap of her toe drops a brake made from the heel of a boot.",
+   "says": "Drink up before the bend or your neighbour gets the rest.",
+   "wants": "a clean cloth for spills"
+  },
+  {
+   "kind": "perilous",
+   "name": "Marshal's Silver Whip",
+   "look": "A silver whip trails from the yoke between the flying heels of the lead team.",
+   "close": "The handle wears a leather loop just big enough for a child's wrist."
+  },
+  {
+   "kind": "perilous",
+   "name": "Banner of First Prize",
+   "look": "A gold banner snaps from a pole at the far end of a bridge coming loose plank by plank.",
+   "close": "A woolly tuft caught in the fringe still bears the bright red dye of the winning flock."
+  },
+  {
+   "kind": "spring",
+   "name": "Tea on a Swing",
+   "look": "A great brass kettle sways in a cradle that keeps its spout level through every jolt.",
+   "close": "A little cup on a string swings up to meet the stream at the bottom of each dip."
+  },
+  {
+   "kind": "altar",
+   "name": "Lord of Good Roads",
+   "look": "A strip of green turf rides on a board with a furrow down the middle for gifts.",
+   "close": "The drovers keep one hoof print from home alive with a daily splash of milk."
+  },
+  {
+   "kind": "machine",
+   "name": "Bridge Reel",
+   "look": "A great reel winds up the edge of a woven bridge at the touch of a stirrup.",
+   "close": "A frayed line across the weave marks the day a driver rolled up a whole sheep."
+  },
+  {
+   "kind": "statue",
+   "name": "Ox of Plenty",
+   "look": "An ox of plaited straw carries a yellow gem on the tip of one horn.",
+   "close": "A real ox has taken a generous bite from the best side of its rival."
+  },
+  {
+   "kind": "vantage",
+   "name": "Fiddler's High Chair",
+   "look": "A chair on a tall pole sways above the striped roofs of the fair.",
+   "close": "The seat turns all the way round so the fiddler can watch the dancers on every deck."
+  },
+  {
+   "kind": "nest",
+   "name": "Hen in the Harness",
+   "look": "A speckled hen rides in a coil of spare reins with her wings spread wide.",
+   "close": "She has worked the loose ends into a little fence to keep her chicks on board."
+  },
+  {
+   "kind": "game",
+   "name": "Toss for the Turn",
+   "look": "A rack of painted hoops faces a row of pegs that lean with the wagon.",
+   "close": "A peg worth a whole silver tael folds flat at the first bump."
+  },
+  {
+   "kind": "vault",
+   "name": "Fairground Mint",
+   "look": "A squat iron booth rolls on its own wheels with a coin slot as wide as a plate.",
+   "close": "The rim tells the tale of the first fair in pictures no bigger than fleas.",
+   "key": "Great Fair Penny"
+  },
+  {
+   "kind": "cache",
+   "name": "Drover's Plait",
+   "look": "A long plait of horsehair hangs from the rail where the drovers mount.",
+   "close": "Part the hair and a little saddlebag swings out on a cord just long enough for a rider."
+  },
+  {
+   "kind": "trace",
+   "name": "Flour Hooves",
+   "look": "White hoof marks climb out of a flour bin and cross the boards in wild leaps.",
+   "close": "Each print carries a little star from the nail the racing cook puts in his ponies' shoes."
+  },
+  {
+   "kind": "echo",
+   "name": "Seat of the First Driver",
+   "look": "On a worn plank a pair of handprints holds the shape of reins long gone.",
+   "close": "Fit your hands to his and you feel every hoof strike the grass right through your arms."
+  },
+  {
+   "kind": "bell",
+   "name": "Pie Seller's Triangle",
+   "look": "An iron triangle hangs from the kitchen awning beside a rolling pin black at one end.",
+   "close": "The cook has tied a rag round the pin where hungry hands keep grabbing it.",
+   "call": "A merry ting rises above the thunder of the teams."
+  }
+ ],
+ "stairs": [
+  "A ladder drops between the decks and a wheel throws grass through the rungs with a steady slap.",
+  "The stairs pitch down into the smell of hot oats and a fiddle strikes up under your feet.",
+  "A red bridge slopes down to a lower wagon where the boards jump with the beat of hooves."
+ ]
 }

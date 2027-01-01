@@ -171,5 +171,170 @@
    ],
    "answer": "The seller lays down a folded quilt."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Potter's Strong Jar",
+   "look": "A broad jar stands on a foot so small that each shift of the stair sets it dancing.",
+   "close": "A circle of broken jars in the glaze gives the dance a grim end."
+  },
+  {
+   "kind": "container",
+   "name": "Toll Man's Seat",
+   "look": "A brass box under a shade of reeds doubles as a seat for the toll man.",
+   "close": "Sweat has eaten through the brass wash to the cheap tin below."
+  },
+  {
+   "kind": "container",
+   "name": "Flood Chest",
+   "look": "A plank chest rides up and down a pole with the rise and fall of the water.",
+   "close": "Names cut in the pole mark the years it went right over the top."
+  },
+  {
+   "kind": "remains",
+   "name": "Buried Porter",
+   "look": "A dead porter's head and shoulders stick out between the stones of a sunken stair.",
+   "close": "His carrying pole has sprung straight again across the gap."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Man Across",
+   "look": "A skeleton lies feet first on a litter too wide for the steps.",
+   "close": "Both towns have tied their colours to the handles at his head."
+  },
+  {
+   "kind": "records",
+   "name": "Pact in Sandstone",
+   "look": "A treaty runs across the faces of steps that slide in and out of line.",
+   "close": "At high water the two halves of the penalty fall on different towns.",
+   "reads": "In dry years each house shall send a daughter to watch the weights."
+  },
+  {
+   "kind": "records",
+   "name": "Potter's Bill",
+   "look": "A bill scratched on a roof tile lists the cost of pots by the width of the neck.",
+   "close": "A sketch in the corner shows how to hide a thick base under a slim waist.",
+   "reads": "For the price of a little extra clay you can sink their steps with half the water."
+  },
+  {
+   "kind": "plant",
+   "name": "Chain Cress",
+   "look": "A train of sharp green leaves climbs the wet links of the counterweight chain.",
+   "close": "Porters have stripped it bare up to the height of a mouth under a yoke."
+  },
+  {
+   "kind": "plant",
+   "name": "Well Salt",
+   "look": "Pink salt flowers open in the cracks above the old flood line.",
+   "close": "A long lick has left a smooth stripe across the garden at goat height."
+  },
+  {
+   "kind": "spring",
+   "name": "Third Town Spout",
+   "look": "A cool trickle falls from the mouth of a little clay town built between the stairs.",
+   "close": "Every house has a roof made from a shard of a different water pot."
+  },
+  {
+   "kind": "altar",
+   "name": "Thirsty Ancestors",
+   "look": "Two rows of stone cups face one another across a slab dark with spills.",
+   "close": "A narrow channel lets the dead share a drink when only one side gives."
+  },
+  {
+   "kind": "machine",
+   "name": "Walking Weight",
+   "look": "An iron pig straddles a long beam with a crank for a tail.",
+   "close": "Little dents from a hammer urge the pig towards the potters' side."
+  },
+  {
+   "kind": "statue",
+   "name": "Widow of the Well",
+   "look": "A stone widow holds a sapphire to the light in the bowl of a broken ladle.",
+   "close": "The dog carved at her feet has lapped a hollow in the step below the drip."
+  },
+  {
+   "kind": "vantage",
+   "name": "Water Clock Loft",
+   "look": "A narrow ledge behind a dripping clock looks out over both stairs.",
+   "close": "The watchers have hung a rag below the spout to hear the talk across the well."
+  },
+  {
+   "kind": "nest",
+   "name": "Crab King's Court",
+   "look": "A blue crab waves a heavy claw from a throne of broken cup handles.",
+   "close": "Smaller crabs back down the steps before him carrying bits of his old shell."
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of the Queue",
+   "look": "A girl with a reed switch sorts a line of water pots by their owners' heights.",
+   "close": "Her own little cup holds the first place on both sides.",
+   "says": "Go to the back, please. Yes, even if you're just here to drown.",
+   "wants": "a new length of reed"
+  },
+  {
+   "kind": "person",
+   "name": "Grease Seller",
+   "look": "A man rubs oil into the joints of a stair with his bare heels.",
+   "close": "A full pot on his head stays level through the whole dance.",
+   "says": "Pick a squeak and I'll cure it. Leave the one that warns my sister when her husband comes home.",
+   "wants": "a cake of fat"
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Rise",
+   "look": "A chalk fish on the wall faces a row of coins stuck in wet clay at different heights.",
+   "close": "Boys on the far stair dip their pitchers at a wink from the banker."
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Dipper",
+   "look": "A gold dipper bobs in the mouth of a drain that sucks whole bricks off the landing.",
+   "close": "The handle is bent round from a fight with the bars."
+  },
+  {
+   "kind": "perilous",
+   "name": "Healer's Satchel",
+   "look": "A fine bag of herbs hangs from a litter pole far out over a flight tipped on edge.",
+   "close": "Loose petals slide straight down the polished faces of the steps."
+  },
+  {
+   "kind": "vault",
+   "name": "House of Measures",
+   "look": "A stone door under the scales has a hollow shaped like a squat pear.",
+   "close": "The bottom of the hollow bears the true weight in tiny copper dots.",
+   "key": "Standard Brass Pear"
+  },
+  {
+   "kind": "cache",
+   "name": "Hollow Yoke",
+   "look": "A twist of dry leaf plugs the thick end of a yoke left beside the overflow.",
+   "close": "A private mark under the pad matches a cut on the wall just above the spray."
+  },
+  {
+   "kind": "trace",
+   "name": "Leaking Pot Trail",
+   "look": "Wet rings cross a landing from one stair to the other.",
+   "close": "A thread of water joins each ring to the next until the last few drops fall wide apart."
+  },
+  {
+   "kind": "echo",
+   "name": "Level Stone",
+   "look": "One slab stays level while the flights rise and fall on either side.",
+   "close": "Standing here you feel the weight of every cup raised to a mouth in either town."
+  },
+  {
+   "kind": "bell",
+   "name": "Bucket Gong",
+   "look": "A bucket of hammered brass hangs bottom up between the stairs with a heavy chain inside.",
+   "close": "The oldest dents date from a flood line far above the roofs.",
+   "call": "One hollow boom and both towns call back for water."
+  }
+ ],
+ "stairs": [
+  "Green light climbs a sinking stair and jars knock together in the dark below.",
+  "A steep flight opens under the balance beam with a groan that shakes sand from the joints.",
+  "At the turn of the lower steps the water slaps against a row of carved knees."
+ ]
 }

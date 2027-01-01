@@ -171,5 +171,170 @@
    ],
    "answer": "The painter closes the net above and below."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Cliffside Cradle",
+   "look": "A lidded cradle presses up against the bare rafters on slack silk cords.",
+   "close": "The painted moon on its hood has a chin rubbed pale by small reaching hands."
+  },
+  {
+   "kind": "container",
+   "name": "Painter's Lunch Pail",
+   "look": "A round tin pail hangs between floor and roof by a handle half dipped in red.",
+   "close": "A pair of chopstick grooves runs along the handle at the point of balance."
+  },
+  {
+   "kind": "container",
+   "name": "Pilgrim's Hat Box",
+   "look": "A red hat box pulls down so hard its strap bites into a crossbeam.",
+   "close": "The pilgrim has drawn a small fat man on the strap to show how much it holds."
+  },
+  {
+   "kind": "remains",
+   "name": "Fallen Roof Guard",
+   "look": "A dead guard lies flat against the ceiling with his spear through the tiles above him.",
+   "close": "His teeth still grip the last scrap of red lacquer from the shaft."
+  },
+  {
+   "kind": "remains",
+   "name": "Kite Rider",
+   "look": "A dead climber trails below a great silk hawk pegged to the eaves.",
+   "close": "The feathers on one wing bear the bright red prints of a desperate hand."
+  },
+  {
+   "kind": "records",
+   "name": "Two Way Sutra",
+   "look": "Black letters climb a pale plank and red ones run back down the other side.",
+   "close": "A novice has drawn little feet to show which way to stand at each verse.",
+   "reads": "Read the words of ascent with your heels to the cliff, then turn."
+  },
+  {
+   "kind": "records",
+   "name": "Repair Fan",
+   "look": "A fan nailed open to a bracket shows the pagoda spread out rib by rib.",
+   "close": "A line of real lacquer creeps a little farther than the painter’s plan.",
+   "reads": "To the crew on the lower roofs, here is what changes with the last coat."
+  },
+  {
+   "kind": "plant",
+   "name": "Sky Plums",
+   "look": "Blue plums tug their twigs straight up toward a patch of bare pine.",
+   "close": "Each stone shows through the skin on the side nearest the cliff."
+  },
+  {
+   "kind": "plant",
+   "name": "Vermilion Shelf Fungus",
+   "look": "Flat red caps grow from a painted post and shed their spores into the sky below.",
+   "close": "The oldest cap bears the clean round print of a painter’s pot."
+  },
+  {
+   "kind": "person",
+   "name": "Ceiling Sweeper",
+   "look": "A bald monk walks overhead pushing a heap of nails with a broom of split cane.",
+   "close": "His scalp bears a red circle where it brushes the top of a door.",
+   "says": "Mind your ears when I reach the red strip.",
+   "wants": "a thick felt cap"
+  },
+  {
+   "kind": "person",
+   "name": "Finial Guide",
+   "look": "A woman hangs head down reading a map stitched to the knees of her trousers.",
+   "close": "A second route in gold thread runs right off the hem.",
+   "says": "I can take you to the point, but you must promise to look down.",
+   "wants": "a spool of stout silk"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl Roof Tassel",
+   "look": "A string of pearls swings below the last red tile where the roof drops into cloud.",
+   "close": "The lowest pearl wears a tiny cap of frost."
+  },
+  {
+   "kind": "perilous",
+   "name": "Golden Plane",
+   "look": "A gold plane skates back and forth across bare rafters above a gap full of flying chisels.",
+   "close": "Its blade shaves a little more red off the far beam with every pass."
+  },
+  {
+   "kind": "spring",
+   "name": "Cloud Catcher",
+   "look": "A veil stretched across the eaves sheds beads of water up into a bare wooden bowl.",
+   "close": "A reed bends down from the rim to meet a thirsty mouth."
+  },
+  {
+   "kind": "altar",
+   "name": "Table of Equal Gifts",
+   "look": "One offering plate strains up toward bare cedar and its twin pulls down toward red lacquer.",
+   "close": "The cord bears a black line where the gifts last weighed the same."
+  },
+  {
+   "kind": "machine",
+   "name": "Turning Stair Axle",
+   "look": "A crank turns the end of a stair tread from red to bare wood.",
+   "close": "The handgrip has a loop just wide enough for a carpenter’s foot."
+  },
+  {
+   "kind": "statue",
+   "name": "Dancer on One Finger",
+   "look": "A painted dancer balances a whole roof on the tip of one jade finger.",
+   "close": "Fine cracks climb her arm from the spot where a new tower joins the old."
+  },
+  {
+   "kind": "vantage",
+   "name": "Dragon Spout",
+   "look": "Sky shows through the open jaws of a roof dragon big enough to crawl inside.",
+   "close": "A brass mirror under its tongue catches the walks tucked under the eaves."
+  },
+  {
+   "kind": "nest",
+   "name": "Swallow's Sling",
+   "look": "A forked tail flicks above a little silk hammock strung across two roof spikes.",
+   "close": "The bird has worked pale shavings into one end to keep the chicks level."
+  },
+  {
+   "kind": "game",
+   "name": "Drop the Peach",
+   "look": "A wooden peach waits on a chequered slope of bare and red squares above two betting pots.",
+   "close": "Scrape marks turn a thin red path toward the pot marked House."
+  },
+  {
+   "kind": "vault",
+   "name": "Reliquary of the Peak",
+   "look": "A stone peak hangs from a chain with a bronze door in its snowcap.",
+   "close": "A narrow groove crosses the summit in the shape of a bird in flight.",
+   "key": "Spread Copper Wings"
+  },
+  {
+   "kind": "cache",
+   "name": "Loose Sleeve Pocket",
+   "look": "A spare sleeve stuffed into a joint of the rafters has a drawstring at both ends.",
+   "close": "A climber hanging either way can reach the nearer bow."
+  },
+  {
+   "kind": "trace",
+   "name": "Runaway Lacquer",
+   "look": "Red drops speckle the walk until a spray of pale chips carries the trail overhead.",
+   "close": "One chip still curls round the tip of a broken scraper."
+  },
+  {
+   "kind": "echo",
+   "name": "Abbot's Hanging Mat",
+   "look": "A rush mat hangs upright in the still strip between two colours of wood.",
+   "close": "Your stomach turns with the abbot’s joy at his first step off the cliff."
+  },
+  {
+   "kind": "bell",
+   "name": "Prayer Clappers",
+   "look": "Red and bare clappers pull a long bow of bamboo tight across the walk.",
+   "close": "The string passes through a row of rings worn thin by novice fingers.",
+   "call": "A dry crack runs from roof to roof like splitting wood."
+  }
+ ],
+ "stairs": [
+  "Below your toes red steps dwindle into white sky and a rope hums under strain.",
+  "A ladder drops through a painted sun while loose pegs clatter up past your face.",
+  "Wind plucks at the knots of a silk stair that curls down round the lowest roof."
+ ]
 }

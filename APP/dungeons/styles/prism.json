@@ -175,5 +175,170 @@
    "sign": "Prices in chalk rise with the pitch of the stones.",
    "aim": "buy up every shard that can repeat a name"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Foreman's Sound Box",
+   "look": "A thick lead case stands on a pad of fleece where the seam sings loudest.",
+   "close": "The hinges wear mittens cut from the fingers of a work glove."
+  },
+  {
+   "kind": "container",
+   "name": "Ore Sorter's Egg",
+   "look": "A hollow stone egg with a brass seam rolls a little at each high note.",
+   "close": "A sorter has scratched the price of a whole mule team beside a single green speck."
+  },
+  {
+   "kind": "container",
+   "name": "Shift End Cask",
+   "look": "A squat oak cask presses hard between floor and roof under a sagging beam.",
+   "close": "Yesterday’s chalk mark for the roof sits halfway up the lid’s bent iron handle."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Drummer",
+   "look": "A dead man hugs a hide drum flat against his ribs beneath a fall of green stone.",
+   "close": "His sticks lie snapped across a warrant to beat time for the picks."
+  },
+  {
+   "kind": "remains",
+   "name": "Woman in the Wall",
+   "look": "A dead miner shows through a clear slab with one ear pressed to the rock.",
+   "close": "The crystal has grown a second ear to meet hers."
+  },
+  {
+   "kind": "records",
+   "name": "Price of a Voice",
+   "look": "A tally of names and weights curls round the pan of a great copper scale.",
+   "close": "The buyer strikes out a name each time the stone repeats it for free.",
+   "reads": "Pay full weight only for a voice the family knows."
+  },
+  {
+   "kind": "records",
+   "name": "Roof Song",
+   "look": "A line of notes climbs the wall and bends abruptly under a low beam.",
+   "close": "The last note is a thumb smear pressed flat between wood and stone.",
+   "reads": "Sing this low to the new hands before they take up the drill."
+  },
+  {
+   "kind": "plant",
+   "name": "Needle Choir",
+   "look": "A tuft of green needles sings in thin high voices from the lip of a bore.",
+   "close": "A miner has tied the shrillest pair together with a hair."
+  },
+  {
+   "kind": "plant",
+   "name": "Soft Ore",
+   "look": "A blue lump of ore sags over a ledge like half set bean curd.",
+   "close": "An old spoon mark slowly fills each time the big vein hums."
+  },
+  {
+   "kind": "person",
+   "name": "Pitch Cook",
+   "look": "A cook taps a ladle against his front tooth and listens to the roof.",
+   "close": "All his pots sit on little cushions except the one for the foreman.",
+   "says": "Soup at the low note, then crawl like mad.",
+   "wants": "a lump of mutton fat"
+  },
+  {
+   "kind": "person",
+   "name": "Echo Widow",
+   "look": "A woman in hemp holds one end of a green rod against her jaw.",
+   "close": "Her lips move to the shape of a name just before the rod sings it.",
+   "says": "He still asks me to bring his coat down.",
+   "wants": "a warm coat"
+  },
+  {
+   "kind": "perilous",
+   "name": "Diamond Drill Bow",
+   "look": "A diamond flashes on a drill bow caught under a slab that rocks with every breath.",
+   "close": "A taut horsehair string saws deeper into the stone at each swing."
+  },
+  {
+   "kind": "perilous",
+   "name": "Buyer's Silver Purse",
+   "look": "A heavy purse slides down a chute lined with crystal teeth that snap shut in time.",
+   "close": "Silver threads snag on the points and play a little tune."
+  },
+  {
+   "kind": "spring",
+   "name": "Stone Milk",
+   "look": "White drops swell at the tips of hanging crystals and fall into a shallow dent in black rock.",
+   "close": "A miner has lined the dent with sponge to hush the drops."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of the Load",
+   "look": "A tiny roof on four thin sticks shelters a dish of offerings under the largest prop.",
+   "close": "Small clay miners strain to hold up the dish from below."
+  },
+  {
+   "kind": "machine",
+   "name": "Counterweight Harp",
+   "look": "A row of taut copper strings runs from an iron tuning peg to a hanging block of slag.",
+   "close": "The worn teeth of a comb fit between the strings to still them."
+  },
+  {
+   "kind": "statue",
+   "name": "Singer in Basalt",
+   "look": "A black stone singer holds a cut emerald on her tongue.",
+   "close": "A chisel has trimmed her cheeks thinner and thinner in search of a lower note."
+  },
+  {
+   "kind": "vantage",
+   "name": "Surveyor's Prism",
+   "look": "A long clear wedge pokes through a bore and splits the mine into little green rooms.",
+   "close": "Soot rubbed on all but one face cuts the glare from the lamps beyond."
+  },
+  {
+   "kind": "nest",
+   "name": "Ear Bat Cluster",
+   "look": "Folds of pink skin close round a crevice when the pitch rises.",
+   "close": "The bats sleep with their ears wrapped round the young in the middle."
+  },
+  {
+   "kind": "game",
+   "name": "Silent Stones",
+   "look": "Flat stones sit on a drum skin with a stack of copper coins at the rim.",
+   "close": "A resin stain shows where a clever player sticks his stone to stop the bounce."
+  },
+  {
+   "kind": "vault",
+   "name": "Paymaster's Block",
+   "look": "A cube of black iron rests on rails with a forked slot cut deep into one face.",
+   "close": "The paymaster marks the right pitch with a groove the length of his forearm.",
+   "key": "Bass Fork"
+  },
+  {
+   "kind": "cache",
+   "name": "Miner's Knee Pad",
+   "look": "A bulging leather pad hangs behind a low prop at crawling height.",
+   "close": "The miner marks the good knee with a stitched smile and this one with a curse."
+  },
+  {
+   "kind": "trace",
+   "name": "Green Sneezes",
+   "look": "Fans of green grit mark the black wall at shorter and shorter gaps.",
+   "close": "In the last spray you can pick out the fingers of a hand too late to catch it."
+  },
+  {
+   "kind": "echo",
+   "name": "Quiet Cut",
+   "look": "A sword cut runs through the vein and all sound stops at its edge.",
+   "close": "Your hand goes numb with the strain of holding the mountain up for one more cart."
+  },
+  {
+   "kind": "bell",
+   "name": "Shift Rail",
+   "look": "An iron mallet hangs over a long rail that vanishes into solid crystal.",
+   "close": "The grip bears a plea in chalk to strike just once.",
+   "call": "A deep note rolls away under a thunder of boots."
+  }
+ ],
+ "stairs": [
+  "The steps sink under a roof so low the green points sing in your hair.",
+  "Warm air drones up a shaft where a chain ladder shakes fine grit from its links.",
+  "A cart track dives into black rock beside a stair that rings a little lower with each step."
  ]
 }

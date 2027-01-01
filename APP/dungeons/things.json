@@ -1,0 +1,226 @@
+{
+ "kinds": {
+  "container": {
+   "states": {
+    "plain": {"odds": 4, "hint": ["Dust lies even over the lid and the floor in front of it.", "The hinges move a little when you touch them.", "A spider has closed the gap under the lid with an old web.", "The catch is a bent nail and nothing else."]},
+    "needle": {"odds": 2, "hint": ["One small hole beside the catch has a clean rim.", "The catch has a second spring that it does not need.", "A dead mouse lies under the catch."], "fact": "hides a needle behind the catch", "opens": ["A needle jumps out beside the catch.", "harm"]},
+    "gas": {"odds": 1, "hint": ["A sour smell hangs round the seam of the lid.", "Somebody has sealed the seam with fresh wax."], "fact": "is full of bad air", "opens": ["Yellow air pours out over everybody.", "harm_all"]},
+    "string": {"odds": 1, "hint": ["A thin thread runs from the bottom edge into the wall.", "The floor in front of it is scratched, and the scratches stop at a thread."], "fact": "pulls a string when it opens", "opens": ["A thread goes tight. Far off something heavy falls over.", "stir:3"]},
+    "robbed": {"odds": 1, "empty": true, "hint": ["The catch hangs loose and the scratches on it are bright.", "Somebody has wiped the dust off the lid with a sleeve."], "fact": "has been robbed already", "opens": ["Somebody was here first, and has left a charcoal note inside the lid.", "fact"]},
+    "double": {"odds": 2, "double": true, "hint": ["It is deeper on the outside than it can be on the inside.", "It is too heavy at the bottom.", "It knocks hollow a hand below the bottom."], "fact": "has a second bottom"},
+    "nest": {"odds": 1, "hint": ["Something inside moves over by one step when you knock.", "The air holes in the side are new, and chewed."], "fact": "has something alive in it", "opens": ["Something with too many teeth shoots out and is gone.", "harm"]}
+   },
+   "choices": [
+    {"id": "care", "label": "Work it open slowly", "skill": ["Sleight of Hand", "Investigation"], "known": true, "stir": 1, "pass": [["Nothing clicks, nothing jumps. The lid comes up.", "A finger finds the catch and holds it. The lid comes up.", "It takes a while and makes no sound."], "take", "under"], "fail": [["The catch slips.", "A hand slides off at the wrong moment."], "state", "take"]},
+    {"id": "open", "label": "Just open it", "pass": [["Up goes the lid.", "It opens at the first pull."], "state", "take"]},
+    {"id": "break", "label": "Break it open", "detail": "What is fragile will break", "stir": 3, "pass": [["Two kicks and it is in pieces.", "It bursts along the seams with a crack."], "spoil", "take", "under"]}
+   ]
+  },
+  "remains": {
+   "states": {
+    "plain": {"odds": 4, "hint": ["Nobody has touched anything here for a long time.", "The belt is still tied in a careful knot.", "Ants walk in and out, and nothing stops them.", "The eyes are shut and the hands are open."]},
+    "restless": {"odds": 2, "hint": ["The fingers close a little more when the light comes near.", "The face is turned to you. It was turned to the wall before.", "The jaw is a little further open than it was."], "fact": "does not like to be touched", "opens": ["Cold runs up the arm and stays there.", "curse"]},
+    "bait": {"odds": 1, "hint": ["Everything worth having lies on top, turned to the door.", "A cord runs from one wrist under the floor."], "fact": "is bait, there is a cord on it", "opens": ["A cord snaps and the floor spits splinters.", "harm_all"]},
+    "letter": {"odds": 2, "hint": ["A corner of folded paper sticks out of the collar.", "One hand is black with ink.", "A pen sticks up from the breast pocket."], "extra": true, "opens": ["There is a last letter as well.", "fact"]}
+   },
+   "choices": [
+    {"id": "care", "label": "Search with respect", "skill": ["Medicine", "Investigation"], "known": true, "stir": 1, "pass": [["Every fold is put back the way it was.", "Nothing is torn, nothing is dropped."], "extra", "take"], "fail": [["Something tears.", "An arm slides off and hits the floor."], "state", "take"]},
+    {"id": "search", "label": "Turn out the pockets", "pass": [["Cloth rips. Small things roll over the floor.", "It does not take long."], "state", "take"]},
+    {"id": "rest", "label": "Give them rest", "skill": "Religion", "detail": "You take nothing. One later failure is forgiven", "stir": 1, "pass": [["The words are right. The air in the room gets lighter. Somebody will remember this.", "You cover the face. For a moment a hand rests on your shoulder."], "kindness"], "fail": ["The words do not come out right, but the eyes are closed now."]}
+   ]
+  },
+  "records": {
+   "states": {
+    "plain": {"odds": 4, "hint": ["The hand is hurried but clear.", "It was written by somebody who wanted to be read.", "Each line is straight, and the ink has had time to dry.", "A child could read it, and a child may have written it."]},
+    "long": {"odds": 2, "hint": ["A second hand has written between the lines.", "The text goes on round the back.", "The margin is full of small, angry notes."], "opens": ["The second hand knows more than the first.", "fact"]},
+    "biting": {"odds": 1, "hint": ["The last reader has left a thumb print in blood.", "The strokes crawl a little when you look away."], "opens": ["The last line looks back at the reader, and it hurts.", "harm"]}
+   },
+   "choices": [
+    {"id": "read", "label": "Read it", "skill": ["History", "Religion", "Investigation"], "pass": ["“{reads}” That is not all of it.", "fact", "state"], "fail": ["“{reads}” After that the meaning falls apart.", "stay"]},
+    {"id": "aloud", "label": "Spell it out, word by word, aloud", "stir": 2, "pass": ["“{reads}” It takes a long time and every word carries.", "fact", "state"]}
+   ]
+  },
+  "spring": {
+   "door": ["You hear a slow drip, and the air is fresh.", "The door is cool and a little wet."],
+   "states": {
+    "sweet": {"odds": 4, "hint": ["Small green things grow where it spills.", "An insect drinks at the edge and flies off in good health.", "A snail as big as a fist sits at the rim, fat and content."], "fact": "heals", "opens": ["It goes down like the first warm day of the year.", "heal_all"]},
+    "strong": {"odds": 2, "hint": ["Your teeth hum when you lean over it.", "The hair on your arms stands up."], "fact": "gives back strength", "opens": ["Every vein lights up, one after another.", "points"]},
+    "foul": {"odds": 2, "hint": ["Nothing grows round it, and nothing has crawled far from it.", "It smells of almonds."], "fact": "is foul", "opens": ["A moment later everybody is on their knees.", "harm_all"]}
+   },
+   "choices": [
+    {"id": "test", "label": "Test a drop first", "skill": ["Medicine", "Nature"], "stir": 1, "unknown": true, "pass": ["One drop on the lip is enough to know.", "tell", "stay"], "fail": ["One drop says nothing at all.", "stay"]},
+    {"id": "drink", "label": "Drink, all of you", "pass": [["Everybody takes a mouthful.", "You drink from your hands, one after another."], "state"]}
+   ]
+  },
+  "altar": {
+   "door": ["You smell old incense.", "A thread of smoke comes out under the door."],
+   "states": {
+    "war": {"odds": 2, "hint": ["Old blades are stuck in the floor round it, points down.", "The offerings here are all broken weapons."], "opens": ["A drum starts under your feet. It will beat once before the next fight, for you and not for them.", "edge:1"]},
+    "mercy": {"odds": 2, "hint": ["People have left their crutches here.", "The offerings here are all bandages."], "opens": ["Cuts close. Bruises go yellow and are gone.", "heal_all"]},
+    "silence": {"odds": 2, "hint": ["Somebody has laid a finger bone across its lips.", "Your steps make no sound near it."], "opens": ["The whole place seems to forget that you are in it.", "calm:4"]},
+    "luck": {"odds": 1, "hint": ["Every dice thrown here lies with the six on top.", "The offerings here are all small, cheap and funny."], "opens": ["A warm wind blows once round the party. One later failure will be forgiven.", "kindness"]}
+   },
+   "choices": [
+    {"id": "gift", "label": "Lay down a gift", "price": "item", "pass": ["The gift is gone between one blink and the next.", "state"]},
+    {"id": "blood", "who": "volunteer", "label": "{who} gives blood", "pass": ["{who} gives what is asked.", "harm", "state"]},
+    {"id": "rob", "label": "Help yourself to the offerings", "skill": "Sleight of Hand", "stir": 1, "pass": ["Nobody sees it. Nobody that you can see.", "take"], "fail": ["The moment you touch it, you are sorry.", "take", "curse"]}
+   ]
+  },
+  "plant": {
+   "door": ["You smell sap and wet earth."],
+   "states": {
+    "plain": {"odds": 4, "hint": ["Somebody has cut from it before, and it has grown back.", "It gives way under your thumb.", "Old cuts on it have healed over, clean and round.", "Mites live in it, and they look well fed."]},
+    "thorns": {"odds": 2, "hint": ["A glove lies under it. Only one finger is torn.", "The underside is not smooth.", "A dead wasp hangs on it, run through."], "fact": "stings", "opens": ["It stings back.", "harm"]},
+    "spores": {"odds": 1, "hint": ["A little cloud comes off it when somebody coughs.", "The floor round it is soft with grey powder."], "fact": "lets go a bad cloud", "opens": ["A grey cloud comes off it and into every throat.", "harm_all"]},
+    "screams": {"odds": 1, "hint": ["It turns towards your voice.", "There are plugs of wax on the floor beside it, for the ears."], "fact": "screams when it is hurt", "opens": ["It screams like a pig.", "stir:3"]}
+   },
+   "choices": [
+    {"id": "care", "label": "Gather it properly", "skill": ["Nature", "Medicine", "Survival"], "known": true, "stir": 1, "pass": [["It comes away whole.", "Cut low, wrapped in cloth, not a leaf lost."], "take"], "fail": ["It does not like your hands.", "state", "spoil", "take"]},
+    {"id": "tear", "label": "Tear it out", "detail": "Half of it will be lost", "pass": ["Out it comes, and half of it is mush.", "state", "spoil", "take"]}
+   ]
+  },
+  "machine": {
+   "door": ["Something ticks behind it.", "The door shakes a little, in time."],
+   "states": {
+    "smooth": {"odds": 3, "hint": ["Somebody still oils it.", "It moves when you breathe on it.", "The grease on it is from this week.", "One finger is enough to rock it."]},
+    "worn": {"odds": 2, "hint": ["One tooth of the main wheel is cracked through.", "There is a dent in the wall behind it, as high as a head.", "A rivet lies on the floor, sheared in half."], "fact": "throws off a part when it is forced", "opens": ["A part comes off and flies.", "harm"]},
+    "loud": {"odds": 2, "hint": ["Dry rust fills every joint.", "Somebody has stuffed rags round the axle.", "A thin red powder falls from it when you walk past."], "fact": "shrieks when it is forced", "opens": ["Dry iron shrieks through every wall.", "stir:3"]}
+   },
+   "choices": [
+    {"id": "work", "label": "Find out how it works", "skill": "Investigation", "known": true, "stir": 1, "pass": [["Ah. That one first, and then this one.", "You follow each part with a finger, back to the one that matters."], "does"], "fail": ["It gives a click and no more. Now it is anybody's guess.", "stay"]},
+    {"id": "pull", "label": "Pull it and see", "pass": ["You lean on it until it gives.", "state", "does"]}
+   ]
+  },
+  "statue": {
+   "states": {
+    "stone": {"odds": 4, "fact": "is only stone", "hint": ["A bird has nested in the crook of its arm, years ago.", "It is cold and it rings dull.", "Lichen has closed both its eyes.", "A chip at the heel shows plain grey all the way in."]},
+    "awake": {"odds": 2, "hint": ["There is no dust on its eyelids.", "The floor under its feet is worn, as by somebody who shifts their weight.", "It was looking at the other wall when you came in."], "fact": "is not asleep", "opens": ["The head turns. The feet come free.", "wake"]},
+    "cursed": {"odds": 1, "hint": ["Its shadow points the wrong way.", "Somebody has tied a prayer over its mouth."], "fact": "curses thieves", "opens": ["A very old voice says a name, and it is one of yours.", "curse"]},
+    "hollow": {"odds": 1, "double": true, "hint": ["It rings like a pot when you knock.", "A seam runs round the neck."], "fact": "is hollow"}
+   },
+   "choices": [
+    {"id": "study", "label": "Look it over first", "skill": ["Investigation", "Religion", "History"], "stir": 1, "unknown": true, "pass": ["Now you know what you are dealing with.", "tell", "stay"], "fail": [["It is a statue. That is all you can say.", "You walk round it twice and know no more than before."], "stay"]},
+    {"id": "pry", "label": "Take what it has", "skill": ["Sleight of Hand", "Athletics"], "stir": 1, "pass": ["It comes loose with a small dry click.", "take", "under"], "fail": ["It comes loose, and it is not quiet about it.", "take", "state"]},
+    {"id": "bow", "label": "Bow, and ask", "skill": "Religion", "pass": ["When you look up, a stone finger points. You follow it, and you understand.", "fact"], "fail": ["Nothing. You feel a little foolish.", "stay"]}
+   ]
+  },
+  "vantage": {
+   "states": {
+    "safe": {"odds": 4, "hint": ["The edge is worn smooth by elbows.", "Somebody has stood here often, and for hours.", "Somebody has carved a place for a cup."]},
+    "rotten": {"odds": 2, "hint": ["Crumbs fall from the edge when you come near.", "A cloth hangs on a splinter, far down."], "opens": ["The edge gives way.", "harm"]},
+    "nook": {"odds": 1, "hint": ["Apple cores. Whoever sits here brings things.", "There is a hollow to one side, out of sight from below."], "extra": true, "opens": ["Somebody has kept a few things up here.", "take"]}
+   },
+   "choices": [
+    {"id": "look", "label": "Look through", "skill": "Perception", "stir": 1, "pass": ["Hold still, let the eye get used to it. There.", "show"], "fail": [["Shadows, and more shadows.", "Something moves, or a lamp does. You cannot tell."], "stay"]},
+    {"id": "climb", "label": "Climb out for a better view", "skill": ["Athletics", "Acrobatics"], "pass": ["From out here you see it all.", "show", "show", "extra"], "fail": ["A foot slips.", "harm", "state", "stay"]}
+   ]
+  },
+  "nest": {
+   "door": ["Something small scratches, stops, and scratches again.", "You hear a soft clicking, low down."],
+   "states": {
+    "shy": {"odds": 3, "hint": ["It is more afraid than you are.", "It looks at you, then at the way out.", "It pulls a leaf over its own head."], "opens": ["It bites once and hides.", "harm"]},
+    "mother": {"odds": 2, "hint": ["There are little ones under it.", "It does not take its eyes off your hands."], "fact": "has young ones to guard", "opens": ["It goes for the face, and it does not let go quickly.", "harm", "harm"]},
+    "loud": {"odds": 1, "hint": ["It fills its lungs each time you come closer.", "Others answer it from inside the walls."], "fact": "will call the whole place", "opens": ["It shrieks, and everything in the walls shrieks with it.", "harm", "stir:2"]},
+    "thief": {"odds": 2, "double": true, "hint": ["It collects whatever shines.", "Something in there is not a stone."], "fact": "steals what shines"}
+   },
+   "choices": [
+    {"id": "feed", "label": "Share your food with it", "price": "provisions", "pass": ["It eats from the hand and lets you look at everything it owns.", "take", "under", "kindness"]},
+    {"id": "lure", "label": "Lure it out", "skill": "Animal Handling", "stir": 1, "pass": ["It follows the sound right out of the door.", "take", "under"], "fail": ["It comes, but not the way you wanted.", "state", "stay"]},
+    {"id": "steal", "label": "Reach in behind its back", "skill": ["Stealth", "Sleight of Hand"], "pass": ["It is still looking the other way.", "take"], "fail": ["It is not looking the other way.", "state", "take"]}
+   ]
+  },
+  "person": {
+   "door": ["Somebody in there is talking to themselves.", "One voice hums, out of tune."],
+   "states": {
+    "lonely": {"odds": 3, "hint": ["Nobody has asked this one a question in weeks.", "There is a second cup on the floor, just in case.", "You are offered the good seat before you have said a word.", "A game for two is laid out, and one side has made every move.", "The talk starts at once and does not stop for breath."]},
+    "scared": {"odds": 2, "hint": ["A glance at the door after every word.", "One hand never leaves the whistle on the string.", "The voice stays low, and the eyes stay on the door.", "A bag stands ready, packed for running."], "opens": ["A whistle blows, loud and long.", "stir:2"]},
+    "proud": {"odds": 1, "hint": ["The chin goes up when you come near.", "You are looked over from the shoes upwards.", "You are left standing for a while, on purpose.", "Every button is done up, down here, where nobody looks."], "opens": ["A very sharp little knife makes the point.", "harm"]}
+   },
+   "choices": [
+    {"id": "give", "label": "Hand over what they want", "price": "want", "pass": ["They turn it over twice. “You really brought it.” Then they give you the best thing they have.", "take", "fact"]},
+    {"id": "talk", "label": "Talk", "skill": ["Persuasion", "Insight", "Performance"], "pass": ["It takes a while to come to the point, but there is one.", "fact", "stay"], "fail": [["You talk about different things, and neither of you notices at first.", "It is a long answer, but not to your question."], "stay"]},
+    {"id": "threaten", "label": "Take it from them", "skill": "Intimidation", "hard": 4, "stir": 1, "pass": ["“Have it, then.” They will not forget your face.", "take"], "fail": ["You have picked the wrong one.", "state"]}
+   ]
+  },
+  "game": {
+   "states": {
+    "fair": {"odds": 3, "hint": ["The pieces are all the same weight.", "Winners and losers are both scratched in the wood.", "Everybody who has lost here has signed for it, and some came back."]},
+    "crooked": {"odds": 2, "hint": ["One piece always falls the same way.", "Only the losers have scratched their names here."], "opens": ["Something under the board holds your wrist and squeezes.", "harm"]}
+   },
+   "choices": [
+    {"id": "play", "label": "Play", "skill": ["Insight", "Perception"], "price": "coin", "pass": ["You see the last move three moves early. The stake comes back, and more with it.", "win", "take"], "fail": ["The stake is gone so quickly that it must be practice.", "stay"]},
+    {"id": "cheat", "label": "Cheat", "skill": ["Sleight of Hand", "Deception"], "price": "coin", "pass": ["Nobody saw that. The stake comes back, and more with it.", "win", "take"], "fail": ["It was seen.", "state", "stir:2"]}
+   ]
+  },
+  "perilous": {
+   "states": {
+    "deep": {"odds": 2, "hint": ["A dropped pebble takes its time.", "Three people have scratched how far they got.", "The echo comes back late."]},
+    "quick": {"odds": 2, "hint": ["It follows a beat. Count along.", "There is a pause, now and then, as long as a breath.", "Scorch marks and dents all sit at the same height."]}
+   },
+   "choices": [
+    {"id": "go", "who": "volunteer", "label": "{who} goes for it", "skill": ["Athletics", "Acrobatics"], "pass": [["{who} goes, and is back before anybody can say that it is a bad idea.", "{who} makes it look easy, and will talk about it for a week."], "take"], "fail": ["{who} gets halfway, and then the place gets {who}.", "harm", "harm", "stay"]},
+    {"id": "fish", "label": "Fish for it with rope and pole", "detail": "Slow and noisy, but it works", "stir": 3, "pass": ["It takes four tries, two hooks and a lot of bad language.", "take"]}
+   ]
+  },
+  "vault": {
+   "states": {
+    "sealed": {"odds": 1, "hint": ["A mark is cut into it. Something with the same mark fits there."]}
+   },
+   "choices": [
+    {"id": "key", "label": "Use the key", "price": "key", "pass": ["It fits. It turns. Behind the door are three things, and a weight that will drop as soon as one of them is lifted.", "offer"]},
+    {"id": "pick", "label": "Pick it without the key", "skill": "Sleight of Hand", "hard": 5, "stir": 1, "pass": ["The last pin drops. Behind the door are three things, and a weight that will drop as soon as one of them is lifted.", "offer"], "fail": ["The lock swallows the tip of the pick. This will not work.", "stay"]},
+    {"id": "break", "label": "Break it down", "detail": "It will hurt everybody", "stir": 4, "pass": ["Shoulders, feet, a bench. At last it gives. Behind it are three things, and a weight that will drop as soon as one of them is lifted.", "harm_all", "offer"]}
+   ]
+  },
+  "cache": {
+   "states": {
+    "plain": {"odds": 3, "hint": ["A delver's mark is scratched beside it. Friend, it says.", "The knot is one that every rope team knows.", "It is wrapped twice against the damp, by somebody patient."]},
+    "snare": {"odds": 2, "hint": ["The knot is one that no rope team would use.", "A delver's mark is scratched beside it, and then crossed out.", "The cord is new and the dust on it has been thrown there."], "fact": "has a snare in it", "opens": ["A loop of wire closes on the hand.", "harm"]},
+    "double": {"odds": 1, "double": true, "hint": ["There are two different marks beside it.", "It goes back further than an arm."], "fact": "goes back further than it looks"}
+   },
+   "choices": [
+    {"id": "check", "label": "Check the knots first", "skill": ["Survival", "Investigation"], "known": true, "stir": 1, "pass": ["Somebody hid this well, and hoped to come back.", "take", "under"], "fail": ["The knot comes apart all at once.", "state", "take"]},
+    {"id": "grab", "label": "Take it", "pass": ["In goes the arm.", "state", "take"]}
+   ]
+  },
+  "trace": {
+   "states": {
+    "hunters": {"odds": 2, "hint": ["Whoever left this was not alone and not in a hurry.", "The marks go out and come back, many times.", "Somebody stopped here to eat, and nobody kept watch."], "does": ["It ends at a door, and behind the door somebody yawns.", "show"]},
+    "runner": {"odds": 2, "hint": ["Whoever left this was carrying something, and then was not.", "The marks go deep on the way out and light on the way back.", "Something heavy has been dragged, then lifted, then dragged."], "does": ["At the end of it lies what somebody could not carry any further.", "take"]}
+   },
+   "choices": [
+    {"id": "follow", "label": "Follow it", "skill": ["Survival", "Perception"], "stir": 1, "pass": ["It goes round two corners and through a gap.", "does"], "fail": ["It goes round two corners and back to where you stand.", "stay"]},
+    {"id": "wipe", "label": "Wipe out your own tracks beside it", "skill": ["Stealth", "Survival"], "pass": ["Now it looks as if nobody has come this way.", "calm:3"], "fail": ["Now it looks as if somebody has wiped the floor.", "stir:1"]}
+   ]
+  },
+  "echo": {
+   "door": ["Your ears feel full, as they do under water.", "It is quiet in there, and the quiet is listening."],
+   "states": {
+    "blade": {"odds": 2, "hint": ["Your hand closes round a hilt that is not there.", "You stand with your weight on the back foot, and you did not decide to."], "opens": ["Somebody who won a thousand fights shows you the first step of the next one.", "edge:1"]},
+    "breath": {"odds": 2, "hint": ["You breathe slower here without trying.", "Your pulse falls in with another one."], "opens": ["You breathe the way they breathed, and it comes back.", "points"]},
+    "memory": {"odds": 2, "hint": ["For a moment you know which way the doors open.", "A name is on the tip of your tongue."], "opens": ["They walked these rooms. Now you remember it too.", "fact", "fact"]}
+   },
+   "choices": [
+    {"id": "sit", "label": "Sit down with it", "skill": ["Insight", "Arcana", "Religion"], "stir": 1, "pass": ["Let it come. Do not hold on to it.", "state"], "fail": ["Too much, too fast. Your nose bleeds.", "harm"]},
+    {"id": "open", "label": "Throw your mind wide open", "detail": "It will hurt", "pass": ["It walks straight in.", "harm", "harm", "state"]}
+   ]
+  },
+  "bell": {
+   "states": {
+    "plain": {"odds": 1, "hint": ["One pull would do it. They would come and look."]}
+   },
+   "choices": [
+    {"id": "ring", "label": "Ring it and hide", "skill": "Stealth", "stir": 3, "needs": "lure", "pass": ["{call} Feet come running, and go past.", "lure"], "fail": ["{call} Feet come running, and stop in front of you.", "pounce"]},
+    {"id": "silence", "label": "Silence it for good", "skill": ["Sleight of Hand", "Athletics"], "stir": 1, "pass": ["Nobody will call anybody with this again.", "calm:4", "take"], "fail": ["{call} That was the opposite.", "stir:2"]}
+   ]
+  }
+ },
+ "signs": {
+  "challenge": ["Something heavy hangs in there, and it creaks.", "A cold draught comes through, and with it the smell of cut rope.", "There is a step right behind the door, and then a long gap before the next sound."],
+  "watched": ["Somebody in there coughs, just once.", "It smells of lamp oil and old boots. People are close.", "You hear breathing, and a buckle that knocks against wood.", "A warm draught comes under the door, and leather creaks."],
+  "still": ["Nothing. Put your ear to it, and there is still nothing.", "You hear only your own breath coming back.", "Old air and no sound.", "Whatever was in there has stopped, or has never been.", "The handle is cold, and nothing answers your knock."],
+  "emptied": "Nothing moves in there any more.",
+  "secret": ["Nobody has opened this for a very long time.", "The air that comes out of it is older than you are."]
+ },
+ "fears": ["{lord} sleeps with the back to the left wall and never looks there.", "{lord} is half deaf on one side and tells nobody.", "{lord} always drinks at this hour and puts the weapon down for it.", "The lamp behind {lord} goes out if you shut the door quickly.", "{lord} has an old wound in the knee and is slow to stand up.", "{lord} opens to anybody who knocks twice and then once."]
+}

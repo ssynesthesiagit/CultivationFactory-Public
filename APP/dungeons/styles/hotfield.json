@@ -171,5 +171,170 @@
    ],
    "answer": "The keeper draws a warm bath behind a screen."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Sled Runner Chest",
+   "look": "A low pine trunk rides on curled runners over a film of meltwater.",
+   "close": "A dog has chewed its name off the tow bar."
+  },
+  {
+   "kind": "container",
+   "name": "Porcelain Headrest",
+   "look": "A white bath pillow with a little hinged door steams on a ledge.",
+   "close": "Blue painted bathers flee a crack that runs the length of the glaze."
+  },
+  {
+   "kind": "container",
+   "name": "Keeper's Boot Pot",
+   "look": "A tall pot shaped like a riding boot wears a copper cap at the knee.",
+   "close": "The potter puts a lump over the big toe to match the keeper's gout."
+  },
+  {
+   "kind": "remains",
+   "name": "Ford Sweeper",
+   "look": "A frozen woman leans on a broom at the very edge of the thaw.",
+   "close": "Her last sweep clears a path just wide enough for a hand sled."
+  },
+  {
+   "kind": "remains",
+   "name": "Mineral Bather",
+   "look": "A human form in yellow stone sits with its elbows on the pool rim.",
+   "close": "A braid with the ends still wet pokes through the shell at the neck."
+  },
+  {
+   "kind": "records",
+   "name": "Towel Hut Grievances",
+   "look": "Angry brush strokes crawl across the boards where folk hang their coats.",
+   "close": "Half the complaints trail off into drips of melting ink.",
+   "reads": "We pay good silver for hot water and the Baron owes us an answer on this point."
+  },
+  {
+   "kind": "records",
+   "name": "Winter Road Cuts",
+   "look": "Sled runners hang in pairs with a winter's news cut down each blade.",
+   "close": "The deepest cuts belong to the year the whole road boils.",
+   "reads": "From the men who carry salt by night to those who take the dawn road."
+  },
+  {
+   "kind": "plant",
+   "name": "Snow Peaches",
+   "look": "Pink mushrooms crowd the warm side of a wall of ice.",
+   "close": "Their caps carry the round marks of hungry bathers testing them with chopsticks."
+  },
+  {
+   "kind": "plant",
+   "name": "Sulphur Lace",
+   "look": "Yellow frills grow around the spout of a scalding spring.",
+   "close": "An apothecary's little shears leave a scalloped edge along the older growth."
+  },
+  {
+   "kind": "person",
+   "name": "Steam Barber",
+   "look": "A barber sharpens a razor on a belt stretched between two hot pipes.",
+   "close": "Half his own chin still wears a beard of icicles.",
+   "says": "Sit quick if you want both cheeks done before she blows again.",
+   "wants": "a cake of soap"
+  },
+  {
+   "kind": "person",
+   "name": "Last Sled Granny",
+   "look": "A small woman in an enormous fur hat keeps a team of dogs facing home.",
+   "close": "The lead dog has a pair of her good mittens on its front paws.",
+   "says": "My boys say the road is gone but my dogs say different.",
+   "wants": "dried meat for the team"
+  },
+  {
+   "kind": "perilous",
+   "name": "Baron's Seal Ring",
+   "look": "A gold ring spins on a jet of boiling water above a grate.",
+   "close": "A shred of glove leather still clings to the band."
+  },
+  {
+   "kind": "perilous",
+   "name": "Blue Ice Antlers",
+   "look": "A fine rack of silver tipped antlers rests on a melting arch above the mud.",
+   "close": "A broken harness strap bears the crest of the winter post."
+  },
+  {
+   "kind": "spring",
+   "name": "Warm Rain Eaves",
+   "look": "Steam beads on the underside of a slate roof and falls in warm rain.",
+   "close": "Two hollows in the slate fit the bare heels of the tallest sled driver."
+  },
+  {
+   "kind": "altar",
+   "name": "Shrine of Spare Heat",
+   "look": "A little brick stove holds out its ash pan towards the road.",
+   "close": "Grateful drivers stick clay models of all their toes along the rim."
+  },
+  {
+   "kind": "machine",
+   "name": "Thaw Plough",
+   "look": "A V of copper pipes on a sled points down the frozen road.",
+   "close": "The steering handles wear thick sleeves cut from a bath keeper's winter coat."
+  },
+  {
+   "kind": "statue",
+   "name": "Onyx Belly Toad",
+   "look": "A fat stone toad sprawls across a ditch with a black jewel for a belly.",
+   "close": "Steam finds its way through the curled tips of its moustache."
+  },
+  {
+   "kind": "vantage",
+   "name": "Clear Patch in the Ice",
+   "look": "A warm palm print opens a window in a blue wall of ice.",
+   "close": "A light rub brings the far banks into sharp sight."
+  },
+  {
+   "kind": "nest",
+   "name": "Pool Monkey's Tub",
+   "look": "A red face rises from a wooden tub lined with stolen towels.",
+   "close": "A small wet hand reaches over the rim to feel for the next towel."
+  },
+  {
+   "kind": "game",
+   "name": "Egg Pool Stakes",
+   "look": "Copper coins sit in little piles beside a rack of numbered egg spoons.",
+   "close": "The longest spoon reaches a hot crack the others miss."
+  },
+  {
+   "kind": "vault",
+   "name": "Winter Toll House",
+   "look": "A block of black iron plugs the pay hatch and bears a mitten shaped hollow.",
+   "close": "Small bare fingers have left skin on the iron round the thumb.",
+   "key": "Right Iron Mitten"
+  },
+  {
+   "kind": "cache",
+   "name": "Dry Step",
+   "look": "One stone stays free of snow and spray on a long wet ledge.",
+   "close": "A sled driver's grease cloth folds neatly under the lip."
+  },
+  {
+   "kind": "trace",
+   "name": "Blue Soap Trail",
+   "look": "Blue bubbles cling to the bank in clumps at each bend of a thaw ditch.",
+   "close": "A torn wash net drags a thin line between them."
+  },
+  {
+   "kind": "echo",
+   "name": "Ice Mason's Bench",
+   "look": "Square blocks rise out of the steam in a bridge that stops in midair.",
+   "close": "Your wrists feel the weight of the next block and the awful heat below."
+  },
+  {
+   "kind": "bell",
+   "name": "Boiling Kettle Choir",
+   "look": "A rack of spouted kettles sits across a single steam vent.",
+   "close": "The keeper crimps each spout to give it the cry of a different road bird.",
+   "call": "Curlews scream over the ford in the dead of winter."
+  }
+ ],
+ "stairs": [
+  "Red steps fall away into white steam and a sled bell jingles out of sight.",
+  "A rail wrapped in towels leads down beside a pipe full of knocking ice.",
+  "Under a blue arch the road drops steeply to the sound of someone chopping a way through."
+ ]
 }

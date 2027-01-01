@@ -171,5 +171,170 @@
    ],
    "answer": "The listener tucks the quilt under the edge of a hill."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Box of Tomorrow",
+   "look": "A square of dawn leaks round the lid of a box on the master’s nightstand.",
+   "close": "A small hand has written ‘after breakfast’ over the crack in thick black ink."
+  },
+  {
+   "kind": "container",
+   "name": "Tortoise Teapot",
+   "look": "A teapot on four stumpy legs plods along the shore in search of its cup.",
+   "close": "The lid bears the tracks of a much smaller pot riding on its back."
+  },
+  {
+   "kind": "container",
+   "name": "General's Dumpling",
+   "look": "A dough chest big enough for a horse sits in a dish of black vinegar.",
+   "close": "A cook has pinched the whole battle into the folds along the top."
+  },
+  {
+   "kind": "remains",
+   "name": "Man of Straw",
+   "look": "A dead woodcutter lies in a spill of straw that pours from his sleeves.",
+   "close": "The last line on his axe reads ‘and all his strength turned to straw.’"
+  },
+  {
+   "kind": "remains",
+   "name": "Last Mourner",
+   "look": "A woman in white lies cold on the quilt with her cheek against a mountain.",
+   "close": "Her tears have cut a pass through which a village carries its dead."
+  },
+  {
+   "kind": "records",
+   "name": "Roadside Correction",
+   "look": "A huge wet cross blots out a stretch of road and a new line curls round it.",
+   "close": "A cart with ink on its wheels waits for the last few words to dry.",
+   "reads": "Where I say the traveller goes home, please read the following instead."
+  },
+  {
+   "kind": "records",
+   "name": "Sleeptalk Almanac",
+   "look": "Little moons wax and wane down the open pages of a book bound in night blue silk.",
+   "close": "On the night the master dies the moon stays round under your thumb.",
+   "reads": "These are the words he speaks between the last cup and the first cockcrow."
+  },
+  {
+   "kind": "plant",
+   "name": "Candied Mountains",
+   "look": "A ridge of hawthorn peaks shines under a crust of clear sugar.",
+   "close": "A line of tiny pick marks climbs from a village of bad teeth."
+  },
+  {
+   "kind": "plant",
+   "name": "Long Life Moss",
+   "look": "Soft green beards grow from the word ‘old’ on a stone beside the bed.",
+   "close": "A little comb lies tangled in the beard of the youngest stone."
+  },
+  {
+   "kind": "person",
+   "name": "Very Small Emperor",
+   "look": "A man in a dragon robe stands on a walnut and stamps his foot.",
+   "close": "His court kneels in the cracks of the shell with their hats in their hands.",
+   "says": "I asked for a little kingdom and the old fool took me at my word.",
+   "wants": "a larger nut"
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Pauses",
+   "look": "A woman gathers long stretches of silence onto a spindle of bone.",
+   "close": "The spindle turns past her ear and for a moment even your heart falls quiet.",
+   "says": "Speak slowly, dear, I need enough for a whole night.",
+   "wants": "a sigh of relief"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Slipper",
+   "look": "A silver slipper rides the crest of a linen wave that breaks over a reef of teeth.",
+   "close": "A row of tooth marks runs up the heel from the last time the reef took a bite."
+  },
+  {
+   "kind": "perilous",
+   "name": "Crane's Letter",
+   "look": "A gold letter hangs from the bill of a crane wading through a sea of boiling ink.",
+   "close": "The address changes with each name the master mutters in his sleep."
+  },
+  {
+   "kind": "spring",
+   "name": "Cup of Good Rain",
+   "look": "A tiny cloud rains into a cup beneath the words ‘and the drought broke.’",
+   "close": "A thirsty ant has worn a path through the sugar on the rim."
+  },
+  {
+   "kind": "altar",
+   "name": "Place at Supper",
+   "look": "A pair of long chopsticks waits across an offering bowl the size of a pond.",
+   "close": "A village on the far lip holds out its bowls too."
+  },
+  {
+   "kind": "machine",
+   "name": "Winding Bedpost",
+   "look": "A bedpost with a crank winds the road up like a bolt of cloth.",
+   "close": "A milestone pokes through the folds where the master skips a dull stretch."
+  },
+  {
+   "kind": "statue",
+   "name": "Pearl Diver",
+   "look": "A clay diver kneels on a pillow with a pink pearl swelling in his ear.",
+   "close": "Inside the pearl a tiny sea climbs the stairs of his childhood home."
+  },
+  {
+   "kind": "vantage",
+   "name": "Eye of the Needle",
+   "look": "A needle taller than a pine holds a loop of moonlight over the folds of the quilt.",
+   "close": "The far hills squeeze close together when you put your eye to the thread."
+  },
+  {
+   "kind": "nest",
+   "name": "Den of Footnotes",
+   "look": "A family of ink foxes curls under the turned corner of the sky.",
+   "close": "The cubs have chewed the tails off all the long words within reach."
+  },
+  {
+   "kind": "game",
+   "name": "Toss for the Ending",
+   "look": "A coin spins on its edge between a velvet purse and a paper grave.",
+   "close": "On one face the master wakes laughing and on the other his pupils tie his shroud."
+  },
+  {
+   "kind": "vault",
+   "name": "Door in the Yawn",
+   "look": "An ivory door stands far back in the open mouth of a yawning hill.",
+   "close": "Through a gap in the teeth you hear a mother singing her baby to sleep.",
+   "key": "Mother’s Milk Tooth"
+  },
+  {
+   "kind": "cache",
+   "name": "Pocket in the Sea",
+   "look": "A patch of blue cloth buttons over a dry hollow in the bedside sea.",
+   "close": "A sailor has stitched a little anchor through both layers to keep his place."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Lost Words",
+   "look": "Wet words crawl out of a listener’s ear print and leave little tails in the linen.",
+   "close": "The word ‘hurry’ gets farther between steps than the rest."
+  },
+  {
+   "kind": "echo",
+   "name": "Warm Dent",
+   "look": "A hollow the shape of the master’s head breathes slowly in the side of a hill.",
+   "close": "For a moment you know the ending and how much he hates to say it."
+  },
+  {
+   "kind": "bell",
+   "name": "Rooster of Dusk",
+   "look": "A paper rooster hangs by the tail from the last red streak of sunset.",
+   "close": "Someone has tied a black funeral thread round its beak in a neat bow.",
+   "call": "A cock crows backwards and beds creak all down the valley."
+  }
+ ],
+ "stairs": [
+  "A page turns underfoot and the stair runs down the spine to the rustle of silk.",
+  "Beyond the pillow edge a snore draws the curtains apart over a deep flight of steps.",
+  "Little lamps nod off one by one down the hill to the sound of a lullaby."
+ ]
 }

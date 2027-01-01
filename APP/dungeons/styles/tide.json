@@ -172,5 +172,170 @@
    "sign": "Every second cargo seal has been cut away.",
    "aim": "split the haul with the night watch"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Porcelain Customs Duck",
+   "look": "A blue duck with a lid along its back floats upright in a basket of reeds.",
+   "close": "A red line at the neck marks how deep it may sink before duty falls due."
+  },
+  {
+   "kind": "container",
+   "name": "Pepper Merchant's Cube",
+   "look": "A cube of fragrant wood has a sliding face on every side.",
+   "close": "At the corners the word Rice breaks up into parts of six different merchant seals."
+  },
+  {
+   "kind": "container",
+   "name": "Quarantine Coffin",
+   "look": "A narrow coffin rides on poles long enough to carry it from the next boat.",
+   "close": "An inspector has drawn a price on the lid for a man of just this length."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Pearl Diver",
+   "look": "A dead diver leans back against the wall with a great stone still tied to her feet.",
+   "close": "The cord up to her boat ends in the clean bite of a customs knife."
+  },
+  {
+   "kind": "remains",
+   "name": "Tea Taster",
+   "look": "A dry little corpse sits crosslegged on a raft of cork with a cup raised to its lips.",
+   "close": "A green tide mark inside the cup stands higher than the one on the man's teeth."
+  },
+  {
+   "kind": "records",
+   "name": "Book of Twice Paid Goods",
+   "look": "A book with lead pages lies spread under a film of green water.",
+   "close": "The scrape of a stylus links each cargo to its new name on the way out.",
+   "reads": "On the return of goods cast back by the sea, let the second clerk take heed."
+  },
+  {
+   "kind": "records",
+   "name": "Eel Skin Appeal",
+   "look": "A plea in gold ink coils round a post just below the high tide mark.",
+   "close": "A long scar in the skin splits the signature of the lord of the deeps.",
+   "reads": "To my brother who sits on dry land, I ask the return of what is mine on these grounds."
+  },
+  {
+   "kind": "plant",
+   "name": "Seal Wax Weed",
+   "look": "Scarlet bladders bob on thin stalks between the bricks of the quay.",
+   "close": "A burst one takes the print of a thumb right down to the whorls."
+  },
+  {
+   "kind": "plant",
+   "name": "Spice Barnacles",
+   "look": "A clump of striped shells opens and shuts in a cloud of yellow spice.",
+   "close": "The tips of their little fans stain a scrap of sail the colour of the emperor's robe."
+  },
+  {
+   "kind": "person",
+   "name": "Licensed Wading Boy",
+   "look": "A boy on tall stilts wears his licence tied round one knee.",
+   "close": "A second licence on the other knee lets him work when the tide comes in.",
+   "says": "Up to here I'm a porter and after that I'm a boat.",
+   "wants": "a dry pair of socks"
+  },
+  {
+   "kind": "person",
+   "name": "Interpreter of Fish",
+   "look": "A thin lady holds a mullet to her ear and nods at its open mouth.",
+   "close": "Her other hand keeps a running bill for each word the fish gets in.",
+   "says": "He admits to crossing the gate but disputes the charge on his scales.",
+   "wants": "a pinch of river salt"
+  },
+  {
+   "kind": "perilous",
+   "name": "Saffron Parcel",
+   "look": "With each wave the sluice jaws snap shut a little nearer a drifting packet of saffron.",
+   "close": "Purple thread through the corners marks the packet for the palace broth."
+  },
+  {
+   "kind": "perilous",
+   "name": "Ivory Compass",
+   "look": "An ivory compass turns on a shelf beyond a pool alive with stingrays.",
+   "close": "Its needle points straight at a nail driven into the shelf by a crooked pilot."
+  },
+  {
+   "kind": "spring",
+   "name": "Freshwater Eye",
+   "look": "A round patch of clear water wells up through the green brine without a ripple.",
+   "close": "A cup on a jointed arm follows the patch as it moves with the moon."
+  },
+  {
+   "kind": "altar",
+   "name": "Sea Gate Toll Dish",
+   "look": "A dish of black shell rests on the open jaws of a bronze fish.",
+   "close": "Small coins stick edgewise in the gills where tired sailors miss the dish."
+  },
+  {
+   "kind": "machine",
+   "name": "Ebb Clock",
+   "look": "A heavy float turns a wheel marked with the phases of the moon.",
+   "close": "The clerk's brush adds an extra hour of high water on market days."
+  },
+  {
+   "kind": "statue",
+   "name": "Coral Customs Wife",
+   "look": "A woman of white coral weighs a sapphire tear against a handful of sand.",
+   "close": "A ship no bigger than a pea lies wrecked on the far side of the tear."
+  },
+  {
+   "kind": "vantage",
+   "name": "Diver's Copper Hood",
+   "look": "A copper hood sticks out of the floor with a dry lip just wide enough for your head.",
+   "close": "A smuggler has drawn a moustache on the clear stone just where the inspector's face goes."
+  },
+  {
+   "kind": "nest",
+   "name": "Counting Octopus",
+   "look": "A pale octopus keeps an arm in each groove of a counting tray.",
+   "close": "The suckers know the weight of silver and flick the tin pieces back."
+  },
+  {
+   "kind": "game",
+   "name": "Last Copper Wager",
+   "look": "A saucer of coins floats in a basin beside a sign offering the pot to whoever sinks it.",
+   "close": "A little hole under the painted lotus lets the dealer drain the basin with his toe."
+  },
+  {
+   "kind": "vault",
+   "name": "Bonded Pearl Gate",
+   "look": "Two slabs of shell meet at a socket with ridges like the inside of a conch.",
+   "close": "The ridges wind the wrong way for any shell sold on the wharf.",
+   "key": "Left Turning Conch"
+  },
+  {
+   "kind": "cache",
+   "name": "Buoy Below Water",
+   "look": "A patched leather float strains at a short line under a stone lip.",
+   "close": "A reef knot joins the line to a loop marked with the night watch's share."
+  },
+  {
+   "kind": "trace",
+   "name": "Runaway Pearls",
+   "look": "Little pearls roll uphill against the pull of the tide in a single file.",
+   "close": "A fine line through their centres draws them one by one towards a gap too small for a customs stamp."
+  },
+  {
+   "kind": "echo",
+   "name": "Undertow Thumb",
+   "look": "A whirlpool the size of a coin turns in the hollow of a great stone thumb.",
+   "close": "Your breath stops and every stream that feeds the sea runs cold across your tongue."
+  },
+  {
+   "kind": "bell",
+   "name": "Duty Chimes",
+   "look": "Shells of rising size hang over a paddle that dips into the stream of incoming goods.",
+   "close": "The lowest shell has a wad of silk in its throat for the captain's parcels.",
+   "call": "A bright run of notes ends in a shout for papers."
+  }
+ ],
+ "stairs": [
+  "The stair sinks under green water where a clerk blows bubbles in a steady count.",
+  "Down a ramp of green brick, crates knock for leave to enter.",
+  "The tide draws back from a stair and a thousand shells click shut on the risers."
  ]
 }

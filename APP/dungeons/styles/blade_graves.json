@@ -171,5 +171,170 @@
    ],
    "answer": "The worker ties the screens shut against the wind."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Barber's Long Case",
+   "look": "A row of buried swords parts its hilts neatly down the middle over a sharkskin case.",
+   "close": "For each sword that chose him the barber shaves a bald spot on the case."
+  },
+  {
+   "kind": "container",
+   "name": "Widow's Footstool",
+   "look": "A squat box with scabbards for legs stands at the head of a tall grave.",
+   "close": "Deep heel dents put the widow just high enough to polish the pommel."
+  },
+  {
+   "kind": "container",
+   "name": "Jar of Bad Habits",
+   "look": "A clay jar wears a crown of sword guards bent round like bracelets.",
+   "close": "Each guard bears the same rebuke in a different hand, ‘Stop catching blows on me.’"
+  },
+  {
+   "kind": "remains",
+   "name": "Silk Dyer's Bones",
+   "look": "Purple finger bones rest in the flutes of a sword grip white with frost.",
+   "close": "The silk round the wrist still matches the tassel down to the last stripe."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Under the Anvil",
+   "look": "A dead man crouches under a small anvil strapped high on his back.",
+   "close": "His porter’s badge says he charges by weight and comes down free."
+  },
+  {
+   "kind": "records",
+   "name": "Roll of Refusals",
+   "look": "A strip of hide runs from blade to blade with a row of red ears painted along it.",
+   "close": "Under each ear the Registrar records what the rejected hand did next.",
+   "reads": "I keep the complaints against the steel in the order in which I hear them."
+  },
+  {
+   "kind": "records",
+   "name": "Joiner's Grave Plan",
+   "look": "Fine saw cuts map the graves across the seat of a pine bench.",
+   "close": "A curl of wood springs up where the joiner cuts a new path over the old one.",
+   "reads": "Brother, set the bench with its lame leg uphill and follow the grain."
+  },
+  {
+   "kind": "plant",
+   "name": "Razor Chives",
+   "look": "Green blades ring a cook’s cleaver buried to the eye in scree.",
+   "close": "Each leaf has a square hole near its tip for hanging on a hook."
+  },
+  {
+   "kind": "plant",
+   "name": "Scabbard Lac",
+   "look": "Red beetles lay thick ridges of wax on the sunny sides of the sheaths.",
+   "close": "Tiny rake marks end at a sign asking gatherers to leave the winter coat."
+  },
+  {
+   "kind": "person",
+   "name": "Callus Broker",
+   "look": "A man in silk rubs a brick between his palms beside a fan of keen edges.",
+   "close": "Each fingertip carries its own price in ink.",
+   "says": "How soon do you need to look like a mason?",
+   "wants": "a brick of coarse salt"
+  },
+  {
+   "kind": "person",
+   "name": "Goose Girl",
+   "look": "A girl with a switch drives a flock of waddling short swords up the slope.",
+   "close": "A strand of goose down clings to the little blade that keeps falling behind.",
+   "says": "They chose me at dawn and the geese still need feeding.",
+   "wants": "a good long cord"
+  },
+  {
+   "kind": "perilous",
+   "name": "Coin on the Grindstone",
+   "look": "A gold coin rolls in the groove of a great spinning stone between two showers of sparks.",
+   "close": "The emperor’s face wears thinner with every turn."
+  },
+  {
+   "kind": "perilous",
+   "name": "Embroidered Arm Sling",
+   "look": "A silk sling hangs by one thread beyond a ledge of loose sword points.",
+   "close": "The stitches show a man learning to eat rice with his other hand."
+  },
+  {
+   "kind": "spring",
+   "name": "Quench Water Ladle",
+   "look": "Steam curls from a long iron ladle balanced across two guards.",
+   "close": "A smith has beaten a spout into the rim on the side away from the blades."
+  },
+  {
+   "kind": "altar",
+   "name": "Hearth of Retired Blades",
+   "look": "Blunt swords lean in over a brick hearth with a begging bowl on the coals.",
+   "close": "The bowl bears the thumb seals of smiths too old to lift a hammer."
+  },
+  {
+   "kind": "machine",
+   "name": "Tassel Loom",
+   "look": "A treadle sends a shiver through silk warps stretched from the loom to distant hilts.",
+   "close": "The weaver has chalked a sandal print where a second pair of feet can help."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Nail Cutter",
+   "look": "A stone giant trims a ruby thumbnail with a sword no longer than a chopstick.",
+   "close": "The sculptor gives him the dirty nails of a man who digs graves."
+  },
+  {
+   "kind": "vantage",
+   "name": "Sword Polisher's Mirror",
+   "look": "A sheet of bright steel tilts above the cairns on a forked pole.",
+   "close": "Greasy brow marks show where the polisher rests his head to watch the paths behind him."
+  },
+  {
+   "kind": "nest",
+   "name": "Marten's Mail Shirt",
+   "look": "A yellow throat peeps through the neck of a mail shirt stretched between sword grips.",
+   "close": "Small teeth have worked a second door through the links at the cuff."
+  },
+  {
+   "kind": "game",
+   "name": "Guess the Trade",
+   "look": "A bronze hand turns on a pin above a ring of little tools and coin cups.",
+   "close": "The thumb points to the ink brush while the little finger cheats toward the dice."
+  },
+  {
+   "kind": "vault",
+   "name": "Chest of Two Masters",
+   "look": "Two swords cross over a bronze chest with a deep notch where their guards meet.",
+   "close": "The smiths have each struck their seal half over the other’s name.",
+   "key": "Double Tongue"
+  },
+  {
+   "kind": "cache",
+   "name": "Cobbler's False Heel",
+   "look": "One straw sandal on a pauper’s grave has a heel thick enough for a prince.",
+   "close": "A fresh stitch of hemp holds the flap down against the mountain wind."
+  },
+  {
+   "kind": "trace",
+   "name": "Trail of Iron Filings",
+   "look": "Black curls of steel cling to a line of sandal prints running between the graves.",
+   "close": "The left foot drags until the marks of a walking sword join it."
+  },
+  {
+   "kind": "echo",
+   "name": "Palm Hollow",
+   "look": "A hollow in the rock fits a whole hand and aches in the cold.",
+   "close": "Under your palm an old sword master feels for the strings of his first lute."
+  },
+  {
+   "kind": "bell",
+   "name": "Dinner Triangle",
+   "look": "Three broken sword tips hang from a cook’s bent spit above a dented pan.",
+   "close": "The loudest tip has a bean stuck to it.",
+   "call": "Steel sings out and hungry voices ask what’s cooking."
+  }
+ ],
+ "stairs": [
+  "Cold air whistles through the open ends of scabbards laid as steps down the ridge.",
+  "The path drops between two ranks of hilts that click round to watch your hands.",
+  "Below the last cairn a hammer rings and violet sparks skip up the stair."
+ ]
 }

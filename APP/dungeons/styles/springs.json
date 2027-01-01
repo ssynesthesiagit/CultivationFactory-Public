@@ -170,5 +170,170 @@
   }
  ],
  "lord": "Mistress of Steam",
- "aim": "keep the deepest bath hot for a single guest"
+ "aim": "keep the deepest bath hot for a single guest",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Travelling Robe Chest",
+   "look": "A long cedar chest bumps past on a raft of tied bath stools.",
+   "close": "A porter has added a little rudder to the end marked Keep Dry."
+  },
+  {
+   "kind": "container",
+   "name": "Soap Seller's Clam",
+   "look": "A bubble bursts on the shell of a blue clay clam and its jaws snap shut.",
+   "close": "The seller carves the same sly smile into every cake of soap on his sign."
+  },
+  {
+   "kind": "container",
+   "name": "Innkeeper's Kettle",
+   "look": "A black kettle as broad as a tub sits on a grate over a crack in the floor.",
+   "close": "A painted carp on the lid has shed its scales in the heat."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Cold Porter",
+   "look": "A dead porter floats between two buckets still tied to his shoulder pole.",
+   "close": "Blue dye runs from a rival inn’s seal under his collar."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Pearl Diver",
+   "look": "A skeleton in lead sandals stands at the bottom of a pool clear to the last tile.",
+   "close": "Two finger bones still pinch the little brass clip for his nose."
+  },
+  {
+   "kind": "records",
+   "name": "Wall of Complaints",
+   "look": "Brush marks in pine tar run across a wall where the steam strips off ordinary ink.",
+   "close": "The writing gets bigger as the floor sinks and the guests drift farther away.",
+   "reads": "We pay for a cold plunge and get boiled like dumplings in our own tubs."
+  },
+  {
+   "kind": "records",
+   "name": "Pipe Maker's Apron",
+   "look": "A leather apron hangs spread wide with the course of every pipe burnt into it.",
+   "close": "Fresh blue stitches take a sharp turn at the fence.",
+   "reads": "For my apprentice, who still gets lost between the well and the taps."
+  },
+  {
+   "kind": "plant",
+   "name": "Bath Snow",
+   "look": "White crystals pile up like snow on a rail too hot for bare hands.",
+   "close": "The ridge bears the tracks of a tiny rake made from a broken comb."
+  },
+  {
+   "kind": "plant",
+   "name": "Steam Mint",
+   "look": "Sprigs of mint poke through the drain holes of a pair of high wooden sandals.",
+   "close": "Each wet leaf carries the sharp smell of the inn’s costly foot wash."
+  },
+  {
+   "kind": "person",
+   "name": "Admiral of Tubs",
+   "look": "A small boy in a towel hat commands a fleet of tubs tied nose to tail.",
+   "close": "His flag shows a fat carp with a broom through its fins.",
+   "says": "You can have the rear tub if you can make it stop going round.",
+   "wants": "a straight pole"
+  },
+  {
+   "kind": "person",
+   "name": "Ice Peddler",
+   "look": "A woman in winter gloves crouches over a square of fast shrinking ice.",
+   "close": "A silver tael sinks slowly into the spot where she weighs out a guest’s share.",
+   "says": "Buy it now or lick it off the floor for free.",
+   "wants": "a roll of thick wool"
+  },
+  {
+   "kind": "perilous",
+   "name": "Tortoiseshell Comb",
+   "look": "A fine comb rides a cake of soap toward a drain that gulps down whole planks.",
+   "close": "A hank of white hair streams out behind it like a tail."
+  },
+  {
+   "kind": "perilous",
+   "name": "Blue Silk Sash",
+   "look": "A silk sash hangs from the tap across a row of vents spitting jets of steam.",
+   "close": "The free end bears the round red stamp of a guest who pays by the year."
+  },
+  {
+   "kind": "spring",
+   "name": "Cold Carp's Beard",
+   "look": "Water beads on the long copper whiskers of a carp set apart from the hot pipes.",
+   "close": "A ring of little tongue prints breaks the frost beneath its chin."
+  },
+  {
+   "kind": "altar",
+   "name": "Basin of First Water",
+   "look": "A shallow basin waits under a shrine roof made of overlapping blue fish scales.",
+   "close": "Each gift of salt leaves a white tide line on the god’s bare ankles."
+  },
+  {
+   "kind": "machine",
+   "name": "Mixing Crab",
+   "look": "A crab of red copper grips a pair of pipe stems in its claws.",
+   "close": "A polished spot on its back fits the butt of a bath brush."
+  },
+  {
+   "kind": "statue",
+   "name": "Lady of Long Soaks",
+   "look": "A stone lady sits chin deep in the floor with an opal balanced on her head.",
+   "close": "A snail has laid a string of pink eggs along the arch of her left brow."
+  },
+  {
+   "kind": "vantage",
+   "name": "Steam Break",
+   "look": "A spinning fan cuts a round window through the steam at every turn.",
+   "close": "A tally of passing tubs runs along the sill in wet fingerprints."
+  },
+  {
+   "kind": "nest",
+   "name": "Hot Spring Otter",
+   "look": "A sleek head rises from a heap of towels piled on the only dry bench.",
+   "close": "The best towels line a little pool just deep enough for pups."
+  },
+  {
+   "kind": "game",
+   "name": "Catch the Tail",
+   "look": "Painted fish spin round a washbasin with a bamboo ring and a dish of stakes beside it.",
+   "close": "A twist of wire tucks the winning tail flat when the water runs hot."
+  },
+  {
+   "kind": "vault",
+   "name": "Private Bath Door",
+   "look": "A door of green bronze rises straight from the pool with a single deep socket above water.",
+   "close": "Lime crusts the outline of a guest’s hand holding a fan against the metal.",
+   "key": "Folded Iron Fan"
+  },
+  {
+   "kind": "cache",
+   "name": "Sandal Rack Parcel",
+   "look": "A roll of waxed cloth peeps out behind the sandals on the row for infants.",
+   "close": "Two huge clogs stand guard among the little shoes."
+  },
+  {
+   "kind": "trace",
+   "name": "Dry Footprints",
+   "look": "Dry soles leave pale marks on the steaming slats all the way from the cold pipe.",
+   "close": "Crumbs of cork cling to each heel where the thief plugs the leaks."
+  },
+  {
+   "kind": "echo",
+   "name": "Still Pool",
+   "look": "A round patch of water stays flat even when a tub ploughs through it.",
+   "close": "A river master draws a long breath in your chest and the whole bath cools."
+  },
+  {
+   "kind": "bell",
+   "name": "Refund Gong",
+   "look": "A brass pan hangs by the till with a dipper tied to its rim.",
+   "close": "The word Refund lies under a fresh coat of paint already peeling in the steam.",
+   "call": "A wild clang and a chorus of demands for cold water."
+  }
+ ],
+ "stairs": [
+  "Blue tiles slope down past the burst pipe to the slap of wood on water.",
+  "Steam rolls up the ladder in rings while someone below calls for another bucket.",
+  "A cool draught lifts the mat over a stair where carp tails drum against the slats."
+ ]
 }

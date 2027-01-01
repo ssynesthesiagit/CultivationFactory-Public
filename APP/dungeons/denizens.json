@@ -13,7 +13,15 @@
       "A voice recites the names of villages across the border.",
       "Someone has rubbed the crest off a row of copper badges.",
       "The smell of millet cakes rises from a soldier’s old helmet."
-    ]
+    ],
+    "doors": [
+      "Somebody in there recites the names of villages, one by one.",
+      "You smell millet cakes and wet wool.",
+      "A bag is packed, unpacked and packed again.",
+      "Low voices argue about the way to the border."
+    ],
+    "carries": ["a strip of a travel permit", "a copper badge with the crest rubbed off", "a bag of soil from a village"],
+    "talk": "“We are leaving. Are you here to stop us or to let us leave?”"
   },
   "oathkeepers": {
     "name": "The Bound Hands",
@@ -29,7 +37,15 @@
       "A bell rings once and a voice answers with a date.",
       "White cords tie sword hilts to wrists.",
       "A copy of the oath lies open under four iron weights."
-    ]
+    ],
+    "doors": [
+      "A bell rings once, and a voice answers with a date.",
+      "Several people breathe in time.",
+      "You hear steps: nine one way, nine back.",
+      "Somebody reads the same sentence aloud again and again."
+    ],
+    "carries": ["a white wrist cord", "a copy of an oath with nine thumb prints", "a bronze seal"],
+    "talk": "“Nobody passes. We have sworn it. Give us a reason that an oath can bend round.”"
   },
   "tomb_robbers": {
     "name": "The Hollow Spades",
@@ -45,7 +61,15 @@
       "Fresh dirt falls through a split in a sack.",
       "A string of burial coins swings from a belt.",
       "A clay face lies in pieces beside a pry bar."
-    ]
+    ],
+    "doors": [
+      "A chisel taps, stops, and taps again.",
+      "Dirt runs off a shovel.",
+      "Somebody counts coins under their breath and starts over.",
+      "A voice says: careful, that one had relatives."
+    ],
+    "carries": ["a string of burial coins", "a clay face, glued", "a set of thin iron picks"],
+    "talk": "“Easy. There is enough in the ground for everybody. Nearly.”"
   },
   "smugglers": {
     "name": "The False Bottoms",
@@ -61,7 +85,15 @@
       "A guard’s stamp dries on a sheet of blank permits.",
       "A low whistle draws an answer from inside a barrel.",
       "Wax flakes off the false bottom of a basket."
-    ]
+    ],
+    "doors": [
+      "A low whistle, and a whistle that answers.",
+      "You smell tea, far too much tea.",
+      "Crates slide over the floor, very slowly.",
+      "Somebody says a price, and somebody laughs."
+    ],
+    "carries": ["a sheet of blank permits", "a brick of tea with a hole in it", "a false thumb"],
+    "talk": "“You have not seen us, we have not seen you. What is that worth?”"
   },
   "bandits": {
     "name": "The Thorn Toll",
@@ -77,7 +109,15 @@
       "A knife pins a list of tolls to a plank.",
       "Someone rattles a bowl full of loose teeth.",
       "Cut purse strings lie in a heap around a stool."
-    ]
+    ],
+    "doors": [
+      "Dice roll, and somebody swears.",
+      "A knife goes into wood, again and again.",
+      "You smell cheap wine and roasted onion.",
+      "Somebody does an impression of a begging merchant. The others roar."
+    ],
+    "carries": ["a bowl of teeth", "a handful of cut purse strings", "a ring with the finger mark still in it"],
+    "talk": "“There is a toll. There has always been a toll, since this morning.”"
   },
   "pirates": {
     "name": "The Split Oar",
@@ -93,7 +133,15 @@
       "A torn sail serves as a cloth for dividing coins.",
       "Tar and lime cling to a coil of rope.",
       "A whistle sounds the call to board."
-    ]
+    ],
+    "doors": [
+      "Somebody sings a rowing song and the others hit the floor in time.",
+      "You smell tar and limes.",
+      "A chain runs out, link by link.",
+      "A hook scrapes along the wall, taking its time."
+    ],
+    "carries": ["a shark tooth on tarred string", "a captain's brass button", "a chart with one island cut out"],
+    "talk": "“Boarders or cargo? Say it quickly.”"
   },
   "rival_party": {
     "name": "The Other Expedition",
@@ -109,7 +157,15 @@
       "Someone argues about the shares of a find.",
       "Four packs sit open around a little stove.",
       "A scout rubs out the last chalk arrow."
-    ]
+    ],
+    "doors": [
+      "Somebody argues about shares.",
+      "A small stove hisses and you smell noodles.",
+      "A pen scratches. Somebody paces out the floor and calls the numbers.",
+      "Somebody in there tells an old delver's joke, and nobody laughs."
+    ],
+    "carries": ["a half finished map", "a signed contract for shares", "a good tin spoon"],
+    "talk": "“Oh. You as well. Shall we both pretend that we were first?”"
   },
   "blood_cult": {
     "name": "The Red Cups",
@@ -125,7 +181,14 @@
       "Clean knives lie in a neat row on red cloth.",
       "A sleeve rolls back over a ladder of small scars.",
       "A chant stops as a silver lancet changes hands."
-    ]
+    ],
+    "doors": [
+      "A drop falls into metal, every few breaths.",
+      "You smell iron, and under it roses.",
+      "A chant stops in the middle of a word.",
+      "Somebody sharpens something very small."
+    ],
+    "carries": ["a small silver lancet", "a red lacquer cup", "a ledger of names and pints"]
   },
   "death_cult": {
     "name": "The Last Vigil",
@@ -141,7 +204,15 @@
       "A soft voice reads tomorrow’s date over an empty coffin.",
       "Fresh incense burns in a cracked jawbone.",
       "A white hood turns at the sound of a bell."
-    ]
+    ],
+    "doors": [
+      "Somebody weeps in there, as steadily as others knit.",
+      "You smell incense and cold earth.",
+      "A soft voice reads out a date. It is tomorrow's.",
+      "A lid is fitted, lifted, and fitted again."
+    ],
+    "carries": ["a pair of straw shoes for the dead", "a white mourning hood", "a list of tomorrow's dead"],
+    "talk": "“You are early. Your name is down for another day.”"
   },
   "soldiers": {
     "name": "The Broken Standard",
@@ -157,7 +228,15 @@
       "A file of boot prints ends at a rack of spears.",
       "Someone counts off in a parade voice.",
       "Oiled shield rims catch the light in a straight line."
-    ]
+    ],
+    "doors": [
+      "Somebody counts off in a parade voice.",
+      "Three quiet taps on a drum.",
+      "You smell lamp oil and old leather.",
+      "Boots, in step. They turn at the wall and come back."
+    ],
+    "carries": ["a broken standard tip", "a soldier's pay book", "a whetstone worn thin"],
+    "talk": "“Halt. Who is your officer? We have lost ours.”"
   },
   "hermit_and_beasts": {
     "name": "The Hermit’s Kin",
@@ -173,7 +252,15 @@
       "A handprint and a paw print sit side by side in the dust.",
       "A worn robe lines a nest.",
       "A small pot of broth steams beside a pile of bones."
-    ]
+    ],
+    "doors": [
+      "A wooden spoon taps a bowl, and many feet come running.",
+      "Somebody tells a bedtime story. Something large sighs.",
+      "You smell broth and wet fur.",
+      "Something rubs its back against the other side of the door."
+    ],
+    "carries": ["a feeding bowl carved with a name", "a robe lined with shed fur", "a jar of good honey"],
+    "talk": "“Speak softly. Some of them are still asleep.”"
   },
   "beast_tamers": {
     "name": "The Brass Whistles",
@@ -189,7 +276,15 @@
       "A leather glove bears deep tooth marks.",
       "Little bells shake on a row of collars.",
       "A loop of rope pulls tight around an iron stake."
-    ]
+    ],
+    "doors": [
+      "A brass whistle gives two notes, and claws go quiet.",
+      "Little bells shake, low down.",
+      "You smell raw meat and brass polish.",
+      "Something pants, close to the gap under the door."
+    ],
+    "carries": ["a brass whistle", "a collar with little bells", "a glove full of tooth marks"],
+    "talk": "“Stand still. They watch your hands, and so do I.”"
   },
   "predators": {
     "name": "The Red Maw",
@@ -205,7 +300,14 @@
       "A low growl comes from behind a pile of stripped ribs.",
       "A bloody trail ends at a patch of clean floor.",
       "Two eyes follow the light without blinking."
-    ]
+    ],
+    "doors": [
+      "Something breathes in, long and slow. It has your smell.",
+      "You smell blood, and it is fresh.",
+      "A bone cracks. Something laps.",
+      "Claws cross stone, without any hurry."
+    ],
+    "carries": ["a fang as long as a finger", "a hide without a scratch", "the ring out of a stomach"]
   },
   "herd_and_hunter": {
     "name": "The Cornered Herd",
@@ -221,7 +323,14 @@
       "A hungry cry cuts through the sound of chewing.",
       "A horn tip sticks out of a deep scratch.",
       "Something circles just beyond the churned ground."
-    ]
+    ],
+    "doors": [
+      "Hooves shift on stone, many of them, close together.",
+      "Something snorts, and everything goes quiet.",
+      "You smell hay and fear.",
+      "A horn scrapes along the wall."
+    ],
+    "carries": ["a curved horn", "a tuft of winter wool", "a strip of sweet smelling musk"]
   },
   "hive": {
     "name": "The Wax Brood",
@@ -237,7 +346,14 @@
       "A steady hum shakes dust from the roof.",
       "A row of empty shells clings to the wall.",
       "Tiny legs work at a crack in a sealed cell."
-    ]
+    ],
+    "doors": [
+      "A hum comes through the wood, and your teeth feel it.",
+      "It is warm in there, and it smells of wax.",
+      "Thousands of little feet, all at once. Then none.",
+      "Something taps the door with two thin feelers."
+    ],
+    "carries": ["a lump of amber wax", "a wing like a window", "a jar of dark honey"]
   },
   "spirit_beasts": {
     "name": "The Old Kin",
@@ -253,7 +369,14 @@
       "A bowl of offerings slides into the dark.",
       "Pale sparks rise from a patch of shed fur.",
       "A clear note rings from a little shrine as its guest passes."
-    ]
+    ],
+    "doors": [
+      "A clear note hangs in there and does not stop.",
+      "The door is warm, and you smell plum flowers in the wrong season.",
+      "Something walks up the wall inside, and over your head.",
+      "The light under the door is the wrong colour."
+    ],
+    "carries": ["a hair that shines in the dark", "a shed claw of jade green", "a feather that is never wet"]
   },
   "poison_garden": {
     "name": "The Bitter Beds",
@@ -269,7 +392,15 @@
       "Dead flies float on a bowl of sweet water.",
       "A basket of flowers rustles from underneath.",
       "Fresh cuts on a stem drip green milk."
-    ]
+    ],
+    "doors": [
+      "Scissors snip, and something hisses.",
+      "You smell something sweet and your tongue goes numb.",
+      "Water is poured, and leaves move to meet it.",
+      "Somebody hums to the flowers. The flowers hum too."
+    ],
+    "carries": ["a phial of green milk", "a packet of seeds with a skull on it", "a gardener's glove, hardly melted"],
+    "talk": "“Do not touch the leaves. Do not touch me. Now, what do you want?”"
   },
   "puppet_masters": {
     "name": "The Wooden Hands",
@@ -285,7 +416,15 @@
       "Fine threads tighten over a line of painted faces.",
       "A hand winds a key in a wooden shoulder.",
       "A voice speaks from a mask on a stick."
-    ]
+    ],
+    "doors": [
+      "Wood knocks on wood, at a walking pace.",
+      "A key winds something up, click by click.",
+      "You hear a conversation, and both voices are the same voice.",
+      "Many strings creak, and no one speaks."
+    ],
+    "carries": ["a wooden hand that closes", "a winding key", "a mask with a moving jaw"],
+    "talk": "“They would like to know who you are. I am only holding the strings.”"
   },
   "duelists": {
     "name": "The Chalk Circle",
@@ -301,7 +440,15 @@
       "A silk glove lands in the doorway.",
       "A sword slides free by the width of a thumb.",
       "A second sets a sand timer on its end."
-    ]
+    ],
+    "doors": [
+      "Steel touches steel twice, politely.",
+      "Somebody calls a point.",
+      "A heel draws a line on the floor.",
+      "You hear one person clap, slowly."
+    ],
+    "carries": ["a silk glove", "a small sand timer", "a list of the beaten, in verse"],
+    "talk": "“One of us, one of you, or all of us at once. Or can you talk as well?”"
   },
   "mad_pilgrims": {
     "name": "The Barefoot Procession",
@@ -317,7 +464,15 @@
       "A voice calls out the same mile number again and again.",
       "A pilgrim pours good water into a worn shoe.",
       "A prayer wheel spins so fast its axle smokes."
-    ]
+    ],
+    "doors": [
+      "Somebody shouts a number. It is a mile, and it is always the same one.",
+      "Bare feet slap round and round.",
+      "A wheel whirrs so fast that it whines.",
+      "They are singing. Each of them sings something else."
+    ],
+    "carries": ["a worn shoe full of water", "a prayer wheel with a smoking axle", "a bead for every mile"],
+    "talk": "“Is this the mile? Is this the last mile? Say that it is!”"
   },
   "escaped_prisoners": {
     "name": "The Loose Irons",
@@ -333,7 +488,15 @@
       "A file rasps against a chain.",
       "A prison shirt hangs inside out to hide its number.",
       "A bent spoon scrapes mortar out of a joint."
-    ]
+    ],
+    "doors": [
+      "A file rasps, and stops when you stop.",
+      "A chain is set down link by link, by somebody who is trying to be quiet.",
+      "Somebody whispers: if they come in, run.",
+      "You smell old straw and sweat."
+    ],
+    "carries": ["a cut ankle ring", "a bent spoon with a sharp edge", "a shirt with the number picked out"],
+    "talk": "“We are not going back. Say that you are not here to take us back.”"
   },
   "treasure_eaters": {
     "name": "The Coin Nest",
@@ -349,7 +512,14 @@
       "A heap of gems shifts with a crunch.",
       "Two tooth marks meet in the middle of a silver bar.",
       "A broken lock still hangs from a strip of chest lid."
-    ]
+    ],
+    "doors": [
+      "Something chews, and it sounds like money.",
+      "Coins slide downhill under somebody heavy.",
+      "A happy little grunt, and a crunch.",
+      "Something small runs off with something that rings."
+    ],
+    "carries": ["a half chewed gold cup", "a gem with tooth marks", "a strip torn off a treasure chest"]
   },
   "shadow_troupe": {
     "name": "The Backstage Players",
@@ -365,7 +535,15 @@
       "A pair of clappers snaps shut.",
       "A moving shadow bows before its owner does.",
       "White face powder drifts from a rolled mat."
-    ]
+    ],
+    "doors": [
+      "Clappers snap, and a whole crowd breathes in.",
+      "Somebody practises a laugh until it is right.",
+      "You smell face powder and lamp smoke.",
+      "A voice gives a line, and another voice corrects it."
+    ],
+    "carries": ["a pot of white face powder", "a pair of clappers", "a painted smile on a stick"],
+    "talk": "“No tickets, no show. Or are you tonight's players?”"
   },
   "storm_chasers": {
     "name": "The Copper Kites",
@@ -381,7 +559,15 @@
       "A voice counts the beats between flash and thunder.",
       "A wet weather vane turns in a gloved hand.",
       "Iron nails jump on the skin of a drum."
-    ]
+    ],
+    "doors": [
+      "Somebody counts aloud, and at nine there is thunder.",
+      "The latch gives you a little shock.",
+      "Big wings fold and unfold.",
+      "You smell rain, and there is no rain."
+    ],
+    "carries": ["a reel of copper line", "a book of storms, by date", "a nail that points north"],
+    "talk": "“Do you feel it in your teeth? It is close. Talk quickly.”"
   },
   "forge_brothers": {
     "name": "The Quench Line",
@@ -397,7 +583,15 @@
       "Sparks fall from the hem of a leather apron.",
       "Hot iron hisses in a bucket of oil.",
       "A blade glows red between two pairs of tongs."
-    ]
+    ],
+    "doors": [
+      "A hammer rings twice, and another one answers.",
+      "The door is hot.",
+      "Something hisses in oil.",
+      "Somebody swears at a bellows, tenderly."
+    ],
+    "carries": ["a knife with no handle yet", "a leather apron with a name burnt in", "a bag of good charcoal"],
+    "talk": "“Mind the sparks. Are you buying, or are you iron?”"
   },
   "sunken_crew": {
     "name": "The Drowned Watch",
@@ -413,7 +607,15 @@
       "A ship’s bell sounds under a wet blanket.",
       "Seaweed hangs from a coil of knotted rope.",
       "A salt-stiff logbook opens to the last watch."
-    ]
+    ],
+    "doors": [
+      "Water drips from somebody who is walking.",
+      "A ship's bell sounds, under a blanket of water.",
+      "You smell weed and low tide.",
+      "A rope creaks, in time with a sea that is not there."
+    ],
+    "carries": ["a wet logbook", "a ship's bell without a tongue", "a fistful of green coins"],
+    "talk": "“Is it morning up there? Nobody has relieved the watch.”"
   },
   "ice_born": {
     "name": "The Rime Walkers",
@@ -429,7 +631,15 @@
       "A short breath leaves a cloud of ice dust.",
       "Meltwater freezes around the edge of a footprint.",
       "A hook drags a block of clear ice over the floor."
-    ]
+    ],
+    "doors": [
+      "Frost has grown through the keyhole.",
+      "A hook drags something heavy over the floor.",
+      "You hear breath, and then the tinkle of it falling.",
+      "Somebody chips ice, two strokes at a time."
+    ],
+    "carries": ["a fur hood", "an ice hook", "a fish frozen in the middle of a turn"],
+    "talk": "“Close the door behind you. You are letting the warm in.”"
   },
   "sand_nomads": {
     "name": "The Well Seekers",
@@ -445,7 +655,15 @@
       "A reed pipe whistles through a mouthful of grit.",
       "A sand map lies between four pegs.",
       "A blue head cloth shakes out a stream of sand."
-    ]
+    ],
+    "doors": [
+      "Somebody measures out water, drop by drop, and the others count.",
+      "Sand trickles under the door towards you.",
+      "A reed pipe plays three notes and waits.",
+      "Somebody grumbles. Something with a long neck grumbles back."
+    ],
+    "carries": ["a water skin with silver stitches", "a blue head cloth", "a bag of sand from home"],
+    "talk": "“Have you water? Then sit. If you have not, then why have you come?”"
   },
   "body_refiners": {
     "name": "The Stone Yard",
@@ -461,7 +679,15 @@
       "The floor shakes as a stone weight comes down.",
       "A torn hand wrap trails through a bowl of chalk.",
       "A stack of bricks breaks with a single crack."
-    ]
+    ],
+    "doors": [
+      "The floor jumps, and then somebody says: again.",
+      "Bricks break, all at once.",
+      "Slow breathing, and a count. It is past nine hundred.",
+      "You smell sweat, chalk and camphor."
+    ],
+    "carries": ["a hand wrap stiff with chalk", "a practice brick, broken clean", "a jar of bone salve"],
+    "talk": "“Good shoulders. Do you talk, or do you lift?”"
   },
   "two_enemies": {
     "name": "The Broken Truce",
@@ -477,6 +703,14 @@
       "A voice calls for a truce until the strangers are gone.",
       "A chalk line divides two cooking fires.",
       "Arrows of two colours stick out of the same shield."
-    ]
+    ],
+    "doors": [
+      "Two voices call each other names, and neither will come closer.",
+      "You smell two cooking fires, and each of them stinks to the other.",
+      "Somebody demands a truce. Somebody else wants it in writing.",
+      "A chair breaks, and there is a silence that nobody likes."
+    ],
+    "carries": ["half of a peace treaty", "an arrow in two colours", "a flag cut out of another flag"],
+    "talk": "“Whose side are you on? Think about it. Both sides are listening.”"
   }
 }

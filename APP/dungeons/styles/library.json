@@ -169,5 +169,170 @@
   }
  ],
  "lord": "Reader at the Summit",
- "aim": "pull up every route to the top"
+ "aim": "pull up every route to the top",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Footnote Drawer",
+   "look": "A drawer no wider than a brush slides under the last line of a stair.",
+   "close": "A row of tiny pointing hands leads from the main text to its little brass pull."
+  },
+  {
+   "kind": "container",
+   "name": "Globe of Loans",
+   "look": "A round cedar case hangs on an iron pin through the poles of a painted world.",
+   "close": "Half the western sea wears away where readers turn the globe in search of home."
+  },
+  {
+   "kind": "container",
+   "name": "Binder’s Knee Box",
+   "look": "A blue box with padded lids rests across the arms of a chair hung by silk thread.",
+   "close": "A strap runs from each clasp to the chair so a sleeping binder can never drop it."
+  },
+  {
+   "kind": "remains",
+   "name": "Poet Between Shelves",
+   "look": "A thin corpse in a scholar’s cap hangs by the elbows between two shelves.",
+   "close": "His last verse ends in a long black stroke down the side of the mountain."
+  },
+  {
+   "kind": "remains",
+   "name": "Keeper of Small Print",
+   "look": "A skeleton in a crushed reading cage holds a lens over a loose slip.",
+   "close": "Through the lens you can read the fine for damage to a cage."
+  },
+  {
+   "kind": "records",
+   "name": "Atlas of Falls",
+   "look": "Little ink men tumble from page to page down an atlas spread on the rail.",
+   "close": "One lands in the arms of a smiling woman in the margin and stays there.",
+   "reads": "I chart the things a falling man can see that others miss."
+  },
+  {
+   "kind": "records",
+   "name": "Corrections to the Index",
+   "look": "A long sheet of changes winds round a column from the ground to the rafters.",
+   "close": "The first clerk writes in black and his tired heir writes in the gaps in red.",
+   "reads": "Under Errors see Father, whose work I amend below."
+  },
+  {
+   "kind": "plant",
+   "name": "Spine Silk",
+   "look": "Wild silk joins a run of green spines in fine loops.",
+   "close": "The worms leave just enough slack to let each book open at the chapter on moths."
+  },
+  {
+   "kind": "plant",
+   "name": "Paste Ginger",
+   "look": "Knobs of white ginger push up between the boards of a paste table.",
+   "close": "The cook slices the tallest shoot straight into the glue to put mice off their letters."
+  },
+  {
+   "kind": "person",
+   "name": "Man on Page Nine",
+   "look": "A man in paper slippers holds down a broad page with his arms and legs spread wide.",
+   "close": "The next page curls round his ear and bears a drawing of his back.",
+   "says": "Please finish the chapter for me before somebody turns me over.",
+   "wants": "the end of a tale"
+  },
+  {
+   "kind": "person",
+   "name": "Ladder Broker",
+   "look": "A woman with a ruler sells lengths of ladder by the arm.",
+   "close": "She measures with her arm bent when she sells and her fingers spread wide when she buys.",
+   "says": "Buy a rung today and I throw in the nails for the trip down.",
+   "wants": "a book nobody reads"
+  },
+  {
+   "kind": "perilous",
+   "name": "Gold Leaf Sutra",
+   "look": "A gold leaf sutra lies across the teeth of a book press that shuts with each new order.",
+   "close": "The page under the teeth deals with the care of fingers."
+  },
+  {
+   "kind": "perilous",
+   "name": "Scholar’s Seal",
+   "look": "A jade seal weighs down the tip of a map that curls over a long drop.",
+   "close": "A map thief has cut away every scrap of land between the seal and the shore."
+  },
+  {
+   "kind": "spring",
+   "name": "Mint Ink Well",
+   "look": "A green well breathes mint through a grate cut to fit a brush.",
+   "close": "A ladle bears the blue smile of the last clerk to drink on duty."
+  },
+  {
+   "kind": "altar",
+   "name": "Desk of Dedications",
+   "look": "A low desk holds a shallow dish beneath a page headed To My Teacher.",
+   "close": "Every name starts in the broad strokes of a novice and ends in a master’s fine hand."
+  },
+  {
+   "kind": "machine",
+   "name": "Rolling Pin Catalogue",
+   "look": "A row of wooden rollers carries titles past a handle shaped like a thumb.",
+   "close": "A floor plan on the axle puts each roller in place of a flight of stairs."
+  },
+  {
+   "kind": "statue",
+   "name": "Reader with Six Arms",
+   "look": "A clay reader holds six books open under a single great pearl eye.",
+   "close": "All six books tell the same joke in different tongues and his sides have split along the seams."
+  },
+  {
+   "kind": "vantage",
+   "name": "Owl’s Reading Perch",
+   "look": "A high perch with a swivel seat juts out over a dizzy drop between the shelves.",
+   "close": "Deep talon marks face the shelves of law where the night clerk needs most help staying awake."
+  },
+  {
+   "kind": "nest",
+   "name": "Book Bat Roost",
+   "look": "Flat brown bats hang by their toes from the gilt edge of a dictionary.",
+   "close": "Each bat folds its wings neatly over the word for its favourite fruit."
+  },
+  {
+   "kind": "game",
+   "name": "Race to the Rhyme",
+   "look": "Two strips of verse run through finger rings beside a heap of copper stakes.",
+   "close": "A poet has picked a hole through the silk to give his thumb a head start."
+  },
+  {
+   "kind": "vault",
+   "name": "Forbidden Shelf",
+   "look": "A solid brass shelf has a narrow gap between two volumes cast in one piece.",
+   "close": "The gilt titles on either side read Before Sleep and After Waking.",
+   "key": "Spine of Dreams"
+  },
+  {
+   "kind": "cache",
+   "name": "Climber’s Book Shoe",
+   "look": "A single wooden overshoe hangs under a landing by its long laces.",
+   "close": "The heel comes away where a climber has wedged a folded loan slip in the join."
+  },
+  {
+   "kind": "trace",
+   "name": "Running Commas",
+   "look": "Wet black commas trail across the carpet and up the side of a case.",
+   "close": "Each curl ends in a tuft of brush hair caught in the carpet by a running foot."
+  },
+  {
+   "kind": "echo",
+   "name": "Silent Tutor’s Seat",
+   "look": "A round seat turns to face you and a dozen hard words come easily to your tongue.",
+   "close": "In the worn curve of the back you feel his pride when the slowest pupil speaks."
+  },
+  {
+   "kind": "bell",
+   "name": "Request Tube",
+   "look": "A brass speaking tube runs up out of sight with a wheeze of breath at its mouth.",
+   "close": "Deep dents show where impatient readers knock their foreheads against the rim.",
+   "call": "A hundred voices demand the next volume in the same breath."
+  }
+ ],
+ "stairs": [
+  "A blue thread leads down through the bindings and snaps tight at the sound of a stamp.",
+  "Books slide back into place below you with a thud that shakes the handrail.",
+  "A narrow stair of poems winds down a shaft where a voice tries out rhymes for falling."
+ ]
 }

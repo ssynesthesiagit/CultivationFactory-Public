@@ -169,5 +169,170 @@
   }
  ],
  "lord": "Captain of the Lift",
- "aim": "raise the sale salt first"
+ "aim": "raise the sale salt first",
+ "things": [
+  {
+   "kind": "container",
+   "name": "Mule's Nose Box",
+   "look": "A square oak box with two nostril holes hangs from a padded halter.",
+   "close": "The corners show just how far a mule can get its tongue round a bend."
+  },
+  {
+   "kind": "container",
+   "name": "Blue Lamp Locker",
+   "look": "A tall locker of beaten lead leans where the stair begins to melt.",
+   "close": "Tiny handprints in lamp blue climb the front like the rungs of a ladder."
+  },
+  {
+   "kind": "container",
+   "name": "Rock Salt Casket",
+   "look": "A pink block with a fitted lid stands under a small roof of stretched hide.",
+   "close": "The leak finds the one stitch where the miner runs out of pitch."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in the White Wall",
+   "look": "A miner's face looks out through a hand's breadth of salt.",
+   "close": "A seam of white crystals joins his open mouth to the old air pipe."
+  },
+  {
+   "kind": "remains",
+   "name": "Fallen Rope Walker",
+   "look": "A broken body in soft shoes hangs in a loop of slack rope.",
+   "close": "Little bells sewn to the soles spell out the name of a fairground troupe."
+  },
+  {
+   "kind": "records",
+   "name": "Pit School Board",
+   "look": "Children copy the lift calls in white grit on a square of black hide.",
+   "close": "A big hand corrects the word for freight to read family.",
+   "reads": "When the teacher goes up and leaves us in charge we must remember this."
+  },
+  {
+   "kind": "records",
+   "name": "Weigh House Beam",
+   "look": "Lines of small hard letters run along the underside of the weighing beam.",
+   "close": "The writing only comes into sight with a full bucket on the hook.",
+   "reads": "To any inspector who cares to look, here is how the captain makes his profit."
+  },
+  {
+   "kind": "plant",
+   "name": "Brine Flowers",
+   "look": "Fans of pink salt open round a wet knot in the wall.",
+   "close": "A string of failed blooms shows where a miner tries to grow them on purpose."
+  },
+  {
+   "kind": "plant",
+   "name": "Blue Lamp Moss",
+   "look": "Soft blue moss clings to the drip trays of spent lamps.",
+   "close": "The finest growth fills the grooves of a wick trimmer's thumb screw."
+  },
+  {
+   "kind": "person",
+   "name": "Boy on the Scales",
+   "look": "A boy adds chips of salt to his lap on a big iron scale.",
+   "close": "The needle comes within a hair of the mark for a paying load.",
+   "says": "Reckon they'll take me up if I weigh enough?",
+   "wants": "a heavy bit of scrap"
+  },
+  {
+   "kind": "person",
+   "name": "Blind Mule Tender",
+   "look": "A blind man counts the herd by running a palm over a line of warm ears.",
+   "close": "His own ears wear the brass clips of two missing mules.",
+   "says": "That long pair belongs to Peach and she won't ride alone.",
+   "wants": "a sweet for Peach"
+  },
+  {
+   "kind": "perilous",
+   "name": "Widow's Silver Spindle",
+   "look": "A silver spindle rolls along a step already thin enough to let the blue light through.",
+   "close": "A strand of mourning silk trails down the shaft."
+  },
+  {
+   "kind": "perilous",
+   "name": "Paymaster's Belt",
+   "look": "A belt studded with jade hangs on a hook beyond a waterfall that eats the ledge away.",
+   "close": "The buckle has a quick release for a man going into deep brine."
+  },
+  {
+   "kind": "spring",
+   "name": "Sweet Seep",
+   "look": "A little stream runs clear along a strip of bark above the salt.",
+   "close": "A miner sacrifices the brim of his hat to turn the last drop away from the stair."
+  },
+  {
+   "kind": "altar",
+   "name": "Cradle Shrine",
+   "look": "A bucket no bigger than a fist hangs under a tiny roof of pick heads.",
+   "close": "Mothers tie a curl of hair to the handle for each child who reaches daylight."
+  },
+  {
+   "kind": "machine",
+   "name": "Mule Turn Capstan",
+   "look": "A long sweep circles a drum hung with dripping lengths of lift rope.",
+   "close": "The mule track cuts so deep that a man can barely see over the rim."
+  },
+  {
+   "kind": "statue",
+   "name": "Crystal Back Porter",
+   "look": "A stone porter bows under a single great crystal of rose quartz.",
+   "close": "A sculptor with sore shoulders gives him pads thicker than his head."
+  },
+  {
+   "kind": "vantage",
+   "name": "Pick Hole",
+   "look": "A hole the width of a pick point shines blue in the last dry step.",
+   "close": "A ring of eyelash marks in the salt shows where miners watch the lower landings."
+  },
+  {
+   "kind": "nest",
+   "name": "Sump Otter Den",
+   "look": "A sleek head pops up through a raft of half chewed bucket lids.",
+   "close": "The otter keeps a little pile of nails well clear of its bed."
+  },
+  {
+   "kind": "game",
+   "name": "Falling Pennies",
+   "look": "Copper pennies stand on edge in blocks of salt under a dripping beam.",
+   "close": "The first penny to fall lands in a little tin dish marked Winner."
+  },
+  {
+   "kind": "vault",
+   "name": "Imperial Salt Store",
+   "look": "A pair of stone doors meet at a square hole lined with tiny bronze scales.",
+   "close": "A tax man's stamp crosses the join where even a grain must pay duty.",
+   "key": "Square Imperial Weight"
+  },
+  {
+   "kind": "cache",
+   "name": "Hollow Hitching Post",
+   "look": "A mule noses a loose cap on a post far above the wet line.",
+   "close": "A smuggler's chalk mule on the far side winks at anyone coming up."
+  },
+  {
+   "kind": "trace",
+   "name": "Stuttering Pick Marks",
+   "look": "Short bites in the wall follow the line of a vanishing stair.",
+   "close": "A crescent of rust at each stop matches the hook on a child's harness."
+  },
+  {
+   "kind": "echo",
+   "name": "Water Finder's Rest",
+   "look": "Water runs round a dry patch shaped like a kneeling man.",
+   "close": "Your tongue knows the taste of rain on a mountain far above the pit."
+  },
+  {
+   "kind": "bell",
+   "name": "Liftman's Speaking Pipe",
+   "look": "A brass mouth flares at the end of a pipe that runs down the shaft.",
+   "close": "A sliding sleeve lets a child reach the mouth from a passing bucket.",
+   "call": "A long call for cargo rattles every handle in the shaft."
+  }
+ ],
+ "stairs": [
+  "The stair narrows to a white curl above the shaft where a child sings to a mule.",
+  "Blue lamps drop away one by one and wet salt crunches on the steps below.",
+  "A rope rail sags over a gap in the descent and a pick rings on the far side."
+ ]
 }

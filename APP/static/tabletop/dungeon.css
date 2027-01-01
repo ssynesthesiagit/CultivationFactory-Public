@@ -63,8 +63,34 @@ fieldset { padding: 0; border: none; min-width: 0; }
 #foes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-2); }
 #foes > div { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; line-height: 1.25; }
 #foes .tt-face { --team: var(--team-1); }
-#actions { display: grid; gap: var(--space-2); }
-#actions .tt-tool { flex-direction: column; gap: 2px; white-space: normal; text-align: center; padding: var(--space-2); }
+.acts { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+:is(#actions, #things, #doors, #landing) button { flex-direction: column; gap: 2px; white-space: normal; text-align: center; padding: var(--space-2); }
+.noise { color: var(--cf-gold-text); font-weight: 700; }
+#stir .row span { font-variant-numeric: tabular-nums; }
+.track { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: var(--space-2); }
+.track i { height: .6rem; border-radius: 2px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.track .step:not(:first-child) { margin-left: 5px; }
+.track .on { background: var(--cf-gold-text); box-shadow: none; }
+:is([data-step="Searching"], [data-step="Hunting"]) .on { background: var(--cf-debuff-text); }
+#hanging { padding-left: 1.2em; margin-bottom: 0; }
+#hanging:empty { display: none; }
+#doors, #landing { display: grid; gap: var(--space-3); }
+.door { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; border-top: 1px solid var(--line); padding-top: var(--space-3); }
+.door > div { flex: 1 1 11rem; min-width: 0; }
+.door p { color: var(--muted); font-style: italic; margin-top: 0 !important; }
+#things .wide { grid-column: 1 / -1; }
+:is(#landing, #things) > button { align-items: flex-start; text-align: left; }
+#things { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; min-width: 0; }
+.thing { padding: var(--space-3); border: 1px solid color-mix(in srgb, var(--stone) 46%, var(--line)); border-radius: var(--cf-radius-lg); background: var(--panel); }
+.thing .acts { margin-top: var(--space-3); }
+.thing.done { opacity: .7; }
+.hint { padding-left: var(--space-2); border-left: 3px solid var(--cf-gold-text); font-weight: 600; }
+.note { color: var(--cf-buff-text); }
+#bag { overflow: hidden; }
+#bag summary { cursor: pointer; padding-block: var(--space-1); }
+#bag ul { padding-left: 1.2em; margin-block: var(--space-1) 0; }
+.treasure { border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.treasure select { min-width: 0; }
 #message:not(:empty), #roll:not(:empty), #error:not(:empty) { padding: var(--space-3); border-radius: var(--cf-radius); }
 #message:not(:empty) { background: var(--cf-chip); color: var(--cf-chip-text); }
 #roll:not(:empty) { margin-top: var(--space-2); background: var(--panel-2); font-variant-numeric: tabular-nums; }
@@ -72,7 +98,6 @@ fieldset { padding: 0; border: none; min-width: 0; }
 .passed { color: var(--cf-buff-text); }
 .failed { color: var(--cf-debuff-text); }
 #error:not(:empty) { background: var(--cf-danger-bg); color: var(--cf-danger-text); }
-#loot ul { padding-left: 1.2em; margin-block: var(--space-2) 0; }
 
 .chart { overflow: hidden; border-color: color-mix(in srgb, var(--stone) 46%, var(--line)); }
 .chart .row { padding: var(--space-2) var(--space-3); }
@@ -93,15 +118,20 @@ fieldset { padding: 0; border: none; min-width: 0; }
 #plan .hazard { fill: var(--cf-deep-danger); stroke: var(--cf-deep-bg); stroke-width: .12; }
 #plan text { text-anchor: middle; fill: var(--cf-deep-text); font: 700 1.95px var(--font); paint-order: stroke; stroke: var(--cf-deep-bg); stroke-width: .65; stroke-linejoin: round; }
 #plan .here text:first-of-type { fill: var(--cf-deep-gold); }
+#plan .held .wall { stroke: var(--cf-deep-danger); stroke-width: .65; }
+#plan .glimpsed { opacity: .45; }
 #plan .walk { cursor: pointer; }
 #plan .walk:hover .seen { opacity: 1; }
 #plan .walk:hover :is(.wall, .arrow) { stroke: var(--cf-deep-info); stroke-width: .75; }
 @media (min-width: 840px) {
   .columns { grid-template-columns: minmax(0, 1.8fr) minmax(20rem, 1fr); }
-  .chart { grid-row: span 2; }
-  #room { grid-column: 2; grid-row: 1; }
-  #plan { height: clamp(27rem, 64dvh, 52rem); }
-  #actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  #run .columns > div { display: grid; gap: var(--space-4); min-width: 0; }
+  #plan { height: clamp(20rem, 50dvh, 40rem); }
+}
+@media (max-width: 839px) {
+  #run .columns > div { display: contents; }
+  #things { order: 1; }
+  #run :is(.chart, #bag, #party) { order: 2; }
 }
 @media (min-width: 680px) {
   #difficulties { grid-template-columns: repeat(4, minmax(0, 1fr)); }

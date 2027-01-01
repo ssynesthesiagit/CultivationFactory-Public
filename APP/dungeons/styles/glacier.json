@@ -170,5 +170,170 @@
    "sign": "Someone has stuffed the bells with wool.",
    "aim": "keep the searchers from hearing the caravan"
   }
+ ],
+ "things": [
+  {
+   "kind": "container",
+   "name": "Runner Chest",
+   "look": "A long chest rides its own pair of sled runners round a slow eddy in the melt pool.",
+   "close": "A smear of old axle fat spells out a curse on wheels."
+  },
+  {
+   "kind": "container",
+   "name": "Fox Cap Jar",
+   "look": "A crock in a fox fur cap squats among the boot prints by the fire.",
+   "close": "A pair of charcoal eyes gives it a good claim to a seat at supper."
+  },
+  {
+   "kind": "container",
+   "name": "Bell Founder's Case",
+   "look": "A case of pale bone sports a handle made of linked bell tongues.",
+   "close": "Each tongue has a different village cut into its tip."
+  },
+  {
+   "kind": "remains",
+   "name": "Tail Guard",
+   "look": "A frozen guard sits with his back to the last wagon and his bow across his knees.",
+   "close": "Snow fills the open ear he turned to the road behind."
+  },
+  {
+   "kind": "remains",
+   "name": "Old Lead Dog",
+   "look": "A great grey dog lies stiff in the arms of a drift.",
+   "close": "A strip of baby blanket pads the collar over an old sore."
+  },
+  {
+   "kind": "records",
+   "name": "Blue Ice Almanac",
+   "look": "Tallies run up a wall of ice between leaves frozen green and leaves frozen gold.",
+   "close": "The last few days lie so close together the cuts make a little comb.",
+   "reads": "We reckon the days by the light that gets through the lake."
+  },
+  {
+   "kind": "records",
+   "name": "Drover's Lullaby",
+   "look": "A song runs round the hoop of a cradle hung from the wagon tilt.",
+   "close": "Little tooth marks fall right on the beats of the chorus.",
+   "reads": "Sleep through the high pass, little dumpling, wake at the smell of the sea."
+  },
+  {
+   "kind": "plant",
+   "name": "Wool Moss",
+   "look": "Rusty tufts grow from the frozen fleece of a pack saddle.",
+   "close": "Each tuft sprouts a tiny bell of pale green frost."
+  },
+  {
+   "kind": "plant",
+   "name": "Summer Nuts",
+   "look": "A seam of round brown nuts splits the ice under the roots of a buried tree.",
+   "close": "A squirrel's paw prints stop in the mud of another season."
+  },
+  {
+   "kind": "spring",
+   "name": "Pine Tea Kettle",
+   "look": "Steam lifts a kettle lid in slow puffs under a clear dome of ice.",
+   "close": "A tunnel just wide enough for a cup leads in from the cold side."
+  },
+  {
+   "kind": "altar",
+   "name": "Roadside Sun",
+   "look": "A gold disc stands in a bed of ash between two banks of blue ice.",
+   "close": "The grease of a hundred lamps runs down its face in yellow rays."
+  },
+  {
+   "kind": "machine",
+   "name": "Wagon Jack",
+   "look": "A screw of black oak props up a roof of ice over the ruts.",
+   "close": "The jack still rests on the family chopping board with half an onion stuck to it."
+  },
+  {
+   "kind": "statue",
+   "name": "Dog of the Pass",
+   "look": "A white stone hound raises a ruby nose to sniff the dusk.",
+   "close": "So many little riders have sat on its back that the stone shines through the frost."
+  },
+  {
+   "kind": "vantage",
+   "name": "Bubble Window",
+   "look": "A great bubble in the floor gives a round view of the blue depths.",
+   "close": "A pair of felt knee pads lies where the curve brings distant things up close."
+  },
+  {
+   "kind": "nest",
+   "name": "Snow Hen's Boot",
+   "look": "A white hen sits low in a tall fur boot with her tail through the heel.",
+   "close": "She has picked the lining out in strips to tuck round her chicks."
+  },
+  {
+   "kind": "person",
+   "name": "Lost Wake Caller",
+   "look": "A thin man walks in circles tapping a soup spoon against his teeth.",
+   "close": "His lips are cracked where the spoon sticks in the cold.",
+   "says": "I'm to wake them at the ford. How do I know which bit of ice is the ford?",
+   "wants": "a mouthful of hot broth"
+  },
+  {
+   "kind": "person",
+   "name": "Sled Mender",
+   "look": "A girl with a saw over her shoulder fits curved ribs to a sled wide enough for a house.",
+   "close": "The names of all her dogs are burnt into the wood in harness order.",
+   "says": "You see a roof that fell in. I see a fine big sled if we can turn it over.",
+   "wants": "a handful of long nails"
+  },
+  {
+   "kind": "game",
+   "name": "Knuckle Slide",
+   "look": "Sheep bones in bright wool caps line up at the head of an icy chute.",
+   "close": "Halfway down, a lump of frozen spit bends the course toward the cook's lucky bowl."
+  },
+  {
+   "kind": "perilous",
+   "name": "Drover's Good Bow",
+   "look": "A horn bow swings from the antlers of a stag thrashing in thin ice.",
+   "close": "The bowstring has cut a deep groove through the velvet."
+  },
+  {
+   "kind": "perilous",
+   "name": "Sun Cloth",
+   "look": "A bolt of gold brocade shines through a curtain of falling ice shards.",
+   "close": "Each slice leaves another gold fish loose on the wind."
+  },
+  {
+   "kind": "vault",
+   "name": "Last Wagon Door",
+   "look": "A round iron door fits the back of a wagon sunk deep in blue ice.",
+   "close": "The socket at its heart has the long ears of the caravan brand.",
+   "key": "Hare of Winter"
+  },
+  {
+   "kind": "cache",
+   "name": "Snowman's Belly",
+   "look": "A flap of sacking shows through the soft belly of a snowman in a guard's hat.",
+   "close": "A twig hand points sternly at a different drift."
+  },
+  {
+   "kind": "trace",
+   "name": "Bare Heel Trail",
+   "look": "Bare heels leave pink cups of meltwater beside the wheel ruts.",
+   "close": "The toes hardly touch down between leaps from one patch of straw to the next."
+  },
+  {
+   "kind": "echo",
+   "name": "Breathing Hollow",
+   "look": "Mist gathers and clears in the shape of a giant chest under the ice.",
+   "close": "At the bottom of each breath the whole caravan hangs for a moment between bell strokes."
+  },
+  {
+   "kind": "bell",
+   "name": "Dusk Yoke",
+   "look": "A yoke hung with silver cups rocks in a slit of evening light.",
+   "close": "Wool plugs lie in a heap where a dog's teeth have worried them loose.",
+   "call": "Sleigh bells race past at a full gallop."
+  }
+ ],
+ "stairs": [
+  "A blue stair dips under a wagon axle and the dogs below break into song.",
+  "Soft thumps come up a steep chute where little bales of straw slide into darkness.",
+  "A row of lamps burns far beneath the clear steps and the wick ends spit."
  ]
 }

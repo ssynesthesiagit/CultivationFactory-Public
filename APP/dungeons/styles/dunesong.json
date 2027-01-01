@@ -171,5 +171,170 @@
    ],
    "answer": "The guide spreads a heavy rug over the humming sand."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Padded Drum Case",
+   "look": "A squat case on camel legs creeps downhill each time the sand sings.",
+   "close": "The little leather hooves have real shoes sewn on backwards."
+  },
+  {
+   "kind": "container",
+   "name": "Storm Hunter's Tube",
+   "look": "A bamboo tube capped with wax spins in a fork of thorn.",
+   "close": "The north mark has been cut out and moved a thumb wide at least twice."
+  },
+  {
+   "kind": "container",
+   "name": "Bride's Packing Basket",
+   "look": "Red wool knots bloom all over the lid of a wicker pannier.",
+   "close": "A line of stitches joins two tents on opposite sides of a dune."
+  },
+  {
+   "kind": "remains",
+   "name": "Runner in the Slip",
+   "look": "A dried hand sticks up at the head of a long slide.",
+   "close": "A guide's cord cuts deep into the palm and trails away in short frayed ends."
+  },
+  {
+   "kind": "remains",
+   "name": "Sleeper on the Ridge",
+   "look": "The wind tucks a blanket of grains up to a dead man's chin.",
+   "close": "He has plugs of chewed felt in his ears and a smile on his lips."
+  },
+  {
+   "kind": "records",
+   "name": "Lessons in Felt",
+   "look": "Flaps cut like little tongues lift in turn on a guide's teaching rug.",
+   "close": "The flap for calling Mother is quite bald.",
+   "reads": "For those who lose the line in blowing sand, learn this by heart."
+  },
+  {
+   "kind": "records",
+   "name": "Storm Rubbings",
+   "look": "Strips of oiled paper bear the ripples of a dozen dunes in red chalk.",
+   "close": "A brush writes smaller and smaller as the waves draw close together.",
+   "reads": "I set my ear to the ground at sunset and learn what the wind knows."
+  },
+  {
+   "kind": "plant",
+   "name": "Humming Peas",
+   "look": "Violet pods buzz in the lee of a pack saddle.",
+   "close": "Stray seeds jump in the hoofprints whenever the tune changes."
+  },
+  {
+   "kind": "plant",
+   "name": "Wind Combs",
+   "look": "Rows of stiff white grass comb long stripes in the sand.",
+   "close": "The guides braid a few blades together to leave gaps for the low notes."
+  },
+  {
+   "kind": "person",
+   "name": "Guide With Full Cheeks",
+   "look": "A man in a torn veil walks sideways blowing little puffs across the ridge.",
+   "close": "He keeps his cheeks full even when he writes in the sand with a toe.",
+   "says": "Softly now, that's my daughter answering on the far side.",
+   "wants": "a strip of bright cloth"
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Small Storms",
+   "look": "An old woman coaxes a dust devil round and round her open palm.",
+   "close": "A dozen fine scratches run up her sleeve where it tries to climb out.",
+   "says": "The big ones go free in spring but this one still needs milk.",
+   "wants": "a spoon of goat milk"
+  },
+  {
+   "kind": "perilous",
+   "name": "Wind Hunter's Medal",
+   "look": "A brass sun shines on the tip of a pole leaning over a fresh slip face.",
+   "close": "A row of tiny clouds on the rim ends in one very large hailstone."
+  },
+  {
+   "kind": "perilous",
+   "name": "Honey on the High Rope",
+   "look": "A slab of wild honey swings from a guy rope above a pit of sucking sand.",
+   "close": "The bees build each comb at a different slant to keep it level."
+  },
+  {
+   "kind": "spring",
+   "name": "Dew Flute",
+   "look": "Drops run from the finger holes of a long cold flute buried to its lip.",
+   "close": "The sand under the lowest hole is green enough to feed a lamb."
+  },
+  {
+   "kind": "altar",
+   "name": "Wind's Supper Mat",
+   "look": "A square of red felt lifts at one corner to take gifts from passing hands.",
+   "close": "Little dishes face every way except the way the worst storms come."
+  },
+  {
+   "kind": "machine",
+   "name": "Slide Loom",
+   "look": "A treadle lifts a fringe of reeds that holds back a bank of fine sand.",
+   "close": "Heel marks show where two guides stand on it together to cut a call short."
+  },
+  {
+   "kind": "statue",
+   "name": "Jade Ear Hare",
+   "look": "A clay hare presses one long ear of green jade flat to the dune.",
+   "close": "A tiny camp huddles in the shelter of its other ear."
+  },
+  {
+   "kind": "vantage",
+   "name": "Tent Peak Slit",
+   "look": "A split at the top of a buried tent lets in a sharp blade of sunset.",
+   "close": "A stirrup hangs from the centre pole just high enough to give a scout a view."
+  },
+  {
+   "kind": "nest",
+   "name": "Sand Fox Nursery",
+   "look": "Two great ears turn above a ring of shed wool.",
+   "close": "A trail of milk teeth leads up to a much larger set still in use."
+  },
+  {
+   "kind": "game",
+   "name": "Last Grain Standing",
+   "look": "A ring of copper stakes surrounds a cone of sand with a date stone balanced on top.",
+   "close": "Little scoops lie in order from a sparrow's beak to a camel's jaw."
+  },
+  {
+   "kind": "vault",
+   "name": "Quiet House",
+   "look": "A squat clay door bears the print of a feather down to the last barb.",
+   "close": "Layers of felt between the bricks swallow even the sound of your breath.",
+   "key": "Copper Kite Feather"
+  },
+  {
+   "kind": "cache",
+   "name": "Buried Saddle Hump",
+   "look": "A patch of sand keeps its shape while the ridge blows away beneath it.",
+   "close": "A caravan brand shows through the grit on the flap."
+  },
+  {
+   "kind": "trace",
+   "name": "Skipped Beats",
+   "look": "A line of short slides down the slope breaks off and starts again farther along.",
+   "close": "Little bare heels fill the gaps between the guide's long strides."
+  },
+  {
+   "kind": "echo",
+   "name": "Breath of the Singer",
+   "look": "A fine line of sand hangs in the air at mouth height.",
+   "close": "Your lungs ache with the length of the note it takes to hold it there."
+  },
+  {
+   "kind": "bell",
+   "name": "Throat of the Dune",
+   "look": "Sand runs through a clay funnel in a fine thread onto a stretched skin.",
+   "close": "A pinch of the neck leaves room for a traveller to slip away before the call.",
+   "call": "A bull bellows under the sand and the hills bellow back."
+  }
+ ],
+ "stairs": [
+  "A bent flag marks the drop where the wind plays the rungs of a rope ladder.",
+  "Copper sand streams down a cleft in soft notes that grow deeper out of sight.",
+  "The path dips under a roof of camel hair and a drum beats close beneath your feet."
+ ]
 }

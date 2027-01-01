@@ -22,7 +22,7 @@
     <p id="error" role="alert"></p>
     <form id="setup" hidden>
       <header class="banner">
-        <div><h1>New dungeon</h1><p>Explore with your party. Wounds and finds stay in this run.</p></div>
+        <div><h1>New dungeon</h1><p>Look into everything, keep quiet, and walk out with what you find. If the party falls, all of it stays below.</p></div>
         <button id="enter" class="tt-tool tt-primary">Enter the dungeon</button>
       </header>
       <p id="working" role="status"></p>
@@ -67,20 +67,29 @@
         <a class="tt-tool" href="/tabletop/dungeons">New dungeon</a>
       </header>
       <div class="columns">
-        <section class="chart">
-          <div id="plan"></div>
-          <div class="row">
-            <span id="position"></span>
-            <button id="fit" class="tt-tool" type="button" aria-pressed="false">Fit map</button>
-          </div>
-        </section>
-        <section class="panel" id="party"><h2>Party</h2><div id="condition"></div></section>
-        <section class="panel" id="room">
-          <div aria-live="polite"><h2 id="where"></h2><p id="story"></p><p id="message"></p><div id="roll"></div></div>
-          <div id="foes" aria-label="Foes in this room"></div>
-          <div id="actions"></div>
-          <div id="loot"></div>
-        </section>
+        <div>
+          <section class="chart">
+            <div id="plan"></div>
+            <div class="row">
+              <span id="position"></span>
+              <button id="fit" class="tt-tool" type="button" aria-pressed="false">Fit map</button>
+            </div>
+          </section>
+          <section id="things" aria-label="What is here"></section>
+        </div>
+        <div>
+          <section class="panel" id="room">
+            <div id="stir"></div>
+            <ul id="hanging"></ul>
+            <div aria-live="polite"><h2 id="where"></h2><p id="message"></p><div id="roll"></div><p id="story"></p></div>
+            <div id="foes" aria-label="Foes in this room"></div>
+            <div id="actions" class="acts"></div>
+            <div id="doors"></div>
+            <div id="landing"></div>
+          </section>
+          <section class="panel" id="bag"></section>
+          <section class="panel" id="party"><h2>Party</h2><div id="condition"></div></section>
+        </div>
       </div>
     </article>
   </main>

@@ -171,5 +171,170 @@
    ],
    "answer": "The cook sets a kettle beside a low hammock."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Pilot's Hatbox",
+   "look": "A round box of shark hide hangs high on a peg shaped like a nose.",
+   "close": "A neat slit in the lid lets a captain keep his plume straight."
+  },
+  {
+   "kind": "container",
+   "name": "Tow Gang Coffin",
+   "look": "A ship's long chest goes about on little wheels of bone.",
+   "close": "The pullers paint a new tooth in its grin for each man it runs over."
+  },
+  {
+   "kind": "container",
+   "name": "Green Copper Buoy",
+   "look": "A riveted ball with a screw cap sits in a ring of dry foam.",
+   "close": "The tide line cuts right across the face of a very proud admiral."
+  },
+  {
+   "kind": "remains",
+   "name": "Man Under the Keel",
+   "look": "A pair of legs in striped trousers sticks out from under a beached junk.",
+   "close": "His heels have dug two long furrows against the pull of the ship."
+  },
+  {
+   "kind": "remains",
+   "name": "Last Lookout",
+   "look": "A skeleton sits astride a mast that lies flat on the sand.",
+   "close": "The spy tube tied to his wrist points straight at the door of a wine shop."
+  },
+  {
+   "kind": "records",
+   "name": "Auction Sail",
+   "look": "Black bids climb a strip of sailcloth nailed up by its corners.",
+   "close": "A surgeon's red handprint stops the bidding halfway down.",
+   "reads": "On appeal from the sick aboard, the broker admits the following fault in the sale."
+  },
+  {
+   "kind": "records",
+   "name": "Scrap Boy's Primer",
+   "look": "A row of little ships in charcoal sails along the white jaw of a whale.",
+   "close": "The first is all crooked lines and the last has every rope in place.",
+   "reads": "Master pays me by the nail and docks me for telling folks this."
+  },
+  {
+   "kind": "plant",
+   "name": "Tar Blisters",
+   "look": "Fat black beads push out of a plank in the sun.",
+   "close": "A cook's spatula leaves its square bite beside each bead."
+  },
+  {
+   "kind": "plant",
+   "name": "Sailmaker's Flax",
+   "look": "Blue flowers spill from the seams of a rotten bolt of sailcloth.",
+   "close": "A tuft by the hem still wears the twist of the old thread."
+  },
+  {
+   "kind": "person",
+   "name": "Widow With a Saw",
+   "look": "A woman measures a great curved rib against the span of her arms.",
+   "close": "Her saw bears two sets of grips and she keeps looking at the far end.",
+   "says": "You take his end and I'll do the pushing till you get the knack.",
+   "wants": "a good wedge"
+  },
+  {
+   "kind": "person",
+   "name": "Beached Ferry Boy",
+   "look": "A boy plants his pole in the sand and offers a hand aboard a skiff.",
+   "close": "He has worn a deep round hole in the seabed trying to shove off.",
+   "says": "Half fare to the fish market if you help me carry her.",
+   "wants": "a scrap of shade"
+  },
+  {
+   "kind": "perilous",
+   "name": "Broker's Silver Abacus",
+   "look": "A silver counting frame slides to and fro on a yardarm swinging over jagged ribs.",
+   "close": "All the beads on the poor man's side are wood dipped in tin."
+  },
+  {
+   "kind": "perilous",
+   "name": "Hook Captain's Sash",
+   "look": "A gold sash flaps between the teeth of a grapple that snaps shut with each tug of the towrope.",
+   "close": "A frayed loop at the waist just fits the tip of a hook."
+  },
+  {
+   "kind": "spring",
+   "name": "Fog Catcher",
+   "look": "A square of fine net drips into the hollow of a rudder.",
+   "close": "A sailor too short to reach the drip stands his clogs on bricks."
+  },
+  {
+   "kind": "altar",
+   "name": "Table for the Tide",
+   "look": "A table stands on stilts tall enough to take a ship beneath it.",
+   "close": "A ladder of fishhooks leads up to a dish marked Come Back."
+  },
+  {
+   "kind": "machine",
+   "name": "Walking Anchor",
+   "look": "An iron foot on a long crank digs its toes into the seabed.",
+   "close": "Scrapes run from heel to toe where the fleet once tried to walk uphill."
+  },
+  {
+   "kind": "statue",
+   "name": "Pearl Diver Prow",
+   "look": "A wooden girl dives from a broken bow with a pink pearl in her teeth.",
+   "close": "The shipwright gives her gills tucked neatly behind each ear."
+  },
+  {
+   "kind": "vantage",
+   "name": "Whale's Ear",
+   "look": "Light comes slantwise through a great curl of bone.",
+   "close": "The narrow end frames the tow lanes between the hulls."
+  },
+  {
+   "kind": "nest",
+   "name": "Stern Lantern Rookery",
+   "look": "A gull with a tarred wing pokes its head out of a stern lantern.",
+   "close": "Bright nail heads hold a nest of plucked beard hair to the wick tray."
+  },
+  {
+   "kind": "game",
+   "name": "Keel Race",
+   "look": "Bone splinters with tiny sails line up on a tilted chart beside a betting cup.",
+   "close": "One lane smells strongly of the grease the haulers use."
+  },
+  {
+   "kind": "vault",
+   "name": "Prize Court Strongroom",
+   "look": "An iron cabin hangs in slings with a deep fluke mark in the door.",
+   "close": "The hinges bear the stamps of half a dozen ships condemned for theft.",
+   "key": "Little Forked Anchor"
+  },
+  {
+   "kind": "cache",
+   "name": "False Draught Mark",
+   "look": "A painted depth mark peels away from a hull in a tidy square.",
+   "close": "Just below it a salvage hook fits a nick under the board."
+  },
+  {
+   "kind": "trace",
+   "name": "Runaway Roller",
+   "look": "A broad track wanders away from the straight wheel ruts.",
+   "close": "A chip in the rolling bone prints a little island at each turn."
+  },
+  {
+   "kind": "echo",
+   "name": "Old Helmsman's Wake",
+   "look": "Two white wakes part in dry sand behind a stone ship's wheel.",
+   "close": "Between the spokes your hands remember how the coast looks in rain."
+  },
+  {
+   "kind": "bell",
+   "name": "Dinner Gong of the Fleet",
+   "look": "A ladle swings by a bronze pan big enough to fry a ray.",
+   "close": "The deepest dent fits the ladle and the next one fits the cook's fist.",
+   "call": "A great clang and a hundred bowls knocking together."
+  }
+ ],
+ "stairs": [
+  "A hatch yawns under a coil of hawser and blocks clack in the hold below.",
+  "Down the notched spine of a sea beast a loose tooth knocks from step to step.",
+  "Planks slope under a wall of barnacles where men below sing the pullers' song through their teeth."
+ ]
 }

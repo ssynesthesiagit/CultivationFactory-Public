@@ -5,7 +5,7 @@ from combat.gate5_service import FACTORY_ACTOR_PREFIX
 from combat.land import make_map
 from combat.tabletop import to_battlefield
 from creation import sheet
-from story import arena, arts, danger, mortal, roads
+from story import arena, arts, mortal, roads
 
 from . import draft, events, foes, tokens
 
@@ -56,13 +56,14 @@ def exits(floor, party, room):
 def doors(floor, party):
     room = floor["rooms"][party["here"]]
     ways = exits(floor, party, room)
-    if guarded(floor, room) or room["challenge"] and party["here"] not in floor["solved"]:
+    held = guarded(floor, room) and room["id"] not in party.get("passed", ())
+    if held or room["challenge"] and party["here"] not in floor["solved"]:
         return {d: key for d, key in ways.items() if key in party["seen"]}
     return ways
 
 
 def guarded(floor, room):
-    return bool(room["foes"]) and room["id"] not in floor["cleared"]
+    return bool(room["foes"]) and room["id"] not in floor["cleared"] and room["id"] != floor.get("lured")
 
 
 def move(floor, party, remaining, to):
@@ -92,19 +93,37 @@ def claim(floor, party, which="find"):
     return out
 
 
-def check(party, hero, skill):
-    party["roll"] = mortal.check(hero, skill, roads.hard(party["level"], hero))
-    return party["roll"]["passed"]
+def check(party, hero, skill, more=0, edge=""):
+    roll = party["roll"] = mortal.check(hero, skill, roads.hard(party["level"], hero) + more, edge) | {"who": hero["name"]}
+    if not roll["passed"] and party.get("kindness"):
+        party["kindness"] -= 1
+        roll.update(passed=True, gift="An old kindness turns it to your side")
+    return roll["passed"]
+
+
+def wound(party, heroes, by):
+    """Blows that do not come out of a fight. Who falls, and to what."""
+    fallen, blows = [], {}
+    for hero in heroes:
+        loss, _ = mortal.roll(roads.harm(party["level"], hero) or f"{1 + party['level'] // 4}d6")
+        blows[hero["id"]] = hero, blows.get(hero["id"], (hero, 0))[1] + loss
+    for hero, loss in blows.values():
+        if mortal.hurt(hero, loss):
+            fallen.append(dict(who=hero["id"], by=by))
+        party["message"] += f" {hero['name']} takes {loss} damage."
+    if not living(party):
+        party["status"] = "lost"
+    return fallen
 
 
 def search(floor, party, remaining):
     room = floor["rooms"][party["here"]]
     if remaining < 60 or party["status"] != "exploring" or room["id"] in party["searched"]:
         return result(floor, party)
-    party["searched"].append(room["id"])
     out = result(floor, party, 60)
     message = ""
     if check(party, events.best(living(party), "Perception", party["level"]), "Perception"):
+        party["searched"].append(room["id"])
         message = events.discover(room, floor["rooms"], floor["found"], floor["opened"])
         if room["stash"] and not room["challenge"]:
             out["claims"] = claim(floor, party, "stash")["claims"]
@@ -125,26 +144,19 @@ def challenge(floor, party, remaining, action):
     if remaining < ATTEMPT or party["status"] != "exploring" or not room["challenge"] or key in floor["solved"]:
         return result(floor, party)
     out = result(floor, party, ATTEMPT)
-    effect = events.attempt(room["challenge"], action, living(party), lambda h, s: check(party, h, s), party, floor["shut"])
+    effect = events.attempt(room["challenge"], action, living(party), lambda *roll: check(party, *roll), party, floor["shut"])
     floor["solved"].append(key)
     party["message"] = effect["text"]
     if not effect["rest"]:
         party["rested"].append(key)
-    out["take"] = effect["take"]
+    out.update({k: effect[k] for k in ("price", "failed")})
     if effect["fight"]:
         party["prize"] = {k: effect[k] for k in ("give", "success")}
     else:
         out["claims"] = prize(floor, party, effect)
-    count, sides = danger.HARM["scratch"]
-    for hero in effect["hurt"]:
-        loss, _ = mortal.roll(roads.harm(party["level"], hero) or f"{count}d{sides}")
-        if mortal.hurt(hero, loss):
-            out["casualties"].append(dict(who=hero["id"], by=room["name"]))
-        party["message"] += f" {hero['name']} takes {loss} damage."
-    if not living(party):
-        party["status"] = "lost"
-    elif effect["fight"]:
-        party["watch"] = 1 if effect["solo"] else len(room["watch"])
+    out["casualties"] = wound(party, effect["hurt"], room["name"])
+    if party["status"] != "lost" and effect["fight"]:
+        party["watch"] = room["watch"][:1] if effect["solo"] else room["watch"]
         if effect["solo"]:
             party["solo"] = effect["solo"]["id"]
     return out
@@ -168,7 +180,7 @@ def after(hero, actor, uses):
 def current(run, floor):
     room = floor["rooms"][run["here"]]
     if run.get("watch"):
-        return dict(room, foes=room["watch"][:run["watch"]])
+        return dict(room, foes=run["watch"], watch=run["watch"])
     return room
 
 
@@ -245,11 +257,11 @@ def finish(floor, party, engine, opponent=None):
         watch = party.pop("watch", None)
         party.pop("solo", None)
         won = party.pop("prize", None)
-        if winner == arena.TEAMS[0] and watch:
+        if winner == arena.TEAMS[0] and won:
             out["claims"] = prize(floor, party, won)
-        elif winner == arena.TEAMS[0]:
+        elif winner == arena.TEAMS[0] and not watch:
             floor["cleared"].append(key)
-        elif not winner and watch:
+        elif not winner and won:
             floor["solved"].remove(key)
     if not winner and party["status"] != "lost":
         party["here"] = party.get("from_room", floor["entrance"])

@@ -7,7 +7,7 @@ PLOTS = PARTS["goals"]
 
 
 def choose(rng, style, goal=""):
-    """Only draw compatible hands. Pursuit needs a straight run, with no return leg."""
+    """Only draw compatible hands."""
     from .foes import DENIZENS
 
     key = rng.choice(style["plots"])
@@ -20,8 +20,7 @@ def choose(rng, style, goal=""):
     truth = rng.choice([k for k in job["truths"] if k not in foil.get("exclude", ())])
     secret = PARTS["truths"][truth]
     turns = [k for k in secret["turns"]
-             if not ("choices" in job and "choices" in PARTS["turns"][k])
-             and not (clock.get("hunt") and "sign" in PARTS["turns"][k])]
+             if not ("choices" in job and "choices" in PARTS["turns"][k])]
     turn = rng.choice(turns)
     names = [n for group in style["denizens"] for n in DENIZENS[group]["names"]]
     return dict(job, key=key, lord=style["lord"], names_pool=names, token=rng.choice(style["finds"]),
@@ -144,8 +143,7 @@ def shape(rng, plot, dungeon):
         plot["lines"].insert(2*i + 1, say(line))
     if "clock" in plot:
         plot["loss"] = say(plot["loss"])
-        margin = max(3, len(route) // 2 + 1)
-        plot.update(limit=len(route) + margin, rest=margin // 2 + 1)
+        plot.update(limit=len(route) + len(rooms) * 2, rest=max(2, len(route) // 4 + 1))  # time to look into every room
     if "choices" in turn:
         plot["choices"] = turn["choices"]
         plot["outcomes"] = [say(s) for s in turn["outcomes"]]
@@ -216,8 +214,6 @@ def describe(plot, run):
         text.append(f'{plot["clock"]} · {left} {unit} left. A rest costs {plot["rest"]}.')
     if here in state.get("unsafe", ()):
         text.append(plot["unsafe"])
-    if state.get("hunter"):
-        text.append(f'The hunter is in {plot["names"][state["hunter"]]}.')
     return " ".join(text)
 
 
@@ -229,12 +225,6 @@ def _tick(plot, state, action, here):
         if state["previous"] not in state["unsafe"]:
             state["unsafe"].append(state["previous"])
         state["previous"] = here
-    if plot.get("hunt"):
-        # Two doors of lead. A long halt lets the hunter catch up.
-        if action == "move":
-            state["trail"].append(here)
-        lead = 1 if state["rested"] else 2
-        state["hunter"] = state["trail"][-(lead + 1):][0]
     if plot.get("rivals"):
         ahead = min(len(route) - 1, 1 + turn * (len(route) - 1) // plot["limit"])
         swept = [k for k in dict.fromkeys(route[:ahead])
@@ -245,13 +235,19 @@ def _tick(plot, state, action, here):
     return ""
 
 
+def progress(plot, run):
+    return run.setdefault("plot", dict(time=0, previous=plot["start"], cleared=[], solved=[],
+                                       done=[], unsafe=[], line=0, rested=False))
+
+
 def advance(plot, run, action="move"):
     """Call on arrival, rest, fight won, challenge resolved or a plot choice. Return new prose."""
-    state = run.setdefault("plot", dict(time=0, previous=plot["start"], trail=[plot["start"]], cleared=[], solved=[],
-                                        done=[], unsafe=[], line=0, rested=False))
+    state = progress(plot, run)
+    here = run["here"]
+    if action in ("fight", "solve"):
+        state["cleared" if action == "fight" else "solved"].append(here)
     if goal(plot, run) != "exploring":
         return ""
-    here = run["here"]
     notes = []
     if action == "move":
         if "discovery" in plot and here in plot["secrets"] and not state.get("secret"):
@@ -260,15 +256,10 @@ def advance(plot, run, action="move"):
         state["deciding"] = False
     elif action == "rest":
         state["rested"] = True
-    elif action == "fight":
-        state["cleared"].append(here)
-    elif action == "solve":
-        state["solved"].append(here)
-    met_hunter = state.get("hunter") == here
     if action in ("move", "rest") and "clock" in plot:
         notes.append(_tick(plot, state, action, here))
     ending = None
-    if "clock" in plot and (state["time"] > plot["limit"] or met_hunter or state.get("hunter") == here):
+    if "clock" in plot and state["time"] > plot["limit"]:
         state.update(result="lost", ending=plot["loss"])
         notes.append(state["ending"])
     elif action.startswith("plot:"):

@@ -173,5 +173,170 @@
    ],
    "answer": "The envoy spreads a mat where the spray falls cool."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Nurse's Clam Cradle",
+   "look": "A giant clam on rockers wears a canopy of fine green weed.",
+   "close": "Two sets of milk teeth have left their bite along the same lip."
+  },
+  {
+   "kind": "container",
+   "name": "Envoy's Salt Cask",
+   "look": "A white cask rides high in a net of knotted clan ribbons.",
+   "close": "The knots grow fancier with each reef the envoy has passed."
+  },
+  {
+   "kind": "container",
+   "name": "Box for Royal Cuttings",
+   "look": "A long bone box sweats brine through rows of little holes.",
+   "close": "A court hand has scratched out the rule about keeping rival stems apart."
+  },
+  {
+   "kind": "remains",
+   "name": "Groom in Red Coral",
+   "look": "A man's ribs spread into red fans under the collar of a wedding robe.",
+   "close": "Fresh flowers from both clans slide down a fishing line tied to his wrist."
+  },
+  {
+   "kind": "remains",
+   "name": "Keeper of the Vote",
+   "look": "A skull lies face down in a basin with its jaw grown fast to the crown.",
+   "close": "A scroll of tiny names runs along the teeth too far back for any courtier to read."
+  },
+  {
+   "kind": "records",
+   "name": "Lines of Descent",
+   "look": "Pearl letters climb a living tree of red coral and meet in a tight white lump.",
+   "close": "The last two names share a single stroke that still puts out buds.",
+   "reads": "This morning the tide gave the house of the east a most unwelcome cousin."
+  },
+  {
+   "kind": "records",
+   "name": "Gardener's Meal Shell",
+   "look": "A cook has carved the order of service on the broad shell of a turtle.",
+   "close": "In the grease along the edge a gardener writes with the tip of a thorn.",
+   "reads": "Serve the prince his fish whole or he will ask for his shears."
+  },
+  {
+   "kind": "plant",
+   "name": "Queen's Ear",
+   "look": "A purple fan curls round the place where the envoys put their heads together.",
+   "close": "The flesh of its inner folds bears the shapes of their lips."
+  },
+  {
+   "kind": "plant",
+   "name": "Bridal Salt",
+   "look": "Soft pink salt blooms along a seam where two kinds of seawater meet.",
+   "close": "Each grain splits cleanly into a red half and a white one."
+  },
+  {
+   "kind": "person",
+   "name": "Keeper of Little Crabs",
+   "look": "An old woman walks on tall shell heels with a crab on each shoulder.",
+   "close": "She has filed tiny grooves in her collar to give their feet a hold.",
+   "says": "Mind your bow, dear, the one on my left outranks us both.",
+   "wants": "a sliver of fresh liver"
+  },
+  {
+   "kind": "person",
+   "name": "Scion in Hiding",
+   "look": "A young man in a gardener's apron tries to scrub the gold scales off his cheek.",
+   "close": "His apron ties in the stiff bow the court uses for gifts of land.",
+   "says": "They tell me I have a brother now and he gets my room.",
+   "wants": "news of the vote"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl of Office",
+   "look": "A great black pearl bobs at the end of a chain in a patch of stinging fans.",
+   "close": "White welts rise on the very links where the fans brush past."
+  },
+  {
+   "kind": "perilous",
+   "name": "Heir's Jade Slippers",
+   "look": "A pair of jade slippers rests on a spur of coral that cracks with every wash.",
+   "close": "One heel has been built up with shell to help its owner stand as tall as his kin."
+  },
+  {
+   "kind": "spring",
+   "name": "Sweetwater Sponge",
+   "look": "A green sponge the size of a cushion sheds sweet drops into a ring of cups.",
+   "close": "The little cup nearest the floor has handles for claws."
+  },
+  {
+   "kind": "altar",
+   "name": "Mother Reef",
+   "look": "A hollow at the foot of the oldest branch takes gifts through a fringe of pink feelers.",
+   "close": "The branch grows a fine hard coat over the shape of each gift."
+  },
+  {
+   "kind": "machine",
+   "name": "Tide Comb",
+   "look": "A rack of whale ribs dips into the tide beside a long brass handle.",
+   "close": "Several ribs wear silver caps where the reef once bit down on them."
+  },
+  {
+   "kind": "statue",
+   "name": "First Heir",
+   "look": "A little girl carved from pearl holds a sapphire seed between her palms.",
+   "close": "Her crown is still alive and has grown too heavy for her neck."
+  },
+  {
+   "kind": "vantage",
+   "name": "Ray Skin Canopy",
+   "look": "The pale skin stretched over the banquet seats turns clear with each passing wave.",
+   "close": "From a notch in the rim you can see down into the courts on either side."
+  },
+  {
+   "kind": "nest",
+   "name": "Ribbon Eel's Braid",
+   "look": "A blue eel works its tail through a tangle of silk in the fork of the crown.",
+   "close": "An envoy's long braid of human hair forms the stoutest strand."
+  },
+  {
+   "kind": "game",
+   "name": "Race to the Throne",
+   "look": "Painted snails inch up a toy throne past little heaps of silver.",
+   "close": "A thin trail of bean paste leads the slowest snail straight up the back."
+  },
+  {
+   "kind": "vault",
+   "name": "Pearl Treasury",
+   "look": "Two great slabs of pearl meet at a narrow gap shaped like a fish tail.",
+   "close": "The scales cut into the gap run against the way a fish swims.",
+   "key": "Backward Carp Tail"
+  },
+  {
+   "kind": "cache",
+   "name": "Pilgrim's Knee Pad",
+   "look": "A reed pad floats up from the red steps each time the tide turns.",
+   "close": "A diver's knot holds the pad down just beyond the reach of the court sweepers."
+  },
+  {
+   "kind": "trace",
+   "name": "Clipped Blooms",
+   "look": "Halves of tiny coral flowers turn slowly in the water close to the floor.",
+   "close": "The fresh cuts weep white threads that all stretch back the same way."
+  },
+  {
+   "kind": "echo",
+   "name": "Seat of Many Tides",
+   "look": "A hollow in the throne fills with the green light of a sea far below this one.",
+   "close": "Rest a hand there and a thousand reefs itch to grow from your bones."
+  },
+  {
+   "kind": "bell",
+   "name": "Herald's Burrow",
+   "look": "A coil of shell as wide as a cart ends in a small brass mouthpiece.",
+   "close": "Pairs of claw grips run up both sides to a little ledge for the herald.",
+   "call": "A deep wet bellow breaks into the chatter of claws."
+  }
+ ],
+ "stairs": [
+  "Pink steps sink into a clear pool where two voices practise the same speech.",
+  "A stair cut through the crown drips white sap to the slow beat of a shell drum below.",
+  "The tide draws back from a flight of pearl stairs and you hear a saw catch on bone."
+ ]
 }

@@ -173,5 +173,170 @@
    ],
    "answer": "The dealer draws the canvas over a cool mattress."
   }
- }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Melon Seller's Cooler",
+   "look": "A blue clay jar rolls in a cradle under the melon cart.",
+   "close": "Wet felt round its belly has kept one strip of the cart green all summer."
+  },
+  {
+   "kind": "container",
+   "name": "Glazier's Pipe Case",
+   "look": "A leather tube longer than a man lies across the rails on little brass feet.",
+   "close": "The maker has stamped a warning against using the case to vault a moving stall."
+  },
+  {
+   "kind": "container",
+   "name": "Sunproof Coffret",
+   "look": "A palm-sized box casts a patch of shade big enough for a family.",
+   "close": "The names of six tenants crowd the narrow rim of the lid."
+  },
+  {
+   "kind": "remains",
+   "name": "Man in the Crossing",
+   "look": "A black stripe runs across the paving and up the bones of a man waving traffic through.",
+   "close": "He still points two ways with the split ends of his white cane."
+  },
+  {
+   "kind": "remains",
+   "name": "Shade Thief",
+   "look": "A dry body hangs by its belt from the dark side of a shutter.",
+   "close": "The fingers grip a wedge shaved to keep just this much of the sun out."
+  },
+  {
+   "kind": "records",
+   "name": "Map of Noon",
+   "look": "Fine burn lines cross a city plan on the back of a rug.",
+   "close": "The weaver adds a fresh red knot at each place the fire strikes twice.",
+   "reads": "On the day the roof sank a finger's breadth we lost the following streets."
+  },
+  {
+   "kind": "records",
+   "name": "Camel Toll Board",
+   "look": "A board by a hitching post lists the price of shade by the hump.",
+   "close": "A driver has added a note low down where he can read it while he ties a load.",
+   "reads": "Lead the beasts in nose to tail and pay for one long shadow."
+  },
+  {
+   "kind": "plant",
+   "name": "Glass Grapes",
+   "look": "Cool green beads swell on a vine trained through a broken roof tile.",
+   "close": "The fruit bends sunlight into tiny white flowers on the backs of the leaves."
+  },
+  {
+   "kind": "plant",
+   "name": "Track Ginger",
+   "look": "Knobs of hot ginger push up through the sand under the brass rails.",
+   "close": "The spice sellers clip the shoots level with the lowest axle."
+  },
+  {
+   "kind": "person",
+   "name": "Girl With the Long Brush",
+   "look": "A girl on stilts paints clouds across the underside of the roof.",
+   "close": "Her smallest cloud follows a swaddled boy asleep in a rolling stall.",
+   "says": "I can do rain too, if you stand under the bucket.",
+   "wants": "a cake of white paint"
+  },
+  {
+   "kind": "person",
+   "name": "Retired Shadow Broker",
+   "look": "A bald man sits in the slim shade of a pole with his knees under his chin.",
+   "close": "A deed on his hat gives him this spot until the end of his days.",
+   "says": "Laugh all you like, at sunset I own half the bazaar.",
+   "wants": "a strip of smoked silk"
+  },
+  {
+   "kind": "perilous",
+   "name": "Silver Bolt",
+   "look": "A bolt of silver cloth unrolls between the wheels of two stalls racing down parallel tracks.",
+   "close": "A tailor has pinned his bill to the last span still free of grease."
+  },
+  {
+   "kind": "perilous",
+   "name": "Baked Amber",
+   "look": "A lump of amber rests in a pocket of sand that boils under a roof lens.",
+   "close": "A fly in the amber casts the shadow of a hawk across the sand."
+  },
+  {
+   "kind": "spring",
+   "name": "Dew Sail",
+   "look": "Drops run down a sail of cool silk into a row of hollow reeds.",
+   "close": "Salt rings on the cloth trace the high passes of the caravan road."
+  },
+  {
+   "kind": "altar",
+   "name": "Shade of the Departed",
+   "look": "A black stone slab takes offerings in the outlines of people burned into the street.",
+   "close": "Fresh white flour fills the outline of a baker down to the tips of his lashes."
+  },
+  {
+   "kind": "machine",
+   "name": "Stall Turntable",
+   "look": "A brass crank rises from a round patch of street cut by many rails.",
+   "close": "A chalk arrow gives the turn a loaded tea cart needs to miss the wall."
+  },
+  {
+   "kind": "statue",
+   "name": "Patron of Glaziers",
+   "look": "A clay master blows a bubble of gold glass with a red gem caught in its skin.",
+   "close": "His cheeks bear the thumbprints of small apprentices trying to help him blow."
+  },
+  {
+   "kind": "vantage",
+   "name": "Upturned Silver Tray",
+   "look": "A silver tray hangs face down above the stalls with a cord at each corner.",
+   "close": "Tilt it a hair and the roofs slide away to show the streets beyond."
+  },
+  {
+   "kind": "nest",
+   "name": "Sand Swift's Eave",
+   "look": "A forked tail flicks out of a mud cup under a moving awning.",
+   "close": "Stripes of mud from every well in the city mark the bird's daily route."
+  },
+  {
+   "kind": "game",
+   "name": "Catch the Spot",
+   "look": "Little mirrors on pegs ring a copper dish with a silver coin at its lip.",
+   "close": "Long scorch marks show how often the players miss the dish and hit each other."
+  },
+  {
+   "kind": "vault",
+   "name": "House of Night",
+   "look": "Black tiles sheathe a squat building with a crescent cut into its bronze door.",
+   "close": "A fine groove follows the horns of the moon all the way round to meet itself.",
+   "key": "Ring of Dusk"
+  },
+  {
+   "kind": "cache",
+   "name": "Thieves' Wheel Block",
+   "look": "A wheel block under a parked cart bears the mark of a band of caravan thieves.",
+   "close": "The little drawer on the shady side has a handle of braided camel hair."
+  },
+  {
+   "kind": "trace",
+   "name": "Runaway Spangles",
+   "look": "Bright scales of mirror glass lie in pairs along a wheel rut.",
+   "close": "Each pair falls a little farther from the last as the cart picks up speed."
+  },
+  {
+   "kind": "echo",
+   "name": "Sun Walker's Path",
+   "look": "A single line of bare footprints crosses a lake of molten glass without sinking.",
+   "close": "Set your foot above one and for a breath you know the weight of the sun."
+  },
+  {
+   "kind": "bell",
+   "name": "Crossing Gong",
+   "look": "A broad gong hangs low enough for a passing axle to strike its brass tongue.",
+   "close": "The fastest silk carts leave bright threads wound tight round the tongue.",
+   "call": "A brazen clang rolls along the rails and wheels answer."
+  }
+ ],
+ "stairs": [
+  "Rails dive down a steep ramp where a cart rattles on long after its shadow stops.",
+  "Under the last patch of blue light a cool stair descends to the grunts of waking camels.",
+  "The stairs turn white at the bend and glass ticks below like rice in a hot pan."
+ ]
 }
