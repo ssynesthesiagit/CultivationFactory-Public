@@ -6,6 +6,7 @@ import pytest
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
 from combat.tabletop_service import TabletopService
 from creatures import beast
+from tests.auto11_service_support import play
 from tests.lock2_support import act
 
 
@@ -33,3 +34,21 @@ def test_only_the_hunter_who_ignores_the_warning_is_hit(tmp_path, key, answer):
     [zone] = engine.state.zones.values()
     assert any(zone.trigger_profile["name"] in row["summary"] for row in table.events(mid, 0)["events"])
     assert [e.target_ids[0] for e in engine.events if e.event_type == "DAMAGE_COMMITTED"] == [struck]
+
+
+def test_the_winged_tiger_lands_beside_far_prey_before_it_rakes(tmp_path):
+    """Its claw reaches 10 feet. The 60 feet belong to the flight."""
+    combat = CombatService(Path(__file__).resolve().parents[1], tmp_path)
+    table = TabletopService(combat, tmp_path)
+    combat.tabletop_maps.save({"display_name": "Long ridge", "width_squares": 24, "height_squares": 14,
+                               "starts": {"team1": [[14, 2], [14, 9]], "team2": [[4, 5]]}})
+    prey = [combat.add_creature({"animal": "ox", "core": "base", "name": name}) for name in ("Bell", "Plough")]
+    tiger = FACTORY_ACTOR_PREFIX + combat.add_creature({"animal": "winged_tiger", "core": "base"})
+    mid = combat.create_factory_match(project_ids=prey, opponent_actor_ids=[tiger], match_seed="RIDGE", arena_id="battlefield:map.long-ridge",
+                                      control_modes={actor: "MANUAL" for actor in (tiger, *(FACTORY_ACTOR_PREFIX + key for key in prey))})["match_id"]
+    while (engine := combat._load_session(mid).engine).state.current_actor_id != tiger:
+        assert act(table, mid, "end")["status"] == "COMMITTED"
+    pounce = next(c for c in engine.legal_candidates() if c.display_name == "Pounce Twice")
+    play(table, mid, pounce.candidate_id, lambda prompt: prompt["choice"]["preferred"][0])
+    events = combat._load_session(mid).engine.events
+    assert {e.target_ids[0] for e in events if e.event_type == "ATTACK_ROLLED"} == {FACTORY_ACTOR_PREFIX + key for key in prey}

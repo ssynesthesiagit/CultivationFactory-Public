@@ -123,8 +123,8 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
             for seed in range(16):
                 level = 18 if difficulty == "dire" else 12
                 group, _ = foes.group(Random(seed), theme, band, level, difficulty, "lord")
-                assert sum(f["level"] for f in group) == level * count
-                assert max(f["level"] for f in group) <= min(20, level+2)
+                assert sum(f["level"] for f in group) >= level * count
+                assert all(level-2 <= f["level"] <= min(20, level+2) for f in group)
                 assert all("template" not in other.get("build", {}) for other in group[1:])
                 leader = group[0]
                 build = leader.get("build", {})

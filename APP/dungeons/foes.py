@@ -29,8 +29,9 @@ def company(rng, style, key, people=()):
 
 
 def _levels(rng, style, band, level, count, role):
-    # Spend exactly the old sum of levels. Even a lone champion stays below
-    # the three-level jump in damage. A pack buys more bodies with its levels.
+    # A side spends the sum of its levels, a pack on more bodies. But nobody
+    # stands more than two levels above or below the dungeon: three levels double
+    # every hit, and a room full of such foes falls to one blow.
     total, cap = level * count, min(20, level + 2)
     sizes = {"giant": 1, "duel": 1, "pair": 2, "pack": min(total, count + rng.randint(1, 2)),
              "chief": count, "watch": count, "healer": max(2, count), "archers": max(2, count),
@@ -53,7 +54,7 @@ def _levels(rng, style, band, level, count, role):
         total -= levels[0]
         n -= 1
     share, extra = divmod(total, n)
-    return form, levels + [share + (i < extra) for i in range(n)]
+    return form, [max(level - 2, one) for one in levels + [share + (i < extra) for i in range(n)]]
 
 
 def _animals(style, folk, form, first, level):

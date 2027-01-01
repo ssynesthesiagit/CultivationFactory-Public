@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import os
 import socket
 import webbrowser
 from pathlib import Path
@@ -16,10 +17,16 @@ from product_bootstrap import ProductBootstrapService
 gc.set_threshold(100_000)  # nearly nothing a fight drops needs the garbage collector: looked for rarely, not in the middle of every move
 
 
-def free_port() -> int:
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        return int(sock.getsockname()[1])
+def listen(port: int) -> socket.socket:
+    """The open port. The service hands it to systemd, which keeps it while the game restarts: a click in between waits."""
+    if os.environ.get("LISTEN_FDS"):
+        return socket.socket(fileno=3)
+    sock = socket.create_server(("127.0.0.1", port))
+    if "NOTIFY_SOCKET" in os.environ:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as systemd:
+            systemd.connect(os.environ["NOTIFY_SOCKET"])
+            socket.send_fds(systemd, [b"FDSTORE=1"], [sock.fileno()])
+    return sock
 
 
 def main() -> None:
@@ -43,13 +50,13 @@ def main() -> None:
         args.bootstrap_report.write_text(json.dumps(bootstrap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     app = create_app(settings)
-    port = args.port or free_port()
-    url = f"http://127.0.0.1:{port}/"
+    sock = listen(args.port)
+    url = f"http://127.0.0.1:{sock.getsockname()[1]}/"
     print(f"Tianxia Factory is ready at {url}", flush=True)
     print(f"Writable data root: {settings.data_dir}", flush=True)
     if args.open_browser:
         webbrowser.open(url)
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info")
+    uvicorn.Server(uvicorn.Config(app, log_level="info")).run(sockets=[sock])
 
 
 if __name__ == "__main__":

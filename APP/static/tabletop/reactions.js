@@ -7,7 +7,7 @@ import {h} from "./dom.js?v=tablelook1";
 import {renderReadableRules} from "./rules.js?v=tablelook1";
 
 const SETTINGS = [["ask", "Ask"], ["auto", "Auto"], ["off", "Off"]];
-const HALVES = [[true, "Takes your Reaction"], [false, "Your Reaction stays"]];
+const HALVES = [[true, "Takes your Reaction"], [false, "Your Reaction stays"]], FOLDED = "tt-reactions-folded";
 
 /** A drawing of a few strokes. */
 export function strokes(name, ...shapes) {
@@ -47,7 +47,7 @@ export const setting = (rows, label, set) => h("span", {class: "rx-set", role: "
 
 /** {node, draw(quiet), find(query)}: `save` keeps the changed plan, `rules(id)` gives a reaction's printed text. */
 export function createReactions(plan, {save, rules}) {
-  const node = h("div", {class: "rx-list"}), open = new Set();
+  const node = h("div", {class: "rx-list"}), open = new Set(), folded = new Set(JSON.parse(localStorage.getItem(FOLDED) || "[]"));
   let quiet = [], query = "", drawn = "";
   const found = () => plan.choices.filter(row => !query || `${row.name} ${row.when}`.toLowerCase().includes(query));
   const change = (rows, label) => setting(rows, label, value => { choose(plan, rows, value); draw(quiet); save(); });
@@ -61,17 +61,25 @@ export function createReactions(plan, {save, rules}) {
       shown && renderReadableRules(document, text));
   }
 
+  function fold(title) {
+    if (!folded.delete(title)) folded.add(title);
+    localStorage.setItem(FOLDED, JSON.stringify([...folded]));
+    draw(quiet);
+  }
+
   function draw(now = []) {
     quiet = now;
-    const state = JSON.stringify([plan.choices.map(row => row.setting), quiet, query, [...open]]);
+    const state = JSON.stringify([plan.choices.map(row => row.setting), quiet, query, [...open], [...folded]]);
     if (drawn === (drawn = state)) return;
     const at = node.contains(document.activeElement) ? [...node.querySelectorAll("button")].indexOf(document.activeElement) : -1;
     node.replaceChildren(
       ...query ? [] : [h("div", {class: "head"}, h("h3", null, "All reactions"), change(plan.choices, "All reactions")),
         h("p", {class: "note"}, "Ask: you are asked every time. Auto: the table picks for you. Off: never. It counts at once, also in this fight.")],
       ...HALVES.flatMap(([takes, title]) => {
-        const rows = found().filter(row => row.takes_reaction === takes);
-        return rows.length ? [h("section", {"aria-label": title}, h("div", {class: "head"}, h("h3", null, takes && sign(true), title), change(rows, title)), h("ul", null, rows.map(line)))] : [];
+        const rows = found().filter(row => row.takes_reaction === takes), shown = Boolean(query) || !folded.has(title);
+        return rows.length ? [h("section", {"aria-label": title},
+          h("div", {class: "head"}, h("h3", null, h("button", {type: "button", "aria-expanded": String(shown), onclick: () => fold(title)}, takes && sign(true), title, h("small", null, `${rows.length}`))), change(rows, title)),
+          shown && h("ul", null, rows.map(line)))] : [];
       }));
     if (at >= 0) node.querySelectorAll("button")[at]?.focus({preventScroll: true});
   }

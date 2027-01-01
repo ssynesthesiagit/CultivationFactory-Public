@@ -35,6 +35,10 @@
 .rx-list { display: grid; grid-template-columns: minmax(0, 46rem); font-size: var(--text-sm); }
 .rx-list :is(h3, p, ul) { margin: 0; padding: 0; list-style: none; }
 .rx-list h3 { display: flex; gap: var(--space-2); align-items: center; font: 600 var(--text-sm)/1.3 var(--cf-font-body); }
+.rx-list h3 button { display: flex; flex: 1; gap: var(--space-2); align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rx-list h3 button::before { content: "\25B8"; width: 1em; }
+.rx-list h3 button[aria-expanded="true"]::before { content: "\25BE"; }
+.rx-list h3 small { color: var(--cf-muted); font-weight: 400; }
 .rx-list :is(.head, li) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; padding-inline: var(--space-2); }
 .rx-list .head { min-height: 44px; border: 0; }
 .rx-list .note { padding: 0 var(--space-2) var(--space-3); color: var(--cf-muted); font-size: var(--text-xs); }
@@ -91,6 +95,8 @@
 .rx-ask .is-solo .box { display: none; }
 .rx-ask .is-solo .pick { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
 .rx-ask .name { font-weight: 600; }
+.rx-ask .when { grid-column: 2 / -1; }
+.rx-ask .is-solo .when { grid-column: 1 / -1; }
 .rx-ask .does { grid-column: 2 / -1; min-height: 26px; padding-right: 36px; color: var(--cf-muted); }
 .rx-ask .is-solo .does { grid-column: 1 / -1; }
 .rx-ask .is-on .does { color: var(--cf-text); }
