@@ -32954,6 +32954,7 @@
   "effects": [
    {
     "type": "movement",
+    "applies_to": "self",
     "mode": "move",
     "distance_ft": 5,
     "no_opportunity_attacks": false

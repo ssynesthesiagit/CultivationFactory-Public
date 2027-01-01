@@ -84,7 +84,7 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 - **Deadly Strike:** While hidden, melee and ranged attacks add **`+PB` damage**; on your first hidden attack each turn, expend Martial Focus to add **`+PB d6` precision damage** on a hit.
 - **Expedited Cunning:** While hidden, gain **Advantage on Initiative**; while Focused, Normal travel pace imposes no Stealth Disadvantage.
 - **Fast Stealth:** Move at full Speed while sneaking, climbing, or tracking without Stealth penalty.
-- **Hidden Focus (120 ft):** While hidden from every enemy within range, use a **Bonus Action** to **regain Martial Focus**.
+- **Hidden Focus (120 ft):** While no enemy within range can see you, whatever keeps you out of its sight, use a **Bonus Action** to **regain Martial Focus**.
 - **Lurker *(Reaction, Expend Focus)*:** Impose **Disadvantage** on a creature's Perception check to spot you while hidden.
 - **Reflexive Stealth *(Reaction)*:** When you succeed on a Dexterity save against an area effect, immediately **Hide** using smoke, debris, or motion (ignoring normal cover requirements).
 - **Shifty Poisoner (120 ft):** Creatures you attack while hidden have **Disadvantage** on saves against your poisons and diseases until the start of your next turn.

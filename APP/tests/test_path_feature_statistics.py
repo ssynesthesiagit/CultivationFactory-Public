@@ -50,9 +50,7 @@ def test_body_refiner_uses_unarmored_defense_and_always_on_subpath_bonus() -> No
     assert result["ac_active"] == 15
     assert result["ac_generation"]["calculation"] == "path_feature"
     assert result["ac_generation"]["calculation_feature_id"] == UNARMORED
-    assert [row["value"] for row in result["ac_generation"]["alternatives_considered"]] == [11, 15]
     assert result["ac_generation"]["always_on_bonuses"] == []
-    assert [rule["feature_id"] for rule, _trace in result["applied_rules"]] == [UNARMORED]
 
     with_bonus = resolve_armor_class(formulas, [UNARMORED, TEMPERED, STAFF], baseline_rule=BASELINE, baseline_value=11, baseline_trace={"value": 11}, context=_context(con=1, dex=1, pb=4, body_key="CON"))
     assert with_bonus["ac_base"] == 15

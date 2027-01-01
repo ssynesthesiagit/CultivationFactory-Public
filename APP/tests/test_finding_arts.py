@@ -245,3 +245,23 @@ def test_a_bonus_search_keeps_the_action_to_strike_after_walking():
     assert next(c.display_name for c in ctx.legal_candidates if c.candidate_id == cast.candidate_id) == "Clap in the Dark"
     e.execute_intent(cast)
     assert FOE in player.choose_primary_action(context(e)).intent.target_ids
+
+
+def test_hidden_focus_asks_whether_an_enemy_can_see_you_not_whether_you_took_the_hide_action():
+    """It worked after a successful Hide only: nobody in the dark, invisible or out of sight could use it."""
+    from tests.foundation_fight import Fight
+
+    f = Fight(["tianxia.talent.the_hidden_eye.hidden_focus_120_ft"], focus=0)
+    offered = lambda: "Hidden Focus" in {c.display_name for c in f.e.legal_candidates()}
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    assert not offered()  # the foe beside you sees you
+    for name in ("invisible", "hidden"):
+        hide(f.e, f.me, name)
+        assert offered()
+        held = [key for key, row in f.me.conditions.items() if row.condition_id == "condition:typed." + name]
+        f.me.conditions.pop(held[0])
+        assert not offered()
+    hide(f.e, f.me, "invisible")
+    f.me_uses("Hidden Focus", ME)
+    assert f.me.resources[senses.MARTIAL_FOCUS] == 1

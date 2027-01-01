@@ -11,6 +11,7 @@ from catalog.service import BACKGROUND_AUTHORITY, CoreCatalogImporter
 from factory_authoring.typed_mechanics import dice_for_cl
 from tools import typed_mechanics_helpers as helper
 from combat.typed_numbers import authority_mechanics
+from rule_files import rule_json
 from non_aspect_authority.subpath_excerpts import bible_section, resolve_bible
 
 _Q = "tianxia.subpath.qi."
@@ -196,7 +197,7 @@ def test_every_condition_locator_opens_a_passage_that_names_it():
     entry has to fail here instead of putting another entry's words on the table."""
     from combat.condition_text import passage
 
-    for key, where in json.loads(TYPED_CONDITIONS.read_text(encoding="utf-8"))["bible"].items():
+    for key, where in rule_json(TYPED_CONDITIONS)["bible"].items():
         words = passage(where).lower().replace("-", " ")
         assert all(word in words for word in key.split("_")), (key, where)
 
@@ -221,16 +222,6 @@ TYPED_ROWS_VS_BIBLE = [
     # Disadvantage on an Unclean attacker's next attack.
     ("tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp", "02_aspects_of_the_dao/55_radiance.md", "Dawn Ward", None, ("dawn_ward",)),
 ]
-
-_typed_mechanics_cache = None
-
-
-def _typed_mechanics():
-    global _typed_mechanics_cache
-    if _typed_mechanics_cache is None:
-        _typed_mechanics_cache = json.loads(TYPED_AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
-    return _typed_mechanics_cache
-
 
 def _typed_bible_line(path, name):
     for line in (TYPED_BIBLE / path).read_text(encoding="utf-8").splitlines():
@@ -268,7 +259,7 @@ def _typed_record_dice(effects):
     "talent_id,bible_path,name,option_label,checks", TYPED_ROWS_VS_BIBLE,
     ids=[row[0] if row[3] is None else f"{row[0]}:{row[3]}" for row in TYPED_ROWS_VS_BIBLE])
 def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_label, checks):
-    record = _typed_mechanics()[talent_id]
+    record = authority_mechanics()[talent_id]
     line = _typed_bible_line(bible_path, name) if "line" in checks or "periodic" in checks else None
 
     if "line" in checks:
@@ -284,7 +275,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         for count, sides in {(int(c), int(s)) for c, s in re.findall(r"(\d+)d(\d+)", line)}:
             assert (count, sides) in _typed_record_dice(effects), (talent_id, count, sides)
 
-        vocabulary = set(json.loads(TYPED_CONDITIONS.read_text(encoding="utf-8"))["conditions"])
+        vocabulary = set(rule_json(TYPED_CONDITIONS)["conditions"])
         serialized = json.dumps(effects).lower()
         for word in re.findall(r"[A-Z][a-z]+", line):
             if word.lower() in vocabulary:
@@ -320,7 +311,7 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert marks and marks[0].get("mark") == "Pressure Anchor", talent_id
         assert marks[0].get("applies_to") in ("ally", "allies"), talent_id
         assert marks[0].get("duration") == {"kind": "hours", "amount": 1}, talent_id
-        authority = json.loads(TYPED_AUTHORITY.read_text(encoding="utf-8"))
+        authority = rule_json(TYPED_AUTHORITY)
         cap = authority["resources"]["pressure anchor"]
         assert cap["kind"] == "mark" and cap["max"] == "pb", cap
 
@@ -350,7 +341,7 @@ def test_olddata_landed_fate_glass_clauses():
     fields behind the clauses that landed in riders_lane9. Gameplay readers for
     these forms live in test_save_against / test_check_modes / test_zones /
     test_p15_save_condition_duration; this pins the data they read."""
-    mechanics = _typed_mechanics()
+    mechanics = authority_mechanics()
 
     def nodes(mechanic_id):
         return [node for node in _typed_walk(mechanics[mechanic_id]["effects"]) if isinstance(node, dict)]
@@ -590,7 +581,7 @@ def _rules_span(rules_text, key):
 
 @pytest.mark.parametrize("key", ECONOMY_TABLE)
 def test_typed_economy_matches_printed_own_word(key, rules_text):
-    record = _typed_mechanics()[key]
+    record = authority_mechanics()[key]
     resolved = resolve_bible(key, _rules_span(rules_text, key))
     assert resolved is not None, f"{key}: no Bible span"
     words = printed_words(resolved[0], record.get("name") or "")
@@ -614,7 +605,7 @@ AUGMENT_BULLET_ROWS = [
 
 @pytest.mark.parametrize("key", AUGMENT_BULLET_ROWS)
 def test_augment_bullet_rows_carry_passive_economy(key):
-    record = _typed_mechanics()[key]
+    record = authority_mechanics()[key]
     typed = record["activation"]["economy"]
     assert typed in ("passive", "no_action"), f"{key}: augment bullet carries {typed}"
 
@@ -656,7 +647,7 @@ PROTECTED_CASES = [
 def test_augment_gate_reads_bible_grammar_and_typed_tags(key):
     from combat.factory_compiler import _augment_traits
 
-    record = _typed_mechanics()[key]
+    record = authority_mechanics()[key]
     traits = _augment_traits(key, record.get("modifier") or {})
     assert traits.get("augment") is True, f"{key}: augment gate closed on Bible text"
 
@@ -665,7 +656,7 @@ def test_augment_gate_reads_bible_grammar_and_typed_tags(key):
 def test_augment_concentration_removal_reads_bible_wording(key):
     from combat.factory_compiler import _augment_traits
 
-    record = _typed_mechanics()[key]
+    record = authority_mechanics()[key]
     traits = _augment_traits(key, record.get("modifier") or {})
     assert traits.get("no_concentration") is True, f"{key}: concentration-removal trait lost"
 
@@ -682,7 +673,7 @@ def test_start_printed_reads_bible_wording(key, rules_text):
 def test_protected_power_reads_bible_title_and_typed_tags(key, expected_protected, rules_text):
     from combat.observer_information import protected_power
 
-    record = _typed_mechanics()[key]
+    record = authority_mechanics()[key]
     typed = {"tags": record.get("tags") or []}
     assert bool(protected_power(typed, _rules_span(rules_text, key))) is expected_protected, key
 
@@ -704,9 +695,9 @@ def test_record_cites_its_bible_passage(mechanic_id, passage_id):
     entry = helper.bible_text(passage_id)
     assert entry is not None, f"{passage_id}: no Bible passage"
     _text, provenance = entry
-    record = _typed_mechanics()[mechanic_id]
+    record = authority_mechanics()[mechanic_id]
     if "#" in mechanic_id:
-        parent = _typed_mechanics()[mechanic_id.split("#")[0]]
+        parent = authority_mechanics()[mechanic_id.split("#")[0]]
         assert record["source"]["text_sha256"] == parent["source"]["text_sha256"], mechanic_id
     else:
         assert record["source"]["text_sha256"] == provenance["text_sha256"], mechanic_id

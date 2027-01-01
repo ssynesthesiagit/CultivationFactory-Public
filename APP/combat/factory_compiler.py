@@ -2888,6 +2888,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     mechanics = with_picks(ids, mechanics, owner_sheet)
     # What a technique is made of, forged or out of a manual: the art itself, not what else its owner has built into it.
     as_printed = {**mechanics, **{key: fill_form(with_parts(mechanics[key], mechanics), values) for key in used if key in mechanics}}
+    forge_arts = with_repeats(sorted(used), as_printed)
     ids, mechanics = with_expressions(ids, mechanics, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], by_path.get(key, int(numbers["cl"]))) for key in ids if key in mechanics}}
     from .mythic import Dao
@@ -2947,7 +2948,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .typed_reactions import compile_blocks
 
     from .forged import event_reactions
-    forged_counters = event_reactions(owner_sheet, as_printed)
+    forged_counters = event_reactions(owner_sheet, forge_arts)
     mechanics = {**mechanics, **forged_counters}
     blocks = compile_blocks([*ids, *forged_counters], pb=pb, key_mod=int(numbers.get("key_mod") or 0), cl=int(numbers.get("cl") or 1),
                             saves={ability: mods.get(ability, 0) for ability in ABILITIES},
@@ -3608,10 +3609,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             technique_id = forged_rules.known_as(technique)
             if technique_id in forged_counters:
                 continue  # it answers an event: a paid row of its own above
-            forged_mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, as_printed, forged_table)
+            forged_mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, forge_arts, forged_table)
             if forged_mechanic:
                 forged_prices[forged_index] = forged_mechanic["cost"][0][0]["amount"]
-            reaction = forged_rules.as_reaction(technique, forged_mechanic, as_printed) if forged_mechanic else None
+            reaction = forged_rules.as_reaction(technique, forged_mechanic, forge_arts) if forged_mechanic else None
             compiled = _generic_reaction(technique_id, reaction, pb=pb, numbers=numbers, primary=primary, pools=pools, diagnostics=diagnostics,
                                          powering=powering, foundation_resource=foundation_resource) if reaction else None
             if compiled is None:
@@ -3628,7 +3629,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             skipped["passive"].append(name)
             continue
         technique_id = forged_rules.known_as(technique)
-        mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, as_printed, forged_table)
+        mechanic = forged_rules.mechanic_for({**technique, "technique_id": technique_id}, forge_arts, forged_table)
         if mechanic is None or not mechanic.get("effects"):
             skipped["not_typed"].append(name)
             continue

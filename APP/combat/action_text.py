@@ -499,10 +499,10 @@ def _amount(effect: dict[str, Any], typed: dict[str, Any]) -> str:
 
     numbers = typed.get("numbers") or {}
     display = {**effect, "type": "damage"}
-    if effect.get("type") in ("healing", "heal"):
+    if effect.get("type") in ("healing", "heal", "damage_modifier"):
         display["damage_types"] = []
     amount = damage_text({**typed, "effects": [display]}, int(numbers.get("cl") or 1))
-    if (effect.get("type") in ("healing", "heal", "temp_hp")
+    if (effect.get("type") in ("healing", "heal", "temp_hp", "damage_modifier")
             and not effect.get("dice") and not effect.get("dice_by_cl")
             and effect.get("formula") not in (None, "", "none")):
         formula = str(effect["formula"])
@@ -610,6 +610,15 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return sentence + (f" ({reading})" if reading and not typed.get("brief") else "")
     if typed.get("forged_from") and ("held_" in str(effect.get("formula")) or kind == "resistance" and "$triggering_type" in (effect.get("damage_types") or [])):
         return ""  # nothing was stored for it, or set it off
+    if kind == "damage_modifier" and typed.get("forged_from"):  # only what has been hit can be spared
+        from .forged import rules
+
+        types = effect.get("only_damage_types")
+        if set(effect) - _SPARES or effect.get("applies_to") == "creatures_in_area" or effect.get("damage_types") and not types or not any(row["kind"] in ("hit", "ally_hit") for row in rules()["triggers"].get(typed.get("trigger"), ())):
+            return ""
+        only = f", if it is {type_choice(types)} damage" if types else ""
+        less = _amount(effect, typed)
+        return "" if less.startswith("equal to ") else f"the blow deals {less} less damage{only}"
     if kind in ("damage", "extra_damage"):
         amount = _amount(effect, typed)
         formula = str(effect.get("formula") or "")
@@ -792,6 +801,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") and not typed.get("forged_from") else ""
 
 
+#: What a row that takes damage off a blow may say, to have words of its own.
+_SPARES = {"type", "applies_to", "dice", "dice_by_cl", "flat", "formula", "only_damage_types", "damage_types", "duration", "evidence", "ability", "condition", "distance_ft", "on"}
 #: What a row that asks for a state of its target may say, to have words of its own.
 _ASKS_STATE = {"type", "applies_to", "harmful", "states", "conditions", "effects", "otherwise"}
 
@@ -955,6 +966,16 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
         gains = [_outcome(effect, typed, who="the protected creature" if index else f"You or an ally {near}") for index, effect in enumerate(benefits)]
         lines += [gain[0].upper() + gain[1:] + "." for gain in _one_blow([gain for gain in gains if gain])]
 
+    if first.get("type") not in ("temp_hp", "save") and typed.get("base_form") == "counter":  # an answer may do just what its art does
+        plain = [effect for effect in effects if effect.get("applies_to") not in ("self", "allies_in_area") and effect.get("type") not in {*_CARRIERS, "extra_targets", "damage_modifier"}]
+        said = ""
+        for effect in plain:
+            who = "whoever is struck" if effect.get("applies_to") in ("ally", "protected") else "it" if "the foe" in said else "the foe that set it off"
+            if does := _outcome(effect, typed, who=who):
+                said = _join([each for each in (said, does + " if no damage is left" * bool(effect.get("only_if_zero"))) if each])
+        if said:
+            lines.append(said[0].upper() + said[1:] + ".")
+
     # An Augment's own saves: each is a separate roll against a separate target.
     for effect in effects[1:]:
         if effect.get("type") == "save":
@@ -973,7 +994,9 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
 
 def _own_lines(typed: dict[str, Any]) -> list[str]:
     """What it does for you, then what it costs you."""
-    mine = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict) and effect.get("applies_to") == "self" and effect.get("type") != "move_to_aim"]
+    rows = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict)]
+    ward = bool(rows) and rows[0].get("type") == "temp_hp"  # a Ward has already told what it does for the one it protects
+    mine = [effect for effect in rows if effect.get("applies_to") == "self" and effect.get("type") != "move_to_aim" or effect.get("type") == "damage_modifier" and not ward]
     price = [effect for effect in mine if effect.get("type") in ("damage", "exhaustion")]
     gains, costs = (_outcomes(rows, typed, who="you") for rows in ([effect for effect in mine if effect not in price], price))
     return [*([_join(gains)[:1].upper() + _join(gains)[1:] + "."] if gains else []), *(["It also costs you: " + _join(costs) + "."] if costs else [])]
@@ -1091,8 +1114,9 @@ def forged_untold(mechanic: dict[str, Any], numbers: dict[str, Any], trigger: st
     from .forged import _walk
 
     typed = {**mechanic, "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {}, "trigger": trigger}
-    return any(row.get("type") not in _CARRIERS and not _outcome(row, typed) or not trigger and "trigger" in str(row.get("formula")) for row in _walk([
-        each for row in mechanic["effects"] if not _again(row, mechanic["effects"]) for each in (row["effects"] if row.get("type") == "extra_targets" else [row])]))
+    first, *more = [each for row in mechanic["effects"] if not _again(row, mechanic["effects"]) for each in (row["effects"] if row.get("type") == "extra_targets" else [row])] or [{}]
+    return any(row.get("type") == "attack" for row in _walk(more)) or any(
+        row.get("type") not in _CARRIERS and not _outcome(row, typed) or not trigger and "trigger" in str(row.get("formula")) for row in _walk([first, *more]))
 
 
 def told(row: dict[str, Any], trigger: str) -> bool:

@@ -12,7 +12,8 @@ const runUrl = id => `/tabletop/dungeons?run=${enc(id)}`;
 const fightUrl = id => `/tabletop?match=${enc(id)}`;
 const terrain = id => catalog.ground.find(row => row.id === id || row.aka?.includes(id));
 const pretty = key => key.replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
-const status = {exploring: "Exploring", fighting: "In a fight", won: "Victory", left: "Walked out", lost: "Expedition ended"};
+// A run learns how its fight ended when it is opened, so the list says the same for both.
+const status = {exploring: "Under way", fighting: "Under way", won: "Victory", left: "Walked out", lost: "Expedition ended"};
 const appearance = window.TianxiaAppearance;
 $("look").append(...appearance.STYLES.map(item => new Option(item.name, item.id)));
 $("look").value = appearance.current().style;
@@ -27,14 +28,13 @@ async function load(path, body, from) {
   try {
     const data = await api(path, {body});
     if (!data.id) return setup(data);
-    if (path === base) {
-      history.replaceState(null, "", runUrl(data.id));
-      window.scrollTo(0, 0);
-    }
+    if (path === base) history.replaceState(null, "", runUrl(data.id));
     if (body && data.match) return location.assign(fightUrl(data.match));
     const card = from?.closest(".thing, #landing, #bag"), top = card?.getBoundingClientRect().top;
+    const below = !stood.startsWith(`${data.depth} `);
     showRun(data, card?.id);
     if (!body) return;
+    if (below) return window.scrollTo(0, 0);
     const now = $("result").closest(".thing, #landing, #bag");
     if (now) window.scrollBy(0, now.getBoundingClientRect().top - top);
     $("result").scrollIntoView({block: "nearest"});

@@ -236,6 +236,7 @@
       {
         "id": "crooked_floor",
         "name": "Crooked Floor",
+        "record": "FORMATIONS_BASE_CROOKED_FLOOR",
         "grants": {
           "formation_patterns": [
             "crooked_floor"
@@ -245,6 +246,7 @@
       {
         "id": "paper_wall",
         "name": "Paper Wall",
+        "record": "FORMATIONS_BASE_PAPER_WALL",
         "grants": {
           "formation_patterns": [
             "paper_wall"
@@ -254,6 +256,7 @@
       {
         "id": "counting_frame",
         "name": "Counting Frame",
+        "record": "FORMATIONS_BASE_COUNTING_FRAME",
         "grants": {
           "formation_patterns": [
             "counting_frame"
@@ -263,6 +266,7 @@
       {
         "id": "drum_under_the_floor",
         "name": "Drum Under the Floor",
+        "record": "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR",
         "grants": {
           "formation_patterns": [
             "drum_under_the_floor"
@@ -272,6 +276,7 @@
       {
         "id": "double_in_the_pond",
         "name": "Double in the Pond",
+        "record": "FORMATIONS_BASE_DOUBLE_IN_THE_POND",
         "grants": {
           "formation_patterns": [
             "double_in_the_pond"

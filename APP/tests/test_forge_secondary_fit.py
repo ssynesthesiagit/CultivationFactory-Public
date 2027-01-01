@@ -1,12 +1,13 @@
 """Which second effect a Base Form can carry, as the compiler judges it (combat.forged.secondary_fit)."""
 import json
 
-from combat.action_text import forged_untold
-from combat.factory_compiler import TYPED_AUTHORITY
+from combat.action_text import forged_told, forged_untold
+from combat.factory_compiler import TYPED_AUTHORITY, _every_row, compile_character
 from combat.forged import PRINTED_PATH, mechanic_for, price, rules, secondary_fit
 from character_creation.constructed_arts import forging_authority as printed
-from character_creation.constructed_arts.forged_technique import construct_forged_technique
+from character_creation.constructed_arts.forged_technique import construct_forged_technique, delivered_design, design_mechanics
 from character_creation.constructed_arts.forging_authority import load_forging_authority
+from tests.auto_support import ME, SHEET
 from tests.test_grow1_abilities import ROOT
 
 MECHANICS = json.loads(TYPED_AUTHORITY.read_bytes())["mechanics"]
@@ -50,6 +51,17 @@ def test_every_augment_and_drawback_offered_changes_what_some_technique_does():
     for kind in ("augments", "drawbacks"):
         for piece in set(rules()[kind]) - paid_elsewhere:
             assert any(compiled(talent, form, piece, kind) != compiled(talent, form) for talent in (PRIMARY, "FIRE_BASE_IGNITE", "ASH_TAL_CINDER_BURST") for form in rules()["forms"]), piece
+
+
+def test_a_technique_does_what_its_art_takes_over_from_another_art():
+    """"The target can use its Reaction to Mend the Pulse": a technique made of it heals. The reference to the other art alone did nothing."""
+    made = {"name": "Late Mending", "base_form": {"form_id": "strike"}, "action_type": "action", "primary_aspect_effect": {"talent_id": "tianxia.talent.life.latent_healing", "talent_name": "Latent Healing"}}
+    bundle = compile_character({**SHEET, "equipment": [], "forged_techniques": [made]}, actor_id=ME)
+    [row] = [row for row in bundle["action_catalog"] if row["display_name"] == "Late Mending"]
+    kinds = {each.get("type") for each in _every_row(row["parameters"]["typed"]["effects"])}
+    assert "healing" in kinds and "same_effects" not in kinds
+    arts = [art for art in design_mechanics().values() if art.get("aspect_id")]
+    assert not [art["name"] for art in arts for each in _every_row([art.get("effects"), art.get("options")]) if each.get("type") == "same_effects" and "of" in each]
 
 
 def test_same_aspect_and_unknown_form_are_refused_with_plain_words():
@@ -159,6 +171,33 @@ def test_a_technique_costs_what_its_arts_cost():
     assert cp(eclipse) == 12
     assert cp(eclipse, augments=["increased_damage"]) == 13 and cp(eclipse, augments=["increased_damage"], drawbacks=["once_per_long_rest"]) == 12
     assert cp(eclipse, [focus]) == 13
+
+
+def test_an_art_that_takes_damage_off_a_blow_does_so_in_a_counter_and_its_card_says_so():
+    """Cushion the Blow was refused as a Counter, because the card had no words for what it takes off."""
+    from tests.foundation_fight import Fight
+
+    art = "TAL_FORCE_CUSHION_THE_BLOW"
+    counter = {"technique_id": "forged:cushion", "name": "Soft Landing", "base_form": {"form_id": "counter"}, "primary_aspect_effect": {"talent_id": art, "talent_name": "Cushion the Blow"},
+               "action_type": "reaction", "design_policy": "single_resolution_v1", "table_choices": {"trigger": "A foe within 30 feet hits you with an attack"}}
+    made, numbers = mechanic_for(counter, MECHANICS), {"cl": 12, "pb": 4, "key_mod": 4, "save_dc": 16, "ability_mods": {}}
+    assert not forged_untold(made, numbers, counter["table_choices"]["trigger"]) and forged_told(counter, made, numbers)[1:] == ["The blow deals 3d10+4 less damage."]
+    assert forged_untold(made, numbers, "A foe within your reach misses you with an attack")  # nothing was dealt, so nothing is taken off
+    f = Fight([art], cl=12, qi=30, forged=[counter])
+    f.foe_hits(24)
+    assert f.me.maximum_hp - f.me.current_hp < 24 - 6
+
+
+def test_a_counter_that_does_just_what_its_art_does_says_so():
+    """Witness My Hand as a Counter said when it may be used and not what it does."""
+    def lines(art, trigger):
+        counter = {"name": "Answer", "base_form": {"form_id": "counter"}, "primary_aspect_effect": {"talent_id": art, "talent_name": "Art"}, "action_type": "reaction",
+                   "design_policy": "single_resolution_v1", "table_choices": {"trigger": trigger}}
+        return forged_told(counter, delivered_design(counter), {"cl": 15, "pb": 5, "key_mod": 5, "save_dc": 18, "ability_mods": {}})[1:]
+
+    hit = "A foe within 30 feet hits you with an attack"
+    assert lines("tianxia.talent.tab_beetle.witness_my_hand", hit) == ["The foe that set it off takes 5d8 psychic damage and it cannot take Reactions until the end of its next turn."]
+    assert lines("tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp", hit)[0] == "The foe that set it off gains your Opened mark until the end of your next turn if no damage is left."
 
 
 def _sun_visual(*secondary):

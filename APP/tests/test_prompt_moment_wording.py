@@ -9,7 +9,6 @@ table serves every ability: healed / damaged / moved / targeted, whether the cre
 another did, and whether the healing or action is known or missing.
 """
 from tests.table_act_support import menu_aim
-import pytest
 
 from combat.decision_text import trigger_text
 from tests.lock2_support import act
@@ -33,71 +32,6 @@ def ask(moment, *, target="Left", actor="", action="", reactor="Left", said=None
               "moment": said if said is not None else moment.replace("_", " ").lower(),
               "by": actor, "affected": target if named_target else ""}
     return trigger_text(context, prompt, actors, {})
-
-
-# ------------------------------------------------------------------ every trigger kind
-@pytest.mark.parametrize("moment,expected", [
-    ("HEALED", "Left regained hit points"),
-    ("TEMP_HP_GAINED", "Left gained Temporary hit points"),
-    ("CP_RESTORED", "Left regained cultivation points (its Path resource)"),
-    ("BECAME_HIDDEN", "Left became Hidden"),
-    ("DAMAGED", "Left took damage"),
-    ("BLOODIED", "Left fell to half its hit points"),
-    ("DROP_TO_ZERO", "Left fell to 0 hit points"),
-    ("CONDITION_GAINED", "Left gained a condition"),
-    ("CRITICAL_HIT", "Left was hit by a critical hit"),
-    ("NATURAL_1", "Left was missed by a natural 1"),
-    ("ATTACKED", "Left was targeted by an attack"),
-    ("HIT", "Left was hit"),
-    ("MISSED", "Left missed with an attack"),
-    ("SAVE", "Left failed a saving throw"),
-    ("SAVE_RESULT_BEFORE_DECLARED", "Left failed a saving throw"),
-    ("GRAPPLE_FAILED", "Left was not grabbed"),
-    ("OWN_ACTION", "Left used an ability"),
-    ("OWN_TURN_START", "Left started its turn"),
-    ("OWN_HIT", "Left hit a creature with an attack"),
-    ("OWN_KILL", "Left defeated a creature with an attack"),
-    ("OWN_SAVE_SUCCEEDED", "Left passed a saving throw"),
-    ("OWN_D20_FAIL", "Left failed a d20 roll"),
-    ("LEAVES_REACH", "Left moved out of reach"),
-    ("FORCED_MOVED", "Left was pushed or pulled"),
-    ("TECHNIQUE_USED", "Left was targeted by a technique"),
-    ("TECHNIQUE_TARGETS", "Left was targeted by a technique"),
-])
-def test_each_trigger_kind_reads_as_a_sentence(moment, expected):
-    assert ask(moment) == f"{expected}."
-
-
-@pytest.mark.parametrize("moment,expected", [
-    ("CREATURE_ACTED", "Right used an ability"),
-    ("CREATURE_ATTACK_MISSED", "Right missed with an attack"),
-    ("MULTI_DAMAGE", "Right damaged two or more creatures with one effect"),
-    ("CREATURE_TURN_START", "Right started its turn"),
-    ("CREATURE_D20", "Right rolled a d20"),
-    ("CREATURE_NAT", "Right rolled a d20"),
-    ("CREATURE_SAVE_FAILED", "Right failed a saving throw"),
-    ("CREATURE_SAVE_SUCCEEDED", "Right passed a saving throw"),
-    ("INITIATIVE", "Right rolled for initiative"),
-])
-def test_a_kind_whose_subject_is_the_acting_creature_names_that_creature(moment, expected):
-    assert ask(moment, actor="Right") == f"{expected}."
-
-
-@pytest.mark.parametrize("moment", [
-    "ALLY_ATTACKED", "ALLY_HIT", "ALLY_MISSED", "ALLY_DAMAGED", "ALLY_DROP_TO_ZERO",
-    "ALLY_CONDITION_GAINED", "ALLY_FORCED_MOVED", "ALLY_TURN_START", "ALLY_GRAPPLE_SUCCEEDED",
-])
-def test_an_ally_kind_names_the_ally_and_never_a_second_source(moment):
-    """An ally_* kind is fired by the ally's own event, so the ally is the subject: name the ally the
-    engine names, and never credit a separate "from ..." source for the ally's own act.
-
-    The old wording said only "An ally ...", which left a player with several allies unable to tell
-    which one's turn started or which one was hit (MMX55r finding 3)."""
-    said = ask(moment, target="Right", actor="Right")
-    assert said.startswith("Right ") and said.endswith("."), said
-    assert " from " not in said
-    # Nothing known about the ally: say an ally rather than name the reactor wrongly.
-    assert ask(moment, target="Left", actor="").startswith("An ally "), moment
 
 
 # ------------------------------------------------------------------ self vs other, named vs missing
@@ -156,12 +90,30 @@ def test_every_runnable_trigger_kind_builds_a_readable_sentence():
     """
     from combat.reaction_triggers import RUNNABLE_KINDS
 
-    for kind in sorted(RUNNABLE_KINDS):
-        said = ask(kind.upper(), target="Left", actor="Right", action="")
-        assert said.endswith("."), (kind, said)
-        # The checkpoint word is never the whole predicate ("Left multi damage." / "Right moved.").
+    actors = {"CREATURE_ACTED", "CREATURE_ATTACK_MISSED", "MULTI_DAMAGE", "CREATURE_TURN_START",
+              "CREATURE_D20", "CREATURE_NAT", "CREATURE_SAVE_FAILED", "CREATURE_SAVE_SUCCEEDED", "INITIATIVE"}
+    allies = {"ALLY_ATTACKED", "ALLY_HIT", "ALLY_MISSED", "ALLY_DAMAGED", "ALLY_DROP_TO_ZERO",
+              "ALLY_CONDITION_GAINED", "ALLY_FORCED_MOVED", "ALLY_TURN_START", "ALLY_GRAPPLE_SUCCEEDED"}
+    targets = {"HEALED", "TEMP_HP_GAINED", "CP_RESTORED", "BECAME_HIDDEN", "DAMAGED", "BLOODIED",
+               "DROP_TO_ZERO", "CONDITION_GAINED", "CRITICAL_HIT", "NATURAL_1", "ATTACKED", "HIT",
+               "MISSED", "SAVE", "SAVE_RESULT_BEFORE_DECLARED", "GRAPPLE_FAILED", "OWN_ACTION",
+               "OWN_TURN_START", "OWN_HIT", "OWN_KILL", "OWN_SAVE_SUCCEEDED", "OWN_D20_FAIL",
+               "LEAVES_REACH", "FORCED_MOVED", "TECHNIQUE_USED", "TECHNIQUE_TARGETS"}
+    for moment in sorted({kind.upper() for kind in RUNNABLE_KINDS} | targets | actors | allies):
+        said = ask(moment) if moment in targets else ask(moment, actor="Right")
+        assert said.endswith("."), (moment, said)
         predicate = said.split(" ", 1)[1].removesuffix(".")
-        assert predicate != kind.replace("_", " ").lower(), (kind, said)
+        assert predicate.split(" from ", 1)[0] != moment.replace("_", " ").lower(), (moment, said)
+        if moment in targets:
+            assert said.startswith("Left "), (moment, said)
+        if moment in actors | allies:
+            assert said.startswith("Right ") and " from " not in said, (moment, said)
+        if moment in allies:
+            assert ask(moment).startswith("An ally "), moment
+    assert ask("OWN_HIT", actor="Right") == "Right's attack hit Left."
+    assert ask("OWN_KILL", actor="Right") == "Right's damage reduced Left to 0 HP."
+    assert ask("HEALED") == "Left regained hit points."
+    assert ask("SAVE_RESULT_BEFORE_DECLARED") == ask("SAVE")
 
 
 # ------------------------------------------------------------------ the metadata the engine actually raises

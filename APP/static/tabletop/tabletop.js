@@ -1288,7 +1288,7 @@ function fightSummaryOptions(p) {
     imageOf: id => { const actor = (p.actors || []).find(row => row.entity_id === id); return actor ? tokenImage(actor) : null; },
     initials, teamName: id => teamOf(id)?.display_name || "Team",
     teamColor: id => TEAM_COLORS[teamOf(id)?.team_index ?? 0],
-    winner: result.winning_team_id || null, reason: result.reason,
+    winner: result.winning_team_id || null, reason: result.reason, dungeon: app.state.map?.dungeon?.id,
   };
 }
 

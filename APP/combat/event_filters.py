@@ -119,7 +119,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   creature that bears the owner's mark of this name), "connected 10 60 <area>" (near one linked to another), "departure 5 <area>" (teleported from beside its center), "by 15 <area>" (of its center, or of an object of this name the owner set up), "object 60 <name>" (the owner has one standing within reach), "foe 60 <state>", "foes 2 60 <state>" or "friend 30 <state>" (an enemy or teammate of the owner in that state is that close to it), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark),
                   "separated 20 <link>" (farther apart than this, both bearing the named ongoing link from one use), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
                   that many areas of the owner of this name have their center within 10 feet), "not <state>",
-                  "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
+                  "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "unwatched 120" (no enemy of it within that many feet can see it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
                   far from, or farther from where whatever bears the owner's mark or area of that name stood at the start; "me": the owner),
                   in_water, "came into water" (its latest movement began outside),
@@ -911,6 +911,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return all(engine.cover_from(engine._actor_volume(enemy), enemy.entity_id, who)["bonus"] >= 5
                    or not engine._line_of_sight_actor_to_actor(enemy, who)
                    for enemy in foes(engine, who) if engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]))
+    if state.startswith("unwatched "):
+        from .stealth import foes
+        from .target_knowledge import can_see
+        return not any(engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]) and can_see(engine, enemy, who) for enemy in foes(engine, who))
     if state == "crossed enemy":
         return any(opposed(who, other) and who.turn_flags.get("crossed:" + other.entity_id) for other in engine.state.actors.values())
     if state == "crossed":
@@ -1393,7 +1397,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return bool(harm_done(engine, owner, who) or harm_done(engine, who, owner))
     if state.startswith(("previous ", "away from ")) or state == "departed":
         from .movement_steps import route
-        path = route(engine, who)["path"]
+        path = route(engine, who).get("path")
+        if not path:
+            return False  # asked of somebody who is not walking
         previous = path[path.index(who.position) - 1]
         if state.startswith("previous "):
             return _in_state(engine, owner, who.model_copy(update={"position": previous}), state[9:])
