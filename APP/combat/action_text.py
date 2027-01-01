@@ -58,13 +58,15 @@ def _button_text(row):
     from .effect_cover import layout_description
     from .object_interaction import describe_door
     from .mounts import mount_description
+    from .option_text import choice_words, printed_option
     # ammunition_description and projectile_description wrap control_help and append their stock
     # sentence, so they must precede it in this first-answer chain or the sentence is unreachable.
-    replies = (ammunition_description(row), projectile_description(row), control_help(row),
-               layout_description(row), describe_door(row), _button(row), forged_ability_text(row), ((row.get("parameters") or {}).get("typed") or {}).get("text"),
-               mount_description(row), replacement_choice_help(row), summon_action_cost(row), command_help(row))
-    text = next((text for text in replies if isinstance(text, str) and text), "")
-    return str(text or "")
+    replies = (ammunition_description, projectile_description, control_help,
+               layout_description, describe_door, printed_option, _button, forged_ability_text,
+               lambda item: ((item.get("parameters") or {}).get("typed") or {}).get("text"),
+               mount_description, replacement_choice_help, summon_action_cost, command_help, choice_words)
+    # Asked one at a time: a later reply is not worked out once an earlier one has answered.
+    return next((str(text) for reply in replies if isinstance(text := reply(row), str) and text), "")
 
 
 def action_card_text(row, display):
@@ -81,7 +83,12 @@ def action_card_text(row, display):
     from .decision_text import cost_as_charged
     from .display_text import clean
     own = _button_text(row)
+    # A line the card below already shows is not said a second time above it.
+    shown = "" if is_replacement_choice(row) else display["text"]
+    if _card_says(shown, own)[1]:
+        own = ""
     context = setting_context(row, own) if is_setting_action(row) else _composition_note(row, own)
+    context = "\n\n".join(part for part in context.split("\n\n") if not _card_says(shown, part)[1])
     # The reference HTML explains abbreviations with <abbr>; plain consumers
     # (including model seats) need the same explanations without that markup.
     source = f"Source ability: {display['title']}."
@@ -166,12 +173,40 @@ def layout_action(row: dict[str, Any], *, fallback: Callable[[dict[str, Any]], s
 
 
 def action_display(row):
-    """Record presentation for every action/variant/chip, separate from compilation."""
+    """Record presentation for every action/variant/chip, separate from compilation.
+
+    A button that is one choice of its ability, and whose own line stands among the card's other lines, gets a card
+    that says that line alone: the whole ability stays under Rules.
+    """
+    display = _record_card(row)
+    if display:
+        own = _button_text(row)
+        params = row.get("parameters") or {}
+        choice = any(params.get(key) for key in ("augment_key", "menu_toggle")) or (params.get("typed") or {}).get("option_label")
+        if _card_says(display["text"], own)[0] and (choice or len(own) > len(display["text"])):
+            display = _record_card(row, own)
+    return display
+
+
+def _card_says(card, said):
+    """(any, every) of ``said``'s full sentences that ``card`` already shows."""
+    told = [line for line in map(_plain_words, re.split(r"(?<=[.!?])\s+|\n", said)) if len(line.split()) >= 7]
+    shown = _plain_words(card) if told else ""
+    return any(line in shown for line in told), bool(told) and all(line in shown for line in told)
+
+
+@lru_cache(maxsize=4096)
+def _plain_words(text):
+    text = re.sub(r"\bcultivation points?\b", "CP", text, flags=re.I)
+    return " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\bProficiency Bonus\b", "PB", text).casefold()))
+
+
+def _record_card(row, line=""):
     from factory_authoring.record_display import record_display
     from .settings_service import is_setting_action
     from .option_text import setting_display
     if is_setting_action(row):
-        return setting_display(row)
+        return setting_display(row, line)
     params = row.get("parameters") or {}
     typed = params.get("typed") or {}
     source = str(row.get("source_definition_id") or "")
@@ -186,12 +221,12 @@ def action_display(row):
         return None
     for record in (typed.get("option_from"), typed.get("source"), typed.get("option_of"), compiled):
         # "who lends it::the ability": the printed rule is the ability's own.
-        display = record_display(str(record or "").rpartition("::")[2].partition("+")[0], typed.get("option_label") or "")
+        display = record_display(str(record or "").rpartition("::")[2].partition("+")[0], typed.get("option_label") or "", line=line)
         if display:
             return display
     label = str(row.get("display_name") or row.get("label") or row.get("name") or "")
     feature, _, option = label.partition(":")
-    return record_display(feature.strip(), option.strip())
+    return record_display(feature.strip(), option.strip(), line=line)
 
 
 @lru_cache(maxsize=2048)
@@ -497,7 +532,9 @@ _FORMULAS = {"pb": "your Proficiency Bonus",
 # "you gains" is not a word: the second person takes the plain verb.
 _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
                   ("regains ", "regain "), ("moves ", "move "), ("makes ", "make "), ("is ", "are "), ("has ", "have "),
-                  ("'s ", "r "))
+                  ("ignores ", "ignore "), ("loses ", "lose "), ("'s ", "r "))
+# The subject's own things, named later in the same sentence.
+_OWN = re.compile(r"\bits (?=(?:Fly )?Speed\b|movement\b|Concentration\b|next turn\b)")
 
 
 def _distance(value: Any) -> str:
@@ -592,6 +629,13 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return f"{who} regains {amount} hit points{', up to half its maximum' * bool(effect.get('to_half'))}{_tail(when)}" if amount else ""
     if kind == "condition" and effect.get("condition") == "no_opportunity_attacks":
         return f"{who} cannot make Opportunity Attacks{_tail(when)}"
+    if kind == "held_at_distance":
+        anchor = effect.get("anchor")
+        point = (f"the other bearer of your {anchor['mark']} mark" if isinstance(anchor, dict)
+                 else "a creature you choose" if anchor == "chosen" else "you")
+        bar = {"farther": f"move farther from {point}", "both": f"move closer to or farther from {point}",
+               "threshold": "cross the edge of an area, a door, a gate or a window"}.get(effect.get("mode"), f"move closer to {point}")
+        return f"{who} cannot willingly {bar}{_tail(when)}"
     if kind == "reaction_denied" or kind == "condition" and effect.get("condition") == "reaction_denied":
         return f"{who} cannot take Reactions{_tail(when)}"
     if kind == "condition":
@@ -787,7 +831,7 @@ def _second_person(sentence: str) -> str:
     rest = sentence[len("you "):]
     for wrong, right in _SECOND_PERSON:
         if rest.startswith(wrong):
-            return "you " + right + rest[len(wrong):]
+            return "you " + right + _OWN.sub("your ", rest[len(wrong):]).replace("until it stands up", "until you stand up")
     return sentence
 
 

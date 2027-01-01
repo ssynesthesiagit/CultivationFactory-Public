@@ -10,10 +10,12 @@ from tests.test_forged_expiry import _sheet
 ARMS = ("weapon.jian", "weapon.bi_shou", "weapon.gun", "weapon.qiang", "weapon.shou_fu", "weapon.gong")
 
 
+def armed(talents=()):
+    return {**_sheet(list(talents)), "equipment": [{"starting_kit": {"items": [{"item_id": f"tianxia.mortal.{arm}", "wielded": True} for arm in ARMS]}}]}
+
+
 def fighter(keys, talents=()):
-    owner = _sheet(list(talents))
-    owner["equipment"] = [{"starting_kit": {"items": [{"item_id": f"tianxia.mortal.{arm}", "wielded": True} for arm in ARMS]}}]
-    return compile_character({**owner, "manuals": [{"id": "x", "learned": keys}]}, actor_id="actor:me")
+    return compile_character({**armed(talents), "manuals": [{"id": "x", "learned": keys}]}, actor_id="actor:me")
 
 
 def ways(bundle):
@@ -67,3 +69,21 @@ def test_a_book_written_in_play_teaches_whoever_owns_a_copy_its_techniques_of_se
     found = {row["display_name"] for row in compile_character(owner, actor_id="actor:me")["action_catalog"]}
     assert {"Lamp Out", "Short Breath"} <= found
     assert "Lamp Out" in manuals.contents(book["id"], owner) and manuals.techniques(owner)["manual.own.1.b"]["aspect"] == "tianxia.aspect.air"
+
+
+def test_a_technique_has_the_real_words_and_numbers_of_an_ability_its_writer_does_not_own():
+    written = {
+        "Felling Cut": ("TAL_AXES_HEWING_STRIKE", ["tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation"]),  # two records that refer to each other
+        "Sickroom Veil": ("DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL", ["tianxia.talent.disease.enlarged_quarantine_veil"]),
+        "Empty the Chest": ("tianxia.talent.drain.draw_breath", []),  # its dice are those of the Aspect
+        "Run Them Down": ("TAL_BRUTE_FORTRESS_LINE_BREAKER", []),  # as long as the fighter is fast
+    }
+    book = {"id": "manual.own.1", "name": "Four Moves", "aspect": "tianxia.aspect.axes", "cl": 12, "about": "", "techniques": [
+        {"id": f"manual.own.1.{at}", "name": name, "base": base, "with": more, "says": "x",
+         **({"option": "Outbreak Mode"} if name == "Sickroom Veil" else {})} for at, (name, (base, more)) in enumerate(written.items())]}
+    owner = {**armed(), "manuals": [{"id": book["id"], "learned": [row["id"] for row in book["techniques"]], "book": book}]}
+    owner["ability_scores_and_statistics"]["speed"] = {"walking_ft": 45}
+    does = {row["display_name"].split(":")[0]: row["parameters"] for row in compile_character(owner, actor_id="actor:me")["action_catalog"] if book["id"] in str((row["parameters"].get("typed") or {}).get("source"))}
+    assert written.keys() <= does.keys()
+    assert not [name for name, row in does.items() if "part_of" in str(row) or "'$" in str(row)]
+    assert does["Run Them Down"]["typed"]["area"]["size_ft"] == 45

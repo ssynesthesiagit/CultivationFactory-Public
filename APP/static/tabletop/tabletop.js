@@ -2982,7 +2982,7 @@ function renderItemsPanel() {
     const button = item.drop ? `<button type="button" class="tt-tool" data-act="${escapeHtml(item.drop)}">Drop</button>`
       : item.pickup ? `<button type="button" class="tt-tool tt-primary" data-act="${escapeHtml(item.pickup)}">Pick up</button>` : "";
     const state = item.worn ? "worn" : item.held ? "" : item.on_ground ? "on the ground" : "not carried";
-    return `<li class="${item.on_ground ? "is-dropped" : ""}"><span>${escapeHtml(item.name)}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`
+    return `<li class="${item.on_ground ? "is-dropped" : ""}"${item.text ? ` tabindex="0" data-tip="${escapeHtml(item.text.replaceAll("**", ""))}"` : ""}><span>${escapeHtml(item.name)}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`
       + `${state ? ` <em class="tt-muted">${state}</em>` : ""}</span><span class="tt-muted">${escapeHtml(item.weight_lb)} lb</span>${button}</li>`;
   };
   panel.innerHTML = `<div class="tt-items-head"><h2>Items</h2>`
@@ -4255,7 +4255,7 @@ async function buildFightBuilder() {
     box.className = "tt-team";
     box.style.setProperty("--team", `var(--team-${index})`);
     box.innerHTML = `<h4></h4><div class="tt-slots"></div><button type="button" class="tt-tool">+ Add fighter</button>
-      <label class="tt-check tt-surprised" title="These fighters roll Initiative with Disadvantage and start without Martial Focus."><input type="checkbox"> Taken by surprise</label>`;
+      <label class="tt-check tt-surprised" data-tip="These fighters roll Initiative with Disadvantage and start without Martial Focus."><input type="checkbox"> Taken by surprise</label>`;
     box.querySelector("h4").textContent = optional ? "Neutral: stands on the map and keeps out of the fight" : title;
     const side = {optional, slots: [], host: box.querySelector(".tt-slots"), changed: lineupChanged, surprised: box.querySelector(".tt-surprised input")};
     const addButton = box.querySelector("button");

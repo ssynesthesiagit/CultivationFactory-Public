@@ -20,6 +20,9 @@ export function h(tag, attrs, ...kids) {
     else el.setAttribute(key, value === true ? "" : value);
   }
   el.append(...kids.flat(Infinity).filter(kid => kid != null && kid !== false && kid !== ""));
+  const control = "a,button,input,select,textarea,summary,[tabindex]";
+  // A card on plain text would open only under a pointer: Tab stops there too.
+  if (el.dataset?.tip !== undefined && !el.matches?.(control) && !el.querySelector?.(control)) el.tabIndex = 0;
   return el;
 }
 

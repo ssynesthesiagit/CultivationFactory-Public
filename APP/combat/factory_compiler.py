@@ -173,6 +173,14 @@ def _pounds(text: Any) -> float | None:
     return float(match.group(1)) / (float(match.group(2)) if match.group(2) else 1.0)
 
 
+def _item_words(row: dict[str, Any]) -> str:
+    """What an item does, as printed: a treasure's own text, material and enchantments; a weapon's or armour's statistics."""
+    added = [f"**{one['name']}.** {one['text']}" for one in [*(row.get("enchantments") or []), *(row.get("enhancements") or [])] if one.get("text")]
+    stats = "; ".join(f"{label} {row[key]}" for key, label in (("damage", "Damage"), ("properties", "Properties:"), ("armor_class", "Armour Class"))
+                      if row.get(key) not in (None, "", "—"))
+    return "\n\n".join(filter(None, [row.get("text"), (row.get("material") or {}).get("property_text"), *added, stats]))
+
+
 def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[dict[str, Any]], strength: int,
               base_ac: int | None = None, mods: dict[str, int] | None = None,
               armor_note: str | None = None, *, worn_treasures: tuple[str, ...] = (), metal_weight=1) -> dict[str, Any]:
@@ -211,6 +219,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
             carried.append({"key": key, "item_id": item_id, "name": str(item.get("combat_name") or item.get("name") or item_id), "quantity": quantity,
                             "printed": _item_weight(catalog, item.get("item_id")), "category": (catalog.get(item.get("item_id")) or {}).get("armor_category"),
                             "stealth": (catalog.get(item.get("item_id")) or {}).get("stealth"), **item_constraints(item),
+                            "text": _item_words(catalog.get(item.get("item_id")) or {}),
                             **({"combat_weapon_key": item["combat_weapon_key"]} if item.get("combat_weapon_key") else {})})
     mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
     for key, row in treasures:
@@ -222,7 +231,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
         carried.append({"key": key, "item_id": str(chassis.get("item_id") or ""), "name": str(row.get("name") or chassis.get("name")), "quantity": 1,
                         "printed": printed, "category": chassis.get("armor_category"),
                         "stealth": profile.get("stealth", chassis.get("stealth")), "treasure": True, "on_body": row is kit.get("resolved_treasure_armor"),
-                        "attunement_slots": _treasure_slots(key, row), **item_constraints(row),
+                        "attunement_slots": _treasure_slots(key, row), **item_constraints(row), "text": _item_words(row),
                         **({"material_id": row["material"]["material_id"]} if row.get("material") else {}),
                         **({"protected": True} if profile.get("protected") else {})})
     for key, row in wondrous_equipment(kit, owner_items):
@@ -231,7 +240,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
                         "printed": row.get("weight"), "category": None, "treasure": True,
                         "body_slot": row.get("body_slot"), "attunement_slots": int(row.get("attunement_slots") or 0),
                         **({"ability_enhancement": row["ability_enhancement"]} if row.get("ability_enhancement") else {}),
-                        **item_constraints(row)})
+                        **item_constraints(row), "text": _item_words(row)})
     worn = _worn_armor_key(carried, kit, base_ac, mods)
     weight, unweighed, items = 0.0, [], []
     for row in carried:
@@ -250,6 +259,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
                       **({"ability_enhancement": row["ability_enhancement"]} if row.get("ability_enhancement") else {}),
                       **({"shield": 1} if row["category"] == "shield" else {}),
                       **item_constraints(row),
+                      **({"text": row["text"]} if row["text"] else {}),
                       **({"treasure": True} if row.get("treasure") else {}),
                       **({"combat_weapon_key": row["combat_weapon_key"]} if row.get("combat_weapon_key") else {}),
                       **({"material_id": row["material_id"]} if row.get("material_id") else {}),
@@ -1718,13 +1728,41 @@ def _every_row(value: Any):
             yield from _every_row(inner)
 
 
+def _named_part(ref: dict[str, Any], mechanics: dict[str, Any]) -> Any:
+    """What {"part_of": <id>, "part": ["area", "size_ft"], "plus": 30} names: that part of the other ability's record, and so much more."""
+    value = mechanics[ref["part_of"]]
+    for name in ref["part"]:
+        value = value[name]
+    return value + ref["plus"] if "plus" in ref else value
+
+
+def _technique_arts(sheet: dict[str, Any]) -> set[str]:
+    """The arts that somebody's techniques are made of, forged or out of a manual. They need not own them."""
+    from . import immortal, manuals
+
+    taught = [manuals.techniques(sheet)[key] for key in manuals.learned(sheet)]
+    forged = [row for technique in immortal.techniques(sheet) for row in (technique["primary_aspect_effect"], *(technique.get("secondary_aspect_effects") or ()))]
+    return {*(part for design in taught for part in (design["base"], *design.get("with", ()))), *(row["talent_id"] for row in forged)}
+
+
+def with_parts(node: Any, mechanics: dict[str, Any]) -> Any:
+    """A printed record with what it takes from another one, or from another button of its own, written out (_named_part)."""
+    if isinstance(node, list):
+        return [with_parts(value, mechanics) for value in node]
+    if not isinstance(node, dict):
+        return node
+    if "part_of" in node and "part" in node:
+        return with_parts(_named_part(node, mechanics), mechanics)
+    return {name: with_parts(value, mechanics) for name, value in node.items()}
+
+
 def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     """The owned records with each {"type": "same_effects", "of": <id>} row filled in: all that the other ability does.
     ``option``: only what that choice or button of it does. ``fewer_dice``: with that many damage dice less, at least one ("reducing its damage by one die"),
     ``lend``: give its grants to the target for this long ("until_end_of_turn").
     ``at_least`` {"count": 34, "sides": 10}: its greatest damage has at least these.
     "override_if" runs a row with "set" changes (or just its nested effects with "unwrap") only on a target in the named "state".
-    A value {"part_of": <id>, "part": ["area", "size_ft"], "plus": 30} is that part of the other ability's record, and so much more."""
+    A value with "part_of" is that part of another ability's record (_named_part)."""
     def lessened(node: Any, by: int) -> Any:
         if isinstance(node, list):
             return [lessened(value, by) for value in node]
@@ -1745,10 +1783,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                 return {"type": "if_target_state", "states": [change["state"]], "effects": changed, "otherwise": [ordinary]}
             if "part_of" not in node:
                 return {name: fill(value) for name, value in node.items()}
-            value = mechanics[node["part_of"]]
-            for name in node["part"]:
-                value = value[name]
-            return value + node["plus"] if "plus" in node else fill(value)
+            return fill(_named_part(node, mechanics))
         if not isinstance(node, list):
             return node
         filled = []
@@ -2705,7 +2740,12 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             pieces = [[{"resource": mechanics[item]["name"], "amount": 1}] for item in items if treasures.get(item)]
             mechanics[key] = {**mechanics[key], "cost": [*pieces, *mechanics[key]["cost"]]}
     ids, mechanics = per_charged_item(ids, mechanics, treasures)
+    used = _technique_arts(owner_sheet)
+    walk_ft = int((_json(stats.get("speed")) or {}).get("walking_ft") or 30)
+    mechanics = {**mechanics, **{key: {**mechanics[key], "area": {**mechanics[key]["area"], "size_ft": walk_ft}} for key in (*ids, *used)
+                                 if ((mechanics.get(key) or {}).get("area") or {}).get("size_ft") == "speed"}}
     from .wheel_moves import fill_form, form_values
+    forms = {name: form for row in mechanics.values() for name, form in row.get("forms", {}).items()}  # what the arts of an Aspect share, whoever uses them
     circuit = None
     if ranks := paths.get("wheels"):
         from .wheel_moves import compile_circuit
@@ -2717,11 +2757,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             key = path_keys.sheet_key(owner_sheet, path)
             attack = pb + mods[key]
             stats = {**numbers, "cl": cl, "key_mod": mods[key], "attack_bonus": attack, "save_dc": 8 + attack}
-            values = {**form_values(cl, pb), "$key": key, "$open": ranks["open"], "$foundation": ranks["foundation"],
+            values = {**form_values(cl, pb), **forms, "$key": key, "$open": ranks["open"], "$foundation": ranks["foundation"],
                       "$ordered": [wheel for wheel in path_keys.PATHS[path]["index"]["wheels"] if wheel in ranks["open"]]}
-            for source in ids:
-                values.update(mechanics.get(source, {}).get("forms", {}))
-
             ids = [source for source in ids if mechanics.get(source, {}).get("key_only", key) == key
                    and (not (wheel := mechanics.get(source, {}).get("open_wheel")) or wheel in ranks["open"])
                    and (not (seat := mechanics.get(source, {}).get("seated")) or seat in ranks["primary"] + ranks["foundation"])]
@@ -2758,13 +2795,15 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             circuit = compile_circuit(path_keys.PATHS[path]["index"]["wheels"], ranks, ids, mechanics, stats)
     else:
         # A standalone ability has the owner's level but no Wheel circuit.
-        values = form_values(numbers["cl"], pb)
+        values = {**form_values(numbers["cl"], pb), **forms}
         for source in ids:
             feature = mechanics.get(source, {})
             if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id"):
                 mechanics[source] = fill_form(feature, values)
-    as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
-    ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
+    mechanics = with_picks(ids, mechanics, owner_sheet)
+    # What a technique is made of, forged or out of a manual: the art itself, not what else its owner has built into it.
+    as_printed = {**mechanics, **{key: fill_form(with_parts(mechanics[key], mechanics), values) for key in used if key in mechanics}}
+    ids, mechanics = with_expressions(ids, mechanics, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], by_path.get(key, int(numbers["cl"]))) for key in ids if key in mechanics}}
     from .mythic import Dao
 
@@ -2783,9 +2822,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ids, mechanics = with_imprints(ids, mechanics)
     mechanics = with_repeats(ids, mechanics)
     mechanics = inward(ids, mechanics, owner_sheet)
-    walk_ft = int((_json(stats.get("speed")) or {}).get("walking_ft") or 30)
-    mechanics = {**mechanics, **{key: {**mechanics[key], "area": {**mechanics[key]["area"], "size_ft": walk_ft}} for key in ids
-                                 if ((mechanics.get(key) or {}).get("area") or {}).get("size_ft") == "speed"}}
     # "While wearing your Fitted Armor": the ability is not there without it ("medium_or_heavy": without that armor).
     ids = [key for key in ids if not (need := ((mechanics.get(key) or {}).get("activation") or {}).get("requires_armor"))
            or worn and (need is True or worn in ("medium", "heavy"))]
@@ -3750,13 +3786,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 parameters={"setting_only": True, "typed": {"effects": [{"type": "toggle_overdraw", "on": on}]}, "expected_damage": 0, "player_only": True}))
     # Iron Fist's Open the Gate (owner 2026-09-28): which effect an Opening brings, a free choice kept until changed.
     if any(row.get("block") == "opening" for row in blocks["passives"]):
-        from .typed_executor import GATE_CHOICES
+        from .typed_executor import GATE_CHOICES, GATE_WORDS
 
         for choice, label in [*GATE_CHOICES.items(), *((row["feature_id"], row["name"]) for row in blocks["passives"] if row.get("instead"))]:
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.open_the_gate.{choice}", display_name=f"Open the Gate: {label}", owner_id=actor_id,
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"setting_only": True, "typed": {"effects": [{"type": "open_the_gate", "choice": choice}]}, "expected_damage": 0, "player_only": True, "open_the_gate": choice}))
+                parameters={"setting_only": True, "typed": {"effects": [{"type": "open_the_gate", "choice": choice}]}, "expected_damage": 0, "player_only": True, "open_the_gate": choice,
+                            "description": GATE_WORDS.get(choice) or _rules_text().get(choice, "")}))
     # Every fighter's basic options (owner 2026-09-26): the opportunity attack (catalog only, used by the reaction),
     # the 2024 unarmed Grapple/Shove, taking a dropped weapon, and improvised weapons.
     opportunity = _opportunity_attack(actions, short, actor_id, numbers, pb, mods)

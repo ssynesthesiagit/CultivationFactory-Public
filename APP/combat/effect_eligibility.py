@@ -7,6 +7,7 @@ occurrence scope below to distinguish strikes without storing fight state.
 from __future__ import annotations
 
 import copy
+import re
 from contextlib import contextmanager
 from dataclasses import replace
 from typing import Any
@@ -536,7 +537,27 @@ def menu_selection(parameters: dict[str, Any]) -> dict[str, Any] | None:
     return {"condition": MENU, "equals": {"menu": pick["menu"]}, "contains": {"picks": pick["option"]}} if pick else None
 
 
-def toggle_actions(info: dict[str, Any], row: dict[str, Any], *, carry: bool = False) -> list[Any]:
+def _own_effects(mechanic: dict[str, Any]) -> list[Any]:
+    """Every effect row a feature carries: its own, its modifier's and those of its options and answers."""
+    return [*(mechanic.get("effects") or []), *((mechanic.get("modifier") or {}).get("effects") or []),
+            *[row for option in (*(mechanic.get("options") or []), *(mechanic.get("answers") or [])) for row in option.get("effects") or []]]
+
+
+def option_words(info: dict[str, Any], mechanic_id: str, row: dict[str, Any], label: str) -> str:
+    """What picking ``label`` does: the row's own ``words``, else the chapter that names it, else the option's line in the
+    feature's printed list, else its tagged effects read out (only when every one of them has words: half an option would mislead)."""
+    from .option_text import chapter_option, compiled_words, printed_choice
+
+    if own := (row.get("words") or {}).get(label) or chapter_option(label) or printed_choice(mechanic_id, label):
+        return own
+    effects = list(_walk(_own_effects(info["mechanics"].get(mechanic_id) or {})))
+    tagged = [each for each in effects if each.get("menu") == row["id"] and each.get("option") == label
+              and each.get("type") != "menu_pick" and not each.get("menu_success")]  # a success row repeats the failure's
+    parts = [each["parts"][label] for each in effects if each.get("menu") == row["id"] and label in (each.get("parts") or {})]
+    return compiled_words(list({str(each): each for each in tagged}.values()), {"numbers": info["numbers"]}, parts[:1])
+
+
+def toggle_actions(info: dict[str, Any], mechanic_id: str, row: dict[str, Any], *, carry: bool = False) -> list[Any]:
     """A free button "Choose <name>: <option>" for each option of one menu row.  ``carry``: the menu belongs to a passive feature that
     has no action of its own, so the buttons carry the menu row (``parameters.menu_row``) for ``catalog`` to find."""
     from .gate2_runtime_models import ActionDefinition, EconomyKind
@@ -551,7 +572,8 @@ def toggle_actions(info: dict[str, Any], row: dict[str, Any], *, carry: bool = F
                                   "duration": {"kind": "instant"}, **({"min_cl": int(row["min_cl"])} if row.get("min_cl") else {})},
                         "expected_damage": 0, "player_only": True, "menu_toggle": row["id"], "menu_option": label,
                         **({"menu_row": row} if carry else {}),
-                        "description": f"Select {label} for your next {row['name']}. A new selection replaces your oldest one."}))
+                        "description": "\n\n".join(filter(None, (option_words(info, mechanic_id, row, label),
+                                                                    f"Select {label} for your next {row['name']}. A new selection replaces your oldest one.")))}))
     return out
 
 
@@ -561,20 +583,16 @@ def toggles(info: dict[str, Any]) -> list[Any] | None:
     seen: set[str] = set()
     for mechanic_id in info["owned_ids"]:
         mechanic = info["mechanics"].get(mechanic_id) or {}
-        rows = [*(mechanic.get("effects") or []), *((mechanic.get("modifier") or {}).get("effects") or []),
-                *[row for option in (*(mechanic.get("options") or []), *(mechanic.get("answers") or [])) for row in option.get("effects") or []]]  # a Talent's own menu (Bell-Ringing Body Shot)
-        for row in _walk(rows):
+        for row in _walk(_own_effects(mechanic)):
             if row.get("type") != "menu" or not row.get("id") or row["id"] in seen:
                 continue
             seen.add(row["id"])
             # Reactions and triggered No Action abilities have no cast action for catalog to read.
-            out.extend(toggle_actions(info, row, carry=(mechanic.get("activation") or {}).get("economy") in ("reaction", "no_action")))
+            out.extend(toggle_actions(info, mechanic_id, row, carry=(mechanic.get("activation") or {}).get("economy") in ("reaction", "no_action")))
     return out or None
 
 
 def _slug(text: Any) -> str:
-    import re
-
     return re.sub(r"[^a-z0-9]+", "_", str(text).lower()).strip("_")
 
 

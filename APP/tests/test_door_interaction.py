@@ -146,7 +146,7 @@ def test_table_response_scopes_each_door_and_preserves_reach_guidance(tmp_path):
     far_door = 'object:map.2'
     reason_key = f'act:system:door.open.free:{far_door}'
     assert response['unavailable_reasons'][reason_key] == (
-        'No eligible target or position is currently available for this action.')
+        'No object it can affect is in reach.')
     assert not any(key.endswith(':object:map.3') for key in response['unavailable_reasons'])
     response_path = tmp_path / 'multi-door-table-response.json'
     response_path.write_text(json.dumps(response), encoding='utf-8')

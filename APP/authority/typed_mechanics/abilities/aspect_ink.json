@@ -3229,6 +3229,11 @@
    {
     "type": "menu",
     "id": "world_as_canvas",
+    "words": {
+     "Cover the ground in difficult terrain for enemies that cuts them": "Enemies find the ground difficult, and take 7d8 Slashing or Psychic damage on a failed Dexterity save.",
+     "Put your Ink Mark on every foe inside": "Every foe inside the area gains your Ink Mark.",
+     "Summon two Living Illustrations": "Two Living Illustrations join the fight on your side."
+    },
     "name": "World as Canvas",
     "label": "Choose three strokes when you create World as Canvas",
     "count": 3,

@@ -93,16 +93,17 @@ def _selected_evidence(text, evidence):
                       *lines[:start], *lines[end:]])
 
 
-def record_display(record, section="", *, fallback="", feature_section=""):
+def record_display(record, section="", *, fallback="", feature_section="", line=""):
     """One display source: clarified text from the printed record; Rules collapsed.
 
     A selected named subsection retains only its own reviewed choice bullets
     (including nested upgrades). No new wording or mechanical values are inferred.
     Returns None for non-records so native controls keep their own instructions.
+    ``line``, when given, is the one thing the card says above its folded Rules.
     """
     if not record and not fallback:
         return None
-    display = _record_display(DATA, str(record or ""), str(section or ""), str(feature_section or ""))
+    display = _record_display(DATA, str(record or ""), str(section or ""), str(feature_section or ""), line)
     if display or not fallback:
         return display
     clarified = display_prose(fallback)
@@ -112,7 +113,7 @@ def record_display(record, section="", *, fallback="", feature_section=""):
 
 
 @lru_cache(maxsize=8192)
-def _record_display(data, record, section, feature_section):
+def _record_display(data, record, section, feature_section, line):
     rules, names, sections = _catalogue(data)
     if record not in rules:
         matches = names.get(_words(record), []) if record else []
@@ -188,5 +189,7 @@ def _record_display(data, record, section, feature_section):
         # automatically invented overview.
         card = {**card, "summary": clarified.partition("\n")[2].strip() if "\n" in clarified else clarified,
                 "facts": [], "groups": {}}
+    if line:
+        card = {**card, "summary": line, "groups": {}}
     return {"record_id": record, "text": card_default_text(card), "facts": [list(pair) for pair in card["facts"]], "title": card["title"],
             "html": render_player_card(card)}

@@ -642,9 +642,8 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
 
 def anchor_denial(engine: Any, actor: Any, action: Any, base: Any) -> list[Any]:
     """An anchor rule that leaves no landing refuses the action as its candidate restriction, as the veto it replaced."""
-    from .action_legality import plugin_denial
-    plugin_denial("candidate_unavailability", engine, actor, action, base, stage=2)
-    return []
+    from .action_legality import deny
+    return deny(action.source_definition_id, "CANDIDATE_UNAVAILABILITY", "There is no place in range this can take you to right now.", stage=2)
 
 
 def standing_levels(engine: Any) -> range:

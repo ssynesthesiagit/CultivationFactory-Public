@@ -9,6 +9,7 @@ from .relations import relation, ALLY, ENEMY
 from .read_queries import pure
 from .target_knowledge import knowledge
 from .action_legality import deny, plugin_denial
+from .condition_names import condition_label
 from .targeting import reason as targeting_reason
 
 
@@ -97,7 +98,10 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                 return reject('TARGET_CONDITION', 'No matching item is in reach.')
     needs = action.parameters.get('target_requires_condition')
     if needs and not any(_bears(engine, actor, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
-        return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
+        from .refusal_words import need
+        wanted = [f"bear your {condition_label(one).removesuffix(' Mark')} mark" if '.mark.' in one else need(one.rpartition('.')[2])
+                  for one in ([needs] if isinstance(needs, str) else needs)]
+        return reject('TARGET_CONDITION', f'No creature in range will do: it must {" or ".join(dict.fromkeys(wanted))}.')
     from .zones import in_users_area
     if not in_users_area(engine, actor, target, action):
         return reject('TARGET_AREA', f"The target must be inside your {action.parameters['typed']['target_inside'].title()}.")
@@ -124,9 +128,8 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
         for state in required if isinstance(required, list) else [required]:
             if _in_state(engine, actor, target, state):
                 continue
-            if isinstance(state, str) and state.startswith('marked ') and len(state.split()) == 2:
-                return reject('TARGET_CONDITION', f'The target must bear your {state[7:]} mark.')
-            return reject('TARGET_CONDITION', 'The target is not in the position or state this action requires.')
+            from .refusal_words import need
+            return reject('TARGET_CONDITION', f'No creature in range will do: it must {need(state)}.')
     if action.parameters.get('needs_hold'):
         from .hold_position import hold_on
         held, wanted = hold_on(engine, actor, target), action.parameters['needs_hold']

@@ -602,6 +602,11 @@ def fear_allows_saddle_choice(engine: Any, actor: Any, candidate: Any, action: A
 
 
 # ------------------------------------------------------------------------------------------------ the actions
+_MOUNT_MOVES = {"dash": "takes the Dash action: you have that much more movement.",
+                "disengage": "takes the Disengage action: its movement this turn provokes no Opportunity Attacks.",
+                "dodge": "takes the Dodge action until the start of its next turn."}
+
+
 def mount_description(row: dict[str, Any]) -> str | None:
     effects = ((row.get("parameters") or {}).get("typed") or {}).get("effects") or []
     kinds = {eff.get("type") for eff in effects}
@@ -609,6 +614,9 @@ def mount_description(row: dict[str, Any]) -> str | None:
         return "During your move, mount a willing creature within 5 feet that is at least one size larger than you. This costs half your Speed in movement, with no action or cultivation point cost. You move with your mount while riding it."
     if "mount_down" in kinds:
         return "During your move, dismount into an adjacent legal space. This costs half your Speed in movement, with no action or cultivation point cost. You no longer move with the mount."
+    for effect in effects:
+        if said := _MOUNT_MOVES.get(effect.get("type") == "mount_do" and effect.get("do")):
+            return f"Once per turn your controlled mount {said} This costs no action of yours."
     return None
 
 
