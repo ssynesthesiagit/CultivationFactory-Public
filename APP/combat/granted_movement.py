@@ -1025,6 +1025,7 @@ def reposition(ctx, row):
             cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
         elif not teleport:
             around, body = engine._occupied_volumes_except(subject.entity_id), engine._footprint(subject)
+            itself = row.get("oa_unless_marked") or row.get("chooser") == "target" and row.get("no_opportunity_attacks")
             def fits(a, b):
                 if row.get("continuous") and not any(zones._inside(engine, subject, zone, position=b) for zone in fields):
                     return False
@@ -1039,7 +1040,7 @@ def reposition(ctx, row):
                 routes = {(cell.x, cell.y, cell.z): route for cell, (route, _) in engine.grid.reachable(subject.position, movement_ft=feet,
                           occupied_cells=engine._occupied_cells_except(subject.entity_id), footprint=body, edge_allowed=fits).items()}
             cells = [cell for cell in cells if (route := routes.get((cell.x, cell.y, cell.z)))
-                     and (not row.get("oa_unless_marked") or path_cost(engine, subject, route) <= feet)]  # it walks: rough ground costs double
+                     and (not itself or path_cost(engine, subject, route) <= feet)]  # it walks: rough ground costs double
         # The settled save, not an unrelated latest journal roll, owns the
         # printed failure-margin exception. Absent metadata remains safe-only.
         margin = (int(ctx.save_dc) - int(ctx.save_result.total)
