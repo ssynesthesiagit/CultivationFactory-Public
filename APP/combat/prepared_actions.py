@@ -26,13 +26,13 @@ def additional_sources(engine, actor):
     from .action_text import _offered as offer_escape
     from .typed_executor import affected_actions
     from .terrain_patches import offer_repair
-    from . import blessings, borrowed_abilities
+    from . import blessings, borrowed_abilities, souls
     from .zones import lent_actions
     seen = set(actor.action_ids)
     out = []
     if USE in engine.action_catalog and targets(engine, actor, engine.action_catalog[USE]):
         out.append(USE)
-    for source_ids in (offer_clear_action(engine, actor), offer_doors(engine, actor), offer_escape(engine, actor),
+    for source_ids in (souls.offer(engine, actor), offer_clear_action(engine, actor), offer_doors(engine, actor), offer_escape(engine, actor),
                        offer_regain(engine, actor), offer_ready(engine, actor), affected_actions(engine, actor), offer_repair(engine, actor),
                        blessings.offered(engine, actor), borrowed_abilities.offered(engine, actor), lent_actions(engine, actor)):
         for source_id in source_ids or ():

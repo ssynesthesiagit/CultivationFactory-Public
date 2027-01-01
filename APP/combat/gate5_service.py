@@ -2886,6 +2886,7 @@ class CombatService:
         if state.terminal_result is None:
             raise self._error("COMBAT_MATCH_NOT_COMPLETE", "A final summary is available only after the fight is complete.", subsystem="combat.gate5.summary", retry_safe=True, recommended_action="Continue the fight to its end.", match_id=match_id, status_code=409)
         metadata = self._read_metadata(match_id, session)
+        from .souls import view as soul_view
         fighters = sorted(state.actors.values(), key=lambda row: row.entity_id)
         return {
             "schema": "TianxiaFactoryCombatFinalSummary.v1", "match_id": match_id,
@@ -2895,6 +2896,7 @@ class CombatService:
                 "entity_id": actor.entity_id, "display_name": actor.display_name, "team_id": actor.team_id,
                 "primary_combatant": actor.primary_combatant, "owner_id": actor.owner_id,
                 "status": "ACTIVE" if actor.active else "DEFEATED" if actor.current_hp <= 0 else "INACTIVE",
+                "soul": soul_view(actor),
                 "final_hp": {"current": actor.current_hp, "maximum": actor.maximum_hp},
                 "resources_remaining": dict(sorted(actor.resources.items())),
                 "conditions": sorted(row.condition_id for row in actor.conditions.values()),

@@ -2348,7 +2348,13 @@ def refine_asset(ctx, row):
         asset.turn_flags["once_per_round:refinement"] = [benefit, [a.source_definition_id for a in affected]]
 
 
+from . import dao_image
+
 EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
+    "presence": dao_image.presence,
+    "cup": dao_image.cup,
+    "dismiss_image": dao_image.dismiss,
+    "sunder_cover": dao_image.sunder,
     "refine_asset": refine_asset,
     "open_far_end": portals.open_far_end,
     "move_mouth": portals.move_mouth,
@@ -2468,6 +2474,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "general_rider_step": granted_movement.step,
     "break_guard": armour.break_guard,
     "intercept_healing": typed_executor.intercept_healing,
+    "soul_hunt": life_state.souls.hunt,
     "soul_return": life_state.soul_return,
     "stabilize": life_state.stabilize_effect,
     "unstable": life_state.unstable,
@@ -2562,6 +2569,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "release_delayed": held_moments.release,  # what this ability, or "of", holds back arrives now
     "round_image": held_moments.round_image,
     "round_return": held_moments.round_return,
+    "catch_fall": falling.catch_fall,
+    "repay_hp": borrowed_abilities.repay_hp,
     "soft_fall": falling.soft_fall,
     "decree_move": decree,
     "allied_turns": allied_turns,

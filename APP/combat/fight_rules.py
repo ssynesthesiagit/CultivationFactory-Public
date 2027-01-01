@@ -13,7 +13,14 @@ selection = ContextVar("fight_rules", default=())
 SIDES = ("team:factory", "team:opponents")
 
 
-def start(combat, *, fight_rules=(), **setup):
+def start(combat, *, fight_rules=(), trial=None, **setup):
+    if trial is not None or "tribulation" in fight_rules:
+        from . import tribulation
+        return tribulation.start(combat, fight_rules=[key for key in fight_rules if key != "tribulation"], **(trial or {}), **setup)
+    return _start(combat, fight_rules=fight_rules, **setup)
+
+
+def _start(combat, *, fight_rules, **setup):
     def refuse(message):
         raise combat._error("COMBAT_UI_DATA_INVALID", message, subsystem="combat.factory",
                             retry_safe=True, recommended_action="Change the lineup or the fight rules.")
@@ -34,6 +41,7 @@ def start(combat, *, fight_rules=(), **setup):
 
 
 def bind(engine, battlefield):
+    engine.trial = (battlefield or {}).get("tribulation")
     engine.fight_rules = [ROWS[key] for key in (battlefield or {}).get("fight_rules", ())]
     engine.finish = next((row["finish"] for row in engine.fight_rules if "finish" in row), None)
     engine.sight_limit = next((row["sight_ft"] for row in engine.fight_rules if "sight_ft" in row), None)
@@ -42,6 +50,9 @@ def bind(engine, battlefield):
 
 
 def open_fight(engine):
+    if engine.trial:
+        from .tribulation import appear
+        appear(engine)
     for row in engine.fight_rules:
         note(engine, SOURCE, None, row["text"])
         if "rule" in row:
@@ -91,6 +102,9 @@ def tactics(engine, actor, candidates):
         action = engine.action_catalog.get(c.source_definition_id)
         return action.parameters if action else {}
 
+    if engine.trial:
+        from .tribulation import tactics
+        return tactics(engine, actor, candidates)
     if engine.finish == "survive" and actor.team_id == SIDES[0]:
         hide = [c for c in candidates if params(c).get("stealth") == "hide"]
         if hide:

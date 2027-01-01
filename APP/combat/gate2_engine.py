@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from . import tribulation
 from .relation_models import opposed
 from .relations import relation, ALLY, ENEMY, enabled
 from .read_queries import candidate_pass, memo, read_frame, invariant_memo
@@ -927,6 +928,8 @@ class Gate2Engine:
         escape_options._install(self)
         install_regain(self)
         install_ready(self)
+        from . import souls
+        souls.install(self)
         sync_walls(self)
         restraint_riders.escape_action(self)
         bind_roofs(self.grid, self.battlefield_document or {})
@@ -1644,6 +1647,8 @@ class Gate2Engine:
                 self.state.current_slot_index += 1
                 if self.state.current_slot_index >= len(self.state.initiative_order):
                     self.state.current_slot_index = 0
+                    if self.trial and tribulation.strike(self):
+                        return
                     if self.finish == "survive" and self.state.round_number == self.state.maximum_rounds:
                         self._end_match(TerminalKind.VICTORY, "team:factory", "Team 1 held out for ten rounds.")
                         return
@@ -3279,8 +3284,9 @@ class Gate2Engine:
             spec["resolved_target_id"] = target.entity_id
             from .targeting import attack_line_of_effect
             from .action_geometry import valid_for_source
+            from .dao_image import attack_distance
             check = spec.get("target_check") or (lambda: valid_for_source(self, actor, source_definition_id)
-                                                 and self._effect_distance(actor, target) <=
+                                                 and attack_distance(self, actor, target) <=
                                                  spec_maximum(self, actor, source_definition_id, spec)
                                                  and attack_line_of_effect(self, actor, target, source_definition_id))
             checkpoint_results = self._attack_checkpoint(actor, target, source_definition_id, intent,
@@ -3575,6 +3581,8 @@ class Gate2Engine:
                     bonus = factor * held.data["amount"]
                     components = (*(components or ((pending, damage_type),)), (bonus, held.data["damage_type"]))
                     pending += bonus
+        from . import dao_image
+        pending, broken = dao_image.absorb(self, target, pending, packet)
         # A mixed hit's components must add up to the packet's value: an increase lands on the first
         # component, and a decrease is taken off the components in order so none goes negative.
         if components:
@@ -3646,7 +3654,7 @@ class Gate2Engine:
         from .deferred_damage import absorb, store
         if not unreducible:
             pending = absorb(self, target, pending)
-        for bond in target.conditions.values() if pending > 1 else ():
+        for bond in target.conditions.values() if pending > 1 and typed_reactions.transfers_allowed(self, target) else ():
             if bond.source_definition_id != source_definition_id and bond.data.get("split_damage") and (partner := self.state.actors[bond.data["other_end"]]).active:
                 share = pending // 2
                 pending -= share
@@ -3713,6 +3721,8 @@ class Gate2Engine:
         if hp_damage and target.summon is not None:
             from .summons import share_hp
             share_hp(self, target, source_definition_id)
+        if broken:
+            dao_image.pay_break(self, broken, target, source_definition_id)
         if target.current_hp == 0 and target.active:
             self._defeat(target, source_definition_id, initial_damage_excess=initial_damage_excess)
         self._check_victory()
@@ -4084,6 +4094,7 @@ class Gate2Engine:
         self._seal_match(kind, winning_team_id, reason)
 
     def _seal_match(self,kind:TerminalKind,winning_team_id:str|None,reason:str) -> None:
+        if self.trial: tribulation.defeat(self, settle=True)
         # Scene-bound object expressions and conditions end before MATCH_ENDED,
         # keeping that event terminal.
         from . import source_authority
@@ -4223,6 +4234,9 @@ class Gate2Engine:
 
     def _attack_defense(self, actor, target, spec, source_id=None):
         """The shared, current AC calculation used by both d20 context and hit resolution."""
+        from .dao_image import standing
+        if image := standing(target):
+            return 0, image["ac"]
         from .effect_cover import face_cover, granted
         from .typed_executor import condition_rules
         cover, sheltered = granted(self, actor.entity_id, target, spec.get("range_ft") is not None), 0

@@ -126,7 +126,7 @@ def _candidate_rules():
     global _CANDIDATE_RULES, _ACTION_RULES, _TARGET_RULES, _SQUARE_RULES
     if _CANDIDATE_RULES is not None:
         return _CANDIDATE_RULES
-    from . import factory_compiler, granted_movement
+    from . import dao_image, factory_compiler, granted_movement
     from . import alternative_payments, creature_types, event_filters, movement_budget, speech, targeting
     from . import (
         carry, loadout, prepared_actions, action_text as escape_options, critical_attacks as attack_modifiers, effect_cover as docket_walls,
@@ -149,6 +149,7 @@ def _candidate_rules():
     from . import physiology
     from . import turn_uses
     _CANDIDATE_RULES = (
+        dao_image.allowed,
         action_availability.barred,
         activation_requirements.candidate_ready,
         ammunition.ammunition_choice,
@@ -221,6 +222,7 @@ def _candidate_rules():
         turn_uses.nick_extra_attack_available,
     )
     action_level = {
+        dao_image.allowed,
         no_attacks,
         no_area_outside,
         effect_eligibility.fresh,
@@ -616,6 +618,8 @@ def dazed_one_action(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
     economy = str(getattr(getattr(action, "economy", None), "value", getattr(action, "economy", "")) or "")
     if economy.endswith("REACTION"):
         return False if dazed else None
+    if any(rule.get("one_move_or_act") for rule in condition_rules(actor)) and economy.endswith("ACTION") and _has_moved(engine, actor):
+        return False
     if _move_or_action_only(engine, actor):
         if economy.endswith("BONUS_ACTION"):
             return False
@@ -638,6 +642,9 @@ def dazed_move_blocked(engine: Any, actor: Any, candidate: Any, action: Any) -> 
     (gate2_engine).
     """
     kind = str(getattr(getattr(candidate, "kind", None), "value", getattr(candidate, "kind", "")) or "")
+    if kind == "MOVE" and not (actor.action_available and actor.bonus_action_available) and any(
+            rule.get("one_move_or_act") for rule in condition_rules(actor)):
+        return False
     if kind != "MOVE" or not holds(actor) or not _move_or_action_only(engine, actor):
         return None
     flags = getattr(actor, "turn_flags", None) or {}

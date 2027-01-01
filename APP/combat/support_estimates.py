@@ -54,17 +54,22 @@ def menu_recovery(engine, actor, candidate, action):
         return None
     from .typed_executor import Context
     from .effect_choose_from import nothing_to_act_on
+    from .ai_worth import preferred_effects
+    entries = {}
     ctx = Context(engine, actor, action, None, typed, [target], target)
     for row in spec.get("options") or ():
         effects = row.get("effects") or ()
         if (row.get("costs") or row.get("while") or row.get("while_target") or row.get("rider")
                 or any(e.get("type") not in {"remove_condition", "healing", "temp_hp"} for e in effects)):
             return None
-        if nothing_to_act_on(ctx, target, effects):
-            continue
-        simple = {**action.parameters, "typed": {**typed, "effects": effects}}
-        return recovery(engine, actor, candidate, action.model_copy(update={"parameters": simple}))
-    return None
+        if not nothing_to_act_on(ctx, target, effects):
+            entries[row["label"]] = row
+    if not entries:
+        return None
+    preferred = preferred_effects(ctx, actor, target, entries)
+    chosen = entries[preferred[0]] if preferred else next(iter(entries.values()))
+    simple = {**action.parameters, "typed": {**typed, "effects": chosen["effects"]}}
+    return recovery(engine, actor, candidate, action.model_copy(update={"parameters": simple}))
 
 
 def group_recovery(engine, actor, candidate, action):

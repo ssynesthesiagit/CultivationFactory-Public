@@ -306,6 +306,7 @@ class TabletopService:
         # Built table states, reused only while every input is unchanged (combat/table_state_cache.py).
         from .table_state_cache import StateReuse
         self._state_reuse = StateReuse()
+        self._image_requests = set()
 
     @functools.cached_property
     def fights(self):
@@ -820,6 +821,7 @@ class TabletopService:
                 inputs.folder_files(match_dir, skip=("Journal.ndjson", _PENDING_FILE)),
                 inputs.folder_files(match_dir / "Snapshots", content=False),
                 inputs.tree_files(data_root / "tabletop_tokens"),
+                inputs.folder_files(data_root / "tabletop_pictures", content=False),
                 inputs.folder_files(self.buttons.root),
                 inputs.folder_files(self.combat.characters_root, content=False),
                 inputs.switches(),
@@ -873,6 +875,13 @@ class TabletopService:
         initiative = self._initiative_totals(match_id, engine)
         for row in presentation.get("actors", []):
             actor = engine.state.actors.get(row["entity_id"]) if engine is not None else None
+            if actor is not None and actor.primary_combatant:
+                from . import dao_image, souls
+                if image := dao_image.public(engine, actor):
+                    row["dao_image"] = image
+                if soul := souls.view(actor):
+                    row["soul"] = soul
+                self._dao_picture(match_id, engine, actor, row)
             # Only summons use their owner's slot; ordinary late joiners have no roll.
             owner = actor.owner_id if actor is not None and actor.summon is not None else None
             row["initiative"] = initiative.get(owner or row["entity_id"])
@@ -1029,6 +1038,10 @@ class TabletopService:
                                 if row.get('information') or row.get('information_text')}
         remembered = (self._remembered_in_match(match_id, engine, fog, fog_view, fog_actor_ids, presentation,
                                                 remembered_ids) if engine is not None else None)
+        from . import tribulation
+        if engine and engine.trial:
+            waiting = {aid for aid in engine.trial["eyes"] if not engine.state.actors[aid].active}
+            presentation = {**presentation, "actors": [row for row in presentation["actors"] if row["entity_id"] not in waiting]}
         section = self._map_section(match_id)
         guests = (section or {}).get("dungeon_tokens")
         if guests:
@@ -1037,6 +1050,7 @@ class TabletopService:
             "schema": "TianxiaTabletopState.v1",
             "match_id": match_id,
             "presentation": presentation,
+            **({"trial": tribulation.view(engine)} if engine and engine.trial and not engine.state.terminal_result else {}),
             **({"fight_rules": [row["text"] for row in engine.fight_rules]} if engine and engine.fight_rules else {}),
             "setup_owners": list(dict.fromkeys(task.actor_id for task in engine.state.setup_tasks)) if engine else [],
             # Answers only for the ids the browser asks about (its remembered creatures) that THIS viewer has been
@@ -1200,7 +1214,7 @@ class TabletopService:
         from . import object_rules
 
         def placement(component):
-            return {key: component[key] for key in ("rotation", "mount_axis", "mount_line", "nudge", "width_cells", "length_cells") if key in component}
+            return {key: component[key] for key in ("rotation", "mount_axis", "mount_line", "nudge", "width_cells", "length_cells", "floor") if key in component}
 
         rows = []
         for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
@@ -1209,13 +1223,14 @@ class TabletopService:
                 if obj.object_id.startswith("object:map."):   # what stood on the map lies there broken
                     rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y, "name": object_rules.label(obj), "kind": obj.object_kind,
                                  "altitude_ft": obj.position.z * 5, "height_ft": 0, "hp": 0, "max_hp": obj.maximum_hp, "ac": obj.ac, "blocks": False,
-                                 "detail": "Broken", "footprint": "tiny", **object_rules.sight(obj.object_kind), **placement(component)})
+                                 "detail": "Broken ground · Difficult Terrain" if component.get("floor") else "Broken", "footprint": "tiny", **object_rules.sight(obj.object_kind), **placement(component)})
                 continue
             if obj.current_hp is None:
                 continue
             facts = [f"AC {obj.ac}", (f"Damage Threshold {obj.damage_threshold}" if obj.damage_threshold else None),
                      ("immune to " + ", ".join(sorted(kind.lower() for kind in obj.damage_immunities))) if obj.damage_immunities else None,
                      ("vulnerable to " + ", ".join(sorted(kind.lower() for kind in component["vulnerable"]))) if component.get("vulnerable") else None,
+                     ("The outlined floor falls if broken" if component.get("floor") else None),
                      (("blocks movement and sight while closed" if component.get('interaction') == 'simple_door'
                        else "fills its square until destroyed") if component.get("blocks") else "half cover until destroyed" if component.get("cover") else None)]
             rows.append({"id": obj.object_id, "x": obj.position.x, "y": obj.position.y, "name": object_rules.label(obj), "kind": obj.object_kind,
@@ -3315,6 +3330,46 @@ class TabletopService:
         from .portraits import TokenStore
 
         return TokenStore(self.buttons.root.parent / "tabletop_tokens")
+
+    def _dao_picture(self, match_id, engine, actor, row):
+        from .source_authority import effective_level
+        level = effective_level(engine, actor)
+        if level < 21:
+            return
+        from . import portraits
+        from .mythic import realm
+
+        # The unfolding action carries the materials even before the first turn.
+        image = row.get("dao_image") or next((rule["dao_image"] for key in actor.action_ids
+            if (action := engine.action_catalog.get(key))
+            for effect in ((action.parameters or {}).get("typed") or {}).get("effects", [])
+            for option in effect.get("options") or [effect] if isinstance(option, dict)
+            for state in option.get("effects") or [option]
+            if (rule := state.get("rule")) and "dao_image" in rule), None)
+        if not image:
+            return
+        store = self._picture_store()
+        identity = uuid.uuid5(uuid.NAMESPACE_URL, actor.entity_id)
+        project, look = identity.hex, actor.display_name
+        if actor.entity_id.startswith(FACTORY_PREFIX):
+            project = actor.entity_id.removeprefix(FACTORY_PREFIX)
+            look = self.buttons.get(project).get("token_look") or portraits.described(
+                self.combat._factory_owner_sheet(project, refresh=False))
+        weapons = ", ".join(dict.fromkeys(engine.action_catalog[k].display_name.removesuffix(" attack")
+                                          for k in row["weapon_copies"]))
+        subject, light = portraits.image_subject(look, image, weapons)
+        key = "dao-" + uuid.uuid5(identity, f"{realm(level)}/{subject}/{light}/{store.url(project)}").hex
+        if url := store.url(key):
+            row["dao_picture"] = url
+        if url := store.url(key + "-spirit"):
+            row["dao_spirit"] = url
+        if "dao_picture" in row and "dao_spirit" in row:
+            return
+        with self._derived_lock:
+            if (match_id, key) in self._image_requests:
+                return
+            self._image_requests.add((match_id, key))
+        portraits.paint_image(store, key, level, subject, store.path(project), identity.int >> 96, light)
 
     def _picture_store(self):
         from .portraits import TokenStore

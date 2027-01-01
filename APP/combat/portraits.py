@@ -238,13 +238,13 @@ def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> byte
 
 
 def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[bytes | None], None], *,
-                width: int = 1152, height: int = 768, land: str = "ancient China") -> None:
+                width: int = 1152, height: int = 768, land: str = "ancient China", seed: int | None = None) -> None:
     """A moment of the Story, in which up to two people look as they do in their own pictures: ``people`` are (picture, how
     they look), from left to right; ``land`` is whose clothes and houses one sees. Returns at once; ``done`` gets the PNG,
     or None when the card has no room or Anima fails."""
     def paint() -> None:
         try:
-            picture = _scene(words, people[:2], width, height, land)
+            picture = _scene(words, people[:2], width, height, land, seed)
         except (OSError, subprocess.SubprocessError, TabletopError):
             picture = None
         done(picture)
@@ -252,13 +252,13 @@ def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[
 
 
 @busy()
-def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: int, land: str) -> bytes | None:
+def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: int, land: str, seed: int | None = None) -> bytes | None:
     looks = [look.strip().rstrip(".") for _, look in people]
     # One sentence for both, after the scene: "On the left: ... On the right: ..." paints two panels.
     who = f"The person on the left is {looks[0]}, the person on the right is {looks[1]}." if len(looks) > 1 else f"The person is {looks[0]}." if looks else ""
     cast = ("", ", solo", ", 2people, one continuous scene, detailed background behind both")[len(looks)]
     graph = _graph(f"masterpiece, best quality, score_7, safe, anime illustration, {land}{cast}. {words.strip()} {who}",
-                   random.getrandbits(32), width, height, 12, "tianxia_scene")
+                   random.getrandbits(32) if seed is None else seed, width, height, 12, "tianxia_scene")
     with _brief_studio(processor=False) as (url, on_card):
         if not on_card:
             return None
@@ -292,3 +292,65 @@ def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:
                 query = urllib.parse.urlencode({"filename": image["filename"], "subfolder": image.get("subfolder", ""), "type": image.get("type", "output")})
                 return _call(f"{base_url}/view?{query}", timeout=30.0, raw=True)
     raise TabletopError("TABLETOP_ANIMA_TIMEOUT", "Anima took too long. Try again.", 504)
+
+
+def image_subject(look, image, weapons):
+    from .mythic import rules
+    spec = rules()["image"]
+    pose = spec["poses"][image["path"]]
+    aspect = spec["aspects"][image["aspects"][0]]
+    arms = f" Wielding {weapons}." if weapons else ""
+    surround = f" {image['surround']} swirl around the figure." if image.get("surround") else ""
+    material = image["material"]
+    surface = aspect["surface"]
+    subject = (f"({surface} golem:1.35), (glowing eyes, glowing fissures, luminous energy:1.3). {look}. "
+               f"Fully clothed. Their entire body, face and garments are made of {material}. "
+               f"Skin and hair of {surface} lit from inside. {pose}.{arms}{surround} {image.get('sign', '')}")
+    return subject.strip(), aspect["light"]
+
+
+def paint_image(store, key, level, subject, portrait, seed, light):
+    """Keep a wide reveal and an isolated spirit for the board."""
+    from .mythic import realm
+
+    scale = ("roof-high", "taller than the city wall", "looks over mountains",
+             "feet on opposite banks of the sea", "fills the sky")[realm(level) - 1]
+    words = (f"{subject} Wide cinematic ink painting from the valley floor. The giant, {scale}, towers "
+             "over the landscape. A tiny mortal silhouette seen from behind at its feet. Luminous edges, deep shadows.")
+    people = [(portrait, "the giant spirit")] if portrait.is_file() else []
+    if not store.path(key).is_file():
+        paint_scene(words, people, lambda png: store.save(key, png) if png else None, width=1152, height=768, seed=seed)
+
+    def cutout(png):
+        if png:
+            from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
+            image = Image.open(io.BytesIO(png)).convert("RGB")
+            ground = Image.new("RGB", image.size, image.getpixel((0, 0)))
+            r, g, b = ImageChops.difference(image, ground).split()
+            contrast = ImageChops.lighter(ImageChops.lighter(r, g), b)
+            # A single connected border lets the fill reach every side, never enclosed clothing.
+            mask = ImageOps.expand(contrast.point(lambda v: 255 if v > 38 else 0), 1)
+            ImageDraw.floodfill(mask, (0, 0), 128)
+            mask = ImageOps.crop(mask, 1).point(lambda v: 0 if v == 128 else 255)
+            # Only broad, flat patches of the ground colour seed enclosed gaps.
+            flat = contrast.point(lambda v: 255 if v <= 6 else 0)
+            core = flat.filter(ImageFilter.MinFilter(25))
+            holes = ImageChops.darker(flat, core.filter(ImageFilter.MaxFilter(31)))
+            mask = ImageChops.subtract(mask, holes)
+            # Illuminate the painted seams and let their colour spill into the surrounding material.
+            tone = image.convert("L")
+            seams = ImageChops.subtract(tone.filter(ImageFilter.GaussianBlur(4)), tone)
+            seams = ImageChops.multiply(seams, mask.filter(ImageFilter.MinFilter(7)))
+            glow = ImageChops.add(seams, seams.filter(ImageFilter.GaussianBlur(9))).point(lambda v: v * 2)
+            surface = ImageOps.colorize(tone, "#0b0b19", "white", mid=light, midpoint=175)
+            image = ImageChops.screen(Image.blend(image, surface, .55), ImageOps.colorize(glow, "black", light))
+            edge = ImageOps.expand(Image.new("L", (image.width - 64, image.height - 64), 255), 32)
+            image.putalpha(ImageChops.multiply(mask.filter(ImageFilter.GaussianBlur(1)), edge.filter(ImageFilter.GaussianBlur(15))))
+            output = io.BytesIO()
+            ImageOps.expand(image, (40, 32)).save(output, "PNG")
+            store.save(key + "-spirit", output.getvalue())
+
+    if not store.path(key + "-spirit").is_file():
+        paint_scene(f"{subject} Full body in a wide shot, head to toe and entire weapon visible. "
+                    "Center the figure with generous empty space on all sides. Ethereal ink, glowing contours.",
+                    people, cutout, width=960, height=768, land="solo, zoomed out, full body, centered, elemental, colored skin, solid white background", seed=seed)

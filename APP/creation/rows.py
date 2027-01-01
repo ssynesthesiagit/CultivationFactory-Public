@@ -17,6 +17,14 @@ def numbers(picks: list[str]) -> dict[str, int]:
     return {name: int(value) for name, value in (pick.split(":") for pick in picks)}
 
 
+def being(choices: dict[str, list[str]]) -> dict[str, Any]:
+    birth = {key: choices[key][0] for key in ("people", "likeness", "hunger", "core") if choices.get(key)}
+    if chosen := choices.get("spiritual_body"):
+        birth["spiritual_body"], _, mark = chosen[0].partition(":")
+        birth["mastered"] = mark == "mastered"
+    return birth
+
+
 def path_level(rules: Any, choices: dict[str, list[str]], cl: int) -> list[dict[str, Any]]:
     from character_creation.path_attainment import native_path_progressions
 

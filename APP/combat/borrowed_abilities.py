@@ -769,6 +769,14 @@ def install(engine: Any) -> None:
         takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability" and not e.get("record")})
         for row in [*rows, *engine.typed_passive_rows.get(owner, ())]:
             for effect in _every_row(row.get("effects")):
+                if terms := (effect.get("rule") or {}).get("repay"):
+                    from .gate2_runtime_models import ActionDefinition, EconomyKind
+                    key = "action:typed.repay." + owner
+                    engine.action_catalog[key] = ActionDefinition(
+                        source_definition_id=key, display_name=terms["label"], owner_id="*", target_kind="SELF",
+                        economy=EconomyKind(terms["economy"]), resolution_kind="TYPED",
+                        parameters={"typed": {"effects": [{"type": "repay_hp", "to": owner}], "numbers": row["numbers"],
+                                              "duration": {"kind": "instant"}}, "expected_damage": 0})
                 if effect.get("type") == "prepare_technique" and not effect.get("exchange"):
                     _install_prepared(engine, engine.state.actors[owner], effect)
     for owner, (numbers, keeps) in takers.items():
@@ -818,7 +826,22 @@ def prepared_actions(engine, actor, name):
 
 
 def offered(engine: Any, actor: Any) -> list[str]:
-    return [held.data["ability"] for held in actor.conditions.values() if held.condition_id.startswith(HELD)]
+    choices = [held.data["ability"] for held in actor.conditions.values() if held.condition_id.startswith(HELD)]
+    for held in actor.conditions.values():
+        if terms := held.data.get("rule", {}).get("repay"):
+            owner = engine.state.actors[held.source_actor_id]
+            if owner.active and engine.grid.distance_ft(actor.position, owner.position) <= terms["range_ft"]:
+                choices.append("action:typed.repay." + owner.entity_id)
+    return choices
+
+
+def repay_hp(ctx, row):
+    from dataclasses import replace
+    from .gate2_engine import hp_cost
+    owner = ctx.engine.state.actors[row["to"]]
+    held = next(c for c in ctx.actor.conditions.values() if c.source_actor_id == owner.entity_id and c.data.get("rule", {}).get("repay"))
+    ctx.engine._remove_condition_instance(ctx.actor, held.instance_id, ctx.source)
+    hp_cost(replace(ctx, target=owner, targets=[owner]), {"amount": 1, "restore_times": 1})
 
 
 def held_record(record: dict[str, Any], how: dict[str, Any]) -> dict[str, Any]:

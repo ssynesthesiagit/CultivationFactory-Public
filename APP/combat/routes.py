@@ -1,12 +1,40 @@
 """Checked arrival and temporary passages through the board's obstacles."""
 
 
+DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
 def open_route(ctx, row):
     from . import zones
     from .gate2_runtime_models import Position
     from .needle import ask, cell_id, checkpoint_id
 
     engine, actor = ctx.engine, ctx.actor
+    if row.get("length"):
+        paths, exits = {}, []
+        def extend(at, dx, dy, path, bend):
+            if (at.x + dx, at.y + dy) not in engine.grid.blocked or len(path) >= row["length"]:
+                return
+            p = Position(x=at.x + dx, y=at.y + dy)
+            path = (*path, p)
+            key = "/".join(map(cell_id, path))
+            paths[key] = path
+            if (p.x + dx, p.y + dy) not in engine.grid.blocked and engine.grid.in_bounds((p.x + dx, p.y + dy)):
+                exits.append(key)
+            extend(p, dx, dy, path, bend)
+            if bend:
+                for sign in (-1, 1):
+                    extend(p, sign * dy, sign * dx, path, False)
+        for dx, dy in DIRECTIONS:
+            extend(actor.position, dx, dy, (), row.get("bend"))
+        choice = ask(engine, ctx.intent, checkpoint_id(engine, "passage", ctx.source), actor, "choice:needle.passage",
+                     list(paths), preferred=exits[:1], prompt="Open which passage?", name=ctx.action.display_name,
+                     labels={k: " → ".join(f"{p.x},{p.y}" for p in path) for k, path in paths.items()},
+                     space_areas={k: [p.model_dump() for p in path] for k, path in paths.items()})
+        if choice:
+            path = paths[choice[0]]
+            zones.create(ctx, {**row, "size_ft": 5, "shape": "painted", "cells": path}, at=path[0])
+        return
     cells = [Position(x=x, y=y) for x, y in sorted(engine.grid.blocked)]
     cells = {cell_id(p): p for p in cells if engine._distance_actor_to_cell(actor, p) <= 60}
     if not cells:
@@ -82,6 +110,12 @@ def close(engine, zone):
     profile = zone.trigger_profile
     for actor in engine.state.actors.values():
         if not actor.active or actor.position not in zone.affected_cells:
+            continue
+        if profile.get("profile", {}).get("fallback") == "entry":
+            from .movement_paths import to_nearest_space
+            entry = profile.get("entries", {}).get(actor.entity_id)
+            to_nearest_space(engine, actor, zone.source_definition_id, by=owner, near=Position(**entry) if entry else actor.position,
+                             avoid={(p.x, p.y) for p in zone.affected_cells})
             continue
         ctx = zones.context(engine, owner, zone.source_definition_id, profile['numbers'], [actor])
         feet = movement_distance_ft(engine, actor, 'any', ctx.numbers)

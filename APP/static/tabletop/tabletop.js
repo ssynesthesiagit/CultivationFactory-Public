@@ -551,6 +551,10 @@ async function loadMatch(matchId) {
 function closeLoadedFight() {
   fightStream.stop();
   const previous = app.state?.presentation || app.loadingPresentation;
+  if (app.state?.trial) {
+    $("#ttWave").hidden = true;
+    $("#ttViewport").classList.remove("tt-storm");
+  }
   refreshSequence++;
   clearTimeout(app.seatPoll);
   if (app.targeting) cancelTargeting();
@@ -637,6 +641,12 @@ function render(state, {fit = false} = {}) {
   // one that carries the summary, so draw it even when its cursor trails events.
   if (state.presentation?.match_id === app.matchId && state.last_sequence < (app.playedSequence || 0)
       && state.last_sequence <= app.state?.last_sequence && !state.presentation?.terminal) return;
+  if (state.trial || app.state?.trial) {
+    $("#ttViewport").classList.toggle("tt-storm", Boolean(state.trial));
+    $("#ttViewport").style.setProperty("--sky", .76 - .10 * (state.trial?.round || 0));
+    $("#ttWave").hidden = !state.trial;
+    $("#ttWave").textContent = state.trial?.text || "";
+  }
   retainMenuInspection(app.state, state);
   app.state = state;
   app.receivedState = {shown: state, received, seats: JSON.stringify(app.seatStatus)};
@@ -926,7 +936,7 @@ function rememberFog(seen, displayedActors, perceivedObjectIds) {
           color: TEAM_HEX[teamIndex(actor)] || TEAM_HEX[0], image: tokenImage(actor), x, y})),
       objects: objects.filter(row => row.x === x && row.y === y).map(row => {
         const thing = board.thingAt(row.id);   // its picture as it was seen: turned, open, in its place
-        return {id: row.id, name: row.name, kind: row.kind, x, y, ...(thing ? {thing} : {})};
+        return {id: row.id, name: row.name, kind: row.kind, floor: row.floor, hp: row.hp, x, y, ...(thing ? {thing} : {})};
       }),
     };
   }, {visibleTokenIds: displayedActors.filter(actor => !unseenByViewers(actor)).map(actor => actor.entity_id),
@@ -1025,7 +1035,7 @@ function renderTokens() {
       current: actor.entity_id === p.current_actor_id && !p.terminal, selected: app.selected.has(actor.entity_id),
       targetable: targetable.has(actor.entity_id), down: !actor.active, hidden: hiddenByFog, yours: isOwnedActor(actor),
       ...tokenSensePresentation(actor, fogAudience(), app.state?.fog_perception || {}, !isGMView()),
-      lifeStatus: actor.life_status_text || "", summoned: Boolean(actor.summon_status),
+      lifeStatus: actor.soul ? soulWord(actor.soul) : actor.life_status_text || "", summoned: Boolean(actor.summon_status),
       unseen: (actor.conditions || []).some(row => ["condition:typed.invisible", "condition:typed.hidden"].includes(row.condition_id)),
       badge: actor.life_status_text === "Dead" ? "Dead" : actor.life_state === "DYING" ? "Dying" : actor.life_state === "STABLE" ? "Stable" : actor.life_state === "CONSCIOUS" ? "Conscious at 0 HP" : "",
       size: geometry.width, height: geometry.height, scale: geometry.scale,
@@ -1038,6 +1048,9 @@ function renderTokens() {
       temp: actor.hit_points.temporary || 0,
       // Its circle token (combat/portraits.py), else a token image the fight carries.
       image: tokenImage(actor),
+      eye: app.state.trial?.eyes[actor.entity_id],
+      kneeling: actor.conditions?.some(c => c.display_name === "Kneeling"),
+      dao: actor.dao_image, painting: actor.dao_picture, spirit: actor.dao_spirit, soul: actor.soul && !actor.soul.outcome,
       // A fighter that sheds light ({radius_ft, color, level}, e.g. a Ghost Lantern) glows on the floor.
       light: actor.light || null,
     };
@@ -1096,6 +1109,8 @@ function faceOf(actor, face = h("span", {class: "tt-face"})) {
   return face;
 }
 
+const soulWord = ({outcome, holder, turns_left}) => outcome ? "Soul " + outcome : holder ? "Soul held"
+  : `Fleeing soul · ${turns_left} turn${turns_left === 1 ? "" : "s"} left`;
 const lifeWord = actor => ({DYING: "Dying", CONSCIOUS: "Conscious at 0 HP"})[actor.life_state] || (actor.life_state ? "Stable" : "");
 
 // One chip for each creature, drawn once: a redraw changes only its numbers, so the meter glides and the light of a new turn
@@ -1117,7 +1132,7 @@ function renderInitiative() {
   const rows = [...order, ...(p.teams || []).flatMap(team => team.actor_ids).filter(id => !order.includes(id))].map(actorById).filter(Boolean);
   const chips = rows.map(actor => {
     const chip = chipFor(actor), {current, maximum} = actor.hit_points, now = !p.terminal && actor.entity_id === p.current_actor_id;
-    put(chip.numbers, [`HP ${current}`, lifeWord(actor)].filter(Boolean).join(" · "));
+    put(chip.numbers, actor.soul ? soulWord(actor.soul) : [`HP ${current}`, lifeWord(actor)].filter(Boolean).join(" · "));
     faceOf(actor, chip.face);
     chip.meter.style.setProperty("--fill", maximum ? Math.min(1, current / maximum) : 0);
     chip.node.className = `${now ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
@@ -1671,6 +1686,11 @@ function renderHighlights({tokens = true, asking = false} = {}) {
     highlights.moves = selectedMoves().map(move => move.destination);
     const hovered = app.hoverCell && selectedMoves().find(move => move.destination.x === app.hoverCell.x && move.destination.y === app.hoverCell.y);
     if (hovered) highlights.path = hovered.path;
+  }
+  if (app.state?.trial) {
+    const {eyes, deed} = app.state.trial;
+    highlights.approaches = Object.values(eyes).map(from => ({from, to: deed}));
+    highlights.areas = [...(highlights.areas || []), deed];
   }
   board.setHighlights(highlights);
   if (asking && !phone.on) {
@@ -4354,6 +4374,29 @@ async function buildFightBuilder() {
     rules.append(label);
     return box;
   });
+  const trial = ruleChecks.find(box => box.value === "tribulation");
+  const deed = document.createElement("select"), direction = document.createElement("select");
+  for (const [value, label] of [["victory", "Defeated or sealed a rival with my Dao"], ["rescue", "Saved someone with my Dao"], ["meditation", "Passed the ten-hour meditation check"]]) deed.append(new Option(label, value));
+  for (const name of ["North", "East", "South", "West"]) direction.append(new Option(name));
+  const trail = document.createElement("div");
+  const major = document.createElement("select"), preparation = document.createElement("input"), dice = document.createElement("input");
+  preparation.type = "number";
+  preparation.value = "0";
+  dice.placeholder = "1d4 1d6";
+  major.onfocus = () => {
+    const pid = sides[0].slots.find(slot => slot.who.value)?.who.value;
+    if (pid && pid !== major.dataset.pid) {
+      major.dataset.pid = pid;
+      const names = characters.find(row => row.project_id === pid).aspects;
+      major.replaceChildren(new Option("Strongest", ""), ...names.map(name => new Option(name)));
+    }
+  };
+  major.append(new Option("Strongest", ""));
+  trail.append(labelled("Completed deed", deed), labelled("First wave from", direction),
+    labelled("Major Dao if tied", major), labelled("Enlightenment dice", dice), labelled("Preparation bonus", preparation));
+  trail.hidden = direction.disabled = true;
+  deed.onchange = () => { direction.disabled = deed.value === "victory"; };
+  rules.append(trail);
   const clear = document.createElement("button");
   clear.type = "button";
   clear.className = "tt-tool";
@@ -4365,6 +4408,7 @@ async function buildFightBuilder() {
     if (finishes.includes(changed) && changed.checked) {
       for (const box of finishes) box.checked = box === changed;
     }
+    trail.hidden = !trial?.checked;
     const count = ruleChecks.filter(box => box.checked).length;
     summary.textContent = count ? title + " (" + count + ")" : title;
     clear.hidden = !count;
@@ -4441,7 +4485,7 @@ async function buildFightBuilder() {
   });
   create.addEventListener("click", async () => {
     const picked = sides.map(side => side.slots.filter(slot => slot.who.value).map(slot => ({pid: slot.who.value, mode: slot.control.value})));
-    if (!pendingSetup && (!picked[0].length || !picked[1].length)) return toast("Choose at least one fighter for each team.", true);
+    if (!pendingSetup && (!picked[0].length || !picked[1].length && !trial?.checked)) return toast("Choose at least one fighter for each team.", true);
     const all = picked.flat().map(row => row.pid);
     if (!pendingSetup && new Set(all).size !== all.length) return toast("A character can only be in a fight once.", true);
     // Buffs cast before the fight: the checklist's picks; a fighter whose list did not load gets the AI's.
@@ -4454,6 +4498,8 @@ async function buildFightBuilder() {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
           who_plays: Object.fromEntries(picked.flat().map(row => [row.pid, row.mode])), defer_seats: true,
           display_name: name.value.trim() || null, arena_id: mapSelect.value || null, light: lightSelect.value || null, prefight,
+          ...(trial?.checked ? {trial: {deed: deed.value, direction: direction.selectedIndex,
+            major: major.value, light_dice: dice.value.trim().split(/\s+/).filter(Boolean), preparation: Number(preparation.value)}} : {}),
           fight_rules: ruleChecks.filter(box => box.checked).map(box => box.value),
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
           computer_skill: skillSelect.value === "personal" ? {} : Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),

@@ -165,6 +165,9 @@ def knowledge(engine: Any, viewer: Any, target: Any, action: Any = None) -> Know
         return Knowledge('DIRECT', target.position)  # Self-use needs no outside perception.
     if not engine._looks_on(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
         return None
+    from .dao_image import distance
+    if action is not None and is_attack(action) and (gap := distance(engine, viewer, target)) is not None and gap < float("inf"):
+        return Knowledge('DIRECT', target.position)
     if sight_bypassed(engine, viewer, target, action):
         return Knowledge('DIRECT', target.position)
     if action is not None and not is_attack(action) and not perceives_target(engine, viewer, target, action):

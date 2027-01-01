@@ -88,6 +88,9 @@ def speed(engine, actor, mode, *, native=None, rows=None,
     restrictions and carrying order. rows/native are capability inputs from
     flight.profile and roof_movement.profile, not alternative composers.
     """
+    from .souls import FLIGHT_SQUARES, view
+    if state := view(actor):
+        return SpeedReading(FLIGHT_SQUARES * engine.grid.square_size_ft if mode in ("walk", "fly") and not state["holder"] else 0)
     if any(rule.get("held_within_ft") and engine._distance_actor_to_actor(actor, engine.state.actors[c.source_actor_id]) <= rule["held_within_ft"]
            for c, rule in condition_rule_instances(actor)):
         return SpeedReading(0, keyed_zero=True)

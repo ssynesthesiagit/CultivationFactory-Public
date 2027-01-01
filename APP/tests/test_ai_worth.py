@@ -342,6 +342,21 @@ def test_a_fights_level_counts_for_the_computer_and_not_for_a_suggestion(tmp_pat
     assert asked == [("tactics", None), ("daoheart", 1)]
 
 
+def test_a_fighter_gets_in_reach_before_paying_for_a_stance_and_its_strike():
+    from combat.gate4_policy import PolicyLibrary
+    from tests.h1_support import duel, FOE
+
+    engine = duel("tianxia.talent.phasing.phase_shear_strike", cl=10, primary="Chakra")
+    foe = engine.state.actors[FOE]
+    foe.current_hp = foe.maximum_hp = 100
+    foe.position = foe.position.model_copy(update={"x": 9})
+    policy = PolicyLibrary(ROOT).fallback()
+    for expected in ("MOVE", "Slip the Body", "Phase-Shear Strike"):
+        choice, move = selected(build_decision_context(engine, policy, for_ai=True))
+        assert (move.kind if move.kind == "MOVE" else move.display_name) == expected
+        engine.execute_intent(choice.intent)
+
+
 def test_scouting_does_not_cost_the_rest_of_the_fight():
     from combat.gate4_policy import PolicyLibrary
     from tests.test_powers_path_spirit import spirit, press

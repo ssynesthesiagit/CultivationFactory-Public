@@ -114,6 +114,11 @@ def activation_geometry(engine, actor, target, action, *, destination=None):
     current position. None preserves ordinary geometry.
     This query is not consulted by actual attack resolution.
     """
+    from .dao_image import distance
+    from .target_knowledge import is_attack
+    if is_attack(action) and (gap := distance(engine, actor, target)) is not None:
+        limit = maximum(engine, actor, action)
+        return gap < float("inf") and (limit is None or gap <= limit)
     reply = move_attack_geometry(engine, actor, target, action, destination=destination)
     if reply is not None and type(reply) is not bool:
         raise ValueError("activation_target_geometry must return bool or None")
@@ -313,6 +318,9 @@ def attack_line_of_effect(engine, actor, target, source):
                     and candidate.source_definition_id == source and candidate.destination is not None):
                 origin = candidate.destination
             return line_of_effect(engine, actor, destination=origin)
+    from .dao_image import distance
+    if (gap := distance(engine, actor, target)) is not None:
+        return gap < float("inf")
     return action is not None and through_solid(action) or line_of_effect(engine, actor, target=target)
 
 

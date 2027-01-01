@@ -405,6 +405,9 @@ def sync_walls(engine: Any) -> None:
                 add_height("SIMPLE_COVER", cells, rule)
                 if rule["cover"] == "three_quarters":
                     deep |= cells
+            if rule.get("difficult"):
+                for cell in cells:
+                    cost[cell] = max(cost.get(cell, 1), 2)
             if rule.get("move_cost"):
                 for cell in cells:
                     wall_cost[cell] = max(wall_cost.get(cell, 1), int(rule["move_cost"]))
@@ -3604,12 +3607,21 @@ def spent_in_field(engine, event):
         return
     if event.event_type == 'DAMAGE_COMMITTED' and str((event.payload or {}).get('damage_type') or '').upper() == 'FIRE':
         if int(event.payload.get('hp_damage') or 0) + int(event.payload.get('temporary_hp_absorbed') or 0) > 0:
+            # A realm consequence cannot start another Territory tick. All overlapping fields
+            # answer the original damage in order, never each other's damage.
+            from . import mythic
+            def gift(owner, source):
+                actor = engine.state.actors.get(owner)
+                return source.startswith(mythic.KEY) or actor and source in (mythic._body_of(engine, actor) or {}).get("territories", ())
+
+            consequence = gift(event.actor_id, event.source_definition_id)
             for zone in profiled_zones(engine, 'fire_damage_tick'):
-                if (zone.trigger_profile.get('profile') or {}).get('fire_damage_tick'):
-                    for aid in event.target_ids:
-                        target = engine.state.actors.get(aid)
-                        if target is not None and zone_contains(engine, target, zone):
-                            fire_trigger(engine, zone, target, 'fire_damage')
+                if consequence and gift(zone.owner_id, zone.source_definition_id):
+                    continue
+                for aid in event.target_ids:
+                    target = engine.state.actors.get(aid)
+                    if target is not None and zone_contains(engine, target, zone):
+                        fire_trigger(engine, zone, target, 'fire_damage')
         return
     if event.event_type != 'RESOURCE_SPENT' or int((event.payload or {}).get('amount') or 0) <= 0:
         return

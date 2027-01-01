@@ -61,6 +61,9 @@ def still_fighting(engine: Any, actor: Any) -> bool:
     fights: the engine has not marked it out of the fight. See the module
     docstring for why a life state alone cannot defeat a legacy side.
     """
+    from .souls import soul
+    if soul(actor) or any(c.condition_id == "condition:typed.reconstructing" for c in actor.conditions.values()):
+        return False
     if actor.summon and not can_harm(engine, actor):
         return False
     if not uses_new_dying_rules(engine):
@@ -96,11 +99,17 @@ def decided(engine: Any) -> bool:
 def decide(engine: Any) -> tuple[TerminalKind, str | None, str] | None:
     """The match result now, or None while at least two sides can still continue."""
     state = engine.state
+    if getattr(engine, "trial", None):
+        from .tribulation import defeat
+        return defeat(engine)
     if getattr(engine, "finish", None) in ("blood", "edge"):
         from .fight_rules import result
         if decision := result(engine):
             return decision
     if not any(actor.primary_combatant for actor in state.actors.values()):
+        return None
+    from .souls import soul
+    if any(a.active and soul(a) for a in state.actors.values()):
         return None
     # A companion may remain on its original side after its owner changes sides.
     teams = {actor.team_id for actor in state.actors.values()}

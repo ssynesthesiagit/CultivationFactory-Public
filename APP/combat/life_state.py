@@ -58,7 +58,7 @@ from .paid_relocation import activation
 from typing import Any, Callable
 
 from .history_feed import note
-from . import typed_executor
+from . import typed_executor, souls
 from .relations import relation, ENEMY
 from .typed_amounts import by_cl
 
@@ -104,17 +104,15 @@ def soul_of(actor: Any) -> Any | None:
 
 
 def is_dead(actor: Any) -> bool:
-    """Dead, its soul not yet gone: a creature only a soul-return talent can reach."""
-    return soul_of(actor) is not None
+    """The body is dead. Ordinary healing and attacks cannot reach it."""
+    return soul_of(actor) is not None or souls.soul(actor) is not None
 
 
 def is_deceased(actor: Any) -> bool:
-    """Recorded death, including a departed soul; inactivity alone is nonlethal defeat.
-
-    Post-hit consumers use this query. The older is_dead query deliberately means
-    a lingering soul that the soul-return system may still reach.
-    """
-    return is_dead(actor) or any(c.condition_id == DEAD for c in actor.conditions.values())
+    """Deaths that omit the turn. A fleeing soul still takes its own turn."""
+    if state := souls.view(actor):
+        return state["outcome"] == "destroyed"
+    return soul_of(actor) is not None or any(c.condition_id == DEAD for c in actor.conditions.values())
 
 
 def _record(actor: Any) -> dict[str, int]:
@@ -199,7 +197,7 @@ def wants_dying(engine: Any, target: Any) -> bool:
     traits = rows(engine, target)
     if "disperses" in traits:
         return False
-    if "exposed" in traits or DEATH_SAVES_FOR_ALL or engine.state.rules.get("zero_hp") == "dying_2024":
+    if "exposed" in traits or souls.level(engine, target) >= 21 or DEATH_SAVES_FOR_ALL or engine.state.rules.get("zero_hp") == "dying_2024":
         return target.summon is None
     if any(condition.condition_id in (SEAL, SOUL) for condition in target.conditions.values()):
         return True
@@ -339,6 +337,9 @@ def handler(function: Handler, *, priority: int = 0) -> Handler:
     return function
 
 
+handler(souls.reforge, priority=-10)
+
+
 def _hit_notes(engine: Any) -> dict[str, str]:
     """Which owned death rules have already answered, for the hit whose death is in flight.
 
@@ -376,17 +377,14 @@ def _was_prevented(engine: Any, target: Any) -> str | None:
     return _hit_notes(engine).get(target.entity_id)
 
 
-def _finalize(engine: Any, target: Any, source_id: str) -> None:
-    if not any(c.condition_id == DEAD for c in target.conditions.values()):
+def _finalize(engine: Any, target: Any, source_id: str, *, imprisoned=False) -> None:
+    for kind in (SOUL, SEAL):
+        engine._remove_condition(target, kind, source_id)
+    if not souls.release(engine, target, imprisoned=imprisoned):
         engine._apply_condition(target, DEAD, source_id, target.entity_id,
                                 expires_on="UNTIL_REMOVED", data={"label": "Dead: soul has departed"})
-    for iid, condition in list(target.conditions.items()):
-        if condition.condition_id in (SOUL, SEAL):
-            del target.conditions[iid]
-            engine._append_event("CONDITION_REMOVED", source_id, actor_id=target.entity_id, target_ids=(target.entity_id,),
-                                 payload={"condition_id": condition.condition_id, "instance_id": iid})
-    if target.active:
-        engine._defeat(target, source_id, final=True)
+        if target.active:
+            engine._defeat(target, source_id, final=True)
     engine._check_victory()
 
 
@@ -400,7 +398,7 @@ def die(engine: Any, target: Any, cause: str, source_id: str) -> None:
         if rule(engine, target, cause, source_id):
             _prevented(engine, target, cause)
             return
-    _finalize(engine, target, source_id)
+    _finalize(engine, target, source_id, imprisoned=held)
 
 
 def _cp_pool(actor: Any) -> str | None:
@@ -537,6 +535,8 @@ def _returns(engine: Any, target: Any, cause: str, source_id: str) -> bool:
 
 @handler
 def _teammate(engine: Any, target: Any, cause: str, source_id: str) -> bool:
+    if souls.level(engine, target) >= 21:
+        return False
     farthest = max((reach(engine, other) for other in returners(engine, target)), default=0)
     if farthest <= 0:
         return False
@@ -648,6 +648,8 @@ def scheduled_recovery(engine: Any, actor: Any) -> bool | None:
     """
     if not actor.active or actor.life_state not in ("DYING", "STABLE"):
         return None
+    if (held := soul_of(actor)) and (held.data.get("lamp") or held.data.get("returns")):
+        return True
     return True if _can_rise(engine, actor) or any(c.condition_id == RECOVERY for c in actor.conditions.values()) else None
 
 
@@ -804,6 +806,9 @@ def nominal_soul_expiry(engine: Any, actor: Any, checkpoint: str) -> None:
 
 def _turn_start(engine: Any, actor: Any) -> None:
     _prune(engine)
+    if souls.soul(actor):
+        actor.action_available = actor.bonus_action_available = actor.reaction_available = False
+        return
     recovery = next((c for c in actor.conditions.values() if c.condition_id == RECOVERY), None)
     if actor.active and actor.life_state == "STABLE" and recovery is not None and _now(engine) >= (recovery.data["round"], recovery.data["slot"]):
         heal_to(engine, actor, 1, recovery.source_definition_id)
@@ -863,6 +868,7 @@ def _on_damage(engine: Any, kwargs: dict[str, Any]) -> None:
                         and HIT_COMPONENT_FLAG in packet.source_flags)
         if damage_taken <= 0:
             continue
+        souls.boundary(engine, target, "damage")
         before = target.turn_flags.pop(HP_BEFORE, None)
         if is_component:
             if wants_dying(engine, target) and target.current_hp == 0 and component[2] + hp_damage - component[1] >= massive(engine, target):
@@ -910,6 +916,8 @@ def _events(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     # Legacy life talents already subscribed to nested lifecycle events before
     # the fight-wide dying rule. Recovery and damage settlement must run in
     # both modes; wants_dying still owns the zero-HP opt-in.
+    if event_type in ("TURN_ENDED", "MOVEMENT_COMMITTED") and kwargs.get("actor_id") in engine.state.actors:
+        souls.boundary(engine, engine.state.actors[kwargs["actor_id"]], event_type)
     if event_type == "TURN_STARTED":
         for target in engine.state.actors.values():
             if target.active and target.life_state == "DYING" and any(c.condition_id == EXPOSED and rounds_since(engine, c) >= ROUND_SLOTS_MINUTE for c in target.conditions.values()):
@@ -932,8 +940,14 @@ def _events(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
                     target.turn_flags[DOOMED] = 'massive damage'
             if target is not None and target.turn_flags.get(DOOMED):
                 _settle(engine, target, "system:damage")
-            elif target is not None and target.life_state == "STABLE":
-                stable_recovery(engine, target, "system:deathless")
+            elif target is not None and target.life_state in ("DYING", "STABLE", "CONSCIOUS") and not is_dead(target):
+                if target.life_state == "STABLE":
+                    stable_recovery(engine, target, "system:deathless")
+                if (target.primary_combatant and souls.level(engine, target) >= 21 and not _can_rise(engine, target)
+                        and souls.abandon(engine, target)):
+                    die(engine, target, "abandoned body", kwargs["source_definition_id"])
+                elif target.life_state in ("DYING", "STABLE"):
+                    souls.settle(engine)
             if target is not None and target.life_state in (None, "STABLE") and (exposed := rows(engine, target).get("exposed")):
                 from .action_text import HELP_ACTION, options
                 for iid, option in options(target):
@@ -950,7 +964,7 @@ def _events(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
                 target.turn_flags.pop(RECORD, None)
                 engine._remove_condition(target, UNCONSCIOUS, "system:healing")
                 engine._remove_condition(target, RECOVERY, "system:healing")
-    if event_type in ("TURN_ENDED", "HEALING_APPLIED", "CONDITION_REMOVED", "ENTITY_DEFEATED") and any(is_dead(a) for a in engine.state.actors.values()):
+    if event_type in ("TURN_ENDED", "HEALING_APPLIED", "CONDITION_REMOVED", "ENTITY_DEFEATED") and any(soul_of(a) for a in engine.state.actors.values()):
         _prune(engine)
 
 
@@ -974,6 +988,10 @@ def dead_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
     only the dead, within the window its talents allow."""
     targets = [engine.state.actors.get(t) for t in (getattr(candidate, "target_ids", None) or ())]
     targets = [t for t in targets if t is not None]
+    if souls.soul(actor):
+        return candidate.kind in ("MOVE", "END_TURN")
+    if action and action.source_definition_id in souls.ACTIONS:
+        return bool(targets) and souls.allowed(engine, actor, targets[0], souls.ACTIONS[action.source_definition_id])
     returning = "soul_return" in _effect_types(action) if action is not None else False
     if returning:
         if _spec(action).get("shout"):  # a Shout is aimed at nobody: it needs a creature within its area to call back

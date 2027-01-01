@@ -187,6 +187,9 @@ def origins(engine, actor, action):
     "holding" ("stored_art"): only a creature that holds this ability in that condition may serve as its origin."""
     from .typed_executor import condition_rules
 
+    if "image_deed" in ((action.parameters.get("typed") or {}).get("tags") or ()):
+        from .dao_image import origins as image_origins
+        return image_origins(engine, actor, action)
     if any(row.get('cut_off') or row.get('no_remote_origin') for row in condition_rules(actor)):
         return []
     out = []

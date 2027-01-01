@@ -261,6 +261,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     A static option with nothing to act on is not offered. A chooser that is down (inactive or at 0 HP) is not asked at all.
     """
     from .needle import CHOICE, ask, checkpoint_id
+    from .ai_worth import preferred_effects
     from .effect_eligibility import picks
     from .event_filters import _holds_state, _in_state
     from .typed_reactions import _once_used, _spend_once
@@ -358,7 +359,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     picked = ask(ctx.engine, ctx.intent,
         checkpoint_id(ctx.engine, "effect_choices", chooser.entity_id, ctx.source, subject.entity_id, name),  # a choice inside a choice is a question of its own
         chooser, CHOICE + "effect_choices", list(entries), required=not decline, minimum=0 if decline else count, maximum=count, default_count=count,
-        allow_decline=decline,
+        allow_decline=decline, preferred=preferred_effects(ctx, chooser, subject, entries, count),
         name=name, target_id=subject.entity_id,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
         prompt=f"{heading}{against}{moment}. {pick}")

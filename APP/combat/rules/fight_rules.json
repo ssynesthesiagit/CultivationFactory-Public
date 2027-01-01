@@ -1,4 +1,5 @@
 {
+  "tribulation": {"text": "Heavenly tribulation. The first fighter on Team 1 faces three waves. Team 2 may intrude.", "finish":"tribulation", "rounds":3},
   "no_fire": {"text": "Cold hearth. Nothing catches fire. Fire deals no damage.", "rule": {"condition_immunities": ["burning"], "damage_resistance_rules": [{"kind": "immunity", "damage_types": ["FIRE"]}]}},
   "heavy_metal": {"text": "Lead rain. Metal weapons and armour weigh twice as much.", "metal_weight": 2},
   "silence": {"text": "Still bell. Spoken arts fail and thunder deals no damage.", "rule": {"silenced": true, "damage_resistance_rules": [{"kind": "immunity", "damage_types": ["THUNDER"]}]}},

@@ -11,7 +11,7 @@
   "object_fallback_ft": 5,
   "object_ft": {
     "door": 10, "gate": 10, "portcullis": 10, "wall_section": 10,
-    "barricade": 5, "pillar": 10, "statue": 10, "ice_block": 5,
+    "rampart": 10, "roof_section": 10, "cliff_lip": 10, "bridge_pier": 10, "barricade": 5, "pillar": 10, "statue": 10, "ice_block": 5,
     "crate": 3, "barrel": 3, "chest": 2, "cart": 5,
     "banner": 10, "rope": 1, "vine": 5, "window": 10, "bell": 3, "custom": 5,
     "incense_burner": 3, "prayer_wheel": 5, "bronze_ding": 5,

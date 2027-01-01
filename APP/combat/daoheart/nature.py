@@ -34,10 +34,19 @@ MEAN = np.array([0.1131, 0.1811, 0.3112, 0.3789, 0.2799, 0.263, 0.2792, 0.1198],
 def pull_of(c, past, temper):
     """How much earlier fights draw this fighter to each move: a wrathful or single-minded one to an old enemy, a bold one to whoever once struck it
     down, and a protector to help whoever once saved it. Never away from a move: the forgiving just do not care. past: BOND of each move's target."""
-    n, p, z = (lambda k: c[..., C[k]]), (lambda k: past[..., BOND[k]]), np.clip((temper - MEAN) / .3, 0, 1); t = lambda k: z[TRAITS.index(k)]
-    grudge = np.clip(.8 * p("harm") + .7 * p("felled") + .35 * p("fharm") + .6 * p("ffelled"), 0, 1); debt = np.clip(.7 * p("helped") + .8 * p("saved"), 0, 1)
-    return (n("foe") * (n("strike") + .5 * (n("ctrl") > 0)) * np.maximum(grudge * max(t("wrath"), .6 * t("fixed")), .5 * t("bold") * p("felled"))
-            + n("ally") * ((n("heal") + n("shield")) > 0) * debt * (.25 + .75 * t("shield")))
+    n = lambda k: c[..., C[k]]
+    grudge, debt = ties(past, temper)
+    return n("foe") * (n("strike") + .5 * (n("ctrl") > 0)) * grudge + n("ally") * ((n("heal") + n("shield")) > 0) * debt
+
+
+def ties(past, temper):
+    """What this Dao makes of old wounds and debts."""
+    p, z = (lambda k: past[..., BOND[k]]), np.clip((temper - MEAN) / .3, 0, 1); t = lambda k: z[TRAITS.index(k)]
+    grudge = np.clip(.8 * p("harm") + .7 * p("felled") + .35 * p("fharm") + .6 * p("ffelled"), 0, 1)
+    debt = np.clip(.7 * p("helped") + .8 * p("saved"), 0, 1)
+    return np.maximum(grudge * max(t("wrath"), .6 * t("fixed")), .5 * t("bold") * p("felled")), debt * (.25 + .75 * t("shield"))
+
+
 def drawn(y, c, pull, most=4.0):
     """The past has its say in the choice: a full pull brings a move level with the best one and a little above, half of it only halfway. But nobody ruins
     the fight for it: the move must be worth at least 60 % of the best one, and all of it when the pull is slight."""

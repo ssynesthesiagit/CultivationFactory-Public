@@ -46,7 +46,12 @@ BODY, QI, SPIRIT = ("tianxia.path." + path for path in ("body_refining", "qi_cul
 
 @lru_cache(maxsize=1)
 def rules() -> dict[str, Any]:
-    return json.loads((ROOT / "combat/rules/mythic_realms.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "combat/rules/mythic_realms.json").read_text(encoding="utf-8"))
+    image = data["image"]
+    for i, level in enumerate(image["levels"]):
+        for stat in ("hp", "hand"):
+            level[stat] = image[stat]["first"] + i * image[stat]["step"]
+    return data
 
 
 @lru_cache(maxsize=None)
@@ -60,11 +65,15 @@ def damage_types(aspect: str) -> list[str]:
     return [word for word in re.findall("[a-z]+", re.search(r"`Damage Types:` ([^|]*)", printed(aspect)["Mark"])[1].lower()) if word not in ("or", "and")]
 
 
+def weights(sheet, mechanics):
+    learned = dict.fromkeys((sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or [])
+    return (+Counter(sheet["nature"]) if "nature" in sheet else Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id"))).most_common()
+
+
 def daos(sheet: dict[str, Any], mechanics: dict[str, Any], cl: int) -> dict[str, tuple[str, ...]]:
     """The gifts each Aspect brings, the leading one first: all of the realm for it, one realm less for an Aspect with a quarter of
     the talents, the Mark alone for one with a tenth. A creature has the practice of its body instead of talents."""
-    learned = dict.fromkeys((sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or [])
-    weight = (+Counter(sheet["nature"]) if "nature" in sheet else Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id"))).most_common()
+    weight = weights(sheet, mechanics)
     total, reached = sum(count for _, count in weight), realm(cl)
     return {aspect: GIFTS[:1 + (reached if place == 0 else reached - 1 if 4 * count >= total else 0)]
             for place, (aspect, count) in enumerate(weight) if place == 0 or 10 * count >= total} if reached else {}
@@ -86,6 +95,11 @@ def _damage(gift: str, types: list[str]) -> dict[str, Any]:
 def _area(name: str, size: int, **parts: Any) -> dict[str, Any]:
     """An area around the owner from the start of the fight on."""
     ground = {"terrain": parts.pop("terrain")} if parts.get("terrain") else {}
+    if parts.get("difficult") == "hostile":
+        parts["difficult"] = {"who": "hostile", "unless": "dao_image"}
+    for rule in [*parts.get("triggers", ()), *parts.get("inside", ())]:
+        if rule.get("who", "hostile") in ("hostile", "enemy"):
+            rule["while"] = [*_listed(rule.get("while")), "not dao_image"]
     return {"type": "zone", "applies_to": "creatures_in_area", "name": name, "duration": FOREVER, "follows_owner": True, "centered_on_self": True,
             "area": {"shape": "emanation", "size_ft": size, "centered_on_self": True, **ground}, **parts}
 
@@ -113,6 +127,7 @@ class Dao:
     """What a character's Aspects make of it from Cultivation Level 21 on."""
 
     def __init__(self, sheet: dict[str, Any], ids: list[str], mechanics: dict[str, Any], cl: int, names: dict[str, str]):
+        self.sheet = sheet
         self.ids, self.mechanics, self.cl, self.names, self.daos = ids, mechanics, cl, names, daos(sheet, mechanics, cl)
         self.paths = set((sheet.get("identity") or {}).get("path_ids") or [])
         ways = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids", [])
@@ -146,6 +161,9 @@ class Dao:
 
     def gifts(self) -> Iterator[dict[str, Any]]:
         """Every gift but the Territories, which are made of the finished Domains (territories)."""
+        if self.cl >= LEVELS[0] and "nature" not in self.sheet:
+            from .dao_image import gifts
+            yield from gifts(self)
         for aspect, held in self.daos.items():
             make = {"Mark": self._mark, "Dao Body": self._body, "Decree": self._decree, "Origin": self._origin}
             for gift in held:
@@ -207,7 +225,7 @@ class Dao:
                 punishment.append({"type": "decree_move"})
             limits = {word: value for word, value in on.items() if word not in ("of", "effects")}
             who, side = ("subject", {"on": "enemy"}) if on.get("of") == "subject" else ("actor", {"by": "enemy", "to": "actor"})
-            effects.append({"type": "on_event", **side, "limit": "once_per_use", **limits, who: [f"inside {self.territory_of(aspect)[1]}", *_listed(on.get(who))], "effects": punishment})
+            effects.append({"type": "on_event", **side, "limit": "once_per_use", **limits, who: [f"inside {self.territory_of(aspect)[1]}", *_listed(on.get(who))], "effects": punishment, "unless": "dao_image"})
             if aid := rows.get("per_patient"):
                 effects.append({**effects[-1], "each_target": True, "to": "subject", "effects": aid})
         return {"effects": effects}
@@ -295,8 +313,9 @@ class Dao:
                 also = [row for row in printed_save["on_fail"] if row["type"] not in ("damage", "extra_damage") and (row["type"], row.get("condition")) not in more]
                 blow = {"who": "hostile", "on": ["enter", "start"], "voluntary": True, "effects": [
                     self._save(ability, [*harm, *also, *fail], tuple(row for row in printed_save.get("on_success") or () if row["type"] != "half_damage"))]}
-                area = _area(name, size, **{part: value for part, value in _joined(own, rows).items() if part not in OWN_GROUND})
-                area["triggers"] = [blow, *(trigger for trigger in triggers if trigger["effects"])]
+                parts = {part: value for part, value in _joined(own, rows).items() if part not in OWN_GROUND}
+                parts["triggers"] = [blow, *(trigger for trigger in triggers if trigger["effects"])]
+                area = _area(name, size, **parts)
                 starts.append([area, *kept])
             start = _at_start(*starts[0]) if len(starts) == 1 else _at_start({"type": "choose_effects", "name": name, "count": 1, "options": [
                 {"label": option["label"], "effects": effects} for option, effects in zip(domain["options"], starts)]})
@@ -343,7 +362,9 @@ def at_least(ctx: Any, dice: Any, *, strike: bool) -> Any:
 def answers_itself(engine: Any, row: dict[str, Any], event: dict[str, Any]) -> bool:
     """Whether a realm gift is asked to answer what a realm gift did: none ever does (the book's "No Recursive Triggers")."""
     source = str(event.get("source_id") or "")
-    return str(row["feature_id"]).startswith(KEY) and bool(source) and (source.startswith(KEY) or any(
+    action = engine.action_catalog.get(source)
+    return str(row["feature_id"]).startswith(KEY) and bool(source) and (source.startswith(KEY)
+        or action and "image_deed" in ((action.parameters.get("typed") or {}).get("tags") or ()) or any(
         source in (_body_of(engine, actor) or {}).get("territories", ()) for actor in engine.state.actors.values()))
 
 

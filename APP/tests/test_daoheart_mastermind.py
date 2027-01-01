@@ -64,9 +64,15 @@ def test_with_a_blow_on_offer_it_strikes_first_and_minds_nothing():
 
 
 def test_what_it_has_not_seen_it_guesses_and_what_it_saw_it_knows():
+    from combat.daoheart.immortal import withdrew
+
     ctx = apart(80); foe = ctx.actors[1].entity_id
     assert Craft(ctx, tempo=1.0).threat(Craft(ctx).foes[0]) == 95 and Craft(ctx, tempo=1.0, seen={foe: 12}).threat(Craft(ctx).foes[0]) == 95
     assert Craft(ctx, tempo=1.0, seen={foe: 1}).threat(Craft(ctx).foes[0]) == 40
+    turn = {"actor_id": foe, "event_type": "TURN_STARTED"}
+    hit = {"actor_id": foe, "event_type": "DAMAGE_COMMITTED", "payload": {"hp_damage": 7}}
+    step = {"actor_id": foe, "event_type": "MOVEMENT_COMMITTED", "payload": {"forced": False}}
+    assert withdrew(foe, [hit, turn, step]) and not withdrew(foe, [turn, hit, step])
 
 
 def test_what_it_prepared_twice_for_nothing_it_does_not_prepare_again():

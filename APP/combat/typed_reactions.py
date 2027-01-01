@@ -476,6 +476,9 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
 
 def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     from .borrowed_abilities import loan_rows
+    from .souls import soul
+    if actor_id in engine.state.actors and soul(engine.state.actors[actor_id]):
+        return []
     rows = [*(getattr(engine, "typed_reaction_rows", {}) or {}).get(actor_id, []), *(getattr(engine, "typed_passive_rows", {}) or {}).get(actor_id, [])]
     if actor_id in engine.state.actors:
         rows.extend(loan_rows(engine, engine.state.actors[actor_id]))
@@ -725,6 +728,9 @@ def opportunity_permitted_against(engine: Any, reactor: Any, mover: Any, *, uses
     or spend. Explicit consumers combine this with
     can_use_reaction and their own reach/target rules, before offering and paying.
     """
+    from .dao_image import standing
+    if standing(reactor):
+        return False
     if any(c.condition_id == "condition:typed.charmed" and c.source_actor_id == mover.entity_id for c in reactor.conditions.values()):
         return False  # Charmed: it will not attack the charmer
     if any(c.condition_id == "condition:typed.no_opportunity_attacks" and (c.data or {}).get("against") in (None, mover.entity_id)
@@ -1649,6 +1655,9 @@ def defend(engine: Any, target: Any, amount: int, damage_type: str, source_defin
     carries to the components that still take damage. A single-component packet
     passes no ledger, so every amount applies in full.
     """
+    if getattr(engine, "trial", None):
+        if target.entity_id in engine.trial["eyes"] and source_actor_id != engine.trial["hero"]:
+            return (0, {"once": (), "resistance_next": ()}) if defer_flat else 0
     positive_incoming_instance = amount > 0
     if amount > 1 and whole_hit is None and not defer_flat and _split_type(
             engine, source_actor_id, target, damage_type.upper(), source_definition_id):
@@ -2535,6 +2544,10 @@ def _row_guard(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any]
 def _ally_candidates(engine: Any, subject: Any) -> list[Any]:
     """Every other active Factory fighter: _ally_row_ok decides per row whether it answers (an ally of ``subject``, or
     anyone for a reading that names "a creature other than you")."""
+    if getattr(engine, "trial", None):
+        from .damage_context import frame
+        if frame(engine)["hazard"] == "tribulation":
+            return []
     return [other for other in engine.state.actors.values()
             if other.active and other.entity_id != subject.entity_id and other.entity_id in getattr(engine, "typed_actor_ids", set())]
 
@@ -2571,9 +2584,9 @@ def attack_reaches(engine: Any, reactor: Any, other: Any | None, effect: dict[st
         from .attack_reach import maximum
         limit = maximum(engine, reactor, action, base=action.reach_ft or 5, reaction=True,
                         opportunity=getattr(engine, "_typed_oa_attacker", None) == reactor.entity_id)
-    from .action_geometry import distance
+    from .dao_image import attack_distance, standing
 
-    return distance(engine, reactor, other) <= limit
+    return not standing(reactor) and attack_distance(engine, reactor, other) <= limit
 
 
 def _strike_origin(engine: Any, reactor: Any, other: Any | None, row: dict[str, Any], action: Any) -> Any:
