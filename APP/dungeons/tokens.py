@@ -49,6 +49,8 @@ def prompt(state, place, foe, variant):
         element = made.get("cultivation", {}).get("dao", {}).get("verb", "").partition(".")[0]
         mark = portraits.LOOKS["templates"].get(foe["build"].get("template"), COATS[variant % len(COATS)])
         pose = POSES[variant % len(POSES)]
+        if "gu" in foe["build"]:
+            mark += ", glowing insects crawling in and out of its coat"
         if "Fly " in body["speed"]:
             pose += ", flying with both wings spread wide"
         aura = element.replace("_", " ") + " aura" if element else "wild"
@@ -59,7 +61,7 @@ def prompt(state, place, foe, variant):
         choices = draft(state.creation.rules(), foe)["choices"]
         path = portraits.LOOKS["paths"][mortal.slug(foe["path"])].split(",")[0]
         clothes = portraits.LOOKS["backgrounds"][choices["background"][0].split(".")[-1]].split(",")[0]
-        aspect = foe["aspect"].removeprefix("Way of ").lower()
+        aspect = (foe["aspect"] or "beetle").removeprefix("Way of ").lower()
         role = "regal master with an ornate crown" if foe["role"] == "lord" else "martial disciple"
         subject = (f"anime illustration, bust portrait of an adult {role}, {FACES[variant % len(FACES)]}, "
                    f"{path}, wearing {clothes}. Luminous {aspect} markings on the cheeks and embroidered "

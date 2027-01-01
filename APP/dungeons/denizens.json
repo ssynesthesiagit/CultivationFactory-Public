@@ -784,5 +784,148 @@
     ],
     "carries": ["half of a peace treaty", "an arrow in two colours", "a flag cut out of another flag"],
     "talk": "“Whose side are you on? Think about it. Both sides are listening.”"
+  },
+  "gu_court": {
+    "name": "The Landlord’s Table",
+    "names": ["Old Rent", "Second Helping", "Lady Crumbs", "Grandfather Spoon", "Sunday Guest", "The Nephew", "Slow Chew", "Madam Ladle", "Big Napkin", "The Late Uncle", "Lord Toothpick", "Gravy Boat"],
+    "ranks": ["Guest", "Heir", "Taster"],
+    "paths": [],
+    "ways": [],
+    "formations": ["giant", "pack", "pair", "chief", "watch"],
+    "animals": ["mountain", "local"],
+    "templates": ["dire", "elder", "ancient", "desolate", "primordial", "sacred", "imperial", "ancient-desolate"],
+    "signs": [
+      "A flat rock is laid like a table, with one very large place at it.",
+      "Dead things lie along the wall in order of size, and the last place in the row is still free.",
+      "The wall is rubbed smooth at the height of a big shoulder.",
+      "A heap of bones has been licked clean and stacked with care."
+    ],
+    "doors": [
+      "Something in there is eating slowly and does not like to be hurried.",
+      "A tail sweeps the floor from one side to the other and back.",
+      "You hear a low hum, as if a hive had swallowed a drum.",
+      "Claws tap on stone, stop, and tap a little closer to the door."
+    ],
+    "carries": ["a collar that has been chewed from inside", "a tooth with a tiny hole drilled in it", "a tuft of fur that moves by itself"]
+  },
+  "corkers": {
+    "name": "The Dusk Jars",
+    "names": ["Tin Moon", "Wax Thumb", "Plum Cork", "Nine Lids", "Lantern Gap", "Small Thunder"],
+    "ranks": ["Corker", "Lamp Hand", "Jar Runner"],
+    "paths": ["Gu"],
+    "ways": ["swarm_keeper", "jar_physician", "host"],
+    "formations": ["watch", "pair", "chief", "duel", "tamer"],
+    "animals": ["mountain", "local"],
+    "templates": ["dire", "elder", "ancient", "desolate", "sacred", "primordial"],
+    "signs": [
+      "A row of clay jars stands on a cloth with a lamp at each end.",
+      "Somebody is counting corks out loud and comes out one short.",
+      "Warm wax has dripped along the floor in a tidy line.",
+      "A dead lizard has a cork in its mouth and another in each ear."
+    ],
+    "doors": [
+      "Corks squeak, one after another.",
+      "You smell hot wax and lamp oil.",
+      "Somebody says hold it shut, and somebody else says I am.",
+      "Small things tick against the inside of a jar."
+    ],
+    "carries": ["a cork with teeth marks on both ends", "a stick of red sealing wax", "a jar with a polite label"],
+    "talk": "“Whatever you killed on the way in, tell me you corked it.”"
+  },
+  "rent_party": {
+    "name": "The Rent Party",
+    "names": ["Aunt Ladle", "Goodwill", "Third Cousin", "Long Candle", "Old Sunday", "Polite Zhou"],
+    "ranks": ["Cook", "Bearer", "Fiddler"],
+    "paths": ["Gu"],
+    "ways": ["swarm_keeper", "jar_physician", "host"],
+    "formations": ["tamer", "chief", "watch", "pair", "pack"],
+    "animals": ["mountain", "local"],
+    "templates": ["dire", "elder", "ancient", "desolate", "sacred", "primordial"],
+    "signs": [
+      "A roast ox stands on a painted cart with a ribbon round each leg.",
+      "Six people practise a bow to something very tall.",
+      "A bowl of lime and a clean cloth have been set out for later.",
+      "Somebody has swept the path with great care, right up to the claw marks."
+    ],
+    "doors": [
+      "A fiddle plays a dinner tune, and the hand on it shakes.",
+      "Plates are being set down very, very gently.",
+      "Several people whisper a welcome speech and start again.",
+      "You smell roast ox and fresh paint."
+    ],
+    "carries": ["a ribbon that smells of roast ox", "a speech of welcome on a damp card", "a receipt for one quiet winter"],
+    "talk": "“He has eaten, and he is in a good mood. Please do not be the reason that he isn’t.”"
+  },
+  "open_lids": {
+    "name": "The Open Lids",
+    "names": ["Loose Cork", "Sugar Hook", "Glad Hand", "Two Graves", "Penny Wasp", "Fat Shadow"],
+    "ranks": ["Spiller", "Baiter", "Jar Thief"],
+    "paths": ["Gu"],
+    "ways": ["swarm_keeper", "jar_physician", "host"],
+    "formations": ["tamer", "pack", "chief", "pair", "duel"],
+    "animals": ["mountain", "local"],
+    "templates": ["dire", "elder", "ancient", "desolate", "sacred", "primordial"],
+    "signs": [
+      "Jars lie in a ring, and every one of them is open.",
+      "A trail of millet husks leads up to something that has been eating all night.",
+      "A price has been chalked on a living beast.",
+      "Somebody has left a hook on a long cane beside a hole with warm breath in it."
+    ],
+    "doors": [
+      "Something chews, and somebody laughs and says good boy.",
+      "Lids rattle down one after another.",
+      "Two voices argue about how fat is fat enough.",
+      "You smell syrup and wet fur."
+    ],
+    "carries": ["a hook on a long cane", "a tin of beetle syrup", "a list of beasts with a price by each"],
+    "talk": "“Everybody pays for a dead king. We just see to it that he is worth the money.”"
+  },
+  "hired_patches": {
+    "name": "The Hired Patches",
+    "names": ["Blue Sleeve", "Half Pay", "Dry Socks", "Mister Tuesday", "Kettle Black", "Long Lunch"],
+    "ranks": ["Patch", "Captain’s Patch", "Contract Hand"],
+    "paths": ["Gu"],
+    "ways": ["swarm_keeper", "jar_physician", "host"],
+    "formations": ["duel", "pair", "watch", "chief"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "Coats with a different patch for each old master hang in a row.",
+      "A contract is nailed to the wall, with the small print underlined in red.",
+      "Boots stand by the door, and a sand glass stands beside them.",
+      "Somebody has paid for a broken lamp and left the receipt on it."
+    ],
+    "doors": [
+      "Somebody asks what time it is, and then asks again.",
+      "Dice roll, and nobody cheers.",
+      "A needle goes through thick cloth with a small pop.",
+      "Somebody reads a contract aloud and stops at the word death."
+    ],
+    "carries": ["a patch cut off an old coat", "a contract with one day left on it", "a purse with exactly one day’s pay"],
+    "talk": "“It’s paid by the day, and the day is nearly over. Make me an offer or make it quick.”"
+  },
+  "lean_larder": {
+    "name": "The Lean Larder",
+    "names": ["Last Bean", "Thin Uncle", "Bark Soup", "Hollow Cheek", "Sister Spoonful", "Empty Plate"],
+    "ranks": ["Cook", "Pot Scraper", "Youngest"],
+    "paths": ["Gu"],
+    "ways": ["swarm_keeper", "jar_physician", "host"],
+    "formations": ["pack", "chief", "watch", "pair", "tamer"],
+    "animals": ["local"],
+    "templates": ["dire", "elder", "ancient", "desolate", "sacred", "primordial"],
+    "signs": [
+      "A pot has been scraped so often that the lamp shines through it.",
+      "A row of jars is wrapped in everybody’s blankets, and the people beside them have none.",
+      "Belts hang on a nail with new holes punched in all of them.",
+      "Somebody has boiled a boot and set out spoons for nine."
+    ],
+    "doors": [
+      "A stomach growls, and then a jar growls back.",
+      "A spoon goes round an empty pot.",
+      "Somebody tells the children about a dumpling, slowly and in detail.",
+      "You smell boiled leather."
+    ],
+    "carries": ["a belt with eleven holes", "a spoon licked thin", "a jar wrapped in a child’s blanket"],
+    "talk": "“You have food on you. I can hear it. So can they.”"
   }
 }

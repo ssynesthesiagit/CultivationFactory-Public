@@ -149,7 +149,7 @@ def _built_card(creature: dict[str, Any]) -> dict[str, Any]:
         card["line"] += " · " + creature["body"]["sign"]
     if nest := creature.get("infestation"):
         card["cultivation_level"] = nest["level"]
-        card["line"] += " · " + nest["stage"].title()
+        card["line"] = card["line"].replace(" · ", f" · {nest['stage'].title()}, Gu of CL {nest['level']} · ", 1)
     return card
 
 

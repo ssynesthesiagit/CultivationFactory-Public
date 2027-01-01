@@ -385,3 +385,13 @@ def test_unbroken_pursuit_moves_reactor_closer_without_opportunity_attack(tmp_pa
     assert left.position.x > 2
     assert not any(event.event_type == "OPPORTUNITY_ATTACK" for event in engine.events)
     assert replays(loaded)
+
+
+
+def test_a_passed_save_names_who_passed_it_first():
+    from combat.decision_text import trigger_text
+
+    context = {"checkpoint": "TYPED:OWN_SAVE_SUCCEEDED@1", "reactor_id": LEFT, "choice_trigger": {
+        "trigger_kind": "own_save_succeeded", "actor_id": LEFT, "target_id": RIGHT, "source_id": "row", "action_name": None}}
+    said = trigger_text(context, {"reactor": "Left"}, {LEFT: "Left", RIGHT: "Right"}, {"row": "Loaded Row"})
+    assert said == "Left passed a saving throw from Right's Loaded Row."

@@ -41,7 +41,7 @@ import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLa
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
-import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=templates1";
+import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=gu1";
 import {openNewMap} from "./new-map.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
 import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=loslines3f8';
@@ -4112,11 +4112,11 @@ async function buildFightBuilder() {
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
   };
-  const makeCreature = async (kind, {template, core, divine, cl, labyrinth}) => {
+  const makeCreature = async (kind, {template, core, divine, cl, labyrinth, gu, mountain}) => {
     const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
-    const words = template ? `${bestiary.bodies[template]} ${kind.display_name}` : kind.display_name;
+    const words = [gu && gu[0].toUpperCase() + gu.slice(1), template && bestiary.bodies[template], kind.display_name].filter(Boolean).join(" ");
     try {
-      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl, labyrinth,
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl, labyrinth, gu, mountain,
         name: divine ? creatureName(`${words} of ${bestiary.divinities[divine]}`, lineup) : core === "base" && !cl ? creatureName(words, lineup) : null}});
       if (!characters.some(known => known.project_id === row.project_id)) {
         characters.push(row);
@@ -4188,7 +4188,7 @@ async function buildFightBuilder() {
     const choose = (entry, added) => {
       let target = entry;
       fighterPicker.open({
-        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, divinities: bestiary.divinities, parts: bestiary.parts, credit: bestiary.credit, makeCreature,
+        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, divinities: bestiary.divinities, parts: bestiary.parts, nests: bestiary.nests, mountains: bestiary.mountains, credit: bestiary.credit, makeCreature,
         formsOf: kind => api(`/api/combat/creatures/forms?animal=${kind.animal}&adult=${kind.adult}`), teamName: title, mode: splitSetupControl(entry.control.value).mode,
         taken: new Set(sides.flatMap(other => other.slots)
           .filter(other => other !== entry && other.who.value).map(other => other.who.value)),

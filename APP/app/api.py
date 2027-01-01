@@ -556,8 +556,10 @@ def create_app(
     def combat_creatures() -> dict[str, Any]:
         from combat.creatures import beast, bodies, divinities, kinds
         from combat.divinity import PARTS
+        from creation.gu import INDEX
 
-        return {"parts": list(PARTS), "kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
+        return {"parts": list(PARTS), "nests": {stage: row["count"] for stage, row in INDEX["stages"].items()},
+                "mountains": [name.title() for name in INDEX["mountains"]], "kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
 
     @app.get("/api/combat/creatures/forms")
     def combat_creature_forms(animal: str, adult: bool = False) -> list[dict[str, Any]]:

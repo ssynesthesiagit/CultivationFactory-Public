@@ -93,17 +93,18 @@ def _grouped(style):
 
 
 def invent(row, wish, *, land=None, facts=None, seed):
-    from . import STYLES
+    from . import STYLES, WRITTEN
 
     if row is None:
         row = models.chosen(Settings.from_env().data_dir / "story")
     keys = dict(land=[land] if land else "empire yamato jambudvipa steppe desert ocean ladder".split(),
                 habitat="height open sand sea snow stone water wood".split(), shape=["hall", "gallery", "warren"],
-                place=DATA["places"], layout=layout.FAMILIES, hazard=DATA["hazards"], denizen=foes.DENIZENS,
+                place=DATA["places"], layout=layout.FAMILIES, hazard=DATA["hazards"],
+                denizen=[k for k, folk in foes.DENIZENS.items() if folk["paths"] != ["Gu"] and "mountain" not in folk["animals"]],
                 way=[name.removeprefix("Way of ") for name in dao.aspects()], template=beast.TEMPLATES,
                 plot=plots.PLOTS, skill=mortal.SKILLS)
     rng = Random(seed)
-    examples = rng.sample(sorted(p.stem for p in (HERE / "styles").glob("*.json")), 2)
+    examples = rng.sample([k for k in WRITTEN if "mountain" not in STYLES[k]], 2)
     samples = [_grouped(json.loads((HERE / "styles" / f"{k}.json").read_text())) for k in examples]
     others = ", ".join(t["name"] for k, t in STYLES.items() if k not in examples)
     if not wish and not facts:

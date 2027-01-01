@@ -199,6 +199,8 @@ def first(walk):
                 options = fresh
             if grade == top and grade != lower:
                 options = [row for row in options if row["id"] in strikers(top)]
+            elif len(home := [row for row in options if row["group"] in clan]) >= take:
+                options = home  # what the clan breeds
         label = f"{grade} Gu · Place {index + 1}" if take == 1 else f"{grade} Gu · Places {index + 1}–{index + take}"
         walk.owned.update(walk.slot("dao", name, label, options, needs=take))
         index += take
