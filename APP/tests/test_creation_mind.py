@@ -97,6 +97,14 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         mind.imagine(rules, draft, heard.append, deepseek)
 
 
+def test_the_ideas_to_begin_from_are_new_people_whatever_the_model_writes_around_them(catalog_environment, monkeypatch):
+    rules, asked = create_app(catalog_environment["settings"]).state.creation.rules(), []
+    monkeypatch.setattr(models, "ask", lambda row, system, talk, **how: asked.append(talk[0]) or "Here they are:\n\n1 | A ferryman whose oar comes when he calls.\n**2.** A laundress with a knife in every sleeve\n3) A beggar, rich in bees\n4 | The hangman's shy son")
+    assert mind.ideas(rules, 15, "rival/boss", {}) == ["A ferryman whose oar comes when he calls", "A laundress with a knife in every sleeve", "A beggar, rich in bees", "The hangman's shy son"]
+    mind.ideas(rules, 15, "rival/boss", {})
+    assert asked[0].startswith("Level 15, Nascent Soul Realm, rival or boss.\n1. ") and asked[0] != asked[1]
+
+
 def test_whatever_is_put_into_a_technique_or_taken_out_shows_in_its_words(catalog_environment):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     smith = core.smith(rules, core.fill(rules, {"id": "x", "level": 15, "power": "heroic", "choices": {"path": ["tianxia.path.qi_cultivation"]}}, seed=1))

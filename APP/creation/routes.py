@@ -38,6 +38,11 @@ class Creation:
         """The AI that designs characters."""
         return models.helper(self.state.settings.data_dir / "story")
 
+    def quick(self) -> dict[str, Any]:
+        """The AI for a few words that somebody waits for: one on a plan answers within a second or two."""
+        folder = self.state.settings.data_dir / "story"
+        return next((row for row in models.listed(folder) if "key" in row and models.ready(row)), None) or models.helper(folder)
+
     def make(self, draft: dict[str, Any]) -> str:
         """A finished character from a draft; what is still open is rolled first."""
         rules = self.rules()
@@ -53,6 +58,10 @@ def routes(creation: Creation) -> APIRouter:
     @router.get("/start")
     def start() -> JSONResponse:
         return JSONResponse({**core.start(creation.rules()), "drafts": drafts.list()})
+
+    @router.get("/ideas")
+    def ideas(level: int, power: str) -> list[str]:
+        return mind.ideas(creation.rules(), level, power, creation.quick())
 
     @router.post("/look")
     def look(draft: dict[str, Any] = Body(...), attempt: bool = Body(False, alias="try")) -> JSONResponse:

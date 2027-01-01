@@ -23,7 +23,6 @@ const HINTS = {key: "Sets your attack bonus and how hard your arts are to resist
 // What a character makes itself: its place in the draft, the words around it, and who knows the rules of it.
 const MADE = {forged: {title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts you know. Begin with a good one and change it as you like.", ask: (...what) => net.forge(draft, ...what)},
   immortal: {title: "Immortal Arts", one: "Immortal Art", hint: "An ability you have, raised by a Dao. One at level 15 and another with each level after it.", ask: (...what) => net.immortal(draft, ...what)}};
-const EXAMPLES = ["A blind swordswoman who hears lies", "A drunk monk who throws people around", "A quiet healer with a ghost at her side", "A thunder archer from the northern snow"];
 const FIELDS = [["name", "Name", 1], ["title", "Title", 1], ["concept", "In one sentence", 2], ["fights", "How they fight", 3], ["looks", "Looks", 3], ["manner", "Manner", 3], ["past", "Past", 4]];
 
 let options = null; // GET /start
@@ -199,22 +198,30 @@ async function showStart() {
   const level = {level: 1, power: "heroic"};
   const begin = how => {
     draft = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ...level, idea: idea.value.trim(), name: "", title: "", story: {}, choices: {}, kept: [], said: {}};
-    if (how === "ai" && !draft.idea) { idea.focus(); return put(hint, "Write a few words first, or tap one of the ideas below."); }
     history.pushState(null, "", address(draft.id, how === "self" ? "path" : "idea"));
     openDraft(how);
   };
   const way = (how, name, about) => h("div", null, h("button", {type: how === "ai" ? "submit" : "button", class: `btn${how === "ai" ? " btn-accent" : ""}`, onclick: how === "ai" ? null : () => begin(how)}, name), h("p", {class: "hint"}, about));
-  const idea = area({id: "idea", rows: 3, placeholder: "A blind swordswoman who hears lies", oninput: () => put(hint, "")}), hint = h("p", {class: "note", role: "status"});
+  const idea = area({id: "idea", rows: 3, placeholder: "In a few words, or leave it empty"});
+  const more = h("button", {type: "button", class: "more", onclick: () => think()}), ideas = h("div", {class: "examples", role: "group", "aria-label": "Ideas"}, more);
+  const think = async () => {
+    more.disabled = true;
+    put(more, "Thinking of people…");
+    try { ideas.replaceChildren(...(await net.ideas(level)).map(text => h("button", {type: "button", onclick: () => { idea.value = text; idea.focus(); }}, text)), more); put(more, "Other ideas"); }
+    catch { put(more, "No ideas came. Try again"); }
+    more.disabled = false;
+  };
   idea.addEventListener("keydown", event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) begin("ai"); });
   page.replaceChildren(h("div", {class: "start"},
-    h("form", {class: "ask-idea", onsubmit: event => { event.preventDefault(); begin("ai"); }}, h("h1", null, h("label", {for: "idea"}, "Who walks in?")), idea, h("div", {class: "examples", role: "group", "aria-label": "Ideas"}, EXAMPLES.map(text => h("button", {type: "button", onclick: () => { idea.value = text; put(hint, ""); idea.focus(); }}, text))),
-      levelAndPower(1, level.power, part => Object.assign(level, part)), hint,
+    h("form", {class: "ask-idea", onsubmit: event => { event.preventDefault(); begin("ai"); }}, h("h1", null, h("label", {for: "idea"}, "Who walks in?")), idea, ideas,
+      levelAndPower(1, level.power, part => Object.assign(level, part)),
       h("div", {class: "begin"}, way("ai", "Let the AI make it", "Reads your idea and explains its choices."), way("dice", "Roll the dice", "A whole character in one throw. Change what you like."), way("self", "Build it yourself", "Every choice with what it means in play."))),
     options.drafts.length ? h("section", {class: "drafts"}, h("h2", null, "Go on with"), options.drafts.map((row, i) => {
       const card = h("article", {class: `draft${i ? "" : " is-latest"}`}, inlay(row.done / row.of), h("a", {href: address(row.id, "idea")}, h("b", null, row.name || row.idea || "Not named yet"), h("span", null, `Level ${row.level}, ${row.done === row.of ? "ready to create" : `${row.of - row.done} chapters open`}`)),
         h("button", {type: "button", class: "icon-btn", "aria-label": `Delete ${row.name || row.idea || "this draft"}`, onclick: async () => { await net.drop(row.id); card.remove(); }}, icon("trash")));
       return card;
     })) : h("div", {class: "scene", "aria-hidden": "true"})));
+  think();
 }
 
 // ---------------------------------------------------------------- the chapters
