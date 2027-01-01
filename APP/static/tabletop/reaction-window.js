@@ -56,6 +56,7 @@ export function askWindow(dialog, prompt, {faces, plan, changed, cancel, done}) 
         h("span", {class: takes && !only ? "box is-round" : "box"}, strokes("", "m5 12.5 4.5 4.5L19 7.5")), h("span", {class: "name"}, row.name),
         h("span", {class: takes ? "price takes" : "price"}, takes ? [h("strong", null, sign(true), "Your Reaction"), price && h("small", null, `and ${price}`)]
           : [h("strong", null, price || "Free"), h("small", {class: "stays"}, "Reaction stays")]),
+        rule?.when && h("span", {class: "when"}, h("b", null, "Trigger: "), rule.when),
         h("span", {class: "does"}, row.does, row.if_needed && h("small", null, " Used only if it is still needed then."))),
       on && row.options.length > 1 && h("div", {class: "choose", role: "group", "aria-label": `${row.name}: choose`}, row.options.map(option =>
         h("button", {type: "button", "data-key": option.id, "aria-pressed": String(picks.get(row.id) === option.id), onclick: () => { picks.set(row.id, option.id); draw(); }},

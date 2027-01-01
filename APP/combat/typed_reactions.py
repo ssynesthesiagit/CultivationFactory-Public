@@ -5138,10 +5138,14 @@ def _technique_types(typed: dict[str, Any]) -> list[str]:
 def _technique_moment(engine: Any, actor: Any, typed: dict[str, Any], intent: Any, reactor: Any, kinds: tuple[str, ...]) -> Any:
     """Everything one fighter can answer an ability about to run with: as one it is aimed at ("technique_targets"), or as one
     that sees or hears it ("technique_used")."""
+    from .reaction_words import uses
+
     pending = getattr(engine, "_typed_pending_technique", None) or {}
+    aimed = pending["context"].targets if pending else [reactor]
     return Moment(engine, "TECHNIQUE_DECLARED", _technique_answers, {
         "actor_id": actor.entity_id, "target_id": reactor.entity_id, "source_id": pending.get("technique"), "action_name": pending.get("action_name")},
-        actor=actor, typed=typed, intent=intent, reactor=reactor, kinds=kinds, spoken=_spoken(typed))
+        actor=actor, typed=typed, intent=intent, reactor=reactor, kinds=kinds, spoken=_spoken(typed),
+        title=uses(engine, reactor, actor, pending.get("action_name"), aimed))
 
 
 def _technique_answers(m: Any) -> Any:
@@ -6435,6 +6439,8 @@ def on_technique_start(engine: Any, actor: Any, targets: list[Any], typed: dict[
     elif words := typed.get("announcement"):
         speech.announce(engine, actor, pending.source, words)
     typed.setdefault("numbers", {})
+    if not typed["numbers"].get("_cost") and {(row["type"], row.get("applies_to")) for row in typed.get("effects") or ()} == {("movement", "self")}:
+        return  # a free Dash or Disengage (Stomping Step) is a step, nothing that was cast
     factory = getattr(engine, "typed_actor_ids", set())
     # A caster is not "targeted by" the effect it chose itself: a self-cast heal or buff must not ask its own user to
     # answer a reaction about being targeted.

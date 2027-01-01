@@ -233,6 +233,19 @@ def test_what_answers_a_counter_is_one_question():
     assert [_names(asked) for asked in engine.asked] == [["Counter"], ["Dazing Unweave", "Vicious Unweave"]]
 
 
+def test_the_question_names_who_uses_what_on_whom_and_a_free_step_is_none():
+    from tests.test_reaction_effects_r6 import _typed_action, _use
+
+    engine = _table([_row("technique_used", [{"type": "damage", "flat": 1, "applies_to": "target"}], name="Needle", range_ft=60)], "Needle")
+    foe, ally = (engine.state.actors[key].display_name for key in (FOE, ALLY))
+    for effects, kind, whom in (([{"type": "damage", "flat": 9, "applies_to": "target"}], "HOSTILE_ENTITY", ALLY),
+                                ([{"type": "movement", "applies_to": "self", "distance_ft": 0, "no_opportunity_attacks": True}], "SELF", FOE)):
+        action = _typed_action(engine, FOE, effects, kind)
+        engine.state.actors[FOE].action_available = True
+        _use(engine, FOE, action, whom)
+    assert [asked["title"] for asked in engine.asked] == [f"{foe} uses {action.display_name} on {ally}"]
+
+
 def test_damage_that_is_put_off_says_when_it_lands():
     engine = _table([_row("damaged", [{"type": "defer_damage", "applies_to": "self"}], name="Later")])
     _blow(engine, 10)

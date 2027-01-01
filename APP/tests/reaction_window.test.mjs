@@ -35,6 +35,11 @@ test('one answer that takes the Reaction gives way to another, free ones are add
   assert.deepEqual(h.said, [{selection: 'USE', option_ids: ['counter', 'focus', 'charm']}]);
 });
 
+test('an answer names the trigger it has in the fighter\'s own rules', () => {
+  const h = ask([shield, focus], {plan: {all: true, each: {}, choices: [{...row('ability.shield', 'ask'), when: 'An enemy within 30 feet attacks'}]}});
+  assert.match(text(h.dialog), /Trigger: An enemy within 30 feet attacks/);
+});
+
 test('a pass spends nothing and can hold until the turn', () => {
   const h = ask([shield, focus]);
   h.button('Spend nothing').click();
@@ -116,8 +121,10 @@ test('the list sets one reaction, one half or all, and follows what another wind
   list.draw(['a']);
   assert.deepEqual(settings(), ['ask', 'ask', 'auto']);
   assert.match(text(list.node), /Quiet until your turn/);
+  list.node.querySelector('h3 button').click();
+  assert.equal(list.node.querySelectorAll('li').length, 1, 'a folded half keeps only its heading');
   assert.equal(list.find('b'), 1);
-  assert.equal(list.node.querySelectorAll('li').length, 1);
+  assert.equal(list.node.querySelectorAll('li').length, 1, 'a search looks into a folded half too');
 });
 
 test('the sheet away from the table shows its reactions in its own section', async () => {

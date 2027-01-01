@@ -312,7 +312,7 @@ APP/tests/test_speedseam1_one_session.py	one warm session serves each table acti
 APP/static/tabletop/strikes.test.mjs	Attack and reaction pictures follow the resolved hit and damage type	APP/static/tabletop/strikes.js
 APP/tests/test_desert_dead.py	Desert undead attacks, mounts and guard lifetimes	APP/creatures/desert_dead.json
 APP/tests/test_fight_rules.py	Place laws, team sizes and alternative victories survive reload	APP/combat/rules/fight_rules.json
-APP/tests/test_great_beasts.py	Hunters can act on the warning before the circle strikes	APP/creatures/great.json
+APP/tests/test_great_beasts.py	Hunters can act on the warning before the circle strikes; a beast that leaps lands beside its prey before it strikes	APP/creatures/great.json; APP/combat/motion.py:attack_action
 APP/tests/test_spirit_dew_reduction.py	paid Ash Ward reduction generates Spirit-Source Dew correctly	APP/combat/factory_compiler.py:compile_character
 APP/tests/test_starting_kit_citation_identity.py	citation-only data edits preserve starting kit identity	APP/character_creation/constructed_arts/records.py:construct_starting_kit
 APP/tests/test_starting_kits.py	printed background and path kits resolve correctly	APP/factory_authoring/starting_kits.py:resolve_starting_kit

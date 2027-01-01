@@ -63,6 +63,13 @@ def name(engine: Any, reader: Any, actor: Any) -> str:
     return actor.display_name if actor.team_id == reader.team_id or located(engine, reader, actor) else "a creature"
 
 
+def uses(engine: Any, reader: Any, actor: Any, action: str | None, targets: list[Any]) -> str:
+    """"Ash Hound uses Ember Breath on you": who, what and on whom, if it is aimed at anybody else."""
+    by = name(engine, reader, actor)
+    whom = [name(engine, reader, one) for one in targets if one is not None and one is not actor]
+    return f"{by[:1].upper() + by[1:]} uses {action or 'an ability'}" + (f" on {', '.join(whom)}" if whom else "")
+
+
 def average(count: int, sides: int, bonus: int = 0) -> str:
     """What the dice show on average; a single die falls between two numbers."""
     low = count * (sides + 1) // 2 + bonus

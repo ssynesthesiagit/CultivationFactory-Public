@@ -613,9 +613,11 @@ def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
 
 
 def attack_action(engine, actor, action, weapon=None):
-    """Use the delivering weapon's real current reach, not an activation radius."""
+    """Use the real current reach of the weapon, or of a beast's own strike, not an activation radius."""
     if weapon is None:
-        return action
+        own = next((effect["reach_ft"] for effect in (action.parameters.get("typed") or {}).get("effects") or []
+                    if isinstance(effect, dict) and effect.get("type") == "attack" and "reach_ft" in effect), None)
+        return action if own is None else action.model_copy(update={"range_ft": own, "reach_ft": own})
     from .attack_reach import current_reach
     return action.model_copy(update={"range_ft": current_reach(engine, actor, weapon),
                                      "reach_ft": weapon.reach_ft})
