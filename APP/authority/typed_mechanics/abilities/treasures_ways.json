@@ -11726,7 +11726,7 @@
                 "name": "mole_bite",
                 "label": "The mole has it by the ankle",
                 "applies_to": "target",
-                "duration": "until_start_of_target_next_turn",
+                "duration": "until_start_of_its_next_turn",
                 "rule": {
                  "speed_zero": true
                 }

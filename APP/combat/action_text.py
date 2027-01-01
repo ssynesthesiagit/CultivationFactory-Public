@@ -588,7 +588,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return f"if {subject} {verb} {marks}, " + _join(children)
     if kind == "if_lower_cl":
         children = _outcomes(effect.get("effects"), typed, who=who)
-        return children and f"if {who} is {'less than' if effect.get('unless') else 'at least'} {effect['by']} Cultivation Levels below you, " + _join(children)
+        return children and f"if {who} is {'less than' if effect.get('unless') else 'at least'} {effect['by']} Cultivation Level{'s' * (effect['by'] != 1)} below you, " + _join(children)
     if kind == "lasts":
         return _join(_outcomes(effect.get("effects"), typed, who=who))
     if kind == "choose_system":
@@ -685,7 +685,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
                          f"ending {condition} on a success")
         return sentence
     if kind == "state" and effect.get("label") and effect.get("applies_to") == "target" and not typed.get("forged_from"):  # only its own art reads it
-        return f"{who} comes under {effect['label']}{_tail(when)}"
+        return _named_state(who, {**effect, "condition_label": effect["label"]}, typed, when)
     if kind == "stop_movement" and typed.get("forged_from") and not typed.get("trigger"):
         return ""  # nobody walks on your own turn
     if kind in _PLAIN:
@@ -798,7 +798,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return f"{who} gains Immunity to {' and '.join(map(_words, effect['damage_types']))} damage{_tail(when)}"
     # An effect kind this plug-in does not name: fall back to the owner's own evidence line for
     # the row rather than dropping a real effect or inventing one.
-    return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") and not typed.get("forged_from") else ""
+    return effect["evidence"] if effect.get("evidence") and not typed.get("forged_from") else ""
 
 
 #: What a row that takes damage off a blow may say, to have words of its own.
@@ -840,6 +840,9 @@ def _named_state(who: str, effect: dict[str, Any], typed: dict[str, Any], when: 
     does = [reading.rstrip(".")] if reading else [line[0].lower() + line[1:] for line in (mechanics(rule) if isinstance(rule, dict) else ["its Speed becomes 0"] * ("speed_zero" in rule))]
     if effect.get("speed_delta") and not reading:
         does.append(f"Speed {effect['speed_delta']:+d} feet")
+    if does and not reading and who != "you" and (label.startswith("No ") or not label.istitle()):  # no name of its own, only what it does
+        does = [f"it has {line[0].upper()}{line[1:]}" if line.startswith(("advantage", "disadvantage")) else line for line in does]
+        return " and ".join([who + does[0][2:] if does[0].startswith("it ") else does[0], *does[1:]]) + _tail(when)
     if not does and not label.istitle():
         return f"{who} is affected{_tail(when)} ({label[0].lower() + label[1:]})"
     return f"{who} gains {label}{_tail(when)}" + (f" ({'; '.join(does)})" if does else "")
@@ -887,7 +890,7 @@ def _outcomes(effects: Any, typed: dict[str, Any], *, who: str = "it") -> list[s
     return [_second_person(row) for row in rows] if who == "you" else rows
 
 
-_BLOW = r"(.+ takes )([\dd+]+)((?: [a-z, ]+)? damage)"
+_BLOW = r"(.+ takes |the blow deals )([\dd+]+)((?: [a-z, ]+)? damage)"
 _ADDS = r"(.+ gains? \+|.+ is pushed )(\d+)( AC .+| feet away from you)"
 
 
@@ -901,6 +904,8 @@ def _one_blow(rows: list[str]) -> list[str]:
                 said[at], row = f"{same[1]}{int(same[2]) + int(more[2])}{same[3]}", ""
         if not row:
             continue
+        if row.startswith("if ") and any(re.fullmatch(_BLOW, old) for old in said):
+            row = re.sub(r" takes (?=\d)", " takes another ", row, count=1)
         blow = re.fullmatch(_BLOW, row)
         before = blow and next((at for at, old in enumerate(said) if (same := re.fullmatch(_BLOW, old)) and same[1] == blow[1] and same[3] == blow[3]), None)
         if before is None:
