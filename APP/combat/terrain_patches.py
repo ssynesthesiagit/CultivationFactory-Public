@@ -38,7 +38,7 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
 
     zone_id = f"zone:typed:{owner_id}:{engine.state.event_sequence + 1}"
     profile = {
-        "kind": zones.KIND, **ground_profile(zone_id, effect), "follows_owner": False, "shape": "sphere" if radius_ft else "square",
+        "kind": zones.KIND, **(effect.get("profile") or ground_profile(zone_id, effect)), "follows_owner": False, "shape": "sphere" if radius_ft else "square",
         "size_ft": radius_ft or 5, "talents": [], "numbers": dict(numbers),
     }
     if wall := effect.get("wall"):
@@ -420,3 +420,55 @@ def change_ground(ctx: Any, effect: dict[str, Any]) -> None:
                 and any(engine.grid.distance_ft(cell, spot) <= effect.get("within_ft", 0) for cell in cells for spot in actor_positions(engine, other))]
     for other in standing:
         run_effects(replace(ctx, target=other, targets=[other]), copy.deepcopy(effect.get("effects") or []))
+
+
+def dangers(engine: Any, actor: Any) -> dict[str, tuple[Any, Any]]:
+    """Each square within 5 feet of the actor that does something to whoever enters it, whoever made it: {name: (area, square)}."""
+    from . import zones
+
+    return {f"{zone.zone_id}|{cell.x}|{cell.y}": (zone, cell) for zone in zones.typed_zones(engine)
+            if any("enter" in (trigger.get("on") or []) and trigger.get("who") != "ally" for trigger in zone.trigger_profile.get("triggers") or [])
+            for cell in zone.affected_cells if engine._distance_actor_to_cell(actor, cell) <= 5}
+
+
+def lift_ground(ctx: Any, effect: dict[str, Any]) -> None:
+    """Take up one square of dangerous ground beside the user (:func:`dangers`) and keep it in the state ``name`` until set_ground puts it down.
+    The square is gone from an area somebody made; ground painted on the map goes deeper than one lift."""
+    from . import zones
+    from .save_context import pick
+    from .state_events import record_zone_update
+
+    engine, actor = ctx.engine, ctx.actor
+    found = dangers(engine, actor)
+    if not found:
+        return
+    labels = {key: f"{zone.trigger_profile['name']} at {cell.x},{cell.y}" for key, (zone, cell) in found.items()}
+    zone, cell = found[pick(engine, actor, "choice:lift_ground", ctx.action.display_name, list(found), subject=actor, labels=labels, optional=False,
+                            prompt="Which square do you take up?")[0]]
+    if zone.owner_id != zones.MAP_OWNER:
+        zone.affected_cells = tuple(one for one in zone.affected_cells if one != cell)
+        if zone.affected_cells:
+            record_zone_update(engine, zone)
+        else:
+            zones.remove(engine, zone, "SPENT")
+        zones.sync_inside(engine, ctx.source)
+    profile = {key: copy.deepcopy(zone.trigger_profile.get(key)) for key in ("name", "terrain", "difficult", "obscured", "color", "triggers", "move_through", "visual")}
+    profile["triggers"] = [{**trigger, "who": "any"} for trigger in profile["triggers"]]
+    engine._apply_condition(actor, "condition:typed.state." + effect["name"], ctx.source, actor.entity_id, expires_on=None, unavoidable=True, data={
+        "label": f"{ctx.action.display_name}: {profile['name']}", "profile": {**profile, "inside": []}, "numbers": zone.trigger_profile["numbers"], "due": actor.turns_started + 1})
+
+
+def set_ground(ctx: Any, effect: dict[str, Any]) -> None:
+    """Put the ground that lift_ground keeps in the state ``name`` under the target, which suffers what it does to whoever enters it.
+    ``overdue``: only if the user's turn after the one it was taken up in is ending."""
+    from . import zones
+    from .typed_executor import active
+
+    engine, actor = ctx.engine, ctx.actor
+    under, held = actor if effect.get("applies_to") == "self" else ctx.target, active(engine, actor, effect["name"])
+    if held is None or effect.get("overdue") and actor.turns_started < held.data["due"]:
+        return
+    engine._remove_condition_instance(actor, held.instance_id, ctx.source)
+    zone = create_patch(engine, owner_id=actor.entity_id, source=ctx.source, center=under.position, radius_ft=0, cells=[under.position],
+                        effect={"profile": held.data["profile"]}, numbers=held.data["numbers"])
+    zones.fire_trigger(engine, zone, under, "enter")

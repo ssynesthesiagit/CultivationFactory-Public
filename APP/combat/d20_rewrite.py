@@ -11,7 +11,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
   when             bad (default: a friend's roll failed or a foe's succeeded), hit (an attack roll that hits the owner),
                    hits (the owner's own attack roll, when it hits), natural (a friend's 1, a foe's 20),
                    good (a friend's success, a foe's failure), before (whatever the die shows, which the question does not tell; it
-                   never counts as a natural 1 or 20)
+                   never counts as a natural 1 or 20), always (whatever the die shows)
   abilities, skills, against, concentration, own_talent      which rolls qualify; "against" names conditions, causes,
                    an ability's id or "aspect:hunger" for all that comes from one Aspect; or_blast: beside "against", a
                    save against an area that deals one of these damage types
@@ -33,7 +33,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
   op               reroll (default), advantage, disadvantage, penalty (what a bonus would add is taken off; a price the roller pays), better (roll again, the owner keeps the die they like),
                    set (a friend's die becomes a 20, a foe's a 1; "value" names another number, "stored" a die the owner
                    rolled and kept, which is offered while it is good for the owner, or the owner's pool that holds a die
-                   rolled earlier), succeed (a foe fails), bonus,
+                   rolled earlier; "keeps": the kept die isn't used up), succeed (a foe fails), bonus,
                    none (the roll stands; a successful roll is only the moment for "then"), plain (a friend's roll with Disadvantage, or a foe's with Advantage, stands as its first die; with a "bonus" that is added too, and it may be used without Disadvantage)
   low_die          with Advantage only, a die that shows this or less: that one die is rolled again
   weapon           what the weapon of an attack roll is, as "with" of combat/event_filters.py
@@ -220,6 +220,7 @@ def held_offer(ctx: Any, name: str, rule: dict[str, Any]) -> dict[str, Any]:
 def store_roll(ctx: Any, row: dict[str, Any]) -> None:
     """"Roll a d20 and record the result": kept as a condition until a rule with this "stored" name uses it. ``most_by_cl`` at a
     time; the least telling one makes room for a new one. ``formula``: this number in place of a new roll ("fallen_d20").
+    ``every_d20``: each d20 of its keeper shows it from now on (``only_die``).
     ``on`` ("state.blessing" or "mark:Seal"): attach the replacement to that condition for its bearer's roll."""
     from .typed_amounts import by_cl
     from .typed_executor import effect_subjects, mark_condition_id
@@ -244,7 +245,21 @@ def store_roll(ctx: Any, row: dict[str, Any]) -> None:
         die = engine.roller.raw_d20(modifier=0, actor_id=actor.entity_id, reason="STORED_ROLL", mode="NORMAL").natural_result
         engine.state.roll_counter = engine.roller.counter
     engine._remove_condition(actor, spot, ctx.source)
-    engine._apply_condition(actor, spot, ctx.source, actor.entity_id, expires_on=None, data={"label": f"{row['label']}: {die}", "stored_die": die})
+    engine._apply_condition(actor, spot, ctx.source, actor.entity_id, expires_on=None, data={"label": f"{row['label']}: {die}", "stored_die": die,
+                            "every_d20": bool(row.get("every_d20"))})
+
+
+def only_die(creature: Any) -> int | None:
+    """The number each of this creature's d20s shows: a stored die with ``every_d20``. Advantage, a second roll and a number
+    put in its place do nothing to it; what is added to the roll counts."""
+    return next((c.data["stored_die"] for c in creature.conditions.values() if (c.data or {}).get("every_d20")), None)
+
+
+def unthrown(engine: Any, request: dict[str, Any]) -> Any | None:
+    """The roll of a creature that has its number already; it is never a natural 1 or 20."""
+    die = only_die(engine.state.actors[request["actor_id"]])
+    return die and engine.roller.raw_d20(**{**request, "mode": "NORMAL"}).model_copy(update={
+        "dice": (die,), "total": die + request["modifier"], "natural_result": min(19, max(2, die))})
 
 
 def _shifted(roll: Any, amount: int) -> Any:
@@ -391,6 +406,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     elif row["when"] == "can_crit":
         if not roll.natural_result < (context["spec"] or {}).get("critical_threshold", 20) <= 20:
             return False
+    elif row["when"] == "always":
+        pass
     elif row["when"] == "natural":
         if roll.natural_result != (1 if friend else 20):
             return False
@@ -424,7 +441,7 @@ def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
         return True
     if row.get("branches"):
         return not row.get("within_die") or context["ac"] - roll.total <= _signed(engine, row, actor, roller, roll)
-    if row["op"] not in ("bonus", "plain") and (not row.get("value") or row["when"] == "before"):
+    if row["op"] not in ("bonus", "plain") and (not row.get("value") or row["when"] in ("before", "always")):
         return True
     changed, now = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll), context, roll), succeeded(engine, context, roll)
     if succeeded(engine, context, changed) is not now:
@@ -605,7 +622,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
         result = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll, rolled), context, roll)
         if row.get("heal_instead") and succeeded(engine, context, result):
             engine._d20_scopes[-1]["heal_instead"] = actor.entity_id
-        if row.get("stored"):
+        if row.get("stored") and not row.get("keeps"):
             engine._remove_condition(actor, _kept(actor, row, roller.team_id == actor.team_id)[0], source)
         engine._rewriting_d20 = row  # Keep the accepted offer through the event, even when its die is already spent.
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
@@ -671,6 +688,8 @@ def rewrite(engine: Any, roll: Any) -> Any:
     context = engine.d20_context(roll) if rows else None
     if context is None or roller is None or roll.natural_result is None or context["auto_fail"]:
         return roll
+    if only_die(roller):
+        rows = [pair for pair in rows if pair[1]["op"] not in _DICE]
     kinds = {context["kind"], "death_save" if roll.reason == "SAVE:death" else None}
     rows = sorted((pair for pair in rows if kinds & {*pair[1]["rolls"]}),
                   key=lambda pair: (_ORDER.get(pair[1]["op"], 1), bool(pair[1].get("dice")), _paid(pair[1]), pair[0].entity_id, pair[1]["key"]))

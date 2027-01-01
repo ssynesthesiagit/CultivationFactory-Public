@@ -10,11 +10,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from .relation_models import NEUTRAL_TEAM, SIDES, RelationChange, Relations
+from .relation_models import ALLY, ENEMY, NEUTRAL, NEUTRAL_TEAM, SIDES, RelationChange, Relations, relation
 from .effect_eligibility import source_ability
 from .victory import can_act
 
-ALLY, ENEMY, NEUTRAL = 'ALLY', 'ENEMY', 'NEUTRAL'
 SOURCE = 'system:combat.relations'
 
 
@@ -28,31 +27,6 @@ def ordinary_turn(candidates):
     from .fight_setup import SOURCE as SETUP
     return not any(c.source_definition_id == SETUP or c.kind in
                    {'OPTIONAL_RIDER', 'TAKE_NO_OPTIONAL_ACTION'} for c in candidates)
-
-
-def relation(engine, a, b):
-    """Return ALLY, ENEMY or NEUTRAL without mutating or caching fight state."""
-    if a.entity_id == b.entity_id:
-        return ALLY
-    state = getattr(engine, 'state', engine)
-    actors = getattr(state, 'actors', None)
-    if isinstance(actors, dict) and a.entity_id in actors:  # the fight itself; the computer player's view of it carries no rules
-        for held in actors[a.entity_id].conditions.values():  # a deluded creature's own view: the rule "mistakes" {creature id: "ENEMY"}
-            if mistaken := ((held.data or {}).get("rule") or {}).get("mistakes", {}).get(b.entity_id):
-                return mistaken
-    table = getattr(state, 'relations', None)
-    if table is not None:
-        left, right = sorted((a.entity_id, b.entity_id))
-        value = table.actors.get(left, {}).get(right)
-        if value is not None:
-            return value
-        left, right = sorted((a.team_id, b.team_id))
-        value = table.teams.get(left, {}).get(right)
-        if value is not None:
-            return value
-    if NEUTRAL_TEAM in (a.team_id, b.team_id):
-        return NEUTRAL
-    return ALLY if a.team_id == b.team_id else ENEMY
 
 
 def enabled(engine):
@@ -288,7 +262,8 @@ def creature_bar(ctx: Any, row: dict[str, Any]) -> None:
     for subject in effect_subjects(ctx, row, harmful=True):
         if subject.active:
             ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
-                                        expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
+                                        expires_on="UNTIL_REMOVED" if row.get("duration") == "until_removed"
+                                        else effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
                                         data={"bar": dict(row.get("bar") or {}), "label": str(row.get("label") or "Barred")})
 
 
@@ -486,6 +461,17 @@ def _side_follows(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
                                  payload={"team_id": side, "previous_team_id": previous, "instance_id": instance_id,
                                           "log": f"{holder.display_name} now fights on {team_label(engine, side, exclude=holder.entity_id)}."})
             engine._check_victory()
+
+
+def goes_over(ctx: Any, row: dict[str, Any]) -> None:
+    """{"type": "goes_over"}: the target joins the side of the user's nearest enemy, for good."""
+    from .relation_models import opposed
+    engine, actor, one = ctx.engine, ctx.actor, ctx.target
+    foes = [other for other in engine.state.actors.values() if other.active and other.primary_combatant and opposed(other, actor)]
+    if foes:
+        previous, one.team_id = one.team_id, min(foes, key=lambda foe: engine._distance_actor_to_actor(actor, foe)).team_id
+        engine._append_event("ACTOR_SIDE_CHANGED", ctx.source, actor_id=one.entity_id, payload={
+            "team_id": one.team_id, "previous_team_id": previous, "log": f"{one.display_name} joins {team_label(engine, one.team_id, exclude=one.entity_id)}."})
 
 
 def after_event(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:

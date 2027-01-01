@@ -162,7 +162,8 @@ def lessen(ctx: Any, row: dict) -> None:
     """The technique being answered arrives incomplete: without conditions (``no_conditions``) or damage (``no_damage``), for no more than a round
     (``one_round``), easier to resist (``save_mode``), without its effects of these kinds (``without``; ``brief``: only those that
     last no longer than a round), with half their feet (``half_feet``), past the creature
-    that this row chose (``spares``), not at all when it reaches farther than its range less ``shorter_ft``, over half its area (``half_area``),
+    that this row chose (``spares``), on one of its creatures only, whom the user picks (``one_target``), only this near its own user (``within_ft``),
+    not at all when it reaches farther than its range less ``shorter_ft``, over half its area (``half_area``),
     or only at the start of its user's next turn (``delay``; "turn": once the current turn is over)."""
     if row.get('save_mode'):
         apply(ctx, {'save_mode': row['save_mode']})
@@ -170,6 +171,17 @@ def lessen(ctx: Any, row: dict) -> None:
     if row.get('spares'):
         spared = ctx.actor if ctx.target is flight.actor else ctx.target
         flight.targets[:] = [t for t in flight.targets if t is not spared]
+        return
+    if row.get('one_target') and len(flight.targets) > 1:
+        from .save_context import pick
+        left = {t.entity_id: t for t in flight.targets}
+        foes_first = sorted(left, key=lambda key: left[key].team_id == ctx.actor.team_id)
+        flight.targets[:] = [left[pick(ctx.engine, ctx.actor, 'one_target', ctx.action.display_name, foes_first, subject=flight.actor, optional=False,
+                                       labels={key: t.display_name for key, t in left.items()}, preferred=foes_first[:1])[0]]]
+        return
+    if row.get('within_ft'):
+        flight.targets[:] = [t for t in flight.targets if t is flight.actor or ctx.engine._distance_actor_to_actor(flight.actor, t) <= row['within_ft']]
+        ctx.engine._typed_countered = not flight.targets
         return
     if row.get('shorter_ft') or row.get('half_area') or row.get('delay'):
         _reshape(ctx.engine, flight, row)

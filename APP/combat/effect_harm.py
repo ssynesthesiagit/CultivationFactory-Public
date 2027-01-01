@@ -70,7 +70,7 @@ def classify_effect(row, *, saving_throw=False, recursive=True, ignore_self=Fals
         # Helpful rows stay helpful, and unknown rule keys remain unclassified.
         rule = row.get('rule') or {}
         adverse = {'silenced', 'cant_hear', 'no_reactions', 'no_cp_regain', 'no_cp_spend', 'no_invisible', 'teleport_save',
-                   'temp_hp_denied', 'healing_halved', 'healing_to_half', 'healing_denied'}
+                   'temp_hp_denied', 'healing_halved', 'healing_to', 'healing_denied'}
         modes = [rule.get(key) for key in ('save_mode', 'check_mode', 'save_against', 'concentration_mode')]
         def disadvantage(value):
             return value == 'DISADVANTAGE' or (isinstance(value, dict) and

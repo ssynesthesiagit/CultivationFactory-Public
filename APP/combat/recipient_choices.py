@@ -385,7 +385,7 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     helpful = any(classify_effect(row, ignore_self=True) is not True for row in payloads)
     if harmful and not helpful:
         candidates = [subject for subject in candidates
-                      if any(harmful_area_subject_allowed(ctx.actor, subject, area, row) for row in harmful)]
+                      if any(harmful_area_subject_allowed(ctx.engine, ctx.actor, subject, area, row) for row in harmful)]
     # Manual owners may select every creature the printed area permits. An
     # automatic caster uses only hostile recipients for harmful area effects;
     # individual typed rows can opt in to friendly recipients when their effect

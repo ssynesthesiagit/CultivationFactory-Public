@@ -207,6 +207,8 @@ def replacement_actions(info: dict[str, Any]) -> list[Any] | None:
             "parameters": {**action.parameters, "typed": one, REST: True,
                            "expected_damage": int(int(action.parameters.get("expected_damage") or 0) / max(1, int(attack.get("count") or 1))),
                            "description": "Make one of the attacks remaining in your Attack action."}}))
+        if action.parameters.get("replaces_attack"):
+            continue  # a single attack as it is: it leaves the rest by itself
         out.append(action.model_copy(update={
             "source_definition_id": f"{action.source_definition_id}.attack_action_begin",
             "display_name": f"{action.display_name} (one attack; choose the rest)",

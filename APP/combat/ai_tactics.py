@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, NamedTuple
 
-from .relation_models import opposed
+from .relation_models import is_foe, opposed
 from .gate4_models import ComponentScore
 from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
@@ -21,7 +21,12 @@ from .lighting import darkness_maker
 from .condition_requirements import condition_present
 from .typed_executor import mark_condition_id
 from .carry import weapon_allowed
-from . import concentration, field_pickups
+from .weapon_delivery import holds_taken, weapon_identity
+from .roll_modifiers import standing
+from . import beats, concentration, creature_attachment, field_pickups, many_bodies, sideways_fall, stuck
+from .d20_rewrite import only_die
+from .damage_allocation import stood_by
+from .typed_amounts import average_amount, formula_value
 
 
 def _creates_darkness(engine, actor, action):
@@ -56,6 +61,14 @@ def _effects(rows):
             nested = row.get(key)
             if isinstance(nested, list):
                 yield from _effects(nested)
+
+
+def _before(engine, actor, other):
+    """Who has a turn after this fighter's and before the other's."""
+    order = engine.state.initiative_order
+    mine = order.index(actor.entity_id)
+    order = [*order[mine + 1:], *order[:mine]]
+    return order[:order.index(other)]
 
 
 def _plain_zone_effects(value):
@@ -184,8 +197,7 @@ def _own_prerequisites(engine, actor, action):
     if params.get("requires_turn_flag"):
         flags.append(params["requires_turn_flag"])
     held = params.get("requires_held_weapon")
-    if held and not any(c.data.get("disables_action") == held and c.data.get("held_by") == actor.entity_id
-                        for other in engine.state.actors.values() for c in other.conditions.values()):
+    if held and not holds_taken(engine, actor, held):
         return False
     return not (
         (required and not condition_present(actor, required)) or (absent and condition_present(actor, absent))
@@ -416,7 +428,6 @@ def _spending_and_style(action, typed, effects, actor):
     for effect in effects:
         kind = effect.get("type")
         if kind == "by_parity" and effect.get("of") == "hp" and effect.get("applies_to") == "self":
-            from .typed_amounts import average_amount
             for gift in effect["odd" if actor.current_hp % 2 else "even"]:
                 if gift["type"] in ("healing", "temp_hp"):
                     details[gift["type"]] = average_amount(gift, typed["numbers"])
@@ -437,12 +448,18 @@ def _spending_and_style(action, typed, effects, actor):
                 from .factory_compiler import _expected_damage
                 details["delayed_damage"] = details.get("delayed_damage", 0) + _expected_damage(later, typed["numbers"])
         if kind == "damage_reduction" and effect.get("next"):
-            from .typed_amounts import average_amount
             amount = average_amount(effect, typed["numbers"])
             limited = effect.get("damage_types") or effect.get("ranged_only") or effect.get("melee_only")
             details["held_guard"] = amount / 2 if limited else amount
-        if kind == "hp_cost":
-            from .typed_amounts import average_amount
+        if kind == "granted_weapon_attack" and effect.get("instead"):
+            from .factory_compiler import _expected_damage
+            details["lends"] = _expected_damage(effect["instead"], typed["numbers"])
+        if kind == "on_event" and effect.get("by") == "self" and effect.get("event") in ("own_hit", "damaged", "turn_end"):
+            from .factory_compiler import _expected_damage  # while it lasts its own blows hurt more, or its own turns hurt it
+            own = effect["event"] == "turn_end"
+            rows = [{**row, "applies_to": "target"} for row in effect["effects"] if (row.get("applies_to") == "self") == own]
+            details["turn_costs" if own else "turn_harm"] = details.get("turn_costs" if own else "turn_harm", 0) + _expected_damage(rows, typed["numbers"])
+        if kind == "hp_cost" and effect.get("applies_to") != "owner":
             details["own_life"] = (actor.current_hp + 1) // 2 if effect.get("half_current") else average_amount(effect, typed["numbers"])
         if (kind == "extra_targets" and effect.get("who") == "any" and effect.get("choose") is False
                 and effect.get("count") == "any" and effect.get("within_ft_of_first")):
@@ -459,6 +476,12 @@ def _spending_and_style(action, typed, effects, actor):
         if (kind == "creature_bar" and effect.get("applies_to") == "self"
                 and isinstance(effect.get("bar"), dict) and effect["bar"].get("attack") == "any"
                 and (effect.get("bar") or {}).get("saves")):
+            details["bars_offence"] = True
+        if (effect.get("rule") or (effect.get("condition_data") or {}).get("rule") or {}).get("harms_nobody") and effect.get("applies_to") == "self" and action.economy.value == "ACTION":
+            details["bars_offence"] = True
+        if kind == "state" and effect.get("rule", {}).get("full_healing"):
+            details["full_healing"] = effect["rule"]["full_healing"]
+        if kind == "state" and effect.get("applies_to") == "self" and {"no_weapon_attacks", "bars_damage_types"} <= (effect.get("rule") or {}).keys():
             details["bars_offence"] = True
         if kind == "state" and effect.get("rule", {}).get("fatal_expiry"):
             details["fatal_expiry"] = effect["rule"]
@@ -481,7 +504,6 @@ def _spending_and_style(action, typed, effects, actor):
             details["roll"] = {(False, "attack", "advantage"): "attack", (True, "incoming_attack", "advantage"): "attack",
                                (True, "save", "disadvantage"): "save"}.get((theirs, rolled, kind), "no strike")
         if kind == "extra_damage" and effect.get("deferred") and _ends_this_turn(effect):
-            from .typed_amounts import average_amount
             details["extra"] = [average_amount(effect, typed["numbers"]), effect.get("damage_types", [])]
         if kind == "attack" and isinstance(effect.get("count"), int):
             details["strikes"] = max(details.get("strikes", 1), effect["count"])
@@ -598,10 +620,10 @@ def _strike_aims(engine, actor, move, hit, foes, known):
     from .area_safety import preview
     from .recipients import allowed
     for foe in foes:
-        if engine._distance_actor_to_actor(actor, foe) > hit["range"]:
+        if engine._distance_actor_to_actor(actor, foe) > max(5, hit["range"]):  # into the next space it steps
             continue
         if "area" not in hit:
-            if allowed(engine, actor, foe, move):
+            if "finds" in hit or allowed(engine, actor, foe, move):
                 yield {foe.entity_id: hit["damage"]}
             continue
         centred = hit["area"]["centred"]
@@ -630,6 +652,12 @@ def _followups(engine, actor, actions, offered, locked, foes, known):
         effects = typed.get("effects") or ()
         options = [option for e in effects if e.get("type") == "choose_effects" for option in e.get("options") or ()]
         for row in _effects([*effects, *options]):
+            ended = "not " + str(row.get("condition")).removeprefix("state.")
+            if row.get("type") == "remove_condition" and row.get("applies_to") == "self" and ended in locked:  # it frees them for one more use
+                actions[key].setdefault("strike_floor", floor)
+                actions[key]["other_benefits"] = False
+                for aid in locked[ended]:
+                    actions[key].setdefault("unlocks", {})[aid] = (2, 0, list(_strike_aims(engine, actor, engine.action_catalog[aid], actions[aid], foes, known)))
             if row.get("type") != "state" or row.get("applies_to", "self") != "self":
                 continue
             name = slug(row.get("name") or action.display_name)
@@ -653,10 +681,27 @@ def _followups(engine, actor, actions, offered, locked, foes, known):
                 actions[key].setdefault("unlocks", {})[aid] = (turns, loss, aims)
 
 
+def _barred(engine, who, rule, known):
+    """How much of its next turn a rule takes from a creature, by what anybody can see: what it holds and how far off its enemies are."""
+    if (rule.get("attacks_against") or {}).get("state") in ("more hp", "fewer hp"):  # whom the blows favour: those with less life, or with more
+        others = [foe for foe in known if foe.active and is_foe(engine, who, foe)]
+        weaker = sum((foe.current_hp < who.current_hp) - (foe.current_hp > who.current_hp) for foe in others) / max(1, len(others))
+        return .4 * weaker * (1 if (rule["attacks_against"]["state"] == "more hp") == (rule["attacks_against"]["mode"] == "ADVANTAGE") else -1)
+    from .event_filters import weapons_in_hand
+    armed = weapons_in_hand(engine, who)
+    shoots = any((weapon.range_ft or 0) > 10 for weapon in armed)
+    far = min((_distance(who.position, foe.position) for foe in known if foe.active and is_foe(engine, who, foe)), default=0)
+    return max(.5 if rule.get("no_attacks") == ("weapon" if armed else "body") else 0, .5 if "target_within_ft" in rule and shoots and far > rule["target_within_ft"] else 0,
+               .5 if "speed_at_most" in rule and not shoots and far > rule["speed_at_most"] + 5 else 0, .4 if rule.get("no_cp_spend") else 0)
+
+
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
+    from .living_sources import harms_nobody, sole_foe
+    from .summons import commandable
     from creation.menus import finds
+    from .event_filters import _in_state
     from .stealth import foes as enemies, veil
     from .target_knowledge import can_see, located, needs_sight
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
@@ -712,10 +757,19 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 damage = max(damage_against(action, actor.entity_id, engine.state.actors[foe.entity_id]) for foe in foes)
             utility = int(action.parameters.get("rider_utility") or 0)
             kinds = {e.get("type") for e in effects}
+            surer = 0
+            if damage and "attack" in kinds:  # what its own rules add to every roll with this weapon
+                weapon = weapon_identity(engine, aid, typed, action.parameters, owner_id=action.owner_id)
+                surer = standing(engine, actor, "attack", weapon)
+                damage += standing(engine, actor, "damage", weapon) * sum(int(e.get("count") or 1) for e in effects if e.get("type") == "attack")
             non_damage_zone = "zone" in kinds and _plain_zone_effects(typed)
+            lies_in_wait = damage if any(e.get("trap") for e in effects) else 0
+            if spread := next((e["count"] for e in effects if e.get("ask_place") and e.get("triggers") and e.get("count")), 0):
+                lies_in_wait = damage * max(1, spread // 3)  # of several small areas set down at once, one in three is trodden on
             if non_damage_zone:
                 damage = 0
-            conditions = [e.get("condition") or e.get("condition_id") for e in effects if e.get("type") == "condition"]
+            later = {id(row) for e in effects if e.get("type") == "on_event" for row in _effects(e["effects"])}
+            conditions = [e.get("condition") or e.get("condition_id") for e in effects if e.get("type") == "condition" and id(e) not in later]
             marks = {mark_condition_id(e["mark"], actor.entity_id) for e in effects if e.get("type") == "mark"} if not damage and not conditions else ()
             # Only source-backed effect categories, never ability-name heuristics.
             control = utility
@@ -725,6 +779,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if around or (damage or "save" in kinds) and (typed.get("area") or action.radius_ft):
                 area_control = estimate_rider_utility(_one_hostile(typed), target_kind="HOSTILE_ENTITY",
                                                      economy=action.economy.value, source_id=typed.get("source") or action.source_definition_id)
+            bite = next((e["dice"]["sides"] for e in effects if e["type"] == "damage" and (e.get("dice") or {}).get("count_formula") == "bodies_each"), 0)
+            found = _found(engine, actor, action, around, foes) if around else []
+            if bite:  # its bodies divide themselves among those in its own space
+                damage = many_bodies.within_reach(engine, actor) * (bite + 1) / 2 / max(1, len(found))
             hit_percent = (75 if any(e.get("type") == "half_damage" for e in effects) else 50) if "save" in kinds else (65 if "attack" in kinds or action.attack_bonus is not None else 100)
             # A defence can hurt a foe later through its aura or a trigger without striking anyone now.
             setup = action.target_kind == "SELF" and bool(
@@ -738,6 +796,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                                        or bool(kinds & STRIKE_KINDS)
                                        or bool(action.parameters.get("delivers_strike")))
             style = _spending_and_style(action, typed, effects, actor)
+            if lies_in_wait:
+                style["lies_in_wait"] = lies_in_wait
             field = (typed.get("zone_spec") or {}).get("profile") or {}
             if typed.get("ring_choice") and action.target_kind == "CELL":
                 damage += 4 + 4 * min(8, 1 + typed["numbers"]["cl"] // 5)
@@ -758,6 +818,11 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 shares = next((min(e["count"], len(foes)) for e in effects if e["type"] == "extra_targets"), 1)
                 chance = .5 if later["type"] == "set_terms" else 1
                 style["delayed_damage"] = _expected_damage(later["consequence"], typed["numbers"]) * shares * chance
+            if action.target_kind == "HOSTILE_ENTITY" and action.economy.value == "NONE" and any(e.get("type") == "rider_step" and e.get("closer") for e in effects):
+                style["leaps"] = True
+            if row := next((e for e in effects if e.get("type") == "hold_technique" or e.get("type") == "cast_technique" and e.get("at") == "target" and "held_in" not in e), None):
+                from .borrowed_abilities import strongest
+                style["casts"] = strongest(engine, actor, row, typed["numbers"])
             if "settle_terms" in kinds:
                 from .factory_compiler import _expected_damage
                 style["debts"] = {
@@ -778,6 +843,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     history = wounds(engine, store.get("previous"), known_actors)
                     style["echo"] = [(p.model_dump(), amount) for p, amount in history]
                     style["echo_limit"] = [store["radius_ft"], store["divisor"], store["cap"]]
+            if kinds <= {"remove_condition", "extra_targets", "end_areas"} and any(e["type"] == "remove_condition" and e["applies_to"] == "self" and str(e.get("condition")).startswith("state.") for e in effects):
+                style["too_late"] = True  # it only puts down what its user put up
             if kinds & {"veil", "pass_mark", "unvisited_step"}:
                 control = max(control, 3 if "veil" in kinds else 2)
             if "release_harm" in kinds:
@@ -793,16 +860,26 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 style["opens_walls"] = True
             if unit := action.parameters.get("per_unit"):
                 style["scaled"] = actor.resources.get(unit[0], 0) * unit[1] // 2
+            for effect in effects:  # blows its own creature strikes for it
+                if effect["type"] == "granted_weapon_attack" and effect.get("summon"):
+                    style["scaled"] = style.get("scaled", 0) + sum(int(creature.summon.get("expected_damage") or 0) for creature in commandable(engine, actor, effect["summon"]))
             if action.parameters.get("needs_command"):
                 # The compiler prices two attacks. Count a command now if free, plus half a turn for the next.
                 damage *= .75 if actor.bonus_action_available and action.economy.value != "BONUS_ACTION" else .25
             for effect in effects:
                 rule = effect.get("rule") or {}
+                if effect.get("worth"):
+                    style["worth"] = effect["worth"] if _in_state(engine, actor, actor, effect["worth"].get("while", [])) else {"tenths": 0}
                 if kind := rule.get("source_kind") or (effect.get("only") if effect.get("type") == "another_action" else None):
                     style["prepares_kind"] = kind
                     style["benefit"] = 1 if effect.get("only") else .5 if rule.get("drain") else .25
                 if rule.get("damage_divisor"):
                     control = max(control, 8)
+                if rule.get("mistakes", {}).get("source") == "ALLY":
+                    style["fools"] = True
+                if rule.get("empty_turns"):  # its own turn against those its enemies will give it
+                    most = next(line["most"] for e in effects if e["type"] == "bearer_action" for line in e["effects"] if line["type"] == "beat")
+                    style["beats"] = min(formula_value(most, typed["numbers"])[0], .6 * sum(_distance(actor.position, foe.position) <= 30 for foe in foes))
             if around and "blinded" in conditions:
                 area_control = max(area_control, 6)
             if "stock" in action.parameters:
@@ -819,9 +896,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "ready": _own_prerequisites(engine, actor, action),
                 **_on_the_ground(actor, action),
                 **({"needs_sight": True} if action.target_kind not in ("SELF", "CELL") and needs_sight(action) else {}),
-                "range": style["area"]["size"] if style.get("area", {}).get("centred") else int(action.range_ft or action.reach_ft or 5),
+                "range": 0 if bite else style["area"]["size"] if style.get("area", {}).get("centred") else int(action.range_ft or action.reach_ft or 5),
                 "attack_bonus": (action.attack_bonus if action.attack_bonus is not None else
-                                 ((typed.get("numbers") or {}).get("attack_bonus") if kinds & {"attack", "recover_weapon"} else None)),
+                                 typed["numbers"]["attack_bonus"] + surer if "attack_bonus" in (typed.get("numbers") or {}) and kinds & {"attack", "recover_weapon"} else None),
+                **({"save_dc": typed["numbers"]["save_dc"]} if "save" in style and "save" in kinds else {}),
                 "costs": [list(pair) for pair in action.costs],
                 "economy": action.economy.value, "setup": setup,
                 "defense": action.resolution_kind == "DODGE",
@@ -830,28 +908,68 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "conditions": [c for c in conditions if isinstance(c, str)],
                 **({"laid": [foe.entity_id for foe in foes if marks <= {c.condition_id for c in engine.state.actors[foe.entity_id].conditions.values()}]} if marks else {}),
                 **({"form_outcome": form_outcome(engine, actor, form, damage, foes)} if (form := action.parameters.get("summon_form")) else {}),
-                **({"commands": True} if "command_summons" in kinds else {}),
-                **({"passenger": True} if any(e.get("passenger") for e in effects) else {}),
-                **({"cleanses": True} if any(e["type"] == "end_effect" for e in typed.get("on_payment", ())) else {}),
+                **({"commands": sum(int(creature.summon.get("expected_damage") or 0) for e in effects if e["type"] == "command_summons"
+                                    for creature in commandable(engine, actor, e["group"]))} if "command_summons" in kinds else {}),
+                **(stuck.outlook(engine, actor, (action.parameters.get("blessing") or {}).get("giver")) if "pull_stuck" in kinds or "pull_free" in kinds else {}),
+                **(sideways_fall.outlook(engine, actor, fall) if (fall := next((e for e in effects if e["type"] == "fall_sideways"), None)) else {}),
+                **({"passenger": "boards" if any(e.get("into") for e in effects) else True} if any(e.get("passenger") for e in effects) else {}),
+                **({"lets_go": not any(creature_attachment.carrier(engine, other) and actor in (other, creature_attachment.carrier(engine, other)) and other.concentration
+                                       for other in engine.state.actors.values())} if "climb_out" in kinds else {}),
+                **({"quiets": sum(relation(engine, actor, engine.state.actors[one]) == ALLY and engine.state.actors[one].active for one in _before(engine, actor, giver))}
+                   if (giver := (action.parameters.get("blessing") or {}).get("giver")) and any((e.get("rule") or {}).get("items_suppressed") for e in effects) else {}),
+                **({"cleanses": True} if any(e["type"] == "end_effect" for e in typed.get("on_payment", ()))
+                   or any(e["type"] == "remove_condition" and e.get("applies_to") == "self" and c.condition_id.endswith(tuple(e.get("conditions") or [str(e["condition"])]))
+                          and relation(engine, actor, engine.state.actors[c.source_actor_id]) == ENEMY
+                          for e in effects for c in actor.conditions.values() if c.source_actor_id) else {}),  # it takes an enemy's work off itself
                 **({"calls": True} if damage and "summon" in kinds else {}),
                 # It mends whoever it is aimed at: never something to use on a foe.
                 **({"heals": True} if not damage and any(
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
-                **({"for_willing": True} if typed.get("unwilling_save") else {}),  # an Aegis: a gift, no gain on a foe
+                **({"puts": _stranded(engine, foes, strand["distance_ft"])} if (strand := next((e for e in effects if e.get("strand")), None)) else {}),
+                **({"lays_down": True} if any(e["type"] == "remove_condition" and e.get("applies_to") == "self" for e in effects) and harms_nobody(engine, actor) else {}),
+                **({"for_willing": True} if typed.get("unwilling_save") and not any(e.get("strand") for e in effects) else {}),  # an Aegis: a gift, no gain on a foe
                 "non_damage_zone": non_damage_zone,
                 **({"searches": True} if action.parameters.get("stealth") == "search" and any(
                     veil(engine, actor, foe, search=True) for foe in enemies(engine, actor)) else {}),
-                **({"finds": _found(engine, actor, action, around, foes)} if around else {}),
+                **({"finds": found} if around else {}),
+                **({"many_bodies": True} if any((e.get("rule") or {}).get("swarm") for e in effects) else {}),
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
+            if damage and not around and action.target_kind == "SELF" and (spec := typed.get("zone_spec")) and not spec.get("follows_owner") and not any(
+                    zone.active and (zone.owner_id, zone.source_definition_id) == (actor.entity_id, aid) for zone in engine.state.zones.values()):
+                # It lays harm on the ground around itself: whoever stands there now will feel it.
+                actions[aid]["finds"] = [foe.entity_id for foe in foes if _distance(actor.position, foe.position) <= spec["size_ft"]]
             if "soul_hunt" in kinds and effects[0]["verb"] == "imprison":
                 from .target_knowledge import recent_events
                 captives = {c.target_ids[0] for c in candidates if c.source_definition_id == aid}
                 blows = (e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.actor_id in captives
                          and actor.entity_id in e.target_ids and e.payload["hp_damage"] > 0)
                 actions[aid]["grudges"] = sorted({e["actor_id"] for e in recent_events(engine, actor, blows)})
+            if "beat" in kinds and "beats" not in style:  # one more turn for its user, or for whoever gave it this button
+                drummer = typed.get("giver") or actor.entity_id
+                actions[aid]["turn_of"] = max((int(a.parameters.get("expected_damage") or 0) for a in engine.action_catalog.values()
+                                               if a.owner_id == drummer and a.economy.value == "ACTION"), default=0)
+                if drummer != actor.entity_id:
+                    actions[aid]["friend_pays"] = (drummer, sum(average_amount(e, typed["numbers"]) for e in effects if e["type"] == "hp_cost"))
+            if "reopen_wound" in kinds:  # worth what the foe's largest fresh wound took
+                from .former_states import fresh_wounds
+                most = formula_value(next(e["most"] for e in effects if e["type"] == "reopen_wound"), typed["numbers"])[0]
+                actions[aid]["wounds"] = {foe.entity_id: min(most, max((n for n, _ in fresh_wounds(engine, actor, engine.state.actors[foe.entity_id], aid).values()), default=0)) for foe in foes}
+            store = next((e for e in effects if e["type"] == "spend_pool_scaled" and e["resource_id"].startswith("held_in_")), None)
+            if store and any(e.get("formula") == "pool_spent" and e["type"] == "damage" for e in store["effects"]):  # a stored amount is dealt
+                from .typed_executor import held_in
+                held = min(held_in(engine, actor, store["resource_id"]), formula_value(store["maximum_formula"], typed["numbers"])[0])
+                actions[aid]["wounds"] = {foe.entity_id: held for foe in foes}
+            if any(e.get("formula") == "last_dealt" for e in effects):
+                from .typed_executor import last_dealt
+                actions[aid]["wounds"] = {foe.entity_id: last_dealt(engine, actor) for foe in foes}
+            if found := next(((e, row["rule"]) for e in effects if e["type"] == "zone" for row in e.get("inside") or () if row.get("who") == "any" and row.get("rule")), None):
+                zone, rule = found
+                size = (typed.get("area") or zone.get("area") or {}).get("size_ft") or 0
+                actions[aid]["bars"] = sum((1 if who in foes else -1) * _barred(engine, who, rule, known_actors) for who in known_actors
+                                           if who.active and who is not actor and _distance(actor.position, who.position) <= size)
             if aid in offered and effects and finds(typed["effects"]):
                 chance = _search_chance(engine, actor, missing, typed, effects, actions[aid]) if missing or not foes else 0.
                 actions[aid]["locate"] = chance * (.5 if "save" in kinds else 1.)
@@ -862,6 +980,14 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 if jumps := _jumps(engine, actor, action, effects, foes, aimed):
                     actions[aid]["jumps"] = jumps
                     actions[aid].pop("pulses", None)
+            if aid in offered and (row := next((e for e in effects if "between" in e), None)):
+                from .extra_targets import _pick
+                from .factory_compiler import _expected_damage
+                from .typed_executor import Context
+                hurt = _expected_damage(row["effects"], typed["numbers"])
+                ends = [engine.state.actors[key] for c in candidates if c.source_definition_id == aid for key in c.target_ids]
+                actions[aid]["jumps"] = {end.entity_id: {one.entity_id: hurt for one in _pick(
+                    Context(engine, actor, action, None, typed, [end], end), row, preview=[engine.state.actors[a.entity_id] for a in known_actors])} for end in ends}
             if actions[aid].get("uses") and weapon_allowed(engine, actor, action) is True:
                 # Both weapons are in hand. The matching lead attack still
                 # has to set the turn flag before the reply can be selected.
@@ -870,6 +996,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if need and (strike or control and action.target_kind == "HOSTILE_ENTITY") and not condition_present(actor, need):
                 for state in need.removeprefix("condition:typed.state.").split("|"):
                     locked.setdefault(state, []).append(aid)
+            if damage:
+                for need in action.parameters.get("needs") or ():  # barred until that state of its own begins, or with "not <state>" ends
+                    if str(need).startswith("not ") == condition_present(actor, "condition:typed.state." + str(need).removeprefix("not ")):
+                        locked.setdefault(need, []).append(aid)
         if locked and (foes or under_fire):
             _followups(engine, actor, actions, offered, locked, foes, known_actors)
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
@@ -923,6 +1053,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     return {**({"compass": bearing} if (bearing := approach(engine, actor)) else {}), **_soul_moves(engine, actor, foes, candidates), **({"levels": levels} if levels else {}), "map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
             **({"under_fire": True} if under_fire else {}),
             **({"guards": guards} if guards else {}),
+            **({"sole_foe": only.entity_id} if (only := sole_foe(engine, actor)) else {}),
+            **({"harms_nobody": True} if harms_nobody(engine, actor) else {}),
+            **({"drums": drums} if (drums := [foe.entity_id for foe in foes if beats.answers(engine, engine.state.actors[foe.entity_id], actor)]) else {}),
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),
             **({"pickups": pickups} if pickups else {}),
@@ -935,8 +1068,20 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             "lost_from": _lost_from(engine, actor, [engine.state.actors[a.entity_id] for a in foes], candidates),
             "unseen": [a.entity_id for a in foes if not can_see(engine, actor, engine.state.actors[a.entity_id])],
             # How hurt and how well guarded a foe in sight looks: life left (none once it is down), most life, Armor Class.
-            "foes": [[foe.entity_id, foe.current_hp and foe.current_hp + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]
+            # What one blow takes of a foe made of many bodies, and how many an area takes.
+            "swarms": {foe.entity_id: [who.maximum_hp / row["of"], row["area"]] for foe in (actor, *foes)
+                       if (row := many_bodies.swarm_row(who := engine.state.actors[foe.entity_id]))},
+            "numbers": {a.entity_id: [die, a.saving_throws] for a in (actor, *foes) if (die := only_die(a))},
+            "foes": [[foe.entity_id, foe.current_hp and stood_by(engine, foe) + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]
                      for foe in sorted((engine.state.actors[a.entity_id] for a in foes), key=lambda a: a.entity_id)]}
+
+
+def _stranded(engine, foes, feet):
+    """The foes that can be set down within this distance on ground that hurts them."""
+    from .paid_relocation import destinations
+    from .zones import hazard_test
+    return [foe.entity_id for foe in foes if (who := engine.state.actors[foe.entity_id])
+            and (hurts := hazard_test(engine, who, movement_mode="teleport")) and any(map(hurts, destinations(engine, who, feet)))]
 
 
 def renewing(engine, actor, strikes=True):

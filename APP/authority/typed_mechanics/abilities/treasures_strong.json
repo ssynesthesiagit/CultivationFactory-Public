@@ -1,0 +1,8389 @@
+{
+ "tianxia.treasure.wondrous.495.ox_collar_of_the_third_field": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.495.ox_collar_of_the_third_field#hitch": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "melee": true,
+    "subject": "not marked Ox-Collar",
+    "optional": true,
+    "name": "Hitch it to the Ox-Collar",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Ox-Collar",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "limit": "1"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "own_turn": true,
+    "least": 10,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Ox-Collar",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward",
+        "distance_ft": 600
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count_formula": "trigger_tens_0_6",
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "to": "actor",
+    "actor": "marked Ox-Collar",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "applies_to": "target",
+      "on_fail": [],
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Ox-Collar",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "by": "other",
+    "on": "enemy",
+    "subject": "marked Ox-Collar",
+    "effects": [
+     {
+      "type": "pull_self",
+      "distance_ft": 30
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.499.the_bridge_tester_s_clogs": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.499.the_bridge_tester_s_clogs#leap": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "mode": "jump",
+    "arrival": true,
+    "to_strike": true,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 10,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.499.the_bridge_tester_s_clogs#fall": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You come down 10 feet or more",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "descends",
+    "includes_self": true,
+    "range_ft": 0,
+    "where": {
+     "on": "self",
+     "least": 10
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 10,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count_formula": "trigger_tens_0_10",
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.499.the_bridge_tester_s_clogs#heavy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "bridge_testers_clogs",
+      "label": "Clogs: no flight, no harm from falls",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "fall_damage_immune": true,
+       "flight_disabled": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.500.tavern_arm_wrestler_s_leather": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 5 feet attacks you in melee",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "self_only": true,
+    "melee_only": true,
+    "range_ft": 5,
+    "where": {
+     "self": "free_hand",
+     "subject": "not marked Has Sat Down"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Has Sat Down",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "label": "Strength Check"
+    },
+    "target_check": {
+     "kind": "check",
+     "ability": "STR",
+     "label": "Strength Check"
+    },
+    "on_success": [
+     {
+      "type": "negate_attack",
+      "applies_to": "self"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "formula": "self_mod_str"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "instant"
+     },
+     {
+      "type": "regain_reaction"
+     }
+    ],
+    "on_fail": [
+     {
+      "type": "state",
+      "name": "lost_at_the_table",
+      "label": "Lost at the table: the blow is a Critical Hit",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "laid_open": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.507.shirt_of_the_man_who_moved_the_village": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.507.shirt_of_the_man_who_moved_the_village#throw": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 20
+  },
+  "replaces_attack": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "applies_to": "creatures_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "shared_direction",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "direction": "horizontal"
+   },
+   {
+    "type": "zone",
+    "name": "Hole in the Ground",
+    "applies_to": "area",
+    "difficult": true,
+    "duration": "until_removed"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.507.shirt_of_the_man_who_moved_the_village#heavy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "healed",
+     "temp_hp_gained"
+    ],
+    "by": "self",
+    "on": "ally",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.496.tightrope_slippers": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A ranged attack misses you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "self_only": true,
+    "ranged_only": true,
+    "where": {
+     "self": [
+      "not shielded",
+      "not over_light_armor"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": "walk",
+    "hover": true,
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "reaction_move",
+    "applies_to": "self",
+    "direction": "toward",
+    "distance_ft": 60,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "if_adjacent",
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "unarmed": "too",
+      "melee": true,
+      "at": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.501.the_flea_trainer_s_ring": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.501.the_flea_trainer_s_ring#ride": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not armored"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "cling",
+    "applies_to": "target",
+    "guarded": true,
+    "state": {
+     "rule": {
+      "attacked_with": "DISADVANTAGE",
+      "save_mode": {
+       "DEX": "DISADVANTAGE"
+      }
+     }
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Host",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "limit": "1"
+   },
+   {
+    "type": "state",
+    "name": "flea_in_its_coat",
+    "label": "Somebody rides in its coat",
+    "applies_to": "target",
+    "duration": "until_removed",
+    "harmful": true
+   },
+   {
+    "type": "bearer_action",
+    "state": "flea_in_its_coat",
+    "name": "Shake Off the Rider",
+    "economy": "action",
+    "computer": true,
+    "effects": [
+     {
+      "type": "skill_check",
+      "applies_to": "self",
+      "ability": "STR",
+      "on_success": [
+       {
+        "type": "movement",
+        "applies_to": "owner",
+        "arrival": true,
+        "distance_ft": 5,
+        "no_opportunity_attacks": true
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.flea_in_its_coat"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.501.the_flea_trainer_s_ring#miss": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An attack misses you while you share its space",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "self_only": true,
+    "where": {
+     "self": "creature_attachment"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 5,
+    "requires_mark": "Host",
+    "effects": [
+     {
+      "type": "redirect_miss",
+      "applies_to": "target",
+      "sure": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.501.the_flea_trainer_s_ring#off": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "forced_moved"
+    ],
+    "by": "self",
+    "actor": "not creature_attachment",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Host",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Host",
+        "applies_to": "target"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "state.flea_in_its_coat"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.502.the_watch_mender_s_loupe": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.502.the_watch_mender_s_loupe#lay": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Tick Kept Back",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    },
+    "count": 3,
+    "stacking": 3
+   },
+   {
+    "type": "state",
+    "name": "ticking",
+    "label": "Ticking: no step and no Reaction until your next turn",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "worth": {
+     "tenths": 7,
+     "each": true,
+     "foe_within_ft": 5
+    },
+    "rule": {
+     "speed_zero": true,
+     "no_reactions": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.502.the_watch_mender_s_loupe#step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy is about to take a step",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 5,
+    "requires_sight": true,
+    "range_ft": 60,
+    "where": {
+     "by": "enemy",
+     "self": "marked Tick Kept Back"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Tick Kept Back",
+    "applies_to": "self",
+    "count": 1
+   },
+   {
+    "type": "granted_weapon_attack",
+    "unarmed": "too",
+    "at": "target"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.502.the_watch_mender_s_loupe#blow": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy is about to strike",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "includes_self": true,
+    "range_ft": 60,
+    "where": {
+     "by": "enemy",
+     "self": "marked Tick Kept Back"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Tick Kept Back",
+    "applies_to": "self",
+    "count": 1
+   },
+   {
+    "type": "granted_weapon_attack",
+    "unarmed": "too",
+    "at": "target"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.502.the_watch_mender_s_loupe#word": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy begins a technique",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 60,
+    "where": {
+     "by": "enemy",
+     "self": "marked Tick Kept Back"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Tick Kept Back",
+    "applies_to": "self",
+    "count": 1
+   },
+   {
+    "type": "granted_weapon_attack",
+    "unarmed": "too",
+    "at": "target",
+    "on_hit": [
+     {
+      "type": "save",
+      "ability": "con",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "fail_act"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.508.the_shirt_without_a_crease": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An attack hits you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "self_only": true,
+    "where": {
+     "self": [
+      "not armored",
+      "not shielded",
+      "not marked 4 Crease",
+      "not no_room"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Crease",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    },
+    "stacking": 4
+   },
+   {
+    "type": "unvisited_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "since": "own_turn",
+    "then": [
+     {
+      "type": "negate_attack",
+      "applies_to": "self"
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "state",
+      "name": "no_room",
+      "label": "No room: every hit on you is a Critical Hit",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "laid_open": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.497.the_bathhouse_towel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "Sweat It Out",
+    "optional": true,
+    "self": "hampered",
+    "foe": null,
+    "effects": [
+     {
+      "type": "hp_cost",
+      "applies_to": "self",
+      "formula": "2*cl"
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": 1,
+      "choose": false,
+      "sight": false,
+      "range_ft": 15,
+      "exclude_self": true,
+      "nearest": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "transfer_burden",
+          "from": "user",
+          "name": "Sweat It Out"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "transfer_burden",
+          "from": "user",
+          "drop": true,
+          "name": "Sweat It Out"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.503.the_busy_man_s_waistcoat": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.503.the_busy_man_s_waistcoat#wait": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "not_now",
+      "label": "Not now: your damage waits until the end of your next turn",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "defers": "Not Now"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.503.the_busy_man_s_waistcoat#settle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "clear_held_harm",
+      "dealt_by": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.504.the_ferry_passenger_s_boots": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.504.the_ferry_passenger_s_boots#moss": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "self": [
+     "unmoved",
+     "not marked 3 Moss"
+    ],
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "until_removed"
+     },
+     {
+      "type": "mark",
+      "mark": "Moss",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 3
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "Moss to the Knee",
+    "self": "marked 3 Moss",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "cl"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "forced_moved"
+    ],
+    "by": "any",
+    "on": "self",
+    "self": "marked Moss",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "of": [
+       "tianxia.treasure.wondrous.504.the_ferry_passenger_s_boots#moss"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Moss",
+      "applies_to": "self",
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.509.belt_with_five_holes_left": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Damage would bring you to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero",
+    "self_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_round",
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "max_hp_divisor": 4
+   },
+   {
+    "type": "max_hp",
+    "applies_to": "self",
+    "formula": "-1*cl",
+    "adds_up": true,
+    "duration": "until_removed"
+   }
+  ],
+  "charges": 5
+ },
+ "tianxia.treasure.wondrous.498.the_examination_cheat_s_cuffs": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.498.the_examination_cheat_s_cuffs#note": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "self",
+    "technique": true,
+    "to": "actor",
+    "effects": [
+     {
+      "type": "state",
+      "name": "crib_note",
+      "label": "Its latest technique is noted",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "harmful": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.498.the_examination_cheat_s_cuffs#exam": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy uses a technique you noted",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 600,
+    "where": {
+     "by": "enemy",
+     "actor": "crib_note",
+     "repeats": "crib_note"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "disadvantage",
+    "roll": "triggering_attack",
+    "team_ft": 30,
+    "applies_to": "target"
+   },
+   {
+    "type": "advantage",
+    "roll": "triggering_save",
+    "roll_target": {
+     "kind": "save"
+    },
+    "team_ft": 30,
+    "applies_to": "self"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#bet": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "What Will It Do?",
+    "count": 1,
+    "options": [
+     {
+      "label": "It strikes somebody beside it",
+      "while_target": "not marked Won: near",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Bet: near",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "It strikes somebody farther off",
+      "while_target": "not marked Won: far",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Bet: far",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "It helps its own side",
+      "while_target": "not marked Won: help",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Bet: help",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "It walks 10 feet or more",
+      "while_target": "not marked Won: walk",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Bet: walk",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#near": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "It strikes somebody beside it",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_acts",
+    "range_ft": 600,
+    "requires_mark": "Bet: near",
+    "economies": [
+     "ACTION",
+     "BONUS_ACTION"
+    ],
+    "where": {
+     "by": "enemy",
+     "strikes": true,
+     "melee": true
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Bet: near",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: far",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: help",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: walk",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Won: near",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "fail_act"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#far": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "It strikes somebody farther off",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_acts",
+    "range_ft": 600,
+    "requires_mark": "Bet: far",
+    "economies": [
+     "ACTION",
+     "BONUS_ACTION"
+    ],
+    "where": {
+     "by": "enemy",
+     "strikes": true,
+     "melee": false
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Bet: far",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: near",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: help",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: walk",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Won: far",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "fail_act"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#help": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "It helps its own side",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_acts",
+    "range_ft": 600,
+    "requires_mark": "Bet: help",
+    "economies": [
+     "ACTION",
+     "BONUS_ACTION"
+    ],
+    "where": {
+     "by": "enemy",
+     "carries": [
+      "buff",
+      "healing",
+      "temp_hp",
+      "defense",
+      "cure"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Bet: help",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: near",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: far",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: walk",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Won: help",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "fail_act"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#walk": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "It has walked 10 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 10,
+    "range_ft": 600,
+    "requires_mark": "Bet: walk",
+    "where": {
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Bet: walk",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: near",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: far",
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Won: help",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Won: walk",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "stop_movement",
+    "applies_to": "target"
+   },
+   {
+    "type": "state",
+    "name": "bet_lost",
+    "label": "It walks no farther this turn",
+    "applies_to": "target",
+    "duration": "until_end_of_turn",
+    "harmful": true,
+    "rule": {
+     "speed_zero": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.505.the_bookmaker_s_money_belt#pay": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "to": "actor",
+    "actor": "marked Bet: near|marked Bet: far|marked Bet: help|marked Bet: walk",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Bet: near",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Bet: far",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Bet: help",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Bet: walk",
+      "applies_to": "target"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "vs": true
+      },
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.506.the_pattern_cutter_s_gloves": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_harmed",
+    "by": "self",
+    "on": "any",
+    "area": true,
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "self",
+      "economy": "bonus_action",
+      "aim": "target",
+      "options": [
+       {
+        "label": "Let it out",
+        "of_user": true,
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 3,
+          "sight": false,
+          "range_ft": 30,
+          "range_from_user": false,
+          "requires_state": "not harmed too",
+          "prefer": "all_hostile",
+          "choice_name": "Let it out",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "dex",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "trigger_damage",
+              "damage_types": [
+               "$triggering_type"
+              ]
+             }
+            ],
+            "on_success": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "half_trigger",
+              "damage_types": [
+               "$triggering_type"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "choose": true,
+          "sight": false,
+          "range_ft": 60,
+          "choice_name": "Nothing Left Over: who stands on the scrap?",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "half_trigger",
+            "damage_types": [
+             "$triggering_type"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Fold it",
+        "of_user": true,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "trigger_damage",
+            "damage_types": [
+             "$triggering_type"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "half_trigger",
+            "damage_types": [
+             "$triggering_type"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "choose": true,
+          "sight": false,
+          "range_ft": 60,
+          "choice_name": "Nothing Left Over: who stands on the scrap?",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "half_trigger",
+            "damage_types": [
+             "$triggering_type"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.525.the_proofreader_s_spectacles": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.525.the_proofreader_s_spectacles#whom": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy within 120 feet uses a technique",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "range_ft": 120,
+    "includes_self": true,
+    "allies": true,
+    "where": {
+     "by": "enemy",
+     "self": [
+      "not wrong_word",
+      "not corrected"
+     ],
+     "alone": true
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "counter_technique",
+    "against": "nothing",
+    "onto": {
+     "is": [
+      "enemy"
+     ]
+    }
+   },
+   {
+    "type": "condition",
+    "condition": "wrong_word",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "condition_data": {
+     "label": "The next d20 you roll counts as a 1",
+     "on_roll": {
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "who": "self",
+      "op": "set",
+      "value": 1,
+      "when": "always"
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "corrected",
+    "label": "One correction a round",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.525.the_proofreader_s_spectacles#how": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy within 120 feet uses a technique",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "range_ft": 120,
+    "includes_self": true,
+    "allies": true,
+    "where": {
+     "by": "enemy",
+     "self": [
+      "not wrong_word",
+      "not corrected"
+     ],
+     "against": [
+      "blinded",
+      "burning",
+      "charmed",
+      "confused",
+      "deafened",
+      "exhaustion",
+      "frightened",
+      "grappled",
+      "incapacitated",
+      "paralyzed",
+      "petrified",
+      "poisoned",
+      "prone",
+      "restrained",
+      "silenced",
+      "slowed",
+      "stunned",
+      "unconscious"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "lessen_technique",
+    "no_conditions": true
+   },
+   {
+    "type": "condition",
+    "condition": "wrong_word",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "condition_data": {
+     "label": "The next d20 you roll counts as a 1",
+     "on_roll": {
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "who": "self",
+      "op": "set",
+      "value": 1,
+      "when": "always"
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "corrected",
+    "label": "One correction a round",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.510.the_night_nurse_s_shawl": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Damage would bring a friend within 60 feet to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_drop_to_zero",
+    "range_ft": 60,
+    "where": {
+     "self": [
+      "not morning_after",
+      "not speed 0"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "reaction_move",
+    "applies_to": "self",
+    "direction": "toward",
+    "distance_ft": 60,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": 1
+   },
+   {
+    "type": "healing",
+    "applies_to": "ally",
+    "dice": {
+     "count": 4,
+     "sides": 8
+    },
+    "formula": "self_mod_wis"
+   },
+   {
+    "type": "state",
+    "name": "morning_after",
+    "label": "The morning after: no Action",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "no_actions": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.512.the_hermit_s_ear_flaps": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.512.the_hermit_s_ear_flaps#flaps": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "I Can't Hear You",
+    "optional": true,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "choose": true,
+      "sight": false,
+      "range_ft": 600,
+      "requires_state": "not marked Heard Last",
+      "choice_name": "I Can't Hear You: who isn't there?",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Not There",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Heard Last",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "state",
+        "name": "ear_flaps",
+        "label": "Ear-flaps down: one creature is not there for you",
+        "applies_to": "self",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "closed_to": [
+          "marked Not There"
+         ],
+         "untouched": true,
+         "closed_areas": true
+        }
+       },
+       {
+        "type": "state",
+        "name": "not_there",
+        "label": "Not there for the one with the ear-flaps",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "unavoidable": true,
+        "rule": {
+         "closed_to": [
+          "ear_flaps"
+         ],
+         "untouched": true,
+         "closed_areas": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.513.the_kennel_maid_s_apron": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.513.the_kennel_maid_s_apron#supper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "by": "servant",
+    "on": "enemy",
+    "actor": "not marked Fed",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Supper",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "servant",
+      "exclude_doer": true,
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 30,
+      "range_from_user": false,
+      "each": true,
+      "requires_state": [
+       "not marked Fed"
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Fed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "to_strike": "marked Supper",
+        "no_opportunity_attacks": true
+       },
+       {
+        "type": "granted_weapon_attack",
+        "by": "target",
+        "at": "first",
+        "unarmed": "too"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.513.the_kennel_maid_s_apron#never": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "never_bit",
+      "label": "She never bit anybody: nothing harmful by your own hand",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "no_harm_to": "all",
+       "no_attacks": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "servant",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "applies_to": "self",
+      "formula": "2*cl"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.526.the_bracelet_of_second_thoughts": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.526.the_bracelet_of_second_thoughts#start": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "The Turn Begins",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "effects": [
+       {
+        "type": "remember",
+        "applies_to": "target"
+       },
+       {
+        "type": "mark",
+        "mark": "As It Was",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "own_turn": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dreamt It",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "harm_done",
+      "label": "You have harmed somebody in this turn",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.526.the_bracelet_of_second_thoughts#back": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "acted"
+   ],
+   "button": true,
+   "free": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 600,
+    "requires_mark": "Dreamt It",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "mode": "ADVANTAGE",
+      "consume": "next",
+      "vs": true,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "go_back",
+    "marked": "As It Was",
+    "what": [
+     "place",
+     "hit_points",
+     "conditions"
+    ]
+   },
+   {
+    "type": "another_action",
+    "applies_to": "self"
+   },
+   {
+    "type": "another_action",
+    "applies_to": "self",
+    "economy": "bonus_action"
+   },
+   {
+    "type": "state",
+    "name": "only_thought",
+    "label": "You only thought it",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "worth": {
+     "tenths": 8,
+     "while": [
+      "acted",
+      "not harm_done"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.511.the_third_actor_s_greasepaint": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.511.the_third_actor_s_greasepaint#die": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "self_only": true,
+    "where": {
+     "by": "enemy",
+     "actor": "not marked Encore"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "prone",
+    "applies_to": "self",
+    "duration": "instant"
+   },
+   {
+    "type": "state",
+    "name": "dead_again",
+    "label": "Dead, and rather well",
+    "applies_to": "self",
+    "duration": "until_removed"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 600,
+    "requires_state": "not marked Encore",
+    "effects": [
+     {
+      "type": "creature_bar",
+      "applies_to": "target",
+      "bar": {
+       "attack": "source",
+       "aimed": true
+      },
+      "label": "It takes the actor for a corpse",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "mark",
+      "mark": "Encore",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 60,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*cl"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "mode": "ADVANTAGE",
+      "consume": "next",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.511.the_third_actor_s_greasepaint#up": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "He Gets Up",
+    "self": "dead_again",
+    "effects": [
+     {
+      "type": "stand_up",
+      "applies_to": "self"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.dead_again"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.514.the_foreman_s_whistle": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.514.the_foreman_s_whistle#action": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "ally",
+   "requires_state": [
+    "hears",
+    "not marked Whistled For",
+    "not self"
+   ]
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Whistled For",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "beat",
+    "applies_to": "target",
+    "most": 1,
+    "worth": {
+     "tenths": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.514.the_foreman_s_whistle#bonus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "ally",
+   "requires_state": [
+    "hears",
+    "not marked Whistled For",
+    "not self"
+   ]
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Whistled For",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "granted_weapon_attack",
+    "by": "target",
+    "unarmed": "too",
+    "worth": {
+     "tenths": 5,
+     "while": [
+      "acted"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.514.the_foreman_s_whistle#pockets": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "hands_in_pockets",
+      "label": "Hands in the pockets: nothing harmful by your own hand",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "no_harm_to": "all",
+       "no_attacks": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.515.the_governor_s_wife_s_theatre_gloves": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.515.the_governor_s_wife_s_theatre_gloves#blow": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An attack is aimed at you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "self_only": true,
+    "where": {
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "redirect_attack",
+    "onto": {
+     "is": [
+      "enemy",
+      "within 10",
+      "your effect charmed frightened"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.515.the_governor_s_wife_s_theatre_gloves#art": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A technique is aimed at you alone",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "self_only": true,
+    "where": {
+     "by": "enemy",
+     "alone": true
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "counter_technique",
+    "against": "nothing",
+    "onto": {
+     "is": [
+      "enemy",
+      "within 10",
+      "your effect charmed frightened"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.515.the_governor_s_wife_s_theatre_gloves#used": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "not_used_to_it",
+      "label": "Attacks against you have Advantage",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "attacked_with": "ADVANTAGE"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.516.one_string_fiddle_of_the_plague_inn": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.516.one_string_fiddle_of_the_plague_inn#tune": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not tune"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 60,
+    "requires_state": "hears",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Dancer",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "tune",
+    "label": "The tune goes on: no Bonus Action, and 20 feet a turn",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 8,
+     "each": true,
+     "foe_within_ft": 60
+    },
+    "rule": {
+     "no_bonus_actions": true
+    }
+   },
+   {
+    "type": "state",
+    "name": "first_bars",
+    "label": "The first bars: you needn't move yet",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.516.one_string_fiddle_of_the_plague_inn#step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "own_turn": true,
+    "least": 5,
+    "effects": [
+     {
+      "type": "note_event",
+      "as": "steps",
+      "label": "Your steps"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Dancer",
+      "effects": [
+       {
+        "type": "retrace",
+        "of": "steps",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "to": "actor",
+    "actor": "marked Dancer",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "applies_to": "target",
+      "on_fail": [],
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Dancer",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "self": [
+     "tune",
+     "not first_bars",
+     "not moved 20"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "each": true,
+      "requires_state": "can_react",
+      "requires_mark": "Dancer",
+      "effects": [
+       {
+        "type": "compelled_walk",
+        "direction": "toward",
+        "applies_to": "target"
+       },
+       {
+        "type": "granted_weapon_attack",
+        "by": "target",
+        "at": "user",
+        "unarmed": "too",
+        "spends": "reaction"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Dancer",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Dancer",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.tune"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "any",
+    "watcher": "any_creature",
+    "self": [
+     "tune",
+     "not any_enemy marked Dancer"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.tune"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.517.the_sluice_keeper_s_wet_key": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.517.the_sluice_keeper_s_wet_key#open": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "name": "Open",
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Under Water",
+       "shape": "sphere",
+       "size_ft": 120,
+       "anchor_id": "self",
+       "follows": false,
+       "duration": {
+        "kind": "until_removed"
+       },
+       "profile": {
+        "water_depth_ft": 240
+       },
+       "inside": [
+        {
+         "id": "under_water",
+         "who": "any",
+         "name": "Under water",
+         "reading": "Ranged weapons carry a tenth as far, and Fire does no damage.",
+         "rule": {
+          "ranged_percent": 10
+         },
+         "modifiers": [
+          {
+           "field": "damage_immunity",
+           "operation": "SET",
+           "value": "FIRE"
+          }
+         ]
+        },
+        {
+         "id": "sluice_keeper",
+         "who": "self",
+         "name": "The sluice-keeper",
+         "reading": "Swims at full Speed.",
+         "speeds": {
+          "swim_speed_ft": "speed"
+         }
+        },
+        {
+         "id": "no_air",
+         "who": "any",
+         "is": "breath_dependent",
+         "name": "Holding its breath",
+         "reading": "It can't speak.",
+         "rule": {
+          "silenced": true
+         }
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "any",
+         "effects": [
+          {
+           "type": "if_target_state",
+           "states": [
+            "breath_dependent"
+           ],
+           "applies_to": "target",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Held Breath",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_removed"
+             },
+             "stacking": 4
+            },
+            {
+             "type": "if_target_state",
+             "states": [
+              "marked 4 Held Breath"
+             ],
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "exhaustion",
+               "applies_to": "target",
+               "amount": 1
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.518.a_hive_worn_as_a_hat": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.518.a_hive_worn_as_a_hat#hive": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "forced_moved"
+    ],
+    "by": "any",
+    "on": "any",
+    "within_ft": 30,
+    "watcher": "any_creature",
+    "subject": "not marked Stung",
+    "least": 5,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Stung",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.519.the_yellow_flag": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.519.the_yellow_flag#flag": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "any",
+    "watcher": "any_creature",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "catch",
+      "applies_to": "target",
+      "within_ft": 10,
+      "of_user_ft": 60
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.520.the_bottle_with_one_more_in_it": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.520.the_bottle_with_one_more_in_it#cup": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not marked 10 Cup"
+   ],
+   "button": true,
+   "free": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "any_times": true,
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Cup",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 10
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "amount": -1,
+    "duration": "until_removed",
+    "stacks": true
+   },
+   {
+    "type": "if_target_state",
+    "of": "self",
+    "states": [
+     "marked 6 Cup"
+    ],
+    "effects": [
+     {
+      "type": "exhaustion",
+      "applies_to": "self",
+      "amount": 1
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "tipsy",
+    "label": "Cups in you: more damage, less AC",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 3,
+     "while": [
+      "not marked 5 Cup"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.520.the_bottle_with_one_more_in_it#hits": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "self": "marked Cup",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "on_hit_bonus": null,
+      "inherit_damage_type": true,
+      "applies_to": "target",
+      "dice": {
+       "count_formula": "marks_within_5_cup",
+       "sides": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.520.the_bottle_with_one_more_in_it#many": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You attack with too many cups in you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "range_ft": 600,
+    "where": {
+     "by": "self"
+    }
+   },
+   "needs": [
+    "marked 6 Cup"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "redirect_attack",
+    "onto": {
+     "is": [
+      "within 5",
+      "not self"
+     ],
+     "random": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.521.the_street_painter_s_easel": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.521.the_street_painter_s_easel#paint": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Likeness",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "limit": "1"
+     },
+     {
+      "type": "state",
+      "name": "signed",
+      "label": "Your name is in the corner: an enemy beside the easel can hit you there",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "worth": {
+       "tenths": 11
+      }
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "The Easel",
+       "shape": "sphere",
+       "size_ft": 5,
+       "anchor_id": "self",
+       "follows": false,
+       "duration": {
+        "kind": "until_removed"
+       }
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "bearer_action",
+    "name": "Strike the Canvas",
+    "economy": "bonus_action",
+    "target": "enemy",
+    "range_ft": 600,
+    "computer": true,
+    "needs": [
+     "inside The Easel",
+     "not enemy"
+    ],
+    "needs_target": "bears Likeness",
+    "effects": [
+     {
+      "type": "ac_becomes",
+      "applies_to": "target",
+      "amount": 11,
+      "duration": "until_end_of_turn",
+      "worth": {
+       "tenths": 6,
+       "while": []
+      }
+     },
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "strike_with": "weapon",
+      "reach_ft": 600,
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "weapon_damage": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "name": "Strike at the Signature",
+    "economy": "bonus_action",
+    "target": "enemy",
+    "range_ft": 600,
+    "computer": true,
+    "needs": [
+     "inside The Easel",
+     "enemy"
+    ],
+    "needs_target": "signed",
+    "effects": [
+     {
+      "type": "ac_becomes",
+      "applies_to": "target",
+      "amount": 11,
+      "duration": "until_end_of_turn",
+      "worth": {
+       "tenths": 6,
+       "while": []
+      }
+     },
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "strike_with": "weapon",
+      "reach_ft": 600,
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "weapon_damage": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.522.the_conjuror_s_three_cups": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.522.the_conjuror_s_three_cups#cups": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_state": "not self"
+  },
+  "effects": [
+   {
+    "type": "swap_places",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Under a Cup",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": 1,
+    "choose": true,
+    "range_ft": 60,
+    "requires_state": [
+     [
+      "not self",
+      "not marked Under a Cup"
+     ]
+    ],
+    "choice_name": "Where Is He Now? The other one",
+    "effects": [
+     {
+      "type": "swap_places",
+      "applies_to": "target"
+     },
+     {
+      "type": "mark",
+      "mark": "Under a Cup",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Under a Cup",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.522.the_conjuror_s_three_cups#blow": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An attack is aimed at one of the three",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "any_subject": true,
+    "includes_self": true,
+    "range_ft": 600,
+    "where": {
+     "subject": "marked Under a Cup"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "allow_self_source": true,
+  "effects": [
+   {
+    "type": "redirect_attack",
+    "onto": {
+     "is": [
+      "marked Under a Cup"
+     ],
+     "random": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.522.the_conjuror_s_three_cups#art": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A technique is aimed at one of the three alone",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "allies": true,
+    "any_subject": true,
+    "includes_self": true,
+    "range_ft": 600,
+    "where": {
+     "subject": "marked Under a Cup",
+     "alone": true
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "allow_self_source": true,
+  "effects": [
+   {
+    "type": "counter_technique",
+    "against": "nothing",
+    "onto": {
+     "is": [
+      "marked Under a Cup"
+     ],
+     "random": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.523.the_bell_founder_s_tuning_fork": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.523.the_bell_founder_s_tuning_fork#note": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "any",
+    "within_ft": 60,
+    "watcher": "any_creature",
+    "same_type": true,
+    "to": "subject",
+    "subject": "not marked Rung",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Rung",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Ringing",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 3
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 1 Ringing"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "damage_types": [
+         "$triggering_type"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 2 Ringing"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "damage_types": [
+         "$triggering_type"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 3 Ringing"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "damage_types": [
+         "$triggering_type"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "any",
+    "within_ft": 60,
+    "watcher": "any_creature",
+    "same_type": false,
+    "to": "subject",
+    "subject": "marked Ringing",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Ringing",
+      "applies_to": "target",
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.524.boots_of_the_man_with_creditors": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.524.boots_of_the_man_with_creditors#left": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "other",
+    "watcher": "any_creature",
+    "optional": true,
+    "name": "He Has Just Left",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "They Know the Address",
+    "effects": [
+     {
+      "type": "state",
+      "name": "at_home",
+      "label": "You are in: no step on your own turn",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "speed_zero": true,
+       "no_teleport": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "Somebody Has Found You",
+    "self": "still",
+    "effects": [
+     {
+      "type": "state",
+      "name": "found_at_home",
+      "label": "Somebody has found you: the next hit is a Critical Hit",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "laid_open": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "any",
+    "on": "self",
+    "self": "found_at_home",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.found_at_home"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.527.the_coffin_maker_s_hammer": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "charges": 10
+ },
+ "tianxia.treasure.wondrous.527.the_coffin_maker_s_hammer#nail": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You hit a creature with the hammer",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "with": [
+      "$item"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "What do you nail shut?",
+    "count": 1,
+    "options": [
+     {
+      "label": "Its feet: Speed 0",
+      "effects": [
+       {
+        "type": "state",
+        "name": "nailed_feet",
+        "label": "Feet nailed down: Speed 0",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "rule": {
+         "speed_zero": true
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "state.nailed_feet"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "the nail in its feet",
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "piercing"
+          ]
+         }
+        ]
+       }
+      ],
+      "while_target": "not nailed_feet"
+     },
+     {
+      "label": "Its hands: no weapon attacks",
+      "effects": [
+       {
+        "type": "state",
+        "name": "nailed_hands",
+        "label": "Hands nailed: no weapon attacks",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "rule": {
+         "no_weapon_attacks": true
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "state.nailed_hands"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "the nail in its hands",
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "piercing"
+          ]
+         }
+        ]
+       }
+      ],
+      "while_target": "not nailed_hands"
+     },
+     {
+      "label": "Its mouth: it can't speak",
+      "effects": [
+       {
+        "type": "state",
+        "name": "nailed_mouth",
+        "label": "Mouth nailed shut: it can't speak",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "rule": {
+         "silenced": true
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "state.nailed_mouth"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "the nail in its mouth",
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "piercing"
+          ]
+         }
+        ]
+       }
+      ],
+      "while_target": "not nailed_mouth"
+     },
+     {
+      "label": "Its eyes: Blinded",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "blinded",
+        "applies_to": "target",
+        "duration": "until_removed"
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "blinded"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "the nail in its eyes",
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 10
+          },
+          "damage_types": [
+           "piercing"
+          ]
+         }
+        ]
+       }
+      ],
+      "while_target": "not blinded"
+     }
+    ]
+   },
+   {
+    "type": "max_hp",
+    "applies_to": "self",
+    "formula": "-5",
+    "duration": "until_long_rest",
+    "adds_up": true
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.528.the_bow_that_takes_you_along": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "weapon_hits": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "damage_types": [
+     "piercing"
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.528.the_bow_that_takes_you_along#ride": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "rides_arrows",
+      "label": "Shoots what stands beside you without Disadvantage",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "clear_shot": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "$item"
+    ],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 600,
+      "within_ft_of_target": 5,
+      "sight": false
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "$item"
+    ],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 150,
+      "to": "past_target",
+      "sight": false
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.529.the_long_laundry_pole": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "item_profile": {
+   "reach_ft": 60,
+   "strikes": "not within 20"
+  }
+ },
+ "tianxia.treasure.wondrous.529.the_long_laundry_pole#come": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy moves closer to you within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "enters_range",
+    "toward": true,
+    "min_move_ft": 5,
+    "range_ft": 60,
+    "self_only": true,
+    "where": {
+     "subject": "not within 20",
+     "self": "not marked 3 Peg"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "use_limit": "once_per_turn",
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Peg",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    },
+    "stacking": 3
+   },
+   {
+    "type": "opportunity_attack"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.529.the_long_laundry_pole#house": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "own_hit",
+     "missed"
+    ],
+    "by": "self",
+    "own_turn": true,
+    "with": [
+     "$item"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "pole_out",
+      "label": "The pole is out: Speed 10 feet at most",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "speed_at_most": 10
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.530.the_minute_hand": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.530.the_minute_hand#tick": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "no_time",
+      "label": "No Reactions and no Bonus Actions",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "no_reactions": true,
+       "no_bonus_actions": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "own_turn": true,
+    "with": [
+     "$item"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Tick",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      },
+      "stacking": 4
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 1 Tick"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "state",
+        "name": "late_1",
+        "label": "No time for a Reaction",
+        "applies_to": "target",
+        "duration": "until_end_of_its_next_turn",
+        "rule": {
+         "no_reactions": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 2 Tick"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "state",
+        "name": "late_2",
+        "label": "No time for a Bonus Action",
+        "applies_to": "target",
+        "duration": "until_end_of_its_next_turn",
+        "rule": {
+         "no_bonus_actions": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 3 Tick"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "state",
+        "name": "late_3",
+        "label": "No time to move",
+        "applies_to": "target",
+        "duration": "until_end_of_its_next_turn",
+        "rule": {
+         "speed_zero": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 4 Tick"
+      ],
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "state",
+        "name": "late_4",
+        "label": "No time for an Action",
+        "applies_to": "target",
+        "duration": "until_end_of_its_next_turn",
+        "rule": {
+         "no_actions": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.531.half_a_barn_door": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.531.half_a_barn_door#door": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "initiative",
+     "turn_end"
+    ],
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "self",
+      "name": "Which way does the door face?",
+      "count": 1,
+      "options": [
+       {
+        "label": "North",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "north",
+          "width_ft": 15,
+          "cover": 99,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "East",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "east",
+          "width_ft": 15,
+          "cover": 99,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "South",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "south",
+          "width_ft": 15,
+          "cover": 99,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "West",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "west",
+          "width_ft": 15,
+          "cover": 99,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "barn_door",
+      "label": "Behind the door: no weapon attacks, half Speed, every hit is a Critical Hit",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "no_weapon_attacks": true,
+       "speed_halved": true,
+       "laid_open": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.532.the_iron_nursemaid": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "item_profile": {
+   "strength": ""
+  }
+ },
+ "tianxia.treasure.wondrous.532.the_iron_nursemaid#nurse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "self",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Naughty",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "limit": "1"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "arms_in",
+      "label": "Arms in: no weapon attacks or Unarmed Strikes",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "no_attacks": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "Arms In, Please",
+    "effects": [
+     {
+      "type": "state",
+      "name": "sit_still",
+      "label": "Arms in: you can't move",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "speed_zero": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.sit_still"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "each": true,
+      "requires_mark": "Naughty",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "bloodied"
+        ],
+        "effects": [
+         {
+          "type": "reaction_move",
+          "applies_to": "self",
+          "direction": "away",
+          "distance_ft": 80
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "reaction_move",
+          "applies_to": "self",
+          "direction": "toward",
+          "distance_ft": 40
+         },
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 2,
+          "reach_ft": 5,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 10
+            },
+            "damage_types": [
+             "bludgeoning"
+            ],
+            "flat": 10
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.533.the_prompter_s_candle": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.533.the_prompter_s_candle#line": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A creature within 60 feet drops to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "any_drop_to_zero",
+    "range_ft": 60,
+    "any_subject": true,
+    "where": {
+     "subject": "not marked Prompted"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "use_limit": "once_per_round",
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "flat": 1
+   },
+   {
+    "type": "mark",
+    "mark": "Prompted",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stance": "helpful"
+   },
+   {
+    "type": "state",
+    "name": "speaks_its_line",
+    "label": "One more turn: nothing brings it below 1 Hit Point until it ends",
+    "applies_to": "target",
+    "duration": "until_removed",
+    "unavoidable": true,
+    "rule": {
+     "remain_at_one": true
+    }
+   },
+   {
+    "type": "creature_bar",
+    "applies_to": "target",
+    "harmful": false,
+    "bar": {
+     "joins_side": true
+    },
+    "label": "It speaks its line for the one with the candle",
+    "duration": "until_removed"
+   },
+   {
+    "type": "beat",
+    "applies_to": "target",
+    "most": 1
+   },
+   {
+    "type": "hp_cost",
+    "applies_to": "self",
+    "formula": "2*cl",
+    "unreducible": true
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.533.the_prompter_s_candle#falls": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "watcher": "any_creature",
+    "to": "actor",
+    "actor": "speaks_its_line",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.speaks_its_line"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "bar"
+     },
+     {
+      "type": "reduce_to_zero",
+      "applies_to": "target",
+      "failures": 2
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.534.the_absent_minister_s_chair": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.534.the_absent_minister_s_chair#sit": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "You are not sitting in it",
+   "needs": [
+    "not receiving"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "receiving",
+    "label": "Receiving visitors: only the Prone can harm it",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 9,
+     "while": [
+      "not receiving"
+     ]
+    },
+    "rule": {
+     "closed_to": [
+      "not friend",
+      "not prone"
+     ],
+     "untouched": true,
+     "closed_areas": true,
+     "no_weapon_attacks": true,
+     "speed_zero": true,
+     "no_teleport": true,
+     "forced_movement_immune": true
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 120,
+    "effects": [
+     {
+      "type": "state",
+      "name": "called_in",
+      "label": "Called in by whoever sits in the chair: it can kneel",
+      "applies_to": "target",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "called_in",
+    "name": "Kneel before the chair",
+    "economy": "no_action",
+    "computer": true,
+    "needs": "not prone",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "self",
+      "duration": "instant"
+     },
+     {
+      "type": "cannot_stand",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "label": "Kneeling: it can't get up before the end of its next turn"
+     },
+     {
+      "type": "state",
+      "name": "kneels",
+      "label": "Kneeling before the chair",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn",
+      "worth": {
+       "tenths": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.534.the_absent_minister_s_chair#up": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "You sit in the chair",
+   "needs": [
+    "receiving"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.receiving"
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 600,
+    "requires_state": "called_in",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.called_in"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.535.the_ladder_that_leans_on_nothing": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.535.the_ladder_that_leans_on_nothing#climb": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "You have not been on it in this fight",
+   "needs": [
+    "not on_the_ladder",
+    "not off_the_ladder"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "on_the_ladder",
+    "label": "On the ladder: one level higher in the Gap of Cultivation for each rung",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 8,
+     "while": [
+      "not on_the_ladder"
+     ]
+    },
+    "rule": {
+     "gap_levels": {
+      "mark": "Rung",
+      "each": 1
+     },
+     "speed_zero": true,
+     "no_teleport": true,
+     "loses_cover": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.535.the_ladder_that_leans_on_nothing#rungs": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "The Next Rung",
+    "self": "on_the_ladder",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Rung",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 9
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.535.the_ladder_that_leans_on_nothing#fall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "on": "self",
+    "self": "on_the_ladder",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.on_the_ladder"
+     },
+     {
+      "type": "state",
+      "name": "off_the_ladder",
+      "label": "Fallen off the ladder: one level lower in the Gap of Cultivation for each rung",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "gap_levels": {
+        "mark": "Rung",
+        "each": -1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "on": "self",
+    "self": "on_the_ladder",
+    "conditions": [
+     "prone",
+     "stunned"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.on_the_ladder"
+     },
+     {
+      "type": "state",
+      "name": "off_the_ladder",
+      "label": "Fallen off the ladder: one level lower in the Gap of Cultivation for each rung",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "gap_levels": {
+        "mark": "Rung",
+        "each": -1
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.536.the_canteen_cook_s_ladle": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.536.the_canteen_cook_s_ladle#scoop": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_save_succeeded",
+    "by": "self",
+    "technique": true,
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "nothing",
+      "applies_to": "self"
+     },
+     {
+      "type": "if_target_state",
+      "of": "self",
+      "states": [
+       "noted_event meal"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.noted_event meal"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.hot"
+       },
+       {
+        "type": "hp_cost",
+        "applies_to": "self",
+        "dice": {
+         "count": 10,
+         "sides": 10
+        },
+        "unreducible": true
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "note_event",
+        "as": "meal",
+        "label": "A portion of somebody else's technique"
+       },
+       {
+        "type": "state",
+        "name": "hot",
+        "label": "Hot: serve it before your next turn ends",
+        "applies_to": "self",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "self": [
+     "noted_event meal",
+     "not hot"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.noted_event meal"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.hot"
+     },
+     {
+      "type": "hp_cost",
+      "applies_to": "self",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "unreducible": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.536.the_canteen_cook_s_ladle#serve": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "There is a portion in the ladle",
+   "needs": [
+    "noted_event meal"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "worth": {
+   "tenths": 12
+  },
+  "effects": [
+   {
+    "type": "repeat_technique",
+    "of": "meal",
+    "anew": true,
+    "free": true
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.noted_event meal"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.hot"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.537.the_bonesetter_s_four_splints": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "charges": 4
+ },
+ "tianxia.treasure.wondrous.537.the_bonesetter_s_four_splints#blow": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "creature",
+   "count": 1
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 16,
+     "sides": 10
+    },
+    "damage_types": [
+     "force"
+    ],
+    "formula": "5*key"
+   },
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "direction": "away",
+    "distance_ft": 60
+   },
+   {
+    "type": "choose_effects",
+    "applies_to": "self",
+    "name": "Which limb does it cost?",
+    "count": 1,
+    "options": [
+     {
+      "label": "A hand: Disadvantage on weapon attacks",
+      "effects": [
+       {
+        "type": "state",
+        "name": "broken_hand",
+        "label": "A broken hand: Disadvantage on weapon attacks",
+        "applies_to": "self",
+        "duration": "until_long_rest",
+        "rule": {
+         "weapon_attacks_have": "DISADVANTAGE"
+        }
+       }
+      ],
+      "while": [
+       "not broken_hand"
+      ]
+     },
+     {
+      "label": "The other hand: no weapon attacks",
+      "effects": [
+       {
+        "type": "state",
+        "name": "broken_hands",
+        "label": "Two broken hands: no weapon attacks",
+        "applies_to": "self",
+        "duration": "until_long_rest",
+        "rule": {
+         "no_weapon_attacks": true
+        }
+       }
+      ],
+      "while": [
+       "broken_hand",
+       "not broken_hands"
+      ]
+     },
+     {
+      "label": "A foot: half Speed",
+      "effects": [
+       {
+        "type": "state",
+        "name": "broken_foot",
+        "label": "A broken foot: half Speed",
+        "applies_to": "self",
+        "duration": "until_long_rest",
+        "rule": {
+         "speed_halved": true
+        }
+       }
+      ],
+      "while": [
+       "not broken_foot"
+      ]
+     },
+     {
+      "label": "The other foot: Speed 0",
+      "effects": [
+       {
+        "type": "state",
+        "name": "broken_feet",
+        "label": "Two broken feet: Speed 0",
+        "applies_to": "self",
+        "duration": "until_long_rest",
+        "rule": {
+         "speed_zero": true
+        }
+       }
+      ],
+      "while": [
+       "broken_foot",
+       "not broken_feet"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.538.the_goat": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.538.the_goat#goat": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You or a friend within 60 feet fails a save",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_save_failed",
+    "range_ft": 60,
+    "includes_self": true,
+    "any_subject": true,
+    "where": {
+     "subject": "friend"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "set_outcome",
+    "outcome": "nothing",
+    "applies_to": "target"
+   },
+   {
+    "type": "mark",
+    "mark": "Borne",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 10
+   },
+   {
+    "type": "choose_effects",
+    "applies_to": "self",
+    "name": "She Has Been Counting",
+    "rolled": 10,
+    "options": [
+     {
+      "label": "A 1",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 1 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 2",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 2 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 3",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 3 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 4",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 4 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 5",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 5 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 6",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 6 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 7",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 7 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 8",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 8 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 9",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 9 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A 10",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 10 Borne"
+        ],
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "self",
+          "dice": {
+           "count_formula": "marks_within_0_borne+marks_within_0_borne+marks_within_0_borne+marks_within_0_borne",
+           "sides": 10
+          },
+          "unreducible": true
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Borne",
+          "applies_to": "self",
+          "all": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.539.the_mayfly_s_matchbox": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.539.the_mayfly_s_matchbox#open": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "name": "Slide the matchbox open",
+    "effects": [
+     {
+      "type": "state",
+      "name": "matchbox_open",
+      "label": "The matchbox is open: two turns in each of three rounds, then evening",
+      "applies_to": "self",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "self": "matchbox_open",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "of": "self",
+      "states": [
+       "afternoon"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.afternoon"
+       },
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "marked 3 Day"
+        ],
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.matchbox_open"
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Day",
+          "applies_to": "self",
+          "all": true
+         },
+         {
+          "type": "reduce_to_zero",
+          "applies_to": "self"
+         },
+         {
+          "type": "stabilize",
+          "applies_to": "self"
+         },
+         {
+          "type": "state",
+          "name": "evening",
+          "label": "Evening: nothing heals you until a Long Rest",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "rule": {
+           "healing_denied": true
+          }
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Day",
+        "applies_to": "self",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stacking": 3
+       },
+       {
+        "type": "state",
+        "name": "afternoon",
+        "label": "Another turn right after this one",
+        "applies_to": "self",
+        "duration": "until_removed"
+       },
+       {
+        "type": "beat",
+        "applies_to": "self",
+        "most": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.540.the_censor_s_scissors": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.540.the_censor_s_scissors#cut": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy within 120 feet uses a technique that costs CP",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 120,
+    "where": {
+     "by": "enemy",
+     "self": "has paid technique",
+     "paid": true
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ability_lockout",
+    "applies_to": "target",
+    "pick": "triggering",
+    "duration": "until_long_rest"
+   },
+   {
+    "type": "ability_lockout",
+    "applies_to": "self",
+    "pick": "dearest",
+    "duration": "until_long_rest"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.541.hat_of_other_people_s_feathers": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.541.hat_of_other_people_s_feathers#pluck": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy within 30 feet drops to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "any_drop_to_zero",
+    "range_ft": 30,
+    "any_subject": true,
+    "where": {
+     "on": "enemy",
+     "self": "not marked 5 Feather"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "take_ability",
+    "seen": true,
+    "applies_to": "target",
+    "duration": "until_removed"
+   },
+   {
+    "type": "mark",
+    "mark": "Feather",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 5
+   },
+   {
+    "type": "state",
+    "name": "fine_feathers",
+    "label": "Everybody knows whose feathers those are: enemies have Advantage on attacks against you",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "rule": {
+     "attacked_with": "ADVANTAGE"
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.542.the_cuckoo_from_a_broken_clock": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.542.the_cuckoo_from_a_broken_clock#twice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "self": "not cuckoo_speaks",
+    "own_turn": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "note_event",
+      "as": "cuckoo",
+      "label": "What the cuckoo will say again"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "name": "It Says Everything Twice",
+    "self": "noted_event cuckoo",
+    "effects": [
+     {
+      "type": "state",
+      "name": "cuckoo_speaks",
+      "label": "The cuckoo speaks",
+      "applies_to": "self",
+      "duration": "until_removed"
+     },
+     {
+      "type": "repeat_technique",
+      "of": "cuckoo",
+      "free": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.cuckoo_speaks"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.noted_event cuckoo"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "self",
+    "technique": true,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "formula": "trigger_damage",
+      "damage_types": [
+       "$triggering_type"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.543.stone_in_the_left_shoe": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.543.stone_in_the_left_shoe#walk": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "stone_in_shoe",
+      "label": "There is a stone in your shoe: you can't fly",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "flight_disabled": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "own_turn": true,
+    "gait": [
+     "walk"
+    ],
+    "effects": [
+     {
+      "type": "hp_cost",
+      "applies_to": "self",
+      "formula": "trigger_tens_0_200_5+trigger_tens_0_200_5+trigger_tens_0_200_5",
+      "unreducible": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "own_turn": true,
+    "self": "charged 5",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count_formula": "straight_fives_16",
+       "sides": 10
+      },
+      "damage_types": [
+       "$triggering_type"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.544.the_paper_crown": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.544.the_paper_crown#kneel": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An enemy within 60 feet drops to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "any_drop_to_zero",
+    "range_ft": 60,
+    "any_subject": true,
+    "where": {
+     "on": "enemy",
+     "subject": "not marked Has Knelt",
+     "self": "not crown_gone"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "optional": true,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "max_hp_divisor": 2
+     },
+     {
+      "type": "creature_bar",
+      "applies_to": "target",
+      "harmful": false,
+      "bar": {
+       "joins_side": true
+      },
+      "label": "It knelt: it fights for whoever wears the crown",
+      "duration": "until_removed"
+     },
+     {
+      "type": "mark",
+      "mark": "Has Knelt",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stance": "helpful"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.544.the_paper_crown#paper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "self",
+    "types": [
+     "fire"
+    ],
+    "self": "not crown_gone",
+    "effects": [
+     {
+      "type": "state",
+      "name": "crown_gone",
+      "label": "The paper crown is gone until dawn",
+      "applies_to": "self",
+      "duration": "until_removed"
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Has Knelt",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "bar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "any",
+    "on": "self",
+    "conditions": [
+     "soaked"
+    ],
+    "self": "not crown_gone",
+    "effects": [
+     {
+      "type": "state",
+      "name": "crown_gone",
+      "label": "The paper crown is gone until dawn",
+      "applies_to": "self",
+      "duration": "until_removed"
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Has Knelt",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "bar"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.545.the_dormer_window": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.545.the_dormer_window#open": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not at_the_window"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 600
+   },
+   {
+    "type": "state",
+    "name": "at_the_window",
+    "label": "At home behind the window: only what is within 10 feet can harm you",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 12,
+     "while": [
+      "not at_the_window",
+      "not any_enemy within 10"
+     ]
+    },
+    "rule": {
+     "closed_to": [
+      "not friend",
+      "not within 10"
+     ],
+     "untouched": true,
+     "closed_areas": true,
+     "speed_zero": true,
+     "forced_movement_immune": true
+    }
+   },
+   {
+    "type": "state",
+    "name": "curtain",
+    "label": "With an enemy at the curtain no friend farther off can help you",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "rule": {
+     "closed_to": [
+      "friend",
+      "not within 10",
+      "any_enemy within 10"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.545.the_dormer_window#move": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "at_the_window",
+    "not any_enemy within 10"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.545.the_dormer_window#close": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "at_the_window",
+    "not any_enemy within 10"
+   ],
+   "button": true,
+   "free": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.at_the_window"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.curtain"
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.546.the_old_couple_s_rings": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.wondrous.546.the_old_couple_s_rings#give": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "choose": true,
+      "sight": false,
+      "range_ft": 300,
+      "exclude_self": true,
+      "choice_name": "Who wears the other ring?",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Other Ring",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stance": "helpful"
+       },
+       {
+        "type": "take_ability",
+        "from": "all",
+        "applies_to": "target",
+        "duration": "until_removed"
+       },
+       {
+        "type": "take_ability",
+        "from": "all",
+        "to": "target",
+        "applies_to": "target",
+        "duration": "until_removed"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.wondrous.546.the_old_couple_s_rings#till": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "enemy",
+    "on": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Other Ring",
+      "effects": [
+       {
+        "type": "catch",
+        "applies_to": "target",
+        "within_ft": 600,
+        "of_user_ft": 600,
+        "of": "self"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "enemy",
+    "on": "ally",
+    "watcher": "any_creature",
+    "subject": "marked Other Ring",
+    "effects": [
+     {
+      "type": "catch",
+      "applies_to": "self",
+      "within_ft": 600,
+      "of_user_ft": 600,
+      "of": "marked Other Ring"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "drop_to_zero",
+    "by": "any",
+    "on": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 600,
+      "requires_mark": "Other Ring",
+      "effects": [
+       {
+        "type": "reduce_to_zero",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "by": "any",
+    "on": "ally",
+    "watcher": "any_creature",
+    "subject": "marked Other Ring",
+    "effects": [
+     {
+      "type": "reduce_to_zero",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.007.the_broom_behind_the_door": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "effects": [
+   {
+    "type": "end_areas",
+    "kinds": [
+     "any"
+    ],
+    "applies_to": "area"
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "other_creatures_in_area",
+    "select": "all",
+    "count": "all"
+   },
+   {
+    "type": "save",
+    "ability": "cha",
+    "applies_to": "other_creatures_in_area",
+    "worth": {
+     "tenths": 13,
+     "each": true,
+     "foe_within_ft": 30
+    },
+    "on_fail": [
+     {
+      "type": "leaves_fight",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.008.the_long_straw": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.008.the_long_straw#straw": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "subject": "fewer hp",
+    "effects": [
+     {
+      "type": "reduce_to_zero",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "other",
+    "on": "self",
+    "actor": "not fewer hp",
+    "effects": [
+     {
+      "type": "reduce_to_zero",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.009.an_old_dog_and_one_ball": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.009.an_old_dog_and_one_ball#fetch": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not ball_away"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "What is he to bring?",
+    "count": 1,
+    "options": [
+     {
+      "label": "What it holds",
+      "effects": [
+       {
+        "type": "take_object",
+        "weapon_only": true,
+        "name": "Fetch"
+       }
+      ],
+      "while_target": "not empty_handed"
+     },
+     {
+      "label": "What it is concentrating on",
+      "effects": [
+       {
+        "type": "take_ability",
+        "from": "concentration",
+        "applies_to": "target",
+        "duration": "until_removed"
+       },
+       {
+        "type": "end_concentration",
+        "applies_to": "target"
+       }
+      ],
+      "while_target": "concentrating"
+     },
+     {
+      "label": "Its breath: a quarter of the Hit Points it has left",
+      "effects": [
+       {
+        "type": "hp_cost",
+        "applies_to": "target",
+        "current_part": 4,
+        "restore_times": 1,
+        "unreducible": true,
+        "leaves": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "ball_at_its_feet",
+    "label": "The ball lies at its feet: it can throw it at you",
+    "applies_to": "target",
+    "duration": "until_removed",
+    "harmful": true
+   },
+   {
+    "type": "state",
+    "name": "ball_away",
+    "label": "The ball is out there",
+    "applies_to": "self",
+    "duration": "until_removed"
+   },
+   {
+    "type": "mark",
+    "mark": "Ball",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "bearer_action",
+    "state": "ball_at_its_feet",
+    "name": "Throw the Ball Back",
+    "economy": "bonus_action",
+    "computer": true,
+    "effects": [
+     {
+      "type": "hp_cost",
+      "applies_to": "owner",
+      "current_part": 4,
+      "restore_times": 1,
+      "unreducible": true,
+      "leaves": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ball_at_its_feet"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "owner",
+      "condition": "state.ball_away"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.009.an_old_dog_and_one_ball#ball": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "own_turn_start"
+    ],
+    "by": "self",
+    "self": "ball_away",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 5,
+      "requires_mark": "Ball",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "state.ball_at_its_feet"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Ball",
+        "applies_to": "target"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.ball_away"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "by": "any",
+    "on": "any",
+    "subject": "marked Ball",
+    "watcher": "any_creature",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.ball_at_its_feet"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Ball",
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ball_away"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.010.the_cradle_with_a_cloth_over_it": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.010.the_cradle_with_a_cloth_over_it#stir": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "any",
+    "within_ft": 60,
+    "watcher": "any_creature",
+    "self": "not crying",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Stirred",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 12
+     },
+     {
+      "type": "if_target_state",
+      "of": "self",
+      "states": [
+       "marked 12 Stirred"
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "name": "crying",
+        "label": "It is awake, and cries",
+        "applies_to": "self",
+        "duration": "until_removed"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Stirred",
+        "applies_to": "self",
+        "all": true
+       },
+       {
+        "type": "extra_targets",
+        "who": "any",
+        "count": "any",
+        "choose": false,
+        "sight": false,
+        "range_ft": 300,
+        "exclude_self": true,
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 30,
+           "sides": 10
+          },
+          "damage_types": [
+           "thunder"
+          ],
+          "unreducible": true
+         }
+        ]
+       },
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "dice": {
+         "count": 15,
+         "sides": 10
+        },
+        "damage_types": [
+         "thunder"
+        ],
+        "unreducible": true
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.crying"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.010.the_cradle_with_a_cloth_over_it#sing": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "marked Stirred"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Stirred",
+    "applies_to": "self",
+    "count": 3
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.010.the_cradle_with_a_cloth_over_it#jog": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Stirred",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 12
+   },
+   {
+    "type": "mark",
+    "mark": "Stirred",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 12
+   },
+   {
+    "type": "mark",
+    "mark": "Stirred",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 12
+   },
+   {
+    "type": "if_target_state",
+    "of": "self",
+    "states": [
+     "marked 12 Stirred"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "crying",
+      "label": "It is awake, and cries",
+      "applies_to": "self",
+      "duration": "until_removed"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Stirred",
+      "applies_to": "self",
+      "all": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 300,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 30,
+         "sides": 10
+        },
+        "damage_types": [
+         "thunder"
+        ],
+        "unreducible": true
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ],
+      "unreducible": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.crying"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.011.receipt_paid_in_full": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.011.receipt_paid_in_full#paid": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "self",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "formula": "trigger_damage"
+     },
+     {
+      "type": "if_target_state",
+      "of": "self",
+      "states": [
+       "any_ally not down"
+      ],
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "choose": false,
+        "sight": false,
+        "range_ft": 600,
+        "nearest": true,
+        "exclude_self": true,
+        "effects": [
+         {
+          "type": "hp_cost",
+          "applies_to": "target",
+          "formula": "trigger_damage+trigger_damage",
+          "unreducible": true
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "hp_cost",
+        "applies_to": "self",
+        "formula": "trigger_damage+trigger_damage+trigger_damage+trigger_damage+trigger_damage",
+        "unreducible": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.012.the_milestone_marked_here": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.012.the_milestone_marked_here#here": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "not milestone_set"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "milestone_set",
+    "label": "The milestone stands: every creature is 5 feet from every other",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "tenths": 8,
+     "while": [
+      "not milestone_set"
+     ]
+    },
+    "rule": {
+     "no_distance": true
+    }
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.carries_milestone"
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.012.the_milestone_marked_here#lift": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "milestone_set"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.milestone_set"
+   },
+   {
+    "type": "state",
+    "name": "carries_milestone",
+    "label": "Carrying the milestone: half Speed, no flight, no teleport",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "worth": {
+     "actions": -1
+    },
+    "rule": {
+     "speed_halved": true,
+     "flight_disabled": true,
+     "no_teleport": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.012.the_milestone_marked_here#carry": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "carries_milestone",
+      "label": "Carrying the milestone: half Speed, no flight, no teleport",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "speed_halved": true,
+       "flight_disabled": true,
+       "no_teleport": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.013.the_letter_you_haven_t_opened": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.013.the_letter_you_haven_t_opened#letter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "self",
+      "name": "Not Like This",
+      "rolled": 13,
+      "options": [
+       {
+        "label": "Line 1",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "COLD"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 2",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "SLASHING"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 3",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "PSYCHIC"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 4",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "FIRE"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 5",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "THUNDER"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 6",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "PIERCING"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 7",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "ACID"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 8",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "RADIANT"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 9",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "BLUDGEONING"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 10",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "NECROTIC"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 11",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "LIGHTNING"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 12",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "POISON"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Line 13",
+        "effects": [
+         {
+          "type": "state",
+          "name": "letter_unopened",
+          "label": "It says how you will die, and you have not opened it",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "rule": {
+           "dies_of": "FORCE"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.immortal.014.the_nightcap": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.treasure.immortal.014.the_nightcap#sleep": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "summon": {
+    "creature": "the_sleeper",
+    "arrives": "action",
+    "command": "none",
+    "command_range_ft": 1000,
+    "range_ft": 5,
+    "command_group": "the_sleeper",
+    "command_group_name": "The Sleeper",
+    "lifetime": "ends_with_summoner"
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "name": "It's Your Dream",
+    "effects": [
+     {
+      "type": "summon",
+      "group": "the_sleeper"
+     },
+     {
+      "type": "state",
+      "name": "dreaming",
+      "label": "You are the one you dream you are: nothing an enemy does reaches you",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "closed_to": [
+        "not friend"
+       ],
+       "untouched": true,
+       "closed_areas": true,
+       "forced_movement_immune": true
+      }
+     },
+     {
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": "walk",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "dreaming",
+    "effects": [
+     {
+      "type": "another_action",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "servant",
+    "subject": "my the_sleeper",
+    "watcher": "any_creature",
+    "self": "dreaming",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.dreaming"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "general_flight"
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 600,
+      "within_ft_of_target": 5,
+      "sight": false
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "formula": "trigger_damage",
+      "damage_types": [
+       "$triggering_type"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

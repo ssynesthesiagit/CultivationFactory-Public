@@ -35,9 +35,12 @@ def finish(ctx, target, kind, spec, *, point="hit_final"):
 
 
 def can_strike(actor):
-    """Recheck eligibility between native/typed strikes after reaction effects."""
+    """Recheck eligibility between native/typed strikes after reaction effects.
+    A rule ``played_by_another``: somebody else moves its body, so it strikes although it can't act."""
     from .typed_executor import condition_rules
-    return actor.active and actor.life_state in {None, 'CONSCIOUS'} and not any(row.get('no_actions') for row in condition_rules(actor))
+    rules = condition_rules(actor)
+    return actor.active and actor.life_state in {None, 'CONSCIOUS'} and (
+        not any(row.get('no_actions') for row in rules) or any(row.get('played_by_another') for row in rules))
 
 
 def notify(engine, actor, target, spec, intent, source_id, hit, attack_index=1):

@@ -61,6 +61,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return name, None  # "count": 1
     if not name or name == 'none':
         return 0, None
+    if '|' in name:  # "pb|half_trigger_up": the least of these
+        return min(formula_value(one, numbers, trigger_damage=trigger_damage)[0] for one in name.split('|')), None
     if name in {'pb', 'cl', 'array_load'}:
         return int(numbers.get(name, 0)), None
     if name == 'half_pool_spent':
@@ -90,7 +92,7 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         return int(trigger_damage or 0) // 2, None
     if name == 'trigger_to_speed':  # "the same distance, up to its Speed"
         return min(int(trigger_damage or 0), int(numbers["speed"])), None
-    if name.startswith('trigger_tens'):  # the tens of feet the event brought: "trigger_tens", or "trigger_tens_20_4": only those over 20, at most 4
+    if name.startswith('trigger_tens') and '+' not in name:  # the tens of feet the event brought: "trigger_tens", or "trigger_tens_20_4": only those over 20, at most 4
         over, most, *step = [int(part) for part in name.split('_')[2:]] or (0, 20)
         return max(0, min(most, (int(trigger_damage or 0) - over) // (step[0] if step else 10))), None
     if name == 'trigger_damage_to_double_pb':

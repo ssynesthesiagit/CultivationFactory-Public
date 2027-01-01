@@ -18,6 +18,13 @@ def restore_dice(ctx, subject, count):
         subject.turn_flags[spent] = max(0, subject.turn_flags[spent] - count)
 
 
+def spend_hit_dice(ctx, row):
+    """One of the user's own Hit Dice is gone without being rolled, and ``effects`` follow."""
+    if hit_dice_left(ctx.engine, ctx.actor):
+        te._spent_hit_dice(ctx, {"hit_dice": 1, "maximum": True}, ctx.actor)
+        te.run_effects(ctx, row["effects"])
+
+
 def recover_die(ctx, row):
     key = "typed_once_turn:recover_die"
     for subject in te.default_subjects(ctx, row):

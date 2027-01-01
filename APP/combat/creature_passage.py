@@ -341,13 +341,15 @@ def in_solid(engine, who):
     return not engine.grid.volume_legal(who.position, footprint=engine._footprint(who))
 
 
-def emerge(engine, event):
-    """Whoever loses its ``solid`` passage inside solid matter comes out in the nearest open space."""
-    if (event.payload or {}).get('condition_id') != MARK:
+def emerge(engine, event, ended):
+    """Whoever loses its ``solid`` passage inside solid matter, or was a swarm among others, comes out in the nearest open space."""
+    from .terrain_materials import placement_legal
+    swarm = ((ended or {}).get('data', {}).get('rule') or {}).get('swarm')
+    if not swarm and (event.payload or {}).get('condition_id') != MARK:
         return
     for actor_id in event.target_ids:
         who = engine.state.actors[actor_id]
-        if not who.active or solid(who) or not in_solid(engine, who):
+        if not who.active or (placement_legal(engine, who, who.position) if swarm else solid(who) or not in_solid(engine, who)):
             continue
         taken, footprint = engine._occupied_volumes_except(actor_id), engine._footprint(who)
         cells = [who.position.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)]

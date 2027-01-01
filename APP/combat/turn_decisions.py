@@ -41,9 +41,10 @@ def passes_without_decision(engine, actor_id):
     actor = state.actors[actor_id]
     if not actor.active:
         return True
-    if actor.life_state not in ("DYING", "STABLE"):
+    from .beats import EMPTY
+    if actor.life_state not in ("DYING", "STABLE") and not actor.turn_flags.get(EMPTY):
         return False
     # A downed fighter whose only legal option is End Turn (dying, stable,
-    # restrained, no action) passes on its own under every controller. Any real
+    # restrained, no action), or one whose turn is empty, passes on its own under every controller. Any real
     # option in the legal candidates keeps the normal control decision.
     return all(c.kind == "END_TURN" for c in engine.legal_candidates())

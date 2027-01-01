@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from . import tribulation
-from .relation_models import opposed
+from .relation_models import is_friend, opposed
 from .relations import relation, ALLY, ENEMY, enabled
 from .read_queries import candidate_pass, memo, read_frame, invariant_memo
 
@@ -43,7 +43,7 @@ from .gate2_runtime_models import (
     ZoneState,
 )
 from . import (
-    candidate_knowledge, cell_placement, flight, lazy_menu, movement_menu, object_interaction, objects, phasing, posture,
+    candidate_knowledge, cell_placement, creature_attachment, flight, lazy_menu, links, movement_menu, object_interaction, objects, phasing, posture,
     typed_reactions, carry, spatial_areas, area_safety, life_state, mounts)
 from .action_geometry import record_for, activate, choices, valid as origin_valid, distance
 from .action_legality import action_vetoed, deny, cannot_pay
@@ -53,6 +53,7 @@ from .attack_reach import maximum as attack_maximum, maximum
 from .candidate_knowledge import roster
 from .creature_passage import geometry, own_grid
 from .dynamic_size import CATEGORIES, current_category, steps
+from .many_bodies import struck, swarm, swarm_row
 from .falling import supported
 from .mounts import mount_of, shared_space
 from .movement_costs import surcharge, walk_edge_surcharge
@@ -66,15 +67,16 @@ from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
 from .shot_geometry import receipt as shot_receipt, scope, route, valid, length
-from .space import gap, point, saved_cell, volume
+from .space import gap, measured_apart, point, saved_cell, volume
 from .target_knowledge import Knowledge, actors_for, knowledge
-from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_square_label
+from .targeting import aim_requires_line_of_effect, line_of_effect, open_road, remembered_square_label
 from .typed_executor import _area_targets, away, presence, CP_POOLS, cp_locked, condition_rule_instances
 from .voluntary_movement import approach_bar, edge_predicate, path_allowed
-from .weapon_delivery import weapon_disabled
+from .weapon_delivery import holds_taken, weapon_disabled
 from .zones import funded_action, hazard_test
 from .technique_costs import effective
 from .cost_reductions import capped, resource
+from .d20_rewrite import unthrown
 from itertools import product
 from .condition_requirements import condition_present
 
@@ -406,7 +408,8 @@ def put_area(engine: Any, zone: Any, cell: Any, source: str) -> None:
 def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     """"As a Bonus Action, move one of your <areas> up to N feet." Either question may be declined, and
     declining either one leaves the area where it is. "area": "here" is the one the effects start from (action_geometry.here).
-    ``each``: every one of them once ("your Armaments"); ``beside``: "target": it goes to the nearest square next to the creature the row is about."""
+    ``each``: every one of them once ("your Armaments"); ``beside``: "target": it goes to the nearest square next to the creature the row is about.
+    ``toward``: "target": by itself, see _seek."""
     from . import zones
     from . import needle
     from .action_geometry import here
@@ -444,6 +447,8 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         zone = next(area for area in mine if area.zone_id == chosen_area[0])
     if eff.get("stretch_ft"):
         return _move_stretch(ctx, eff, zone, feet)
+    if eff.get("toward"):
+        return _seek(ctx, eff, zone, feet)
     cells, distances = area_destinations(engine, zone, feet)
     if eff.get("inside"):  # only to a square of the owner's area of this name
         ground = {(cell.x, cell.y) for area in zones.owned(engine, owner, eff["inside"]) for cell in area.affected_cells}
@@ -478,6 +483,25 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     from .history_feed import note
 
     note(engine, ctx.source, owner, f"{owner.display_name} moves {name} {distances[cell]} feet.")
+
+
+def _seek(ctx: Any, eff: dict[str, Any], zone: Any, feet: int) -> None:
+    """The area goes so far toward the target, the shortest way round the walls, but no farther than the first creature that is
+    not its owner: that one gets ``on_touch``, and the area is gone."""
+    from . import zones
+    from .typed_executor import run_effects
+
+    engine, goal = ctx.engine, set(ctx.engine._actor_cells(ctx.target))
+    bodies = {cell: who for who in engine.state.actors.values() if who.active and who is not ctx.actor for cell in engine._actor_cells(who)}
+    ways = engine.grid.reachable(zone.center, movement_ft=10 ** 5)
+    way = min((way for spot, way in ways.items() if (spot.x, spot.y) in goal), key=lambda way: way[1], default=((zone.center,), 0))[0]
+    steps = way[:feet // engine.grid.square_size_ft + 1]
+    cell = next((step for step in steps if (step.x, step.y) in bodies), steps[-1])
+    if cell != zone.center:
+        put_area(engine, zone, cell, ctx.source)
+    if met := bodies.get((cell.x, cell.y)):
+        zones.remove(engine, zone, "USED")
+        run_effects(ctx.on_hit_context(met), eff["on_touch"])
 
 
 def _move_stretch(ctx: Any, eff: dict[str, Any], zone: Any, feet: int) -> None:
@@ -573,7 +597,8 @@ def destination_map_pick(engine: Any, choice: dict, context: dict) -> dict[str, 
 def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0, tests_concentration: bool = True) -> int:
     """HP loss that ignores Resistance, reductions and Temporary HP."""
     from .typed_executor import condition_rules
-    floor = max([floor, *(rule.get("hp_floor", 0) for rule in condition_rules(actor))])
+    from .typed_reactions import stays_at_one
+    floor = max([floor, int(stays_at_one(actor)), *(rule.get("hp_floor", 0) for rule in condition_rules(actor))])
     amount = max(0, min(int(amount), actor.current_hp - floor))
     if amount <= 0:
         return 0
@@ -590,11 +615,16 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
     """A fixed ``amount``, or rolled ``dice``/``formula``; ``restore_times`` gives the target that many times what was lost,
     ``cap_at_missing_hp``: never more than it misses.
     ``untested``: it tests no Concentration. ``overheat``: Overheat damage. It leaves 1 HP, does not test Concentration on the technique that caused it, and a condition
-    rule ``overheat`` ("half", "none") cuts it. A rule ``hp_cost_less`` takes its amount off, down to 1."""
+    rule ``overheat`` ("half", "none") cuts it. "applies_to": "owner": whoever gave this button pays, "target": the target does; what is
+    restored then goes to the user. ``current_part`` 4: a quarter of the Hit Points it has. A rule ``hp_cost_less`` takes its amount off, down to 1."""
+    from dataclasses import replace
     from .roll_modifiers import _amount
     from .typed_executor import _effect_dice, _roll, block_healing, condition_rule_instances, condition_rules
     from .typed_amounts import effect_flat
 
+    if eff.get("applies_to") in ("owner", "target"):  # "owner": a button pressed for whoever gave it
+        payer = ctx.engine.state.actors[ctx.typed["giver"]] if eff["applies_to"] == "owner" else ctx.target
+        ctx = replace(ctx, actor=payer, target=ctx.actor, targets=[ctx.actor])
     if not ctx.actor.active:
         return  # it has left the fight
     if once := eff.get("once_per_fight"):
@@ -603,7 +633,9 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
             return
         ctx.actor.turn_flags[key] = True
     if eff.get("half_current"):
-        eff = {**eff, "amount": (ctx.actor.current_hp + 1) // 2}
+        eff = {**eff, "current_part": 2}
+    if part := eff.get("current_part"):
+        eff = {**eff, "amount": (ctx.actor.current_hp + part - 1) // part}
     amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
                                                                 formula=eff.get("formula")), "HP_COST")
     if amount > 1 and not eff.get("unreducible"):
@@ -988,7 +1020,7 @@ class Gate2Engine:
         return definition
 
     def _walking_footprint(self, actor: ActorState) -> ActorFootprintDefinition | None:
-        return None if (actor.summon or {}).get("swarm") else self._footprint(actor)
+        return None if swarm(actor) else self._footprint(actor)
 
     def _space(self, actor: ActorState, position: Position | None = None) -> tuple[ActorFootprintDefinition, Position]:
         """The shape of the space it takes up, and where that begins. In the saddle it is the mount's, up to the map's
@@ -1091,6 +1123,15 @@ class Gate2Engine:
             return rider, mount
         return None
 
+    _near_asked, _near = 0, False  # before the first event nobody holds anything
+
+    def _no_distance(self) -> bool:
+        """Rule ``no_distance`` on any creature in the fight: each is 5 feet from every other. Asked once per event."""
+        if self._near_asked != len(self.events):
+            self._near_asked = len(self.events)
+            self._near = any((held.data or {}).get("rule", {}).get("no_distance") for one in self.state.actors.values() for held in one.conditions.values())
+        return self._near
+
     def _distance_actor_to_actor(
         self,
         actor: ActorState,
@@ -1099,6 +1140,10 @@ class Gate2Engine:
         actor_position: Position | None = None,
         target_position: Position | None = None,
     ) -> int:
+        if self._no_distance():
+            return 5
+        if actor.conditions and target.conditions and (feet := measured_apart(actor, target)):
+            return feet
         body, at = self._space(actor, actor_position)
         other, there = self._space(target, target_position)
         squares = gap(at, body, there, other)
@@ -1519,7 +1564,7 @@ class Gate2Engine:
             from .movement_budget import condition_removed
             condition_removed(self, event, _ended_effect)
             from .creature_passage import emerge
-            emerge(self, event)
+            emerge(self, event, _ended_effect)
         from .state_events import dispatch
         dispatch(self, event)
         if event_type in ("CONDITION_APPLIED", "MODIFIER_APPLIED") and any(
@@ -1554,7 +1599,7 @@ class Gate2Engine:
             from .roll_modifiers import shape_check
             shape_check(self, self.state.actors[request["actor_id"]],
                         scope.get("skill") or ("Cultivation Check" if scope.get("check_kind") == "cultivation" else None), request)
-        return None
+        return unthrown(self, request) if hasattr(self, "state") else None
 
     def _rewrite_d20(self, roll: RollRecord) -> RollRecord:
         from .roll_checkpoints import rewrite_d20
@@ -1584,8 +1629,10 @@ class Gate2Engine:
             key: value for key, value in actor.turn_flags.items()
             if "_round_" in key or key.startswith("once_per_round:")
         }
+        from .beats import opens
         from .flight import begin_turn
         begin_turn(self, actor)
+        opens(actor)
         self._commanded_cui_this_turn = False
         from .movement_budget import start_turn
         from .relations import turn_sides
@@ -1666,6 +1713,10 @@ class Gate2Engine:
             self._close_turn(actor_id)
             if self.state.terminal_result is not None:
                 return
+            from . import beats
+            if beats.follows(self):
+                self._system_start_turn()
+                return
             while True:
                 self.state.current_slot_index += 1
                 if self.state.current_slot_index >= len(self.state.initiative_order):
@@ -1682,6 +1733,7 @@ class Gate2Engine:
                         self._end_match(TerminalKind.DRAW_DURATION, None, "Maximum round limit reached.")
                         return
                     self._append_event("ROUND_STARTED", SYSTEM_TURN, payload={"round": self.state.round_number})
+                    creature_attachment.turns_follow(self)
                 self.state.current_actor_id = self.state.initiative_order[self.state.current_slot_index]
                 self._summon_skip = False
                 from .turn_decisions import omits_turn
@@ -1748,7 +1800,10 @@ class Gate2Engine:
 
     def action_sources(self, actor) -> tuple[str, ...]:
         """Every catalog action the native generator walks for actor, in its order: supplemental, own, then system."""
+        from .beats import EMPTY
         from .prepared_actions import additional_sources
+        if actor.turn_flags.get(EMPTY):
+            return tuple(key for key in actor.action_ids if EMPTY in (self.action_catalog[key].parameters.get("needs") or ()))
         return (*additional_sources(self, actor), *actor.action_ids, *SYSTEM_ACTIONS)
 
     def decision_id(self, actor) -> str:
@@ -1769,6 +1824,8 @@ class Gate2Engine:
             return (self._candidate(CandidateKind.ACTION, actor, SOURCE, 'Finish fight setup'),)
         if not actor.active or actor.life_state in ("DYING", "STABLE"):
             return (self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End inactive turn"),)
+        if sources is None and actor.turn_flags.get("empty_turn"):
+            sources = (*self.action_sources(actor), SYSTEM_TURN)
         candidates: list[LegalCandidate] = []
         if (sources is None or SYSTEM_MOVE in sources) and (intent is None or self._identity_matches(intent, CandidateKind.MOVE, actor, SYSTEM_MOVE)):
             candidates.extend(self._movement_candidates(actor, intent=intent))
@@ -1875,7 +1932,7 @@ class Gate2Engine:
                              and c.source_actor_id == actor.entity_id and c.data.get("reach_ft") is not None), None)
                 if grip is not None:
                     out.append((other, int(grip.data["reach_ft"])))
-        return out
+        return out + [(other, 5) for other in links.partners(self, actor)]
 
     def _drag_multiplier(self, actor: ActorState) -> int:
         """Each foot of movement costs 1 extra foot while dragging, unless the creature is two or more sizes smaller."""
@@ -1887,11 +1944,12 @@ class Gate2Engine:
         if any(not row.get("in") or _in_state(self, actor, actor, row["in"]) for row in _traits(self, actor, "drags_freely")):
             return 1
         rank = CATEGORIES.index(current_category(self, actor)) + steps(self, actor, "act", {"carrying", "dragging"})
-        from .creature_attachment import receipt
-        passengers = (a for a in self.state.actors.values() if (c := receipt(a)) and c.data.get("passenger")
+        receipt = creature_attachment.receipt
+        passengers = (a for a in self.state.actors.values() if (c := receipt(a)) and c.data.get("passenger") and not c.data.get("light")
                       and c.data["carrier_id"] == actor.entity_id)
+        willing = [other.entity_id for other in links.partners(self, actor) if is_friend(self, other, actor)]
         return 2 if any(CATEGORIES.index(current_category(self, other)) > rank - 2
-                        for other in [*(a for a, _ in self._dragged_by(actor)), *passengers]) else 1
+                        for other in [*(a for a, _ in self._dragged_by(actor) if a.entity_id not in willing), *passengers]) else 1
 
     def _drag_along(self, actor: ActorState) -> tuple[dict[str, list[Position]], bool]:
         """Pull each grappled creature one square at a time toward its grappler until it is back within reach."""
@@ -2029,7 +2087,7 @@ class Gate2Engine:
             from .flight_decision import useful_heights
             levels = useful_heights(self, actor)
         for destination, route, route_bound in routes:
-            if (actor.summon or {}).get("swarm") and not self.grid.volume_legal(
+            if swarm(actor) and not self.grid.volume_legal(
                     destination, footprint=self._footprint(actor), occupied_cells=occupied_cells):
                 continue
             if intent is not None and destination != intent.destination:
@@ -2192,8 +2250,7 @@ class Gate2Engine:
         if action.parameters.get("requires_dropped_nearby") and not self._dropped_weapons_near(actor):
             return deny(source, 'NO_DROPPED_WEAPON', 'There is no dropped weapon within 5 feet to pick up.')
         held = action.parameters.get("requires_held_weapon")  # another fighter's weapon this actor took
-        if held and not any(c.data.get("disables_action") == held and c.data.get("held_by") == actor.entity_id
-                            for other in self.state.actors.values() for c in other.conditions.values()):
+        if held and not holds_taken(self, actor, held):
             return deny(source, 'HELD_WEAPON', 'You are not holding the weapon required for this action.')
         absent = action.parameters.get("requires_absent_condition")
         if absent and self._has_condition(actor, absent):
@@ -2303,9 +2360,9 @@ class Gate2Engine:
                         return [root]
             return reaching(action, out) or deny(source, 'NO_AREA', 'No square within range has a clear line of effect and an eligible target or permits this area effect.')
         if action.target_kind == "HOSTILE_ENTITY":
-            targets = [a for a in self.state.actors.values() if relation(self, a, actor) == ENEMY]
+            targets = [a for a in self.state.actors.values() if relation(self, actor, a) == ENEMY]
         elif action.target_kind == "ALLY_OR_SELF":
-            targets = [a for a in self.state.actors.values() if a.active and relation(self, a, actor) == ALLY]
+            targets = [a for a in self.state.actors.values() if a.active and relation(self, actor, a) == ALLY]
         elif action.target_kind == "ANY_CREATURE":
             targets = list(self.state.actors.values())
         else:
@@ -2358,7 +2415,7 @@ class Gate2Engine:
 
     def _typed_hostiles_within(self, actor: ActorState, center: Position, radius_ft: int) -> int:
         return sum(1 for other in actors_for(self, actor)
-                   if other.active and relation(self, other, actor) == ENEMY
+                   if other.active and relation(self, actor, other) == ENEMY
                    and self.grid.distance_ft(center, other.position) <= radius_ft)
 
     def _candidate(
@@ -3094,7 +3151,7 @@ class Gate2Engine:
                     with activate(self, actor, action.source_definition_id, placed[0].metadata.get("effect_origin")):
                         paid = self._pay_action(actor, action)
                     completed = (paid
-                                 and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id)
+                                 and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id, intent)
                                  and self._resolve_action(actor, action, *placed) is not False)
                 if completed:
                     self._run_final_riders("resolution_final", self, actor, action, candidate, intent)
@@ -3531,7 +3588,10 @@ class Gate2Engine:
             damage_total = damage_roll.total + correction_damage
             from .technique_interception import damage_amount
             damage_total = damage_amount(self, actor.entity_id, source_definition_id, damage_roll.roll_id, damage_total)
-            if spec.get("reroll_damage") is not None:  # low dice rolled again
+            from .typed_executor import condition_rules
+            if any(rule.get("highest_dice") for rule in condition_rules(actor)):  # every damage die shows its highest number
+                damage_total += len(damage_roll.dice) * damage_spec.sides - sum(damage_roll.dice)
+            elif spec.get("reroll_damage") is not None:  # low dice rolled again
                 damage_total = max(0, damage_total + spec["reroll_damage"](damage_roll, damage_spec.sides))
             if spec.get("for_kind"):
                 damage_total = spec["for_kind"](target, damage_total)
@@ -3621,8 +3681,8 @@ class Gate2Engine:
         from .source_authority import damage_multiplier, effective_level
         factor = 1
         from . import tempers
-        from .living_sources import harmless
-        if harmless(self, striker, source_definition_id, target):
+        from .living_sources import harmless, harms_nobody
+        if harmless(self, striker, source_definition_id, target) or striker not in (None, target) and harms_nobody(self, striker):
             return 0
         attack = self.damage_context()
         if pending and striker and attack and attack.component == "primary" and attack.attacker_id == striker.entity_id:
@@ -3642,6 +3702,9 @@ class Gate2Engine:
         if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
                 and typed_reactions._typed(self, source_definition_id).get("weapon"):
             pending //= 2
+        if striker is not None and any(rule.get("no_weapon_damage") for rule in condition_rules(striker)) \
+                and typed_reactions._typed(self, source_definition_id).get("weapon"):
+            pending, components = 0, ()
         if pending:
             for held in list(target.conditions.values()):
                 if held.condition_id == penalty_instances.CONDITION and held.data.get("damage_type"):
@@ -3750,6 +3813,8 @@ class Gate2Engine:
         if pending and not unreducible and self.state.zones:
             from .keyed_fields import divide
             pending = divide(self, target, pending, damage_type, source_actor_id, reaction_depth)
+        if pending and swarm_row(target):
+            pending, bypass_temp = struck(self, target, source_definition_id, source_actor_id), True
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
@@ -3758,6 +3823,10 @@ class Gate2Engine:
             for rule in condition_rules(target):
                 if rule.get("hp_floor"):
                     hp_damage = min(hp_damage, target.current_hp - rule["hp_floor"])
+            from .damage_allocation import nobody_falls
+            if hp_damage >= target.current_hp:
+                hp_damage = nobody_falls(self, target, hp_damage, damage_type, source_actor_id, reaction_depth)
+                pending = temp_absorb + hp_damage
         if pending and (dealer := self.state.actors.get(source_actor_id)):
             for held in list(dealer.conditions.values()):
                 if (held.data.get("rule") or {}).get("ends_on_dealing_damage"):
@@ -4019,7 +4088,8 @@ class Gate2Engine:
         self._append_event("CONCENTRATION_STARTED",source_id,actor_id=actor.entity_id)
 
     def _end_concentration(self,actor:ActorState,reason:str) -> None:
-        if actor.concentration is None:return
+        from . import concentration  # the ones it still holds, and what nothing can break (combat/concentration.py)
+        if actor.concentration is None or concentration.spared(self,actor,reason):return
         conc=actor.concentration
         # Detach this exact copy before a zone or other ending subscriber can
         # re-enter Concentration cleanup. The local snapshot retains ownership.
@@ -4027,7 +4097,6 @@ class Gate2Engine:
         if conc.zone_id and conc.zone_id in self.state.zones:
             from .zones import remove
             remove(self, self.state.zones[conc.zone_id], reason)
-        from . import concentration  # the ones it still holds (combat/concentration.py)
         concentration.end_conditions(self,actor,conc.source_definition_id,conc.started_sequence,reason)  # this copy's own, not another copy's
         concentration.end_summons(self,actor,conc.source_definition_id,reason)  # a Concentration summon (the Painted Beast) leaves with it
         self._append_event("CONCENTRATION_ENDED",conc.source_definition_id,actor_id=actor.entity_id,payload={"reason":reason,"started_sequence":conc.started_sequence})
@@ -4036,10 +4105,11 @@ class Gate2Engine:
 
     def _concentration_check(self,actor:ActorState,hp_damage:int, *, source_actor_id=None, damage_source_id=None,
                              owed_sequence: int | None = None) -> None:
-        dc=max(10,hp_damage//2)
+        from . import concentration  # Advantage/Disadvantage on Concentration saves (Breath Seal ...)
+        pressed=concentration.pressed(self,actor)
+        dc=max(10,hp_damage if pressed else hp_damage//2)
         from .save_context import use_held_save
         held = use_held_save(self, actor, source_actor_id, damage_source_id, dc)
-        from . import concentration  # Advantage/Disadvantage on Concentration saves (Breath Seal ...)
         mode_sources = []
         # owed_sequence: the save was already due when this damage landed (combat/attached_concentration.py);
         # a one-use mode applied after that moment belongs to the following save.
@@ -4057,7 +4127,7 @@ class Gate2Engine:
             on_own_event(self, actor, None, "losing_concentration")
             failed = self._typed_roll_outcome.pop(actor.entity_id, None) != "success"
         if failed and not concentration.upkeep(self, actor, failed=True):
-            if concentration.linked(self, actor):
+            if pressed or concentration.linked(self, actor):
                 concentration.end_all_held(self, actor, "FAILED_DAMAGE_CHECK")
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
 
@@ -4735,6 +4805,11 @@ class Gate2Engine:
                 receipts.append(condition_source(self, target, row, far['mode'], f"attacked from beyond {far['feet']} feet", condition=condition))
                 advantage=advantage or far['mode']=='ADVANTAGE'
                 disadvantage=disadvantage or far['mode']=='DISADVANTAGE'
+            below = actor.position.z < target.position.z and row.get('attacked_from_below')  # "attacks from below have Disadvantage"
+            if below:
+                receipts.append(condition_source(self, target, row, below, 'attacked from below', condition=condition))
+                advantage=advantage or below=='ADVANTAGE'
+                disadvantage=disadvantage or below=='DISADVANTAGE'
             shot = ranged and row.get('ranged_attacked_with')  # "ranged attacks against you have Disadvantage"
             if shot:
                 receipts.append(condition_source(self, target, row, shot, 'ranged attacks against this creature', condition=condition))
@@ -4848,6 +4923,8 @@ class Gate2Engine:
         return False
     def _target_in_range(self,actor:ActorState,target:ActorState,action:ActionDefinition) -> bool:
         """A target with within_sense must be in that sense's reach. ``in_reach_of`` grants an Aspect or unarmed option ("grapple") reach."""
+        if open_road(actor, target, action):
+            return True
         max_ft=maximum(self,actor,action)
         if not origin_valid(self, actor, action):
             return False

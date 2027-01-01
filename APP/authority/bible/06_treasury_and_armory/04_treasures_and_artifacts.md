@@ -1,6 +1,6 @@
-# Wondrous Treasures, Immortal Artifacts & Treasure Sets (456 Entries, 9 Sets)
+# Wondrous Treasures, Immortal Artifacts & Treasure Sets (726 Entries, 9 Sets)
 
-All **456 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
+All **726 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
 
 ---
 
@@ -41,7 +41,7 @@ Cultivators wear magical regalia across distinct **body slots** modeled on class
 
 ---
 
-## Mortal Treasures (113)
+## Mortal Treasures (140)
 
 ### Grudge Compass
 **Grade:** Mortal · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 8 ST · *Aspects: Metal, Karma, The Hidden Eye*
@@ -608,10 +608,214 @@ It honks at trouble before trouble arrives, so nobody within 10 feet of it can b
 
 When the last of your allies who was still up goes down, you have Advantage on attack rolls until the end of your next turn.
 
+### The Only Arrow
+**Grade:** Mortal · **Type:** Wondrous Item (arrow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2 CC · *Aspects: Sniper, Barrage, Fate*
+
+Grey, warped, and short of a feather. While you are attuned to it you can shoot no other arrow or bolt.
+
+**It Doesn't Miss.** As an Action you shoot it from a bow or crossbow at a creature you can see within the weapon's range. There is no attack roll; it hits, and deals the weapon's damage. You always know how far away it is and in which direction.
+
+**You Have One.** The arrow stays in the creature, and it never comes back by itself. Somebody has to go there and pull it out. Within 5 feet of the creature you can do it as an Action. A friend beside the creature and within 5 feet of you can do the same and hands it to you. The creature can use its own Action to pull it out; then it holds the arrow, and you have to take it out of its hand. If the creature drops to 0 Hit Points, the arrow is still in the body, to be pulled out where it fell.
+
+### Case for Other People's Cards
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 4 ST · *Aspects: Karma, Puppetry, Beauty*
+
+A flat lacquer case with a bad hinge. There are calling cards in it, and nobody has ever seen one being put in. **They Leave a Card.** When you have beaten somebody and let them go, alive, free and with everything they own, you find their card in the case.
+
+**They Come When Asked.** As a Bonus Action you show a card, and its owner steps out from behind something within 30 feet and fights for you for three rounds. You can show one card, and can show it again after a Long Rest. Only one guest can be there at a time.
+
+**One Turn Between You.** Your guest acts on your Action: you give it up, and right after your turn they act. A guest who isn't asked only defends itself (Dodge). Every guest is as strong as you, and is one of four: the Duellist strikes hard with a sword, the Archer shoots up to 120 feet, the Wrestler seizes whoever they hit and can take the most, and the Doctor mends. At 0 Hit Points a guest is home again, alive, with a headache.
+
+### The Bailiff's Brazier
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6 CC · *Aspects: Ash, Fire, Karma*
+
+An iron pan on three legs, one of them a spoon. Put something you own into it and it is gone for good, and the fire does once, at full size, what the thing did every day.
+
+**Burn It.** As a Bonus Action you put a thing of your own into the fire. There are six kinds of things, and you can burn each kind once in a fight. You carry six things worth burning and find new ones during a Long Rest. **Something Dear.** Once in a fight the thing is one that somebody fond of you gave you. Then the fire uses twice as many dice, and where it has no dice the enemy has Disadvantage on the save.
+
+**What Cut or Struck.** A knife, an axe, a flail: each creature in a 15-foot cone makes a Dexterity save and takes 2d6 Fire damage, half on a success.
+
+**What Was Worn.** A coat, a hat, boots: you and up to two allies within 30 feet each have 2d6 Temporary Hit Points.
+
+**What Stood in a Room.** A chair, a bed, a door: a wall of smoke and embers 20 feet long, 10 feet high and 5 feet thick stands within 30 feet until the start of your next turn. Nobody sees through it, and whoever goes into it takes 2d6 Fire damage.
+
+**What Held Something.** A pot, a basket, a purse: one enemy within 30 feet makes a Strength save or is Restrained until the end of its next turn.
+
+**What Was Eaten or Drunk.** You or an ally within 10 feet regains 2d6 Hit Points.
+
+**What Was Read, Played or Prayed To.** One enemy within 60 feet makes a Wisdom save or is Silenced and has no Reactions until the end of its next turn.
+
+### The Point That Stayed In
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 4 ST · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack that deals 1d8 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, if it is within 30 feet of you and you can see it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Pulling It Out.** The creature can pull the point out as an Action. It takes 1d8 Slashing damage, which nothing reduces, and the point comes out.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points or finishes a Long Rest.
+
+### Jacket of the Archery Dummy
+**Grade:** Mortal · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3 CC · *Aspects: Guardian, Weapons, Retribution*
+
+Whatever weapon hits you while you wear this straw jacket stays in you, and its owner is left with an empty hand. You can pull it out and use it, and that hurts as much as it did going in. You can't wear the jacket over armour.
+
+**It Sticks.** The blow does its ordinary damage, and the weapon stays in you, unless its Refinement bonus is higher than +0 or there is something in you already. Arrows stick too. What was only picked up to hit with doesn't. A thing in you takes 5 feet off your Speed, down to 5 feet.
+
+**Pull It Out.** Once on each of your turns, without an Action, you can pull one out. You take its damage dice, without modifiers, and nothing reduces them. Then you have the weapon in your hand and can fight with it. An arrow is broken afterwards.
+
+**So Can They.** Its owner, standing beside you, can pull the weapon out of you in place of one attack of its Attack action, and you take its damage dice then too. Nothing else brings it out, not even calling it back.
+
+### The Beggar King's Belt
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1 CC · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** The belt counts 2 of your empty places, on your body and among your Attunement Slots: each of your Unarmed Strikes deals 2 more damage, and everything that hurts you deals 2 less.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+### The Tooth You Nearly Swallowed
+**Grade:** Mortal · **Type:** Wondrous Item (Neck) · **Attunement:** No Attunement · **Appraisal:** 85 GT · *Aspects: Berserker, Retribution*
+
+A back tooth on a bootlace, and your tongue keeps looking for it. **Who Did That?** The first time in a fight that damage from an enemy makes you Bloodied, you are already on your way: you move up to your Speed towards whoever dealt it and, if they are then in reach, make one weapon attack or Unarmed Strike against them. This takes no Reaction, and the movement provokes no Opportunity Attacks. If you hit, it is a Critical Hit. Afterwards every attack against you has Advantage until the start of your next turn.
+
+### Straw Hat With Somebody's Arrow in It
+**Grade:** Mortal · **Type:** Wondrous Item (Head) · **Attunement:** No Attunement · **Appraisal:** 55 GT · *Aspects: Weapons, Armaments*
+
+The feathers of the arrow tickle your ear when it rains. **That Makes Four.** Each ranged attack that misses you leaves what was shot sticking in the hat, up to four pieces; a bolt of fire or a thrown stone counts just as well. As a Bonus Action, pull them all out at once and throw them at one creature within 30 feet: a single ranged attack, 1d8 Piercing damage for each piece. While anything is in the hat, you can't hide.
+
+### Midwife's Right-Hand Glove
+**Grade:** Mortal · **Type:** Wondrous Item (Hands) · **Attunement:** No Attunement · **Appraisal:** 140 GT · *Aspects: Life, Vitality*
+
+The palm is worn smooth, and it stings just to look at it. **Breathe, Then Shout.** As an Action, slap an ally within 5 feet who is at 0 Hit Points, and they have 1 Hit Point. If you give such an ally Hit Points back in some other way, the slap comes with it. Either way they stand up, and can at once move up to their Speed or make one attack with a weapon they hold. Each creature can be slapped back once per Long Rest.
+
+### Hired Applause
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** No Attunement · **Appraisal:** 110 GT · *Aspects: Sound, Warleader*
+
+A pair of wooden clappers, and they sound like sixty people in a good mood. **Bravo.** As an Action, applaud one friend within 60 feet who can hear you. Their next attack before the start of your next turn has Advantage, and if it hits, every one of its damage dice shows its highest number. Nobody believes applause from somebody who wants the part: once you have attacked an enemy or harmed them with a technique in this fight, the clappers only clap.
+
+### Thatcher's Long Hook
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** No Attunement · **Appraisal:** 75 GT · *Aspects: Spear, Athletics*
+
+There is moss on it from a roof in another province. **Mind Your Heads.** It always finds something to hook into: an eave, a bough, a low cloud. Once on your turn, for 5 feet of movement, you can pull yourself up and sit 20 feet above the ground you stood on, until you leave that space. As an Action, strike down with it at a creature within 20 feet that is at least 10 feet lower than you: on a hit it takes 1d10 Piercing damage plus your key modifier, and can't jump or fly until the start of your next turn.
+
+### Door Wedge, Kicked In
+**Grade:** Mortal · **Type:** Wondrous Item (carried) · **Attunement:** No Attunement · **Appraisal:** 150 GT · *Aspects: Guardian, Wood*
+
+One end is chewed, and it squeals when it bites. **This Far.** As a Bonus Action, kick it in under your own heel. Until you pull it out, which costs no Action, your Speed is 0, and nothing can push, pull or knock you down. Every enemy that comes within 5 feet of you has to stop there, and can't walk or teleport any farther on that turn. Your friends simply go around you.
+
+### Nervous Man's Chopsticks
+**Grade:** Mortal · **Type:** Wondrous Item (Head) · **Attunement:** No Attunement · **Appraisal:** 180 GT · *Aspects: Retribution, The Hidden Eye*
+
+Stuck through your hair, they click against each other before you know why. **Let Them Come.** You are never Surprised. When Initiative is rolled, you can put yourself last in the first round. If you do, then until your first turn comes, you can make one attack with a weapon or an Unarmed Strike against each enemy that comes within your reach or attacks you from there. These take no Reaction. After your first turn, they are only chopsticks again, and you look a little foolish.
+
+### Bucket and a Bored Expression
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** No Attunement · **Appraisal:** 120 GT · *Aspects: Beauty, Scoundrel*
+
+Grey water, and a handle that squeaks as it does in every house in the world. **Somebody Has to Do It.** As long as you haven't yet harmed anybody in this fight, no enemy can attack you or aim a technique at you while it can see one of your friends. Areas get you wet like everybody else. The first attack you then make has Advantage and deals 3d6 extra damage if it hits, and from that moment the bucket is a bucket.
+
+### Ladle With Tooth Marks
+**Grade:** Mortal · **Type:** Wondrous Item (Held) · **Attunement:** No Attunement · **Appraisal:** 95 GT · *Aspects: Alchemy, Hunger*
+
+It smells of vinegar, and somebody has bitten it hard.
+
+**The Cook Goes First.** When you use *Field Formula*, you can drink the Numbing Powder or the Corrosive Dregs instead of throwing it. Nothing happens yet. You can hold as many formulas as your Proficiency Bonus.
+
+**In the Face.** The next creature that hits you with a melee attack gets everything you have drunk straight in the face: each formula takes effect on it, and it has Disadvantage on the saves. If the fight ends or you drop to 0 HP first, it is all lost, and you swallowed it for nothing.
+
+### Strongman's Corset
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** No Attunement · **Appraisal:** 190 GT · *Aspects: Berserker, Vitality*
+
+Six hooks came with it, and eleven were added later with pliers. **One Hook Further.** When you enter Adrenaline, you can take the benefit of as many different Adrenaline talents as you know in the same round, not just one. Each of them costs its usual −2 AC until the start of your next turn. If you take three or more, attacks against you also have Advantage, and you cannot be Frightened, because there is no room left for it.
+
+### Tin of Floor Wax
+**Grade:** Mortal · **Type:** Wondrous Item (Hands) · **Attunement:** No Attunement · **Appraisal:** 180 GT · *Aspects: Brute, Ice*
+
+Rub it into your palms; it smells of lemon and other people's stairs. **Mind the Wall.** Once per turn, when you shove, throw or knock back a creature, it does not stop where it should. It slides on in the same direction until something stops it, or for 60 feet. Against a wall it takes 1d6 Bludgeoning damage and falls Prone. Against another creature, both of them do. While your hands are waxed, you slide the same way when somebody pushes you.
+
+### Coat With Floorboards Pressed Into the Back
+**Grade:** Mortal · **Type:** Wondrous Item (Torso / Body) · **Attunement:** No Attunement · **Appraisal:** 150 GT · *Aspects: Drunken Master, Wrestling*
+
+It belonged to somebody who was thrown out of every inn on the river and never further than the doorstep.
+
+**Comfortable Here.** Being Prone is your fighting stance. You roll about at full Speed, your attacks have no Disadvantage for it, and nobody has Advantage against you because of it. Each enemy that misses you with a melee attack while you lie there falls over you and lands Prone, unless it makes a Dexterity save. Standing up costs as much as ever.
+
+**Drop.** You can drop Prone at any time on your turn, for no action.
+
+### Doormat of a Porter Who Never Sat Down
+**Grade:** Mortal · **Type:** Wondrous Item (Held) · **Attunement:** No Attunement · **Appraisal:** 170 GT · *Aspects: Guardian, Armaments*
+
+Two footprints are worn right through the straw, side by side. **Not While I'm Standing Here.** As a Bonus Action, you unroll the mat in your space. While you stand on it, the damage in your Held Harm Pool does not come due at the end of your turns, and the pool holds twice as much as usual. You can still use *Interpose*, but then you have left the mat. The moment you leave it, whether by your own will or not, you take everything at once. If you are still standing on it when the fight ends, the rest stays in the straw.
+
+### Straight Man's Starched Cuffs
+**Grade:** Mortal · **Type:** Wondrous Item (Wrists) · **Attunement:** No Attunement · **Appraisal:** 110 GT · *Aspects: Jester, Beauty*
+
+They crackle whenever somebody else is being funny. **I'm With Him.** When you Set the Scene, you can make an ally within 60 feet the Fool, whether they want it or not. Your Foil now fulfils *Come Closer*, *Strike the Fool* and *Ignore the Fool* with that ally instead of you, and you deliver the Punchline from wherever you are. Anyone who attacks you has therefore ignored the Fool. If an enemy hurts the Fool anyway, you can take half of the damage.
+
+### Baker's Peel
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** No Attunement · **Appraisal:** 95 GT · *Aspects: Magma, Fire, Hunger*
+
+A long flat wooden shovel, black at the lip, with flour in the grain that never comes out.
+
+**Out of the Oven.** As a Bonus Action, you slide the peel under one 5-foot square of dangerous ground within 5 feet: lava, fire, acid, ice, thorns, yours or anybody's. It comes up whole and leaves the square bare. Only ground that belongs to the place itself goes down a long way, and there is always more of it.
+
+**Serve It Hot.** In place of one attack, you slip it under a creature within 10 feet. That creature is now standing in it, and suffers what that ground does to anybody who enters it. The ground stays there.
+
+**Down the Handle.** If you still have it at the end of your next turn, it slides down the handle to you, and you are the one who is standing in it.
+
+### The Opera's Second Sun
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 180 GT · *Aspects: Radiance, Beauty, Music*
+
+Oiled paper on a bamboo pole, with a candle inside and a painted smile. **In the Limelight.** As a Bonus Action, turn the light on one creature within 60 feet other than yourself. It follows that creature until you turn it on somebody else or put the pole down. Whoever stands in it can't Hide or be Invisible. Every attack roll against them has Advantage, and so does every attack roll they make. Some people beg for it. Ask them again after the second act.
+
+### The Slap Before the Insult
+**Grade:** Mortal · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 150 GT · *Aspects: Retribution, Fate, Scoundrel*
+
+One white kid glove, the left, and the palm of it is still warm. **In Advance.** Once on each of your turns when you hit a creature, you can answer a blow that it hasn't struck yet. It takes extra damage of the same kind, 1d6 for each point of your Proficiency Bonus. Now it owes you the insult. If it hasn't hit you by the end of its next turn, you take that same damage yourself, and nothing makes it less. You are allowed to drop your guard. If it dies owing, the matter is closed.
+
+### Spade From a Day at the Sea
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** No Attunement · **Appraisal:** 60 GT · *Aspects: Sand, Earth, Jester*
+
+Tin, with a blue crab painted on it, and bent from being stood on.
+
+**Castle.** As an Action, while there is loose sand, earth or snow within 30 feet, you heap it up under one creature within 30 feet, friend or enemy, as a tower 20 feet high. An unwilling creature makes a Dexterity save. There is only room to stand: its Speed is 0 up there.
+
+**Kick It Down.** As a Bonus Action, you kick the tower down. Whoever is on top falls 20 feet, and is buried to the waist: Restrained until they dig themselves out with an Action. If you don't, the tower crumbles at the end of your next turn, and they only fall.
+
+### Smokehouse Hook
+**Grade:** Mortal · **Type:** Wondrous Item (Waist) · **Attunement:** No Attunement · **Appraisal:** 120 GT · *Aspects: Smoke, Hunger, Fire*
+
+An iron hook, black with sixty years of ham.
+
+**Cured.** Whoever ends their turn in smoke within 60 feet of the hook takes on a layer of it, up to five. It doesn't matter whose smoke it is, or whose side they're on. For each layer, everything that hurts them does 1 damage less, and their Speed is 5 feet lower. The layers last until the fight is over, or until somebody empties a bucket over them: being Soaked takes off all of them. By the fifth you are very hard to kill, and you smell wonderful.
+
+### Notebook of the Bored Constable
+**Grade:** Mortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 190 GT · *Aspects: The Hidden Eye, Fate, Ink*
+
+Ruled paper, a pencil on a string, and forty pages of *nothing to report*.
+
+**I Thought So.** At the end of your turn, you can write down what one enemy you can see will do on its next turn: attack you, attack one of your friends, spend CP, move more than 10 feet, or make no attack at all. You can't write the same line about the same creature twice running.
+
+If you are right, the next hit on it before the end of your next turn is a Critical Hit, whoever lands it. If you are wrong, it has Advantage on its next attack against you, because you were writing.
+
+### Sack of Seven Molehills
+**Grade:** Mortal · **Type:** Wondrous Item (carried) · **Attunement:** No Attunement · **Appraisal:** 140 GT · *Aspects: Trap, Earth, Jester*
+
+Jute, smelling of cold earth, and now and then something in it turns round. **It Was This One.** Once per fight, as an Action, you set seven molehills within 30 feet of you, each in a square of its own. Everybody can see them. When an enemy steps on one, you say whether it was this one. If you say no, that one is flat from now on, and the others are still waiting. If you say yes, one of your set traps goes off under its feet, wherever you had set it, and the rest were only molehills. If you have no trap set, the mole bites: 2d6 Piercing damage and Speed 0 until its next turn, or nothing if it makes a Dexterity save against your Save DC.
 
 ---
 
-## Spiritual Treasures (179)
+## Spiritual Treasures (229)
 
 ### Source-Stone Sorting Tray
 **Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Source, Earth, Harvest*
@@ -1678,10 +1882,399 @@ As an Action, plant it. Allies within 15 feet of it cannot be moved against thei
 
 Herbs ground in it by moonlight make one dose, good until the next moonrise, that restores `2d4 + 2` Hit Points as a Bonus Action.
 
+### Courtyard Wraps
+**Grade:** Spiritual · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Iron Fist, Traps, Sound*
+
+Four yards of grey cotton that never quite dry. Your hands must hold nothing. **The Blow Stays There.** Instead of one attack of your Attack action, you can strike an empty space within 5 feet of you. The blow stays hanging in that space. The first creature that enters the space or is moved into it, friend or enemy or yourself, is hit without an attack roll and takes the damage of your Unarmed Strike (at least 1d4 and your modifier). **It Has Been Waiting.** Each round it has hung there, a blow gains one more of your Unarmed Strike's damage dice, to a limit of two more. You can have as many blows hanging as your Proficiency Bonus; to hang one more, you let the oldest go. A creature can be struck by no more than two of them in a round. They fade after 10 minutes.
+
+### Courtyard Wraps (Last Knot Undone)
+**Grade:** Spiritual · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 500 GT · *Aspects: Iron Fist, Traps, Sound*
+
+The cotton has dried at last, and the last knot has come undone by itself. Your hands must hold nothing. **The Blow Stays There.** Instead of one attack of your Attack action, you can strike an empty space within 10 feet of you. The blow stays hanging in that space. The first creature that enters the space or is moved into it, friend or enemy, is hit without an attack roll and takes the damage of your Unarmed Strike (at least 1d4 and your modifier). **It Has Been Waiting.** Each round it has hung there, a blow gains one more of your Unarmed Strike's damage dice, to a limit of two more. You can have as many blows hanging as your Proficiency Bonus; to hang one more, you let the oldest go. A creature can be struck by no more than two of them in a round. They fade after 10 minutes. You pass through your own blows without setting them off.
+
+### The Turncoat
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Jester, Scoundrel, Dark*
+
+A good wool coat, blue outside and lined with red. There is a medal on each side.
+
+**Turn It.** As a Bonus Action you can turn the coat, unless you are wearing armour heavier than Light. Until you turn it back as a Bonus Action, or the fight ends, every enemy in the fight takes you for a friend. They can't choose you for an attack or for anything that is aimed at an enemy, and whatever spares, shields or heals their side does the same for you. Your own friends don't know you: whatever helps their side passes you by. What hits everybody still hits you.
+
+**It Was an Accident.** When an enemy sees you harm one of them, or force a saving throw on one, it makes a Wisdom saving throw against your save DC, once per turn. So does each enemy that sees you turn the coat. On a failure it finds an excuse for you. On a success it sees through the coat until the end of the fight.
+
+### The Only Arrow (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (arrow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sniper, Barrage, Fate*
+
+Grey, warped, and short of a feather. While you are attuned to it you can shoot no other arrow or bolt.
+
+**It Doesn't Miss.** As an Action you shoot it from a bow or crossbow at a creature you can see within the weapon's range. There is no attack roll; it hits, and deals the weapon's damage plus 2d8 piercing damage.
+
+**You Have One.** The arrow stays in the creature, and it never comes back by itself. Somebody has to go there and pull it out. Within 5 feet of the creature you can do it as a Bonus Action, and the creature takes 2d8 piercing damage. A friend beside the creature and within 5 feet of you can do the same and hands it to you. The creature can use its own Action to pull it out and takes the same damage; then it holds the arrow, and you have to take it out of its hand. If the creature drops to 0 Hit Points, the arrow is still in the body, to be pulled out where it fell.
+
+### Case for Other People's Cards (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Karma, Puppetry, Beauty*
+
+A flat lacquer case with a bad hinge. There are calling cards in it, and nobody has ever seen one being put in. **They Leave a Card.** When you have beaten somebody and let them go, alive, free and with everything they own, you find their card in the case.
+
+**They Come When Asked.** As a Bonus Action you show a card, and its owner steps out from behind something within 30 feet and fights for you until the fight ends. You can show three cards, and each of them again after a Long Rest. Only one guest can be there at a time.
+
+**One Turn Between You.** Your guest acts on your Action: you give it up, and right after your turn they act. A guest who isn't asked only defends itself (Dodge). Every guest is as strong as you, and is one of four: the Duellist strikes hard with a sword, the Archer shoots up to 120 feet, the Wrestler seizes whoever they hit and can take the most, and the Doctor mends. At 0 Hit Points a guest is home again, alive, with a headache.
+
+### The Bailiff's Brazier (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Ash, Fire, Karma*
+
+An iron pan on three legs, one of them a spoon. Put something you own into it and it is gone for good, and the fire does once, at full size, what the thing did every day.
+
+**Burn It.** As a Bonus Action you put a thing of your own into the fire. There are six kinds of things, and you can burn each kind once in a fight. You carry six things worth burning and find new ones during a Long Rest. **Something Dear.** Once in a fight the thing is one that somebody fond of you gave you. Then the fire uses twice as many dice, and where it has no dice the enemy has Disadvantage on the save.
+
+**What Cut or Struck.** A knife, an axe, a flail: each creature in a 30-foot cone makes a Dexterity save and takes 3d8 Fire damage, half on a success.
+
+**What Was Worn.** A coat, a hat, boots: you and up to two allies within 30 feet each have 3d8 Temporary Hit Points.
+
+**What Stood in a Room.** A chair, a bed, a door: a wall of smoke and embers 20 feet long, 10 feet high and 5 feet thick stands within 30 feet until the start of your next turn. Nobody sees through it, and whoever goes into it takes 3d8 Fire damage.
+
+**What Held Something.** A pot, a basket, a purse: one enemy within 30 feet makes a Strength save or is Restrained until the end of its next turn.
+
+**What Was Eaten or Drunk.** You or an ally within 10 feet regains 3d8 Hit Points.
+
+**What Was Read, Played or Prayed To.** One enemy within 60 feet makes a Wisdom save or is Silenced and has no Reactions until the end of its next turn.
+
+### The Dawn Drummer's Apron
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Music, Yang, Retribution*
+
+A scraped hide with the hair worn off, and two strings. Slap it, and somewhere a cock crows. It can't be worn over armour.
+
+**A Drum Has No Turn.** As a Bonus Action you tie the strings, and they stay tied until the fight is over. While the drum is tied, your own turn comes and goes and you can do nothing in it, and you can't take Reactions.
+
+**Whoever Hits You Gives You a Beat.** When an enemy hits you with an attack you have a beat. Each enemy can give you one a round, and you can have two in a round. A beat is a turn of its own, as soon as the present turn is over: you can move and take an Action, but no Bonus Action. For anything that lasts until a turn of yours starts or ends, a beat is such a turn. If you are Incapacitated when it comes, it is lost.
+
+**Somebody Can Drum.** A friend within 5 feet of you can use its Action to beat you. You lose Hit Points equal to twice your Cultivation Level, which nothing reduces, and have a beat.
+
+### The Point That Stayed In (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack with +1 that deals 1d8 + 1 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, if it is within 120 feet. You needn't see it, and walls don't stop it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Pulling It Out.** The creature can pull the point out as an Action. It takes 1d8 Slashing damage, which nothing reduces, and the point comes out.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points or finishes a Long Rest.
+
+### Dice of the One Throw
+**Grade:** Spiritual · **Type:** Wondrous Item (Carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Fate, Jester, Karma*
+
+You throw this yellow die once, when it gets serious, and whatever it shows is what you throw until it is over, at everything. There is no second throw.
+
+**The Number.** The die shows what your Initiative d20 shows. Until the fight is over every d20 you would roll shows that number, for attacks, saving throws, ability checks and death saving throws. Nothing changes the die: no Advantage or Disadvantage, no second roll, no luck. What is added to a roll or taken off it counts as usual. It is never a natural 20 or a natural 1, it is only a number.
+
+**Have Mine.** When another creature you can see within 30 feet is about to roll a d20 for an attack, a saving throw or an ability check, you can use your Reaction to give it your number instead: to a friend if the number is above 10, to an enemy if it is 10 or less. You can do this as often in a fight as your Proficiency Bonus.
+
+**Everybody Can Count.** Your enemies know your number.
+
+### Jacket of the Archery Dummy (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Guardian, Weapons, Retribution*
+
+Whatever weapon hits you while you wear this straw jacket stays in you, and its owner is left with an empty hand. You can pull it out and use it, and that hurts as much as it did going in. You can't wear the jacket over armour.
+
+**It Sticks.** The blow does its ordinary damage, and the weapon stays in you, unless its Refinement bonus is higher than +1 or there are 2 things in you already. Arrows stick too. What was only picked up to hit with doesn't. Each thing in you takes 5 feet off your Speed, down to 5 feet.
+
+**Pull It Out.** Once on each of your turns, without an Action, you can pull one out. You take its damage dice, without modifiers, and nothing reduces them. Then you have the weapon in your hand and can fight with it. An arrow is broken afterwards.
+
+**So Can They.** Its owner, standing beside you, can pull the weapon out of you in place of one attack of its Attack action, and you take its damage dice then too. Nothing else brings it out, not even calling it back.
+
+**Claws, Teeth and Fists.** They stick too, and their owner with them: the creature is Grappled by you, though you need no hand for it, and as long as it is held it counts as one of the things in you. In place of one attack it can tear itself loose without a roll, and you take the dice of its blow. Or it gets free in the ordinary way, against your Technique save DC. Instead of pulling something out you can let it go, which costs you nothing.
+
+### The Left-Hand Cord
+**Grade:** Spiritual · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Wrestling, Chains, Guardian*
+
+You tie your left wrist to somebody else's, and from then on where one goes, the other goes. It opens only when you both want it to, or when one of you is down.
+
+**Tie.** As a Bonus Action you tie a willing creature within 5 feet. You can do the same with an unwilling one that you hold in a grapple or have hit with an Unarmed Strike this turn, if it is no more than one size larger than you and fails a Dexterity saving throw against your Technique save DC. You can have one creature on the cord at a time, and neither of you can use the left hand.
+
+**Where One Goes.** Whoever walks, flies, is pushed, thrown or teleported takes the other along to a space within 5 feet. Whoever drags somebody who doesn't want to come pays twice the movement, and that is all the other can do about it.
+
+**What You Fall On, You Both Fall On.** If one of you falls, so does the other, and each takes the whole damage of the fall.
+
+**Untie.** On your turn, without an Action, you can open the cord if the other one wants it too. It opens by itself when one of you drops to 0 Hit Points. It can't be cut.
+
+### One Wheelbarrow, One Passenger
+**Grade:** Spiritual · **Type:** Wondrous Item (Pushed) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Protection, Qiweaving, Athletics*
+
+Whoever sits in this wheelbarrow can't be thrown out, knocked about or put off what they are doing. Whoever pushes it can do nothing but push.
+
+**Get In.** A friend no bigger than you who stands within 5 feet can get in on its own turn without an Action, if you agree. It goes where you go at your full Speed, keeps both hands free and can't move by itself. It climbs out on its own turn without an Action, and you can tip it out on yours; either way it stands beside you.
+
+**Undisturbed.** In the barrow nobody can move it or knock it Prone against its will, and no damage breaks its Concentration.
+
+**Right Behind You.** From the next round on, the passenger's turn comes directly after yours, and it stays there in the Initiative order for the rest of the fight.
+
+**Both Hands.** While you push you can only move, Dash or Dodge. You take no other Action, no Bonus Action and no Opportunity Attacks. When you Dodge, it counts for you both: until your next turn starts, attack rolls against your passenger have Disadvantage too, and it has Advantage on Dexterity saving throws.
+
+**One Wheel.** When an enemy's attack damages one of you, the other loses just as many Hit Points.
+
+### The Beggar King's Belt (Spiritual)
+**Grade:** Spiritual · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** The belt counts 4 of your empty places, on your body and among your Attunement Slots: each of your Unarmed Strikes deals 4 more damage, and everything that hurts you deals 4 less. Your fists also count as a weapon of Refinement +1, to hit and to damage.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+### The Ferryman's Pole
+**Grade:** Spiritual · **Type:** Wondrous Item (held in both hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 200 GT · *Aspects: Flowing River, Force, Karma*
+
+Once a round you can put anybody within reach of this pole down somewhere else, up to 20 feet from where they were, friend or enemy. You can hurt nobody while you hold it, and whoever gives you a coin must be put where they want to go.
+
+**Over You Go.** As a Bonus Action you choose another creature within 10 feet, no more than one size larger than you. If it doesn't want to go, it makes a Strength saving throw against your Technique save DC, and if it succeeds it stays. Otherwise you lift it over everything that is in the way and set it on its feet in a free space that you can see, no more than 20 feet from where it was. It takes no damage from the trip and gives nobody an Opportunity Attack; if somebody was holding it, it is free. You can't do this while you are Prone, Restrained, Incapacitated or flying, nor with a creature that can't be teleported.
+
+**Set Down, Not Dropped.** There must be something there to stand on. Fire, thorns and water are something, and do what they do to anybody who steps in.
+
+**A Coin Is a Coin.** On its own turn, any creature within 10 feet, enemies too, can use its Bonus Action to press a coin into your hand, and you put it where it likes, at once, by the same rules: you have no choice. That is your crossing for this round: you can put over one creature between the start of one of your turns and the next, for nothing or for a coin.
+
+**Never Yourself.** You can put over anybody but you.
+
+**Both Hands.** If you carry no weapon when Initiative is rolled, the pole is in your hands; otherwise it is an Action to take it up. While you hold it, nothing you do deals damage to anybody else, nor does a creature that you have called. On your turn you can put it down without an Action. But if you have put somebody over, you still harm nobody until the start of your next turn.
+
+### Funeral Shoes, Worn Early
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1150 GT · *Aspects: Death, Phasing*
+
+White paper soles, and they make no sound on gravel. **Already on the Way.** While you are Bloodied, you walk as the dead do: through creatures and through anything up to 5 feet thick, and over water, and nobody can make an Opportunity Attack against you. You must end your turn on a free space. While you wear the shoes, healing can't bring you above half your Hit Point maximum. They come off only at a Long Rest.
+
+### Tofu Press, Strapped On Backwards
+**Grade:** Spiritual · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 480 GT · *Aspects: Brute, Protection*
+
+It drips a little when you are hit, and it smells of beans. **Squeezed Out.** Needs Stamina Guard. Whatever damage your Stamina Guard takes away stays in the press. Your next Unarmed Strike that hits before the end of your next turn deals that much extra damage. The press holds one blow; a new one pushes out the old. It doesn't work over armor.
+
+### Rice Ladle of a Thin Kitchen
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 620 GT · *Aspects: Life, Alchemy*
+
+It scrapes the bottom of a pot that isn't there. **Somebody Goes Without.** You can serve your own portion too, without an action. Until the start of your next turn, every die you roll to heal another creature shows its highest number and costs you 2 Hit Points. Nothing lessens that, and you can't pay with your last Hit Points. In that time you can't regain Hit Points at all, and from your own healing you never do while the ladle is in your hand.
+
+### Tea for the Man Who Came to Kill You
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900 GT · *Aspects: Beauty, Soul, Spirit*
+
+It is still hot, and exactly as sweet as he takes it. **Sit Down First.** Needs Resonance. As an Action, offer the cup to a creature within 60 feet that carries your Resonance Mark. On a failed Wisdom save, it sits down with you: until the end of your next turn neither of you can attack, move or spend Cultivation Points. On each of your turns you can spend 1 Resonance and your Action to pour again, and it has no new save. It gets up at once if anybody harms it or you. If it declines, don't ask again in this fight.
+
+### Stilts of the Village Tax Collector
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 720 GT · *Aspects: Wood, Athletics, Sniper*
+
+There are teeth marks as high as a dog can reach. **I Can See You at the Back.** As a Bonus Action, get up on them, high above everybody's heads. You walk at full Speed, step over creatures and over rough ground, and nobody has Half Cover against you. But everybody goes for the legs: the first 15 points of damage that you would take go into the stilts. When they break, you fall, take 2d6 Bludgeoning damage and lie Prone. They are mended at a Short Rest.
+
+### Doorframe, Carried on the Back
+**Grade:** Spiritual · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1300 GT · *Aspects: Guardian, Armaments, Earth*
+
+Children's heights are notched into the left post. **Wipe Your Feet.** Needs Stamina. As an Action, set it down and stand in it: a paper wall runs past you, 40 feet long and 10 feet high. Nobody can cross it, break it, see through it or shoot through it. While you stand in the frame and a friend within 30 feet takes damage, you can use your Reaction and 1 Stamina to lessen it by 1d10 plus your Proficiency Bonus. At the start of each of your turns the door costs 1 Stamina. If you don't pay, or are no longer in the frame, the paper falls.
+
+### Sparring Partner's Mouthguard
+**Grade:** Spiritual · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 390 GT · *Aspects: Brute, Warleader*
+
+Two rows of teeth marks, and only one is yours. **Hit Me, I'm Cold.** Needs Stamina. Once per turn, when a friend within 5 feet of you hits an enemy, they can use their Reaction to hit you too, and not gently: you lose 1d8 Hit Points plus your Proficiency Bonus, and nothing lessens it, but it can't bring you below 1 Hit Point. For that you regain 2 Stamina, 3 from Cultivation Level 9, and your next Unarmed Strike before the end of your next turn has Advantage.
+
+### One Pair of Cymbals, Two Players
+**Grade:** Spiritual · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1100 GT · *Aspects: Sound, Metal*
+
+Yours hums whenever the other one is being carried closer. **Somebody in Between.** When Initiative is rolled, a friend within 60 feet takes the other cymbal. When you and they have both hit the same creature since the start of your last turn, and it stands between the two of you, the cymbals meet through its head. It takes 2d8 Thunder damage, 4d8 from Cultivation Level 9. On a failed Constitution save against your Save DC, it also loses its Concentration, and can't take Reactions until the end of its next turn. Once per round. One cymbal alone is a lid.
+
+### Paymaster's Open Hand
+**Grade:** Spiritual · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1450 GT · *Aspects: Warleader, Karma, Beastmastery*
+
+The palm itches, and there is always the sound of somebody counting. **Overtime.** At the end of each turn, anybody's, you can throw a coin to a companion, mount, hired fighter or summoned creature of yours within 60 feet that has an enemy within 15 feet of it. It moves up to 10 feet without provoking and makes one strike or attack at once, without a command, Action or Reaction. The first coin in a fight is 1 Gold Tael, and each further one costs twice as much as the last: 2, 4, 8, 16. The coins are gone. Nobody takes credit.
+
+### Letter Tied to a Dog
+**Grade:** Spiritual · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s), yours · **Appraisal:** 950 GT · *Aspects: Spirit Companions, Talismans, Ink*
+
+A collar with a letter case, and the corner of the letter is wet and has been carried proudly. **Only to the Addressee.** As an Action, pay for a technique of yours that takes an Action and is aimed at one creature, and put it in the case instead of using it. The case holds one letter. Once within the next minute, when your companion or summoned creature hits an enemy, the letter is delivered with it: the technique takes effect on that enemy, who saves with Disadvantage. If somebody brings one of your creatures to 0 Hit Points first, they've opened it, and it's addressed to them.
+
+### Neighbour's Hammer at Dawn
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 560 GT · *Aspects: Brute, Sound, Destruction*
+
+However softly you put it down, somebody three houses away sits up. **Some of Us Are Trying to Sleep.** Needs Stamina. When you hit a Concentrating creature with a melee weapon or an Unarmed Strike, you can spend 1 Stamina: the DC of its save is all the damage it has just taken, not half, and if it fails, everything it holds falls, not only the last thing. While you carry the hammer, you can't Concentrate either, and you can't Hide from anybody.
+
+### Bookmark Made of a Dried Fish
+**Grade:** Spiritual · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 980 GT · *Aspects: Soul, Ink*
+
+Every book it has lain in smells of low tide. **Now, Where Was I?** When a failed save would end your Concentration, the fish marks the place, and the technique goes on until the end of your next turn. If you read on in that turn, as a Bonus Action, it lasts for the time it had left, and you pay nothing. If you don't, the page is lost, and the technique with it. Once per Short Rest.
+
+### Shoes of the Man Inside the Festival Giant
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 820 GT · *Aspects: Brute, Music, Guardian*
+
+Firecracker paper sticks to the soles, and children run after you. **Look at Me!** Needs Stamina. As a Bonus Action, spend 1 Stamina: until the end of your next turn you are Large, your reach grows by 5 feet, and every Unarmed Strike that hits pushes its target 5 feet. And nobody can look past you: no enemy can aim an attack or a technique at a friend within 10 feet of you, unless it is itself within 10 feet of that friend. You can't Hide in these shoes.
+
+### Blindfold With Painted Eyes
+**Grade:** Spiritual · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1400 GT · *Aspects: Renewal, Yin, The Hidden Eye*
+
+The painted eyes blink, a little later than one expects. **Close Yours.** Needs Chakra, Cultivation Level 5. When you Rise, and your Open Palm strike hits, the creature can no longer see you until the end of its next turn. For everybody else you are there as usual, and you can close as many pairs of eyes, one after another, as you can reach. When you Fall, they all open at once. You yourself see no farther than 30 feet through the cloth.
+
+### Sling for Throwing Money Away
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 290 GT · *Aspects: Weapons, Metal, Karma*
+
+It hums contentedly as soon as your purse is open. **Good Money After Bad.** The sling shoots only coins, at a range of 120 feet. Each shot takes the place of one attack and uses your Key Ability. A Silver Tael deals 1d6 Force damage, a Gold Tael 1d10, both plus that ability's modifier. Once per turn you can load a spirit stone instead: 5d10 for a Low-Grade one, 14d10 for a Mid-Grade one, and it ignores every Resistance. What you've shot is gone, whether it hit or not. Nobody finds it afterwards, and people have looked.
+
+### Tomorrow's Flour
+**Grade:** Spiritual · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1250 GT · *Aspects: Brute, Alchemy, Time*
+
+A small sack, and it has the next day's date on it, always. **Bake It Now.** Needs Stamina. On your turn, you can throw a handful into your mouth: spend one Hit Die without rolling it, and regain 2 Stamina, 3 from Cultivation Level 9. No Action, and as many handfuls as you have Hit Dice. At your next Short Rest you'll look for them, and there will be flour on your chin.
+
+### Quiver of Late Arrows
+**Grade:** Spiritual · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900 GT · *Aspects: Barrage, Weather*
+
+Hold it to your ear and you hear a long whistling, coming nearer.
+
+**Straight Up.** In place of one attack of your Attack action, you can shoot your ranged weapon straight up. The shot stays in the sky. You can keep nine of them there.
+
+**Still Up There.** At the start of any later turn of yours, you can call them all down on creatures you choose within 120 feet, each shot with its own attack roll and your usual damage. Cover does not help against them. If you drop to 0 HP, they are lost, and the whistling stops.
+
+### Chestnut Straight From the Coals
+**Grade:** Spiritual · **Type:** Wondrous Item (Held) · **Attunement:** No Attunement · **Appraisal:** 380 GT · *Aspects: Chakra Imbuement, Fire*
+
+Nobody has ever held it long enough to peel it. **Not in My Hand.** At the start of a fight the chestnut is in your hand and holds 1d10 Fire damage. Whoever holds it at the end of their turn can toss it to a friend within 30 feet, and every catch adds 1d10, up to 6d10. Whoever holds it can spend it on a hit, for the whole sum. Then it is a cold chestnut until the next fight. If it ends two turns in the same hand, it bursts there, and that hand takes the sum instead.
+
+### Left Glove, Found Separately
+**Grade:** Spiritual · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 560 GT · *Aspects: Twin Weapons, Puppetry*
+
+It does not match the right one and has never apologised. **Minds Its Own Business.** At the end of each of your turns, your left hand makes one more attack with the weapon it holds, with your full bonuses and without using anything of yours. You do not choose the target. It goes for the enemy that damaged you last, if that one is in reach, or else for the nearest enemy. If nobody is in reach, it drums its fingers.
+
+### Bee on a Thread
+**Grade:** Spiritual · **Type:** Ring (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1350 GT · *Aspects: Flowers, Life*
+
+She is tied to your finger by one hair, and she works all day. **Setting Fruit.** When a Blossom of yours sits on a creature and is still closed at the start of your next turn, it turns into a fruit. Anyone beside it, or the one it hangs on, can pick and eat it as a Bonus Action. They regain 2d8 HP plus your key modifier, and one condition ends: Poisoned, Frightened, Blinded or Charmed. If it grew on an enemy of whoever eats it, that enemy takes 2d8 Necrotic damage plus your key modifier, which nothing reduces. An enemy can also eat one off your friends, so do not plant carelessly.
+
+### Paddle From a Mill Wheel
+**Grade:** Spiritual · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1250 GT · *Aspects: Flowing River, Water*
+
+Water still runs off it in dry weather, always downhill. Bind it to your weapon. **It All Goes Downstream.** When an attack misses you, its force stays on the paddle as 1d10. The paddle holds three misses. Your next hit with a weapon deals all of it on top, as Bludgeoning damage, once. If an attack hits you while there is anything on it, you take that hit and everything on the paddle as well.
+
+### Top Stair of a Tall House
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 480 GT · *Aspects: Gravity, Earth*
+
+Sandals cut from one plank, worn hollow in the middle. **The Long Way Down.** Once per turn, when you knock a creature Prone, it falls much further than there is room for. It lands on the same spot, but it has fallen 10 feet for each point of your Proficiency Bonus and takes the damage for it, 1d6 Bludgeoning per 10 feet. A creature that was flying falls twice as far. When an enemy knocks you Prone, you fall just as far, and your own falling arts do not help you.
+
+### Skates Made of Somebody's Shins
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 820 GT · *Aspects: Ice, Athletics*
+
+They were a gift, apparently. **Keep Moving.** On your turn, the ground turns to ice behind you. The last spaces you crossed, as many as your Proficiency Bonus plus your key modifier, are your Frost Lattice until you skate somewhere else. Each enemy you pass within 5 feet gets one of your Fracture Marks, once per turn. If you start your turn on Lattice or beside it, your Speed is doubled for that turn and you provoke no Opportunity Attacks. But you cannot stand about in skates: if you have moved less than 20 feet by the end of your turn, you fall Prone.
+
+### One Finger of a Leather Glove
+**Grade:** Spiritual · **Type:** Wondrous Item (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1450 GT · *Aspects: Iron Fist, Pressure Points*
+
+The other four went missing one at a time. **Just the Once.** Instead of a whole flurry, you can make a single Unarmed Strike with that finger. It takes your Action and your Bonus Action. If it hits, it deals the damage of two strikes, of three from Level 5 and of four from Level 11, and it carries up to three of your Form talents for no cost. A critical hit doubles all of it. If it misses, that was your turn: you also have no Reaction until your next one.
+
+### Crock of Old Sourdough
+**Grade:** Spiritual · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1000 GT · *Aspects: Life, Alchemy*
+
+It has been fed every day for two hundred years and knows its own name.
+
+**Let It Rise.** When you restore HP, you can knead the healing into the crock instead of giving it to anyone. At the start of your next turn, it has doubled. At the start of the turn after that, it is three times what you put in. One turn later it has collapsed, and there is nothing left. It rises one loaf at a time.
+
+**Break the Bread.** As a Bonus Action, you give everything that is in the crock to one creature within 30 feet, or eat it yourself.
+
+### Copper Wire From a Doorbell
+**Grade:** Spiritual · **Type:** Ring (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 260 GT · *Aspects: Lightning, Sound*
+
+Wound twice round the finger, it tickles shortly before visitors come. **Still Ringing.** Once per fight, when *Lightning Lash* hits, you can decide that the bolt does not go out. At the start of each of your turns, it jumps from the creature it is in to the nearest other one within 15 feet and strikes that for the dice of *Lightning Lash* plus your key modifier, without a roll. It does not know your friends from your enemies, or you from either. It goes on until nobody is close enough, or until the creature it is in spends an Action with both hands on the ground.
+
+### The Couple Who Cannot Agree
+**Grade:** Spiritual · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 600 GT · *Aspects: Metal, Force, Fate*
+
+Two horseshoe magnets, the bride painted red and the groom black. You can hear them straining in their box. You wear the bride.
+
+**For Better or Worse.** When you hit an enemy, you can leave the groom on it. He sits on one creature at a time, until the fight ends or until somebody pulls him off with an Action.
+
+**Hand Over the Groom.** On your turn, for no action, you leave him on a friend within 5 feet instead.
+
+**Kiss or Quarrel.** As a Bonus Action, you tell them to kiss or to quarrel: the two of you fly 20 feet together or 20 feet apart. The larger one stands still and the smaller flies all the way; equals fly half each. Whoever is stopped short by something solid takes 2d6 Bludgeoning damage.
+
+### Coconut Picker's Ankle Loop
+**Grade:** Spiritual · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1300 GT · *Aspects: Monkey Style, Wrestling, Jester*
+
+A loop of frayed rope that smells of coconut oil and somebody else's feet.
+
+**Up the Tree.** As a Bonus Action, you climb any creature of your size or larger within 5 feet, and you stay on it wherever it goes, with Advantage on your attacks against it. An attack that misses you while you are up there is compared with the tree's AC instead, and that goes for the tree's own attacks too. It can shake you off with an Action and a Strength save against your Save DC.
+
+**Under the Tree.** When a tree falls, you are under it: you are Prone and take 1d6 Bludgeoning damage.
+
+### Tray of the Only Antidote
+**Grade:** Spiritual · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 850 GT · *Aspects: Poison, Scoundrel, Life*
+
+A pedlar's tray on a greasy neck strap, with forty little bottles that all clink except one. **First Dose Free.** When you make an enemy Poisoned or give it a Dose Mark, it has had its first dose. For 1 minute it takes 2d6 Poison damage at the end of each of its turns. If it ends its turn within 5 feet of you it takes none, because there it can smell the antidote. Everybody you have poisoned knows this. No medicine or technique ends the dose, whatever it does for the Poisoned condition. You can never Hide, because of the bottles.
+
+### The Purse Nobody Dropped
+**Grade:** Spiritual · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1100 GT · *Aspects: Scoundrel, Karma, Illusion*
+
+A fat red purse that jingles only when you want it to.
+
+**Stop, Thief!** When you succeed on a Steal or a Dirty Trick against a creature, you can leave the purse in its pocket as well. Until the fight ends or it finds the thing (an Action and an Intelligence check against your Save DC), its own side takes it for the thief: their healing and their blessings pass it by.
+
+**Give It Back!** Any of them that starts a turn within 5 feet of it makes a Wisdom save, or spends its Reaction to hit it. There is only one purse, and it is always back on your belt when the next pocket comes along.
+
+### Duty Roster of the East Kitchen
+**Grade:** Spiritual · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900 GT · *Aspects: Sect Stewardship, Warleader, Authority*
+
+A board with name tags on nails, spattered with soup.
+
+**Everybody Has a Duty.** When Initiative is rolled, hang yourself and each ally under one duty for this fight.
+
+*Gate:* end your turn where you began it. *Firewood:* bring an enemy to 0 Hit Points. *Well:* heal somebody else. *Broom:* push or pull an enemy. Whoever does their duty puts a d6 in the jar, once a round each. It holds six. A round in which nobody does their duty empties it.
+
+**A Die From the Jar.** When you or an ally misses with an attack roll or fails a save, you can take a die out of the jar and add it to the roll.
+
+### Bamboo That Nobody Told to Stop
+**Grade:** Spiritual · **Type:** Weapon (Qiang) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 800 GT · *Aspects: Spear, Verdant Growth, Flowing River*
+
+A green bamboo spear with one new leaf on it, always the same leaf. You have +1 to attack and damage rolls with it.
+
+**Still Growing.** When a fight begins it is 10 feet long, and that's your reach with it. At the start of each of your turns it grows another 5 feet, up to 40. It can't hit anything that is nearer than half its length. Sooner or later you'll need a friend for the people who are standing right in front of you.
+
+**Into the Tip.** When an enemy comes nearer to you within the spear's reach, it is walking into the tip, and you can make an Opportunity Attack against it.
+
+**Over Your Knee.** As a Bonus Action, you break it over your knee, and it begins again at 10.
+
+### Leash Hung Up by the Door
+**Grade:** Spiritual · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1000 GT · *Aspects: Spirit Companions, Beastmastery, Berserker*
+
+Plaited leather with toothmarks, and a brass ring worn thin from the inside.
+
+**Off the Leash.** As a Bonus Action, you let go of a summoned creature, companion or Vessel of yours within 60 feet. For 1 minute it obeys nobody and takes no actions except this:
+
+On each of your turns, as the turn starts, it runs up to 30 feet toward whoever is nearest. That can be you. It attacks them twice, and every damage die it rolls counts as its highest number.
+
+**Feed It.** It comes back before the minute is over only if you stand beside it and feed it, with an Action and one of your Hit Dice. It regains what the die shows.
+
+### Smoked Spectacles of the Old Embroiderer
+**Grade:** Spiritual · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1200 GT · *Aspects: The Piercing Needle, Dark, Thread*
+
+Two black lenses in bent wire, shaped to somebody else's nose. **By Feel.** You never have Advantage on attack rolls while you wear them. But when you attack with Disadvantage and hit all the same, it is a Critical Hit, and for a Fatal Thrust it counts as if you had feinted. So you fence lying on the floor, in fog, in the dark, against people who Dodge, and you go looking for more trouble when there isn't enough. It takes you a minute to get them off. Strangers will try to help you across the road.
+
+### Bath Plug on a Chain
+**Grade:** Spiritual · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1450 GT · *Aspects: Water, Flowing River, Void*
+
+Cork, on sixty feet of brass chain, and always wet.
+
+**Throw the Plug.** As an Action, you throw it into a space within 30 feet. It lies there for a minute.
+
+**Down the Drain.** As a Bonus Action on a later turn, you pull it. Everything that is lying about within 60 feet of the hole runs down it: every pool, cloud, fire, web, frost, mist and field, yours, your friends' and the enemy's. Domains, walls, traps and whatever moves along with somebody stay. Whoever is standing on the hole suffers each of them as if they had just stepped into it, all together. Then the ground is clean, and quite a few people will want to speak to you.
+
+### Hat of the Beekeeper Who Said Sorry
+**Grade:** Spiritual · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1400 GT · *Aspects: Wax, Beastmastery, Flowers*
+
+Straw with a gauze veil, and it hums.
+
+**Whose Wax Did You Think It Was?** Each time one of your Wax Seals is burned, broken, torn off or used up, by you or anybody else, the owners come out of it: a swarm of bees in that space, five swarms at most, until the fight is over.
+
+**The Nearest.** At the end of each of your turns every swarm flies to the nearest creature within 30 feet that isn't wearing your Wax Seal, friend or enemy, you too, and stings it for 2d6 Poison damage. Your friends will do well to accept a seal.
 
 ---
 
-## Saint Treasures (61)
+## Saint Treasures (122)
 
 ### Sect Steward's Endless Ledger
 **Grade:** Saint · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Sect Stewardship, Ink, Space*
@@ -2172,10 +2765,474 @@ This bonus follows the Ability Enhancement rules above: it does not stack with o
 While wearing and attuned to this cloud-embroidered court cloak, you gain a **+2 enhancement bonus to Charisma**.
 This bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Charisma, may exceed your Realm's normal Ability Score Cap, applies immediately to Charisma-based checks, saves, attacks, and Save DCs, and counts toward Qi maximum and Charisma prerequisites after 24 continuous hours worn and attuned.
 
+### The Only Arrow (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (arrow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Sniper, Barrage, Fate*
+
+Grey, warped, and short of a feather. While you are attuned to it you can shoot no other arrow or bolt.
+
+**It Doesn't Miss.** As an Action you shoot it from a bow or crossbow at a creature you can see within the weapon's range. There is no attack roll; it hits, and deals the weapon's damage plus 3d8 piercing damage.
+
+**You Have One.** The arrow stays in the creature, and it never comes back by itself. Somebody has to go there and pull it out. Within 5 feet of the creature you can do it as a Bonus Action, and the creature takes 3d8 piercing damage. A friend beside the creature and within 30 feet of you can do the same and throws it to you. The creature can use its own Action to pull it out and takes the same damage; then it holds the arrow, and you have to take it out of its hand. If the creature drops to 0 Hit Points, the arrow is still in the body, to be pulled out where it fell.
+
+### Case for Other People's Cards (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Karma, Puppetry, Beauty*
+
+A flat lacquer case with a bad hinge. There are calling cards in it, and nobody has ever seen one being put in. **They Leave a Card.** When you have beaten somebody and let them go, alive, free and with everything they own, you find their card in the case.
+
+**They Come When Asked.** As a Bonus Action you show a card, and its owner steps out from behind something within 30 feet and fights for you until the fight ends. You can show five cards, and each of them again after a Long Rest. Only one guest can be there at a time: show another card, and the first one goes home.
+
+**One Turn Between You.** Your guest acts on your Action: you give it up, and right after your turn they act. A guest who isn't asked only defends itself (Dodge). Every guest is as strong as you, and is one of four: the Duellist strikes hard with a sword, the Archer shoots up to 120 feet, the Wrestler seizes whoever they hit and can take the most, and the Doctor mends. At 0 Hit Points a guest is home again, alive, with a headache.
+
+### The Bailiff's Brazier (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Ash, Fire, Karma*
+
+An iron pan on three legs, one of them a spoon. Put something you own into it and it is gone for good, and the fire does once, at full size, what the thing did every day.
+
+**Burn It.** As a Bonus Action you put a thing of your own into the fire. There are six kinds of things, and you can burn each kind once in a fight. You carry six things worth burning and find new ones during a Long Rest. The first thing you burn in a fight gives you your Bonus Action back. **Something Dear.** Once in a fight the thing is one that somebody fond of you gave you. Then the fire uses twice as many dice, and where it has no dice the enemy has Disadvantage on the save.
+
+**What Cut or Struck.** A knife, an axe, a flail: each creature in a 30-foot cone makes a Dexterity save and takes 4d8 Fire damage, half on a success.
+
+**What Was Worn.** A coat, a hat, boots: you and up to two allies within 30 feet each have 4d8 Temporary Hit Points.
+
+**What Stood in a Room.** A chair, a bed, a door: a wall of smoke and embers 20 feet long, 10 feet high and 5 feet thick stands within 30 feet until the start of your next turn. Nobody sees through it, and whoever goes into it takes 4d8 Fire damage.
+
+**What Held Something.** A pot, a basket, a purse: one enemy within 30 feet makes a Strength save or is Restrained until the end of its next turn.
+
+**What Was Eaten or Drunk.** You or an ally within 10 feet regains 4d8 Hit Points.
+
+**What Was Read, Played or Prayed To.** One enemy within 60 feet makes a Wisdom save or is Silenced and has no Reactions until the end of its next turn.
+
+### The Second Surgeon's Knife
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Blood, Life, Pressure Points*
+
+There is no edge on it. You could draw it across an apple all day. **It Opens What Was Closed.** Instead of one attack of your Attack action you can use the knife: a melee technique attack with +2 against a creature within 5 feet. It deals no damage of its own. On a hit, the largest single wound the creature has taken since the end of your last turn opens again, whoever or whatever made it, as long as it wasn't this knife. The creature takes the same damage again, of the same type, up to 10 × your Proficiency Bonus, and nothing lessens it a second time. Each wound can be opened again only once; the next hit takes the next largest. On a Critical Hit it is opened twice. **Healed Is Healed.** When the creature regains Hit Points, all its wounds are closed for the knife. Against a creature without a fresh wound the knife does nothing at all.
+
+### The Goldfish Doctor's Bowl
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Life, Blood, Water*
+
+A glass bowl of clear water that must be carried in one hand. The red fish in it have never eaten anything.
+
+**Lift It Out.** As an Action you touch a creature within 5 feet, or yourself, and lift a wound out. It regains up to 6 × your Proficiency Bonus Hit Points, and the wound swims in the bowl as red fish, worth just as many. You can do this as often as you like.
+
+**It Has to Go Somewhere.** As a Bonus Action you make a melee technique attack against an enemy within 5 feet. On a hit you tip up to 6 × your Proficiency Bonus Hit Points of wound into it, which it takes as damage that nothing lessens. On a miss the fish stay in the bowl.
+
+**Or You Keep It.** As a Bonus Action you can also tip as much into yourself.
+
+**Nobody Is Healed.** While you are attuned to the bowl, nothing else you do gives anybody Hit Points. While there are fish in the bowl you can't Dash, and you make death saving throws with Disadvantage.
+
+### The Dawn Drummer's Apron (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (Torso) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Music, Yang, Retribution*
+
+A scraped hide with the hair worn off, and two strings. Slap it, and somewhere a cock crows. It can't be worn over armour.
+
+**A Drum Has No Turn.** As a Bonus Action you tie the strings, and they stay tied until the fight is over. While the drum is tied, your own turn comes and goes and you can do nothing in it, and you can't take Reactions.
+
+**Whoever Hits You Gives You a Beat.** When an enemy hits you with an attack, or you fail a saving throw against something an enemy does, you have a beat. Each enemy can give you one a round, and you can have three in a round. A beat is a turn of its own, as soon as the present turn is over: you can move and take an Action, but no Bonus Action. For anything that lasts until a turn of yours starts or ends, a beat is such a turn. If you are Incapacitated when it comes, it is lost.
+
+**Somebody Can Drum.** A friend within 5 feet of you can use its Action to beat you. You lose Hit Points equal to twice your Cultivation Level, which nothing reduces, and have a beat.
+
+### The Point That Stayed In (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack with +2 that deals 1d8 + 2 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, anywhere on the battlefield. You needn't see it, and walls don't stop it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Pulling It Out.** The creature can pull the point out as an Action. It takes 1d8 Slashing damage, which nothing reduces, and the point comes out only if it also succeeds on a Constitution saving throw against your technique save DC.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points or finishes a Long Rest.
+
+### The Two-Man Saw
+**Grade:** Saint · **Type:** Wondrous Item (Held by Two) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Thread, Metal, Harvesting*
+
+A saw with a handle at each end, and it is always as long as the space between the two of you. Once a round you pull together, and whatever stands between you is sawn.
+
+**Both Ends.** When you roll Initiative, a friend within 60 feet can have the other handle already. In a fight you can also hand it to a friend within 5 feet, unless somebody else has it and can still stand. Each of you holds a handle in one hand, which can do nothing else.
+
+**Pull.** Once a round, while you are at most 60 feet apart and nothing solid is between you, one of you uses a Bonus Action and the other a Reaction. Every creature on the straight line between you, friends too, makes a Dexterity saving throw against your Technique save DC and takes 4d8 Slashing damage, or half on a success.
+
+**Mind Your Fingers.** Whoever is within 5 feet of one of you isn't sawn.
+
+### Jacket of the Archery Dummy (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Guardian, Weapons, Retribution*
+
+Whatever weapon hits you while you wear this straw jacket stays in you, and its owner is left with an empty hand. You can pull it out and use it, and that hurts as much as it did going in. You can't wear the jacket over armour.
+
+**It Sticks.** The blow does its ordinary damage, and the weapon stays in you, unless its Refinement bonus is higher than +2 or there are 3 things in you already. Arrows stick too. What was only picked up to hit with doesn't. Each thing in you takes 5 feet off your Speed, down to 5 feet.
+
+**Pull It Out.** Once on each of your turns, without an Action, you can pull one out. You take its damage dice, without modifiers, and nothing reduces them. Then you have the weapon in your hand and can fight with it. An arrow is broken afterwards.
+
+**So Can They.** Its owner, standing beside you, can pull the weapon out of you in place of one attack of its Attack action, and you take its damage dice then too. Nothing else brings it out, not even calling it back.
+
+**Claws, Teeth and Fists.** They stick too, and their owner with them: the creature is Grappled by you, though you need no hand for it, and as long as it is held it counts as one of the things in you. In place of one attack it can tear itself loose without a roll, and you take the dice of its blow. Or it gets free in the ordinary way, against your Technique save DC. Instead of pulling something out you can let it go, which costs you nothing.
+
+**Throw It.** In place of one attack you can pull a thing out of you, take its damage dice, and throw it at a creature within 60 feet: a technique attack that deals its dice + your modifier. A weapon lies beside that creature afterwards.
+
+### The Mason's Plumb Line
+**Grade:** Saint · **Type:** Wondrous Item (Carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Gravity, Air, Monkey Style*
+
+A lump of lead on a string. It hangs whichever way you say, straight out from the wall if you like, and that way is down for you. You take the damage of the fall, and so does whoever you land on.
+
+**Any Wall Is a Floor.** You walk on walls and ceilings as on level ground, at your usual Speed and with both hands free.
+
+**You Fall That Way.** Once on your turn, without an Action, you choose one of the eight directions of the map in which the first 10 feet are free, and fall that way in a straight line until something stops you, at most 500 feet. It costs no movement and provokes no Opportunity Attacks. You take the damage of a fall, 1d6 Bludgeoning for every 10 feet, at most 20d6, and are Prone. Whatever softens a fall softens this one.
+
+**You Fall on Them.** Each enemy in your way makes a Dexterity saving throw against your Technique save DC, the nearest first. If it fails, it takes 1d6 Bludgeoning damage for every 10 feet you have fallen and is Prone, and you stop beside it on your feet. If it succeeds, it has stepped aside and you fall on past it. Friends step aside without a roll.
+
+**So Does What You Let Go Of.** As an Action you let go of something that weighs 50 pounds or more. It falls up to 60 feet in a direction you choose, and the first enemy in its way that fails the same save takes the same damage and is Prone. You have three such things with you and find new ones during a Long Rest.
+
+### The Unhatched Egg
+**Grade:** Saint · **Type:** Wondrous Item (Carried in One Arm) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Guardian, Beastmastery, Life*
+
+An egg the size of a loaf that you have to carry in your arm, and what is in it takes you for its mother. Whoever hits you is hit back through the shell.
+
+**In Your Arm.** It takes up one hand and gives you +2 AC, as a shield does. You have it in your arm when a fight begins and can't put it down before the fight is over.
+
+**Leave My Mother Alone.** Once a round, when an enemy within 5 feet of you damages you with an attack, something strikes at that enemy from inside the egg: a melee technique attack with your attack bonus that deals 3d8 Bludgeoning damage. It doesn't use your Reaction, and doesn't happen while you are Incapacitated.
+
+**It Can Crack.** The egg has AC 17 and 40 Hit Points, and enemies can strike at it instead of you. Effects that fill an area don't reach it, as you turn your back to them. Whenever you are knocked Prone it takes 10 damage that nothing reduces. At 0 Hit Points it cracks: it gives you no AC and doesn't strike until you have finished a Long Rest. The crack stays, and with the third it is a stone for good.
+
+**It Listens.** It hears everything you say.
+
+### The Beggar King's Belt (Saint)
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** The belt counts 6 of your empty places, on your body and among your Attunement Slots: each of your Unarmed Strikes deals 6 more damage, and everything that hurts you deals 6 less. Your fists also count as a weapon of Refinement +2, to hit and to damage.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+### Ox-Collar of the Third Field
+**Grade:** Saint · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5500 GT · *Aspects: Brute, Wrestling, Chains*
+
+It smells of rain and wet animal, and the straw is coming out. While wearing and attuned to this collar, you gain a **+2 enhancement bonus to Strength**.
+
+**It Comes Along.** When you hit a creature with a melee attack, you can hitch it to you, one at a time. Whenever you move on your turn, it is dragged behind you and takes 1d8 Bludgeoning damage for every 10 feet of that move, up to 6d8. At the end of each of its turns a Strength save against your save DC frees it.
+
+**A Rope Has Two Ends.** Whenever anybody else pushes or pulls the creature, you are dragged up to 30 feet after it.
+
+### Tightrope Slippers
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 9000 GT · *Aspects: Athletics, Air, Sniper*
+
+Thin leather, chalked white, with a seam split for the big toe. While wearing and attuned to these slippers, you gain a **+2 enhancement bonus to Dexterity**.
+
+**Up the Arrow.** When a ranged attack misses you, you can use your Reaction to run along its path: up to 60 feet through the air towards whoever sent it, without provoking Opportunity Attacks. If you arrive, you make one melee attack. If you don't, you are standing on nothing. Either way you can walk on the air until the end of your next turn.
+
+**Arms Out.** You can't use them while you carry a shield or wear anything heavier than Light Armor.
+
+### The Bathhouse Towel
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 7500 GT · *Aspects: Vitality, Water, Poison*
+
+Always hot, with somebody else's initials in the corner. While wearing and attuned to this towel, you gain a **+2 enhancement bonus to Constitution**.
+
+**Sweat It Out.** At the start of your turn, whatever state you are in, you can lose Hit Points equal to twice your Cultivation Level and sweat out one condition that a foe put on you. It goes over as steam to the nearest other creature within 15 feet, friend or enemy, which makes a Constitution save against your save DC or has it for as long as you would have had it. With nobody that near, it stays where it is.
+
+### The Examination Cheat's Cuffs
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6000 GT · *Aspects: Ink, The Hidden Eye, Qiweaving*
+
+Tiny writing on the inside, in four colours of ink. While wearing and attuned to these cuffs, you gain a **+2 enhancement bonus to Intelligence**.
+
+**Seen That One.** When an enemy's technique harms you, you note it down. For the rest of the fight its attack rolls with that technique have Disadvantage against you and every friend within 30 feet of you, and you and they have Advantage on saves against it. The cuffs hold one note for each enemy: the technique that harmed you last.
+
+**No Copying.** It has to have hurt you. What you only watched doesn't count.
+
+### The Night Nurse's Shawl
+**Grade:** Saint · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 13000 GT · *Aspects: Life, Guardian, Dreams*
+
+It smells of camphor, and several hundred people have cried into it. While wearing and attuned to this shawl, you gain a **+2 enhancement bonus to Wisdom**.
+
+**She Was Already There.** When damage would bring a friend within 60 feet to 0 Hit Points, you are beside them before it lands. You move there without provoking Opportunity Attacks, and your hands are quicker than the blow: your friend has 1 Hit Point left instead, and regains 4d8 plus your Wisdom modifier. It takes no Reaction.
+
+**The Morning After.** You have no Action on your next turn. Until that turn is over, the shawl helps nobody else.
+
+### The Third Actor's Greasepaint
+**Grade:** Saint · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 10000 GT · *Aspects: Beauty, Jester, Illusion*
+
+One tin of white and one of red, and the red is nearly finished. While wearing and attuned to this paint, you gain a **+2 enhancement bonus to Charisma**.
+
+**He Dies in Every Act.** When an attack hits you, you can use your Reaction to die of it beautifully. You fall Prone, and until the start of your next turn every enemy takes you for a corpse and can't attack you or aim anything at you. Each friend within 60 feet has Advantage on its next attack and gains Temporary Hit Points equal to twice your Cultivation Level. When your turn begins, you stand up for free.
+
+**Encore.** An enemy believes it once in a fight. And areas hit corpses too.
+
+### Bellows With a Patched Lung
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 7200 GT · *Aspects: Fire, Blood, Renewal*
+
+It wheezes at every step, and the patch is the shape of somebody's hand. **Both Lungs.** Needs Chakra and Burning Blood, Cultivation Level 5. While your Burning Blood burns, you can Rise twice each round, and both times you take the 10-foot step and make the Open Palm strike. The second Rise tears at the patch: you lose 5 Hit Points, and nothing lessens that. While you are above half your Hit Points, the bellows are only heavy, and you can't Fall with them on.
+
+### Dancing Master's Ankle Strings
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3400 GT · *Aspects: Music, Flowing River*
+
+Little bells, and they ring just after the beat. **And Turn Your Partner.** When a melee attack misses you and another enemy of yours stands within 5 feet of you, the attack goes on, with the same roll, against that enemy instead. Then you glide up to 5 feet, without provoking. This takes no Reaction and happens with every miss. The strings don't ring for anyone in medium or heavy armor.
+
+### Sleeves of a Scholar Robbed Twice
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5500 GT · *Aspects: Source, Ink, Protection*
+
+There are ink stains on both, and they twitch when somebody stands behind you. **Not a Third Time.** Needs Qi Armor. You can use Qi Armor against melee attacks too. Each time it turns a hit into a miss, you get back the Qi it cost, and your next technique before the end of your next turn costs 2 points less, to a minimum of 1. If you are hit all the same, the sleeves hang in rags: no Qi Armor until the end of your next turn.
+
+### Wash Line Between Two Roofs
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3900 GT · *Aspects: Water, Thread, Renewal*
+
+It is always a little damp, and smells of soap. **Everything Comes Down Dry.** Needs Chakra, Cultivation Level 5. When you Fall, the Temporary Hit Points go to every ally within 30 feet, not to one alone. Each of them can also stand up for free and move 10 feet without provoking Opportunity Attacks. You get nothing of it yourself.
+
+### Mourning Band for Somebody Alive
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6800 GT · *Aspects: Karma, Spirit, Protection*
+
+White cloth, and it is warm on the side next to the friend it is for. **I'll Do the Grieving.** Needs Resonance. As a Bonus Action, lay your Resonance Mark on an ally within 60 feet; it stays until you lay it on another. Once per round, when that friend fails a save, you can spend 1 Resonance and add 1d12 to their roll. If they fail all the same, you take it to heart: you lose 2d10 Hit Points, and nothing lessens that.
+
+### Sword Carried for Somebody Else
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 9500 GT · *Aspects: Sword, Guardian, Karma*
+
+It leans away from you, hilt first, towards whoever is standing nearest. **Take It.** As a Bonus Action, hold it out to a friend within 30 feet. They use their Reaction to make one melee attack with it against a creature in their reach, rolled as if it were a weapon of their own. It deals 4d8 Slashing damage plus the modifier they attack with. Then it is back in your arms. You can't draw it. If you yourself deal damage to an enemy, it hangs dead at your side until your next Long Rest.
+
+### Water Carrier's Yoke
+**Grade:** Saint · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5000 GT · *Aspects: Source, Water, Wood*
+
+Two buckets, and something in them that shines from below. **Mind You Don't Spill.** Needs Qi. When a friend within 30 feet pays for a technique, you can pour some of it back: each Qi of yours gives them 2 Cultivation Points of whatever kind they use, up to what they paid. At most once in each friend's turn, and no more Qi at a time than your Proficiency Bonus. When you deal damage to an enemy, you spill it: the buckets are empty until the end of your next turn.
+
+### Kite Reel for a Flying Sword
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 14000 GT · *Aspects: Source, Sword, Air*
+
+The line hums, and its pitch goes up with the blade. **Let Out the String.** Needs Domain Armament. While your Armament is out in Assault Mode, it pulls: at the start of each of your turns 40 feet of string run out, up to 120 feet. As a Bonus Action, bring it down on any creature within 60 feet of you. On a hit it deals 1d8 damage plus your key modifier, and 1d8 more for each 20 feet of string, and neither cover nor shields count. Afterwards it sticks in the ground. You have to reel in all the string, and your Armament can't attack until the end of your next turn.
+
+### Nine Tiles and No Roof
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 8400 GT · *Aspects: Earth, Space, Formations*
+
+They clack like teeth, and one has a cat's paw baked into it. **Watch the Third One.** You throw them three at a time, without an Action. Two of the throws go under the feet of up to three friends within 60 feet, or your own: until the start of your next turn they step from tile to tile through the air, with a Fly Speed of 30 feet and Hover. The third goes under one enemy in the air within 60 feet, and tiles break under enemies: on a failed Dexterity save against your Save DC it falls, and can't fly until the start of your next turn. The tiles come back at a Short Rest.
+
+### Boots of a Salt Smuggler
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5200 GT · *Aspects: Sealing, Earth, Thread*
+
+There is a hole in the left heel, and it is there on purpose. **Once Around.** Once on your turn, without an Action, you can spend 30 feet of movement to run once around an enemy within 5 feet of you, back to where you started, and the salt runs out behind you. Every enemy inside the ring, a 15-foot square, makes a Charisma save against your Save DC. On a failure it can't leave by any road, above or below, until the end of your next turn, and nothing it aims reaches farther than 15 feet. Your friends walk in and out.
+
+### Seven Saucers of Lamp Oil
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 12600 GT · *Aspects: Renewal, Fire, Radiance*
+
+Seven small flames, and not one of them leans with the wind. **Walk It.** Needs Chakra. When Initiative is rolled, the saucers already stand all around you, one for each of your open Wheels. Walk at least 10 feet on your turn, and you have come to the next one: until that turn ends, you can use the paid form of one Wheel's Move, whichever you like, at no cost, and without its Bonus Action. Then that Wheel's flame is out for the rest of the fight.
+
+### Stage Horse for Two Actors
+**Grade:** Saint · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 4400 GT · *Aspects: Music, Puppetry, Protection*
+
+It smells of both previous owners, chiefly the back. **Who's the Front?** You and a friend within 5 feet get in as a Bonus Action, and share one space; you say who is the front. The front walks for both. Attacks and techniques aimed at a single creature can only hit the front; the back can act freely and is safe from them. Once on each of your turns you two can change ends. Area effects get both, and the back, who sees nothing coming, saves against them with Disadvantage. If the front drops to 0 Hit Points, or the back walks off, the horse comes apart.
+
+### Stirrup, Still Swinging
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2600 GT · *Aspects: Beastmastery, Athletics, Spear*
+
+It swings as if somebody had just that moment got off. **Don't Wait for Me.** When your mount has carried you at least 20 feet in a turn, you can jump off at a creature within 10 feet, without an Action. Your next hit this turn deals 1d8 extra damage for every 10 feet you have ridden this turn, up to 6d8. At the end of your turn your mount comes back for you, up to half its Speed, and if it reaches you, you are in the saddle. Neither of you provokes on the way.
+
+### Funeral Drum for Somebody Small
+**Grade:** Saint · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 9000 GT · *Aspects: Death, Sound, Spirit Companions*
+
+It fits into a child's hand, and every beast lays back its ears at it. **We Liked That One.** When an enemy brings a companion, puppet, hired fighter or summoned creature of yours to 0 Hit Points, all your others within 60 feet go for that enemy at once. They move up to their Speed towards it without provoking, and each makes one strike or attack against it, with Advantage. You can join in with an attack of your own. This takes no Reaction. It happens once in each round, and never when one of your own side did it.
+
+### Jar of Swallowed Retorts
+**Grade:** Saint · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6600 GT · *Aspects: Retribution, Sound, Soul*
+
+Put it to your ear: somebody inside is just drawing breath. **And Another Thing.** Whenever your turn begins and you have not used your Reaction since the last one, you swallow what you wanted to say, and it goes into the jar, which holds three. Whenever you do use your Reaction, one comes out at once, and you have your Reaction again. So you can answer several times in the same turn, each time to a trigger of its own. The jar is empty at the beginning of each fight.
+
+### Mantis Kept in a Writing Box
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 14500 GT · *Aspects: Source, Beastmastery, Ink*
+
+It washes its face, one eye always on the door. **Patience, Paid For.** Needs Qi. As a Bonus Action, pay for a Qi technique that takes an Action, is aimed at one creature and costs no more Qi than your Proficiency Bonus, and don't let go of it. Until the start of your next turn, when an enemy within 60 feet that the technique can reach moves, attacks or uses a technique, you can release yours as a Reaction, just before it does. That enemy saves against it with Disadvantage. If nobody gives you a reason, the Qi is gone.
+
+### Finger Puppet That Pays Attention
+**Grade:** Saint · **Type:** Wondrous Item (Fingers (2)) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 7700 GT · *Aspects: Puppetry, Source, Soul*
+
+An old scholar with a cherry-stone head, who nods when nobody's talking. **You Go and Fight.** Needs Qi. As a Bonus Action, set him on a free space within 5 feet and spend 2 Qi: he takes over the technique you are Concentrating on, the newest if you hold several, and you've got your head free for another. He holds it for its full duration and never makes a save for it. But there he sits until it is over, with AC 15 and 10 Hit Points for each point of your Proficiency Bonus, and if he falls over, the technique ends. He can only pay attention to one.
+
+### Shutters for a House With Seven Windows
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 10500 GT · *Aspects: Renewal, Sealing, Wood*
+
+Seven thin boards and only one nail, and behind one of them there is still light. **Nail One Shut.** Needs Chakra, three open Wheels. Once in a fight, on your turn and without an Action, close one of your open Wheels: for the rest of the fight it has no Move. In exchange, choose another Wheel, and for the rest of the fight you can use its Move twice in each round. The second time counts as Rising or as Falling, whichever you like, although you are on the same Wheel.
+
+### Clothes Pegs From a Windy Yard
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2400 GT · *Aspects: Air, Thread*
+
+Three grey wooden pegs on a wrist string, one of them chewed by a goat. **Hung Out to Dry.** Once per turn, when you push or pull an enemy up to one size larger than you, you can peg it to the air where it ends up, 15 feet above the ground. It hangs there until the start of your next turn: its Speed and Fly Speed are 0, and ranged attacks against it have Advantage. It can still hit whoever is in its reach. Then the peg lets go, and it falls. Nobody can be pegged twice in one fight.
+
+### Bellows for a Dead Fire
+**Grade:** Saint · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 4800 GT · *Aspects: Ash, Fire*
+
+The leather is patched with a piece of somebody's good shoe. **It Was Not Out.** Your Remnants remember the last damage you dealt. As a Bonus Action, blow on one Remnant within 60 feet, and it burns up. Every creature within 10 feet of it makes a Dexterity save against your save DC and takes that same damage again, the same number and the same type, or half on a success. The bellows do not ask who is standing there.
+
+### Surveyor's Tape, Wound Tight
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 9500 GT · *Aspects: Athletics, Phasing*
+
+It hums faintly while you stand still. **Feet in Hand.** Movement you do not use on your turn is wound onto the tape, up to 60 feet, and stays there until the fight ends. Once during each other creature's turn, when an attack against you is announced, you can pay out up to 30 feet of it and walk before the attack is rolled. This does not use your Reaction. If you are then out of its reach or sight, it misses. Walking away still provokes Opportunity Attacks.
+
+### The Feller's Clogs
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6200 GT · *Aspects: Axe, Gravity*
+
+Resin has glued sawdust into every crack.
+
+**Three Cuts.** Your Bites no longer run out, and up to three fit into one creature.
+
+**Timber.** When you hit a creature that already carries three with an axe, you can take them all and fell it. There is no save: it falls Prone away from you, takes 3d10 Bludgeoning damage, and crushes whatever stands where it lands. Each creature there makes a Dexterity save or takes the same damage and falls Prone. A Medium creature covers 5 feet, and each size above that adds 10 feet more.
+
+### Apron of the Apprentice Who Stood in the Way
+**Grade:** Saint · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 12000 GT · *Aspects: Blacksmith, Metal*
+
+There is a hammer print over the ribs, very clean. **Work in Progress.** You are your own Workpiece. Each hit you take from an attack puts a Forge Mark on you, and each hit that deals Fire damage puts on two. At every third Mark you ring like an anvil and harden for the rest of the fight: +2 AC, and +1d8 damage on your melee hits. This can happen three times. Each time also takes 10 feet off your Speed.
+
+### Coffin-Bearer's Shoulder Pad
+**Grade:** Saint · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 7800 GT · *Aspects: Death, Spirit*
+
+A cushion of black felt, pressed flat by one particular weight. **Room for One More.** When you or an ally within 60 feet drops to 0 HP while one of your undead servants stands within 60 feet of you, that person can climb into it. That uses up the servant, and they are on their feet again with exactly the HP it had left, and with their own attacks, arts and CP. Every further fall needs a new servant. Whoever drops to 0 HP in a borrowed body starts dying with one death save already failed.
+
+### Three Pickling Jars
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3100 GT · *Aspects: Drain, Hunger*
+
+Something in the middle jar is still breathing in.
+
+**Put By for Winter.** When you take a Stolen Pulse, you can screw it into a jar instead of spending it at once. You pay its HP now, as usual. You have three jars. If a critical hit lands on you while a jar is full, all the jars break, and you lose HP equal to your Proficiency Bonus for each pulse in them.
+
+**Open a Jar.** On your turn you can open as many jars as you like, for no action. Each pulse is worth 2d8 (3d8 from Level 11, 4d8 from Level 17) plus your key modifier, and you choose what it feeds: your Root gains it as Temporary HP, your Heart gives it as healing to you or an ally within 30 feet, or your Furnace adds it as Fire damage to your next hit before the end of your next turn.
+
+### The Obliging Coat Stand
+**Grade:** Saint · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5500 GT · *Aspects: Armaments, Puppetry*
+
+Folded, it looks like a walking stick with too many hooks.
+
+**Hold This a Moment.** As a Bonus Action, once per short rest, you step out of your armor, and the stand steps in. It fights beside you with the AC you had, 5 HP for each of your levels, and your Speed. On each of your turns it makes one attack with your attack bonus for 1d10 (2d10 from Level 11) plus your key modifier. You are in your shirt, without the AC of your armor.
+
+**Put It Back On.** As a Bonus Action beside the stand, you put the armor back on, and the stand folds up. If the stand falls first, the armor is too bent to wear until the fight ends.
+
+### Fire-Watch Receipt for a House That Burned
+**Grade:** Saint · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 4000 GT · *Aspects: Fire, Karma*
+
+The paper is brown at the edges and always warm against your ribs. **The Whole House.** Once per fight, as a Bonus Action, you can set fire to yourself. While you burn, the first time each turn that a Fire art of yours damages an enemy, that enemy takes 1d8 more Fire damage in the first round, 2d8 in the second, 3d8 in the third, and so on. At the end of each of your turns you take the same number of d4 as Fire damage, which nothing reduces. You can use an Action to put yourself out, and nothing else will.
+
+### Rack of Five Hanging Stones
+**Grade:** Saint · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 13500 GT · *Aspects: Force, Gravity*
+
+Lift the first, let go, and the last one jumps. The ones between do not even look up. **Passed Along.** When creatures stand in a row, each within 5 feet of the next and the first within 5 feet of you, you can strike the first and have it arrive at the last. Choose a creature in the row with one to four others in front of it, and make your attack as if you stood beside it. The ones between feel a tap. The one you hit takes the whole blow, plus 1d10 Force damage for each body it passed through, and flies back 10 feet. Friends are excellent for this.
+
+### Two Luggage Labels
+**Grade:** Saint · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 14800 GT · *Aspects: Imbuement, Scoundrel*
+
+Brown card, strong string, and the handwriting of a porter in a hurry. **Sent to the Wrong Address.** As an Action, you tie one label to an enemy within 30 feet of you and the other to yourself or an ally within 30 feet. The enemy makes a Wisdom save. If it fails, choose one property, and the two exchange it for as long as you concentrate, up to 1 minute: their **AC**, their **Speed** with its kinds of movement, or their **Strength saves and Dexterity saves**. Each has what the other had when you tied the knot. If either of them drops to 0 HP, both get their own things back.
+
+### Split Tally Stick
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 10500 GT · *Aspects: Karma, Retribution*
+
+The two halves only fit each other, and there are a great many notches. **Fair Is Fair.** As an Action, you hand one half to an enemy within 60 feet; on a failed Charisma save, it cannot put it down. For 1 minute, whoever holds a half and takes HP from anybody else loses half as many themselves, and nothing reduces that. That means both of you. The stick does not care who started it or who deserved it. If one whole round goes by in which neither of you has hurt anyone, it breaks, and you both regain 4d8 HP.
+
+### Last Chair of the Wedding Band
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2400 GT · *Aspects: Music, Sound, Jester*
+
+A red lacquered stool with one short leg. Put your ear to the seat and somebody is tuning a fiddle. **When the Music Stops.** As a Bonus Action, you break off a Music technique on which you have been Concentrating for at least one full round. Every creature within 30 feet that isn't within 5 feet of somebody on its own side has found no chair: it falls Prone and can take no Reactions until the end of its next turn. There is no save. Your friends have to find a neighbour as well, and so do you. You can't Concentrate on anything until your next turn is over, because the band is packing up.
+
+### The Absent-Minded Glove
+**Grade:** Saint · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3800 GT · *Aspects: Phasing, Poison, Talismans*
+
+Grey silk, always damp, and one finger short, though never the same finger.
+
+**Left Inside.** Once per turn when you pass through an enemy while Half-There, you can leave something inside it: a knife, a stone, whatever was in your hand. At the end of your turn the thing remembers that it is solid. The creature takes 4d8 Force damage, and you can let a pellet, a talisman or another consumable that you carry go off in there as well, at its usual cost. Getting the thing out takes the creature an Action and another 2d8. Until then nothing more fits in.
+
+**Half Out of the World.** Once per Short Rest, on your turn, the glove makes you Half-There until the end of the turn at no cost.
+
+### Collar of the Staked Goat
+**Grade:** Saint · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6000 GT · *Aspects: Predator, Beastmastery, Guardian*
+
+A rope collar with a tin bell, chewed through once and knotted again.
+
+**Bait.** As a Bonus Action, you ring the bell at one enemy within 60 feet; if you Name a Prey, it can be the same one. For 1 minute it has Advantage on attack rolls against you, and you can't Dodge, Disengage or Hide. The goat couldn't either.
+
+**The Ones in the Long Grass.** Each time it attacks you, hit or miss, every ally who has it in reach or range can use their Reaction to make one weapon attack against it. Each hit does an extra 1d8 Piercing damage. Your companions and summons are allies too.
+
+### Breakages Must Be Paid For
+**Grade:** Saint · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5500 GT · *Aspects: Protection, Glass, Karma*
+
+A shop sign in furious red brushwork, with a piece of teacup still glued to one corner. You wear it on your chest. **The Whole Set.** When an enemy breaks a Barrier that you made, or takes the last of the Temporary Hit Points that you gave somebody else, it pays for the whole piece and not only for the last crack: it takes Force damage equal to all the Hit Points that piece had when it was new. If your Barrier has sections, a piece is one section. No save, and once a round at most. What you put on yourself doesn't count, since the shopkeeper isn't for sale.
+
+### Cross for Smaller Hands
+**Grade:** Saint · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 9000 GT · *Aspects: Puppetry, Spirit Companions, Thread*
+
+A puppeteer's wooden cross, made for a hand the size of a plum, and four strings that end in cuffs for you.
+
+**The Cross.** When your turn starts and nobody has the cross, you hand it to your Vessel, companion or another summons within 30 feet. It keeps it until the fight ends.
+
+**It Plays You.** Whenever your turn starts and you are Stunned, Paralyzed, Unconscious or otherwise Incapacitated, the one with the cross takes the turn for you. If your Speed isn't 0, it walks you up to 30 feet toward the nearest enemy. Then you make two attacks against that enemy if it is in reach or range, with your own numbers and your eyes shut.
+
+**The Strings Hold.** Once per Long Rest, when you drop to 0 Hit Points while it has the cross, you stay hanging in the strings. It plays you on your next turn, and when that turn ends you fall.
+
+### Boots of a Man Late for His Wedding
+**Grade:** Saint · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 7500 GT · *Aspects: Sabers, Athletics, Berserker*
+
+Good red silk, muddy to the knee, with rice in the stitching. **Excuse Me.** As an Action, you run up to 60 feet in a straight line, through everybody, and make one melee weapon attack against each enemy on the way. Each one you hit takes the damage of a normal hit, and 1d8 more for every creature that you have already hit on this run. Nobody gets an Opportunity Attack. Then you have arrived: your Speed is 0 and you have no Reactions until the start of your next turn, and you are standing among the relatives.
+
+### Not a Drop
+**Grade:** Saint · **Type:** Shield · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3000 GT · *Aspects: Shield, Life, Flowing River*
+
+A round tea tray in black lacquer, marked with the rings of ten thousand cups. It is a Shield.
+
+**Table Service.** Each time an attack misses you, there's one more full cup on the tray, steaming, up to four. When an attack hits you, all the cups go over. People who've fought beside a waiter never again ask why he walks like that.
+
+**Serve a Cup.** As a Bonus Action, you serve one to an ally within 5 feet, or drink it yourself: it restores 2d8 Hit Points plus your Proficiency Bonus.
+
+### The Neighbour's Pickling Crock
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 8000 GT · *Aspects: Sound, Retribution, Hunger*
+
+Brown glaze, a stone on the lid, and a smell of cabbage that has heard things.
+
+**Lift the Lid.** As an Action, you open the crock. While you Concentrate, for up to a minute, there is no sound within 30 feet of it: nobody hears, and no technique that needs a voice works, yours included.
+
+**Everything That Was Said.** Every attack made by somebody in that circle falls into the crock, up to ten. If your Concentration ends before you've tipped it out, it all comes out on you: 1d10 Thunder damage for each.
+
+**Tip It Out.** As a Bonus Action, you empty it in a 30-foot cone, and your Concentration ends: 1d10 Thunder damage for each attack in it, Constitution save for half, and who fails is Deafened for a minute.
+
+### Tailor's Tape With One Number
+**Grade:** Saint · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 6500 GT · *Aspects: Space, Thread, Scoundrel*
+
+Yellow cloth, soft with use, and along its whole length the number five.
+
+**It Says Five Feet.** As a Bonus Action, you measure the distance between two creatures you can see within 60 feet; you can be one of them. Until the start of your next turn they are 5 feet apart, whatever it looks like: for weapons and for touch, for techniques aimed from the one at the other, and for Opportunity Attacks. Everything else stays where it was. It is true in both directions, and the tape doesn't ask which of them is the ogre.
+
+**One Step.** If you are one of them, you can step across once on your turn, at no cost in movement, and stand beside the other.
+
+### Hood With the Stars Sewn On Wrong
+**Grade:** Saint · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 12000 GT · *Aspects: Stars, Dreams, Formations*
+
+Blue flannel, and the Dipper upside down in silver thread.
+
+**Where You All Were.** When Initiative is rolled, a star lights up in every space where somebody is standing, friend or enemy. Once on each of your turns, when you step into such a space, you take its star: your next hit before the end of your next turn does an extra 3d8 Radiant damage.
+
+**The Seventh.** When you have taken seven stars in one fight, you can bring down a real one, on your turn and when you like, on a point within 120 feet: 10d8 Radiant damage in a 20-foot radius, Dexterity save for half. Most of the stars are on the enemy's side. A fight that begins with fewer than seven people has no seventh.
+
+### Crochet Hook for Other People's Armour
+**Grade:** Saint · **Type:** Weapon (Bi Shou) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 13000 GT · *Aspects: Thread, Scoundrel, Blacksmith*
+
+Bone, polished by a thumb, with a bit of somebody's red sleeve on it. You have +1 to attack and damage rolls with it.
+
+**A Loose End.** When you hit an enemy with the hook, or tie a Thread Line to it, the hook catches in whatever it is wearing: silk, mail, or its own hide. You can unravel one enemy at a time.
+
+**You Are Knitting.** For every 10 feet that it then walks on its turn, or is pushed or pulled in one go, it loses 1 AC and you gain 1, up to 5. It can cut the thread with an Action, but it doesn't get back what has run already, and the scarf lasts as long as the fight.
+
+### Ginseng With a Double Chin
+**Grade:** Saint · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 11000 GT · *Aspects: Vitality, Life, Alchemy*
+
+A root as fat as a baby, asleep in a jar, and it looks as if it had just eaten. **Too Good for You.** When you heal somebody on your side who is hurt, or yourself, you can give the healing to an enemy within 60 feet instead, and it can't refuse what is good for it. Every Hit Point beyond its maximum goes to its head: it takes twice that amount as Necrotic damage and is Bleeding. On somebody who is hurt it is only healing. So you begin with the healthiest of them, and you hurry, before your friends have spoiled them for you. Each creature can be overfed once per fight.
+
+### Belt of Nineteen Loops
+**Grade:** Saint · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 14000 GT · *Aspects: Weapons, Dual Wielding, Barrage*
+
+Broad pigskin, and whatever hangs from it sounds like a kitchen falling downstairs.
+
+**First Impressions.** In every fight, your first hit with each kind of weapon is a Critical Hit. Every later hit with that kind does half damage, because by now they have met. Two daggers are one kind, and so are your two fists. A ladle is not a dagger.
+
+**Nineteen Loops.** You draw from the belt and put things away without any action, as often as you like. It won't take two of a kind, so you'll be buying axes, flails, fans and fishing spears in every town you come to, and looking at what the enemy is holding.
 
 ---
 
-## Sovereign Treasures (41)
+## Sovereign Treasures (108)
 
 ### Ancestor Court Tablet
 **Grade:** Sovereign · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Spirit Companions, Ink, Warleader*
@@ -2556,10 +3613,610 @@ This bonus follows the Ability Enhancement rules above: it does not stack with o
 While wearing and attuned to this phoenix-threaded ceremonial mantle, you gain a **+4 enhancement bonus to Charisma**.
 This bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Charisma, may exceed your Realm's normal Ability Score Cap, applies immediately to Charisma-based checks, saves, attacks, and Save DCs, and counts toward Qi maximum and Charisma prerequisites after 24 continuous hours worn and attuned.
 
+### The Only Arrow (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (arrow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Sniper, Barrage, Fate*
+
+Grey, warped, and short of a feather. While you are attuned to it you can shoot no other arrow or bolt.
+
+**It Doesn't Miss.** As an Action you shoot it from a bow or crossbow at a creature you can see within the weapon's range. There is no attack roll; it hits, and deals the weapon's damage plus 6d8 piercing damage. A creature that has the arrow can't hide or be invisible.
+
+**You Have One.** The arrow stays in the creature, and it never comes back by itself. Somebody has to go there and pull it out. Within 5 feet of the creature you can do it as a Bonus Action, and the creature takes 6d8 piercing damage. A friend beside the creature and within 30 feet of you can do the same and throws it to you. The creature can use its own Action to pull it out and takes the same damage; then it holds the arrow, and you have to take it out of its hand. If the creature drops to 0 Hit Points, the arrow is still in the body, to be pulled out where it fell.
+
+### Case for Other People's Cards (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Karma, Puppetry, Beauty*
+
+A flat lacquer case with a bad hinge. There are calling cards in it, and nobody has ever seen one being put in. **They Leave a Card.** When you have beaten somebody and let them go, alive, free and with everything they own, you find their card in the case.
+
+**They Come When Asked.** As a Bonus Action you show a card, and its owner steps out from behind something within 30 feet and fights for you until the fight ends. You can show seven cards, and each of them again after a Long Rest. Two guests can be there at a time.
+
+**One Turn Between You.** Your guests act on your Action: you give it up, and right after your turn one of them acts. A guest who isn't asked only defends itself (Dodge). Every guest is as strong as you, and is one of four: the Duellist strikes hard with a sword, the Archer shoots up to 120 feet, the Wrestler seizes whoever they hit and can take the most, and the Doctor mends. At 0 Hit Points a guest is home again, alive, with a headache.
+
+### The Bailiff's Brazier (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Ash, Fire, Karma*
+
+An iron pan on three legs, one of them a spoon. Put something you own into it and it is gone for good, and the fire does once, at full size, what the thing did every day.
+
+**Burn It.** As a Bonus Action you put a thing of your own into the fire. There are six kinds of things, and you can burn each kind once in a fight. You carry six things worth burning and find new ones during a Long Rest. The first thing you burn in a fight gives you your Bonus Action back. **Something Dear.** Once in a fight the thing is one that somebody fond of you gave you. Then the fire uses twice as many dice, and where it has no dice the enemy has Disadvantage on the save.
+
+**What Cut or Struck.** A knife, an axe, a flail: each creature in a 30-foot cone makes a Dexterity save and takes 6d8 Fire damage, half on a success.
+
+**What Was Worn.** A coat, a hat, boots: you and up to two allies within 30 feet each have 6d8 Temporary Hit Points.
+
+**What Stood in a Room.** A chair, a bed, a door: a wall of smoke and embers 20 feet long, 10 feet high and 5 feet thick stands within 30 feet for two rounds. Nobody sees through it, and whoever goes into it takes 6d8 Fire damage.
+
+**What Held Something.** A pot, a basket, a purse: one enemy within 30 feet makes a Strength save or is Restrained for two rounds.
+
+**What Was Eaten or Drunk.** You or an ally within 10 feet regains 6d8 Hit Points.
+
+**What Was Read, Played or Prayed To.** One enemy within 60 feet makes a Wisdom save or is Silenced and has no Reactions for two rounds.
+
+### Fan of the One Not Fighting
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Wrestling, Qiweaving, Protection*
+
+An umpire's fan of black lacquer, heavy as a skillet.
+
+**Hold.** As an Action you raise it and make one of the calls below. Until the start of your next turn nobody within 60 feet of you can do what you have forbidden: not your enemies, not your friends and not you. The 60 feet go where you go. You can make each call once in a fight.
+
+**Not Fighting.** If you or a creature you have called deals damage or makes an enemy roll a saving throw while you are attuned to the fan, it snaps shut, and you can make no call until you finish a Long Rest.
+
+**Feet on the Ground.** Nobody flies or teleports. Whoever is in the air comes down gently.
+
+**Stand Where You Are.** Everybody has a Speed of 10 feet and nobody can Dash.
+
+**Put Up Your Steel.** Nobody attacks with a weapon.
+
+**Hands to Yourselves.** Nobody attacks with a bare hand, tooth or claw, and nobody grapples or shoves.
+
+**No Shooting.** Nobody can aim anything at a creature more than 10 feet away.
+
+**No Arts.** Nobody spends CP, a charge, or anything else they have a store of.
+
+**No Answering Back.** Nobody takes Reactions.
+
+**No Doctors.** Nobody regains Hit Points or gains Temporary Hit Points.
+
+### The Dawn Drummer's Apron (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Music, Yang, Retribution*
+
+A scraped hide with the hair worn off, and two strings. Slap it, and somewhere a cock crows. It can't be worn over armour.
+
+**A Drum Has No Turn.** As a Bonus Action you tie the strings, and they stay tied until the fight is over. While the drum is tied, your own turn comes and goes and you can do nothing in it, and you can't take Reactions.
+
+**Whoever Hits You Gives You a Beat.** When an enemy hits you with an attack, or you fail a saving throw against something an enemy does, you have a beat. Each enemy can give you one a round, and you can have four in a round. A beat is a turn of its own, as soon as the present turn is over: you can move and take an Action, but no Bonus Action. For anything that lasts until a turn of yours starts or ends, a beat is such a turn. If you are Incapacitated when it comes, it is lost.
+
+**Somebody Can Drum.** A friend within 5 feet of you can use its Action to beat you. You lose Hit Points equal to twice your Cultivation Level, which nothing reduces, and have a beat.
+
+**Skin on a Frame.** While the drum is tied you can't be knocked Prone or moved against your will.
+
+### The Point That Stayed In (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack with +3 that deals 1d8 + 3 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, up to a mile away. You needn't see it, and walls don't stop it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Pulling It Out.** The creature can pull the point out as an Action. It takes 1d8 Slashing damage, which nothing reduces, and the point comes out only if it also succeeds on a Constitution saving throw against your technique save DC.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points; a night's rest doesn't bring it out.
+
+### Jacket of the Archery Dummy (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Guardian, Weapons, Retribution*
+
+Whatever weapon hits you while you wear this straw jacket stays in you, and its owner is left with an empty hand. You can pull it out and use it, and that hurts as much as it did going in. You can't wear the jacket over armour.
+
+**It Sticks.** The blow does its ordinary damage, and the weapon stays in you, unless its Refinement bonus is higher than +3 or there are 4 things in you already. Arrows stick too. What was only picked up to hit with doesn't. Each thing in you takes 5 feet off your Speed, down to 5 feet.
+
+**Pull It Out.** Once on each of your turns, without an Action, you can pull one out. You take its damage dice, without modifiers, and nothing reduces them. Then you have the weapon in your hand and can fight with it. An arrow is broken afterwards.
+
+**So Can They.** Its owner, standing beside you, can pull the weapon out of you in place of one attack of its Attack action, and you take its damage dice then too. Nothing else brings it out, not even calling it back.
+
+**Claws, Teeth and Fists.** They stick too, and their owner with them: the creature is Grappled by you, though you need no hand for it, and as long as it is held it counts as one of the things in you. In place of one attack it can tear itself loose without a roll, and you take the dice of its blow. Or it gets free in the ordinary way, against your Technique save DC. Instead of pulling something out you can let it go, which costs you nothing.
+
+**Throw It.** In place of one attack you can pull a thing out of you, take its damage dice, and throw it at a creature within 60 feet: a technique attack that deals its dice + your modifier. A weapon lies beside that creature afterwards.
+
+**Strike Back.** When an enemy damages you with a melee attack, you can use your Reaction to pull a thing out of you, take its damage dice, and make a melee technique attack with it against that enemy, which deals its dice + your modifier.
+
+### The Unhatched Egg (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (Carried in One Arm) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Guardian, Beastmastery, Life*
+
+An egg the size of a loaf that you have to carry in your arm, and what is in it takes you for its mother. Whoever hits you is hit back through the shell.
+
+**In Your Arm.** It takes up one hand and gives you +2 AC, as a shield does. You have it in your arm when a fight begins and can't put it down before the fight is over.
+
+**Leave My Mother Alone.** Once a round, when an enemy within 10 feet of you damages you, or a friend who is that near to you too, with an attack, something strikes at that enemy from inside the egg: a melee technique attack with your attack bonus that deals 5d8 Bludgeoning damage. It doesn't use your Reaction, and doesn't happen while you are Incapacitated.
+
+**It Can Crack.** The egg has AC 19 and 75 Hit Points, and enemies can strike at it instead of you. Effects that fill an area don't reach it, as you turn your back to them. Whenever you are knocked Prone it takes 10 damage that nothing reduces. At 0 Hit Points it cracks: it gives you no AC and doesn't strike until you have finished a Long Rest. The crack stays, and with the third it is a stone for good.
+
+**It Listens.** It hears everything you say.
+
+### The Beggar King's Belt (Sovereign)
+**Grade:** Sovereign · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** The belt counts 9 of your empty places, on your body and among your Attunement Slots: each of your Unarmed Strikes deals 9 more damage, and everything that hurts you deals 9 less. Your fists also count as a weapon of Refinement +3, to hit and to damage.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+### The Empty Scabbard
+**Grade:** Sovereign · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Sword, Weapons, Space*
+
+When you strike, you draw from this scabbard any weapon that somebody within 30 feet has in their hand, friend or enemy. It is yours for that one blow, and then it is back in their hand.
+
+**Whose Is It Today?** For each attack of your Attack action, and for each Opportunity Attack, you can draw a weapon that you can see in the hand of a conscious creature within 30 feet of you. You need the free hands the weapon asks for. You strike from where you stand, with the weapon's own dice, damage type, reach or range and properties, your own ability modifier and, if you are trained with such a weapon, your Proficiency Bonus. It counts as a weapon of Refinement +3, or of its own if that is higher, and a hit deals 2d8 extra Force damage. Between the start of one of your turns and the next you can draw the same weapon only once. Nobody can refuse, and its owner has never been without it: a thrown weapon is back in their hand, and a bow comes with an arrow that is missing in nobody's quiver.
+
+**A Plain Weapon.** Nothing else the weapon can do, demands or forbids comes along.
+
+**It Must Be Empty.** While you carry a weapon, in your hand or on your back, the scabbard is a scabbard. If nobody near you is holding one, you have none. Claws, fists, shields and what a technique makes can't be drawn, nor can a weapon that is put away or lies on the ground.
+
+### A Coat with Twenty Rats in It
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Scoundrel, Beastmastery, Phasing*
+
+When you button this coat you have no body any more, only twenty rats. Every blow that hits you kills one of them, however hard or soft it was, and when the last one is dead you are lying there.
+
+**Button, Unbutton.** Either is an Action, and you can't button it over armor or a shield. Each rat is worth a twentieth of your maximum Hit Points. You are as many rats as your Hit Points come to, rounded up, but never more than are alive in the coat.
+
+**Nothing but Rats.** You fill a square of 10 feet, share it with anybody who is in it, move through anybody, and climb and swim at your Speed. You can't be Grappled, Restrained or knocked Prone. You have no hands: no weapon, no object, no other treasure, no Unarmed Strike. You can use any technique that needs none of these.
+
+**However Hard or Soft.** An attack that damages you kills one rat, two on a Critical Hit, and whatever else comes with the same blow kills no more. Anything else that damages you kills one, and a fall kills nobody. Your Hit Points fall to what the living rats are worth. Temporary Hit Points don't help, and while the coat is buttoned nothing heals you.
+
+**An Area Is Worse.** Whatever damages everybody in an area kills five, or two if you make the save.
+
+**Bite.** As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d4 Piercing damage for each rat that bit it, or half on a success.
+
+**Sent Out.** On your turn, without an Action, you can send one rat off by itself. Up to three can be out at a time, and your last one stays. Each moves as you wish after your own turn, within 300 feet of you, and while the coat is buttoned you see and hear from where it is. It has your AC, can't bite, and dies of any damage. It is one rat fewer in your square until you finish a Long Rest.
+
+**They Breed.** No healing brings a rat back. When you have finished a Long Rest there are twenty again.
+
+### The Bridge-Tester's Clogs
+**Grade:** Sovereign · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 34000 GT · *Aspects: Brute, Gravity, Earth*
+
+Every step sounds like somebody dropping a chest. While wearing and attuned to these clogs, you gain a **+4 enhancement bonus to Strength**.
+
+**He Jumped on Them.** As a Bonus Action you leap up to your Speed. Every enemy within 10 feet of where you come down makes a Strength save. It takes 4d10 Bludgeoning damage and is knocked Prone, or takes half and keeps its feet.
+
+**From the Roof.** Whenever you come down 10 feet or more, by a leap or a fall, every enemy within 10 feet makes the same save against 1d10 damage for each 10 feet, up to 10d10. Falling never hurts you.
+
+**Some Didn't Hold.** You can't fly, and neither could he.
+
+### Tavern Arm-Wrestler's Leather
+**Grade:** Sovereign · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 46000 GT · *Aspects: Wrestling, Drunken Master, Retribution*
+
+Stiff with old beer, and shiny at the elbow. While wearing and attuned to this wristguard, you gain a **+4 enhancement bonus to Strength**.
+
+**Elbow on the Table.** When a creature within 5 feet attacks you in melee, you can use your Reaction before the roll to take it by the hand. You need an empty hand. You both roll Strength checks. If you win, the attack is lost, the creature takes 4d10 Bludgeoning damage plus your Strength modifier and falls Prone, and you have your Reaction back. If you lose and the attack hits, it is a Critical Hit. Each creature sits down with you only once a round.
+
+### The Flea-Trainer's Ring
+**Grade:** Sovereign · **Type:** Ring (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 52000 GT · *Aspects: Monkey, Jester, Predator*
+
+It was a collar once, for a very large flea. While wearing and attuned to this ring, you gain a **+4 enhancement bonus to Dexterity**.
+
+**In Its Coat.** As a Bonus Action you enter the space of an enemy beside you. You stay there and go wherever it goes, until you walk out. While you share its space, every attack against you has Disadvantage, whoever makes it, and every attack that misses you strikes your host instead, its own as well. With an Action and a Strength check against your save DC the host shakes you off.
+
+**Bathwater.** You can't do it in armour. While you share its space, you have Disadvantage on Dexterity saves.
+
+### The Watch-Mender's Loupe
+**Grade:** Sovereign · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 70000 GT · *Aspects: The Hidden Eye, The Piercing Needle, Metal*
+
+Seen through it, every clock is a little slow. While wearing and attuned to this eyeglass, you gain a **+4 enhancement bonus to Dexterity**.
+
+**Between Two Ticks.** As an Action, you lay three weapon attacks aside. Until your next turn you make them one by one, each just before something that an enemy in your reach or range does: a step, a blow, or the first word of a technique. In any one turn you can make at most one before each of these. A creature hit while it begins a technique makes a Constitution save against your save DC or loses it.
+
+**Ticking.** Once you have laid them aside, you can't move or take Reactions until the start of your next turn. Whatever is left over then is gone.
+
+### The Busy Man's Waistcoat
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 78000 GT · *Aspects: Berserker, Retribution, Blood*
+
+One button is missing, and there is a neat hole where it was. While wearing and attuned to this waistcoat, you gain a **+4 enhancement bonus to Constitution**.
+
+**Not Now.** Damage you take does nothing until the end of your next turn. Then it all arrives at once. Nothing lessens it, and healing can't touch it while it waits.
+
+**Settled Out of Court.** When an enemy drops to 0 Hit Points, all the waiting damage that it dealt to you is struck out.
+
+### The Ferry Passenger's Boots
+**Grade:** Sovereign · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 38000 GT · *Aspects: Guardian, Earth, Verdant Growth*
+
+Moss has grown up one side, the one that faced the river. While wearing and attuned to these boots, you gain a **+4 enhancement bonus to Constitution**.
+
+**He Waited Eleven Years.** Each turn that you end without having left your space makes you harder. After the first, all damage you take is lessened by your Proficiency Bonus, after the second by twice that, after the third by three times. From then on you also regain Hit Points equal to your Cultivation Level at the start of each turn.
+
+**The Ferry Came.** As soon as you leave the space, by anybody's will, you begin again.
+
+### The Bookmaker's Money Belt
+**Grade:** Sovereign · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 66000 GT · *Aspects: Fate, Scoundrel, The Hidden Eye*
+
+Heavier after every race, whoever won. While wearing and attuned to this belt, you gain a **+4 enhancement bonus to Intelligence**.
+
+**What Will It Do?** As a Bonus Action you bet on what one enemy within 60 feet will do on its next turn: *strike somebody beside it*, *strike somebody farther off*, *help its own side*, or *walk 10 feet or more*. The first time it does so, the act fails and its cost is spent. A walker stops after those 10 feet and gets no farther this turn. Once you have won, nobody takes the same bet on that creature again until you have won a different one.
+
+**Pay Out.** If you were wrong, its next attack against you before the end of your next turn has Advantage.
+
+### The Pattern-Cutter's Gloves
+**Grade:** Sovereign · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 58000 GT · *Aspects: Qiweaving, Thread, Formations*
+
+Chalk in the seams, and a row of pins in the left cuff. While wearing and attuned to these gloves, you gain a **+4 enhancement bonus to Intelligence**.
+
+**Cut to Fit.** When a technique of yours with an area does harm, you can spend your Bonus Action to have cut that area differently. Either you let it out: up to three enemies that it missed, within 30 feet of one it harmed, take the same damage, or half with a Dexterity save. Or you fold it: one creature it harmed takes the damage a second time, or half with the same save.
+
+**Nothing Left Over.** One scrap always falls on your own side: you or a friend within 60 feet takes half the damage.
+
+### The Hermit's Ear-Flaps
+**Grade:** Sovereign · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 76000 GT · *Aspects: Void, Phasing, Spirit*
+
+Rabbit fur. Inside them you can hear your own teeth. While wearing and attuned to this cap, you gain a **+4 enhancement bonus to Wisdom**.
+
+**I Can't Hear You.** At the start of each of your turns you can choose one creature. Until the start of your next turn it isn't there for you, nor you for it. Neither of you can aim at the other, and nothing harmful that either of you does, makes or has made touches the other. You can't choose the same creature twice running.
+
+**What Did It Do?** Your friends are still there for it.
+
+### The Kennel-Maid's Apron
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 56000 GT · *Aspects: Beastmastery, Spirit Companions, Puppetry*
+
+The pockets are full of liver. While wearing and attuned to this apron, you gain a **+4 enhancement bonus to Wisdom**.
+
+**Nobody Waits for Supper.** When one of your companions, summons or puppets hits an enemy, each of the others within 30 feet of it runs in and makes one attack against it, once a round each. Whoever has come running this round calls nobody else.
+
+**She Never Bit Anybody.** You can't attack, and you can't aim anything harmful at anybody. Whenever one of yours drops to 0 Hit Points, you lose Hit Points equal to twice your Cultivation Level.
+
+### The Foreman's Whistle
+**Grade:** Sovereign · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 44000 GT · *Aspects: Warleader, Sect Stewardship, Sound*
+
+Dented brass that tastes of other people's breakfast. While wearing and attuned to this whistle, you gain a **+4 enhancement bonus to Charisma**.
+
+**You There.** On your turn you can give your Action to a friend within 60 feet who can hear you: as soon as your turn is over, they take a whole turn of their own. With your Bonus Action you have a friend who can hear you make one attack, at once. Nobody is whistled for twice in a round.
+
+**Hands in His Pockets.** As long as you are attuned to it, you can't attack, and you can't aim anything harmful at anybody. Helping and healing stay allowed.
+
+### The Governor's Wife's Theatre Gloves
+**Grade:** Sovereign · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 65000 GT · *Aspects: Beauty, Illusion, Guardian*
+
+White kid to the elbow, and it takes somebody else to button them. While wearing and attuned to these gloves, you gain a **+4 enhancement bonus to Charisma**.
+
+**After You.** When an attack or a technique is aimed at you alone, an enemy within 10 feet of you that is Charmed or Frightened by you, and that the attacker can see, steps in and takes it instead. It has no choice, and it costs you no Reaction. This happens once in each turn.
+
+**One Isn't Used to It.** When nobody steps in, an attack against you has Advantage.
+
+### One-String Fiddle of the Plague Inn
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 56000 GT · *Aspects: Music, Disease, Puppetry*
+
+It has known one tune since the sixteenth guest died. It takes both hands.
+
+**They Dance.** As an Action you strike up, and every enemy within 60 feet that can hear you makes a Wisdom save against your save DC. Whoever fails dances: whenever you move on your turn, it moves as far in the same direction, over edges and into fire too. It saves again at the end of each of its turns.
+
+**Don't Stop.** As long as anybody dances, you have no Bonus Action, and on each later turn you must move at least 20 feet. If you end such a turn without it, the tune is over, and each dancer can use its Reaction to run up and attack you.
+
+### The Sluice-Keeper's Wet Key
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 48000 GT · *Aspects: Water, Weather, Yin*
+
+Wherever it lies there is a puddle, with very small fish.
+
+**Open.** When Initiative is rolled, you can turn it in the air. Until the fight ends, everything within 120 feet of that spot is under water, as high as it is wide. Everybody swims, at half Speed without a Swim Speed; you swim at your full Speed. Ranged weapons carry a tenth as far, and Fire does no damage.
+
+**Hold Your Breath.** Whoever can't breathe water can't speak in it, and gains a level of Exhaustion at the start of each turn that they begin in it, from the fourth on. You can't breathe it either.
+
+### A Hive, Worn as a Hat
+**Grade:** Sovereign · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 28000 GT · *Aspects: Beastmastery, Poison, Harvest*
+
+It hums, quite contentedly, until somebody moves.
+
+**Hold Still.** The first time in each round that a creature within 30 feet of you leaves its space, it is stung for 4d8 Piercing damage, without an attack roll or a save. To be pushed, pulled or thrown counts, in anybody's turn. Bees don't ask who started it.
+
+**You Too.** They sting you and your friends as readily as anyone. Creatures that stay where they are can strike, shoot and use techniques as they please, and nothing happens to them.
+
+### The Yellow Flag
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 72000 GT · *Aspects: Disease, Poison, Fire*
+
+Ships turn round when they see it.
+
+**It's Catching.** While you hold it up, every condition and every ongoing damage that an enemy has put on a creature within 60 feet of you is infectious. Whoever begins its turn within 10 feet of a sufferer has the same, for as long as the sufferer still has it. So does whoever stands near the new one. Only what Stuns or Paralyzes allows a Constitution save against your save DC. Nobody catches the same thing twice in one fight.
+
+**Friend, Foe, Flag-Bearer.** You catch it like everybody else. You are merely the one who knew beforehand where not to stand.
+
+### The Bottle With One More in It
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 40000 GT · *Aspects: Drunken Master, Berserker, Vitality*
+
+It has never been empty, and never been any good.
+
+**One More.** On your turn you can drink as many cups as you like, for free, up to ten in a fight. Until the fight ends, each cup adds 1d6 to the damage of every attack you hit an enemy with, and takes 1 from your AC.
+
+**One Too Many.** From the sixth cup on, each of your attacks goes at a creature within 5 feet of you chosen by chance, friend or enemy, and each cup after the fifth gives you a level of Exhaustion at once.
+
+### The Street Painter's Easel
+**Grade:** Sovereign · **Type:** Wondrous Item (set down) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 80000 GT · *Aspects: Ink, Karma, Illusion*
+
+Three legs, a clean canvas, and a smell of turpentine.
+
+**A Good Likeness.** As an Action you set it up where you stand and paint a creature you can see within 120 feet. A Charisma save against your save DC prevents it. From then until the fight ends, or until you paint somebody else, you or a friend within 5 feet of the easel can strike the canvas as a Bonus Action. That is one attack with a weapon or an Unarmed Strike, and what lands on the canvas lands on the model, however far off it is. The model's AC becomes 11 until the end of that turn.
+
+**You Signed It.** Your name is in the corner. An enemy within 5 feet of the easel can strike at that in the same way, and hits you. Once it stands it can't be moved.
+
+### The Conjuror's Three Cups
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 54000 GT · *Aspects: Jester, Scoundrel, Space*
+
+Dented tin. The pea has been missing for years.
+
+**Where Is He Now?** As a Bonus Action you put three creatures under the cups: yourself and two others within 60 feet, friends or enemies. There is no save. You change places with the first, and then with the second. Until the start of your next turn, every attack and every technique that is aimed at one of the three alone falls on one of them by chance, each as likely as the next, but never on whoever aimed it.
+
+**You Are the Pea.** You must always be one of them, and it holds for your own side's blows and healing too.
+
+### The Bell-Founder's Tuning Fork
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 60000 GT · *Aspects: Sound, Force, Metal*
+
+Once it has been struck, it doesn't stop until somebody holds it.
+
+**The Same Note.** Within 60 feet of you, a creature that takes damage of the same type as the last time it was hurt begins to ring. The first repetition deals 1d6 more, the second 2d6, every later one 3d6, whoever deals it, once in each turn.
+
+**A Wrong Note.** Damage of any other type, from anybody, brings it back to nothing. You and your friends ring like everybody else, and a clever enemy will have heard of it.
+
+### Boots of the Man With Creditors
+**Grade:** Sovereign · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 47000 GT · *Aspects: Scoundrel, Athletics, Shadow*
+
+The backs are trodden down from being put on in a hurry.
+
+**He Has Just Left.** At the end of every other creature's turn you can move up to 10 feet without provoking Opportunity Attacks. This takes no Reaction.
+
+**They Know the Address.** On your own turn you can't move at all, by foot, by wing or by technique. If you begin a turn and haven't taken a step since your last one ended, somebody has found you: the next attack that hits you is a Critical Hit.
+
+### The Coffin-Maker's Hammer
+**Grade:** Sovereign · **Type:** Weapon (Chui) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 62000 GT · *Aspects: Death, Metal, Unmaking*
+
+It comes without nails. You have +2 to attack and damage rolls with it.
+
+**Ten, and All of Them Yours.** Once in each turn, when you hit a creature with it, you can tear out one of your fingernails and drive it in. Choose what you nail shut: its **feet** (Speed 0), its **hands** (it can't attack with a weapon), its **mouth** (it can't speak) or its **eyes** (Blinded). There is no save. Each holds one nail, until somebody spends an Action pulling it, which deals the creature 3d10 Piercing damage.
+
+**They Grow Back.** Each missing nail lowers your maximum Hit Points by 5 until you finish a Long Rest.
+
+### The Bow That Takes You Along
+**Grade:** Sovereign · **Type:** Weapon (Gong Jian) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 36000 GT · *Aspects: Sniper, Space, Air*
+
+The string is worn in two places, one for the arrow and one as wide as a person. You have +2 to attack and damage rolls with it, and its arrows deal 2d8 more Piercing damage.
+
+**Get Off Here.** After every shot you are standing where the arrow stopped. If it hit, you are beside the creature, and you can shoot what stands next to you without Disadvantage. If it missed, you are 150 feet farther on in the same line, or in front of the first wall.
+
+**You Can't Stay Behind.** Every shot takes you along, the first as well as the last, wherever it goes.
+
+### The Long Laundry Pole
+**Grade:** Sovereign · **Type:** Weapon (Qiang) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 26000 GT · *Aspects: Spear, Verdant Growth, Athletics*
+
+Bamboo, and there is still a peg on it. You have +2 to attack and damage rolls with it.
+
+**Across the Courtyard.** Your reach with this spear is 60 feet. When an enemy moves closer to you within that reach, you can make an Opportunity Attack against it without spending your Reaction, once in each turn and three times a round.
+
+**Too Long for the House.** It can't strike anything within 20 feet of you. Once you have struck with it in a turn, your Speed is 10 feet at most until that turn ends.
+
+### Robe With Forty-One Holes
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 38000 GT · *Aspects: Fate, Armaments*
+
+The wind whistles through it on forty-one notes, and somebody has darned none of them. **Through One of the Old Ones.** While you have 41 Hit Points or fewer, the first attack that hits you in each round goes through a hole that was there already and does nothing to you. No Reaction, no cost. But once damage has brought you to 41 or below, no healing lifts you above 41 until the fight ends.
+
+### Petition Drum, Stretched With the Petitioner
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 52000 GT · *Aspects: Sound, Authority, Retribution*
+
+You wear it like a vest. Tap it anywhere and the magistrate's clerk in the next street looks up. **The Complaint Is Heard.** Every hit you take writes one complaint against the attacker, up to five each. As an Action, sound the drum: every creature within 60 feet with a complaint against it takes 2d10 Thunder damage for each and is Deafened until the end of your next turn; a Constitution save against your Save DC halves the damage and keeps its ears open. All complaints are then settled. While a complaint stands, you are a party to the case and can't take Reactions.
+
+### Queue Tickets From the Free Clinic
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 30000 GT · *Aspects: Life, Authority, Fate*
+
+Numbered slips, and somebody coughs whenever you tear one off. **Next, Please.** When Initiative is rolled, you hand out tickets, one each, to as many friends as your Proficiency Bonus. One of them is being served, and never mind the numbers: you choose who. When damage would bring that friend to 0 Hit Points, they have 1 instead and can't fall below it until that turn ends, and you call the next ticket. Whoever falls out of turn falls. One book per Long Rest.
+
+### Field Kitchen of a Deserted Army
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 49000 GT · *Aspects: Fire, Life, Warleader*
+
+An iron stove on one squeaking wheel, and there is cabbage in everything. **Who's Had Nothing Yet?** At the end of each of your turns, as many friends within 30 feet as your Proficiency Bonus get one bowl each, and you choose which for each: *hot*, and their first hit before your next turn deals an extra 5d6 Fire damage; *thick*, 20 Temporary Hit Points; *thin*, and they stand up and move 20 feet at once without provoking. No Action, no cost. The first time you yourself harm anybody, the fire goes out until your next Long Rest.
+
+### Weathercock Worn as a Crown
+**Grade:** Sovereign · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 28000 GT · *Aspects: Air, Authority, Weather*
+
+It turns on your head, and creaks towards whoever is rising. **Highest Thing for Miles.** It looks around when Initiative is rolled and at the start of each of your turns. If no enemy within 120 feet is higher up than you, you have a Fly Speed of 60 feet and Hover until the start of your next turn, and every attack from below has Disadvantage against you. If one is higher, you sink to the ground without harm, and can't fly by any means until the crown looks around again.
+
+### Deed to the Ground You Are Standing On
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 58000 GT · *Aspects: Authority, Earth, Karma*
+
+The seal is still wet, and it was wet last year. **Rent Is Due.** As a Bonus Action, read it out: for 1 minute, the ground and the air within 30 feet of that spot are yours. Every enemy that ends its turn there pays rent. If it has 4 Cultivation Points, they are taken and you have them; if not, it takes 4d10 Force damage. No save, for it is all perfectly legal. If you leave the land yourself, the deed is void until your next Long Rest.
+
+### Two Bamboo Cups and a Long String
+**Grade:** Sovereign · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 33000 GT · *Aspects: Spirit, Thread, Sound*
+
+Hold it to your ear, and you hear somebody else's heart. **Say It Through Me.** Needs Resonance. When Initiative is rolled, a friend within 300 feet takes the other cup. While they stay within that distance, every hit of theirs lays your Resonance Mark on the creature, and you can use Mind Spike and every other feature of your Path as if you stood where they stand. A creature they have hit saves against your Path features with Disadvantage until the end of your next turn. Whatever Psychic damage one of you takes, the other takes as well.
+
+### Doll With a Mended Face
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 47000 GT · *Aspects: Spirit, Puppetry, Soul*
+
+One cheek is newer than the other, and it keeps that one to the wall. **I Can Do It Too.** Needs Soul Vessel; the doll is your Vessel. When Initiative is rolled, it gets down and walks: Small, Speed 30 feet, with an Armor Class of 14 plus your Proficiency Bonus and 5 Hit Points for each of your Cultivation Levels. As a Bonus Action, point out an enemy within 120 feet. The doll can walk up to 30 feet closer to it, and from where it then stands it uses Mind Spike on that enemy, or a Spirit feature of yours that is aimed at one enemy and costs up to 3 Resonance. You pay. If it is broken, you lose Resonance equal to twice your Proficiency Bonus, and it doesn't walk again in this fight.
+
+### Seven Buttons Down the Front
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 36000 GT · *Aspects: Renewal, Thread, Music*
+
+A jacket with seven buttons from seven coats, and the lowest is warm. **Undone in Order.** Needs Chakra. At the end of each enemy's turn, you can undo a button: use the free form of the Move of an open Wheel higher than the last one you used, without an Action, Bonus Action or Reaction. You can undo up to three between one turn of yours and the next. They only open upwards; to begin again at the bottom, you need a Move on your own turn. In return you can use no more than one Move on each of your own turns.
+
+### Jaw Harp With a Tune You Can't Stand
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 62000 GT · *Aspects: Sound, Soul, Spirit*
+
+Three notes, and you'll still have them on Thursday. **Now You're Humming It.** Needs Resonance. A creature that takes damage from your Mind Spike saves for its Concentration with Disadvantage. If it loses a technique in this way, you can pay half its cost, in Resonance, and go on with it yourself, at once. It begins again as yours, you are Concentrating on it now, and you choose whom it holds or helps, and where.
+
+### Understudy's Robe
+**Grade:** Sovereign · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 40000 GT · *Aspects: Puppetry, Yin, Beauty*
+
+There are pins in the hem, and it knows all your lines. **On Tonight Instead.** As a Bonus Action, you step out of the back of it, up to 15 feet away, and no enemy sees you until you attack or your next turn ends. The robe stays behind, next to where you stood, and plays you: it stands, curses and parries with your Armor Class. When an enemy hits it, it drops empty, and you can use your Reaction to attack that creature from where you are; a hit is a Critical Hit. If nobody has touched it by your next turn, you're found out, and it won't go on again in this fight.
+
+### Box of Five Moths
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 21000 GT · *Aspects: Soul, Spirit, Fate*
+
+They beat against the lid whenever you think of home. **It Ate the Summer.** Needs Resonance. Once in a fight, on your turn, you can let out a moth: the next feature of your Spirit Path you use this turn costs no Resonance, however dear it is, and everyone who has to save against it this turn does so with Disadvantage. The moth has eaten a memory. Say which: a person, a place, a year. You don't have it any more, and no art brings it back. There are five moths, and nobody knows how to breed them.
+
+### Leash With the Collar on the Wrong End
+**Grade:** Sovereign · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 24000 GT · *Aspects: Beastmastery, Spirit Companions*
+
+The collar fits you. The loop fits a mouth.
+
+**Walkies.** Once per fight, as a Bonus Action, give the other end to one Beast Ally within 60 feet. For that fight you have swapped jobs. The beast fights with your attack bonus and your save DC, and it has 5 Temporary HP for each of your Cultivation Levels. When either of you drops to 0 HP, the leash falls off.
+
+**Good Boy.** As an Action while the beast holds the leash, it runs at a creature within 60 feet and makes your attacks on it: one, two from Level 5, three from Level 11, each dealing extra damage equal to your key ability modifier. Then you get what a beast gets: one basic attack.
+
+### Mask With the Paint on the Inside
+**Grade:** Sovereign · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 65000 GT · *Aspects: Beauty, Illusion*
+
+From outside it is bare wood; people lean closer all the same. **Look or Don't.** Each enemy that starts its turn within 60 feet of you, and is not Blinded, must choose. If it looks, it takes your Beauty Mark without a save. If it looks away, it cannot see you until the start of its next turn. Nobody gets a third choice, and being immune to Charmed does not help. You cannot Hide or turn Invisible while you wear the mask, and you cannot use *Catch the Eye*.
+
+### Jar of Somebody Else's Leeches
+**Grade:** Sovereign · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 30000 GT · *Aspects: Blood, Drain*
+
+They all turn to face whoever is healthiest. **Put It on His Bill.** Once per turn, when you pay Cultivation Points for a Blood art, a creature within 60 feet that carries your Blood Thread can pay instead of you: the points come back to you, and it takes 4 Necrotic damage for each of them. It gets no save, nothing reduces the damage, and it can die of it. Paying uses up an enemy's Thread. A friend with your Thread can pay too, and keeps it.
+
+### Keys to Nobody's Cell
+**Grade:** Sovereign · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 35000 GT · *Aspects: Chains, Space*
+
+Seventeen keys, and each is warm from a different hand.
+
+**Every Prisoner Is a Door.** As long as a creature within 60 feet is Grappled by you, or Restrained by something you did, you can make your attacks and use your techniques from its space as if you stood there, with your normal reach. A door works both ways: at the start of its turn, such a prisoner can step out beside you.
+
+**Step Out.** Once per turn, for no action, you can step out beside such a creature from anywhere within 60 feet.
+
+### Key to the Cupboard Under the Stairs
+**Grade:** Sovereign · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 58000 GT · *Aspects: Darkness, Space*
+
+When it turns in the air, everybody smells floor polish and old boots. **No Room in Here.** There is no distance in your Darkness, and you can see in it. While you stand in it, every creature in it counts as standing beside you: your weapons reach it, and your techniques can start from its space. Once per turn, when an area of yours damages an enemy in your Darkness, every other enemy in there that the area missed takes the same damage.
+
+### Sign From a Porcelain Shop
+**Grade:** Sovereign · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 48000 GT · *Aspects: Destruction, Authority*
+
+It hangs from your neck on two hooks and swings when you are about to do something stupid.
+
+**You Break It.** When you destroy a wall, a Barrier, a Construct or a summoned creature, the pieces stand up again within 30 feet of you, glued together, and they are yours until the fight ends: AC 15, 5 HP for each of your Cultivation Levels, Speed 30 feet, and one attack on each of your turns with your attack bonus for 3d10 Bludgeoning damage. You have one glued piece at a time.
+
+**You Bought It.** Once per turn, when you hit an enemy, you can also go for what it holds. On a failed Strength save, its shield is broken for the rest of the fight, and its weapon lies in your hand, in one piece.
+
+### Blanket With One Cold Corner
+**Grade:** Sovereign · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 40000 GT · *Aspects: Dreams, Spirit*
+
+It smells of your own bed, wherever that was. **Do Not Wake.** As a Bonus Action, you fall asleep where you stand, for up to 1 minute. Your body lies there with AC 10, and you get up out of it. Your dreaming self is Invisible, flies at your Speed and passes through people. It acts on your turns, but it makes no weapon attacks, and of your damaging techniques only those that deal Psychic damage work. The first damage to your body or to your dreaming self wakes you, and you are back where you lay down, Prone. You can also wake when you like.
+
+### Back Garden on a Strap
+**Grade:** Sovereign · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 76000 GT · *Aspects: Earth, Formations*
+
+There is a worm in it. **Bring Your Own Ground.** At the start of a fight you lay out good soil under your feet, and it goes where you go: over water, over fire, up into the air at your walking Speed. Every space within 10 feet of you is a Foundation Space that does not count against your limit. If you are knocked Prone, the garden falls out of the sky with you in it.
+
+### Place Cards From a Wedding That Went Badly
+**Grade:** Sovereign · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 21000 GT · *Aspects: Formations, Karma*
+
+Each card already has the right name on it, and a small brown stain.
+
+**Kindly Be Seated.** While the cards are out, an array you set has no Nodes in the ground. You and the guests are the Nodes: the array covers 10 feet around each of you, wherever you go, and its patterns and its Pulse work in all those places at once. There is no Array Eye to break, only the person. Each guest who drops to 0 HP takes their part of the array with them, and everybody still seated loses 2d10 HP, which nothing reduces.
+
+**Hand Out the Cards.** On your turn, for no action, you give cards to up to five allies within 60 feet and keep one yourself. They are good until the fight ends.
+
+### Glazier's Frame, Three Panes Left
+**Grade:** Sovereign · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 37000 GT · *Aspects: Glass, Space*
+
+You carry it on your back and go through doors sideways.
+
+**Stand the Panes Up.** As a Bonus Action, you stand three panes upright in spaces within 60 feet. There they stay until the fight ends, and you cannot put them up a second time before that.
+
+**In Here, Out There.** Your own attacks can start from any pane. When an enemy attacks you or an ally within 60 feet and its blow or shot passes through a pane on the way, you can let it come out of another one. With the same roll, it strikes an enemy of your choice within 30 feet of any pane instead, and that can be the one who sent it. People cannot climb through. The glass takes six such attacks, and it is whole again after a Short Rest.
+
+### Cleaver With the Cuts Marked on It
+**Grade:** Sovereign · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 27000 GT · *Aspects: Harvest, Weapons*
+
+Dotted lines are etched into the blade: shoulder, loin, shank. Your weapon does the hitting, and the cleaver comes right behind it. **While It's Fresh.** Once per turn, when you hit an enemy with a weapon, you can take a cut. It makes a Constitution save. On a failure you choose one cut, and you have it until the fight ends. **Shank:** it loses 20 feet of Speed, and you gain 20. **Hide:** −3 AC for it, +3 for you. **Wing:** if it flies, its Fly Speed is yours, and it only walks. **Fang:** its weapon attacks deal half damage, and yours deal 1d10 more. Each creature yields one cut, and two cuts of one kind do not add up.
+
+### Fingerstall of the Doctor Who Did Say
+**Grade:** Sovereign · **Type:** Ring (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 30000 GT · *Aspects: Pressure Points, Death, Karma*
+
+A bronze fingerstall, always exactly as warm as a forehead. **Sit Still.** When you attack an enemy with a fist, a needle or any weapon that needs only one hand, you can hold back the damage of everything you do to it until its next turn starts, and tell it, quite kindly, not to exert itself. Then it chooses. If it sits still, its Speed is 0 and it makes no attacks that turn, and it is cured and takes nothing. If it would rather exert itself, it takes all of that damage twice over, at once, and nothing makes it less. It always understands you. The same creature can't be warned again until you finish a Long Rest.
+
+### Hoop of the Lazy Bride
+**Grade:** Sovereign · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 45000 GT · *Aspects: Qiweaving, Thread, Formations*
+
+An embroidery frame with half a mandarin duck in it, and the needle still hanging.
+
+**Somebody Will Finish It.** As an Action, you begin one of your techniques that takes an Action or a Bonus Action. You pay half of what it costs, rounded up, and leave it hanging. Nothing happens yet. If nobody has pulled the thread by the end of your next turn, it unravels, and what you paid is gone. The hoop holds one piece at a time.
+
+**The Thread.** The next creature within 60 feet that spends CP on a technique, friend or enemy, pulls the thread: your technique goes off in full before theirs does. Only then do you choose whom it is for. Your own CP don't count.
+
+### The Shadow Who Overslept
+**Grade:** Sovereign · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 24000 GT · *Aspects: Shadow, Dreams, Illusion*
+
+A patched quilt, worn as a cape, with the crease of a pillow across the back.
+
+**One Turn Behind.** Your shadow gets up late. At the end of each of your turns it gets round to what you did on your turn before. For every attack you made then, it strikes one blow into the same space: a weapon attack of yours, for half damage. Whoever is standing there now gets it, friend or enemy. So it isn't enough to hit people. You have to bring them back to where you hit them last.
+
+**Nothing at Your Feet.** Your shadow isn't where a shadow should be, and everybody can see that there is something wrong with you: you can't Hide.
+
+### Crossbow of the Unhurried Postman
+**Grade:** Sovereign · **Type:** Weapon (Nu Gong) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 34000 GT · *Aspects: Sniper, Fate, Predator*
+
+Its sight is rusted shut, and nobody has ever missed it. You have +2 to attack and damage rolls with it.
+
+**It Will Get There.** In place of one attack, you send a bolt after an enemy you can see, at any distance. You can have one bolt under way, for a minute.
+
+At the end of each of your turns it drifts 30 feet towards them, round corners and up stairs. It needs no attack roll. The first creature it touches, friends of yours included, takes 2d10 Piercing damage for each turn it has been flying, up to 10d10. Everybody can see it coming. Running only makes it worse.
+
+### Pit Prop of the Seventh Gallery
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 40000 GT · *Aspects: Source, Earth, Trap*
+
+A short oak post, crushed at both ends, that creaks even in the grass.
+
+**There Is a Mountain on Top.** As an Action, you stand it on the ground within 5 feet. Everybody within 20 feet of it is now in a mine. Nobody can teleport in there; you leave on foot. The prop has AC 15 and 30 Hit Points.
+
+**Pull It Out.** There is a rope on it. As an Action in the gallery or right at its edge, you pull the prop out.
+
+**The Mountain Comes Down.** When the prop goes, everybody in the gallery takes 8d10 Bludgeoning damage, Dexterity save for half, and who fails is buried and Restrained until they dig themselves out (an Action, a Strength check against your Save DC). Enemies who understand this will defend it from you.
+
+### The Sword With Standards
+**Grade:** Sovereign · **Type:** Weapon (Jian) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 60000 GT · *Aspects: Sword, Beauty, Authority*
+
+White steel, a plain grip, and a faint sigh when you draw it. You have +2 to attack and damage rolls with it.
+
+**Not Worth the Edge.** It always knows which of the enemies you can see has the most Hit Points left, and marks it for everybody. A hit on that one does an extra 3d10 Slashing damage, and its Slashing damage ignores Resistance. Nobody else is worth cutting: a hit on them does no weapon damage and throws them 15 feet out of your way, Prone if something stops them. When you've brought the best of them down to second best, the sword looks at the new one, if need be in the middle of your turn.
+
+### Printing Block of the Whole Edition
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 22000 GT · *Aspects: Talismans, Ink, Formations*
+
+Pearwood, carved back to front, and your fingers stay black for days.
+
+**The Whole Edition.** At the end of a Long Rest you print eight copies of one talisman: Healing, Ember or Binding. It is hard to read back to front, so you only say which when Initiative is first rolled. If it is Healing, everybody on your side within 60 feet has pocketed one already.
+
+**Slap One On.** In place of one attack, you slap a copy on a creature within 5 feet, if a melee attack with your technique bonus hits it.
+
+**Hand One Over.** As a Bonus Action, you give one to an ally within 5 feet.
+
+**All Copies.** As an Action, you use one, and every copy within 300 feet goes off in the same moment, each on whoever is carrying it or wearing it, friend or enemy. There is no way to use only one.
+
+*Healing* restores 4d8 Hit Points plus your Proficiency Bonus.
+
+*Ember* does 6d10 Fire damage, Dexterity save for half.
+
+*Binding* asks for a Strength save; who fails is Restrained for 1 minute and saves again at the end of each of its turns.
+
+### Left Boot of the Parade Sergeant
+**Grade:** Sovereign · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 25000 GT · *Aspects: Warleader, Music, Athletics*
+
+One boot, enormous, and so well polished that you can see in it who is out of line.
+
+**In Step.** As your turn starts, you say which allies within 60 feet walk with you. Each time you have walked on that turn, they follow one beat later: the same way, the same distance. It costs them nothing and provokes no Opportunity Attacks. But a step is a step for all. Where one of them is stopped, by a wall or an enemy, all of them are stopped.
+
+**Only the Left One.** You can't Dash, fly or teleport in it, and nobody has ever found the right one.
+
+### Weathercock of the Flattened Temple
+**Grade:** Sovereign · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 38000 GT · *Aspects: Weather, Lightning, Fate*
+
+A copper cockerel, half melted, that looks up when you aren't looking.
+
+**Set It Up.** As a Bonus Action, you hold it up. For 1 minute it turns on its rod and looks for somebody.
+
+**The Highest Thing Around.** At the end of each of your turns, lightning strikes whoever is highest within 120 feet of you: 6d10 Lightning damage, Dexterity save for half. A flier is higher than a giant, a giant is higher than you, you are higher on a table than beside it, and anybody standing is higher than anybody Prone on the same ground. If two are equal, it strikes both. It doesn't know who owns it. By the second round the whole battlefield is lying on its belly.
 
 ---
 
-## Imperial Treasures (26)
+## Imperial Treasures (77)
 
 ### Imperial Ancestor Court
 **Grade:** Imperial · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Spirit Companions, Warleader, Karma*
@@ -2820,10 +4477,476 @@ This bonus follows the Ability Enhancement rules above: it does not stack with o
 While wearing and attuned to this star-woven sovereign cloak, you gain a **+6 enhancement bonus to Charisma**.
 This bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Charisma, may exceed your Realm's normal Ability Score Cap, applies immediately to Charisma-based checks, saves, attacks, and Save DCs, and counts toward Qi maximum and Charisma prerequisites after 24 continuous hours worn and attuned.
 
+### The Only Arrow (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (arrow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Sniper, Barrage, Fate*
+
+Grey, warped, and short of a feather. While you are attuned to it you can shoot no other arrow or bolt.
+
+**It Doesn't Miss.** As an Action you shoot it from a bow or crossbow at a creature you can see within the weapon's range. There is no attack roll; it hits, and deals the weapon's damage plus 9d8 piercing damage. It goes round corners: it needs only some open way to the creature. A creature that has the arrow can't hide or be invisible.
+
+**You Have One.** The arrow stays in the creature, and it never comes back by itself. Somebody has to go there and pull it out. Within 5 feet of the creature you can do it as a Bonus Action, and the creature takes 9d8 piercing damage. A friend beside the creature and within 30 feet of you can do the same and throws it to you. The creature can use its own Action to pull it out and takes the same damage; then it holds the arrow, and you have to take it out of its hand. If the creature drops to 0 Hit Points, the arrow is still in the body, to be pulled out where it fell.
+
+### Case for Other People's Cards (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Karma, Puppetry, Beauty*
+
+A flat lacquer case with a bad hinge. There are calling cards in it, and nobody has ever seen one being put in. **They Leave a Card.** When you have beaten somebody and let them go, alive, free and with everything they own, you find their card in the case.
+
+**They Come When Asked.** As a Bonus Action you show a card, and its owner steps out from behind something within 30 feet and fights for you until the fight ends. You can show nine cards, and each of them again after a Long Rest. Two guests can be there at a time.
+
+**One Turn Between You.** Your guests act on your Action: you give it up, and right after your turn both of them act. Guests who aren't asked only defend themselves (Dodge). Every guest is as strong as you, and is one of four: the Duellist strikes hard with a sword, the Archer shoots up to 120 feet, the Wrestler seizes whoever they hit and can take the most, and the Doctor mends. At 0 Hit Points a guest is home again, alive, with a headache.
+
+### The Bailiff's Brazier (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Ash, Fire, Karma*
+
+An iron pan on three legs, one of them a spoon. Put something you own into it and it is gone for good, and the fire does once, at full size, what the thing did every day.
+
+**Burn It.** It remembers everything that was ever put into it. As a Bonus Action you let it burn one of those things again, each of the six kinds once in a fight. You need own nothing at all. The first thing you burn in a fight gives you your Bonus Action back. **Something Dear.** Once in a fight the thing is one that somebody fond of you gave you. Then the fire uses twice as many dice, and where it has no dice the enemy has Disadvantage on the save.
+
+**What Cut or Struck.** A knife, an axe, a flail: each creature in a 30-foot cone makes a Dexterity save and takes 8d8 Fire damage, half on a success.
+
+**What Was Worn.** A coat, a hat, boots: you and up to two allies within 30 feet each have 8d8 Temporary Hit Points.
+
+**What Stood in a Room.** A chair, a bed, a door: a wall of smoke and embers 20 feet long, 10 feet high and 5 feet thick stands within 30 feet for two rounds. Nobody sees through it, and whoever goes into it takes 8d8 Fire damage.
+
+**What Held Something.** A pot, a basket, a purse: one enemy within 30 feet makes a Strength save or is Restrained for two rounds.
+
+**What Was Eaten or Drunk.** You or an ally within 10 feet regains 8d8 Hit Points.
+
+**What Was Read, Played or Prayed To.** One enemy within 60 feet makes a Wisdom save or is Silenced and has no Reactions for two rounds.
+
+### Pay Book of the Ninth Company
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Warleader, Death, Ink*
+
+A swollen ledger with the imperial seal and the words *Certified Correct*.
+
+**Sign Here.** Up to twelve creatures on your side have signed it when Initiative is rolled, with a name, a thumb or a hoof. You stand at the top of the page.
+
+**Nobody Is Missing.** While you stand, nobody in the book falls as long as one of you has something left to lose. Only those within 300 feet of you count. When damage would bring one of you to 0 Hit Points, they stay at 1, and the rest of the damage goes to whoever among you has the most Hit Points, and on from there. Nothing reduces it.
+
+**The Book Is Closed.** When all of you are at 1 Hit Point and one is struck again, everybody in the book drops to 0 at once. The book does nothing more until you have finished a Long Rest.
+
+**Pay Day.** At the end of each Long Rest every name is due its Cultivation Level in gold.
+
+### The Dawn Drummer's Apron (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (Torso) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Music, Yang, Retribution*
+
+A scraped hide with the hair worn off, and two strings. Slap it, and somewhere a cock crows. It can't be worn over armour.
+
+**A Drum Has No Turn.** As a Bonus Action you tie the strings, and they stay tied until the fight is over. While the drum is tied, your own turn comes and goes and you can do nothing in it, and you can't take Reactions.
+
+**Whoever Hits You Gives You a Beat.** When an enemy hits you with an attack, or you fail a saving throw against something an enemy does, you have a beat. Each enemy can give you one a round, and you can have five in a round. A beat is a turn of its own, as soon as the present turn is over: you can move and take an Action, but no Bonus Action. For anything that lasts until a turn of yours starts or ends, a beat is such a turn. If you are Incapacitated when it comes, it is lost.
+
+**Somebody Can Drum.** A friend within 5 feet of you can use its Action to beat you. You lose Hit Points equal to twice your Cultivation Level, which nothing reduces, and have a beat.
+
+**Skin on a Frame.** While the drum is tied you can't be knocked Prone or moved against your will.
+
+**Alone.** Once a round, in your own empty turn, you can beat yourself at the same price.
+
+### The Point That Stayed In (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack with +4 that deals 1d8 + 4 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, up to twenty miles away. You needn't see it, and walls don't stop it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Nobody Can Pull It Out of Themselves.** Somebody else needs ten minutes and a steady hand for it, so in a fight it stays where it is.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points; a night's rest doesn't bring it out.
+
+### Jacket of the Archery Dummy (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Guardian, Weapons, Retribution*
+
+Whatever weapon hits you while you wear this straw jacket stays in you, and its owner is left with an empty hand. You can pull it out and use it, and that hurts as much as it did going in. You can't wear the jacket over armour.
+
+**It Sticks.** The blow does its ordinary damage, and the weapon stays in you, unless its Refinement bonus is higher than +4 or there are 6 things in you already. Arrows stick too. What was only picked up to hit with doesn't. Each thing in you takes 5 feet off your Speed, down to 5 feet.
+
+**Pull It Out.** Once on each of your turns, without an Action, you can pull one out. You take its damage dice, without modifiers, and nothing reduces them. Then you have the weapon in your hand and can fight with it. An arrow is broken afterwards.
+
+**So Can They.** Its owner, standing beside you, can pull the weapon out of you in place of one attack of its Attack action, and you take its damage dice then too. Nothing else brings it out, not even calling it back.
+
+**Claws, Teeth and Fists.** They stick too, and their owner with them: the creature is Grappled by you, though you need no hand for it, and as long as it is held it counts as one of the things in you. In place of one attack it can tear itself loose without a roll, and you take the dice of its blow. Or it gets free in the ordinary way, against your Technique save DC. Instead of pulling something out you can let it go, which costs you nothing.
+
+**Throw It.** In place of one attack you can pull a thing out of you, take its damage dice, and throw it at a creature within 60 feet: a technique attack that deals its dice + your modifier. A weapon lies beside that creature afterwards.
+
+**Strike Back.** When an enemy damages you with a melee attack, you can use your Reaction to pull a thing out of you, take its damage dice, and make a melee technique attack with it against that enemy, which deals its dice + your modifier.
+
+**Paid For.** When you have pulled a weapon out of yourself, by any of these ways, you have paid for it. From then on it deals you no damage, whoever holds it, and pulling it out once more costs you nothing.
+
+### The Folded Field
+**Grade:** Imperial · **Type:** Wondrous Item (Carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Warleader, Space, Death*
+
+A handkerchief with a battlefield in it: shake it out, and the dead of that field get up again. Whoever fell beside you fights for you, and whoever fell to you fights against you.
+
+**Fold It Up.** When a fight is over and you are still standing, you can fold the field it was fought on, as it lies. The cloth holds one; the last one is lost. A later fight can be set up on the ground you carry, among the walls and ditches you know.
+
+**Shake It Out.** On your turn, without an Action, you shake the cloth out. You can do this once until you finish a Long Rest. The dead rise around you in files of three: up to two files of those who fell beside you, and all of those who fell to you, up to two files as well. You say how many of each lie in your field, and it has to be true.
+
+**A File.** Three of the dead fight as one Large creature. It has AC 12 + your Proficiency Bonus and 10 Hit Points for each of your Cultivation Levels, can't be Charmed or Frightened, and has your technique attack bonus. In a turn it makes three attacks with its spears, each up to 10 feet away and for 1d8 + your modifier Piercing damage. Every file acts right after you. Yours do as you say. The others belong to your enemies, and you have no say in what they do.
+
+**To Them It Is Still That Day.** A file that falls is down for this fight and there again the next time. Whoever dies on the field while it lies there belongs to it too. When the fight ends they all lie down, and it is a handkerchief again.
+
+### The Unhatched Egg (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (Carried in One Arm) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Guardian, Beastmastery, Life*
+
+An egg the size of a loaf that you have to carry in your arm, and what is in it takes you for its mother. Whoever hits you is hit back through the shell.
+
+**In Your Arm.** It takes up one hand and gives you +2 AC, as a shield does. You have it in your arm when a fight begins and can't put it down before the fight is over.
+
+**Leave My Mother Alone.** Twice a round, when an enemy within 15 feet of you damages you, or a friend who is that near to you too, with an attack, something strikes at that enemy from inside the egg, each time for another blow: a melee technique attack with your attack bonus that deals 5d8 Bludgeoning damage. It doesn't use your Reaction, and doesn't happen while you are Incapacitated.
+
+**It Can Crack.** The egg has AC 21 and 150 Hit Points, and enemies can strike at it instead of you. Effects that fill an area don't reach it, as you turn your back to them. Whenever you are knocked Prone it takes 10 damage that nothing reduces. At 0 Hit Points it cracks: it gives you no AC and doesn't strike until you have finished a Long Rest. The crack stays, and with the third it is a stone for good.
+
+**It Listens.** It hears everything you say.
+
+### The Beggar King's Belt (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** The belt counts 12 of your empty places, on your body and among your Attunement Slots: each of your Unarmed Strikes deals 12 more damage, and everything that hurts you deals 12 less. Your fists also count as a weapon of Refinement +4, to hit and to damage.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+### A Coat with Twenty Rats in It (Imperial)
+**Grade:** Imperial · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 100000 GT · *Aspects: Scoundrel, Beastmastery, Phasing*
+
+When you button this coat you have no body any more, only twenty rats. Every blow that hits you kills one of them, however hard or soft it was, and when the last one is dead you are lying there.
+
+**Button, Unbutton.** Either is an Action, and you can't button it over armor or a shield. Each rat is worth a twentieth of your maximum Hit Points. You are as many rats as your Hit Points come to, rounded up, but never more than are alive in the coat.
+
+**Nothing but Rats.** You fill a square of 10 feet, share it with anybody who is in it, move through anybody, and climb and swim at your Speed. You can't be Grappled, Restrained or knocked Prone. You have no hands: no weapon, no object, no other treasure, no Unarmed Strike. You can use any technique that needs none of these.
+
+**However Hard or Soft.** An attack that damages you kills one rat, two on a Critical Hit, and whatever else comes with the same blow kills no more. Anything else that damages you kills one, and a fall kills nobody. Your Hit Points fall to what the living rats are worth. Temporary Hit Points don't help, and while the coat is buttoned nothing heals you.
+
+**An Area Is Worse.** Whatever damages everybody in an area kills five, or two if you make the save.
+
+**Bite.** As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d6 Piercing damage for each rat that bit it, or half on a success.
+
+**Sent Out.** On your turn, without an Action, you can send one rat off by itself. Up to three can be out at a time, and your last one stays. Each moves as you wish after your own turn, within a mile of you, and while the coat is buttoned you see and hear from where it is. It has your AC, can't bite, and dies of any damage. It is one rat fewer in your square until you finish a Long Rest.
+
+**Any One of Them.** When you unbutton the coat, you can stand where any one of the rats you have sent out is, and it is where you were.
+
+**They Breed.** No healing brings a rat back. When you have finished a Long Rest there are twenty again.
+
+### Shirt of the Man Who Moved the Village
+**Grade:** Imperial · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 450000 GT · *Aspects: Brute, Earth, Gravity*
+
+The sleeves are rolled up, and nobody has ever got them down. While wearing and attuned to this shirt, you gain a **+6 enhancement bonus to Strength**.
+
+**Turn It Over.** Once on each of your turns, in place of one attack, you take hold of a 20-foot square of ground beside you and throw it up to 60 feet, with everybody on it, you as well if you stand there. They make a Strength save: 8d10 Bludgeoning damage and Prone, or half and standing. Where the ground was, a hole stays behind for the rest of the fight, and it is Difficult Terrain.
+
+**Nothing Is Light Any More.** When you heal a friend or give them Temporary Hit Points, they take 2d10 Bludgeoning damage from your hands.
+
+### The Shirt Without a Crease
+**Grade:** Imperial · **Type:** Wondrous Item (Torso / Body) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900000 GT · *Aspects: Flowing River, Athletics, Phasing*
+
+White, pressed, and worn in four wars. While wearing and attuned to this shirt, you gain a **+6 enhancement bonus to Dexterity**.
+
+**There Was Room.** When an attack hits you, you are standing in an empty space 5 feet away instead, and it has missed. This takes no Reaction, and it happens at most four times between one of your turns and the next. You can't step into a space where you have already stood since the start of your last turn.
+
+**There Wasn't.** If no such space is beside you, or if your Speed is 0, you stay where you are, and every hit on you until the end of that turn is a Critical Hit. The shirt does nothing while you wear armour or carry a shield.
+
+### Belt With Five Holes Left
+**Grade:** Imperial · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 650000 GT · *Aspects: Hunger, Vitality, Death*
+
+It was cut for a very fat man, and he wore it to the end. While wearing and attuned to this belt, you gain a **+6 enhancement bonus to Constitution**.
+
+**One Hole Tighter.** Once a round, when damage would bring you to 0 Hit Points, you pull the belt in by a hole and have a quarter of your maximum Hit Points instead. Each hole lowers your maximum Hit Points by your Cultivation Level for the rest of the fight. There are five.
+
+**Eat.** With no hole left, the next such blow is not held. A Long Rest with a banquet lets the belt out again.
+
+### The Proofreader's Spectacles
+**Grade:** Imperial · **Type:** Wondrous Item (Face / Brow) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 850000 GT · *Aspects: Ink, Fate, Qiweaving*
+
+One lens is red. While wearing and attuned to these spectacles, you gain a **+6 enhancement bonus to Intelligence**.
+
+**Correction.** Once a round, when an enemy within 120 feet aims a technique at you or a friend, you can change one word in it before it takes effect, without a save and without a Reaction. Either you change *whom*: a technique aimed at one creature strikes another enemy that its user can see, and you choose which. Or you strike out *how*: it brings no condition with it.
+
+**Somebody Has to Be Wrong.** The next d20 you roll for an attack, a check or a save after a correction counts as a 1. Until you have rolled it, you can't correct anything else.
+
+### The Bracelet of Second Thoughts
+**Grade:** Imperial · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 750000 GT · *Aspects: Fate, Dreams, Yin*
+
+Two strands of grey hair, plaited by somebody who undid it often. While wearing and attuned to this bracelet, you gain a **+6 enhancement bonus to Wisdom**.
+
+**I Only Thought It.** Once on each of your turns, when you have spent your Action, you can say that you only thought it. Everybody is as they were when the turn began: the places, the wounds and the conditions. Only the dead stay dead. You have your Action, your Bonus Action and your movement again, and this time it stands.
+
+**They Dreamt It Too.** The CP you spent in the thought stay spent, and so do charges. Every creature you harmed in it has Advantage on its first attack against you before your next turn.
+
+### The Minute Hand
+**Grade:** Imperial · **Type:** Weapon (Jian) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 320000 GT · *Aspects: Sword, Yin, Metal*
+
+As long as an arm, black, off some tower, and it still ticks. You have +3 to attack and damage rolls with it.
+
+**You Haven't the Time.** Every hit with it on your turn takes something from the creature, without a save, until the end of its next turn. The first takes its Reaction, the second its Bonus Action, the third its movement, the fourth its Action. Hits from several of your turns don't add up; each turn you begin again with the Reaction.
+
+**Nor Have You.** As long as you are attuned to it, you have no Reactions and no Bonus Actions.
+
+### Half a Barn Door
+**Grade:** Imperial · **Type:** Shield · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 160000 GT · *Aspects: Shield, Guardian, Verdant Growth*
+
+There is a horseshoe on it, and a hole for the cat. It takes both hands, so that you can't make weapon attacks, and it halves your Speed.
+
+**Nothing Comes Through.** When Initiative is rolled and at the end of each of your turns you say which way you are facing: north, east, south or west. Until the end of your next turn, whatever comes from that quarter, steel or fire or word, stops at the door, which is 15 feet wide. It does nothing to you, nor to anybody straight behind you.
+
+**It Has Only the One Side.** From the other three, every attack that hits you is a Critical Hit.
+
+### The Iron Nursemaid
+**Grade:** Imperial · **Type:** Armor (Imperial Plate Battle Dress) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 340000 GT · *Aspects: Puppetry, Metal, Guardian*
+
+Riveted, aproned, and humming. You sit inside. Your AC is 22, whoever you are, and you need no Strength for it.
+
+**Arms In, Please.** You can use techniques, but on your turn you can't move, and you can't strike with a weapon or your hands. At the end of each of your turns she takes her own: she walks up to 40 feet and, within 5 feet, strikes twice with your attack bonus, 4d10 + 10 Bludgeoning damage each, always at whoever hurt you last.
+
+**She Knows Best.** You can't tell her where to go. Once you have no more than half your Hit Points, she stops striking and carries you away from whoever hurt you last, up to 80 feet each turn, whatever you say.
+
+### The Prompter's Candle
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 380000 GT · *Aspects: Death, Puppetry, Beauty*
+
+It lights one page and nobody's face.
+
+**Your Line.** Once a round, when a creature within 60 feet drops to 0 Hit Points, friend or enemy, you can whisper to it. It stands up with 1 Hit Point, and as soon as the present turn is over it takes one more whole turn, on your side, with everything it still had. Nothing can bring it below 1 Hit Point until that turn ends. Then it falls. Nobody gets a second line in the same fight.
+
+**The House Takes Its Share.** You lose Hit Points equal to twice your Cultivation Level, and nothing lessens that. A friend who has been prompted has already failed two death saving throws.
+
+### The Absent Minister's Chair
+**Grade:** Imperial · **Type:** Wondrous Item (set down) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 260000 GT · *Aspects: Sect Stewardship, Protection, Beauty*
+
+Black lacquer, rather low, and the seat is always warm.
+
+**Nobody Said You Could Stand.** As a Bonus Action you set it down and sit in it. While you sit, nothing done by an enemy that isn't Prone can harm you or move you. Whoever is Prone can harm you as usual. On its turn an enemy within 120 feet can kneel: it falls Prone and can't get up again until the end of its next turn.
+
+**You Are Receiving Visitors.** Sitting, you can't move or make weapon attacks. You can talk and use techniques. Getting up takes your whole Action.
+
+### The Ladder That Leans on Nothing
+**Grade:** Imperial · **Type:** Wondrous Item (set down) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 640000 GT · *Aspects: Stars, Yang, Space*
+
+Nine rungs, and the top one is worn.
+
+**One Rung Up.** As a Bonus Action you set it up and step on. At the start of each later turn you climb a rung, up to the ninth, and for each rung you count as one Cultivation Level higher in the Gap of Cultivation. From the third on, your damage against your equals is doubled, and those three levels above you no longer double theirs.
+
+**Everybody Can See You.** You can't move otherwise, or have cover. If you are moved, knocked Prone or Stunned, you fall the whole way, and for the rest of the fight you count as that many levels lower. Nobody climbs it twice in one fight.
+
+### The Canteen Cook's Ladle
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 460000 GT · *Aspects: Hunger, Alchemy, Qiweaving*
+
+Tin, with a bite out of the rim.
+
+**Next, Please.** When you succeed on a save against an enemy's technique, you take nothing from it and scoop it up. Until the end of your next turn you can serve it as a Bonus Action, at no cost, to a creature within the technique's own range of you. It does there what it would have done here, with your save DC.
+
+**While It's Hot.** The ladle holds one portion. If it is still full at the end of your next turn, or a second one comes in, it boils over, and you lose 10d10 Hit Points. Nothing lessens that.
+
+### The Bonesetter's Four Splints
+**Grade:** Imperial · **Type:** Wondrous Item (Wrists) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 220000 GT · *Aspects: Iron Fist, Pressure Points, Destruction*
+
+Four boards and a dirty bandage, already tied in your size.
+
+**Once, With Everything.** As an Action you strike a creature within 5 feet a single blow with one bare hand or foot. It hits without an attack roll, for 16d10 Force damage plus five times your key ability modifier, and throws the creature 60 feet.
+
+**You Have Four.** The limb is broken then. With one broken hand you have Disadvantage on weapon attacks, with two you can't make any. One broken foot halves your Speed, two make it 0. Nothing mends them but a Long Rest, which mends them all.
+
+### The Goat
+**Grade:** Imperial · **Type:** Wondrous Item (living, on a rope) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 190000 GT · *Aspects: Karma, Beastmastery, Jester*
+
+She has yellow eyes, and is eating somebody's hat.
+
+**It Was the Goat.** When you or a friend within 60 feet fails a save, you can say that it was the goat. Then she has failed it, and nothing that it would have brought reaches you or your friend. Nothing harms her. She chews.
+
+**She Has Been Counting.** Each time, roll a d10 afterwards. If it is no higher than the number of things she has borne in this fight, she has had enough, and you lose 4d10 Hit Points for each of them, all together. Nothing lessens that. Then she begins to count anew.
+
+### The Mayfly's Matchbox
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 420000 GT · *Aspects: Vitality, Yang, Life*
+
+Something inside is knocking, very politely.
+
+**One Whole Day.** When Initiative is rolled, you can slide it open. In each of the first three rounds you have two turns, your own and another right after it.
+
+**Evening.** When the second turn of the third round ends, you drop to 0 Hit Points. You don't die of it, but you lie there, and nothing heals you until you finish a Long Rest.
+
+### The Censor's Scissors
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 300000 GT · *Aspects: Ink, Unmaking, Void*
+
+Very long blades, for reaching the middle of a page.
+
+**Cut.** When an enemy within 120 feet has used a technique that cost CP, you can use your Reaction to cut it out. It no longer has that technique, and has never heard of it, until it finishes a Long Rest. There is no save.
+
+**The Other Side of the Page.** Something is printed there too. For as long, you lose the dearest technique of your own that you still have. When you have none left that costs CP, you can't cut.
+
+### Hat of Other People's Feathers
+**Grade:** Imperial · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 560000 GT · *Aspects: Predator, Scoundrel, Beauty*
+
+From far off it is a very fine hat.
+
+**Borrowed Plumes.** When an enemy within 30 feet drops to 0 Hit Points, you can take a feather from it. Choose one technique you have seen it use. Until the fight ends you have that, with your own attack bonus and save DC, paid for from your own CP. The hat holds five feathers.
+
+**They Know Whose It Was.** From the first feather on, every enemy in the fight has Advantage on attacks against you, until the fight ends.
+
+### The Cuckoo From a Broken Clock
+**Grade:** Imperial · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 780000 GT · *Aspects: Sound, Qiweaving, Puppetry*
+
+It sits on your shoulder, and has one glass eye and no patience.
+
+**It Says Everything Twice.** The first technique you use on each of your turns happens again at the start of your next turn, at no cost: aimed at the same creature, or at the same spot, whoever is standing there by then. It rolls its own dice. What calls something up, or lasts longer than a minute, it can't remember.
+
+**Everything.** The first technique in each round that harms you deals you its damage again as well, at the same moment. You can't make the cuckoo be quiet, or choose.
+
+### Stone in the Left Shoe
+**Grade:** Imperial · **Type:** Wondrous Item (Feet) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 170000 GT · *Aspects: Spear, Athletics, Earth*
+
+Small and grey, and at each step you know exactly where it is.
+
+**A Long Way to Come.** When you have walked on your turn, your next hit in that turn deals 1d10 more damage for every 5 feet of the longest straight stretch of your last walk, up to 16d10.
+
+**It Hurts to Walk.** Every 5 feet that you walk on your turn costs you 3 Hit Points, and nothing lessens that. You can't fly. If you change shoes, it is in the other ones. If you go barefoot, it is under the skin.
+
+### The Paper Crown
+**Grade:** Imperial · **Type:** Wondrous Item (Head) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1000000 GT · *Aspects: Warleader, Beauty, Karma*
+
+Yellow paper and flour paste, with the thumbprints of a child who was emperor for one afternoon. While wearing and attuned to this crown, you gain a **+6 enhancement bonus to Charisma**.
+
+**Long Live the Emperor.** When an enemy within 60 feet drops to 0 Hit Points, it makes a Charisma save against your save DC. On a failure it kneels instead. It has half its maximum Hit Points, and fights for you on its own turns until the fight ends. Nobody kneels twice.
+
+**It's Paper.** When Fire damage reaches you, or you get soaked, the crown is gone until dawn, and everybody who knelt is your enemy again.
+
+### The Dormer Window
+**Grade:** Imperial · **Type:** Wondrous Item (set up) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 520000 GT · *Aspects: Space, Sniper, Glass*
+
+A wooden frame with a curtain, and behind it your own room with the lamp lit.
+
+**From Home.** As an Action you open it at a place you can see within 600 feet, and are at home behind it. You attack and use techniques from there, but can't walk. As a Bonus Action you put it up to 60 feet elsewhere. Only a creature within 10 feet of the window can harm you.
+
+**Mind the Curtain.** While an enemy stands within 10 feet, you can't close or move the window, and nobody outside those 10 feet can help you. Otherwise you close it on your turn whenever you like.
+
+### The Old Couple's Rings
+**Grade:** Imperial · **Type:** Ring (Fingers) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 1000000 GT · *Aspects: Karma, Thread, Life*
+
+Two thin bands, each worn through on the side where the other hand used to be. When Initiative is rolled, you give the second one to a friend within 300 feet.
+
+**What's Mine Is Yours.** Until the fight ends, each of you can use every technique that the other has, as if it were their own, and pays for it from their own CP. Reactions stay with whoever learned them.
+
+**Till Then.** Whatever an enemy puts on one of you is on the other too, for as long as it lasts, each kind once in a fight. What Stuns or Paralyzes allows the other a Constitution save. When one of you drops to 0 Hit Points, so does the other.
+
+### Gravestone With the Date Left Blank
+**Grade:** Imperial · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 160000 GT · *Aspects: Death, Earth, Fate*
+
+Your name is on it already, neatly cut, with room underneath. **Not Yet Filled In.** When you would drop to 0 Hit Points, you don't. Until the end of your next turn nothing can take your last Hit Point, and every hit of yours is a Critical Hit. If the creature that struck you down drops to 0 Hit Points in that time, its name is on the stone instead of yours, and you regain half your maximum. If nobody struck you, the name of any enemy that drops in that time will do instead. Otherwise you drop, with two failed death saves. Once per Long Rest.
+
+### Seesaw From the Palace Nursery
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 130000 GT · *Aspects: Gravity, Force, Fate*
+
+One end is always a little higher, even lying flat on a table. **Your Turn to Fly.** When Initiative is rolled, choose a friend for the other end, and which of the two of you is down. When an enemy deals the one who's down 15 damage or more at once, the other goes up: they fly up to 60 feet at once to wherever they like without provoking, and their next hit before the end of their next turn deals as much extra Force damage as their friend has just suffered, 80 at the most. Then they're the one who is down.
+
+### Rope of the Audience Curtain
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 220000 GT · *Aspects: Authority, Time, Beauty*
+
+A hundred people stop talking when you touch it. **Not Yet.** When an enemy within 120 feet is about to begin its turn, and you have not yet taken yours in this round, you can pull the rope: the curtain falls in front of it, and you take your turn now. It takes its own right after yours, if it still can. No save and no Reaction. You can do this once in every round, but to each creature only once in a fight.
+
+### Cushion With the Dent Still in It
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 190000 GT · *Aspects: Soul, Earth, Time*
+
+The dent is deeper than the cushion is thick. **She Never Got Up.** As a Bonus Action, sit down. While you sit, your Speed is 0 and you can't strike with a weapon or with your hands, but you can hold two techniques more than your realm allows, and no damage, no condition and no art can break your Concentration on any of them. They last even if you are at 0 Hit Points, for as long as you are alive. If you stand up, which takes no Action, or are moved from the cushion, all of them end at once.
+
+### Examination List With One Name Scraped Off
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 480000 GT · *Aspects: Ink, Space, Fate*
+
+You read it from top to bottom, and then can't say how many names there were. **Never Sat for It.** As a Bonus Action, for 1 minute: at the end of each of your turns, every enemy forgets you. None of them can see you, in the open, in the light, two steps away, until you next attack or force a save. Your friends forget you too: none of them can heal you, help you or count you among their number until the minute is over. Once per Long Rest.
+
+### Long-Life Noodles, Dry
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 750000 GT · *Aspects: Time, Source, Life*
+
+One is not supposed to break them, and the snap can be heard across a battlefield. **Ten Years.** Needs Qi. Once in a fight, on your turn, you can break a noodle: the next technique of up to 8 Qi you use this turn costs no Qi, every one of its dice shows its highest number, and whoever succeeds on a save against it fails all the same. You are ten years older, and everybody can see it. No pill, no breakthrough and no Heaven gives back these ten years. The packet holds thirty.
+
+### Bowl Set for the Other One
+**Grade:** Imperial · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 130000 GT · *Aspects: Daemonic Cultivation, Hunger*
+
+Every morning it has been licked clean. **Come Out and Eat.** Once per fight, when you awaken your *Demon Seed*, the demon also comes out, sits down beside you and waits to be fed. It stays for 1 minute. It has your AC and saves, 10 HP for each of your Cultivation Levels and a Speed of 30 feet. It acts right after you and makes one attack with your attack bonus for 8d8 Necrotic damage. If it hurt nobody on its turn, it is still hungry and attacks the nearest creature in its reach, whoever that is.
+
+### The Village Inoculator's Scab Box
+**Grade:** Imperial · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 240000 GT · *Aspects: Disease, Medicine*
+
+It rattles. You would rather not know. **Had It Already.** When an enemy's technique damages you or an ally within 30 feet, you can use your Reaction to scrape a little of it into the box and scratch it into up to five of you within 30 feet. Each of them takes 15 Necrotic damage, and nothing reduces that. Until the fight ends, that technique does nothing at all to anyone you scratched, nor to the one it came from. The box holds one illness: a new scab ends the old protection.
+
+### Pawn Ticket, Nearly Expired
+**Grade:** Imperial · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 400000 GT · *Aspects: Fate, Scoundrel*
+
+The number on the back is never the one you remember. **Left as Security.** Once per round, when a creature within 60 feet that you can see rolls a d20, you can take the die away once you have seen it. The creature rolls again and lives with the new one. The number you took stays with you; the ticket holds three. When anyone you can see within 60 feet is about to roll a d20, you can hand over a stored number instead. When the fight ends, the ticket is blank.
+
+### Bib With an Interesting History
+**Grade:** Imperial · **Type:** Wondrous Item (Neck) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 160000 GT · *Aspects: Hunger, Void*
+
+You can read nine dynasties on it, mostly gravy. **Open Wide.** When an enemy's technique is aimed at you, you can use your Reaction to eat it. It does nothing to you; if it was an area, everybody else still gets theirs. Now it sits in your stomach. Until the end of your next turn you can bring it up again: you use the same technique once, as the same kind of action, with your own save DC and for no CP. If you have not by then, it goes off inside you, and you lose 8d8 HP, which nothing reduces. Reactions, domains and secret arts stay down without a sound. A plain weapon attack is not food.
+
+### Dust Sheet off Three Chairs
+**Grade:** Imperial · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 115000 GT · *Aspects: Illusion, Space*
+
+Under it are three shapes, and all of them breathe.
+
+**Which One Was I?** At the start of a fight you stand in three spaces within 30 feet of each other. Two of them are chairs, and nobody can tell, not even you. The chairs move with your Speed on your turn, and your attacks and techniques can start from any of the three. When an attack hits you, you can decide that it hit a chair: the chair collapses, and nothing happened to you. You can do the same when you fail a save, and the save succeeds. A chair also collapses when somebody hits it without your help. When there is no chair left, it was you.
+
+**Put the Sheet Back.** Once per fight, when both chairs are gone, you can use an Action to put them up again.
+
+### Erratum Slip
+**Grade:** Imperial · **Type:** Wondrous Item (Held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 300000 GT · *Aspects: Ink, Authority*
+
+A narrow strip of paper, pasted over so often that it is nearly a board. **For This, Read That.** When an enemy that bears your Ink Mark uses a technique, you can spend the Mark and your Reaction to strike out one word. Without **all**, it affects only one creature, and you say which. Without **far**, it reaches 5 feet. Without **and**, it deals its damage and leaves no condition on anybody. Without **foe**, it falls on its own user or on another enemy of yours within its range, and you say which. You can strike out each word once per fight.
+
+### Pot of Gold Lacquer
+**Grade:** Imperial · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 110000 GT · *Aspects: Unmaking, Blacksmith, Imbuement*
+
+A finger of gold in the bottom of a cracked bowl, and the crack is gold as well.
+
+**Better Where It Broke.** When your weapon takes its third Crack, or your hand its third Black Vein Strain, you paint the seam, without an action: all the Crack or Strain is gone.
+
+**The Gold.** For each seam you have painted in this fight, you have +1 to attack rolls and your weapons and hands do an extra 1d8 Radiant damage on every hit.
+
+**On Purpose.** Once a turn when you hit with a weapon, you can take one Crack.
+
+Nothing holds more than five seams. After the fifth, whatever breaks is broken.
+
+### Shears of the Dwarf-Pine Gardener
+**Grade:** Imperial · **Type:** Weapon (Bi Shou) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 190000 GT · *Aspects: Verdant Growth, Flowers, Beauty*
+
+Small iron shears with green on the blades. You have +3 to attack and damage rolls with them. Around whoever carries them it is quiet, as it is among old trees.
+
+**Kept Small.** Once a turn when you hit a creature with them, it makes a Constitution save or is pruned for an hour: one size smaller, its reach 5 feet shorter (never less than 5), its Speed 10 feet lower, and each of its hits does 5 damage less. This adds up. What was already Tiny goes into a flowerpot that you have with you. There it stands, furious, until the hour is over.
+
+**The Last Hit Point** is never taken by the shears. The gardener never killed a tree.
+
+### The Hole From a Copper Coin
+**Grade:** Imperial · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900000 GT · *Aspects: Void, Space, Fate*
+
+The coin was spent long ago. This is the square hole out of the middle of it, and there is a draught. You wear it on your chest.
+
+**Straight Through.** The first attack in each round that would hit you goes in at the front and out at the back without touching anything, and hits the next creature behind you in the same line within 60 feet, whatever its AC. So see to it who is standing there. If nobody is, the blow is lost.
+
+**So Does Healing.** The first healing in each round goes the same way, in the line from whoever heals you. What you give yourself has nobody behind it and is lost. So is soup, unless you drink it lying down.
+
+### Resin That Holds Anything
+**Grade:** Imperial · **Type:** Wondrous Item (Hands) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 260000 GT · *Aspects: Wrestling, Brute, Force*
+
+A lump of pine resin in a rag. Your palms smell for years of what you have held. **Come Here.** When an enemy's ranged attack hits you, or its technique is aimed at you or comes down where you stand, you can use your Reaction and a free hand to grapple it: your Cultivation check against its attack roll, or against the Save DC of its technique. If you win, nobody is hurt, and for a moment you have a ball of fire under your arm, kicking. Then you throw it, in the same motion, at the one who sent it or at another enemy within its range, 60 feet for an ordinary shot. A technique lands with your Save DC and your attack bonus.
+
+### String of Firecrackers With No End
+**Grade:** Imperial · **Type:** Wondrous Item (Shoulders) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 130000 GT · *Aspects: Yang, Fire, Jester*
+
+Red paper, looped over your shoulders, and the smell of New Year. The end of it is in a pocket that you haven't found yet. **And Another, and Another.** For you and every ally within 30 feet: when a die rolled for damage or healing shows its highest number, roll two more of the same kind and add them, and go on like that as long as it lasts. Small dice do it most often, and people have been seen going to war with kitchen knives. Each of these added dice that shows a 1 burns whoever rolled it for 1d6 Fire damage.
+
+### Pebble From the Lowest Place in the World
+**Grade:** Imperial · **Type:** Wondrous Item (carried) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 500000 GT · *Aspects: Yin, Water, Gravity*
+
+Grey, wet, and no bigger than a bean. You carry it under your tongue, and you talk like somebody who has just woken up. **Everything Runs Down to It.** As a Bonus Action, and while you Concentrate, for up to 1 minute: within 60 feet of you, whoever has fewer Hit Points than the one they attack has Advantage, and whoever has more has Disadvantage. That goes for everybody. The general can't hit the cook. The last wounded servant is a terror. For as long as it lasts, being healed is something to think about.
 
 ---
 
-## Immortal Artifacts (10)
+## Immortal Artifacts (24)
 
 Immortal Artifacts are peerless campaign-defining relics forged from primordial essence and Mythic Dao laws. They have no open market price, cannot be bought with standard currency, and answer only to cultivators who survive their trials or earn their recognition. Unless an artifact states otherwise, its save DC uses `8 + PB + your Path key ability modifier` (minimum **DC 21**).
 
@@ -2905,6 +5028,169 @@ An immense faceted heart of origin-vein metal and world-heart crystal housing a 
 - **Sovereign Realm Wards:** Maintain up to **five continuous domain laws** simultaneously across the anchored territory: impassable outer shield against Imperial-grade or weaker siege attacks (**AC 25, 10,000 HP**, regenerates 500 HP per hour); planar and teleportation lockdown for unauthorized creatures; continuous ambient qi enrichment doubling sect recovery; instant domain-wide threat awareness; and selective suppression of hostile Imperial formations.
 - **World-Heart Counterstrike (Action by Authorized Keeper, 1/Long Rest):** Channel the full network to strike up to **ten hostile targets** inside the domain simultaneously; each makes a **DC 21 Dexterity or Constitution saving throw**, taking **`18d10` force damage** on a failure or half on a success.
 
+### The Dawn Drummer's Apron (Immortal)
+**Grade:** Immortal · **Type:** Wondrous Item (Torso) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Music, Yang, Retribution*
+
+A scraped hide with the hair worn off, and two strings. Slap it, and somewhere a cock crows. It can't be worn over armour.
+
+**A Drum Has No Turn.** As a Bonus Action you tie the strings, and they stay tied until the fight is over. While the drum is tied, your own turn comes and goes and you can do nothing in it, and you can't take Reactions.
+
+**Whoever Hits You Gives You a Beat.** When an enemy hits you with an attack, or you fail a saving throw against something an enemy does, you have a beat. Each enemy can give you one a round, and you can have as many as your Proficiency Bonus in a round. A beat is a whole turn of its own, as soon as the present turn is over. For anything that lasts until a turn of yours starts or ends, a beat is such a turn. If you are Incapacitated when it comes, it is lost.
+
+**Somebody Can Drum.** A friend within 5 feet of you can use its Action to beat you. You lose Hit Points equal to twice your Cultivation Level, which nothing reduces, and have a beat.
+
+**Skin on a Frame.** While the drum is tied you can't be knocked Prone or moved against your will.
+
+**Alone.** Once a round, in your own empty turn, you can beat yourself at the same price.
+
+### The Point That Stayed In (Immortal)
+**Grade:** Immortal · **Type:** Wondrous Item (held) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Sword, Space, Karma*
+
+When you cut somebody with this broken sword, its point stays in them, and from then on you can strike them from where you stand by cutting the air. As long as it is in, you can hurt nobody else.
+
+**It Stays In.** Instead of one attack of your Attack action you can cut a creature within 5 feet with the sword: a melee technique attack with +5 that deals 1d8 + 5 + your modifier Slashing damage. On a hit the point stays in the creature.
+
+**Cutting the Air.** While the point is in a creature, you can use one attack of your Attack action to cut the air, and you make the same attack against it from where you stand, wherever it is. You needn't see it, and nothing in between stops it. Cover is no help to it.
+
+**Nobody Else.** While the point is in somebody, you can harm nobody else: you deal no damage to any other creature and lay no harmful effect on one. **It Knows.** You always know where the creature is, and it always knows where you are.
+
+**Nobody Can Pull It Out of Themselves.** It comes out only by your hand or by its death.
+
+**The Road Is Open Both Ways.** The creature can make its melee attacks against you as if you stood beside it, wherever you are and whatever is in between.
+
+**Drawing It.** As an Action you can draw the point with your own hand out of a creature within 5 feet, without hurting it. Otherwise it comes out when the creature drops to 0 Hit Points; a night's rest doesn't bring it out.
+
+### The Folded Field (Immortal)
+**Grade:** Immortal · **Type:** Wondrous Item (Carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Warleader, Space, Death*
+
+A handkerchief with a battlefield in it: shake it out, and the dead of that field get up again. Whoever fell beside you fights for you, and whoever fell to you fights against you.
+
+**Fold It Up.** When a fight is over and you are still standing, you can fold the field it was fought on, as it lies. The cloth holds one; the last one is lost. A later fight can be set up on the ground you carry, among the walls and ditches you know.
+
+**Shake It Out.** On your turn, without an Action, you shake the cloth out. You can do this once until you finish a Long Rest. The dead rise around you in files of three: up to four files of those who fell beside you, and all of those who fell to you, up to four files as well. You say how many of each lie in your field, and it has to be true.
+
+**A File.** Three of the dead fight as one Large creature. It has AC 12 + your Proficiency Bonus and 10 Hit Points for each of your Cultivation Levels, can't be Charmed or Frightened, and has your technique attack bonus. In a turn it makes three attacks with its spears, each up to 10 feet away and for 1d8 + your modifier Piercing damage. Every file acts right after you. Yours do as you say. The others belong to your enemies, and you have no say in what they do.
+
+**To Them It Is Still That Day.** A file that falls is down for this fight and there again the next time. Whoever dies on the field while it lies there belongs to it too. When the fight ends they all lie down, and it is a handkerchief again.
+
+**Any Place.** Fully awake, the cloth takes in any place you can see from one end to the other, a pass, a harbour, a town, and that place is gone from where it was until you lay it down again. What comes of that is for the Story.
+
+### The Unhatched Egg (Immortal)
+**Grade:** Immortal · **Type:** Companion · **Attunement:** No Attunement · **Appraisal:** Priceless *(Story Only)* · *Aspects: Guardian, Beastmastery, Life*
+
+It has hatched. It is no longer a treasure, and you own it as little as anybody owns their child. You have both arms free.
+
+**It Comes.** When you drop to 0 Hit Points and aren't killed outright, it appears within 30 feet of you. It can do this once until you finish a Long Rest. It has AC 13 + your Proficiency Bonus and 12 Hit Points for each of your Cultivation Levels, and strikes twice in a turn with your technique attack bonus for 1d10 + your modifier Bludgeoning damage, 2d10 from Cultivation Level 5, 3d10 from Level 11 and 4d10 from Level 17. Its turn comes right after yours.
+
+**It Takes No Orders.** It fights your enemies as it thinks best, also while you lie there, and leaves when the fight is over.
+
+### The Beggar King's Belt (Immortal)
+**Grade:** Immortal · **Type:** Wondrous Item (Waist) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Brute, Hunger, Karma*
+
+A bit of rope, and the less you own, the harder you are: every place on your body where others wear a treasure, and you wear nothing, counts. With a single coin in your pocket it is a bit of rope.
+
+**Every Empty Place.** All of your empty places count. Of your four Attunement Slots and ten places on the body the belt takes one, which leaves 13: each of your Unarmed Strikes deals 13 more damage, and everything that hurts you deals 13 less. Your fists also count as a weapon of Refinement +5, to hit and to damage.
+
+**Not a Coin.** You may have the clothes you stand in, a bowl, and food for today. Anything else that is yours, on you or put by somewhere, makes the belt a bit of rope. In a fight that is a weapon, armour or any other treasure on you, until it is gone. The Story keeps count of the rest.
+
+**Somebody's Gift.** An enemy within 5 feet of you can use its Action to slip you a coin: its Dexterity (Sleight of Hand) against your Wisdom (Perception). On your own turn you can throw the coin away without an Action.
+
+**By Sunset.** You may take a gift. If you have given it on by sunset, it was never yours.
+
+**Nobody Owns Anything Here.** As long as the belt works, treasures of Imperial grade or lower are only things within 60 feet of you, whoever bears them, your friends too: no Refinement bonus, no power, no charge. What such a treasure has already done stays done, and elixirs and talismans still work. Outside, the things are what they were.
+
+### A Coat with Twenty Rats in It (Immortal)
+**Grade:** Immortal · **Type:** Wondrous Item (Torso) · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Scoundrel, Beastmastery, Phasing*
+
+When you button this coat you have no body any more, only nineteen rats. The twentieth has gone home. Every blow that hits you kills one of them, however hard or soft it was, and when the last one is dead you are lying there.
+
+**Button, Unbutton.** Either is an Action, and you can't button it over armor or a shield. Each rat is worth a twentieth of your maximum Hit Points. You are as many rats as your Hit Points come to, rounded up, but never more than are alive in the coat.
+
+**Nothing but Rats.** You fill a square of 10 feet, share it with anybody who is in it, move through anybody, and climb and swim at your Speed. You can't be Grappled, Restrained or knocked Prone. You have no hands: no weapon, no object, no other treasure, no Unarmed Strike. You can use any technique that needs none of these.
+
+**However Hard or Soft.** An attack that damages you kills one rat, two on a Critical Hit, and whatever else comes with the same blow kills no more. Anything else that damages you kills one, and a fall kills nobody. Your Hit Points fall to what the living rats are worth. Temporary Hit Points don't help, and while the coat is buttoned nothing heals you.
+
+**An Area Is Worse.** Whatever damages everybody in an area kills five, or two if you make the save.
+
+**Bite.** As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d8 Piercing damage for each rat that bit it, or half on a success.
+
+**Sent Out.** On your turn, without an Action, you can send one rat off by itself. Up to three can be out at a time, and your last one stays. Each moves as you wish after your own turn, as far as it can walk, and while the coat is buttoned you see and hear from where it is. It has your AC, can't bite, and dies of any damage. It is one rat fewer in your square until you finish a Long Rest.
+
+**Any One of Them.** When you unbutton the coat, you can stand where any one of the rats you have sent out is, and it is where you were.
+
+**They Breed.** No healing brings a rat back. When you have finished a Long Rest there are nineteen again.
+
+### The Broom Behind the Door
+**Grade:** Immortal · **Type:** Wondrous Item (held) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Void, Air, Sect Stewardship*
+
+Twigs, and a string that has been replaced many times.
+
+**Out.** As an Action you sweep a 30-foot cone. Whatever doesn't belong there goes out: every zone, wall, summons, blessing, technique that is still at work and condition ends, whoever made it. Every creature makes a Charisma save against your save DC or is outside the nearest gate, a mile off, and can't come back before dawn. Nobody is hurt. Friends and your own techniques go too.
+
+**People Live Here.** You can't finish a Long Rest under the same roof twice. No sect marches against its bearer. They wait to be visited.
+
+### The Long Straw
+**Grade:** Immortal · **Type:** Wondrous Item (carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Fate, Death, Retribution*
+
+One of seven, drawn in a boat. The boat was found.
+
+**Who Has the Shorter?** When you hit a creature with an attack and it then has fewer Hit Points than you, it drops to 0.
+
+**Everybody Drew One.** When a creature that has at least as many Hit Points as you hits you with an attack, you drop to 0. Temporary Hit Points count for nobody. The sects have stopped sending swordsmen after its bearer. They send the fattest man they can find.
+
+### An Old Dog and One Ball
+**Grade:** Immortal · **Type:** Wondrous Item (living) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Spirit Companions, Beastmastery, Karma*
+
+He is grey round the mouth, and the ball is mostly string.
+
+**Fetch.** As a Bonus Action you throw the ball at a creature within 120 feet and say what he is to bring you: **what it holds** in its hands, **what it is concentrating on**, which it loses and you can use until the fight ends, at its usual cost, or **its breath**, a quarter of the Hit Points it has left, which you regain. He brings it at once. There is no save.
+
+**Whoever Throws.** He brings everything but the ball. That lies at the creature's feet, and as a Bonus Action it can throw it at you, and has a quarter of your breath. Then the ball is yours again. It is also yours again when you come within 5 feet of it, or when the creature falls.
+
+### The Cradle With a Cloth Over It
+**Grade:** Immortal · **Type:** Wondrous Item (carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Sound, Dreams, Destruction*
+
+Something in it is breathing, not quite in time with you.
+
+**Don't Wake It.** Each time a creature within 60 feet takes damage, it stirs. At the twelfth time it wakes and cries. Every creature within 300 feet, friend and enemy, takes 30d10 Thunder damage, without a save, and nothing lessens it. You are used to it and take 15d10. Then it sleeps again.
+
+**You Know the Song.** Anybody can count, and see the cloth move. As a Bonus Action you can sing it back by three, or jog it on by three. Armies have been known to lay down their arms very quietly.
+
+### Receipt, Paid in Full
+**Grade:** Immortal · **Type:** Wondrous Item (carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Source, Karma, Ink*
+
+Stamped and folded in four, and the amount can't be read.
+
+**Already Paid.** You have to have the CP for a technique, but you get back every point of it at once, however great it is.
+
+**By Somebody.** In that moment it is taken from the friend nearest to you: two Hit Points for each point, and nothing lessens it. They know what it was for. If you have no friend in the fight, you pay it yourself, at five Hit Points for each. Nobody comes for the bearer of this paper. They come for whoever is standing next to them.
+
+### The Milestone Marked "Here"
+**Grade:** Immortal · **Type:** Wondrous Item (carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Space, Earth, Gravity*
+
+Knee-high, mossy, and heavier every evening.
+
+**Here.** As an Action you set it down. Until the fight ends or you pick it up again as a Bonus Action, there is no distance. Every creature in the fight is 5 feet from every other. Every blade and every technique reaches everybody that its wielder can see. Nobody can go away. An army is exactly as close to you as you are to it.
+
+**You Have to Carry It.** While you do, your Speed is halved and you can't fly or teleport. Since the last army, they send one person, alone.
+
+### The Letter You Haven't Opened
+**Grade:** Immortal · **Type:** Wondrous Item (carried) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Ink, Fate, Death*
+
+It is addressed to you, in your own handwriting, rather shaky.
+
+**Not Like This.** It says how you will die. When Initiative is rolled, one of the thirteen types of damage is drawn by chance, and neither you nor anybody else is told. Damage of that type is doubled against you, and can kill you. No other damage and no other power can bring you below 1 Hit Point.
+
+**But You Can Be Tied Up.** Conditions hold you as they hold anyone, and when the right type hits you, all who see it know. They send thirteen disciples, each with a different art, and a rope.
+
+### The Nightcap
+**Grade:** Immortal · **Type:** Wondrous Item (Head) · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Dreams, Illusion, Spirit Companions*
+
+Wool, with a bobble. It yawns.
+
+**It's Your Dream.** When Initiative is rolled, you can lie down where you are and fall asleep. What gets up and fights is the one you dream you are. It has everything you have, flies at your Speed, and takes two Actions on each of its turns. Nothing an enemy does can harm it, hold it or move it.
+
+**You Snore.** Your body lies there with AC 10, under at most a blanket. Any damage to the sleeper wakes you. The dream is gone, you are where your body lies, and the damage is yours. You can't fall asleep again that day. Your friends sit round the bed.
 
 ---
 

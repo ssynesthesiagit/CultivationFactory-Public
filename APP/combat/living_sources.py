@@ -4,7 +4,10 @@ from copy import deepcopy
 import re
 
 import path_keys
+from . import effect_eligibility
 from .gate2_runtime_models import EconomyKind
+from .read_queries import pure
+from .stuck import paid
 from .typed_amounts import by_cl
 from .wheel_moves import fill_form, gu_values, rank_values
 
@@ -841,7 +844,32 @@ def sleep(engine, actor, name, source):
     engine._remove_condition(actor, AWAKE + slot, source)
 
 
+@pure
+def sole_foe(engine, actor):
+    """The one creature it can harm while that one bears a state of its making whose rule says ``only_this_one``."""
+    from .typed_executor import condition_rule_instances
+    return next((who for who in engine.state.actors.values() if who.active and who.conditions
+                 for held, rule in condition_rule_instances(who) if held.source_actor_id == actor.entity_id and rule.get("only_this_one")), None)
+
+
+@pure
+def harms_nobody(engine, actor):
+    """Rule ``harms_nobody``: whoever bears it, and whatever it has called, deals nobody else damage."""
+    from .condition_requirements import condition_rules
+    return any(rule.get("harms_nobody") for who in (actor, engine.state.actors.get((actor.summon or {}).get("owner"))) if who is not None
+               for rule in condition_rules(who))
+
+
 def harmless(engine, actor, source, target):
+    if actor is not None and actor is not target and sole_foe(engine, actor) not in (None, target):
+        return True
+    if actor is not None and paid(engine, target, source, actor):
+        return True
+    if target.conditions and effect_eligibility.shut_out(engine, actor, target):
+        return True
+    from .typed_executor import condition_rules
+    if target.conditions and any(source.split("#")[0].endswith(rule["untouched_by"]) for rule in condition_rules(target) if rule.get("untouched_by")):
+        return True
     if actor is None or actor is target or rules_for(engine, target).get("level", 0) < 20:
         return False
     from .creature_types import matches

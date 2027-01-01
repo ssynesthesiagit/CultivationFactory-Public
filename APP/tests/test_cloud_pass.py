@@ -28,7 +28,7 @@ def test_the_painting_starts_before_unfolding_and_is_kept(tmp_path, monkeypatch)
     table = TabletopService(None, tmp_path)
     pending = []
     monkeypatch.setattr(portraits, "paint_scene", lambda words, people, done, **size: pending.append((words, size, done)))
-    actor = SimpleNamespace(entity_id="actor:guest", display_name="Blue silk", action_ids=["gift"])
+    actor = SimpleNamespace(entity_id="actor:guest", display_name="Blue silk", action_ids=["gift"], conditions={})
     effect = {"rule": {"dao_image": {"material": "Mirror panes", "aspects": ["metal"], "path": "stamina",
                                      "surround": "Paper cranes", "sign": "Frosted brows."}}}
     action = SimpleNamespace(parameters={"typed": {"numbers": {"cl": 31, "save_dc": 20}, "effects": [effect]}})

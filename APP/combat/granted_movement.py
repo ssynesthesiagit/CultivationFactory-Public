@@ -757,6 +757,23 @@ from dataclasses import replace
 from typing import Any
 
 
+def walk_in_step(ctx: Any, row: dict[str, Any]) -> None:
+    """The targets walk the way the user has just walked, square for square and without provoking; the first step that one of them
+    can't take stops them all."""
+    from .movement_history import _turn_paths
+
+    engine, walkers = ctx.engine, [who for who in ctx.targets if who is not ctx.actor]
+    way = next(path for _, path in _turn_paths(engine, ctx.actor))
+    for start, end in zip(way, way[1:]):
+        dx, dy = end.x - start.x, end.y - start.y
+        for who in sorted(walkers, key=lambda who: -(who.position.x * dx + who.position.y * dy)):  # the foremost first
+            at = (who.position.x + dx, who.position.y + dy, who.position.z)
+            one = next((one for one in engine._movement_candidates(who, movement_grant_ft=10)
+                        if (one.destination.x, one.destination.y, one.destination.z) == at and len(one.canonical_path) == 2), None)
+            if one is None or not move(engine, who, one, ctx.intent, 10, [], nonprovoking=True):
+                return
+
+
 def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
     """"It uses its movement to move toward you by the safest available route" (``direction`` "toward" or "away"): the creature
     walks with its own movement, never into a danger it can see, and has no movement left afterwards. ``from`` "area": away from the
@@ -898,6 +915,7 @@ def reposition(ctx, row):
     "nearest_center": true lands at the nearest open space to the aim; "beside_center" within 5 feet of a named center.
     ``in_my_zone``: only in one of the controller’s areas of this name.
     ``saved_cell``: land beside the first target ("first") or a spent mark ("destination"), at the user's previous position ("left"), or at the position kept in a named condition.
+    ``strand``: the square proposed for an enemy is one where the ground hurts it, else one far from the user's side.
     ``chooser: "target"`` lets the moving creature pick its destination; ``on_arrival`` runs there on reaching it."""
     if row.get("applies_to") in (None, "self") and not row.get("arrival") or not enabled(ctx.engine):
         return None
@@ -1090,7 +1108,7 @@ def reposition(ctx, row):
         peers = [other for other in engine.state.actors.values() if other.active
                  and other.entity_id != subject.entity_id and opposed(other, controller)]
         peers = [other for other in peers if can_see(engine, controller, other)]
-        prey = [other for other in peers if row.get("to_strike") and (row["to_strike"] is True or _in_state(engine, controller, other, row["to_strike"]))]
+        prey = [aim] if row.get("to_strike") and row.get("toward") in ("target", "first") else [other for other in peers if row.get("to_strike") and (row["to_strike"] is True or _in_state(engine, controller, other, row["to_strike"]))]
         def score(cell):
             return min((engine.grid.distance_ft(cell, other.position) for other in peers),
                        default=engine.grid.distance_ft(cell, controller.position))
@@ -1102,6 +1120,10 @@ def reposition(ctx, row):
             goal = ctx.intent.destination if ctx.intent and ctx.intent.actor_id == subject.entity_id else None
             near = lambda cell: engine.grid.distance_ft(cell, goal) if goal else 0
             automatic = [needle.cell_id(cell) for cell in cells if near(cell) < near(subject.position)]
+        if row.get("strand") and opposed(subject, controller):  # an enemy is set down where the ground hurts it, else far from whoever it could strike
+            hurts, ours = zones.hazard_test(engine, subject, movement_mode="teleport") or (lambda cell: False), [
+                other for other in engine.state.actors.values() if other.active and not opposed(other, controller)]
+            near = lambda cell: (not hurts(cell), -min(engine.grid.distance_ft(cell, other.position) for other in ours))
         order = sorted(cells, key=lambda cell: (near(cell), cell.y, cell.x, cell.z))
         verb = "teleport" if teleport else "move"
         heights = same_square_heights(order)

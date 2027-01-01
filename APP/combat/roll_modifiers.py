@@ -436,6 +436,9 @@ def _record_matches(data: dict[str, Any], sources: tuple[str | None, ...], targe
     if scope.get("weapon") == "none":  # only a roll made without one: a Cultivation Attack
         if weapon is not None:
             return False
+    elif scope.get("weapon") == "unarmed":
+        if "unarmed" not in str(weapon):
+            return False
     elif scope.get("weapon") and (weapon is None if scope["weapon"] is True else scope["weapon"] != weapon):
         return False  # tied to one weapon: only a roll made with that weapon counts; true: any weapon attack
     categories = {str(item) for item in (against or ())}
@@ -646,6 +649,15 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
             remove_instance(engine, creature, held.instance_id,
                             held.source_definition_id or "system:roll_modifier.consumed")
     return answers
+
+
+def standing(engine: Any, creature: Any, roll: str, weapon: str | None) -> int:
+    """What its rules add to every such roll with this weapon, whoever it is aimed at; nothing is rolled or spent."""
+    from .event_filters import _in_state
+
+    return sum(row["amount"] for held in creature.conditions.values() for row in ((held.data or {}).get("rule") or {}).get("rolls") or ()
+               if row.get("roll") == roll and type(row.get("amount")) is int and not row.get("kinds") and not row.get("facing")
+               and _record_matches(row, (None,), None, None, None, weapon) and _in_state(engine, creature, creature, row.get("holder") or []))
 
 
 def shape_check(engine: Any, actor: Any, name: str | None, request: dict[str, Any]) -> None:

@@ -259,6 +259,8 @@ def numbers(engine: Any, actor: Any) -> dict[str, Any]:
         found = (((action.parameters or {}).get("typed") or {}).get("numbers") if action is not None else None) or {}
         if found.get("save_dc"):
             return dict(found)
+    if actor.summon:  # a creature that does nothing of its own is its summoner's work, and as good
+        return numbers(engine, engine.state.actors[actor.summon["owner"]])
     return {"pb": 2, "save_dc": 10, "key_mod": 0, "cl": 1}
 
 

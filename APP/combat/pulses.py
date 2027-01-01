@@ -152,7 +152,7 @@ def _spend_pulse(ctx, row, use, feed, others):
             transfer_condition(ctx, rider, others)
         run_effects(ctx, rider["effects"])
     effects = use["effects"]
-    if use.get("wheel") in feed["foundation"] and (bonus := _rows(engine, actor, "foundation_bonus")):
+    if use.get("wheel") and use["wheel"] in feed["foundation"] and (bonus := _rows(engine, actor, "foundation_bonus")):
         first = effects[0]
         from .target_knowledge import located
         if pick(engine, actor, "foundation_bonus", feed["name"], [bonus[0]["label"]], subject=target,

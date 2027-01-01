@@ -20,9 +20,15 @@ def scene_conditions_end(engine):
 def effective_level(engine, actor):
     from .prefight import numbers
     level = int(numbers(engine, actor).get("cl") or 1)
+    if level == 1 and actor.summon:  # a servant that has no attack prints no level: it is its summoner's
+        level = int(numbers(engine, engine.state.actors[actor.summon["owner"]]).get("cl") or 1)
     if engine.state.zones:
         from .formation_people import bonus
         level += bonus(engine, actor)
+    for condition in actor.conditions.values():
+        if climbs := ((condition.data or {}).get("rule") or {}).get("gap_levels"):  # {"mark", "each"}: so many levels for each such mark of its own on it
+            from .mark_limits import count
+            level += climbs["each"] * count(engine, actor, actor, climbs["mark"])
     return level
 
 

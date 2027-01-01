@@ -85,10 +85,11 @@ REALM_LEVELS = {"foundation": {5}, "core": {10}, "nascent": {15}, "immortal": {2
 
 
 def typed_numbers(value, key=""):
-    """(number, is it a level) for every number under value. 0 and 1 say nothing, a band's last level and a path into another record ("part") neither."""
+    """(number, is it a level) for every number under value. 0 and 1 say nothing, neither do a band's last level, a path into another record
+    ("part") and what a part is worth to the computer's fighters."""
     if isinstance(value, dict):
         for name, item in value.items():
-            if name not in ("max_cl", "part") and (name, item) not in (("width_ft", 5), ("size_ft", 5), ("within_ft", 5), ("within_ft_of_target", 5), ("max_hp_divisor", 2)):  # one square, half
+            if name not in ("max_cl", "part", "worth") and (name, item) not in (("width_ft", 5), ("size_ft", 5), ("within_ft", 5), ("within_ft_of_target", 5), ("max_hp_divisor", 2)):  # one square, half
                 yield from typed_numbers(item, name)
     elif isinstance(value, list):
         if key.endswith("by_cl") and isinstance(value[0], int):  # [first level, last level, number, ...]

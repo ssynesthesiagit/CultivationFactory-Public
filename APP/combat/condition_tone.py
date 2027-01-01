@@ -35,19 +35,19 @@ NEUTRAL = "neutral"        # grey: a note for play, not a change to the creature
 # The three kinds of rule field, because "Advantage" means opposite things depending on who rolls.
 # Being set is itself the loss: no actions, Speed 0, no Reactions, halved healing and so on.
 # combat/effect_endings.py keeps its own list of the same names.
-_SELF_LOSS = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_dash", "no_attacks_with", "no_teleport", "no_summoning", "teleport_save", "flight_disabled", "no_cp_regain",
-              "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "blind_to_source", "loses_senses", "no_advantage", "no_advantage_against_source",
-              "no_cp_reactions", "temp_hp_halved", "cant_hear", "no_save_advantage", "no_disengage", "held_to_nearest_foe", "bars_named", "bars_system", "immunity_lost", "no_draw", "no_incorporeal", "calls_within_ft", "no_harm_to", "weapon_damage_halved", "structures_bare", "no_crossing", "mistakes", "healing_halved", "healing_to_half", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
+_SELF_LOSS = ("speed_zero", "speed_halved", "speed_at_most", "no_attacks", "no_actions", "no_reactions", "no_dash", "no_attacks_with", "no_teleport", "no_summoning", "teleport_save", "flight_disabled", "no_cp_regain",
+              "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "blind_to_source", "no_hide", "concentration_dc", "loses_senses", "no_advantage", "no_advantage_against_source",
+              "no_cp_reactions", "temp_hp_halved", "cant_hear", "no_save_advantage", "no_dodge", "no_disengage", "held_to_nearest_foe", "bars_named", "bars_system", "immunity_lost", "no_draw", "no_incorporeal", "calls_within_ft", "no_harm_to", "harms_nobody", "weapon_damage_halved", "sizes_smaller", "no_weapon_damage", "structures_bare", "no_crossing", "mistakes", "healing_halved", "healing_to", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
 # Modes on the bearer's own rolls: Disadvantage (or an automatic failure) costs it, Advantage helps it.
 _SELF_MODE = ("attacks_have", "ranged_attacks_have", "weapon_attacks_have", "attacks_others_have", "save_mode", "check_mode", "save_against",
               "check_against", "concentration_mode", "death_save_mode")
 # Modes on rolls made AGAINST the bearer, which read the other way round: attacks against it having
 # Advantage costs it, attacks against it having Disadvantage helps it (Hidden, Invisible).
-_AGAINST_MODE = ("attacked_with", "ranged_attacked_with", "attacked_within_5ft", "attacked_beyond_5ft")
+_AGAINST_MODE = ("attacked_with", "ranged_attacked_with", "attacked_within_5ft", "attacked_beyond_5ft", "attacked_from_below")
 
 # A rule field that, when set, hands the creature something.
 GRANTS = ("ignore_difficult", "damage_resistance", "damage_immunity", "damage_reduction", "ac_bonus",
-          "cover", "body_shield", "stance", "condition_immunities", "fall_damage_immune", "speed_ft", "armor_class")
+          "cover", "body_shield", "stance", "condition_immunities", "fall_damage_immune", "speed_ft", "armor_class", "critical_with_disadvantage", "maximums_add")
 
 _HURTS_MODE = frozenset(("DISADVANTAGE", "AUTO_FAIL"))
 _HELPS_MODE = frozenset(("ADVANTAGE",))

@@ -148,7 +148,37 @@ def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool =
         if extra and all(_fits_spare(engine, actor, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
                 and technique_of(engine, starting or "") not in {technique_of(engine, source) for source in sources(actor)}:  # not the same one twice
             capacity += 1
+        capacity += sum(rule.get("more_concentration", 0) for rule in condition_rules(actor))
     return max(2, len(sources(actor)) + 1) if capacity is None else capacity
+
+
+def unbroken(actor: Any, state: Any, reason: str) -> bool:
+    """A rule ``unbroken_concentration``: nothing done to its holder ends what it concentrates on (true), or this one copy (whose number the
+    rule's state holds). It can still let go, begin another beyond its limit, or die."""
+    from .typed_executor import condition_rule_instances
+
+    return reason in BREAKS and any(row.get("unbroken_concentration") is True or row.get("unbroken_concentration") and (held.data or {}).get("holds") == state.started_sequence
+                                    for held, row in condition_rule_instances(actor))
+
+
+def spared(engine: Any, actor: Any, reason: str) -> bool:
+    """Whether the newest it concentrates on can't be broken: then the next newest that can goes instead (all of them as it falls)."""
+    if not unbroken(actor, actor.concentration, reason):
+        return False
+    weak = [iid for iid, state in reversed(held(actor)) if not unbroken(actor, state, reason)]
+    for iid in weak if reason == "DYING" else weak[:1]:
+        end_held(engine, actor, iid, reason)
+    return True
+
+
+def pressed(engine: Any, actor: Any) -> bool:
+    """A rule ``concentration_dc`` "damage" on it: this one save is against all the damage, not half, and a failure ends all it holds."""
+    from .typed_executor import condition_rule_instances
+
+    found = next((held for held, row in condition_rule_instances(actor) if row.get("concentration_dc") == "damage"), None)
+    if found:
+        _drop_condition(engine, actor, found.instance_id, found.source_definition_id, "CONSUMED")
+    return bool(found)
 
 
 def selection_limit(cl: int, maximum_picks: int, configured: dict[str, Any] | None = None) -> int:
@@ -258,7 +288,8 @@ def end_conditions(engine: Any, actor: Any, source: str, ending: int | None, rea
     starts, button = copies(actor, source, ending), f"{PREFIX}{source}."  # a button of the technique makes them too
     for other in list(engine.state.actors.values()):
         for iid, row in list(other.conditions.items()):
-            if (row.source_definition_id == source or row.source_definition_id.startswith(button)) and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(iid, row), ending, starts):
+            if (row.source_definition_id == source or row.source_definition_id.startswith(button)) and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(iid, row), ending, starts) \
+                    or other is actor and ending and (row.data or {}).get("holds") == ending and (row.data.get("rule") or {}).get("unbroken_concentration") == "held":
                 engine._remove_condition_instance(other, iid, source, actor_id=actor.entity_id,
                     payload={"instance_id": iid, "reason": reason}, expected=row)
 
@@ -336,6 +367,8 @@ def end_held(engine: Any, actor: Any, instance_id: str, reason: str, *, retain_z
         return
 
     state = ConcentrationState.model_validate((condition.data or {}).get("held") or {})
+    if unbroken(actor, state, reason):
+        return
     source = state.source_definition_id
     _drop_condition(engine, actor, instance_id, source, reason)
     if not retain_zone and state.zone_id and state.zone_id in engine.state.zones:
@@ -464,6 +497,7 @@ def resume_latest(engine: Any, actor: Any) -> None:
 
 
 MODE = "condition:typed.concentration_mode"
+BREAKS = {"FAILED_DAMAGE_CHECK", "FAILED_SAVE", "SEALED", "INCAPACITATED", "DYING"}  # what others do to it
 
 
 def save_contributions(engine: Any, actor: Any, *, reasons=None,
@@ -535,10 +569,11 @@ def save_contributions(engine: Any, actor: Any, *, reasons=None,
 
 
 def steady(actor: Any, kinds: list[Any]) -> bool:
-    """A condition rule ``unshaken_by``: damage of these types alone does not threaten its Concentration."""
+    """A condition rule ``unshaken_by``: damage of these types alone ("any": no damage at all) threatens its Concentration."""
     from .typed_executor import condition_rules
 
-    return any({str(kind).lower() for kind in kinds} <= set(rule.get("unshaken_by") or ()) for rule in condition_rules(actor))
+    return any(rule.get("unshaken_by") == "any" or {str(kind).lower() for kind in kinds} <= set(rule.get("unshaken_by") or ()) for rule in condition_rules(actor)) \
+        or all(unbroken(actor, state, "FAILED_DAMAGE_CHECK") for state in (actor.concentration, *(state for _iid, state in held(actor))))
 
 
 def end_all_held(engine: Any, actor: Any, reason: str) -> None:

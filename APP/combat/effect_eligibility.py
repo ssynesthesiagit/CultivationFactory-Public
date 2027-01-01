@@ -249,6 +249,13 @@ def open_to(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
     return None
 
 
+def shut_out(engine: Any, actor: Any, target: Any) -> bool:
+    """A rule's ``untouched``, beside ``closed_to``: nothing harmful gets through to it either of what such a creature does, has made or has summoned."""
+    maker = actor and engine.state.actors.get((actor.summon or {}).get("owner")) or actor
+    return maker is not None and maker is not target and any(rule.get("untouched") and (
+        _in_state(engine, target, maker, rule["closed_to"]) or _in_state(engine, target, actor, rule["closed_to"])) for rule in condition_rules(target))
+
+
 def fresh(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """A rule's ``no_repeats``: no action, attack or technique that the creature used on its previous turn."""
     if action is None or action.economy == "NONE" or (action.parameters or {}).get("blessing") or not any(

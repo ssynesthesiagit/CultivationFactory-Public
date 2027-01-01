@@ -7,12 +7,13 @@ Halts the Army); "Creatures of your choice up to twice your Proficiency Bonus th
 against one creature at a time (the one the user aims at); the existing bounded choice transport selects up to ``count`` creatures
 within ``range_ft`` (the ability's own range by default; "reach": the user's melee reach, "thrown": how far its thrown weapon goes) that can perceive the user (``sight``, default on). Allies and the user are eligible
 unless ``who`` is "hostile"; ``area_only`` limits the choice to the compiled area; ``prefer``: "all_hostile" makes every eligible hostile
-creature (up to ``count``) the default pick instead of the aimed one alone. Each chosen creature receives the nested effects.
+creature (up to ``count``) the default pick instead of the aimed one alone, "nearest" whoever stands nearest to the aimed one, "toughest" whoever has the most Hit Points left. Each chosen creature receives the nested effects.
 ``hops`` repeats a move and fresh pick, paying ``price`` after the prepaid first step. ``beside_mark`` permits a marked
 arrival and lifting one mark instead; a different failed target gains the ``grant``. ``longer`` changes the maximum
 in its state and can ``gather`` marks from failed recipients onto one of them before ``then``.
 ``party`` chooses one source of this user’s named state and takes all its bearers in place of the single pick.
 ``captive`` restricts the pool to the bound object’s holder; ``willing`` asks each included creature for consent.
+``between`` (feet): only who stands on the straight line from the user to the first, farther than that from both.
 ``remember_as`` names the chosen secondary target for a later save's ``also_linked`` on this event only.
 The aimed creature is the default, not an instruction to affect additional creatures. A
 target that cannot perceive the user is left out (the aimed one too: nothing happens to it).  Nothing else about the effects changes, so each target
@@ -376,6 +377,15 @@ def fits(engine: Any, actor: Any, other: Any, row: dict[str, Any]) -> bool:
     return not asked or any(_in_state(engine, actor, other, state) for state in ([asked] if isinstance(asked, str) else asked))
 
 
+def next_behind(ctx: Any, origin: Any, through: Any, feet: int) -> Any:
+    """The nearest creature within ``feet`` behind ``through``, on the line that comes from ``origin``; None without one."""
+    from dataclasses import replace
+
+    return next(iter(_pick(replace(ctx, actor=origin, target=through, targets=[through]), {
+        "who": "any", "count": 1, "choose": False, "prefer": "nearest", "range_from_user": False, "sight": False, "exclude_first": True,
+        "exclude_self": True, "behind_first": {"shape": "line", "size_ft": feet}, "effects": []}) or ()), None)
+
+
 def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, preview=None) -> list[Any]:
     """``each: true`` resolves the effects separately for each chosen target, e.g. one area per bearer."""
     from . import needle, stealth
@@ -449,6 +459,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
         beyond = at.model_copy(update={"x": 2 * at.x - by.x, "y": 2 * at.y - by.y, "z": 2 * at.z - by.z})
         behind = lambda other: in_area(engine, at, beyond, other.position, row["behind_first"])
 
+    line = set(engine.grid.effect_ray_cells(actor.position, first.position)) if "between" in row else None
+
     def away(other: Any) -> int:  # from where the technique starts now, which need not be the user
         if from_user == "either":
             return min(engine._distance_actor_to_actor(center, other) for center in (actor, first))
@@ -491,6 +503,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                 or row.get("exclude_doer") and other.entity_id == getattr(engine, "_event_doer", None):  # "a different ally" than the one who acted
             return False
         if shape is not None and (other.position.x, other.position.y) not in shape or not fits(engine, actor, other, row):
+            return False
+        if line is not None and (line.isdisjoint(engine._actor_volume(other))
+                                 or min(engine._distance_actor_to_actor(end, other) for end in (actor, first)) <= row["between"]):
             return False
         if row.get("beside_departure") and engine._distance_actor_to_cell(other, ctx.damage_cache.get(("teleport_departure", ctx.source), actor.position)) > 5 \
                 and not (row["beside_departure"] == "or_arrival" and engine._distance_actor_to_actor(other, actor) <= 5):
@@ -591,7 +606,16 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
     default = "first"
     prefer, side = row.get("prefer"), row.get("automatic_recipients")
     automatic_ids = None
-    if prefer == "wounded":
+    if prefer == "nearest":  # with "choose": false it simply goes there
+        from .action_geometry import point
+        others.sort(key=lambda other: engine.grid.distance_ft(point(engine, first), point(engine, other)))
+        options = [other.entity_id for other in others]
+        preferred = options[:count]
+    elif prefer == "toughest":  # the most Hit Points left
+        others.sort(key=lambda other: -other.current_hp)
+        options = [other.entity_id for other in others]
+        preferred = options[:count]
+    elif prefer == "wounded":
         preferred = [min(others, key=lambda a: a.current_hp - a.maximum_hp).entity_id]
     elif prefer in ("ally", "ready"):
         preferred = [a.entity_id for a in others if a.action_available and (prefer == "ready" or a is not actor)][:count]
@@ -662,6 +686,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
             total = sum(marks(engine, actor, engine.state.actors[key], mark) for key in ctx.damage_cache.get("_line_struck", ()))
             ctx = replace(ctx, damage_cache={**ctx.damage_cache, "_pooled_marks": {mark.lower(): total}})
         ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
+        ctx.damage_cache["_picked"] = len(chosen)
         if row.get("own_roster"):  # whoever the area of the ability is for
             ctx = replace(ctx, typed={**ctx.typed, "area": None})
         before = {other.entity_id: other.current_hp + other.temporary_hp for other in chosen}
