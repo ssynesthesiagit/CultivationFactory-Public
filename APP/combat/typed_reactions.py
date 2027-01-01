@@ -47,6 +47,7 @@ from .attack_delivery import reaches_out
 from .creature_passage import protection as passage_protection, returning
 from .granted_movement import exempt as granted_movement_exempt
 from .item_uses import destroyed_opportunity
+from .reaction_plan import player_decision
 from .read_queries import pure, shared_query
 from .relations import opportunity as charm_opportunity
 from .typed_executor import (
@@ -469,7 +470,8 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                              "name": str(record.get("name") or mechanic_id), "free": True,
                              "numbers": dict(row_numbers),
                              **({"optional": True} if declaration.get("costs") else {}),  # paid: the player's plan decides
-                             **declaration})
+                             **{name: value for name, value in declaration.items() if name != "priority"},
+                             **({"place": declaration["priority"]} if "priority" in declaration else {})})  # its rule's own, not the plan's rank
     return {"reactions": reactions, "passives": passives, "automated": automated, "defended": defended}
 
 
@@ -484,14 +486,14 @@ def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     rows = [*(getattr(engine, "typed_reaction_rows", {}) or {}).get(actor_id, []), *(getattr(engine, "typed_passive_rows", {}) or {}).get(actor_id, [])]
     if actor_id in engine.state.actors:
         rows.extend(loan_rows(engine, engine.state.actors[actor_id]))
-    # The character's reaction plan (combat/factory_compiler.py _reaction_plan): a
+    # The character's reaction plan (combat/reaction_plan.py): a
     # reaction set to off never fires, and ranked ones are tried most important first (a stable sort, so
     # Auto -- no ranks -- keeps the compiled order).
     who = engine.state.actors.get(actor_id)
     sealed = who is not None and any("system_sealed_" in c.condition_id for c in who.conditions.values())
     rows = sorted((row for row in rows if row.get("block") == block and not row.get("held_back")
                    and not (sealed and is_sealed(who, str(row.get("feature_id") or "")))),
-                  key=lambda row: row.get("priority", 0))
+                  key=lambda row: (row.get("priority", 0), row.get("place", 0)))
     if closed := chosen_system.barred(engine.state.actors[actor_id]) if actor_id in engine.state.actors else ():
         rows = [row for row in rows if not chosen_system.closes(closed, str(row.get("feature_id") or ""))]
 
@@ -1943,7 +1945,7 @@ def _can_react(engine: Any, actor: Any, row: dict[str, Any] | None = None, *, fr
 
 
 def _uses_reaction(row: dict[str, Any]) -> bool:
-    """Whether the row spends the Reaction (combat/factory_compiler.py _spends_reaction): not a free trigger, nor a
+    """Whether the row spends the Reaction (combat/reaction_plan.py player_decision): not a free trigger, nor a
     once-per-round save rescue that is no Reaction."""
     if row.get("block") == "save_rescue":
         return bool(row.get("reaction", True))
@@ -2832,15 +2834,15 @@ def _generic_mark_ok(reactor: Any, other: Any | None, row: dict[str, Any]) -> bo
 
 
 def _asking(engine: Any, reactor: Any, row: dict[str, Any]) -> bool:
-    """A mode where manual reactions stop when a reaction can happen and hand priority over to the player. A reaction of a character set to Ask me (combat/factory_compiler.py
-    _reaction_plan marks its rows "ask") while a player controls it in this fight (the service sets
+    """A mode where manual reactions stop when a reaction can happen and hand priority over to the player. A reaction of a character set to Ask me (combat/reaction_plan.py
+    marks its rows "ask") while a player controls it in this fight (the service sets
     ``typed_ask_reactors``); an AI-controlled Ask me character reacts as Auto. A player who holds a readied act
     is asked before any other answer takes the Reaction it needs."""
     from .prepared_actions import READIED
 
     if reactor.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ()):
         return False
-    if row.get("free") and not row.get("optional"):
+    if not player_decision(row):
         return False
     return bool(row.get("ask")) or _uses_reaction(row) and any(held.condition_id == READIED for held in reactor.conditions.values())
 

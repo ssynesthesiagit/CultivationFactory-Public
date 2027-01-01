@@ -118,7 +118,7 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
             for name, effects in (change.get("then") or {}).items():
                 then.setdefault(name, []).extend(effects)
         made.append({**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
-                     **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
+                     **{name: value for name, value in rule.items() if name not in ("costs", "ask")}, "always_ask": bool(rule.get("ask")), "ways": rule.get("costs") or [{}],
                      "key": f"{row['feature_id']}/{index}", "numbers": numbers, "then": then,
                      "uses": total([rule.get("uses", 1)]),
                      "dice": next((dice for low, high, *dice in rule.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None),
@@ -457,7 +457,7 @@ def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context:
         return True  # always there: "+2 AC against it"
     chooser = _user(engine, row, actor, roller)
     if (chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ())
-            or not (row.get("ask") or engine.state.current_actor_id == chooser.entity_id)):
+            or not (row.get("ask") or row.get("always_ask") or engine.state.current_actor_id == chooser.entity_id)):
         return _worth_it(engine, actor, row, roller, context, roll)
     from .decision_text import costs_text
 

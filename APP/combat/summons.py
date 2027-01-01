@@ -21,6 +21,7 @@ from typing import Any
 
 from rule_files import rule_json
 from .gate2_runtime_models import ActionDefinition, ActorState, ActorTemplate, EconomyKind, Position
+from .reaction_plan import mark
 from .body_variants import REACH
 from .creature_types import from_record as printed_creature_types
 
@@ -237,7 +238,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         action_ids=tuple(row.source_definition_id for row in actions), reaction_ids=(),
     )
     if reaction_ask:
-        reactions = [{**row, "ask": True} if not row.get("free") else row for row in reactions]
+        reactions, passives = mark(reactions, passives, {"ask": True})
     # An attack row may name the command that unlocks it ("requires_command"); the creature's own
     # command economy stays the source's, and owner_actions adds the owner's Command button for it.
     attack_command = next((str(row["requires_command"]) for row in attack_rows if row.get("requires_command")), None)
@@ -405,7 +406,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                       reaction_ask=reaction_ask)
             if source_id == bond:
                 from .factory_compiler import compile_character
-                native = compile_character(animal, actor_id=entity_id)
+                native = compile_character(animal, actor_id=entity_id, reaction_plan={"ask": reaction_ask})
                 template = bundle["actor_template"]
                 for field in ("speed_ft", "climb_speed_ft", "swim_speed_ft", "fly_speed_ft", "hover", "resources"):
                     if field in native["actor_template"]:
