@@ -19,6 +19,7 @@ from time import monotonic
 from typing import Any, Callable, Iterator
 
 from combat.busy import busy
+from combat.realm_bands import realm_of
 from combat.table_advance import base_ability_index
 from creatures.peoples import HALF_SPIRIT
 from factory_authoring import names, path_access
@@ -26,10 +27,11 @@ from factory_authoring.starting_kits import background_kit, item_definition, kit
 from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
 from proficiency_bonus import ability_cap
+from story import models
 
 from . import core, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
-from .menus import JOBS, jobs
+from .menus import JOBS, POWERS, jobs
 from .rows import ABILITIES, numbers, path_level
 from .walk import POINTS, RISE_LEVELS, Walk
 
@@ -546,6 +548,29 @@ class Character:
         if self.draft["idea"]:
             return f"Dice for what the idea leaves open, to be shown and never said: {temper}; a life like {lives}. What the idea names stays as it is: a smith stays a smith.\n"
         return f"Begin from {roll(('a woman', 'a man'))} of {random.randint(16, 75)}, {temper}, on the path of {roll([path['name'] for path in lists(self.rules)['paths']])}, with a life like {lives}.\n"
+
+
+IDEAS = """You write the ideas on the first page where a player makes a character for Tianxia, a tabletop game of cultivators in an ancient, cruel, half-imaginary China. The player taps one, and a whole person grows out of it.
+
+You get four rolls of the dice. Write one idea for each, as a player says it to a friend in one breath: first who it is, then how they fight.
+- 5 to 12 plain, easy words. The friend knows at once what kind of fighter this is: what is in their hands, or what they have power over.
+- Who it is, is a trade, an age or a fault that everybody knows. Take it from the roll and say it in your own words: a registry debtor is a clerk who owes money.
+- One small thing in it is odd, funny or sad, and nobody has seen it before. It is a fact, not a comparison.
+- No names, no ages in numbers, no chosen ones, no revenge, no destiny, and nothing that only the rules call so.
+- The level says how large the deed is: at 1 one good trick, from 15 on something that changes a battlefield. A rival or boss is somebody one does not want to meet.
+- Each is built another way: "A calligrapher whose ink wasps sting", "Lost both hands, throws knives anyway", "The tax collector's widow, still collecting, now with a spear". Never write about these three.
+
+Answer with four lines, each the number of its roll, " | " and the idea, without a full stop."""
+
+
+def ideas(rules: Any, level: int, power: str, model: dict) -> list[str]:
+    """Four people to begin from, each written out of its own roll, so that no two visits offer the same."""
+    menus, roll = rules.menus, random.choice
+    rolls = [f"{number}. {roll(('a woman', 'a man'))}, {', '.join(random.sample((f'{random.randint(16, 75)} years old', roll(TEMPERS), 'once ' + life['name'].lower()), 2))}; in a fight: {way['line']}"
+             for number, (life, way) in enumerate(zip(random.sample(menus.backgrounds, 4), random.sample(menus.aspects, 4)), 1)]
+    asked = "\n".join([f"Level {level}, {realm_of(level)} Realm, {next(row['name'] for row in POWERS if row['id'] == power).lower()}.", *rolls])
+    shape = "root ::= " + ' "\\n" '.join(f'"{number} | " idea' for number in range(1, 5)) + "\nidea ::= [A-Z] [a-zA-Z' ,\\-]{20,110}"
+    return re.findall(r"^\W*\d+\W+(.+?)\.?$", models.ask(model, IDEAS, [asked], limit=220, heat=0.9, shape=shape), re.M)
 
 
 TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter", "curious", "lazy", "devout", "jealous", "generous", "sly", "blunt", "restless",

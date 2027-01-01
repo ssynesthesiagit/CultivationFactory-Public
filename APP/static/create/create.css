@@ -56,8 +56,9 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; 
 .ask-idea { display: grid; gap: var(--space-4); }
 .start h1 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
 .ask-idea textarea { min-height: 7.2rem; padding: var(--space-4); border-radius: var(--cf-radius-lg); font-size: var(--text-lg); line-height: 1.4; }
-.examples { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.examples { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-1) var(--space-4); min-height: 180px; }
 .examples button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--cf-muted); text-align: left; text-decoration: underline; text-decoration-color: var(--cf-line-strong); text-underline-offset: 4px; }
+.examples .more { color: var(--cf-accent); text-decoration: none; }
 .examples button:hover { color: var(--cf-text); text-decoration-color: currentColor; }
 .frame { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-6); align-items: start; }
 .level { display: grid; gap: var(--space-2); }
@@ -283,6 +284,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 3px s
   .begin { grid-template-columns: 1fr 1fr; }
   .begin > :first-child { grid-column: 1 / -1; }
   .ways-in { display: grid; align-content: start; min-height: 180px; }
+  .examples { min-height: 316px; }
   .is-latest { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .is-latest .inlay { grid-column: auto; width: 76px; }
   .ways-in .btn { min-height: 52px; padding-inline: var(--space-3); font-size: var(--text-sm); }
