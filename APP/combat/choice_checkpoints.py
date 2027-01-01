@@ -28,6 +28,7 @@ def validate(decision, spec: ExtensionChoice):
 
 def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=None, *, spec_override=None):
     """Return (handled, decision); no answering provider/spec leaves legacy transport intact."""
+    from .typed_executor import bucket
     trigger = context or {}
     if spec_override is not None:
         specs = [spec_override]
@@ -46,6 +47,14 @@ def dynamic_choice(engine, intent, checkpoint, reactor_id, reaction_id, context=
     if len(specs) != 1:
         raise ValueError("one plugin must own each extension choice")
     spec = ExtensionChoice.model_validate(specs[0])
+    # Two questions under one name at one moment are still two questions: the second is numbered, so that the
+    # first one's answer is never handed to it. The same question asked again keeps its answer.
+    asked = bucket(engine).setdefault((checkpoint, reactor_id, reaction_id), [])
+    question = (spec.option_ids, trigger.get("prompt"))
+    if question not in asked:
+        asked.append(question)
+    if number := asked.index(question):
+        checkpoint = f"{checkpoint}#{number + 1}"
     key = (checkpoint, reactor_id, reaction_id)
     answers = [d for d in intent.reaction_decisions if (d.checkpoint, d.reactor_id, d.reaction_source_id) == key]
     if len(answers) > 1:
