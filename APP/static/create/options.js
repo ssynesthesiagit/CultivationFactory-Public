@@ -40,6 +40,13 @@ export function createPicker(title, actions) {
 
   const print = (body, id) => actions.text(id).then(text => { if (text.html) body.innerHTML = text.html; else body.replaceChildren(renderReadableRules(document, text.text)); }); // the same card as on the sheet
 
+  /** The hover card of an option: what is printed, fetched as the pointer arrives. Its one line stands in until then. */
+  const card = option => () => {
+    const said = actions.known(option.id);
+    if (!said) actions.text(option.id);
+    return opened?.option.id === option.id ? "" : {ability: {name: option.name, text: said?.text || option.line, hover: said?.html && {text: said.text, player_card: said}}};
+  };
+
   // Resting on an option, or reaching it by keyboard, tries it on.
   const aim = event => {
     const row = rows.get(event.target.closest?.(".option")?.dataset.id);
@@ -90,7 +97,7 @@ export function createPicker(title, actions) {
       const face = [h("b", null, option.name), (option.does || options.length <= SHORT && option.group) && h("small", null, option.does || option.group), row.level, row.line];
       if (option.line) {
         row.ring = h("button", {type: "button", class: "ring", "aria-label": `Take ${option.name}`, onclick: () => take(row.option)});
-        row.head = h("button", {type: "button", class: "option-head", "aria-expanded": "false", onclick: () => open(row)}, face);
+        row.head = h("button", {type: "button", class: "option-head", "aria-expanded": "false", tip: card(option), onclick: () => open(row)}, face);
         row.node = h("article", {class: "option", dataset: {id: option.id}}, row.ring, row.head);
       } else { // nothing printed to open: a skill, an ability
         row.ring = h("button", {type: "button", class: "option-head"}, face);
@@ -181,7 +188,7 @@ export function createPicker(title, actions) {
     if (many) drawLevels();
     const key = heads ? slots[0].slot : mine.map(p => p.slot.slot + p.option.id).join();
     if (key !== pinned) { pinned = key; pins = []; headPin.replaceChildren(...heads ? [pinOf(slots[0], title)] : []); places.replaceChildren(...places.hidden ? [] : mine.map(({slot, option}) =>
-      h("li", {class: "place"}, h("button", {type: "button", class: "place-name", onclick: () => reveal(option)}, h("b", null, option.name), h("span", null, several && slot.level ? `Level ${slot.level}` : option.line)), pinOf(slot, option.name), letGo(option)))); }
+      h("li", {class: "place"}, h("button", {type: "button", class: "place-name", tip: option.line && card(option), onclick: () => reveal(option)}, h("b", null, option.name), h("span", null, several && slot.level ? `Level ${slot.level}` : option.line)), pinOf(slot, option.name), letGo(option)))); }
     pins.forEach(pin => pin.update());
   }
 
@@ -192,7 +199,7 @@ export function createPicker(title, actions) {
     const at = new Map();
     for (const slot of slots) at.set(slot.level, [...at.get(slot.level) || [], slot]);
     levels.replaceChildren(...[...at].sort(([a], [b]) => a - b).map(([level, own]) => h("div", null, h("dt", null, `Level ${level}`), h("dd", null, own.flatMap(slot => [
-      ...picks(slot).map(id => byId.has(id) ? h("button", {type: "button", tip: () => ({ability: {name: byId.get(id).name, text: actions.known(id)?.text || byId.get(id).line}}), onclick: () => reveal(byId.get(id))}, byId.get(id).name) : h("span", null, actions.name(id))).map((name, i) => h("span", {class: "had"}, name, letGo({id: picks(slot)[i], name: name.textContent}))),
+      ...picks(slot).map(id => byId.has(id) ? h("button", {type: "button", tip: card(byId.get(id)), onclick: () => reveal(byId.get(id))}, byId.get(id).name) : h("span", null, actions.name(id))).map((name, i) => h("span", {class: "had"}, name, letGo({id: picks(slot)[i], name: name.textContent}))),
       !slot.optional && picks(slot).length < slot.needs && h("span", {class: "is-empty"}, "One to choose")])))));
   }
 

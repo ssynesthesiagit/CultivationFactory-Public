@@ -115,6 +115,10 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 - **Shadow Stalker (*Stalker*):** Attacks from Hidden against Analyzed foes score a **Critical Hit on 19–20** (`18–20` CL 15); missing an attack from Hidden does not reveal you once per turn.
 - **Counter-Ambush Callout *(Reaction, 60 ft, Expend Focus)*:** When an unseen foe attacks an ally within 60 feet, negate its unseen Advantage and grant the ally **`+PB` AC** against that attack.
 
+### Shadow at Your Heel *(Stalker)*
+**Prerequisite:** CL 5+, *Vanish Step* | **Bonus Action** | **Requires:** Martial Focus
+While you have your **Martial Focus**, take the **Hide** action as a **Bonus Action**. This doesn't spend your Focus. You still need a place where you could normally hide. To slip away in dim light, spend your Focus on *Vanish Step*.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)

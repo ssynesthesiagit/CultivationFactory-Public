@@ -326,6 +326,12 @@ def test_an_art_that_holds_several_names_them_all(catalog_environment):
     assert said["tianxia.talent.dark.eternal_darkness_shadow_walker"].startswith("Eternal Darkness")
 
 
+def test_every_path_opens_its_own_chapter(catalog_environment):
+    """Otherwise the card of a Path shows nothing but its name."""
+    menus = create_app(catalog_environment["settings"]).state.creation.rules().menus
+    assert menus.paths and all("**Key Ability**" in menus.text(row["id"])["text"] for row in menus.paths)
+
+
 def test_the_table_offers_what_is_hard_to_come_by_and_the_story_only_what_was_found(catalog_environment):
     """Otherwise a restricted Aspect is missing from the character maker, or the Story gives it away."""
     creation = create_app(catalog_environment["settings"]).state.creation

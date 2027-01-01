@@ -443,6 +443,9 @@ class Menus:
         if record_id in fm.verified_foundation_records():
             section = fm.foundation_bible_section(fm.verified_foundation_records()[record_id]).text
             return {"name": self.names[record_id], "text": section.split("\n", 1)[1].split("### Compatibility")[0]}
+        if record_id.startswith("tianxia.path."):
+            chapter = next((ROOT / "authority/bible/01_cultivators_handbook").glob(f"*_{record_id.rpartition('.')[2]}.md")).read_text(encoding="utf-8")
+            return {"name": self.names[record_id], "text": chapter.split("\n", 1)[1].split("\n---")[0].strip()}
         if record_id.startswith("tianxia.aspect."):
             taught = [self.text(key) for key in dict.fromkeys(each.split("#")[0] for each in base_ability_index().get(record_id, []))]
             return {"name": self.names[record_id], "text": "\n\n".join(["It teaches you at once:", *(f"### {each['name']}\n{each['text']}" for each in taught)])}

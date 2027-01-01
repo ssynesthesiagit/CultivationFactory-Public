@@ -48,6 +48,21 @@ def test_hiding_needs_concealment():
     assert stealth.can_hide(f.e, f.me, "obscured") and vanish()
 
 
+# Shadow at Your Heel hides as a Bonus Action while the Focus is held, keeps it, and is gone without it.
+def test_hiding_while_holding_focus():
+    f = fight("THE_HIDDEN_EYE_BASE_ANALYZE", EYE + "shadow_at_your_heel_stalker", "DARK_BASE_DARKNESS")
+    heel = lambda: "Shadow at Your Heel" in {name for name, _ in buttons(f)}
+    assert not heel()
+    press(f, f"Darkness at {f.me.position.x},{f.me.position.y}")
+    press(f, "Shadow at Your Heel", dice=(18,) * 8)
+    assert stealth.hidden(f.me) and f.me.resources[FOCUS] == 1
+    assert f.me.action_available and not f.me.bonus_action_available
+    stealth.reveal(f.e, f.me, "t", "seen")
+    assert heel()
+    f.me.resources[FOCUS] = 0
+    assert not heel()
+
+
 # An attack reveals the attacker unless a power keeps the hide after a miss or a kill.
 @pytest.mark.parametrize("power, roll, foe_hp, kept", [
     (None, 2, None, False),
