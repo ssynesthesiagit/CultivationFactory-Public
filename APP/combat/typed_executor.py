@@ -10519,7 +10519,7 @@ def in_state_now(ctx: Any, target: Any, state: str) -> bool:
         from .typed_reactions import _spec_reach
         return ctx.engine._distance_actor_to_actor(ctx.actor, target) > _spec_reach(ctx.typed["triggering_attack_spec"])
     if state == "at center":
-        return (target.position.x, target.position.y) == ctx.typed["_area_centre"]
+        return (target.position.x, target.position.y) == ctx.typed.get("_area_centre")
     found = ctx.damage_cache.get("_was_kindled")
     return found[1] if state == "kindled" and found and found[0] == target.entity_id else _in_state(ctx.engine, ctx.actor, target, state)
 

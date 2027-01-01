@@ -99,7 +99,7 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
     const {design} = bench, value = group.one ? row.id : row.chosen ? design[group.key].filter(id => id !== row.id) : [...design[group.key] || [], row.id];
     const [key, inside] = group.key.split("."), next = inside ? {[key]: {...design[key], [inside]: value}} : {[key]: value};
     const closed = Boolean(row.why_not), pick = h("button", {type: "button", class: "piece-pick", dataset: {piece: `${group.key} ${row.id}`}, "aria-pressed": String(row.chosen), disabled: closed, onclick: () => (group.one && row.chosen) || shape(changed(design, bench.typed, next), bench.at)},
-      h("b", null, row.name), row.price && h("small", null, row.price), h("span", null, closed ? row.why_not : row.line));
+      h("b", null, row.name), row.price && h("small", null, row.price), h("span", null, closed ? row.why_not : row.line), !closed && row.gives && h("span", {class: "piece-gives"}, h("b", null, "In a technique: "), row.gives));
     return h("div", {class: `piece${row.chosen ? " is-taken" : ""}${closed ? " is-closed" : ""}`}, pick,
       row.chosen && row.choices && h("select", {class: "input", "aria-label": row.name, onchange: event => shape(changed(design, bench.typed, {choices: {...design.choices, [row.id]: event.target.value}}), bench.at)},
         row.choices.map(choice => h("option", {value: choice.id, selected: choice.id === row.choice}, choice.name))));
