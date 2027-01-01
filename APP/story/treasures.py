@@ -342,6 +342,7 @@ def rolled(draft: dict, catalog: dict) -> list[dict]:
     choices, out = draft["choices"], []
     if draft["level"] < 2:
         return out
+    draft["found_gear"] = True  # their gear and money are things of the world, no starting budget
     plan = treasure_catalog.treasure_plan(draft["level"], choices["background"][0], choices["path"][0])
     for slot, kind, extra in (("weapon", "weapon", "enchantment"), ("armor", "armour", "enhancement")):
         key = f"treasure_{slot}"

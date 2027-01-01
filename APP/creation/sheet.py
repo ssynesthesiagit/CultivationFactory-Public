@@ -70,7 +70,7 @@ def starting_kit(draft: dict[str, Any], seed: str) -> dict[str, Any]:
         purchases=choices.get("bought"),
         picks={slot[4:]: int(picks[0]) for slot, picks in choices.items() if slot.startswith("kit:") and picks},
         treasure_weapon=treasure("treasure_weapon", "enchantments"), treasure_armor=treasure("treasure_armor", "enhancements"),
-        treasure_purchases={**bought, **shopping} if any(shopping.values()) else None, wielded=held[0] if held else None,
+        treasure_purchases={**bought, **shopping} if draft["level"] > 1 and not draft.get("found_gear") else None, wielded=held[0] if held else None,
     )
 
 
