@@ -36,6 +36,7 @@ from .summons import ABILITIES, _mod
 ROWS = Path(__file__).resolve().parent / "rules" / "creatures"
 PREFIX = "beast."  # a creature's id among the fighters: the prefix, its kind, what tells it from the others of its kind
 FIGHTER = re.compile(r"beast\.(.+)\.[0-9a-f]{12}")
+GUEST = re.compile(rf"guest-({'|'.join([*beast.ANIMALS, *beast.BODIES])})-")
 SECTIONS = {"traits": "passive", "actions": "action", "bonus_actions": "bonus_action", "reactions": "reaction"}
 SPEEDS = {"": "walking_ft", "Climb ": "climbing_ft", "Swim ": "swimming_ft", "Fly ": "flying_ft", "Burrow ": "burrowing_ft"}
 SKILL_ABILITY = {skill: ability for ability, skills in beast.SKILLS.items() for skill in skills}
@@ -99,8 +100,8 @@ def _picture(kind: str) -> str:
 
 
 def picture(project_id: str) -> str | None:
-    """The picture of its kind, for its token; None for whoever is no creature of the bestiary."""
-    found = FIGHTER.fullmatch(project_id)
+    """The picture of its kind, for its token; None for whoever is no creature of the bestiary. A dungeon's beast shows it until its own is painted."""
+    found = FIGHTER.fullmatch(project_id) or GUEST.match(project_id)
     return _picture(found[1]) if found else None
 
 

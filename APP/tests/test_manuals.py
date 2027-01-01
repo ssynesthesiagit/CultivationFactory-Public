@@ -41,13 +41,27 @@ def test_a_technique_stays_as_its_manual_has_it_and_teaches_nothing_else():
     assert by(master, base) and not by(alone, base) and not by(alone, built)
 
 
-def test_a_rolled_character_owns_manuals_and_has_learned_from_some_in_the_place_of_extra_arts(catalog_environment):
+def test_a_rolled_character_has_learned_from_its_manuals_and_the_first_out_of_each_of_five_cost_nothing(catalog_environment):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     draft = core.fill(rules, {"id": "x", "level": 12, "power": "rival/boss", "choices": {}}, seed=3)
     owned, grown = draft["choices"]["manuals"], sheet.grown(rules, draft, "x")[0]
     learned = manuals.learned(grown)
-    assert 3 <= len(owned) <= 18 and [row["id"] for row in grown["manuals"]] == owned and 0 < len(learned) <= 12
-    assert all(len(draft["choices"].get(f"study:{cl}", [])) + len(draft["choices"].get(f"training:{cl}", [])) == 5 for cl in range(1, 13))
+    assert 3 <= len(owned) <= 18 and [row["id"] for row in grown["manuals"]] == owned
+    assert len({manuals.techniques()[key]["book"] for key in learned}) >= min(manuals.ACTIVE, len(owned))
+    opened = set()
+    for cl in range(1, 13):
+        picked = draft["choices"].get(f"study:{cl}", [])
+        books = [manuals.techniques()[key]["book"] for key in picked]
+        assert manuals.price(opened, books) + len(draft["choices"].get(f"training:{cl}", [])) == 5
+        opened |= {*books}
+    draft = core.fill(rules, {"id": "x", "level": 1, "power": "rival/boss", "choices": {}}, seed=3)
+    able = {row["id"] for row in rules.menus.manuals if row["cl"] == 1 and row["id"] in core.look(rules, draft)["lists"]["manuals"]}
+    first = {row["book"]: row["id"] for row in rules.menus.techniques if row["book"] in able and row["cl"] == 1}
+    six = [*first][:6]
+    draft["choices"].update({"manuals": six, "study:1": [first[book] for book in six]})
+    said = core.look(rules, draft)
+    study, training = ([slot for chapter in said["chapters"] for slot in chapter["slots"] if slot["slot"] == name][0] for name in ("study:1", "training:1"))
+    assert study["picked"] == [first[book] for book in six] and training["needs"] == 4  # the sixth takes the place of an extra art
     known = {*grown["aspects_and_talents"]["learned_talent_record_ids"], *grown["aspects_and_talents"]["aspect_record_ids"]}
     assert not known & {*owned, *learned}
     assert next(row["cl"] for row in rules.menus.techniques if row["name"] == "The Court Is Laughing") == 10  # its Domain is printed for level 10, its book for level 1
@@ -82,7 +96,7 @@ def test_a_technique_has_the_real_words_and_numbers_of_an_ability_its_writer_doe
         {"id": f"manual.own.1.{at}", "name": name, "base": base, "with": more, "says": "x",
          **({"option": "Outbreak Mode"} if name == "Sickroom Veil" else {})} for at, (name, (base, more)) in enumerate(written.items())]}
     owner = {**armed(), "manuals": [{"id": book["id"], "learned": [row["id"] for row in book["techniques"]], "book": book}]}
-    owner["ability_scores_and_statistics"]["speed"] = {"walking_ft": 45}
+    owner["ability_scores_and_statistics"] = {**owner["ability_scores_and_statistics"], "speed": {"walking_ft": 45}}
     does = {row["display_name"].split(":")[0]: row["parameters"] for row in compile_character(owner, actor_id="actor:me")["action_catalog"] if book["id"] in str((row["parameters"].get("typed") or {}).get("source"))}
     assert written.keys() <= does.keys()
     assert not [name for name, row in does.items() if "part_of" in str(row) or "'$" in str(row)]

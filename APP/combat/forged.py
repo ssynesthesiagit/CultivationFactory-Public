@@ -27,7 +27,7 @@ RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json
 _OWN = {"stance", "state", "path_passive", "rider_step"}
 #: What counts as CP in the price of an art.
 _PAID_IN = {"cp", *CORE_IDS, "martial_focus"}
-_NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_summons", "movement", "teleport"}
+_NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_summons", "movement", "teleport", "belt_pill"}
 # Portable zone-trigger contract: delivery changes may carry only these ordinary
 # creature effects. Extension handlers must not be assumed independent of their
 # owning zone (they may query, spend or remove it). Expand this allowlist only

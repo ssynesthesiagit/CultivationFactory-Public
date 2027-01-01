@@ -32,7 +32,9 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     doc["ability_scores_and_statistics"]["primary_resource"]["definitions"] = [{"name": "Stamina", "max": 30}]
     foe = sheet([], cl=cl)
     foe["ability_scores_and_statistics"]["hit_points"]["maximum"] = 500
-    bundles = [compile_character(doc, actor_id=PLAYER), compile_character(foe, actor_id=FOE)]
+    pool = "stamina" if payment == "Stamina" else "qi"  # picked for every ability of the sheet (combat/paying.py)
+    choosable = compile_character(doc, actor_id=PLAYER)["paying"]["choices"]
+    bundles = [compile_character(doc, actor_id=PLAYER, powering=dict.fromkeys(choosable, pool)), compile_character(foe, actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(
@@ -67,7 +69,7 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     candidate_id = next(o["candidate_id"] for g in previewed["actions"] if g["source_definition_id"] == base
                         for o in g["options"] if o.get("target_ids") == [FOE])
     before = dict(session.engine.state.actors[PLAYER].resources)
-    expected_pool = "resource:core.stamina" if payment == "Stamina" else "resource:core.qi"
+    expected_pool = f"resource:core.{pool}"
     from tests.iron_fist_support import answering_iron_fist
     strike = answering_iron_fist(lambda answers: table.commit_composition(
         mid, payload, candidate_id, state["last_sequence"], answers, source=base))

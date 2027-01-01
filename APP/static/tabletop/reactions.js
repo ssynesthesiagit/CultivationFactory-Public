@@ -1,9 +1,10 @@
 // The Reactions of a fighter, as every page shows them: the sign that says whether its Reaction is left, and the one list
 // where its player sets for each of them: ask, auto or off. The question itself is reaction-window.js.
-// `plan` is what the character's sheet sends: {all, each, choices: [{id, name, when, takes_reaction, price, setting}]}
-// (combat/reaction_plan.py). `reaction` is what the fight says about a fighter a player holds: {ready, text, quiet, auto,
+// `plan` is what the character's sheet sends: {all, each, choices: [{id, name, when, takes_reaction, price, setting, paid_by}],
+// by_itself: [{id, name, paid_by}]} (combat/reaction_plan.py). `reaction` is what the fight says about a fighter a player holds: {ready, text, quiet, auto,
 // source_id} (combat/reaction_spent.py).
 import {h} from "./dom.js?v=tablelook1";
+import {payFrom} from "./paying.js";
 import {renderReadableRules} from "./rules.js?v=tablelook1";
 
 const SETTINGS = [["ask", "Ask"], ["auto", "Auto"], ["off", "Off"]];
@@ -45,8 +46,9 @@ export function adopt(plan, {all, each}) {
 export const setting = (rows, label, set) => h("span", {class: "rx-set", role: "group", "aria-label": `${label}: when it is used`}, SETTINGS.map(([value, text]) =>
   h("button", {type: "button", "data-v": value, "aria-pressed": String(rows.every(row => row.setting === value)), onclick: () => set(value)}, text)));
 
-/** {node, draw(quiet), find(query)}: `save` keeps the changed plan, `rules(id)` gives a reaction's printed text. */
-export function createReactions(plan, {save, rules}) {
+/** {node, draw(quiet), find(query)}: `save` keeps the changed plan, `savePools` which pool pays, `rules(id)` gives a reaction's
+ * printed text. */
+export function createReactions(plan, {save, savePools, rules}) {
   const node = h("div", {class: "rx-list"}), open = new Set(), folded = new Set(JSON.parse(localStorage.getItem(FOLDED) || "[]"));
   let quiet = [], query = "", drawn = "";
   const found = () => plan.choices.filter(row => !query || `${row.name} ${row.when}`.toLowerCase().includes(query));
@@ -57,7 +59,7 @@ export function createReactions(plan, {save, rules}) {
     return h("li", {class: row.setting === "off" ? "is-off" : null},
       h("button", {type: "button", class: "about-row", "aria-expanded": String(shown), onclick: () => { shown ? open.delete(row.id) : open.add(row.id); draw(quiet); }},
         h("b", null, row.name), row.price && h("span", {class: "cost"}, row.price), h("span", {class: "when"}, row.when)),
-      change([row], row.name), quiet.includes(row.id) && h("span", {class: "hush"}, "Quiet until your turn"),
+      change([row], row.name), payFrom([row], row.name, savePools)?.node, quiet.includes(row.id) && h("span", {class: "hush"}, "Quiet until your turn"),
       shown && renderReadableRules(document, text));
   }
 
@@ -69,7 +71,7 @@ export function createReactions(plan, {save, rules}) {
 
   function draw(now = []) {
     quiet = now;
-    const state = JSON.stringify([plan.choices.map(row => row.setting), quiet, query, [...open], [...folded]]);
+    const state = JSON.stringify([plan.choices.map(row => [row.setting, row.paid_by?.pool]), plan.by_itself.map(row => row.paid_by.pool), quiet, query, [...open], [...folded]]);
     if (drawn === (drawn = state)) return;
     const at = node.contains(document.activeElement) ? [...node.querySelectorAll("button")].indexOf(document.activeElement) : -1;
     node.replaceChildren(
@@ -80,7 +82,9 @@ export function createReactions(plan, {save, rules}) {
         return rows.length ? [h("section", {"aria-label": title},
           h("div", {class: "head"}, h("h3", null, h("button", {type: "button", "aria-expanded": String(shown), onclick: () => fold(title)}, takes && sign(true), title, h("small", null, `${rows.length}`))), change(rows, title)),
           shown && h("ul", null, rows.map(line)))] : [];
-      }));
+      }),
+      ...savePools && !query && plan.by_itself.length ? [h("section", {"aria-label": "Happens by itself"}, h("div", {class: "head"}, h("h3", null, "Happens by itself")),
+        h("ul", null, plan.by_itself.map(row => h("li", null, h("b", null, row.name), payFrom([row], row.name, savePools).node))))] : []);
     if (at >= 0) node.querySelectorAll("button")[at]?.focus({preventScroll: true});
   }
   draw();

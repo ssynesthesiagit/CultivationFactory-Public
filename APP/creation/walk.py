@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+from functools import cache
 from typing import Any, Callable, Iterable
 
 import path_keys
@@ -93,6 +94,7 @@ class Walk:
         self.founded = False  # whether the Foundation has been asked for
         self.books: list[str] = []  # the manuals it owns, and the techniques it has learned out of them
         self.studied: list[str] = []
+        self.opened: set[str] = set()  # the manuals it has learned something out of
         self.made = {"forged": 0, "immortal": 0, "joined": 0}  # arts of its own the character has already
         self.steps()
 
@@ -387,22 +389,37 @@ class Walk:
         book = manuals.books()[book_id]
         return f"Written for level {book['cl']}." if book["cl"] > self.level else next(filter(None, (self.why_aspect(way, known_is_fine=True) for way in manuals.ways(book))), None)
 
-    def study(self, cl: int) -> list[str]:
-        """The techniques it learns out of its manuals at this level, each in the place of an extra art."""
+    def study(self, cl: int) -> int:
+        """The techniques it learns out of its manuals at this level, and how many of them take the place of an extra art."""
         waiting = [row for row in self.menus.techniques if row["book"] in self.books and row["cl"] <= cl and row["id"] not in self.studied]
         places = TRAINING_LIMIT - len(self.wanted.get(f"training:{cl}", []))
-        if not waiting or places < 1:
-            return []
+        book_of = {row["id"]: row["book"] for row in waiting}
+        price = lambda chosen: manuals.price(self.opened, [book_of[key] for key in chosen])
+
+        def legal(chosen: list[str]) -> list[str]:
+            return [row["id"] for row in waiting if row["id"] not in chosen and price([*chosen, row["id"]]) <= places]
+
+        def rolled(chosen: list[str]) -> list[str]:
+            """All that cost nothing, and now and then one more."""
+            free = [key for key in legal(chosen) if price([*chosen, key]) == 0]
+            return free or (legal(chosen) if price(chosen) == 0 and self.dice.random.random() < 0.5 else [])
+
+        firsts = {*book_of.values()}
+        needs = min(len(waiting), places + len(firsts) - manuals.price(self.opened, [*firsts]))
+        if not needs:
+            return 0
         name = f"study:{cl}"
-        picked = self.slot("arts", name, f"Techniques from your manuals at level {cl}", waiting, needs=places, optional=True, shared="techniques", level=cl)
+        picked = self.stack("arts", name, f"Techniques from your manuals at level {cl}", waiting, needs, legal, lambda key, chosen: "No place for an extra art is left at this level.", rolled, "techniques", level=cl)
         if self.rolls("arts", optional=True):
             self.choices[name] = picked  # a level at which the dice learned none stays without one
+        paid = price(picked)
         self.studied += picked
-        return picked
+        self.opened |= {book_of[key] for key in picked}
+        return paid
 
     def train(self, cl: int) -> None:
         """Extra arts: a new Aspect with one of its talents, another talent, an art out of the journal without its Aspect, or a technique out of a manual."""
-        places = TRAINING_LIMIT - len(self.study(cl))
+        places = TRAINING_LIMIT - self.study(cl)
         name, label = f"training:{cl}", f"Extra arts of level {cl}"
         wanted = sorted(self.wanted.get(name, []), key=lambda key: key in self.menus.talents)
         picked: list[str] = []
@@ -451,6 +468,7 @@ class Walk:
               why: Callable[[str, list[str]], str | None] = lambda key, chosen: "No room or budget left for it.", rolled: Callable[[list[str]], list[str]] | None = None, shared: str | None = None, **extra: Any) -> list[str]:
         """Several picks, each limited by the ones before it: enchantments of one weapon, purchases from one purse. ``rolled``: what the dice would take next."""
         names = {row["id"]: row["name"] for row in options}
+        weigh = getattr(self.dice, f"_{name.partition(':')[0]}", self.dice.graded) if self.dice else None
         picked: list[str] = []
         for record_id in self.wanted.get(name, []):
             if record_id in legal(picked):
@@ -459,9 +477,9 @@ class Walk:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": names.get(record_id, ""),
                                      "why": why(record_id, picked) if record_id in names else "Not one of the choices here any more."})
         while self.rolls(chapter, optional=True) and name not in self.wanted and len(picked) < needs and (left := set((rolled or legal)(picked))):
-            picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: self.dice.graded(self, row))["id"])
-        open_ids = set() if self.quiet or shared else {*legal(picked), *picked}
-        return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in open_ids else why(key, picked), True, shared, **extra)
+            picked.append(self.dice.one([row for row in options if row["id"] in left], lambda row: weigh(self, name, row))["id"])
+        still_open = cache(lambda: {*legal(picked), *picked})
+        return self.show(chapter, name, label, picked, options, needs, lambda key: None if key in still_open() else why(key, picked), True, shared, **extra)
 
     def versions(self, began: int = 0) -> None:
         """A version for each Aspect that has none yet, once its other arts are known, and the talents that versions bring.

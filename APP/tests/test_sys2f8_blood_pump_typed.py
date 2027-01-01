@@ -29,7 +29,7 @@ def test_blood_pump_once_per_scene_is_typed_use_limit_and_compiles_without_rider
     assert record.get("use_limit") == "text:once per scene", "the once-per-scene limit must be typed data on the record"
     compiled = _compile(record)
     assert compiled is not None, "Blood Pump must compile from typed data alone (skipped.passive regression)"
-    rows, _extra, _choice = compiled
+    rows, _extra = compiled
     assert rows[0]["kind"] == "drop_to_zero"
     assert any(effect.get("type") == "hold_at_1hp" for effect in rows[0]["effects"])
     assert any(str(resource).startswith("resource:uses.") for resource, _amount in

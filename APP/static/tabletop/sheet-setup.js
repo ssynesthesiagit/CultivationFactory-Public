@@ -3,7 +3,6 @@ import {SECTIONS, sectionOf} from "./entries.js?v=tablelook1";
 import {relayed} from "./dom.js?v=tablelook1";
 import {createReactions} from "./reactions.js";
 import {rulesTextFor} from "./rules.js?v=tablelook1";
-import {PoweringPicker} from "./powering_picker.js";
 
 const NEXT = "Applies to fights started after this is saved.";
 const REACTIONS_NOTE = "What costs nothing and is not optional always happens and is not listed. When the computer plays the character, every reaction is on Auto.";
@@ -11,7 +10,7 @@ const REACTIONS_NOTE = "What costs nothing and is not optional always happens an
 export function initSetup(page) {
   const {h, $, toast, url, send, sheet} = page;
   const root = $("panel-setup");
-  let picker = null, list = null, find = "";
+  let list = null, find = "";
 
   const pick = (label, value, options, onchange) => h("select", {"aria-label": label, onchange: event => onchange(event.currentTarget.value)},
     options.map(([key, text]) => h("option", {value: key, selected: String(key) === String(value ?? "")}, text)));
@@ -32,22 +31,8 @@ export function initSetup(page) {
 
   function reactions() {
     const plan = sheet().reaction_plan;
-    list = plan?.choices.length ? createReactions(plan, {save: page.saveReactions, rules: id => rulesTextFor(sheet(), {id: `act:${id}`})}) : null;
+    list = plan?.choices.length ? createReactions(plan, {save: page.saveReactions, savePools: page.savePools, rules: id => rulesTextFor(sheet(), {id: `act:${id}`})}) : null;
     return list && part("Reactions", REACTIONS_NOTE, list.node);
-  }
-
-  // Which pool pays: only a character of several Paths has a choice. The picks show at once and save together.
-  function powering() {
-    const {pools = [], choices = {}} = sheet().powering || {}, rows = Object.entries(choices);
-    if (!rows.length) return null;
-    const saved = Object.fromEntries(rows.map(([id, row]) => [id, row.pool]));
-    if (picker && !picker.hasPending) picker.adopt(saved);
-    picker ||= new PoweringPicker({choices: saved, post: next => send(url("powering"), {choices: next}), onRollback: draw,
-      onSaved: () => { toast("ok", "Saved", "New fights use these pools.", 2200); clearTimeout(picker.reload); picker.reload = setTimeout(async () => { await picker.flush(); await page.reloadSheet(); }, 350); }, // the printed costs follow the pool
-      toast: (message, ms) => toast("error", "Not saved", message, ms)});
-    return part("Which pool pays", `${NEXT} A fight already under way keeps its pools.`,
-      line("Set all to", pools.map(pool => h("button", {type: "button", class: "btn", onclick: () => { picker.setAll(pool); draw(); }}, pool))),
-      rows.map(([id, row]) => line(row.name, pick(`Which pool pays for ${row.name}`, picker.choices[id] || row.pool, pools.map(pool => [pool, pool]), pool => picker.set(id, pool)))));
   }
 
   function companions() {
@@ -119,7 +104,7 @@ export function initSetup(page) {
   }
 
   function draw() {
-    root.replaceChildren(...(relayed() ? [reactions(), companions(), character()] : [reactions(), powering(), companions(), buttons(), character()]).filter(Boolean));
+    root.replaceChildren(...(relayed() ? [reactions(), companions(), character()] : [reactions(), companions(), buttons(), character()]).filter(Boolean));
   }
   let drawn = null;
   return () => { if (drawn !== page.view()) { drawn = page.view(); draw(); } else list?.draw(); };

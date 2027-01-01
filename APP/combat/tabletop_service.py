@@ -2769,9 +2769,6 @@ class TabletopService:
             "summary": {**summary, "armor_note": armor_display["tooltip"], "armor_breakdown": armor_display["breakdown"]},
             "buttons": presented,
             "layout": custom.get("layout") or {"hidden": [], "pinned": []},
-            # Which Path pool pays each choosable ability; empty "choices" for
-            # a single-Path character.
-            "powering": bundle.get("powering") or {"pools": [], "choices": {}},
             "reaction_plan": bundle["reaction_plan"],  # which reactions are asked about, run on Auto or are off
             # 2024 Carrying Capacity: what the kit weighs against 15 x Strength.
             "carrying": bundle.get("carrying"),
@@ -2880,18 +2877,27 @@ class TabletopService:
         """How the character uses its reactions, in new fights and in the ones it is fighting now."""
         _sheet, bundle, _summary = self._bundle_and_summary(project_id)
         saved = self.buttons.save_reactions(project_id, document, bundle["reaction_plan"]["choices"])
+        self._set_in_fights(project_id, "reaction_plans", saved["reactions"])
+        return saved
+
+    def save_powering(self, project_id: str, choices: dict[str, str]) -> dict[str, Any]:
+        """Which pool pays an ability (combat/paying.py), in new fights and in the ones the character is fighting now."""
+        saved = self.buttons.save_powering(project_id, choices)
+        self._set_in_fights(project_id, "paying", saved["powering"])
+        return saved
+
+    def _set_in_fights(self, project_id: str, name: str, value: dict[str, Any]) -> None:
         actor_id = FACTORY_PREFIX + project_id
         for fight in self.combat.list_matches():
             if fight["status"] == "ACTIVE" and actor_id in fight["participant_control_modes"]:
-                self._plan_reactions(fight["match_id"], actor_id, saved["reactions"])
-        return saved
+                self._set_for_fighter(fight["match_id"], actor_id, name, value)
 
     @_one_at_a_time
     @_pending_writer
-    def _plan_reactions(self, match_id, actor_id, plan):
+    def _set_for_fighter(self, match_id, actor_id, name, value):
         """A question still open for the fighter is withdrawn: nothing of that step has happened yet, so it is taken again
         under the new settings."""
-        self.combat.set_reaction_plan(match_id, actor_id, plan)
+        self.combat.set_for_fighter(match_id, actor_id, name, value)
         asked = ((self._saved_question(match_id) or {}).get("reaction") or {}).get("context") or {}
         if f"{asked.get('reactor_id')}.".startswith(actor_id + "."):  # or a creature of its own
             self._save_pending_action(match_id, None)
@@ -3619,10 +3625,11 @@ class TabletopService:
         store, out = self._token_store(), {}
         for actor_id in actor_ids:
             project_id = actor_id[len(FACTORY_PREFIX):] if actor_id.startswith(FACTORY_PREFIX) else ""
-            of_its_kind = creatures.picture(project_id)
+            name = (guests or {}).get(actor_id, project_id)
+            of_its_kind = creatures.picture(name)
             if of_its_kind or project_id and "." not in project_id:
                 try:
-                    url = store.url(guests.get(actor_id, project_id) if guests else project_id)
+                    url = store.url(name)
                 except TabletopError:
                     url = None
                 if url := url or of_its_kind:
@@ -3636,12 +3643,3 @@ class TabletopService:
         sheet = self.combat._factory_owner_sheet(project_id)
         options = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id).get("summon_options") or {}
         return self.buttons.save_summons(project_id, document, options)
-
-    def save_powering(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
-        """Which Path pool pays each choosable ability; applies to fights
-        started after this is saved (a running fight keeps the bundle it was created with)."""
-        _sheet, bundle, _summary = self._bundle_and_summary(project_id)
-        powering = bundle.get("powering") or {"pools": [], "choices": {}}
-        pools = [str(name).lower() for name in powering.get("pools") or []]
-        choosable = {action_id: pools for action_id in (powering.get("choices") or {})}
-        return self.buttons.save_powering(project_id, document, choosable)

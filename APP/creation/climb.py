@@ -36,7 +36,7 @@ PURPOSE = {
     "rise": "Raise one score by 2, two scores by 1, or take an Insight. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
     "training": "Up to five more arts, if you trained for them: talents of your Aspects, new Aspects, and what stands open in your journal.",
-    "study": "A technique out of one of your manuals takes the place of one of the extra arts. You can do it just as it is written, and in no other way.",
+    "study": "The first technique out of each of five manuals costs you nothing. Any other takes the place of one of the extra arts. You can do it just as it is written, and in no other way.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
     "gift": "Your version of the Aspect brings this talent.",
@@ -143,6 +143,7 @@ class Climb(Walk):
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
         self.books, self.studied = [row["id"] for row in sheet.get("manuals") or []], manuals.learned(sheet)
+        self.opened = {row["id"] for row in sheet.get("manuals") or [] if row["learned"]}
         self.waiting = (self.now["saved"]["levels"] or [{}])[-1].get("waiting", 0)
         if self.founded:
             self.choices.update(foundation=[foundation["foundation_id"]])
@@ -318,6 +319,10 @@ class Climb(Walk):
             options = [row for row in options if row["id"].partition(":")[2] == plus]
             fitting = sorted((row for row in fitting if row["id"].partition(":")[2] in (plus, "")), key=lambda row: ":" in row["id"])
         weigh = getattr(best, f"_{kind}", lambda *_: 1.0)
+        if kind == "study":  # out of each manual the one that fits best, as many as cost nothing
+            if free := {row["book"]: row for row in sorted(options, key=lambda row: weigh(self, name, row)) if not manuals.price(self.opened, [row["book"]])}:
+                options = [*free.values()]
+            needs, optional = len(free) - manuals.price(self.opened, [*free]) or 1, False
         return {"best": best.pick(self, name, options, needs, optional) or best.pick(self, name, options, 1, False),
                 "fits": [row["id"] for row in sorted(fitting, key=lambda row: weigh(self, name, row), reverse=True)[:FITTING]]}
 
