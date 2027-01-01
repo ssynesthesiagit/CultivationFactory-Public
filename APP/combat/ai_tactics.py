@@ -581,7 +581,7 @@ def _followups(engine, actor, actions, offered, locked, foes, known):
         action = engine.action_catalog[key]
         typed = action.parameters.get("typed") or {}
         effects = typed.get("effects") or ()
-        options = [option for e in effects if e.get("type") == "choose_effects" for option in e["options"]]
+        options = [option for e in effects if e.get("type") == "choose_effects" for option in e.get("options") or ()]
         for row in _effects([*effects, *options]):
             if row.get("type") != "state" or row.get("applies_to", "self") != "self":
                 continue
