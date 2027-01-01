@@ -43,7 +43,7 @@ def start(combat, *, project_ids, opponent_actor_ids=None, deed="victory", direc
     eyes = [f"{FACTORY_ACTOR_PREFIX}heavens-eye-{i}" for i in range(max(gate["eyes"]))]
     field = battlefield or combat.factory_arena(setup.get("arena_id") or DEFAULT_FACTORY_ARENA)
     trial = dict(hero=aid, eyes=eyes, counts=gate["eyes"], deed=deed, direction=0 if deed == "victory" else direction, waves=plan(sheet, major=major),
-                 dice=gate["dice"], dc=10 + 2 * (cl + 1), light=list(light_dice), preparation=preparation, earned=earned)
+                 dice=gate["dice"], saves=gate["saves"], dc=10 + 2 * (cl + 1), light=list(light_dice), preparation=preparation, earned=earned)
     from .fight_rules import _start as start_fight
     return start_fight(combat, fight_rules=["tribulation", *setup.pop("fight_rules", ())],
         project_ids=project_ids, opponent_actor_ids=[*(opponent_actor_ids or []), *eyes],
@@ -74,7 +74,7 @@ def approaches(engine, offset=0):
 def wave(engine, offset=0):
     index = engine.state.round_number + offset - 1
     first, *rest = [DATA["trigrams"][key] for key in engine.trial["waves"][index]]
-    return first, rest, engine.trial["dice"][index], engine.trial["dc"] - 6 + index * 3
+    return first, rest, engine.trial["dice"][index], engine.trial["saves"][index]
 
 
 def view(engine, offset=0):

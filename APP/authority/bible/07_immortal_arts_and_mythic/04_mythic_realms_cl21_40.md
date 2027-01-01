@@ -141,11 +141,11 @@ Mark the square where you begin with the foe you defeated, the face you saved, o
 
 | Gate | Wave DCs in Order | Wave Damage in Order | Breakthrough DC |
 |---:|---|---|---:|
-| **CL 21 (Void)** | `46 / 49 / 52` | `24d10 / 25d10 / 26d10` | `52` |
-| **CL 26 (Dao Lord)** | `56 / 59 / 62` | `26d10 / 28d10 / 30d10` | `62` |
-| **CL 31 (Heavenly Emperor)** | `66 / 69 / 72` | `30d10 / 32d10 / 34d10` | `72` |
-| **CL 36 (Primordial)** | `76 / 79 / 82` | `34d10 / 36d10 / 38d10` | `82` |
-| **CL 40 (Transcendence)** | `84 / 87 / 90` | `38d10 / 41d10 / 44d10` | `90` |
+| **CL 21 (Void)** | `24 / 26 / 28` | `24d10 / 25d10 / 26d10` | `52` |
+| **CL 26 (Dao Lord)** | `26 / 28 / 30` | `26d10 / 28d10 / 30d10` | `62` |
+| **CL 31 (Heavenly Emperor)** | `28 / 30 / 32` | `30d10 / 32d10 / 34d10` | `72` |
+| **CL 36 (Primordial)** | `30 / 32 / 34` | `34d10 / 36d10 / 38d10` | `82` |
+| **CL 40 (Transcendence)** | `32 / 34 / 36` | `38d10 / 41d10 / 44d10` | `90` |
 
 - **Show the Eyes:** Each wave comes through one or two **Eyes**. If you saved someone or meditated, choose the first approach. Otherwise begin north. Turn a quarter turn clockwise each later round. A second Eye opens a quarter turn clockwise from the first. Place each Eye **six squares** from the deed, stopping at the map edge. Show its straight approach line, Trigram, and remaining HP. Eyes float through walls.
 
