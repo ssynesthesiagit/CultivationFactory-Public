@@ -1814,7 +1814,11 @@
     ]
    ]
   },
+  "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.immortal_treasure_body": {
+   "block": "life_state", "kind": "reforge", "while": "immortal_treasure_body"
+  },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
+   "also": [{"block": "life_state", "kind": "unbodied", "fragment": "soul_fragment"}],
    "block": "condition_immunity",
    "conditions": [
     "charmed",
@@ -1825,6 +1829,7 @@
    "source_below_cl": true
   },
   "tianxia.path.spirit_awakening.feature.soul_vessel": {
+   "also": [{"block": "life_state", "kind": "vessel"}],
    "block": "d20_rewrite",
    "rules": [
     {

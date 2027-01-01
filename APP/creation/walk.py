@@ -228,6 +228,7 @@ class Walk:
         origin = self.slot("origin", "origin", "Origin Insight", self.menus.origins, shared="origins")
         if origin:
             self.one_or_ask("origin", "origin_skill", "Trained by the Origin Insight", [{"id": name, "name": name[:1].upper() + name[1:]} for name in self.menus.origin_skills(origin[0])])
+        self.menus.spiritual_body(self)
 
     def body(self) -> None:
         scores = numbers(self.wanted.get("scores", []))

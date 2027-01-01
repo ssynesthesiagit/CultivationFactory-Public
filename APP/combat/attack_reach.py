@@ -389,7 +389,8 @@ def offered(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None
         target = engine.state.actors.get(candidate.target_ids[0])
         if target is None:
             return False
-        distance = engine._distance_actor_to_actor(actor, target)
+        from .dao_image import attack_distance
+        distance = attack_distance(engine, actor, target)
         return (int(base.range_ft or 5) < distance <= current_reach(engine, actor, action))
     if rule.get("menu_variant") is False:
         return False
@@ -401,8 +402,8 @@ def attack_in_current_reach(ctx: Any, target: Any, effect: dict[str, Any]) -> bo
     rule = (ctx.action.parameters or {}).get(MARK) or {}
     if not rule.get("menu_variant"):
         return None
-    return (ctx.engine._distance_actor_to_actor(ctx.actor, target)
-            <= current_reach(ctx.engine, ctx.actor, ctx.action))
+    from .dao_image import attack_distance
+    return attack_distance(ctx.engine, ctx.actor, target) <= current_reach(ctx.engine, ctx.actor, ctx.action)
 
 
 def opportunity(engine: Any, actor: Any, action: Any) -> Any | None:

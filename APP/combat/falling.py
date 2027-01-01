@@ -276,7 +276,38 @@ def settle(engine, cause="system:combat.effect", intent=None, *, dice=None, safe
         engine._settling_falls = False
 
 
-def _fall(engine, actor, cause, intent, dice, safe):
+def catch_fall(ctx, row):
+    from .movement_paths import to_nearest_space
+    from .needle import ask, cell_id, checkpoint_id
+    from .terrain_materials import placement_legal
+
+    engine, owner, first = ctx.engine, ctx.actor, ctx.target
+    group = [first]
+    if row.get("second"):
+        others = [a.entity_id for a in engine.state.actors.values() if a not in (owner, first) and a.team_id == owner.team_id
+                  and required(engine, a) and engine.grid.distance_ft(first.position, a.position) <= 5]
+        if others:
+            picked = ask(engine, ctx.intent, checkpoint_id(engine, "catch", ctx.source), owner, "choice:needle.catch",
+                         others, prompt="Catch another faller?", allow_decline=True)
+            group.extend(engine.state.actors[k] for k in picked)
+    at = first.position
+    to_nearest_space(engine, owner, ctx.source, by=owner, near=at)
+    group.append(owner)
+    if row.get("glide"):
+        cells = {cell_id(p): p for p in engine.grid.cells_in_radius(at, row["glide"]) if p.z == at.z and placement_legal(engine, first, p)
+                 and engine._line_of_sight_actor_to_cell(first, p)}
+        if cells:
+            pick = ask(engine, ctx.intent, checkpoint_id(engine, "glide", ctx.source), owner, "choice:needle.glide", list(cells),
+                       prompt="Glide where?", allow_decline=True, default="decline", space_cells={k:p.model_dump() for k,p in cells.items()})
+            if pick:
+                for a in group:
+                    to_nearest_space(engine, a, ctx.source, by=owner, near=cells[pick[0]])
+    catch = [owner, row["amount"]]
+    for a in group:
+        _fall(engine, a, ctx.source, ctx.intent, None, False, catch)
+
+
+def _fall(engine, actor, cause, intent, dice, safe, catch=None):
     """Report fall_damage_less as damage_reduced by the fall's end, e.g. 4 points prevented on landing."""
     # Each arrival is a native forced entry, in the accepted action transaction.
     # Entry may remove provisional support. Continue below it before calculating
@@ -340,8 +371,13 @@ def _fall(engine, actor, cause, intent, dice, safe):
             engine._append_event("DAMAGE_ROLLED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,), payload=roll.model_dump(mode="json"))
             prevented = min(less, roll.total)
             amount = max(0, roll.total - less) // (2 if any(rule.get("fall_damage_half") for rule in condition_rules(actor)) else 1)
+    if catch:
+        saved = min(amount, catch[1])
+        amount -= saved
+        catch[1] -= saved
+    receiver = catch[0] if catch else actor
     prior = (getattr(engine, "_fall_packet", None), getattr(engine, "_fall_land_prone", True), getattr(engine, "_fall_damage_taken", 0))
-    engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = Fall(actor.entity_id, distance, cause), not upright, amount
+    engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = Fall(receiver.entity_id, distance, cause), not upright and receiver is actor, amount
     # A fall commits its damage outside the typed executor, so it opens the same transient frames a
     # typed commit opens: the damage TYPE it is committing (Bludgeoning), which lets a printed "when
     # you take bludgeoning damage" limit answer a fall instead of standing off, and the delivery
@@ -352,7 +388,7 @@ def _fall(engine, actor, cause, intent, dice, safe):
     try:
         engine._typed_pending_damage_type = "BLUDGEONING"
         with damage_context.delivering(engine, SOURCE, hazard=damage_context.FALLING):
-            engine._commit_damage(actor, amount, "BLUDGEONING", SOURCE, actor.entity_id, intent, reaction_depth=0)
+            engine._commit_damage(receiver, amount, "BLUDGEONING", SOURCE, actor.entity_id, intent, reaction_depth=0)
     finally:
         prone, taken = engine._fall_land_prone, engine._fall_damage_taken
         engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = prior
@@ -365,8 +401,9 @@ def _fall(engine, actor, cause, intent, dice, safe):
         on_amount(engine, {"kind": "damage_reduced", "actor": actor, "subject": actor, "amount": prevented, "left": amount,
                            "damage_type": "BLUDGEONING", "source_id": SOURCE})
     suffix = f" It is still {destination.z*5} ft. above the ground." if not landed else " It climbs out at the nearest edge." if over else ""
+    subject = "and" if actor is receiver else f"and {receiver.display_name}"
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id,
-        payload={"log": f"{actor.display_name} falls {distance} ft. and takes {taken} Bludgeoning damage.{suffix}",
+        payload={"log": f"{actor.display_name} falls {distance} ft. {subject} takes {taken} Bludgeoning damage.{suffix}",
                  "fall_distance_ft": distance, "damage_taken": taken})
 
 

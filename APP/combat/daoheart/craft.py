@@ -9,8 +9,10 @@ if it can help it. It stops just outside, guards itself, and lets the enemy spen
 """
 from collections import Counter
 
-from ..ai_worth import FOE_TURN, SEARCH, Worth, _feet
+from ..ai_worth import FOE_TURN, SEARCH, SUMMON, Worth, _feet
+from ..mythic import realm
 from ..tactics.calibration import accuracy, forecast
+from .lens import art
 
 USUAL = ((35, 1.0), (65, .8), (95, .75), (125, .25), (155, .1))  # how many fighters can walk up and strike from so many feet away
 
@@ -20,15 +22,28 @@ class Craft(Worth):
         """tempo: how much it minds giving the enemy a free blow. seen: from how many squares each enemy was seen to strike. arts: what an enemy is known to be able to do."""
         self.lore, self.tempo, self.seen, self.arts, self.scale = lore, tempo, seen or {}, arts, 1.0
         self.threats = {}
+        # The distance of a hit is a lower bound. A fighter recognises the reach of an art it also knows.
+        ranges = {}
+        for source, info in ctx.tactics.get("actions", {}).items():
+            if info.get("attack"): ranges[art(source)] = max(ranges.get(art(source), 0), info["range"])
+        self.recognised = {}
         self.names = {id(info): source for source, info in ctx.tactics.get("actions", {}).items()}
         self.tried, self.told = Counter(), Counter()  # (art, target): how often in this fight, and the harm it did
         for e in ctx.recent_events:
-            if e.get("actor_id") != ctx.active_actor_id: continue
+            if e.get("actor_id") != ctx.active_actor_id:
+                if e["event_type"] in ("INTENT_ACCEPTED", "DAMAGE_COMMITTED"):
+                    who = e["actor_id"]
+                    self.recognised[who] = max(self.recognised.get(who, 0), ranges.get(art(e.get("source_definition_id")), 0))
+                continue
             for who in e.get("target_ids") or ():
                 key = e.get("source_definition_id"), who
                 if e["event_type"] == "INTENT_ACCEPTED": self.tried[key] += 1
                 if e["event_type"] == "DAMAGE_COMMITTED": self.told[key] += int(e["payload"].get("hp_damage") or 0) + int(e["payload"].get("temporary_hp_absorbed") or 0)
         super().__init__(ctx)
+        self.age = realm(self.profile.get("levels", {}).get(self.actor.entity_id, 1)) if self.actor.primary_combatant and not self.actor.owner_id else 0
+        # Keep daily arts in view until the stakes are known. There is only one price for holding them back.
+        self.reserve = self.enabled and self.age and self.saving
+        if self.reserve: self.saving = False
         if self.enabled and lore:  # only which art is better changes, not what a strike is worth beside a step, a guard or a point of energy
             told = max((self.harm(i["damage"], foe) * Worth.chance(self, i, foe) for rows in self.strikes.values() for i in rows for foe in self.foes), default=0); real = max(self.strongest.values())
             if told and real:
@@ -75,19 +90,24 @@ class Craft(Worth):
                 strong = .5 * max((harm for _, harm, _ in arts), default=0)
                 self.threats[foe.entity_id] = self.walk(foe) + max((feet for feet, harm, _ in arts if harm >= strong), default=5)
             return self.threats[foe.entity_id]
-        return self.walk(foe) + 5 * self.seen[foe.entity_id] + 5 if foe.entity_id in self.seen else USUAL[2][0]
+        seen = self.seen.get(foe.entity_id, 0)
+        reach = max(self.recognised.get(foe.entity_id, 0), 5 * seen + 5 if seen else 0)
+        return self.walk(foe) + reach if reach else USUAL[2][0]
 
     def fear(self, foe, feet):
         """What it costs to end the turn so far from this enemy: the blows it can walk up and land."""
         if self.arts:
             near = [(slot, harm) for reach, harm, slot in self.arts(foe.entity_id, self.actor.armor_class) if reach + self.walk(foe) >= feet]
             blow = sum(max((harm for s, harm in near if s == slot), default=0) for slot in ("ACTION", "BONUS_ACTION"))
-        else: blow = .65 * FOE_TURN * self.actor.maximum_hp * ((1 if feet <= self.threat(foe) else .2) if foe.entity_id in self.seen else next((p for far, p in USUAL if feet <= far), 0))
+        else: blow = .65 * FOE_TURN * self.actor.maximum_hp * ((1 if feet <= self.threat(foe) else .2) if self.seen.get(foe.entity_id) or self.recognised.get(foe.entity_id) else next((p for far, p in USUAL if feet <= far), 0))
         return self.tempo * self.scale * self.own_harm(blow * self.danger[foe.entity_id]) * (.5 if self.fighting_friends else 1)
 
     def _exposed(self, foe, feet):
         """With a blow on offer it strikes first, and looks where to stand afterwards."""
-        return super()._exposed(foe, feet) + (self.fear(foe, feet) if self.tempo and not self.offered and foe.primary_combatant else 0)
+        if self.tempo and not self.offered and foe.primary_combatant:
+            return self.fear(foe, feet)
+        # Distance alone buys no safety while the same enemy can still walk up and strike.
+        return self.peril[foe.entity_id] * (1 if foe.primary_combatant else SUMMON) if feet <= self.threat(foe) else 0
 
     def _reach_worth(self, foe, feet, action=None):
         """An enemy that cannot strike without walking comes closer by itself: no need to run into its arms."""

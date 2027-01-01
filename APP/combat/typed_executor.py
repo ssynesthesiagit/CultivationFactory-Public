@@ -1040,6 +1040,9 @@ def simultaneous(ctx: Context, subjects: list[ActorState]):
     immediate check. No saved state.
     """
     from contextlib import nullcontext
+    if len(subjects) > 1:
+        from .dao_image import priority
+        priority(ctx.engine, subjects)
     hold = getattr(ctx.engine, "victory_deferred", None)
     return hold() if hold is not None and len(subjects) > 1 else nullcontext()
 
@@ -2694,6 +2697,9 @@ def block_save(ctx: Context, effect: dict[str, Any]) -> None:
     """``also_linked`` offers this save to the remembered second participant in the same link;
     ``swap_instead`` names a failed-save effect the user may replace with a swap if both fail."""
     subjects = save_subjects(ctx, effect)
+    if effect.get("deed"):
+        from .dao_image import strike
+        return strike(ctx, effect, subjects)
     if group := effect.get('shared_event'):
         # One save for two consequences of this very event; nested and later hits have their own receipt.
         saves = ctx.engine._event_told.setdefault('shared_saves', {})
@@ -3079,7 +3085,8 @@ def _still_in_reach(ctx: Context, target: ActorState, effect: dict[str, Any]) ->
     limit = maximum(ctx.engine, ctx.actor, ctx.action, base=limit,
                     opportunity=bool(ctx.typed.get('opportunity_of')))
     from .action_geometry import valid
-    return valid(ctx.engine, ctx.actor, ctx.action) and ctx.engine._effect_distance(ctx.actor, target) <= limit
+    from .dao_image import attack_distance
+    return valid(ctx.engine, ctx.actor, ctx.action) and attack_distance(ctx.engine, ctx.actor, target) <= limit
 
 
 def _attack_refused(ctx: Context, target: ActorState, effect: dict[str, Any]) -> bool:
@@ -3126,6 +3133,9 @@ def block_attack(ctx: Context, effect: dict[str, Any]) -> None:
         return
     from .action_geometry import attack
     from .shot_geometry import attack_scope
+    from .dao_image import standing
+    if standing(ctx.actor):
+        return
     subjects = effect_subjects(ctx, effect, harmful=effect.get("stance") != "helpful")
     ctx = replace(ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None)
     from .hit_settlement import scope as hit_scope
@@ -8537,6 +8547,10 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
                 ctx.damage_cache[("modifier_once", gate)] = True
             if effect.get("type") == "extra_damage" and not effect.get("kept"):
                 effect = _extra_or_else(ctx, effect)
+            if effect.get("deed") and effect["type"] == "object_damage" and "_object" in ctx.damage_cache:
+                from .dao_image import strike
+                strike(ctx, effect, [])
+                continue
             block = BLOCKS.get(effect.get("type"))
             if block is None:
                 from .effect_kinds import EFFECTS
@@ -8642,6 +8656,8 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
     shape = area.get("shape") or "sphere"
     aim = center if center is not None else origin
     roster = engine.state.actors.values() if actors is None else actors
+    from .dao_image import covered
+    roster = (other for other in roster if not covered(engine, actor, other))
     # Geometry-only queries use the full roster. Harmful action queries carry a
     # scoped area from compilation or the typed argument above.
     recipients = area.get("recipients", rules()["defaults"].get("area_targets", "all"))
@@ -9908,6 +9924,9 @@ def opportunity(engine, reactor, mover):
 
 
 def damage(engine, target, amount, damage_type, source_id, source_actor_id, intent):
+    from .souls import soul
+    if soul(target):
+        return {"amount": 0}
     origin = engine.state.actors.get(source_actor_id)
     if absent(target) and prison(target) and not away(engine, target, origin):
         return None

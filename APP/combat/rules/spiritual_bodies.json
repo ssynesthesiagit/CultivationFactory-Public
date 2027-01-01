@@ -1,0 +1,163 @@
+[
+  {
+    "id": "ferry_bones",
+    "name": "Ferry Bones",
+    "sign": "A door-shaped patch of daylight falls through your ribs.",
+    "always": "Touch a wall to feel the direction of the nearest opening in it.",
+    "gift": "Beside a wall, open a straight passage through up to one solid square per Realm for free. Everyone can walk and shoot through it until your next turn starts. When it closes, anyone inside returns to the nearest free square by their entry. CL 15 — You may turn one right angle inside. CL 21 — Double the length. A door stands open in your Image’s ribs.",
+    "price": "Your bones knock against stone. End your turn beside a solid wall and lose 1 HP per Realm.",
+    "mastery": "The Flood Door. Guide three trapped miners out through the same breach before the tunnel floods and leave last. Walls now cost 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "no_action", "button": true, "needs": ["beside_obstacle"]}, "effects": [{"type": "open_route", "name": "Passage", "length": "$length", "profile": {"opens_walls": true, "fallback": "entry"}, "duration": {"kind": "until_start_of_your_next_turn"}}], "stages": [{"from": 15, "effects": [{"type": "open_route", "name": "Passage", "length": "$length", "profile": {"opens_walls": true, "fallback": "entry"}, "duration": {"kind": "until_start_of_your_next_turn"}, "bend": true}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "beside_wall"}]}
+    }
+  },
+  {
+    "id": "bell_marrow",
+    "name": "Bell Marrow",
+    "sign": "Your first cry sets every cup in the room ringing.",
+    "always": "Tap a solid surface to hear whether the space immediately behind it is hollow.",
+    "gift": "As a Reaction to damage, defer up to 10 damage per Realm until the end of your next turn. While it waits, spend an Action to sound the bell against an adjacent structure. Lose as many HP as the structure cannot take. CL 21 — Reach two squares. Your Image has a bell for a skull.",
+    "price": "The first time each round you take damage from a hit, the echo costs you 1 HP per Realm.",
+    "mastery": "The Last Toll. Ring down the prison bell tower with a deferred wound after the last prisoner clears its floor. The echo costs 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "damaged"}}, "effects": [{"type": "defer_damage", "applies_to": "self", "dice": {"bonus": "$ten"}}]},
+      "price": {"effects": [{"type": "on_event", "event": "damaged", "by": "any", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "on": "self", "limit": "once_per_round", "attack": true}]},
+      "sound": {"name": "Sound the bell", "activation": {"economy": "action", "needs": ["debt spiritual.bell_marrow.gift"]}, "range": {"kind": "feet", "feet": 5}, "target": {"kind": "object"}, "effects": [{"type": "object_damage", "needs": ["structure"], "debt": "spiritual.bell_marrow.gift"}], "stages": [{"from": 21, "range": {"kind": "feet", "feet": 10}}]}
+    }
+  },
+  {
+    "id": "borrowed_heart",
+    "name": "Borrowed Heart",
+    "sign": "Everyone holding the newborn feels two pulses in one wrist.",
+    "always": "By touch you can tell a living creature at 0 HP from a corpse and know whether it is stable.",
+    "gift": "As a Reaction when a willing ally within one square per Realm would drop to 0 HP, leave them at 1 and fall to 0 stable yourself, bypassing survival gifts. Until your next turn starts, that ally may spend an Action beside you to give you 1 HP of theirs. CL 15 — They may give it back at full rescue range. CL 21 — Giving it back takes a Bonus Action. Hearts beat in your Image’s palms.",
+    "price": "The first time each round another creature restores your HP, lose 1 HP of that healing per Realm, always receiving at least 1.",
+    "mastery": "One Lamp Between Two. Trade the last heartbeat back and forth with a wounded rival in a real fight and bring both of you home alive. Lose only 1 healing, with the same minimum.",
+    "rules": {
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "ally_drop_to_zero", "range_ft": "$reach"}}, "effects": [{"type": "hold_at_1hp", "applies_to": "target"}, {"type": "state", "name": "Return the heartbeat", "applies_to": "target", "duration": "until_start_of_your_next_turn", "rule": {"repay": {"label": "Give back 1 HP", "range_ft": "$return", "economy": "$economy"}}}, {"type": "state", "name": "Lent heartbeat", "applies_to": "self", "duration": "until_start_of_your_next_turn", "rule": {"stable": true}}, {"type": "hp_cost", "applies_to": "self", "amount": "$hp", "unreducible": true}]},
+      "price": {"healing_loss": "$cost"}
+    }
+  },
+  {
+    "id": "winter_well",
+    "name": "Winter Well",
+    "sign": "Frost grows on the inside of your cradle even in summer.",
+    "always": "Freeze a cup of still water by holding it for a minute.",
+    "gift": "As a Bonus Action choose a visible ground square within one square per Realm. It and its eight neighbors turn to ice until your next turn starts, making Difficult Terrain for everyone but you. CL 15 — When the ice forms, creatures other than you standing on it must save Dexterity or fall Prone. CL 21 — You may spare allies from both effects. A frozen well turns in your Image’s chest.",
+    "price": "At the end of each turn you moved fewer than two squares under your own power, ice climbs a joint and you lose 1 HP per Realm.",
+    "mastery": "Carry the Thaw. Cross the frozen pass carrying a live coal and light the stranded caravan’s stove without relighting the coal. Stillness now costs 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "bonus_action"}, "effects": [{"type": "zone", "name": "Ice", "difficult": {"who": "any", "is": "not self"}, "duration": "until_start_of_your_next_turn"}], "range": {"kind": "feet", "feet": "$reach"}, "area": {"shape": "square", "size_ft": 15}, "duration": {"kind": "until_start_of_your_next_turn"}, "stages": [{"from": 15, "effects": [{"type": "zone", "name": "Ice", "difficult": {"who": "any", "is": "not self"}, "duration": "until_start_of_your_next_turn"}, {"type": "save", "ability": "dex", "applies_to": "creatures_in_area", "on_fail": [{"type": "condition", "condition": "prone", "applies_to": "target"}], "on_success": [], "requires_state": "not self"}]}, {"from": 21, "effects": [{"type": "zone", "name": "Ice", "difficult": "hostile", "duration": "until_start_of_your_next_turn"}, {"type": "save", "ability": "dex", "applies_to": "enemies_in_area", "on_fail": [{"type": "condition", "condition": "prone", "applies_to": "target"}], "on_success": []}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "not moved 10"}]}
+    }
+  },
+  {
+    "id": "rain_jar_lungs",
+    "name": "Rain Jar Lungs",
+    "sign": "Your breath leaves round beads of rain hanging in the air.",
+    "always": "You can breathe fresh water as easily as air.",
+    "gift": "As a Reaction when you take Fire damage, gain Resistance against that instance and put out ordinary lights within one square per Realm of you. CL 15 — You may instead protect a visible ally in range. CL 21 — The rain also ends Burning on the protected creature. Your Image pours rain from two tilted jars.",
+    "price": "Dry lungs split. At the end of your turn outside water and rain, lose 1 HP per Realm unless you spent a Bonus Action drinking water this turn.",
+    "mastery": "The Dry Canal. Lead a thirsty village to the old sluice and reopen it before taking a drink yourself. A dry turn costs 1 HP.",
+    "drink": "Drink water as a Bonus Action to keep your lungs wet this turn.",
+    "rules": {
+      "trait": {"physiology": {"water_breathing": true}},
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "damaged", "damage_types": ["fire"]}}, "effects": [{"type": "resistance", "damage_types": ["fire"], "duration": "triggering_attack"}, {"type": "put_out_lights", "within_ft": "$reach"}, {"from": 21, "type": "remove_condition", "condition": "burning", "applies_to": "target"}], "stages": [{"from": 15, "activation": {"economy": "reaction", "trigger_reading": {"kind": "ally_damaged", "damage_types": ["fire"], "range_ft": "$reach", "includes_self": true}}, "effects": [{"type": "resistance", "damage_types": ["fire"], "duration": "triggering_attack"}, {"type": "put_out_lights", "within_ft": "$reach"}, {"from": 21, "type": "remove_condition", "condition": "burning", "applies_to": "target"}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": ["not in_water", "not inside rain", "not quenched"]}]},
+      "drink": {"activation": {"economy": "bonus_action"}, "effects": [{"type": "state", "name": "Quenched", "label": "Quenched", "applies_to": "self", "duration": "until_start_of_your_next_turn"}]}
+    }
+  },
+  {
+    "id": "moth_soul",
+    "name": "Moth Soul",
+    "sign": "Every lamp in the birth room leans toward your shadow.",
+    "always": "You know the direction of the nearest open flame within ten squares, even through a wall.",
+    "gift": "As a Bonus Action teleport up to two squares per Realm plus one to a visible free square in or beside a patch of fire. Ordinary lights within one square of your arrival go out. CL 15 — You may also land beside a Burning creature. CL 21 — Add another square to the jump and put out lights within two squares. A white moth beats its wings behind your Image’s eyes.",
+    "price": "Light pulls at your skin. The first time each round you teleport or end your turn beside an open flame, lose 2 HP per Realm.",
+    "mastery": "The Blind Beacon. Relight the harbor beacon in a storm by jumping to the last torch on the reef and guide a ship in. The heat now costs 2 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "bonus_action"}, "effects": [{"type": "teleport", "applies_to": "self", "distance_ft": "$flight", "where": "within_5:fire"}, {"type": "put_out_lights", "within_ft": 5}], "stages": [{"from": 15, "effects": [{"type": "teleport", "applies_to": "self", "distance_ft": "$flight", "where": "within_5:fire,burning"}, {"type": "put_out_lights", "within_ft": 5}]}, {"from": 21, "effects": [{"type": "teleport", "applies_to": "self", "distance_ft": "$flight", "where": "within_5:fire,burning"}, {"type": "put_out_lights", "within_ft": 10}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "teleported", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$double", "unreducible": true}], "limit": "once_per_round"}, {"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$double", "unreducible": true}], "actor": "beside ground fire", "limit": "once_per_round"}]}
+    }
+  },
+  {
+    "id": "crane_tendons",
+    "name": "Crane Tendons",
+    "sign": "Your heels never touch the ground when you sleep standing up.",
+    "always": "You can balance on a taut rope without a check when walking at half Speed.",
+    "gift": "As a Reaction when an ally within one square per Realm starts falling at least two squares, move to them for free and land together. You take the falls, reduced by 10 per Realm in all. CL 15 — You may glide up to three squares aside together. CL 21 — You may also catch a second falling ally beside the first. Your Image opens wings of white sinew.",
+    "price": "At the end of a turn spent entirely on the ground without jumping, your tendons shorten and you lose 1 HP per Realm.",
+    "mastery": "The Broken Span. Catch the bridge keeper as the span falls and land together on the far bank alive. A grounded turn costs 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "starts_falling", "range_ft": "$reach", "where": {"subject": "ally"}}}, "effects": [{"type": "catch_fall", "amount": "$ten"}], "stages": [{"from": 15, "effects": [{"type": "catch_fall", "amount": "$ten", "glide": 3}]}, {"from": 21, "effects": [{"type": "catch_fall", "amount": "$ten", "glide": 3, "second": true}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": ["grounded", "not leapt 5"]}]}
+    }
+  },
+  {
+    "id": "silt_blood",
+    "name": "Silt Blood",
+    "sign": "Sand settles out of your tears in little fans.",
+    "always": "You can walk over loose mud and quicksand without sinking.",
+    "gift": "As a Reaction when a visible ally within one square per Realm takes damage from a ranged weapon hit, transfer up to 8 damage per Realm to yourself as direct HP loss. The shot sinks into your blood. CL 15 — You may move up to two squares toward the attacker after the transfer without provoking. CL 21 — Double the range. Arrows drift in the brown river inside your Image.",
+    "price": "The first time each turn you enter Difficult Terrain by choice, lose 1 HP per Realm as your blood settles.",
+    "mastery": "The Reed Road. Escort a wounded courier across the marsh under fire, taking a shot meant for them, and deliver the letter together. Entering costs 1 HP.",
+    "rules": {
+      "trait": {"blocks": [{"block": "motion", "rules": [{"kind": "terrain_immunity", "names": ["mud", "quicksand"], "parts": ["difficult", "move_through"], "owner": "any"}]}]},
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "ally_damaged", "range_ft": "$reach", "ranged_only": true, "requires_sight": true, "where": {"weapon": true}}, "requires_sight_of_subject": true}, "effects": [{"type": "damage_modifier", "flat": "$eight"}, {"from": 15, "type": "reaction_move", "applies_to": "self", "direction": "toward", "distance_ft": 10, "no_opportunity_attacks": true}], "stages": [{"from": 21, "activation": {"economy": "reaction", "trigger_reading": {"kind": "ally_damaged", "range_ft": "$ten", "ranged_only": true, "requires_sight": true, "where": {"weapon": true}}, "requires_sight_of_subject": true}}]},
+      "price": {"effects": [{"type": "on_event", "event": "moved", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "on ground difficult", "limit": "once_per_turn"}, {"type": "on_event", "event": "damage_reduced", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": 0, "unreducible": true, "formula": "trigger_damage"}], "cause": "spiritual.silt_blood.gift"}]}
+    }
+  },
+  {
+    "id": "echo_throat",
+    "name": "Echo Throat",
+    "sign": "The midwife hears her own voice answer from your cradle.",
+    "always": "Repeat one sentence you heard in the last hour in the speaker’s exact voice.",
+    "gift": "As a Reaction after a visible ally within one square per Realm spends a Reaction, give them one extra Reaction this round. CL 15 — They may immediately step one square without provoking. CL 21 — They may step up to three squares instead. A second mouth opens in your Image’s shadow.",
+    "price": "The first time each round you spend a Reaction, lose 1 HP per Realm as your throat tears.",
+    "mastery": "The Watchman’s Answer. Hold opposite ends of a gate with a sentry and let them stop two separate intruders in one round with your echo. Speaking the echo or reacting otherwise costs only 1 HP on the first Reaction.",
+    "rules": {
+      "gift": {"activation": {"economy": "reaction", "trigger_reading": {"kind": "reaction_used", "range_ft": "$reach", "requires_sight": true, "where": {"on": "ally"}}}, "effects": [{"type": "target_reaction", "free": true, "options": [{"label": "Answer the echo", "effects": [{"type": "regain_reaction"}]}]}], "stages": [{"from": 15, "effects": [{"type": "target_reaction", "free": true, "options": [{"label": "Answer the echo", "effects": [{"type": "regain_reaction"}, {"type": "reaction_move", "applies_to": "self", "distance_ft": 5, "no_opportunity_attacks": true}]}]}]}, {"from": 21, "effects": [{"type": "target_reaction", "free": true, "options": [{"label": "Answer the echo", "effects": [{"type": "regain_reaction"}, {"type": "reaction_move", "applies_to": "self", "distance_ft": 15, "no_opportunity_attacks": true}]}]}]}], "subject_relation": "any"},
+      "price": {"effects": [{"type": "on_event", "event": "reaction_used", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "limit": "once_per_round"}]}
+    }
+  },
+  {
+    "id": "orchard_flesh",
+    "name": "Orchard Flesh",
+    "sign": "A green bud opens in your palm each spring.",
+    "always": "Touch a tree to know whether it is alive and where its roots reach water, if anywhere.",
+    "gift": "As a Bonus Action plant an eye on a visible ground square within one square per Realm until your next turn starts. You see from there as well and can aim ranged attacks from it, measuring range and cover there. A fruit full of open eyes hangs from your Image’s brow.",
+    "price": "At the end of each turn more than two squares from where you began it, torn roots cost you 1 HP per Realm.",
+    "mastery": "The Far Orchard. From outside a besieged garden, use the eye to shoot the latch and get the gardeners out alive. Torn roots cost 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "bonus_action"}, "effects": [{"type": "state", "name": "Orchard eye", "label": "Orchard eye", "applies_to": "self", "duration": "until_start_of_your_next_turn", "lends_origin": {"type": "origin_choice", "saved_cell": "aim", "weapons": "ranged"}}], "range": {"kind": "feet", "feet": "$reach"}, "area": {"shape": "sphere", "size_ft": 1}},
+      "price": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "zone", "name": "Roots", "applies_to": "self", "center": "self", "area": {"shape": "square", "size_ft": 25}, "duration": "until_start_of_your_next_turn"}]}, {"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "not inside Roots"}]}
+    }
+  },
+  {
+    "id": "lodestone_teeth",
+    "name": "Lodestone Teeth",
+    "sign": "Iron filings stand upright in a circle around your first tooth.",
+    "always": "By biting a coin you can tell whether its center is iron.",
+    "gift": "As a Bonus Action choose a visible enemy carrying metal within one square per Realm. On a failed Strength save pull it up to three squares toward you, stopping at an obstruction. CL 15 — You may push instead of pulling, declaring before the save. CL 21 — You can choose a second eligible creature and a separate direction for each. Black iron teeth circle your Image like a crown.",
+    "price": "At the end of your turn beside an enemy carrying metal, the strain on your jaw costs 1 HP per Realm, once regardless of how many stand there.",
+    "mastery": "The Smith’s Ransom. Draw an armed jailer off the cell door, take the keys and lead the smith out alive. The strain costs 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "bonus_action"}, "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 15}], "on_success": []}], "range": {"kind": "feet", "feet": "$reach"}, "target": {"kind": "enemy", "requires_state": "bears_metal"}, "stages": [{"from": 15, "effects": [], "options": [{"label": "Pull", "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 15}], "on_success": []}]}, {"label": "Push", "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "forced_movement", "applies_to": "target", "direction": "away", "distance_ft": 15}], "on_success": []}]}]}, {"from": 21, "options": [], "effects": [{"type": "extra_targets", "who": "hostile", "count": 2, "range_ft": "$reach", "requires_state": "bears_metal", "prefer": "all_hostile", "effects": [{"type": "choose_effects", "name": "Direction", "count": 1, "options": [{"label": "Pull", "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 15}], "on_success": []}]}, {"label": "Push", "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "forced_movement", "applies_to": "target", "direction": "away", "distance_ft": 15}], "on_success": []}]}]}]}]}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "foe 5 bears_metal"}]}
+    }
+  },
+  {
+    "id": "pilgrim_skin",
+    "name": "Pilgrim Skin",
+    "sign": "Your footprints keep walking for a step after you stop.",
+    "always": "You can shed your prints at will, leaving no tracks on dry ground.",
+    "gift": "At the start of your turn leave a skin on your square. During that turn, from up to one square per Realm away, you may teleport back for free if you can see the free square. Your Image leaves a hollow giant kneeling behind it.",
+    "price": "At the end of a turn on the square where you began, your skin tightens and you lose 1 HP per Realm.",
+    "mastery": "The Road Home. Cross a guarded threshold, free a captive and return with them through the same gate before dawn. Ending where you began costs 1 HP.",
+    "rules": {
+      "gift": {"activation": {"economy": "no_action", "button": true, "needs": ["not inside Shed skin", "standing Shed skin"]}, "effects": [{"type": "teleport", "applies_to": "self", "distance_ft": "$reach", "where": "Shed skin"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "zone", "name": "Shed skin", "applies_to": "self", "center": "self", "area": {"shape": "square", "size_ft": 5}, "duration": "until_start_of_your_next_turn"}]}, {"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "inside Shed skin"}]}
+    }
+  }
+]

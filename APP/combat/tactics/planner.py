@@ -1,7 +1,7 @@
 """Build a fresh tactical plan at every decision. Only the first step can be committed."""
 from __future__ import annotations
 
-from ..ai_worth import saving, weigh_search
+from ..ai_worth import saving, weigh_search, soul_score
 from ..gate2_grid import SquareGrid
 from ..gate2_runtime_models import LegalCandidate
 from ..gate4_models import ComponentScore
@@ -329,5 +329,6 @@ class Turn:
             for part in s.components:
                 if part.component in ("repeated_setting", "observed_area_stay") and part.value:
                     parts[part.component] = part.value
-            out.append(receipt(s, parts))
+            rated = receipt(s, parts)
+            out.append(soul_score(self.ctx, self.me, candidates[s.candidate_id], rated) or rated)
         return weigh_search(out, self.ctx.search_move_candidate_id)

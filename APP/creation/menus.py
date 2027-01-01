@@ -242,6 +242,8 @@ class Menus:
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
         self.peoples, self.likenesses, self.hungers = ([{"id": name, "name": name, "line": line} for name, line in rows.items()] for rows in
                                                        ({name: row["line"] for name, row in peoples.peoples().items()}, peoples.likenesses(), peoples.hungers()))
+        from combat import spiritual_bodies
+        self.spiritual_bodies = list(spiritual_bodies.options())
         self.birth_cores = [{"id": f"{row}.{column}", "name": cell["name"], "line": f"{cell['action']}. {cell['rule']}"}
                             for row, source in beast.ROWS.items() if source["core"] == "demonic" for column, cell in source["cells"].items()]
         self.backgrounds = []
@@ -326,7 +328,7 @@ class Menus:
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
-        self.names.update({row["id"]: row["name"] for row in (*self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
+        self.names.update({row["id"]: row["name"] for row in (*self.spiritual_bodies, *self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
 
     @cached_property
     def subpath_aspects(self) -> dict[str, set[str]]:
@@ -420,7 +422,17 @@ class Menus:
         return [{"id": key, "name": row["display_name"], "line": fm.foundation_in_short(row), "group": row.get("grade") or ""} for key, row in fm.verified_foundation_records().items()]
 
 
+    def spiritual_body(self, walk, found=None):
+        """Only a deliberate pick, even when the dice fill the rest of the chapter."""
+        options = self.spiritual_bodies if found is None else [row for row in self.spiritual_bodies if row["id"] == found]
+        picked = [row["id"] for row in options if row["id"] in walk.wanted.get("spiritual_body", ())][:1]
+        walk.show("origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
+                  line="Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
+
     def text(self, record_id: str) -> dict[str, str]:
+        from combat.spiritual_bodies import BODIES
+        if body := BODIES.get(record_id.partition(":")[0]):
+            return {"name": self.names[record_id], "text": "\n\n".join(body[key] for key in ("sign", "always", "gift", "price", "mastery"))}
         record = self.rules.records.get(record_id) or {}
         if record.get("content_type") == "background_talent":
             record_id = next(route["canonical_talent_id"] for routes in self.rules.authority.background_route_authority.values()

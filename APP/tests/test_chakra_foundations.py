@@ -128,6 +128,29 @@ def test_the_reduced_price_is_available_with_only_that_much_chakra(cl, stage, ow
     assert f.pool() == f.me.resources["resource:core.chakra"] == 0
 
 
+def test_a_free_move_cannot_spend_gall_on_a_later_hit():
+    from non_aspect_authority.foundation_features import features_for_stage
+    from tests import athletics_sweep_support as fight, h1_support as h
+
+    path = "tianxia.path.chakra"
+    gall = "obsidian_toad_gall"
+    features = [row["id"] for row in features_for_stage(gall, "Perfected") if row["id"] in h.mechanics()]
+    strike = "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#thunder_meridian_strike"
+    sheet = h.sheet([*features, strike, path + ".feature.stoke_the_coals", path + ".feature.open_wheel_authority",
+                     path + ".feature.first_breath"], cl=15, primary="Chakra Points",
+                    foundation={"foundation_id": gall, "stage": "Perfected", "resource": {
+                        "resource_id": "foundation.resource.black_gall", "name": "Black Gall",
+                        "maximum": 1, "current": 1, "initial_current": 1}})
+    sheet["identity"].update(path="Chakra", key_ability="WIS")
+    sheet["path_and_subpath"].update(path_record_ids=[path], wheels={
+        "open": ["furnace"], "primary": ["furnace"], "foundation": ["furnace"], "deepened": [], "center": []})
+    engine = fight._engine(fight.compile_character(sheet, actor_id=fight.ME))
+    h.finish_direct_setup(engine)
+    fight._ready(engine)
+    moves = [name for name in fight._legal(engine) if name.startswith("Stoke the Coals + Thunder-Meridian Strike")]
+    assert moves and all("Bitter Draught" not in name for name in moves)
+
+
 @pytest.mark.parametrize("size, modes", [(5, []), (60, ["ADVANTAGE"])])
 def test_leap_before_the_save_can_avoid_it_entirely(size, modes):
     from combat import typed_executor

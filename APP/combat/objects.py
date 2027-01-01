@@ -171,6 +171,7 @@ def _place(engine, fresh):
             if not engine.grid.in_bounds((int(row["x"]), int(row["y"]))):
                 continue
             numbers = object_rules.stats(row)
+            floor = object_rules.presets().get(numbers["kind"], {}).get("floor")
             door = object_rules.simple_door_state(row)
             if door is not None:
                 numbers["blocks"] = not bool(door["door_open"])
@@ -200,7 +201,7 @@ def _place(engine, fresh):
                            **{key: row[key] for key in ('width_cells', 'length_cells')
                               if type(row.get(key)) is int and row[key] >= 1},
                            **({"cover": row["cover"]} if "cover" in row else {}),
-                           **(door or {})}
+                           **({"floor": floor} if floor else {}), **(door or {})}
             # A property provider owns new component keys only: the reading,
             # blocking, extents and door state above stay core truth.
             if set(component) & set(extra):
@@ -249,9 +250,9 @@ def _blocking_zones(engine: Any) -> list[Any]:
     out = []
     for obj in sorted(engine.state.objects.values(), key=lambda row: row.object_id):
         component = obj.component or {}
-        if obj.destroyed or not (component.get("blocks") or component.get("cover")):
+        if not component.get("floor") and (obj.destroyed or not (component.get("blocks") or component.get("cover"))):
             continue
-        stands = (obj.object_kind, point(obj.position), obj.height_ft, obj.component)
+        stands = (obj.destroyed, obj.object_kind, point(obj.position), obj.height_ft, obj.component)
         if kept.get(obj.object_id, (None,))[0] != stands:
             kept[obj.object_id] = (copy.deepcopy(stands), _object_zone(engine, obj))
         out.append(kept[obj.object_id][1])
@@ -268,13 +269,15 @@ def _object_zone(engine: Any, obj: Any) -> ZoneState:
     sight = object_sight(obj.object_kind)
     component = obj.component or {}
     height = obj.height_ft
-    if height is not None and not component.get("blocks"):
+    if height is not None and not component.get("blocks") and not component.get("floor"):
         height = min(4, height)   # low cover never hides what is behind it (combat/scenery_sight.py)
     return ZoneState(
         zone_id=f"zone:{obj.object_id}", source_definition_id=SOURCE, owner_id=zones.MAP_OWNER, center=obj.position, radius_cells=0,
         affected_cells=target_cells(engine, obj), concentration_link=False, duration_rounds=None, created_round=0,
         trigger_profile={"kind": zones.KIND, "name": component.get("name") or "Object", "object": obj.object_id,
-                         "wall": {**({"blocks_movement": True} if component.get("blocks") else {}), **sight,
+                         "wall": {"difficult": True} if obj.destroyed else {
+                                  **({"walk_top": True} if component.get("floor") else {}),
+                                  **({"blocks_movement": True} if component.get("blocks") else {}), **sight,
                                   **({"cover": component["cover"]} if component.get("cover") else {}),
                                   **({"height_ft": height, "base_altitude_ft": obj.position.z * 5} if height is not None else {})},
                          "follows_owner": False, "shape": "painted", "size_ft": 5, "triggers": [],
@@ -659,9 +662,13 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     for mark in (obj.component or {}).get(MARK_KEY, {}).values() if destroyed else ():
         if mark.get("then") and spent:
             _shatters(engine, mark, obj)
-    if opens or shelters:
+    collapse = destroyed and (obj.component or {}).get("floor")
+    if opens or shelters or collapse:
         zones.sync_walls(engine)
-    if opens:
+    if collapse:
+        from .falling import settle
+        settle(engine, source)
+    if opens or collapse:
         from .typed_reactions import on_event
 
         on_event(engine, {"kind": "structure_destroyed", "actor": actor, "subject": actor, "source_id": source, "struck_with": source})
@@ -1088,6 +1095,18 @@ def object_damage(ctx: Any, eff: dict[str, Any]) -> None:
     why = _why_not(obj, eff)
     if why:
         ctx.rider(f"{ctx.action.display_name} {why}")
+        return
+    if debt := eff.get("debt"):
+        from . import deferred_damage
+        from .gate2_engine import hp_cost
+        amount = deferred_damage.held(ctx.actor, debt)
+        room = obj.current_hp
+        for held in deferred_damage._waiting(ctx.actor):
+            if held.source_definition_id == debt:
+                ctx.engine._remove_condition_instance(ctx.actor, held.instance_id, ctx.source)
+        paid = deal(ctx.engine, ctx.actor, obj, [(amount, "UNTYPED")], ctx.source)["total"]
+        if amount > min(room, paid):
+            hp_cost(ctx, {"amount": amount - min(room, paid), "unreducible": True})
         return
     if eff.get("breaks"):
         _break_outright(ctx, obj, eff["breaks"])

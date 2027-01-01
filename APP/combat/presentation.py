@@ -214,6 +214,7 @@ class CombatSheetProjection(StrictModel):
     light: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     active: bool
     life_state: Literal["DYING", "STABLE", "CONSCIOUS"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    soul: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
     death_saves: dict[str, int] | None = Field(default=None, exclude_if=lambda value: value is None)
     current_actor: bool
     controller: str
@@ -682,6 +683,7 @@ class CombatPresentationProjector:
                 light=(actor.get("summon") or {}).get("light"),
                 active=bool(actor.get("active")),
                 life_state=actor.get("life_state"),
+                soul=next((c["data"]["soul"] for c in conditions_source.values() if "soul" in (c.get("data") or {})), None),
                 death_saves=(actor.get("turn_flags") or {}).get("life_round_record") if actor.get("life_state") in ("DYING", "STABLE") else None,
                 current_actor=actor_id == state.get("current_actor_id"),
                 controller=str(actor.get("control_mode") or "MANUAL"),

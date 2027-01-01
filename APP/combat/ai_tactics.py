@@ -159,6 +159,9 @@ def _own_prerequisites(engine, actor, action):
     matches the carried condition:typed.prone or condition:core.prone exactly as
     the table does; the two must never disagree about whether an action is ready.
     """
+    from .action_legality import action_vetoed
+    if action_vetoed(engine, actor, action):
+        return False
     params = action.parameters
     required = params.get("requires_condition")
     absent = params.get("requires_absent_condition")
@@ -206,6 +209,40 @@ def _works_against(rows):
 
 def _position_key(position):
     return f"{position.x},{position.y},{position.z}"
+
+
+def _soul_moves(engine, actor, foes, candidates):
+    """What each move changes for the chase, measured against the current square."""
+    from . import souls
+    flying = souls.soul(actor)
+    targets = []
+    for foe in foes:
+        other = engine.state.actors[foe.entity_id]
+        if flying:
+            if souls.can_hunt(engine, other, actor):
+                targets.append(other)
+        elif (state := souls.view(other)) and not state["holder"] and souls.can_hunt(engine, actor, other):
+            targets.append(other)
+    if not targets:
+        return {}
+
+    def place(who):
+        distance = min(engine._distance_actor_to_actor(who, foe) for foe in targets)
+        if flying:
+            safe = not any(engine._line_of_sight_actor_to_actor(foe, who) for foe in targets)
+        else:
+            safe = any(souls.in_reach(engine, who, foe) for foe in targets)
+        return safe, distance
+
+    here, before = place(actor)
+    moved = actor.model_copy()
+    moves = {}
+    for move in candidates:
+        if move.kind == "MOVE":
+            moved.position = move.destination
+            there, after = place(moved)
+            moves[move.candidate_id] = [there - here, after - before]
+    return {"soul_moves": moves}
 
 
 def _lost_from(engine, actor, foes, candidates):
@@ -509,6 +546,65 @@ def _crossings(engine, actor, foes, candidates):
             yield foe.entity_id
 
 
+def _strike_aims(engine, actor, move, hit, foes, known):
+    """Use the ordinary placement preview at known enemies in reach."""
+    from .area_safety import preview
+    from .recipients import allowed
+    for foe in foes:
+        if engine._distance_actor_to_actor(actor, foe) > hit["range"]:
+            continue
+        if "area" not in hit:
+            if allowed(engine, actor, foe, move):
+                yield {foe.entity_id: hit["damage"]}
+            continue
+        centred = hit["area"]["centred"]
+        if not centred and not engine.grid.line_of_sight(actor.position, foe.position):
+            continue
+        _, facts, _ = preview(engine, actor, move, actor.position if centred else foe.position, actors=known, foes_only=True)
+        caught = facts.get("hostile_damage_by_id") or {f.entity_id: 0 for f in foes if f.entity_id in facts.get("creatures_in_area", ())}
+        if caught and not facts.get("unavoidable_allies_in_area"):
+            yield caught
+            if len(caught) == len(foes):
+                break
+        if centred:
+            break
+
+
+def _followups(engine, actor, actions, offered, locked, foes, known):
+    """Match a preparation to attacks requiring the state it grants its user."""
+    from .typed_executor import slug, duration_round_count, duration_turn
+    from .mythic import _body_of
+    # A turn of ordinary attacks already includes the passive minimum on its first hit.
+    body = _body_of(engine, actor)
+    floor = body["dice"]["count"] * (body["dice"]["sides"] + 1) // 2 if body else 0
+    for key in offered & actions.keys():
+        action = engine.action_catalog[key]
+        typed = action.parameters.get("typed") or {}
+        effects = typed.get("effects") or ()
+        options = [option for e in effects if e.get("type") == "choose_effects" for option in e["options"]]
+        for row in _effects([*effects, *options]):
+            if row.get("type") != "state" or row.get("applies_to", "self") != "self":
+                continue
+            name = slug(row.get("name") or action.display_name)
+            if name not in locked:
+                continue
+            duration = row.get("duration") or typed.get("duration")
+            clock = duration if isinstance(duration, dict) else {"kind": duration}
+            kind = clock["kind"]
+            turns = duration_round_count(kind, clock.get("amount"), typed.get("numbers"))
+            if turn := duration_turn(kind):
+                turns = 1 + (turn[0] == "end")
+            elif kind == "until_end_of_turn":
+                turns = 1
+            rule = (row.get("rule") or {}).get(name, {})
+            loss = actor.maximum_hp // rule["break_divisor"] if "break_divisor" in rule else 0
+            actions[key]["strike_floor"] = floor
+            actions[key]["other_benefits"] = any(e["type"] in LASTING_KINDS - {"state", "choose_effects"} for e in effects)
+            for aid in locked[name]:
+                aims = list(_strike_aims(engine, actor, engine.action_catalog[aid], actions[aid], foes, known))
+                actions[key].setdefault("unlocks", {})[aid] = (turns, loss, aims)
+
+
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
@@ -528,7 +624,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     from . import loadout
     from .prepared_actions import READY, best_blow
     from .turn_uses import _offered_while_the_state_lasts
-    actions = {}
+    actions, locked = {}, {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}
     allies = {actor.entity_id, *(a.entity_id for a in known_actors if relation(engine, actor, a) == ALLY)}
     friendly = {c.source_definition_id for c in candidates if allies.intersection(c.target_ids)}
@@ -578,6 +674,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                                        or bool(kinds & STRIKE_KINDS)
                                        or bool(action.parameters.get("delivers_strike")))
             style = _spending_and_style(action, typed, effects, actor)
+            if any(e.get("type") == "open_route" and e.get("length") for e in effects):
+                style["opens_walls"] = True
             if unit := action.parameters.get("per_unit"):
                 style["scaled"] = actor.resources.get(unit[0], 0) * unit[1] // 2
             if action.parameters.get("needs_command"):
@@ -615,6 +713,12 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
+            if "soul_hunt" in kinds and effects[0]["verb"] == "imprison":
+                from .target_knowledge import recent_events
+                captives = {c.target_ids[0] for c in candidates if c.source_definition_id == aid}
+                blows = (e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.actor_id in captives
+                         and actor.entity_id in e.target_ids and e.payload["hp_damage"] > 0)
+                actions[aid]["grudges"] = sorted({e["actor_id"] for e in recent_events(engine, actor, blows)})
             if aid in offered and effects and finds(typed["effects"]):
                 chance = _search_chance(engine, actor, missing, typed, effects, actions[aid]) if missing or not foes else 0.
                 actions[aid]["locate"] = chance * (.5 if "save" in kinds else 1.)
@@ -629,6 +733,12 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 # Both weapons are in hand. The matching lead attack still
                 # has to set the turn flag before the reply can be selected.
                 actions[aid]["paired"] = True
+            need = action.parameters.get("requires_condition")
+            if need and (strike or control and action.target_kind == "HOSTILE_ENTITY") and not condition_present(actor, need):
+                for state in need.removeprefix("condition:typed.state.").split("|"):
+                    locked.setdefault(state, []).append(aid)
+        if locked and foes:
+            _followups(engine, actor, actions, offered, locked, foes, known_actors)
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
     for aid, info in actions.items():
@@ -673,7 +783,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     from .source_authority import effective_level
     levels = {key: level for key in sorted({actor.entity_id, *(a.entity_id for a in known_actors)})
               if (level := effective_level(engine, engine.state.actors[key])) != 1}
-    return {**({"levels": levels} if levels else {}), "map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
+    return {**_soul_moves(engine, actor, foes, candidates), **({"levels": levels} if levels else {}), "map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
             **({"guards": guards} if guards else {}),
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),

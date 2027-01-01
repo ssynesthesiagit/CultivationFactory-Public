@@ -71,7 +71,7 @@ export function tableObjectTokens(objects, targetIds, blockedCells, seen, width,
     const rotation = object.mount_axis ? openingRotation(object) : object.rotation;
     return {
       id: object.id, x: object.x, y: object.y, ...objectSpan(object), name: object.name, kind: object.kind,
-      open: object.open, state: object.state, rotation,
+      floor: object.floor, open: object.open, state: object.state, rotation,
       // The table row's door state drives the picture and badge and the hover text.
       interaction: object.interaction, door_locked: object.door_locked, door_jammed: object.door_jammed,
       // A door's hover text says what a player can do with it in plain words (door-interaction.js).

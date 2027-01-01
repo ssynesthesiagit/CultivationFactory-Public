@@ -92,6 +92,35 @@ def opportunity(context, actor, info, candidate, parts):
     return not info["damage"]
 
 
+def soul_score(ctx, actor, candidate, score):
+    from .souls import ACTIONS, LIGHT
+    verb = ACTIONS.get(candidate.source_definition_id)
+    if verb:
+        worth = LIFE // 2 if verb == "seize" else LIFE
+        why = "this can stop a soul from escaping"
+        if verb == "imprison":
+            grudge = candidate.target_ids[0] in ctx.tactics["actions"][candidate.source_definition_id]["grudges"]
+            control = ctx.policy.tactic_weights.get("control", 9) > ctx.policy.weights.get("immediate_effect", 10)
+            worth += 1 if grudge or control else -1
+            why = "keep the one who drew my blood" if grudge else "keep the captive under control"
+    elif move := ctx.tactics.get("soul_moves", {}).get(candidate.candidate_id):
+        change, distance = move
+        if LIGHT in actor.conditions:
+            worth = change * LIFE + distance * 10
+            why = "it puts the soul out of sight" if change > 0 else "keep away from the nearest hunter"
+        elif change > 0 or (not change and distance < 0):
+            worth = LIFE // 2 if change and actor.action_available else min(180, -distance * 4)
+            why = "it brings a fleeing soul within reach"
+            if score.total > worth:
+                return
+        else:
+            return
+    else:
+        return
+    part = ComponentScore(component="soul", value=worth, explanation=why)
+    return score.model_copy(update={"total": worth, "components": (part,)})
+
+
 def weigh_search(scores, path):
     """A free search walk can wait when an art is worth using here."""
     if path and any(s.total > STEP and any(p.component == "search" for p in s.components) for s in scores):
@@ -191,13 +220,17 @@ class Worth:
         return self._share(amount, max(1, friend.current_hp + friend.temporary_hp), friend.maximum_hp)
 
     def cost(self, costs):
+        return self._cost(self.actor, costs, self.profile.get("maximums", {}), self.profile.get("renewing", ()))
+
+    @staticmethod
+    def _cost(actor, costs, maximums, renewing=()):
         total = 0
         for pool, amount in costs:
-            if pool in self.profile.get("renewing", ()) or pool.startswith("resource:uses."):
+            if pool in renewing or pool.startswith("resource:uses."):
                 total += 8
             else:
-                total += min(60, 70 * amount / max(1, self.profile.get("maximums", {}).get(pool) or amount))
-                held = self.actor.resources.get(pool, 0)
+                total += min(60, 70 * amount / max(1, maximums.get(pool) or amount))
+                held = actor.resources.get(pool, 0)
                 if empties_pool(pool, held, held - amount):
                     total += EXHAUSTED
         return total
@@ -305,6 +338,8 @@ class Worth:
             return parts
         if info.get("lies_at"):  # with nobody in view it takes its weapon first, then looks for them
             return {**parts, "setup": self.lying[candidate.source_definition_id] if self.foes else BEFORE_SEARCH}
+        if info.get("opens_walls") and not self.offered:
+            return {"way": BEFORE_SEARCH}
         if info.get("searches"):  # an enemy behind a veil: nothing can be aimed at it until it is found
             parts["way"] = 0 if self.offered else SEARCH + 1
         caught = facts.get("hostile_damage_by_id") or (info["jumps"].get(candidate.target_ids[0], {}) if "jumps" in info and candidate.target_ids else {})
@@ -365,10 +400,56 @@ class Worth:
         if (candidate.source_definition_id in self.profile.get("active_sources", ()) or info.get("too_late")
                 or any(c.endswith("prone") or c in self.actor.conditions for c in conditions)):
             return 0
+        gain = 0
+        if info.get("unlocks"):
+            gain = self.followup_gain(candidate, info)
+            # The state itself is the key. Independent benefits such as flight or immunity still count.
+            if not info["other_benefits"]:
+                return gain
         if info.get("this_turn"):
-            return self.edge(info)
+            return gain + self.edge(info)
         # The more is up already, the less one more preparation can add.
-        return points * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
+        return gain + points * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
+
+    def followup_gain(self, candidate, info):
+        """Compare the best affordable strikes from here for the lifetime of the preparation."""
+        left = dict(self.actor.resources)
+        for pool, n in info["costs"]:
+            left[pool] -= n
+        best = 0
+        for key, (turns, loss, aims) in info["unlocks"].items():
+            hit = self.actions[key]
+            if not aims or any(left.get(pool, 0) < n for pool, n in hit["costs"]):
+                continue
+            slot = hit["economy"]
+            now = slot != candidate.kind and (self.actor.action_available if slot == "ACTION" else self.actor.bonus_action_available)
+            # The discounted series ends with the state. A scene has no fixed last turn.
+            tail = NEXT_TURN ** (turns - 1) if turns else 0
+            uses = now + self.lasting() * NEXT_TURN * (1 - tail) / (1 - NEXT_TURN)
+
+            def value(move, targets):
+                total = -self.cost(move["costs"]) * uses
+                for foe in self.foes:
+                    i = foe.entity_id
+                    if i not in targets or not self.aims(move, foe):
+                        continue
+                    hits = self.chance(move, foe) * uses
+                    damage = max(targets[i], info["strike_floor"]) if targets[i] else 0
+                    # Repeated hits cannot take more life than a foe has left.
+                    total += min(self.harm(damage, foe) * hits, self.harm(self.life[i][0], foe))
+                    total += move["control"] * CONTROL * self.dao["control"] * self.target_weight[i] * hits
+                return total
+
+            before = 0
+            for c in self.context.legal_candidates:
+                move = self.actions.get(c.source_definition_id)
+                if c.kind == slot and move and (move["attack"] or move["control"]):
+                    facts = (c.metadata.get("placement_evaluation") or {}).get("metadata") or c.metadata
+                    targets = facts.get("hostile_damage_by_id") or {i: facts.get("expected_damage", move["damage"]) for i in c.target_ids}
+                    before = max(before, value(move, targets))
+            after = max(value(hit, targets) for targets in aims)
+            best = max(best, (after - before) * self.dao["setup"] - self.own_harm(loss))
+        return best
 
     def lasting(self):
         """The longer the fight has gone on, the less something that pays off later can still give back."""
@@ -400,12 +481,17 @@ class Worth:
         if friend is None:
             return 0
         healing, shield = int(row["healing_hp"]), int(row["temporary_hp"])
+        worth = self._help(friend, healing, shield)
+        return worth * (self.dao["help"] if friend.entity_id != self.actor.entity_id else 1) * (
+            1 if friend.primary_combatant else SUMMON)
+
+    @staticmethod
+    def _help(friend, healing, shield):
         missing = 1 - friend.current_hp / max(1, friend.maximum_hp)
         worth = LIFE * (healing * (0.4 + 0.8 * missing) + shield * 0.4) / max(1, friend.maximum_hp)
         if friend.current_hp <= 0:
             worth += 250  # back on its feet: a whole turn for the side
-        return worth * (self.dao["help"] if friend.entity_id != self.actor.entity_id else 1) * (
-            1 if friend.primary_combatant else SUMMON)
+        return worth
 
     def guard(self, candidate, info):
         near = sum(1 if foe.primary_combatant else SUMMON for foe in self.foes if _feet(self.actor.position, foe.position) <= 40)
@@ -432,6 +518,8 @@ class Worth:
 
     # ---- the seam of the controller (gate4_controller._primary_choice)
     def score(self, candidate, legacy):
+        if choice := soul_score(self.context, self.actor, candidate, legacy):
+            return choice
         if not self.enabled or any(part.component in _SETTLED for part in legacy.components):
             return legacy
         view = candidate.metadata.get("placement_evaluation")
@@ -453,3 +541,78 @@ class Worth:
 
     def with_self_followups(self, scores, _candidates):
         return weigh_search(scores, self.context.search_move_candidate_id)
+
+
+def preferred_effects(ctx, chooser, subject, options, count=1):
+    """Rank the offered outcomes, leaving ties in menu order. No trial execution or roll."""
+    from .control_modes import ai_controlled
+    if len(options) <= count or not ai_controlled(ctx.engine, chooser):
+        return
+    return sorted(options, key=lambda key: effect_worth(ctx, chooser, subject, options[key]), reverse=True)[:count]
+
+
+def effect_worth(ctx, chooser, subject, option):
+    """Use the same life, control and pool prices as a move, from the chooser's side."""
+    from .effect_choose_from import _price
+    from .factory_compiler import _expected_damage
+    from .rider_value import estimate_rider_utility
+    from .target_knowledge import located
+    from .typed_amounts import average_amount
+    from .typed_executor import pool_of
+
+    engine, actor = ctx.engine, ctx.actor
+    effects = option.get("effects", [])
+    costs = [(pool_of(chooser, pool), _price(chooser, n)) for pool, n in option.get("costs", ())]
+    value = -Worth._cost(chooser, costs, chooser.resource_maximums)
+    side = 1 if relation(engine, chooser, actor) == ALLY else -1
+    hostile = relation(engine, chooser, subject) == ENEMY
+    target_kind = "HOSTILE_ENTITY" if hostile == (side > 0) else "ALLY_OR_SELF"
+    numbers = ctx.numbers if actor is chooser else {}
+    typed = {"source": ctx.source, "numbers": numbers, "effects": effects}
+    chance = 0.5 if any(e["type"] == "save" for e in effects) else CALLED_HIT if any(e["type"] == "attack" for e in effects) else 1
+    value += side * chance * CONTROL * estimate_rider_utility(typed, target_kind=target_kind, economy="none")
+    damage = _expected_damage(effects, numbers, source=ctx.source)
+    if damage and (subject is chooser or located(engine, chooser, subject)):
+        loss = Worth._share(damage, subject.current_hp + subject.temporary_hp, subject.maximum_hp)
+        value += chance * (loss if hostile else -loss)
+    for effect in effects:
+        kind = effect["type"]
+        if effect.get("deferred"):
+            continue
+        if kind == "damage" and effect.get("applies_to") == "self" and actor is chooser:
+            value -= Worth._share(average_amount(effect, numbers), actor.current_hp + actor.temporary_hp, actor.maximum_hp)
+        elif kind in ("healing", "temp_hp"):
+            who = actor if effect.get("applies_to") in (None, "self") else subject
+            if who is not chooser and not located(engine, chooser, who):
+                continue
+            amount = average_amount(effect, numbers)
+            healing = min(amount, who.maximum_hp - who.current_hp) if kind == "healing" else 0
+            shield = max(0, amount - who.temporary_hp) if kind == "temp_hp" else 0
+            value += Worth._help(who, healing, shield) * (1 if relation(engine, chooser, who) == ALLY else -1)
+        elif kind in ("fail_act", "negate_attack", "counter_technique") or (
+                kind == "pending_technique_result" and effect.get("cancel")):
+            value += _prevented(ctx, chooser, subject, effect)
+    return value
+
+
+def _prevented(ctx, chooser, subject, effect):
+    """Price the declared threat to visible friends, before rolling it."""
+    from .target_knowledge import located
+    engine, kind = ctx.engine, effect["type"]
+    pending = getattr(engine, "_typed_pending_technique", None)
+    attack = engine._typed_pending_attack
+    if relation(engine, chooser, subject) != ENEMY or effect.get("on_win"):
+        return 0
+    if attack and (kind == "negate_attack" or kind == "fail_act" and not pending):
+        die = ctx.typed.get("triggering_attack_spec", attack).get("damage")
+        damage = die.count * (die.sides + 1) // 2 + die.modifier if die else 0
+        targets, control = [engine.state.actors[attack["target"]]], 0
+    elif pending and pending["actor"] == subject.entity_id and kind != "negate_attack":
+        incoming = pending["context"]
+        facts = incoming.action.parameters
+        targets = [ctx.actor] if effect.get("spares") else incoming.targets
+        damage, control = facts.get("expected_damage") or 0, facts.get("rider_utility") or 0
+    else:
+        return 0
+    return sum(Worth._share(damage, friend.current_hp + friend.temporary_hp, friend.maximum_hp) + CONTROL * control
+               for friend in targets if friend is chooser or (relation(engine, chooser, friend) == ALLY and located(engine, chooser, friend)))

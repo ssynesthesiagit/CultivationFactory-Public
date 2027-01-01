@@ -640,3 +640,8 @@ APP/tests/test_chakra_path.py	Burning starts at half, removes only own shelter, 
 APP/tests/test_story_caves.py	Seeded caves, patrols, lasting discoveries, delivery and heart choices	APP/story/delves.py
 APP/tests/test_finding_arts.py	Ten finding arts in creation and training, who can locate hidden creatures and when the effect ends	APP/combat/senses.py
 APP/tests/test_dungeons.py	Seed replay, challenges and their costs, secret routes, retreat, party condition and beast strength	APP/dungeons/__init__.py, APP/dungeons/events.py, APP/dungeons/run.py
+APP/tests/test_cloud_pass.py	Breaking a pier drops its span, a breach stays open after saving, the painting is kept	APP/combat/objects.py
+APP/tests/test_dao_image.py	The Image takes blows first, sweeps and shields, breaks at a price, and survives saving	APP/combat/dao_image.py
+APP/tests/test_fleeing_soul.py	A soul leaves the body, can be held, sealed or freed, and ends what the body kept up	APP/combat/souls.py
+APP/tests/test_spiritual_bodies.py	One gift a fight, prices that never kill, and a body kept through growth	APP/combat/spiritual_bodies.py
+APP/tests/test_tribulation.py	Three waves, the Eye, standing between it and the deed, and ascending	APP/combat/tribulation.py

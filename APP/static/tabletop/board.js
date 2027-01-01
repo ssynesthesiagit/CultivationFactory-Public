@@ -106,6 +106,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const ruleSvg = layer("tt-terrain"), hatchSvg = layer("tt-zone-lines"), markSvg = layer("tt-marks"), rememberedSvg = layer("tt-remembered-layer");
   const objectLayer = layer("tt-tokens tt-objects", "div"), tokenLayer = layer("tt-tokens", "div");
   const over = el("canvas", "tt-scene", board), air = el("canvas", "tt-scene", board);   // air: rain, snow and mist
+  const imageLayer = layer("tt-dao-layer", "div");
   const roofMarkSvg = layer("tt-marks tt-roof-marks"), highLayer = layer("tt-tokens tt-tokens-high", "div");
   const zoneLabels = layer("tt-zone-labels", "div"), fx = layer("tt-fx", "div"), draftSvg = layer("tt-draft");
 
@@ -180,6 +181,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         known: Boolean(seen) && region.footprint.some(c => seen[at(c)] || explored?.[at(c)])}));
     const drawn = JSON.stringify(roofs);
     if (drawn !== roofsDrawn) { roofsDrawn = drawn; roofFades = roofs.map(r => r.fade); scene.setRoofs(roofs); }
+    const aboveScene = imageLayer.childElementCount || [...tokens.values()].some(entry => entry.data.eye);
     const raised = [...zones.values()].filter(({zone}) => areaHeightFt(zone, creatureAt) > 0).flatMap(({cells}) => cells);
     for (const entry of tokens.values()) {
       const {node, data} = entry;
@@ -198,7 +200,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       // An area in the air is painted over the ground: whoever is seen through it stands on top of that picture.
       const wide = Math.max(1, Number(data.size) || 1), tall = Math.max(1, Number(data.height) || wide);
       const covered = !data.object && !data.item && raised.some(([x, y]) => x >= displayed.x && x < displayed.x + wide && y >= displayed.y && y < displayed.y + tall);
-      const home = (under ? perceived || marker : high || covered) ? highLayer : data.object ? objectLayer : tokenLayer;
+      const home = (under ? perceived || marker : high || covered || (!data.object && !data.item && aboveScene)) ? highLayer : data.object ? objectLayer : tokenLayer;
       if (node.parentNode !== home) { node.remove(); home.appendChild(node); }
     }
     scene.request();
@@ -429,6 +431,57 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function closeHoverCard() { cancelTipTimer(); hover.close(); }
   const escapeText = text => String(text ?? "").replace(/[&<>"]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[ch]);
 
+  function reveal(data) {
+    const scene = el("button", "tt-unfold", document.body);
+    scene.type = "button";
+    scene.setAttribute("aria-label", "Close Dao Image");
+    const art = el("img", "", scene);
+    art.alt = data.dao.material;
+    art.src = data.painting;
+    el("span", "", scene).textContent = data.name + " · " + data.dao.material;
+    scene.onclick = () => scene.remove();
+    setTimeout(() => scene.remove(), 3000);
+  }
+
+  function drawImage(entry, data) {
+    const image = data.dao, old = entry.image;
+    if (!image?.standing || data.hidden || data.sensed || data.unseen) {
+      if (old && !data.hidden && !data.sensed && !data.unseen && !image?.hp) {
+        old.classList.add("is-breaking");
+        setTimeout(() => old.remove(), 950);
+      } else old?.remove();
+      entry.image = null;
+      return;
+    }
+    const width = image.width || Math.max(...image.squares.map(p => Math.abs(p.x - data.x))) * 2 + 1;
+    const root = entry.image ||= el("div", "tt-dao", imageLayer);
+    if (!old) {
+      if (entry.data !== data && !entry.data.dao?.standing && data.painting) reveal(data);
+      root.innerHTML = `<div class="tt-shadow"></div><div class="tt-colossus"><i></i><i></i></div>
+        <div class="tt-image-hp"><i></i><span></span></div>`;
+    }
+    root.style.transform = tokenTransform(data.x, data.y);
+    root.style.setProperty("--span", width * CELL + "px");
+    root.style.setProperty("--aura", data.color);
+    root.classList.toggle("is-painted", Boolean(data.spirit));
+    root.style.setProperty("--picture", data.spirit ? `url("${data.spirit}")` : "none");
+    const shadow = root.querySelector(".tt-shadow");
+    const cells = image.squares.map(({x, y}) => [x - data.x, y - data.y]);
+    const key = JSON.stringify(cells);
+    if (key !== entry.shadowKey || !old) {
+      entry.shadowKey = key;
+      shadow.replaceChildren();
+      const inside = new Set(cells.map(String));
+      for (const [x, y] of cells) {
+        const tile = el("i", "", shadow);
+        tile.style.transform = tokenTransform(x, y);
+        tile.style.borderWidth = [[x,y-1],[x+1,y],[x,y+1],[x-1,y]].map(p => inside.has(String(p)) ? "0" : "5px").join(" ");
+      }
+    }
+    root.querySelector(".tt-image-hp i").style.width = 100 * image.hp / image.max_hp + "%";
+    root.querySelector(".tt-image-hp span").textContent = image.hp + " / " + image.max_hp;
+  }
+
   function setTokens(list) {
     const seen = new Set();
     for (const data of list) {
@@ -466,9 +519,13 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const moved = !entry.drawn || entry.drawn.x !== data.x || entry.drawn.y !== data.y
         || entry.drawn.z !== creatureHeightFt(data) / 5
         || entry.drawn.offsetX !== offsetX || entry.drawn.offsetY !== offsetY;
+      if (data.dao || entry.image) drawImage(entry, data);
       entry.data = data;
       const node = entry.node;
       node.dataset.tokenId = data.id;
+      node.classList.toggle("is-eye", Boolean(data.eye));
+      node.classList.toggle("is-soul", Boolean(data.soul));
+      node.classList.toggle("is-kneeling", Boolean(data.kneeling));
       // A creature bigger than one square (a Large mount, 2x2) is drawn across its squares; its rider sits on top of it,
       // centred over the mount.
       const size = Math.max(1, Number(data.size) || 1);
@@ -502,6 +559,15 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       node.classList.toggle("is-yours", Boolean(data.yours));
       node.classList.toggle("is-item", Boolean(data.item));
       node.classList.toggle("is-object", Boolean(data.object));
+      if (data.floor) {
+        node.dataset.floor = data.hp ? data.floor : "rubble";
+        const cuts = [];
+        for (let y = 0; y < height; y++) for (let x = 0; x < size; x++) {
+          if (zoneAt.get(`${data.x+x},${data.y+y}`)?.some(({zone}) => zone.trigger_profile.profile?.opens_walls))
+            cuts.push(`M${x*CELL} ${y*CELL}h${CELL}v${CELL}h-${CELL}Z`);
+        }
+        node.style.clipPath = cuts.length ? `path(evenodd, "M0 0H${size*CELL}V${height*CELL}H0Z${cuts.join("")}")` : "";
+      }
       const ariaLabel = data.item ? data.name : data.object && data.hp == null
         ? `${data.name}. ${data.detail || "Uses the default hit points and Armor Class for this object."}`
         : `${data.name}, ${data.hp} of ${data.maxHp} hit points${data.current ? ", current turn" : ""}`;
@@ -519,7 +585,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       entry.light = data.hidden ? null : normalizeLight(data.light);
       if (moved && !entry.animating) placeToken(entry, data.x, data.y, creatureHeightFt(data) / 5, false);
     }
-    for (const [id, entry] of tokens) if (!seen.has(id)) { entry.node.remove(); tokens.delete(id); }
+    for (const [id, entry] of tokens) if (!seen.has(id)) { entry.image?.remove(); entry.node.remove(); tokens.delete(id); }
     // This synchronous batch has no visible intermediate token arrangement.
     // Project roofs once after every token is current; movement animation still
     // projects each waypoint through placeToken's default below.
@@ -539,21 +605,22 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const turns = {east: 0, south: 90, west: 180, north: 270};
   function thingRow(data) {
     const scale = Number(data.scale) || 1, width = Math.max(1, Number(data.size) || 1) * scale, height = Math.max(1, Number(data.height) || Number(data.size) || 1) * scale;
-    const near = (x, y) => (map.objects || []).some(other => other.kind === data.kind && other.x === data.x + x && other.y === data.y + y);
+    const near = (x, y) => [...tokens.values()].some(({data: other}) => other.hp && other.kind === data.kind && other.x === data.x + x && other.y === data.y + y);
     const course = /wall/.test(data.kind) && (near(0, 1) || near(0, -1)) && !near(1, 0) && !near(-1, 0) ? 90 : null;   // masonry runs on with its neighbours
     return thing({...data, width, height, open: data.open || data.state === "open", destroyed: data.hp === 0,
       rotation: course ?? data.rotation ?? turns[String(data.facing || "").toLowerCase()] ?? 0}, scene.catalog?.byName);
   }
   function thingAt(id) {
     const data = tokens.get(id)?.data;
-    return data?.object && !data.hidden && scene.catalog ? thingRow(data) : null;
+    return data?.object && !data.hidden && scene.catalog && drawsProp(data) ? thingRow(data) : null;
   }
+  const drawsProp = data => !data.floor;
   function drawThings() {
     if (!scene.catalog) return;
     const rows = [], shown = new Set();
-    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); rows.push({id, ...thingRow(data)}); }
+    for (const [id, {data}] of tokens) if (data.object && !data.hidden) { shown.add(id); if (drawsProp(data)) rows.push({id, ...thingRow(data)}); }
     for (const index of lastRemembered?.ghosts || []) for (const object of lastRemembered.cells[index]?.objects || [])
-      if (!shown.has(object.id)) rows.push({id: object.id, ...object.thing || thingRow(object)});
+      if (!shown.has(object.id) && drawsProp(object)) rows.push({id: object.id, ...object.thing || thingRow(object)});
     scene.setThings(rows);
   }
 
@@ -596,6 +663,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   function placeToken(entry, x, y, z = creatureHeightFt(entry.data) / 5, refreshRoof = true) {
     const dx = Number(entry.data?.offsetX) || 0, dy = Number(entry.data?.offsetY) || 0;  // a rider is drawn over its mount's centre
     entry.node.style.transform = tokenTransform(x + dx, y + dy);
+    if (entry.image) entry.image.style.transform = tokenTransform(x, y);
     // Where the token is actually drawn, kept apart from entry.data (the last state the fight sent). A move
     // animation walks the token to the square the fight committed to before that state arrives, and this is what
     // lets the arriving state see it has nothing left to move.
@@ -720,7 +788,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   }
 
   // ------------------------------------------------------------ highlights
-  function setHighlights({moves = [], path = [], areas = [], areaCells = [], line = null, targets = [], pending = null, aim: at = null} = {}) {
+  function setHighlights({moves = [], path = [], areas = [], areaCells = [], line = null, approaches = [], targets = [], pending = null, aim: at = null} = {}) {
     markSvg.replaceChildren();
     roofMarkSvg.replaceChildren();
     const aboveRoof = point => point && roofRegions.some(region => {
@@ -758,6 +826,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         rx: width / 2 + 0.12, ry: height / 2 + 0.12, class: "tt-mark-target"}, markLayer(cell));
     }
     drawRoute(path, 'tt-mark-path');
+    for (const {from, to} of approaches) {
+      const ends = {x1: from.x + .5, y1: from.y + .5, x2: to.x + .5, y2: to.y + .5};
+      svg("line", {...ends, class: "tt-bolt-glow"}, roofMarkSvg);
+      svg("line", {...ends, class: "tt-bolt"}, roofMarkSvg);
+    }
     if (line) svg("line", {x1: line.from.x + 0.5, y1: line.from.y + 0.5, x2: line.to.x + 0.5, y2: line.to.y + 0.5, class: `tt-mark-line ${line.blocked ? "is-blocked" : ""}`}, aboveRoof(line.from) || aboveRoof(line.to) ? roofMarkSvg : markSvg);
   }
 

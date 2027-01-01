@@ -466,6 +466,9 @@ def explain_presentation(presentation: dict[str, Any], engine: Any, actors: dict
         actor = engine.state.actors.get(actor_row.get("entity_id"))
         if actor is None:
             continue
+        from .dao_image import public
+        if image := public(engine, actor):
+            actor_row["dao_image"] = image
         if is_deceased(actor):
             actor_row["life_status_text"] = "Dead"
         elif actor.life_state == "DYING":

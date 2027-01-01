@@ -1179,6 +1179,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return len(used) >= int(state.split(" ")[1])
     if state == "conducting":
         return bool((engine._event_told.get("typed") or {}).get("carried_by"))
+    if state == "beside_obstacle":
+        from .routes import DIRECTIONS
+        return any((who.position.x + x, who.position.y + y) in engine.grid.blocked for x, y in DIRECTIONS)
+    if state.startswith("debt "):
+        from .deferred_damage import held
+        return held(who, state[5:]) > 0
     if state == "holding harm":
         from .deferred_damage import capacity, held
 

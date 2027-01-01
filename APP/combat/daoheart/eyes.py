@@ -93,11 +93,17 @@ def jot(ctx, record, worth, craft=None):
     top, pol = record.scored_alternatives[0], ctx.policy
     settled = {p.component for p in top.components} & SETTLED and (top.total >= 900 or top.total <= -1000) or not foes or ctx.bystander
     settled = bool(settled); rows = record.scored_alternatives; real = {}
-    if not settled and craft and craft.tempo:  # a mastermind looks for its moves with its own eyes
+    if not settled and craft and (craft.tempo or craft.reserve):  # a mastermind looks for its moves with its own eyes
         real = {(s.candidate_id, s.option_ids): (craft.score(by[s.candidate_id], s), s) for s in rows}
         mine = _decent(ctx, sorted((r for r, _ in real.values()), key=lambda s: -s.total), by, foes, pals); kept = [real[s.candidate_id, s.option_ids][1] for s in mine]
         kept += [top] * (top not in kept)
     else: kept = [top] if settled else _decent(ctx, rows, by, foes, pals)
+    if craft and craft.age and pals and not settled and len(kept) >= K:
+        # A crowd can fill the whole shortlist with attacks before the fighter remembers whom it owes.
+        aid = next((s for s in rows if any(rel[r["target_id"]] == "A" for r in by[s.candidate_id].metadata.get("useful_recovery", ()))), None)
+        if aid and aid not in kept:
+            kept.remove(next(s for s in reversed(kept) if s is not top and by[s.candidate_id].kind != "END_TURN"))
+            kept.insert(1, aid)
     return {"r": ctx.round_number, "me": me.entity_id, "sv": ctx.state_version, "rel": rel,
             "actors": [(a.entity_id, a.team_id, a.owner_id is not None, a.primary_combatant, a.active, a.current_hp, a.maximum_hp, a.temporary_hp, a.armor_class, a.position.x, a.position.y, a.position.z,
                         a.speed_ft, a.movement_remaining_ft, a.action_available, a.bonus_action_available, a.reaction_available, a.conditions, a.concentration_source_id is not None) for a in ctx.actors],

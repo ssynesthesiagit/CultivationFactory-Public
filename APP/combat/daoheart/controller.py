@@ -20,6 +20,7 @@ from ..gate4_controller import LocalDeterministicController
 from ..target_knowledge import recent_events
 from .craft import Craft
 from .eyes import jot
+from .immortal import weigh
 from .lens import Memory, view, wasteful
 from .nature import C, TRAITS, drawn, tempers
 from .past import about, chapter, feeling, person
@@ -79,10 +80,8 @@ class DaoheartController(LocalDeterministicController):
                 memory[0].held.setdefault(me, {}).setdefault(ctx.round_number, (max([0, *(e["sequence"] for e in ctx.recent_events)]), {f.entity_id: f.position for f in craft.foes}))
         raw, first = jot(ctx, scored.record, plan, craft); raw["lure"] = bool(craft and craft.tempo and not craft.offered and craft.close())  # it lets the enemy come
         if craft and skill.get("tries") and trial and len(raw["cands"]) > 1: raw = tried(ctx, raw, craft, trial, lambda c: self._intent(ctx, scored, c), skill["tries"])
-        best = max(range(len(raw["cands"])), key=lambda k: raw["cands"][k]["true"]) if craft and not raw["settled"] else first
-        if best != first: scored = self._played(ctx, scored, raw["cands"][best], None)
-        i, reason = self._pick(ctx, raw, best, skill)
-        return self._played(ctx, scored, raw["cands"][i], reason) if i != best or reason else scored
+        i, reason = self._pick(ctx, raw, first, skill, craft)
+        return self._played(ctx, scored, raw["cands"][i], reason) if i != first or reason else scored
 
     def _tempo(self, ctx, skill, memory):
         """How much it minds giving away the first blow. It waits a turn or three for an enemy that does not come, the patient longer than the bold; blood on either side, or an
@@ -102,7 +101,7 @@ class DaoheartController(LocalDeterministicController):
         if len(self.fights) > FIGHTS: self.fights.popitem(last=False)
         return self.fights[match_id]
 
-    def _pick(self, ctx, raw, best, skill):
+    def _pick(self, ctx, raw, first, skill, craft):
         sides, asked, past = self._sides(ctx.match_id)
         me = next(a for a in raw["actors"] if a[0] == raw["me"]); memory, streams = sides.setdefault(me[1], (Memory(), {}))
         # The same question can come twice (a suggestion, then the move): what this fighter took from the first time is given back.
@@ -115,6 +114,9 @@ class DaoheartController(LocalDeterministicController):
                 if kept.any(): streams[raw["me"]] = self.soul.wake(kept)
             stream = streams.get(raw["me"], np.zeros(self.soul.H, np.float32))
         asked[raw["me"]] = raw["sv"], memory.snapshot(raw["me"]), stream
+        if craft and craft.age and not raw["settled"] and craft.foes:
+            weigh(craft, raw, memory)
+        best = max(range(len(raw["cands"])), key=lambda k: raw["cands"][k]["true"]) if craft and not raw["settled"] else first
         raw = memory.fill(raw); i, reason = best, None
         if skill is None or me[2] or not me[3] or len(raw["cands"]) < 2 and raw["settled"]:
             memory.see(raw)

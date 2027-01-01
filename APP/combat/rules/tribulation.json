@@ -1,0 +1,28 @@
+{
+  "gates": {
+    "20": {"eyes":[1,1,1], "hp":27, "dice":[24,25,26]},
+    "25": {"eyes":[1,2,1], "hp":148, "dice":[26,28,30]},
+    "30": {"eyes":[2,2,1], "hp":148, "dice":[30,32,34]},
+    "35": {"eyes":[2,2,2], "hp":140, "dice":[34,36,38]},
+    "39": {"eyes":[2,2,2], "hp":146, "dice":[38,41,44]}
+  },
+  "waves":["Outer Trial","Inner Trial","Dao-Law Judgment"],
+  "trigrams": {
+    "qian":{"name":"Qian (Heaven)", "save":"CHA", "damage":"RADIANT", "fail":{"heaven":{"next_save":"DISADVANTAGE","strip":true}}},
+    "kun":{"name":"Kun (Earth)", "save":"STR", "damage":"BLUDGEONING", "fail":{"prone":{}, "earth":{"speed_halved":true,"flight_disabled":true}}},
+    "zhen":{"name":"Zhen (Thunder)", "save":"DEX", "damage":"LIGHTNING", "fail":{"stunned":{}}, "pass":{"thunder":{"no_reactions":true}}},
+    "xun":{"name":"Xun (Wind)", "save":"CON", "damage":"SLASHING", "fail":{"silenced":{"silenced":true,"concentration_mode":"DISADVANTAGE"}}},
+    "kan":{"name":"Kan (Water)", "save":"CON", "damage":"COLD", "fail":{"restrained":{}, "water":{"healing_denied":true}}},
+    "li":{"name":"Li (Fire)", "save":"DEX", "damage":"FIRE", "fail":{"blinded":{},"burning":{"burn":4}}},
+    "gen":{"name":"Gen (Mountain)", "save":"STR", "damage":"BLUDGEONING", "fail":{"mountain":{"speed_zero":true,"no_teleport":true,"condition_immunities":["forced_movement"]}}},
+    "dui":{"name":"Dui (Lake)", "save":"WIS", "damage":"PSYCHIC", "fail":{"dazed":{"one_act":true,"one_move_or_act":true,"no_reactions":true}}}
+  },
+  "eye": {
+    "identity":{"name":"Heaven's Eye","display_name":"Heaven's Eye","path":"Qi Cultivation","key_ability":"INT","proficiency_bonus":2,"creature_type":"Construct"},
+    "equipment":[], "selected_record_sections":{}, "advancement_history":{"levels":[]},
+    "ability_scores_and_statistics":{
+      "abilities":[{"ability":"STR","score":10,"modifier":0},{"ability":"DEX","score":10,"modifier":0},{"ability":"CON","score":10,"modifier":0},{"ability":"INT","score":10,"modifier":0},{"ability":"WIS","score":10,"modifier":0},{"ability":"CHA","score":10,"modifier":0}],
+      "primary_resource":{"name":"Qi","maximum":0},"armor_class":{"base_value":15},"speed":{"walking_ft":0},"technique_save_dc":10,"technique_attack_bonus":2
+    }
+  }
+}

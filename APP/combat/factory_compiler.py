@@ -743,6 +743,8 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
     # comes from the trigger event, so its gates do not unwrap here.
     unwrap_gates = not (mechanic.get("activation") or {}).get("trigger")
     side = target.get("kind") if isinstance(target, dict) else None
+    if side == "object":
+        return "OBJECT", feet
     # "Every enemy that ...", unasked: it finds them by itself, wherever they stand and whether they are seen, and is aimed at nobody.
     # An attack or gift beside them still needs its target, unless the trigger event names it.
     rows = mechanic.get("effects") or []
@@ -2564,7 +2566,13 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         die = max(row["hit_die"] for row in path_keys.PATHS.values() if row["pool"] in pools)
         own = core_abilities(core, int(identity["cultivation_level"]), pb, scores, die)
     creature = own.get("own_abilities") or {}
-    mechanics = {**authority["mechanics"], **creature}
+    from .spiritual_bodies import abilities
+    being = owner_sheet.get("being") or {}
+    body_powers = abilities(being, int(identity["cultivation_level"]), _require_maximum_hp(stats)) if being.get("spiritual_body") else {}
+    for power in body_powers.values():
+        if traits := power.get("physiology"):
+            identity = {**identity, "physiology": {**identity.get("physiology", {}), **traits}}
+    mechanics = {**authority["mechanics"], **creature, **body_powers}
     for source in _insight_record_ids(owner_sheet):
         for pool, units in mechanics.get(source, {}).get("pool_bonus", {}).items():
             pools[pool] = pools.get(pool, 0) + units * pb
@@ -2625,7 +2633,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     by_path = {**subpath_grants, **features_of_lower_paths(owner_sheet)}
     by_path |= {part: level for key, level in by_path.items() for part in (mechanics.get(key) or {}).get("split_into", ())}
     subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in by_path.items()}, **{key: {**numbers, **own["own_numbers"][key]} for key in creature}}
-    ids += [*subpath_grants, *creature]
+    ids += [*subpath_grants, *creature, *body_powers]
     ids += list(paths.get("source_granted_subpath_feature_record_ids") or [])
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
     ids = [key for key in ids if key not in subpath_levels or key in subpath_grants]
@@ -3565,25 +3573,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
                             "augment_family_name": row["name"]}))
 
-    # A stored point substitutes for part of a technique's price. Keep the normal payment as an option.
-    exchanges = (p for p in blocks["passives"] if p.get("kind") == "exchange_cost" and own_pool)
-    for trade in exchanges:
-        from .event_filters import in_pool_scope
-        from .action_variants import extend_variant, choice as payment_choice
-        stock = next(p for p in blocks["passives"] if p["block"] == "generate" and p["resource_id"] == own_pool["resource_id"])
-        key = trade["feature_id"]
-        for base in list(actions):
-            typed = base.parameters.get("typed") or {}
-            if not in_pool_scope(stock["scope"], typed):
-                continue
-            if not any(pool == trade["pool"] and due > trade["minimum"] for pool, due in base.costs):
-                continue
-            price = [(pool, max(trade["minimum"], due - trade["amount"]) if pool == trade["pool"] else due)
-                     for pool, due in base.costs] + [(stock["resource_id"], 1)]
-            option = payment_choice("payment", key, mechanics[key]["name"], cost_delta(price, base.costs))
-            alternate = extend_variant(base, option)
-            actions.append(alternate.model_copy(update={"source_definition_id": base.source_definition_id + "+" + key,
-                                                         "costs": tuple(price), "display_name": base.display_name + " + " + option.label}))
     # Natural weapons (e.g. Iron Fist): an attack the character always has. A "magical_strikes" row (Refined Iron
     # Fist, Heavenly Fist) makes unarmed strikes magical and may add damage types to pick from.
     magical = [row for row in blocks["passives"] if row["block"] == "magical_strikes"]
@@ -4061,6 +4050,25 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         actions[index] = action
     from .critical_attacks import settings as attack_modifier_settings
     actions = attack_modifier_settings(actions)
+    # Only the declaration price can be discounted here. Riders are paid separately on a hit.
+    exchanges = (p for p in blocks["passives"] if p.get("kind") == "exchange_cost" and own_pool)
+    for trade in exchanges:
+        from .event_filters import in_pool_scope
+        from .action_variants import extend_variant, choice as payment_choice
+        stock = next(p for p in blocks["passives"] if p["block"] == "generate" and p["resource_id"] == own_pool["resource_id"])
+        key = trade["feature_id"]
+        for base in list(actions):
+            typed = base.parameters.get("typed") or {}
+            if not in_pool_scope(stock["scope"], typed):
+                continue
+            if not any(pool == trade["pool"] and due > trade["minimum"] for pool, due in base.costs):
+                continue
+            price = [(pool, max(trade["minimum"], due - trade["amount"]) if pool == trade["pool"] else due)
+                     for pool, due in base.costs] + [(stock["resource_id"], 1)]
+            option = payment_choice("payment", key, mechanics[key]["name"], cost_delta(price, base.costs))
+            alternate = extend_variant(base, option)
+            actions.append(alternate.model_copy(update={"source_definition_id": base.source_definition_id + "+" + key,
+                                                         "costs": tuple(price), "display_name": base.display_name + " + " + option.label}))
     from .action_publication import has_resolution
     publication_info = {"owner_sheet": owner_sheet, "owned_ids": owned_ids, "mechanics": mechanics,
                         "actor_id": actor_id, "implemented_action_ids": implemented_action_ids}
@@ -4200,13 +4208,17 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 (mechanics.get(feature_id) or {}).get("modifier")))
     insights = _insight_boundaries(insight_boundaries, _insight_applied)
     skill_ranks = {name: row.rank for name, row in listed_skills.items() if row.rank is not None}
+    contest = {}
+    if levels := owner_sheet.get("identity", {}).get("path_levels"):
+        highest = max(levels.values())
+        contest["highest_path_mod"] = max(mods[path_keys.sheet_key(owner_sheet, path)] for path, cl in levels.items() if cl == highest)
     bundle = {
         "schema": SCHEMA,
         "actor_id": actor_id,
         "typed_authority_sha256": rule_sha256(TYPED_AUTHORITY),
         "actor_template": template.model_dump(mode="json"),
         **({"equipment_hp_bonus": hp_bonus} if hp_bonus else {}),
-        "actor_numbers": {**numbers, "ability_mods": mods},
+        "actor_numbers": {**numbers, **contest, "ability_mods": mods},
         **({"effective_ability_scores": scores} if enhanced else {}),
         # Numeric provenance is separate from totals and presentation strings.
         **({"equipment_magic": equipment_magic} if equipment_magic else {}),
@@ -4267,6 +4279,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
 
     bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
     bundle["texts"].update(dao.texts)
+    bundle["texts"].update({key: row["text"] for key, row in body_powers.items()})
     bundle["realm_gifts"] = dao.shown(realm_gifts.values())
     bundle["core_powers"] = [{"record_id": key, "display_name": row["name"], "full_description": row["text"]} for key, row in creature.items()] if core else []
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),

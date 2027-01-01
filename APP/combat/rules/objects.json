@@ -90,6 +90,58 @@
       "group": "structure",
       "occluder": "cell"
     },
+    "rampart": {
+      "name": "Wall walk",
+      "material": "stone",
+      "size": "large",
+      "resilient": true,
+      "blocks": true,
+      "structure": true,
+      "description": "The outlined floor falls with this section.",
+      "group": "structure",
+      "occluder": "cell",
+      "hp": 100,
+      "floor": "stone"
+    },
+    "roof_section": {
+      "name": "Gatehouse roof",
+      "material": "stone",
+      "size": "large",
+      "resilient": true,
+      "blocks": false,
+      "structure": true,
+      "description": "The outlined floor falls with this section.",
+      "group": "structure",
+      "occluder": "cell",
+      "hp": 100,
+      "floor": "tile"
+    },
+    "cliff_lip": {
+      "name": "Cliff lip",
+      "material": "stone",
+      "size": "large",
+      "resilient": true,
+      "blocks": true,
+      "structure": true,
+      "description": "The outlined floor falls with this section.",
+      "group": "structure",
+      "occluder": "cell",
+      "hp": 200,
+      "floor": "rock"
+    },
+    "bridge_pier": {
+      "name": "Bridge pier",
+      "material": "stone",
+      "size": "large",
+      "resilient": true,
+      "blocks": false,
+      "structure": true,
+      "description": "The outlined floor falls with this section.",
+      "group": "structure",
+      "occluder": "cell",
+      "hp": 200,
+      "floor": "deck"
+    },
     "wall_section": {
       "name": "Stone wall section",
       "material": "stone",

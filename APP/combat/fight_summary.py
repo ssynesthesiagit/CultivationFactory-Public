@@ -12,7 +12,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from .state_events import is_retained_update
-from .life_state import is_deceased
+from .life_state import is_deceased, souls
 from .relations import relation, ENEMY
 
 
@@ -67,7 +67,7 @@ def build_summary(engine: Any, match_id: str) -> dict[str, Any]:
             "team": actor.team_id, "summoner": actor.owner_id if actor.summon is not None else None,
             "final_hp": actor.current_hp, "maximum_hp": actor.maximum_hp,
             "life_state": "DEAD" if is_deceased(actor) else actor.life_state or ("CONSCIOUS" if actor.current_hp > 0 else "DEFEATED"),
-            "active": actor.active, "metrics": metrics(),
+            "active": actor.active, "metrics": metrics(), "soul": souls.view(actor),
         }
     totals = {key: row["metrics"] for key, row in rows.items()}
     limitations: set[str] = set()

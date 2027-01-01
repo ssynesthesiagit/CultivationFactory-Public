@@ -59,7 +59,8 @@ def stats(row: dict[str, Any]) -> dict[str, Any]:
     size = str(row.get("size") or preset["size"]).lower()
     resilient = bool(preset.get("resilient", True) if row.get("resilient") is None else row.get("resilient"))
     ac = int(row["ac"]) if row.get("ac") else int(table["materials"].get(material, table["materials"]["wood"]))
-    hp = int(row["hp"]) if row.get("hp") else int(table["sizes"].get(size, table["sizes"]["medium"])["resilient" if resilient else "fragile"])
+    own = None if row.get("size") or row.get("resilient") is not None else preset.get("hp")
+    hp = int(row["hp"]) if row.get("hp") else own or int(table["sizes"].get(size, table["sizes"]["medium"])["resilient" if resilient else "fragile"])
     return {"kind": str(row.get("kind") or "custom"), "name": str(row.get("name") or preset["name"]), "material": material, "size": size,
             "resilient": resilient, "ac": ac, "hp": hp,
             "threshold": int(row["threshold"]) if row.get("threshold") else (int(preset["threshold"]) if preset.get("threshold") else None),

@@ -127,3 +127,23 @@ def test_the_formation_step_can_land_in_the_dao_body_without_a_territory():
     before = fight.me.position
     fight.me_uses("Array Step")
     assert 0 < fight.e.grid.distance_ft(before, fight.me.position) <= 30
+
+
+def test_overlapping_territories_answer_each_hit_once_without_answering_each_other():
+    from tests.h1_support import Gate4ControllerEngine, ROOT, finish_direct_setup
+
+    owners = [f"actor:factory.fire{i}" for i in range(8)]
+    targets = ["actor:factory.left", "actor:factory.right"]
+    ids = owners + targets
+    sheets = tuple(bundle(["FIRE_BASE_IGNITE"] if i in owners else [], actor_id=i, cl=31) for i in ids)
+    engine = Gate4ControllerEngine(ROOT, match_seed="overlap", typed_bundles=sheets, roster_setup={
+        "primary_actor_ids": ids, "team_by_actor": {i: "team:a" if i in owners else "team:b" for i in ids},
+        "starting_positions": {i: {"x": 3 + j % 5, "y": 6 + j // 5} for j, i in enumerate(ids)}})
+    for actor in engine.state.actors.values():
+        actor.maximum_hp = actor.current_hp = 5000
+    finish_direct_setup(engine)
+    for target in targets:
+        start = len(engine.events)
+        engine._commit_damage(engine.state.actors[target], 1, "FIRE", "test:fire", owners[0], None, reaction_depth=0)
+        hits = [e for e in engine.events[start:] if e.event_type == "DAMAGE_COMMITTED" and target in e.target_ids]
+        assert [e.actor_id for e in hits[1:]] == owners

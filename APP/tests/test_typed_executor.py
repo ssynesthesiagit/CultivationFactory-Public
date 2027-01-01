@@ -3797,6 +3797,32 @@ def _chooser_context(engine, target):
                                   [target], target, {})
 
 
+def test_computer_chooses_recovery_that_can_still_help():
+    engine = _chooser_engine()
+    engine.typed_control_modes = {ME: "LOCAL_AUTO"}
+    ally = engine.state.actors[ALLY]
+    menu = {"type": "choose_effects", "options": [
+        {"label": "Mend", "effects": [{"type": "healing", "applies_to": "target", "flat": 12}]},
+        {"label": "Guard", "effects": [{"type": "temp_hp", "applies_to": "target", "flat": 8}]}]}
+    typed_executor.run_effects(_chooser_context(engine, ally), [menu])
+    assert ally.temporary_hp == 8
+    ally.current_hp -= 12
+    typed_executor.run_effects(_chooser_context(engine, ally), [menu])
+    assert ally.current_hp == ally.maximum_hp
+
+
+def test_target_chooses_the_smaller_blow_when_the_attacker_gives_it_the_choice():
+    engine = _chooser_engine()
+    engine.typed_control_modes = {FOE: "LOCAL_AUTO"}
+    foe = engine.state.actors[FOE]
+    before = foe.current_hp
+    menu = {"type": "choose_effects", "chooser": "target", "options": [
+        {"label": str(n), "effects": [{"type": "damage", "applies_to": "target", "flat": n, "damage_types": ["force"]}]}
+        for n in (15, 3)]}
+    typed_executor.run_effects(_chooser_context(engine, foe), [menu])
+    assert before - foe.current_hp == 3
+
+
 def _smoke_effect_row():
     """The Smoke choice as the engine runs it: the row compiled onto Medicinal Smoke itself (not the raw mechanic)."""
     engine = _chooser_engine()

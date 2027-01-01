@@ -24,7 +24,7 @@ from stage2.formulas import evaluate_formula
 from . import immortal
 from .forging import Forge, smithy
 from .menus import insight_text
-from .rows import ABILITIES, SKILL_ABILITY, numbers
+from .rows import ABILITIES, SKILL_ABILITY, being, numbers
 from .walk import level_features, risen
 
 
@@ -110,6 +110,7 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
         kit = starting_kit(draft, draft.get("id") or "draft")
         equipment = [{"name": "Starting kit", "content_type": "item", "gained_at_cl": 1, "starting_kit": starting_kit_row(kit)}]
     return {
+        **({"being": being(choices)} if choices.get("spiritual_body") else {}),
         "identity": {
             "display_name": draft.get("name") or "Unnamed", "concept": (draft.get("story") or {}).get("concept") or draft.get("idea"),
             "species": "Human", "creature_type": "Humanoid", "size": "Medium", "cultivation_level": 1, "proficiency_bonus": pb,
@@ -219,8 +220,7 @@ def with_own_arts(rules: Any, draft: dict[str, Any], owner: str, start: dict[str
 def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]]] = {}) -> dict[str, Any]:
     """Everything after level 1 and every lasting pick, in the shape of growth gained at the table: that is where sheet,
     fight and level-up read them, and each level can be taken back there. ``own``: the arts the character made itself."""
-    being = {key: draft["choices"][key][0] for key in ("people", "likeness", "hunger", "core") if draft["choices"].get(key)}
-    return levels(rules, {**table_advance.empty(), "being": being}, draft["choices"], range(2, draft["level"] + 1), {}, own)
+    return levels(rules, {**table_advance.empty(), "being": being(draft["choices"])}, draft["choices"], range(2, draft["level"] + 1), {}, own)
 
 
 def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
@@ -242,6 +242,9 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
     now = {*versions, *(key for lists in gained.values() for ids in lists for key in ids)}
     table = {**saved, "levels": [], "feature_picks": {**saved["feature_picks"], **{key: pick for key, pick in picks.items() if not contracts()[key].get("acquisition")}},
              "feature_choices": [*saved["feature_choices"], *(row for key, given in answers.items() if key not in now for row in given)]}
+
+    if climbs_from and choices.get("spiritual_body") and not saved["being"].get("spiritual_body"):
+        table["being"] = {**saved["being"], **being({"spiritual_body": choices["spiritual_body"]})}
 
     def learned(record_id: str, cl: int, **more: Any) -> dict[str, Any]:
         return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
