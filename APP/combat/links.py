@@ -5,9 +5,11 @@
         with it both ends do, neither moves farther apart than that, and an end that goes takes the other with it. ``save``: each
         enemy among the ends rolls, and one success leaves nothing tied; ``condition``: what an enemy end suffers for it;
         ``ground``: a fixed point may be the other end. ``split_damage``: both ends share damage without limiting movement.
+        ``goes_along`` instead of ``tether_ft``: neither holds the other back, for where one goes, is thrown, falls or teleports, the
+        other goes too and ends within 5 ft. Who does it on foot pays double, unless the other is its friend. ``rule``: what each end bears
   tied  {"name": "tether", "effects": [...], "reel_ft": 5, "instead": true, "ends": true}
         ``effects`` reach the other end. ``reel_ft`` pulls the first end that close and keeps the link that short (``instead``: a
-        willing other end may be pulled, and nothing is shortened); ``ends`` cuts the link.
+        willing other end may be pulled, and nothing is shortened); ``ends`` cuts the link. ``agreed``: only if the other end wants it too.
 
 The first end is the target ("applies_to": "protected": the ally a Reaction shields). "tied <name>" is the state of an end (event_filters)."""
 from __future__ import annotations
@@ -15,7 +17,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from .relation_models import opposed
+from .relation_models import is_friend, opposed
 
 
 def links(engine: Any, owner: Any, who: Any, name: str | None) -> list[Any]:
@@ -26,7 +28,7 @@ def links(engine: Any, owner: Any, who: Any, name: str | None) -> list[Any]:
 
 
 def _first(ctx: Any, row: dict[str, Any]) -> Any:
-    return ctx.engine.state.actors[ctx.typed.get("protects", ctx.actor.entity_id)] if row.get("applies_to") == "protected" else ctx.target
+    return ctx.engine.state.actors[ctx.typed.get("protects", ctx.actor.entity_id)] if row.get("applies_to") == "protected" else ctx.target or ctx.actor
 
 
 def tie(ctx: Any, row: dict[str, Any]) -> None:
@@ -47,12 +49,12 @@ def tie(ctx: Any, row: dict[str, Any]) -> None:
     if not chosen:
         return
     other = engine.state.actors.get(chosen[0])
-    shared = {"link": name, **({"tether_ft": row["tether_ft"]} if row.get("tether_ft") else {})}
+    shared = {"link": name, **{key: row[key] for key in ("tether_ft", "goes_along", "rule", "label", "ends_if_unconscious") if row.get(key)}}
     if other is None:
         shared["tether_at"] = _burst_center(ctx, {"name": name, "within_ft": row["range_ft"]}).model_dump(mode="json")
     if row.get("split_damage"):
         shared["split_damage"] = True
-    ends = [first, other] if other and (row.get("tether_ft") or row.get("split_damage") or row.get("both_ends")) else [first]
+    ends = [first, other] if other and (row.get("tether_ft") or row.get("goes_along") or row.get("split_damage") or row.get("both_ends")) else [first]
     if row.get("save"):
         dc = int(ctx.numbers["save_dc"])
         if any(opposed(end, actor) and engine._roll_save(end, row["save"].upper(), dc, ctx.source).total >= dc for end in ends):
@@ -78,6 +80,7 @@ def _bind(ctx: Any, row: dict[str, Any], end: Any, data: dict[str, Any]) -> Any:
 
 def tied(ctx: Any, row: dict[str, Any]) -> None:
     from .save_context import pick
+    from .targeting import asks_consent
     from .typed_executor import run_effects
 
     engine, actor, first = ctx.engine, ctx.actor, _first(ctx, row)
@@ -90,6 +93,9 @@ def tied(ctx: Any, row: dict[str, Any]) -> None:
         chosen = pick(engine, actor, "link", row["name"], chosen, labels=labels, subject=first, optional=bool(row.get("instead")))
     for key in chosen:
         held, other = found[key]
+        if row.get("agreed") and not asks_consent(engine, ctx.intent, other, row["name"], f"Shall {ctx.action.display_name} happen?",
+                                                  prefer_accept=is_friend(engine, other, actor), asker=actor):
+            continue
         if row.get("reel_ft"):
             _reel(ctx, held, first, other, row["reel_ft"], bool(row.get("instead")))
         if row.get("ends"):
@@ -108,6 +114,26 @@ def tied(ctx: Any, row: dict[str, Any]) -> None:
             run_effects(replace(ctx, target=other, targets=[other]), row["effects"])
             if row.get("also_mover"):
                 run_effects(replace(ctx, target=first, targets=[first]), row["effects"])
+
+
+def partners(engine: Any, actor: Any) -> list[Any]:
+    """Whoever is tied to it so that the two go everywhere together."""
+    return [other for held in actor.conditions.values() if held.data.get("goes_along") and (other := engine.state.actors[held.data["other_end"]]).active]
+
+
+def follow(engine: Any, kwargs: dict[str, Any]) -> None:
+    """It is somewhere else now: whoever is tied to it comes along, and falls for itself if it fell."""
+    from .falling import _fall
+    from .movement_paths import to_nearest_space
+
+    mover, source = engine.state.actors[kwargs["actor_id"]], kwargs["source_definition_id"]
+    for other in partners(engine, mover):
+        if kwargs["payload"].get("fall_distance_ft") and other.position.z > mover.position.z:
+            edge = mover.position.model_copy(update={"z": other.position.z})
+            to_nearest_space(engine, other, source, by=mover, near=edge, avoid=frozenset((c[0], c[1]) for c in engine._actor_cells(mover)))
+            _fall(engine, other, source, None, None, False)
+        if engine._distance_actor_to_actor(mover, other) > 5:
+            to_nearest_space(engine, other, source, by=mover, near=mover.position)
 
 
 def _reel(ctx: Any, held: Any, first: Any, other: Any, feet: int, instead: bool) -> None:

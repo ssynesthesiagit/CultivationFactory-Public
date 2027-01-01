@@ -489,7 +489,7 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play, monkeypat
     person = world.named(head, "person")["id"]
     assert world.bond(person, who["player"]) == 0
     play.act(who, "The coins change hands.", text=f"I give 2 CC to {head}.")
-    play.act(who, "They put the food away.", text=f"I give Rations to {head}.")
+    play.act(who, "They put it away.", text=f"I give {scene().items(who['player'])[1]['name']} to {head}.")
     assert world.bond(person, who["player"]) == 2
     assert title in families.asks(scene()) and title not in str(seen["standing"]["board"])
     seen = play.act(who, "You go together.", text=f"I accept the errand for {title}.")

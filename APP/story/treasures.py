@@ -76,7 +76,7 @@ def text(item: dict, one=None) -> str:
     has = record(item)
     if "grade" not in has:
         return has["text"]
-    if "chassis" not in has:
+    if "material" not in has:  # a listed one, with its own text
         return arts.plain(f"{has['grade']} grade. {has['text']}")
     if "enhancements" in has:
         return arts.plain(" ".join([f"{has['grade']} grade. Armour class {has['chassis']['armor_class']}, +{has['refinement_bonus']}.", has["material"]["property_text"], *(row["text"] for row in has["enhancements"])]))
@@ -108,7 +108,7 @@ def _about(spec: dict) -> str:
     if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags", "tongue", "slip"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
-    if "chassis" not in has:
+    if "material" not in has:
         return arts.short(arts.plain(has["text"]), has["name"]) + rare
     if "enhancements" in has:
         return f"Armour of {has['material']['name']}. " + " ".join(row["text"] for row in has["enhancements"]) + rare
@@ -400,7 +400,7 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
                 "enchantment_ids": [dice.choice(owner_items.weapon_choices(weapon, grade, stuff, [])["enchantments"])["enchantment_id"]]}
         spec["name"] = _english(_record(json.dumps(spec)))
     else:
-        every = list(strange()) if kind == "strange" else [row["name"] for row in treasure_catalog.authority()["consumables" if kind == "consumable" else kind] if row["grade"] == grade]
+        every = list(strange()) if kind == "strange" else [row["name"] for row in treasure_catalog.first_met("consumables" if kind == "consumable" else kind) if row["grade"] == grade]
         every = sorted(every, key=lambda name: dice.expovariate(strange()[name]["value_gt"] ** -0.5)) if kind == "strange" else dice.sample(every, len(every))  # what is worth more is met with less
         spec = {"kind": kind, "item_name": next((name for name in every if name not in taken), every[0])}  # the same one for the same dice, whatever else has been found since
     return made(spec, min(_record(json.dumps(spec))["batch_quantity"], dice.randint(1, 3)) if kind == "consumable" else 0)

@@ -93,7 +93,8 @@ def required(engine, actor):
     from .roof_movement import can_hold
     if can_hold(engine, actor):
         return False
-    return True
+    from .links import partners
+    return not any(remains_aloft(engine, other) and not supported(engine, other) for other in partners(engine, actor))  # it hangs from a flyer
 
 
 def remains_aloft(engine, actor):
@@ -371,11 +372,14 @@ def _fall(engine, actor, cause, intent, dice, safe, catch=None, ignore_ft=0):
             break
     if not distance:
         return
-    destination = actor.position
     came_down(engine, actor, distance)
-    _, immune, upright = settings(actor)
-    if safe:
-        immune = upright = True
+    land(engine, actor, distance, cause, intent, dice, safe, safe, catch, ignore_ft, over)
+
+
+def land(engine, actor, distance, cause, intent, dice=None, immune=False, upright=False, catch=None, ignore_ft=0, over=0, sideways=False):
+    """The end of a fall of so many feet, in whatever direction it went: its damage, and Prone."""
+    _, unhurt, on_its_feet = settings(actor)
+    immune, upright = immune or unhurt, upright or on_its_feet
     from .source_compilation import _traits
     upright = upright or any(_traits(engine, actor, "lands_upright")) and not incapacitated(actor)
     amount = prevented = 0
@@ -411,14 +415,14 @@ def _fall(engine, actor, cause, intent, dice, safe, catch=None, ignore_ft=0):
         prone, taken = engine._fall_land_prone, engine._fall_damage_taken
         engine._fall_packet, engine._fall_land_prone, engine._fall_damage_taken = prior
         engine._typed_pending_damage_type = previous_type
-    landed = supported(engine, actor)
+    landed = sideways or supported(engine, actor)
     if landed and prone and not engine._has_condition(actor, "condition:typed.prone"):
         engine._apply_condition(actor, "condition:typed.prone", SOURCE, actor.entity_id, expires_on=None)
     if landed and prevented:
         from .typed_reactions import on_amount
         on_amount(engine, {"kind": "damage_reduced", "actor": actor, "subject": actor, "amount": prevented, "left": amount,
                            "damage_type": "BLUDGEONING", "source_id": SOURCE})
-    suffix = f" It is still {destination.z*5} ft. above the ground." if not landed else " It climbs out at the nearest edge." if over else ""
+    suffix = f" It is still {actor.position.z*5} ft. above the ground." if not landed else " It climbs out at the nearest edge." if over else ""
     subject = "and" if actor is receiver else f"and {receiver.display_name}"
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id,
         payload={"log": f"{actor.display_name} falls {distance} ft. {subject} takes {taken} Bludgeoning damage.{suffix}",

@@ -656,7 +656,8 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
     """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``, or it bears an effect of the viewer's
     whose rule says ``traced`` (its place is known to them within that many feet), or it stands in an area of the viewer's own
     that a rule of its conditions listens to (``pinpoints_in``: the area's name), or an ally that bears the
-    viewer's state ``spotter`` (named by a rule of the viewer's own conditions) sees it, or the viewer hears it."""
+    viewer's state ``spotter`` (named by a rule of the viewer's own conditions) sees it, or the viewer bears an effect of
+    its making that says ``knows_giver``, or the viewer hears it."""
     from .event_filters import _in_state
     from .typed_executor import condition_rule_instances, condition_rules
 
@@ -677,6 +678,8 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
             return True
         if viewer.entity_id in rule.get("hearers", ()) and sees_hidden(engine, engine.state.actors[rule["witness"]], seen):
             return True
+    if any(rule.get("knows_giver") and held.source_actor_id == seen.entity_id for held, rule in condition_rule_instances(viewer)):
+        return True
     if any(_in_state(engine, viewer, seen, f"inside {rule['pinpoints_in']}") for rule in condition_rules(viewer) if rule.get("pinpoints_in")):
         return True
     spotting = {f"condition:typed.state.{rule['spotter']}" for rule in condition_rules(viewer) if rule.get("spotter")}

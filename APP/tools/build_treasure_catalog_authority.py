@@ -41,9 +41,9 @@ def _gold(printed: str) -> int | float:
     return number / parts if number % parts else number // parts
 
 
-def _entries(raw: bytes):
-    """Every printed entry with a market price: Immortal entries are priceless and
-    the Treasure Set headings only name their pieces."""
+def _entries(raw: bytes, immortal=False):
+    """Every printed entry with a market price, or with ``immortal`` those of that grade, which are priceless.
+    The Treasure Set headings only name their pieces, and the relics that list their powers as bullets belong to the story alone."""
     text = raw.decode("utf-8")
     for match in _ENTRY.finditer(text):
         start = text.count("\n", 0, match.start()) + 1
@@ -54,7 +54,7 @@ def _entries(raw: bytes):
             if field is None:
                 raise SystemExit(f"unreadable metadata for {match['name']}: {part!r}")
             fields[field[1] or field[3]] = field[2] or field[4]
-        if fields["Grade"] == "Immortal" or "Set Type" in fields:
+        if "Set Type" in fields or immortal != (fields["Grade"] == "Immortal") or immortal and "\n- **" in section:
             continue
         yield match["name"], fields, match["body"].strip(), {
             "line_start": start, "line_end": start + section.count("\n"),
@@ -78,7 +78,17 @@ def _worn_forms(raw: bytes) -> dict[str, str]:
     return forms
 
 
-def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict:
+def _base_item(app: Path, item_type: str, detail: str, body: str) -> dict:
+    """What a named weapon, suit of armor or Shield is made from ("Weapon (Jian)"), with its own printed bonus or AC."""
+    file = "Tianxia_Treasure_Weapon_Authority_R1.json" if item_type == "Weapon" else "Tianxia_Treasure_Armor_Authority_R1.json"
+    made_from = next(row for row in json.loads((app / "authority" / file).read_bytes())["chassis"]
+                     if row["name"].partition(" (")[0] == (detail or item_type))
+    bonus = re.search(r"\+(\d+) to attack and damage rolls with it", body)
+    armor = re.search(r"Your AC is (\d+)", body)
+    return {"chassis": {**made_from, **({"armor_class": armor[1]} if armor else {})}, "refinement_bonus": int(bonus[1]) if bonus else 0}
+
+
+def _wondrous(app: Path, name: str, fields: dict, body: str, forms: dict[str, str]) -> dict:
     item_type, _, detail = fields["Type"].partition(" (")
     detail = detail.removesuffix(")")
     body_slot = detail if detail in forms.values() else ""  # otherwise the object's kind, e.g. Needle Case
@@ -95,9 +105,11 @@ def _wondrous(name: str, fields: dict, body: str, forms: dict[str, str]) -> dict
         inferred_slot = ""
     row = {
         "item_type": item_type, "attunement_slots": slots,
-        "value_gt": _gold(fields["Appraisal"]),
+        "value_gt": None if fields["Appraisal"].startswith("Priceless") else _gold(fields["Appraisal"]),
         "body_slot": body_slot or inferred_slot,
     }
+    if item_type in ("Weapon", "Armor", "Shield"):
+        row.update(_base_item(app, item_type, detail, body), body_slot="Torso / Body" if item_type == "Armor" else "")
     if match := _ENHANCEMENT.search(body):
         if not row["body_slot"] or not slots:
             raise SystemExit("ability-enhancing treasure must print a body slot and attunement cost")
@@ -117,14 +129,14 @@ def _consumable(_name: str, fields: dict, _body: str) -> dict:
 
 
 def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fields: tuple) -> list[dict]:
-    identity = "treasure_id" if kind == "wondrous" else "consumable_id"
+    identity = "consumable_id" if kind == "consumable" else "treasure_id"
     by_name = {row["name"]: row for row in existing}
     next_number = max((row["number"] for row in existing), default=0) + 1
-    defaults = {} if kind == "wondrous" else {"tags": []}
+    defaults = {"tags": []} if kind == "consumable" else {}
     rows, seen, differences = [], set(), {}
-    for name, fields, body, source in _entries(raw):
+    for name, fields, body, source in _entries(raw, kind == "immortal"):
         # Set weapons, armor and shields are equipment, not Wondrous Treasures.
-        if fields.get("Type", "").startswith(("Weapon", "Armor", "Shield")):
+        if "Set" in fields and fields["Type"].startswith(("Weapon", "Armor", "Shield")):
             continue
         if name in seen:
             raise SystemExit(f"duplicate Bible entry: {name}")
@@ -144,7 +156,7 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
         rows.append(row)
     differences.update((name, "missing by name") for name in by_name.keys() - seen)
     if differences:
-        label = "Wondrous" if kind == "wondrous" else "consumable"
+        label = kind.capitalize() if kind != "consumable" else kind
         details = "\n".join(f"{name}: {reason}" for name, reason in sorted(differences.items()))
         raise SystemExit(f"STOPPED: {len(differences)} existing {label} rows differ from the Bible\n{details}")
     return sorted(rows, key=lambda row: row["number"])
@@ -183,18 +195,20 @@ def folded_arrays(app):
                    "source": {"line_start": i + 1, "line_end": i + 3}}
 
 
-def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
+def build(app: Path, baseline: dict, *, expected_counts=(696, 176)) -> dict:
     """Resolve printed data against the catalog's published names and IDs."""
     wondrous = (app / WONDROUS).read_bytes()
     consumables = (app / CONSUMABLES).read_bytes()
     forms = _worn_forms(wondrous)
     rows = {
         "wondrous": _rows(wondrous, baseline["wondrous"], "wondrous",
-                          lambda name, fields, body: _wondrous(name, fields, body, forms),
+                          lambda name, fields, body: _wondrous(app, name, fields, body, forms),
                           ("grade", "attunement_slots")),
         "consumables": _rows(consumables, baseline["consumables"], "consumable", _consumable,
                              ("grade", "activation", "family", "batch_price_gt", "batch_quantity", "batch_unit")),
     }
+    rows["immortals"] = _rows(wondrous, baseline.get("immortals", []), "immortal",
+                              lambda name, fields, body: _wondrous(app, name, fields, body, forms), ("attunement_slots",))
     rows["pills"], rows["arrays"] = list(lifetime_pills(app)), list(folded_arrays(app))
     wondrous_count, consumable_count = expected_counts
     if [row["number"] for row in rows["wondrous"]] != list(range(1, wondrous_count + 1)):

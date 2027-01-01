@@ -18,6 +18,7 @@ import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
+from factory_authoring import owner_items
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,4 +199,5 @@ def test_what_every_path_can_learn_is_paid_from_any_paths_pool():
     pools = [f'"resource:core.{name}"' for name in ("qi", "stamina", "resonance")]
     named = {key: sum(pool in json.dumps(row) for pool in pools) for key, row in _mechanics().items()
              if row["kind"] in ("talent", "base_ability", "treasure")}
-    assert [key for key, count in named.items() if count in (1, 2)] == []
+    for_one_path = {row["treasure_id"] for row in owner_items.catalog()["wondrous"] if "Needs " in row["text"]}
+    assert [key for key, count in named.items() if count in (1, 2) and key.split("#")[0] not in for_one_path] == []

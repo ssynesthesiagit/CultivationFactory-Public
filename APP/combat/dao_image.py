@@ -185,8 +185,13 @@ def presence(ctx, row):
                 data={"label": "Kneeling", "kneel": ctx.actor.entity_id, "since": len(ctx.engine.events)})
 
 
+def out_of_areas(creature):
+    return any((c.data.get("rule") or {}).get("out_of_areas") for c in creature.conditions.values())
+
+
 def covered(engine, actor, target):
-    return any(c.data.get("kneel") == actor.entity_id and not any(
+    """No area of this user's reaches the target: it kneels to them, or a friend's body is between (rule "out_of_areas")."""
+    return out_of_areas(target) or any(c.data.get("kneel") == actor.entity_id and not any(
         e.actor_id == target.entity_id and e.event_type in ("INTENT_ACCEPTED", "MOVEMENT_COMMITTED")
         for e in engine.events[c.data["since"]:]) for c in target.conditions.values())
 

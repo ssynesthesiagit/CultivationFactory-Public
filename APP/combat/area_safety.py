@@ -902,7 +902,7 @@ def resists_cleansing(ctx, row, item, maker):
         return False
     action = ctx.engine.action_catalog.get(item.source_definition_id)
     source = (action.parameters.get("typed") or {}).get("source") if action else None
-    grade = next((r["grade"] for group, field in (("wondrous", "treasure_id"), ("consumables", "consumable_id"))
+    grade = next((r["grade"] for group, field in (("wondrous", "treasure_id"), ("immortals", "treasure_id"), ("consumables", "consumable_id"))
                   for r in authority()[group] if r[field] == source), None)
     return grade == "Immortal" or grade == "Imperial" and roll_aspect(
         replace(ctx, actor=maker), "Ability Check", dc, {"fixed": numbers_of(ctx.engine, maker)["key_mod"]}).total >= dc
@@ -964,6 +964,18 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("everywhere"):
         for owner_id in [who.entity_id for who in _declared_subjects(ctx, row, harmful=False)] if row.get("theirs") else [None]:
             _end_kinds(ctx, row, None, owner_id=owner_id)
+        return
+    if row.get("into"):  # every area within ``within_ft`` but a Domain or what moves with somebody runs into the user's area of this name:
+        engine, hole = ctx.engine, zones.owned(ctx.engine, ctx.actor, row["into"])[-1]  # whoever stands there suffers each as if stepping into it
+        under = [who for who in engine.state.actors.values() if who.active and zones._inside(engine, who, hole)]
+        for zone in zones.typed_zones(engine):
+            if zone is hole or not zone.active or kinds(engine, zone) & {"domain", "wall"} or any(map(zone.trigger_profile.get, ("anchor_id", "follows_owner", "trap"))) or min(
+                    engine.grid.distance_ft(hole.center, cell) for cell in zone.affected_cells) > row["within_ft"]:
+                continue
+            for who in under:
+                zones.fire_trigger(engine, zone, who, "enter")
+            end_area(engine, zone)
+        end_area(engine, hole)
         return
     if row.get("own"):  # the user takes down its own areas of that name
         owner = ctx.engine.state.actors[ctx.typed["giver"]] if row.get("giver") else ctx.actor

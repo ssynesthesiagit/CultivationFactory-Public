@@ -346,8 +346,14 @@ def suppressed(engine, owner_id, item_key, property_id):
         (c.condition_id == HOLLOWED_ITEM
          and (c.data or {}).get("item_key") == item_key
          and (c.data or {}).get("property_id") == property_id)
-        or item_key in (((c.data or {}).get("rule") or {}).get("items_suppressed") or ())
+        or item_key in (quiet := ((c.data or {}).get("rule") or {}).get("items_suppressed") or ())
+        or quiet == "below immortal" and not _immortal(engine, owner_id, item_key)
+        or isinstance(quiet, dict) and item_key != quiet["but"]
         for c in owner.conditions.values())
+
+
+def _immortal(engine, owner_id, item_key):
+    return carry.item_of(carry.carrying_of(engine, owner_id), key=item_key)["item_id"].startswith("tianxia.treasure.immortal.")
 
 
 def suppress_item(ctx, eff):

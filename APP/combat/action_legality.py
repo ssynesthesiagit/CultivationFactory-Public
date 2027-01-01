@@ -11,9 +11,9 @@ from copy import deepcopy
 from typing import Any
 from .read_queries import candidate_pass, invariant_query
 from . import action_variants, armour, light_sources, mark_limits, voluntary_movement
-from .typed_executor import condition_rules, condition_rule_instances
+from .typed_executor import condition_rules, condition_rule_instances, mends_nobody
 from .event_filters import suits
-from .weapon_delivery import weapon_identity
+from .weapon_delivery import drawable, weapon_identity
 
 _QUERY = ContextVar('action_availability', default=None)
 
@@ -173,6 +173,7 @@ def _candidate_rules():
         effect_eligibility.fresh,
         effect_choose_from.offered_when_it_does_something,
         carry.require_free_hands,
+        drawable,
         escape_options._allowed,
         turn_uses._offered_while_the_state_lasts,
         granted_movement.visible_destination,
@@ -188,7 +189,9 @@ def _candidate_rules():
         voluntary_movement.gate,
         movement_budget.movement_allowed,
         no_bonus_actions,
+        only_actions,
         no_attacks,
+        mends_only_with,
         no_area_outside,
         summon_requires_command,
         no_dash,
@@ -225,7 +228,9 @@ def _candidate_rules():
     )
     action_level = {
         dao_image.allowed,
+        only_actions,
         no_attacks,
+        mends_only_with,
         no_area_outside,
         effect_eligibility.fresh,
         event_filters.needs_met,
@@ -240,6 +245,7 @@ def _candidate_rules():
         dazed_one_action,
         effect_eligibility.candidate_allowed,
         carry.require_free_hands,
+        drawable,
         turn_uses._offered_while_the_state_lasts,
         item_uses.destroyed_delivery,
         lingering_areas.offered,
@@ -544,9 +550,9 @@ def range_reason(engine, actor, action):
         if other is actor or not other.active:
             return False
         if kind == 'HOSTILE_ENTITY':
-            return relation(engine, other, actor) == ENEMY
+            return relation(engine, actor, other) == ENEMY
         if kind == 'ALLY_OR_SELF':
-            return relation(engine, other, actor) == ALLY
+            return relation(engine, actor, other) == ALLY
         return True
     seen = [other for other in engine.state.actors.values()
             if wanted(other) and (known := knowledge(engine, actor, other, action)) is not None
@@ -664,6 +670,12 @@ def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
     return False if holds(reactor) else None
 
 
+def bare(action: Any, typed: dict[str, Any]) -> bool:
+    """Whether it is done with the body alone: an Unarmed Strike, a grapple, a shove, a bite."""
+    return bool(typed.get("unarmed_option")) or ".natural." in action.source_definition_id \
+        or any(row.get("type") == "attack" and row.get("attack_kind") in ("unarmed", "natural") for row in typed.get("effects") or ())
+
+
 def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL"):
         return None
@@ -677,11 +689,22 @@ def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | N
              if not (held.data or {}).get("weapon") or held.data["weapon"] == weapon_identity(engine, action.source_definition_id, typed, action.parameters)]
     rules.extend(occupied)
     broken = {word for rule in rules for word in rule.get("weapon_loses") or ()} - {"reach"}  # no shot, or no throw, with a broken weapon
-    if any(rule.get("no_attacks") and (typed.get("weapon") or rule["no_attacks"] != "weapon") for rule in rules):  # "weapon": only attacks with one are refused
+    barred = {rule["no_attacks"] for rule in rules if rule.get("no_attacks")}  # "weapon", "body": only attacks with one, or with bare hands, teeth and claws; "blows": both of these
+    if barred and (barred - {"weapon", "body", "blows"} or (blow := "body" if bare(action, typed) else "weapon" if typed.get("weapon") else None) and barred & {blow, "blows"}):
         return False
-    if suits(typed, {word for rule in rules for word in rule.get("no_attacks_with") or ()}):  # "cannot use two-handed weapons"
+    own = str(typed.get("source") or "").split("#")[0]
+    barred = {word for held, rule in condition_rule_instances(actor) if held.source_definition_id.split("#")[0] != own for word in rule.get("no_attacks_with") or ()}
+    if suits(typed, barred | {word for rule in occupied for word in rule.get("no_attacks_with") or ()}):  # "cannot use two-handed weapons"; the ability that says so may
         return False
     return False if broken and int(typed.get("range_ft") or 0) > 5 and suits(typed, broken) else None
+
+
+def mends_only_with(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """An ability that only mends, of somebody who can mend with one other thing only."""
+    if action is None or not actor.conditions:
+        return None
+    effects = ((action.parameters or {}).get("typed") or {}).get("effects")
+    return False if effects and all(row.get("type") == "healing" for row in effects) and mends_nobody(actor, action.source_definition_id) else None
 
 
 def no_area_outside(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -693,6 +716,13 @@ def no_area_outside(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
 
 
 CONDITION = "condition:typed.no_bonus_actions"
+
+
+def only_actions(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    """A condition rule ``only_actions`` ["DASH", "DODGE"]: no other Action, and no Bonus Action."""
+    if action is None or not actor.conditions or str(action.economy) not in ("ACTION", "BONUS_ACTION"):
+        return None
+    return False if any(action.resolution_kind not in rule["only_actions"] for rule in condition_rules(actor) if rule.get("only_actions")) else None
 
 
 def no_bonus_actions(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -715,7 +745,7 @@ def summon_requires_command(engine: Any, actor: Any, candidate: Any, action: Any
     return None if record.get("commanded") else False
 
 
-_BARRED = {"system:combat.dash": "no_dash", "system:combat.disengage": "no_disengage"}
+_BARRED = {"system:combat.dash": "no_dash", "system:combat.dodge": "no_dodge", "system:combat.disengage": "no_disengage"}
 
 
 def no_dash(engine: Any, actor: Any, candidate: Any, action: Any) -> bool:

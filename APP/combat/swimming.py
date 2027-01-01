@@ -18,7 +18,7 @@ def in_water(engine, actor, destination):
         depth = (zone.trigger_profile.get("profile") or {}).get("water_depth_ft")
         if zone.active and depth and 0 <= (destination.z-zone.center.z)*engine.grid.square_size_ft < depth:
             if engine.grid.distance_ft(zone.center, destination) <= zone.trigger_profile["size_ft"]:
-                return actor.entity_id not in zone.trigger_profile["keys"]
+                return actor.entity_id not in zone.trigger_profile.get("keys", ())
     water = engine.grid.terrain_spans.get('WATER')
     return bool(water and not destination.z and any(
         any(bottom == 0 for bottom, _top in water.get((x, y), ()))

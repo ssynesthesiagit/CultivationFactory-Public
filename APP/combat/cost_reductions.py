@@ -145,6 +145,7 @@ def next_cut(engine: Any, actor: Any, source_id: str, target_id=None) -> tuple[s
     found = next(((iid, cut) for iid, cut in held if not target_id or cut.get("same_target", target_id) == target_id
                   if not cut.get("forged") or typed.get("forged_from")
                   if not cut.get("moves") or fits(engine, actor, {"moves": True}, {"actor": actor, "source_id": source_id})
+                  if not cut.get("up_to") or action is not None and sum(amount for _rid, amount in action.costs) <= cut["up_to"]
                   if not cut.get("named") or action is not None and named_with(action, cut["named"])
                   if record.startswith(tuple(cut.get("sources") or ())) or aspect and cut.get("aspect") in (aspect, "any") and cut.get("but_not") != aspect), None)
     if found and found[1].get("hp_each"):

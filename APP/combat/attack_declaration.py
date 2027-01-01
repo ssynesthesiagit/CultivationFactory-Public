@@ -110,13 +110,38 @@ def retarget(engine: Any, attacker: Any, defender: Any, intent: Any, context: di
         engine._redirection_busy = False
 
 
+def who_else(engine: Any, holder: Any, aimed: Any, maker: Any, onto: dict[str, Any]) -> list[Any]:
+    """Who else it could be aimed at: every creature but its maker in all the states ``is`` lists as the holder sees it, in the maker's
+    sight; the one with the fewest Hit Points first. ``random``: the creature it is aimed at is among them."""
+    from .event_filters import _in_state
+
+    return sorted((who for who in engine.state.actors.values() if who.active and who is not maker and (who is not aimed or onto.get("random"))
+                   and _in_state(engine, holder, who, onto["is"]) and engine._line_of_sight_actor_to_actor(maker, who)),
+                  key=lambda who: (who.current_hp, who.entity_id))
+
+
+def another(engine: Any, holder: Any, aimed: Any, maker: Any, onto: dict[str, Any], name: str) -> Any:
+    """Who takes it instead: one of ``who_else``, by chance or as the holder picks."""
+    found = who_else(engine, holder, aimed, maker, onto)
+    if onto.get("random"):
+        from .labyrinth import Dice
+        return Dice(engine, holder).choice(found)
+    if len(found) < 2:
+        return found[0] if found else None
+    from .save_context import pick
+    picked = pick(engine, holder, "another_target", name, [who.entity_id for who in found], labels={who.entity_id: who.display_name for who in found},
+                  subject=aimed, optional=False, prompt=f"{name}: whom does it strike instead of {aimed.display_name}?")
+    return engine.state.actors[picked[0]]
+
+
 def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context: dict[str, Any]) -> dict[str, Any] | None:
     """"Move up to 10 feet into an open space adjacent to the ally and become the attack's target instead" (Interpose).
 
     ``move_ft`` is how far the reactor may step for it; without one it takes the attack where it stands. It is offered
     only from a space where the attack can still reach it. A computer fighter takes the blow for a weaker ally only,
     never for a summoned body.
-    With ``onto`` "another" the attack goes to a foe of the reactor's instead.
+    With ``onto`` "another" the attack goes to a foe of the reactor's instead; {"is": [states]}: to such a creature, wherever it
+    stands (:func:`another`; "random": by chance).
     With ``summon`` the reactor's nearest creature of that group within ``within_ft`` takes it: it steps in (``move_ft``), or changes
     places with the target; ``destroyed``: that creature is gone once the attack is over, hit or miss; ``after`` runs on the destroyed creature."""
     from .reaction_moment import Moment
@@ -141,7 +166,14 @@ def _redirect_answers(m: Any) -> Any:
         if (known_level(engine, bystander) or 0) < level:
             continue
         step = next(effect for effect in row["effects"] if effect.get("type") == "redirect_attack")
-        if step.get("onto") == "another":  # contest: win the opposed roll first; otherwise take an unsecured item when alone
+        if isinstance(step.get("onto"), dict):
+            if who_else(engine, bystander, ally, attacker, step["onto"]) and (yield Answer(row, bystander)):
+                with reactions._reaction_activation(engine, bystander, attacker, row) as permitted:
+                    if permitted and reactions._spend_generic(engine, bystander, row):
+                        taker = another(engine, bystander, ally, attacker, step["onto"], str(row.get("name") or "It goes elsewhere"))
+                        return {"source_id": row["feature_id"], "target_id": taker.entity_id, "within_ft": 10 ** 6}
+            continue
+        elif step.get("onto") == "another":  # contest: win the opposed roll first; otherwise take an unsecured item when alone
             others = sorted((foe for foe in engine.state.actors.values() if foe is not ally and opposed(foe, bystander)
                              and legal_target(engine, attacker, foe, step.get("within_ft", range_ft))), key=lambda foe: (foe.current_hp, foe.entity_id))
             taker = others[0] if others else None
@@ -236,6 +268,8 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
     """The attack that hit its user strikes this creature instead, with the same roll, if it could have been aimed at it.
     ``range_ft``: a foe of the user's choice this near the user ("attack": as far as the attack itself carries), whoever attacked it among
     them, and ``then`` befalls it; ``sure``: it hits.
+    ``from_area``: the range is measured from any of the user's own areas of this name.
+    ``behind``: it goes through the user and strikes the next creature, whoever that is, this many feet on in the same line; nobody there: it is lost.
     ``swap``: it hit an ally instead: the user changes places with that ally and becomes the attack's target."""
     engine, spec = ctx.engine, ctx.typed["triggering_attack_spec"]
     attacker = engine.state.actors[ctx.typed["triggering_source_id"]]
@@ -250,12 +284,22 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
         if ctx.actor.position == stood:
             return  # one of the two spaces cannot hold the one who would take it
         ctx = replace(ctx, target=ctx.actor, targets=[ctx.actor])
-    if feet := effect.get("range_ft"):
+    if effect.get("behind"):
+        from .extra_targets import next_behind
+
+        after = next_behind(ctx, attacker, hit, effect["behind"])
+        if after is None:
+            engine._typed_negated = {*engine._typed_negated, (attacker.entity_id, hit.entity_id)}
+            return
+        ctx = replace(ctx, target=after, targets=[after])
+    elif feet := effect.get("range_ft"):
+        from . import zones
         from .needle import CHOICE, ask, checkpoint_id
 
         feet = (spec.get("range_ft") or spec.get("reach_ft")) if feet == "attack" else feet
         foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
-                                                 if opposed(foe, ctx.actor) and legal_target(engine, ctx.actor, foe, feet)}}
+                                                 if opposed(foe, ctx.actor) and (legal_target(engine, ctx.actor, foe, feet) if not effect.get("from_area") else foe.active
+                                                     and any(engine._distance_actor_to_cell(foe, place.center) <= feet for place in zones.owned(engine, ctx.actor, effect["from_area"])))}}
         if effect.get("other_in_reach"):
             foes = {foe.entity_id: foe for foe in turn_targets(engine, hit, attacker, spec, effect)}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),

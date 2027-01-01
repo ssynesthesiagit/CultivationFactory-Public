@@ -233,26 +233,34 @@ def veil(ctx, row):
 
 
 def unvisited_step(ctx, row):
-    """A separately budgeted walk to new ground. Read history only when offering this walk."""
+    """A separately budgeted walk to new ground. Read history only when offering this walk.
+    ``applies_to: "self"``: the user walks instead of the target. ``since: "own_turn"``: ground is new again if it was last trodden before
+    the walker's latest turn began. ``then`` follows the step, which is then no choice; ``otherwise`` happens when no new ground is in reach."""
     from . import granted_movement
     from .action_legality import vetoed
 
-    engine, mover, feet = ctx.engine, ctx.target, row["distance_ft"]
-    visited = {(p["x"], p["y"], p.get("z", 0)) for event in engine.events
+    engine, mover, feet = ctx.engine, ctx.actor if row.get("applies_to") == "self" else ctx.target, row["distance_ft"]
+    intent, past = ctx.intent or engine._active_intent, engine.events
+    if row.get("since") == "own_turn":
+        past = past[max((i for i, e in enumerate(past) if e.event_type == "TURN_STARTED" and e.actor_id == mover.entity_id), default=0):]
+    visited = {(p["x"], p["y"], p.get("z", 0)) for event in past
                if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == mover.entity_id
                for p in event.payload.get("path", ())}
     smooth = mover.turn_flags.get("ignore_difficult_ft", 0)
     mover.turn_flags["ignore_difficult_ft"] = feet
     try:
-        routes = granted_movement.candidates(engine, mover, feet, ctx.intent, ctx.source, native_modes=True)
+        routes = granted_movement.candidates(engine, mover, feet, intent, ctx.source, native_modes=True)
         options = {key: c for key, c in routes.items() if c.destination != mover.position
                    and (c.destination.x, c.destination.y, c.destination.z) not in visited and not vetoed(engine, mover, c, None)}
         if options:
             labels = {key: f"Walk to {c.destination.x},{c.destination.y} ({c.movement_cost_ft} ft)" for key, c in options.items()}
             choice = pick(engine, mover, "walk", ctx.action.display_name, list(labels), labels=labels,
-                          subject=mover, intent=ctx.intent, optional=True)
+                          subject=mover, intent=intent, optional="then" not in row)
             if choice:
-                engine._resolve_movement(mover, options[choice[0]], ctx.intent, granted_ft=feet,
+                engine._resolve_movement(mover, options[choice[0]], intent, granted_ft=feet,
                                          ignore_oa_from=tuple(engine.state.actors))
+                te.run_effects(ctx, row.get("then", []))
+        else:
+            te.run_effects(ctx, row.get("otherwise", []))
     finally:
         mover.turn_flags["ignore_difficult_ft"] = smooth

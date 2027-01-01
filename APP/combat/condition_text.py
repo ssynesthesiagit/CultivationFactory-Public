@@ -56,8 +56,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"A hit by an attacker within {rule['critical_hit_within_ft']} feet is a critical hit")
     if rule.get("no_reactions"):
         lines.append("It can't take Reactions")
+    if rule.get("empty_turns"):
+        lines.append("It can do nothing in its own turn, only when it gets a beat" + (", and then without a Bonus Action" if rule["empty_turns"] == "no_bonus" else ""))
     if rule.get("speed_zero"):
         lines.append("Its Speed is 0")
+    if "speed_at_most" in rule:
+        lines.append(f"Its Speed is {rule['speed_at_most']} feet at most")
     if rule.get("speed_halved"):
         lines.append("Its Speed is halved")
     if rule.get("attacks_have") in mode:
@@ -99,6 +103,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("These benefits are lost if it is Incapacitated or its Speed is 0")
     if rule.get("attacked_within_5ft") in mode:
         lines.append(f"Attacks against it from within 5 feet have {mode[rule['attacked_within_5ft']]}")
+    if rule.get("attacked_from_below"):
+        lines.append(f"Attacks against it from below have {mode[rule['attacked_from_below']]}")
     if rule.get("attacked_beyond_5ft") in mode:
         lines.append(f"Attacks against it from farther away have {mode[rule['attacked_beyond_5ft']]}")
     saves = rule.get("save_mode") or {}
@@ -123,6 +129,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         # A condition that names its resisted kinds, as data rather than as prose (as the damage defences
         # read it): say which, so the pill tells the player what it does.
         lines.append("It takes half damage from " + _listed(kinds) + " damage")
+    if rule.get("remain_at_one"):
+        lines.append("Nothing brings it below 1 Hit Point")
+    if rule.get("dies_of"):
+        lines.append("Nothing but one type of damage, which is doubled against it, brings it below 1 Hit Point")
+    if rule.get("no_distance"):
+        lines.append("Every creature in the fight is 5 feet from every other")
     if rule.get("no_vulnerability"):
         lines.append("It is not vulnerable to " + _listed([str(kind).title() for kind in rule["no_vulnerability"]]) + " damage")
     if "poisoned" in (rule.get("condition_immunities") or ()):
@@ -141,6 +153,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
                      if cap["most"] else "It can't spend Cultivation Points")
     if rule.get("no_regeneration"):
         lines.append("It regains no Hit Points from regeneration")
+    if rule.get("mends_only_with"):
+        lines.append("It can give nobody Hit Points in any other way")
+    if "own" in (rule.get("healing_denied") if isinstance(rule.get("healing_denied"), list) else ()):
+        lines.append("It regains no Hit Points from its own healing")
+    if each := rule.get("full_healing"):
+        lines.append(f"Every die it rolls to heal another creature shows its highest number and costs it {each} Hit Points, which nothing lessens")
     if rule.get("healing_denied") is True:
         lines.append("It can't regain Hit Points")
     if rule.get("temp_hp_denied"):
@@ -151,6 +169,17 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't reduce what its techniques cost")
     if rule.get("weapon_damage_halved"):
         lines.append("Its weapons deal half damage")
+    if rule.get("no_weapon_damage"):
+        lines.append("Its weapons deal no damage")
+    if rule.get("critical_with_disadvantage"):
+        lines.append("Its hits rolled with Disadvantage are Critical Hits")
+    if more := rule.get("maximums_add"):
+        lines.append(f"Each of its damage and healing dice that shows its highest number adds {more['dice']} more of the same kind, and so on; "
+                     f"each added die that shows a 1 costs it 1d6 {more['one_burns'].title()} damage")
+    if smaller := rule.get("sizes_smaller"):
+        lines.append(f"It is {smaller} size{'s' * (smaller > 1)} smaller")
+    if rule.get("feet_apart"):
+        lines.append(f"The two creatures measured together are {rule['feet_apart']} feet apart, wherever they stand")
     if rule.get("structures_bare"):
         lines.append("Its walls and structures have no Resistance or Immunity")
     if rule.get("damage_retuned"):
@@ -164,7 +193,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
                      else "It has Three-Quarters Cover (+5 to AC and Dexterity saving throws)")
     if rule.get("no_cp_spend"):
         from .resource_labels import resource_name
-        pools = "CP" if rule["no_cp_spend"] is True else _listed([resource_name(pool) for pool in rule["no_cp_spend"]])
+        pools = "CP" if rule["no_cp_spend"] is True else "CP, any other store of it or a charge" if rule["no_cp_spend"] == "all" else _listed([resource_name(pool) for pool in rule["no_cp_spend"]])
         lines.append(f"It can't spend {pools}")
     if rule.get("fall_damage_immune"):
         lines.append("It takes no falling damage")
@@ -202,6 +231,12 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It can't benefit from the Dash action")
     if rule.get("escape_checks") in mode:
         lines.append(f"Its checks to escape a Grapple have {mode[rule['escape_checks']]}")
+    if rule.get("only_actions"):
+        lines.append(f"It can only move and take the {_listed([name.capitalize() for name in rule['only_actions']])} actions")
+    if rule.get("unshaken_by") == "any":
+        lines.append("No damage breaks its Concentration")
+    if rule.get("turn_after_carrier"):
+        lines.append("Its turn comes right after the turn of whoever carries it")
     if rule.get("no_bonus_actions"):
         lines.append("It can't take Bonus Actions")
     if rule.get("ends_on_damage"):
@@ -218,14 +253,37 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Nothing hostile can hinder you with a condition or a penalty")
     if rule.get("unharmed_by"):
         lines.append(f"{'' if rule.get('anyones') else 'Your '}{_listed(rule['unharmed_by']).title()} neither harms nor hinders it")
+    if rule.get("untouched_by"):
+        lines.append("The one technique it was scratched with does nothing to it")
     if rule.get("muffles"):
         lines.append("Disadvantage to hear it; its heavy armor gives no Stealth Disadvantage")
+    if moves := rule.get("no_wheel_moves"):
+        lines.append("It can use only one Move" if moves == "second" else "It can't use the Moves of its Wheels")
     if rule.get("no_teleport"):
         lines.append("It can't teleport, and can't be teleported or summoned")
+    if rule.get("played_by_another"):
+        lines.append("Somebody else moves its body: it can strike although it can't act")
     if rule.get("no_summoning"):
         lines.append("It can't summon anything")
+    if barred := rule.get("no_attacks"):
+        lines.append("It can't attack" + {"weapon": " with a weapon", "body": " with its body, grapple or shove", "blows": " with a weapon or its body, grapple or shove"}.get(barred, ""))
     if rule.get("no_harm_to"):
         lines.append("It can't aim a hostile action at " + ("anybody" if rule["no_harm_to"] == "all" else "the creature named to it"))
+    if rule.get("harms_nobody"):
+        lines.append("It deals nobody damage, and neither does what it has called")
+    if many := rule.get("swarm"):
+        lines.append(f"It is a {many['size']} swarm that shares its space with anybody. A blow kills one of them, a Critical Hit "
+                     f"{many['critical']}, an area {many['area']} or {many['saved']} on a successful save, a fall none")
+    if isinstance(rule.get("items_suppressed"), dict):
+        lines.append("None of its other treasures work")
+    if rule.get("only_this_one"):
+        lines.append("Whoever caused this can harm nobody else while it lasts")
+    if rule.get("knows_giver"):
+        lines.append("It always knows where whoever caused this is")
+    if rule.get("strikes_giver"):
+        lines.append("Its melee attacks reach whoever caused this, wherever they are")
+    if over := rule.get("passed_over"):
+        lines.append("Nothing hostile can be aimed at it" + {"friends": " by whoever sees one of its friends", "afar": " from more than 10 feet away"}.get(over, "") + "; areas reach it")
     if rule.get("no_crossing"):
         lines.append(f"It can't willingly cross the edge of the {rule['no_crossing'].title()}")
     if "target_within_ft" in rule:
@@ -250,6 +308,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It can't call an item back from more than {rule['calls_within_ft']} feet away")
     if rule.get("jump_halved"):
         lines.append("It jumps half as far")
+    if rule.get("falls_last"):
+        lines.append(f"Within {rule['falls_last']} feet of whoever keeps the book it doesn't fall while one of those in it has more than 1 Hit Point")
     if rule.get("fights_at_zero"):
         lines.append("It keeps fighting at 0 Hit Points")
     if rule.get("sees_through_illusions"):
@@ -267,6 +327,16 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"Its Save DCs change by {rule['save_dc']:+d}")
     if rule.get("spares_empty_pool"):
         lines.append("The next Cultivation Point pool it empties gives no Exhaustion")
+    if extra := rule.get("more_concentration"):
+        lines.append(f"It can hold {extra} more technique{'s' * (extra > 1)} by Concentration")
+    if unbroken := rule.get("unbroken_concentration"):
+        lines.append("Nothing done to it can break its Concentration" + ("" if unbroken is True else " on that one technique"))
+    if rule.get("concentration_dc"):
+        lines.append("Its next Concentration save is against all the damage, not half, and a failure ends everything it holds")
+    if rule.get("no_hide"):
+        lines.append("It can't Hide")
+    if wheel := rule.get("closed_wheel"):
+        lines.append(f"Its {wheel} Wheel has no Move; the Move of its {rule['double_wheel']} Wheel can be used twice a round")
     if rule.get("concentration_mode") in mode:
         lines.append(f"{mode[rule['concentration_mode']]} on Concentration saving throws")
     if (rule.get("save_against") or {}).get("of_source"):
@@ -275,8 +345,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Temporary Hit Points it gains are halved")
     if rule.get("healing_halved"):
         lines.append("Hit Points it regains are halved")
-    if rule.get("healing_to_half"):
-        lines.append("It can't regain Hit Points above half its maximum")
+    if top := rule.get("healing_to"):
+        lines.append("It can't regain Hit Points above " + ("half its maximum" if top == "half" else str(top)))
+    if rule.get("no_dodge"):
+        lines.append("It can't take the Dodge action")
     if rule.get("no_disengage"):
         lines.append("It can't take the Disengage action")
     if rule.get("no_invisible"):

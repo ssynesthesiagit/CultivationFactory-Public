@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from .alternative_payments import shortfall
 from .resource_labels import exhausted_uses_reason, resource_name
-from . import chosen_system, loadout
+from . import chosen_system, loadout, wheel_moves
 from .area_safety import builtin_harmful_effect
 from .speech import needs_voice
 from .typed_executor import condition_rules, walk_effects
@@ -167,7 +167,8 @@ Typed effect:
 used this fight; "seen": one it used this fight -- the user picks (the AI: the latest). "mode": "choose" only picks (before a save:
 Technique-Closing Point's "Choose one ... you have seen the target use"), and the save's branches lock it with "pick": "chosen". "whole": true: all of its Aspect or Subpath; "all": true: with "any", every power that fits;
 "while": it holds only while the creature is in this named state. "excludes": "domain" (an ability named a
-Domain) and "path" (a Path, Subpath or Foundation feature) are never chosen. Nothing to pick: a plain log line, no record.
+Domain) and "path" (a Path, Subpath or Foundation feature) are never chosen. "pick": "dearest": the technique with the
+highest price in Cultivation Points that it still has. Nothing to pick: a plain log line, no record.
 Inert: with no record on a creature, the hooks return at once.
 """
 
@@ -220,6 +221,15 @@ def last_used(engine: Any, creature: Any, excludes: Any = ()) -> tuple[str, str]
     return rows[0] if rows else None
 
 
+def paid_techniques(engine: Any, creature: Any) -> list[tuple[str, str]]:
+    """(ability key, catalog action id) of every technique with a price in Cultivation Points that it can still use, the dearest first."""
+    from .roll_modifiers import cp_pool
+
+    pool, shut = cp_pool(creature), {row.data["ability"] for row in records(creature) if row.data["mode"] == "barred"}
+    price = {key: dict(engine.action_catalog[key].costs).get(pool, 0) for key in creature.action_ids if key in engine.action_catalog}
+    return [(name, key) for key in sorted(price, key=lambda key: -price[key]) if price[key] and (name := key_of(engine.action_catalog[key])) and name not in shut]
+
+
 def triggering(engine: Any, creature: Any) -> tuple[str, str] | None:
     """The named ability ``creature`` is using right now (its accepted action this transaction), if it is the one acting."""
     source = str(getattr(engine, "_active_action_source_id", "") or "")
@@ -255,7 +265,7 @@ def lock(ctx: Any, creature: Any, key: str, action_id: str, row: dict[str, Any])
     engine = ctx.engine
     name = str(getattr(engine.action_catalog.get(action_id), "display_name", "") or key)
     mode = "watch" if row.get("mode") == "watch" else "barred"
-    expires = effect_expiry(ctx, row, creature, condition=True) or "END_OF_HOLDER_NEXT_TURN"
+    expires = effect_expiry(ctx, row, creature, condition=True) or (None if row.get("duration") else "END_OF_HOLDER_NEXT_TURN")
     for old in records(creature):  # the same user locking the same ability again replaces it
         if (old.data or {}).get("ability") == key and old.source_actor_id == ctx.actor.entity_id:
             _drop(engine, creature, old, "REPLACED")
@@ -270,9 +280,11 @@ def lock(ctx: Any, creature: Any, key: str, action_id: str, row: dict[str, Any])
     note(engine, ctx.source, ctx.actor, label + ".", (creature,))
 
 
-def _until_words(engine: Any, expires: str, source: Any = None, holder: Any = None) -> str:
+def _until_words(engine: Any, expires: str | None, source: Any = None, holder: Any = None) -> str:
     from .effect_endings import parse
 
+    if expires is None:
+        return "for the rest of the fight"
     row = parse(expires)
     if row is None and source is not None:
         if expires == "START_OF_SOURCE_NEXT_TURN":
@@ -300,12 +312,16 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
         if creature is None or not creature.active:
             continue
         pick = str(row.get("pick") or "last_used")
+        if pick == "dearest" and not (left := paid_techniques(ctx.engine, creature)):
+            continue
         memo = f"ability_lockout:{creature.entity_id}"
         if pick == "chosen":
             found = ctx.damage_cache.get(memo)
         elif pick == "triggering":
             found = triggering(ctx.engine, creature)
             found = found if found and not _excluded(ctx.engine, ctx.engine.action_catalog.get(found[1]), row.get("excludes")) else None
+        elif pick == "dearest":  # of its own techniques, the one that costs most
+            found = left[0]
         elif pick in ("seen", "any"):  # "any": whatever it has; "only": of these powers, by their printed names
             options = used(ctx.engine, creature, row.get("excludes")) if pick == "seen" else [
                 (key_of(ctx.engine.action_catalog[one]), one) for one in creature.action_ids if key_of(ctx.engine.action_catalog.get(one))
@@ -521,7 +537,7 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     if ((action.parameters or {}).get("blessing") or {}).get("giver", actor.entity_id) != actor.entity_id:
         return False  # a button somebody else's ability hands it ("Break the Seal") is no cultivation of its own
     typed = (action.parameters or {}).get("typed") or {}
-    if typed.get("move") and any(rule.get("no_wheel_moves") for rule in condition_rules(actor)):
+    if typed.get("move") and wheel_moves.barred(actor, typed["move"]):
         return True
     if family_barred(actor, action.parameters) or is_sealed(actor, key_of(action), typed.get("aspect")):
         return True

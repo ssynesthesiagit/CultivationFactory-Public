@@ -16,6 +16,7 @@ from contextvars import ContextVar
 from . import carry, motion
 from .read_queries import shared_query
 from .speed_contributions import composing, SpeedReading
+from .stuck import things
 from .typed_executor import condition_rules, condition_rule_instances
 
 MODES = ('walk', 'fly', 'climb', 'swim', 'burrow')
@@ -186,7 +187,7 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
             feet = max(0, feet)
             if None in halves or (apply_keyed and mode in halves):
                 feet //= 2
-            return SpeedReading(carry.prior_speed_limit(engine, actor, feet, prior_overloaded), sources,
+            return SpeedReading(carry.prior_speed_limit(engine, actor, capped_by_state(engine, actor, feet), prior_overloaded), sources,
                                 keyed_zero=before_keyed > 0 and feet == 0)
 
         grants = [native] if native > 0 else []
@@ -222,10 +223,16 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
                 feet //= 2
         if engine.labyrinth and (limit := engine.ruin(actor, "speed_cap")):
             feet = min(feet, limit)
-        return SpeedReading(carry.speed_limit(engine, actor, feet), keyed_zero=before_keyed > 0 and feet == 0)
+        return SpeedReading(carry.speed_limit(engine, actor, capped_by_state(engine, actor, feet)), keyed_zero=before_keyed > 0 and feet == 0)
     finally:
         if entered:
             composing().discard(key)
+
+
+def capped_by_state(engine, actor, feet):
+    """The same Speed under what it stands under (the rule word ``speed_at_most``: no Speed of its is higher), and with what is stuck in it."""
+    feet = max(min(feet, 5), feet - 5 * len(things(engine, actor)))
+    return min([feet, *(row['speed_at_most'] for row in condition_rules(actor, engine=engine) if 'speed_at_most' in row)])
 
 
 def halved_by_state(engine, actor):

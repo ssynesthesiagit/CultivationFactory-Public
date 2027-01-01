@@ -246,11 +246,43 @@ def _action(engine, actor, source):
 
 def wheel_use(ctx, row):
     position, order = row["position"], row["order"]
-    wheels = {"lowest": order[:1], "middle": order[1:-1], "end": order[:1] + order[-1:], "any": order}.get(position, [position])
+    last = ctx.actor.turn_flags.get(LAST)
+    wheels = {"lowest": order[:1], "middle": order[1:-1], "end": order[:1] + order[-1:], "any": order,
+              "above": order[order.index(last) + 1:] if last in order else order}.get(position, [position])  # "above": higher than the last one used
     victim = ctx.typed["protects"] if row.get("companion") else None
     paid = None if position in ("middle", "end") else bool(victim)
-    grant(ctx.engine, ctx.actor, wheels, ctx.action.display_name, paid=paid, victim=victim,
-          extra=bool(row.get("extra")), pay=row.get("pay"))
+    if grant(ctx.engine, ctx.actor, wheels, ctx.action.display_name, paid=paid, victim=victim,
+             extra=bool(row.get("extra")), pay=row.get("pay")) and row.get("then"):
+        from .typed_executor import run_effects
+        run_effects(ctx, row["then"])
+
+
+def barred(actor, wheel=None):
+    """Whether something on it forbids it this Wheel's Move now, or any Wheel's ("second": it may use one on its turn, and no more)."""
+    from .typed_executor import condition_rules
+    return any((no := rule.get("no_wheel_moves")) and (no != "second" or actor.turn_flags.get("used_move")) or (closed := rule.get("closed_wheel")) and wheel in (None, closed)
+               for rule in condition_rules(actor))
+
+
+def nail_shut(ctx, row):
+    """One open Wheel has no Move for the rest of the fight, and another's can be used twice a round."""
+    from .typed_executor import run_effects
+    engine, actor, order = ctx.engine, ctx.actor, row["order"]
+    primary = rules(engine, actor)["primary"]
+
+    def choose(wheels, preferred, prompt):
+        return pick(engine, actor, "wheel", ctx.action.display_name, wheels, labels={w: w.replace("_", " ").title() for w in wheels},
+                    subject=actor, optional=False, preferred=[preferred], prompt=prompt)[0]
+    shut = choose(order, next(w for w in reversed(order) if w != primary), "Which Wheel do you nail shut?")
+    rest = [w for w in order if w != shut]
+    double = choose(rest, primary if primary in rest else rest[0], "Which Wheel's Move can you use twice a round?")
+    run_effects(ctx, [{"type": "state", "applies_to": "self", "name": "one_wheel_shut", "label": "One Wheel is nailed shut", "duration": "until_end_of_scene",
+                       "rule": {"closed_wheel": shut, "double_wheel": double}}])
+
+
+def doubled(actor, wheel):
+    from .typed_executor import condition_rules
+    return any(rule.get("double_wheel") == wheel for rule in condition_rules(actor))
 
 
 def buttons(engine, actor, wheels, paid, extra, pay, between):
@@ -280,6 +312,7 @@ def grant(engine, actor, wheels, name, *, paid=False, victim=None, extra=False, 
     from .gate2_runtime_models import ActionIntent
     from .turn_uses import candidate_allowed
     options, labels = {}, {}
+    wheels = [wheel for wheel in wheels if not barred(actor, wheel)]
     for action in buttons(engine, actor, wheels, paid, extra, pay, between):
         for candidate in engine._action_candidates(actor, action):
             if candidate_allowed(engine, actor, candidate, action) is False:
@@ -310,16 +343,25 @@ def grant(engine, actor, wheels, name, *, paid=False, victim=None, extra=False, 
 
 def _direction(ctx, rule, last, now, order):
     actor, engine = ctx.actor, ctx.engine
-    if not last or len(order) == 1 or last == now and now in rule["center"]:
-        options = [word for word in ("Rising", "Falling") if actor.turn_flags.get("once_per_round:" + word) != engine.state.round_number]
+    if not last or len(order) == 1 or last == now and (now in rule["center"] or doubled(actor, now)):
+        options = [word for word in ("Rising", "Falling") if _free(ctx, rule, word)]
         if len(options) > 1:
             return pick(engine, actor, "direction", ctx.action.display_name, options, subject=actor, optional=False,
                         prompt="Rise to step after the Move, or fall to protect someone first?")[0]
         return next(iter(options), None)
     if last != now:
         direction = "Rising" if order.index(last) < order.index(now) else "Falling"
-        if actor.turn_flags.get("once_per_round:" + direction) != engine.state.round_number:
+        if _free(ctx, rule, direction):
             return direction
+
+
+def _free(ctx, rule, direction):
+    """Once a round each. ``rise_again``: while the blood burns a second Rising, for this many Hit Points. ``falls_only_burning``: no Falling before that."""
+    actor, turn = ctx.actor, ctx.engine.state.round_number
+    fresh, blood = actor.turn_flags.get("once_per_round:" + direction) != turn, burning(ctx.engine, actor)
+    if direction == "Falling":
+        return fresh and (blood or not rule.get("falls_only_burning"))
+    return fresh or blood and actor.current_hp > rule.get("rise_again", actor.current_hp) and actor.turn_flags.get("once_per_round:Rising twice") != turn
 
 
 def begin(ctx, source):
@@ -327,9 +369,11 @@ def begin(ctx, source):
     flags, turn = actor.turn_flags, engine.state.round_number
     if flags.get(CREDIT) == source and ctx.action.costs:
         del flags[CREDIT]
-    if not ctx.typed.get("extra_use"):
-        flags["once_per_round:typed." + source] = turn
     rule = rules(engine, actor)
+    if not ctx.typed.get("extra_use"):
+        first = "once_per_round:first." + source
+        again = rule and doubled(actor, rule["moves"][source]) and flags.get(first) != turn
+        flags[first if again else "once_per_round:typed." + source] = turn
     if not rule:
         return
     order = rule["order"]
@@ -341,6 +385,10 @@ def begin(ctx, source):
         flags["next_forged_type"] = rule["forged_type"]
     flags["once_per_round:moved_since"] = actor.turns_started + (engine.state.current_actor_id != actor.entity_id)
     if direction:
+        if flags.get("once_per_round:" + direction) == turn:
+            from .gate2_engine import lose_hp
+            flags["once_per_round:Rising twice"] = turn
+            lose_hp(engine, actor, rule["rise_again"], ctx.source)
         flags["once_per_round:" + direction] = turn
     shield = rule.get("shield", 0) if last and last != now or now in rule["center"] else 0
     protect(ctx, rule, direction, shield)
@@ -355,7 +403,12 @@ def protect(ctx, rule, direction, shield):
     engine, actor = ctx.engine, ctx.actor
     sheltered = not burning(engine, actor)
     amount = shield = shield * sheltered
-    if direction == "Falling":
+    if direction == "Falling" and rule.get("protect_all"):  # every ally near instead of one creature, and what else it gives each
+        for friend in allies_in_order(engine, actor, rule["protect_ft"])[1:]:
+            engine._grant_temp_hp(friend, rule["protect"], ctx.source, actor.entity_id)
+            stand(ctx, friend)
+            run_effects(replace(ctx, actor=friend, target=friend, targets=[friend]), rule["protect_all"])
+    elif direction == "Falling":
         falling = rule["protect"]
         target = pick_creature(ctx, "protect", rule["protect_ft"], include_self=True, optional=False,
                                prompt=f"Falling: who gains {falling} temporary HP and can stand up?")
@@ -376,6 +429,8 @@ def protect(ctx, rule, direction, shield):
         run_effects(ctx, [effect])
     if direction and rule.get("on_direction"):
         run_effects(replace(ctx, target=actor, targets=[actor]), rule["on_direction"])
+    if direction == "Falling" and rule.get("on_falling"):
+        run_effects(replace(ctx, target=actor, targets=[actor]), rule["on_falling"])
 
 
 def stand(ctx, subject):

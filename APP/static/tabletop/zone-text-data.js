@@ -563,6 +563,9 @@ export const CONDITION_READINGS = {
   "starpath_step": [
     "Starpath Step (Bonus Action, 20 ft, +10 ft Aligned, 1 CP): Glide rapidly along starlight (no Opportunity Attacks, ignores Difficult Terrain, climbs 10 ft vertically)."
   ],
+  "state.astral_projection": [
+    "It can't attack."
+  ],
   "still_aim": [
     "Its Speed is 0."
   ],

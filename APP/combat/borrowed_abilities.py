@@ -4,7 +4,8 @@ its own set aside beforehand.
 ``take_ability`` (an effect): the technique being answered can be used once by whoever answered it, with the numbers of the
 ability that took it and at no further cost, while the row lasts. Not a Secret Inheritance, a Domain, a Reaction, or one that works with
 what only its owner has (``_OWNERS``). ``seen``: one the target used this fight; the target loses it for as long, and it is used as often
-as its cost is paid.
+as its cost is paid. ``from`` "all": every technique of the target, which keeps them, each at its cost and under its own conditions
+(``to`` "target": the target gets the user's instead); "concentration": the one it is concentrating on.
 
 ``imprint`` (a field of a record: the effects each use adds): when the fight starts the owner picks one finished talent it does
 not know, of an Aspect it knows, and may use it once.
@@ -104,6 +105,27 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
                 ctx.engine._spend_resource(ctx.actor, QI, cost, ctx.source)
                 return run_effects(ctx, [{**eff["record"], "condition_data": {**eff["record"]["condition_data"], "copied": packet.source_id}}])
         return run_effects(ctx, [eff["area" if typed.get("area") else "single"]])
+    if eff.get("from"):
+        taker, giver = (ctx.target, ctx.actor) if eff.get("to") == "target" else (ctx.actor, ctx.target)
+        wanted = [giver.concentration and giver.concentration.source_definition_id] if eff["from"] == "concentration" else giver.action_ids
+        keys = [key for one in wanted if (key := f"{PREFIX}{taker.entity_id}.{one}") in ctx.engine.action_catalog]
+        if keys:
+            run_effects(ctx, [{"type": "condition", "condition": "borrowed_ability", "applies_to": eff.get("to", "self"), "duration": eff["duration"], "condition_data": {
+                "label": f"The techniques of {giver.display_name}" if eff["from"] == "all" else f"{ctx.engine.action_catalog[wanted[0]].display_name}: you may use it",
+                "abilities": keys}}])
+        return
+    if eff.get("lost"):  # a technique somebody has just lost its Concentration on: for half its cost, in this pool, the user goes on with it at once
+        from .save_context import pick
+        from .typed_executor import CP_POOLS
+
+        key, engine = f"{PREFIX}{ctx.actor.entity_id}.{eff['lost']}", ctx.engine
+        if key in engine.action_catalog:
+            cost = (sum(amount for pool, amount in engine.action_catalog[eff["lost"]].costs if pool in CP_POOLS) + 1) // 2
+            if ctx.actor.resources[eff["pool"]] >= cost and pick(engine, ctx.actor, "go_on", eff["name"], ["go"], subject=ctx.target, preferred=["go"],
+                    labels={"go": f"Go on with {engine.action_catalog[eff['lost']].display_name} ({cost})"}):
+                engine._spend_resource(ctx.actor, eff["pool"], cost, ctx.source)
+                cast_technique(ctx, {"readied": key, "paid": True, "name": eff["name"]})
+        return
     if eff.get("seen"):
         from .action_availability import key_of, lock, used
 
@@ -141,6 +163,8 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
         if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(typed.get("effects"))):
             continue
         if row.get("resource_id") and not row.get("pay_now") and row["resource_id"] not in costs:
+            continue
+        if row.get("at_one") and (aim != "HOSTILE_ENTITY" or (typed.get("area") or {}).get("size_ft")):  # only what is aimed at one enemy
             continue
         if row.get("of"):  # these abilities, whatever they cost ("consumable": the items it carries)
             source = str(typed.get("source") or "")
@@ -201,6 +225,29 @@ def set_aside(ctx: Any, row: dict[str, Any], name: str) -> str | None:
     return action.source_definition_id
 
 
+def strongest(engine: Any, actor: Any, row: dict[str, Any], numbers: dict[str, int]) -> int:
+    """The average damage of the best technique of this row that the actor can pay for now, for the computer's judgement."""
+    from .factory_compiler import _expected_damage
+    from .typed_amounts import formula_value
+
+    most = {"max_cp": formula_value(row["max_cp"], numbers)[0]} if "max_cp" in row else {}
+    return max((_expected_damage(one.parameters["typed"]["effects"], one.parameters["typed"]["numbers"]) for one in techniques(engine, actor, {**row, **most})
+                if engine._can_pay(actor, one.costs, source_id=one.source_definition_id)), default=0)
+
+
+def hold_technique(ctx: Any, row: dict[str, Any]) -> None:
+    """The user pays for one of its techniques now (the filters of ``techniques``) and keeps it in this state of its own ("state": a whole row)
+    until ``cast_technique`` with ``held_in`` lets it go; the state's end loses it."""
+    from .typed_executor import active, run_effects
+
+    most = {"max_cp": ctx.formula(row["max_cp"])} if "max_cp" in row else {}
+    if key := set_aside(ctx, {**row, **most}, ctx.action.display_name):
+        run_effects(ctx, [row["state"]])
+        held = active(ctx.engine, ctx.actor, row["state"]["name"])
+        ctx.engine._update_condition_data(ctx.actor, held, {
+            **held.data, "technique": key, "label": f"{held.data['label']}: {ctx.engine.action_catalog[key].display_name}"}, ctx.source)
+
+
 def prepare(ctx: Any, row: dict[str, Any]) -> None:
     """``exchange`` ("$pick"): replace this preparation with a known technique of a different Aspect, at its usual cost."""
     from .d20_rewrite import pool_id
@@ -219,7 +266,7 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
         holder = owner
         choices = techniques(engine, owner, row)
         if row.get("pay_now"):
-            choices = [a for a in choices if engine._can_pay(owner, a.costs, source_id=a.source_definition_id)]
+            choices = [a for a in choices if engine._can_pay(owner, _paid_now(row, a), source_id=a.source_definition_id)]
         action = _pick(ctx, choices, row["name"] + (f" ({number + 1})" if number else ""),
                        automatic=not price)  # a computer keeps its CP for the fight
         if action is None:
@@ -244,12 +291,17 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
             holder = pick_creature(engine, ctx.intent, owner, free, checkpoint=f"prepared:{row['name']}:{number}", choice_id="choice:prepared_holder",
                                    prompt=f"{row['name']}: who carries it?", name=row["name"], feature_id=ctx.source, preferred=free[0])
         if row.get("pay_now"):
-            engine._spend_costs(owner, action.costs, action.source_definition_id)
+            engine._spend_costs(owner, _paid_now(row, action), action.source_definition_id)
         if price and not (row.get("pay_now") and pool in dict(action.costs)):
             engine._spend_resource(owner, pool, price, ctx.source)
         run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
             "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
                 "label": f"{row['name']}: {action.display_name}", "ability": action.source_definition_id if row.get("exchange") else _prepared(row, holder.entity_id, action)}}])
+
+
+def _paid_now(row: dict[str, Any], action: Any) -> tuple:
+    """What setting this technique aside costs ("pay_now"): its price, or half of it, rounded up."""
+    return tuple((pool, -(-amount // 2)) for pool, amount in action.costs) if row["pay_now"] == "half" else action.costs
 
 
 def ready_casts(ctx: Any, triggers: list) -> None:
@@ -393,6 +445,7 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
     ``from: "actor"`` starts it from the event actor while keeping the giver’s numbers.
     ``claimant`` names a mark this cast places for the protected creature to claim (spend_mark.heal_claimant).
+    ``held_in``: the technique this state of the user holds (hold_technique), already paid for.
     ``pass_on`` lets each recipient of a marked group benefit redirect its share to another member.
     ``waive_charges``: true pays everything but the first property's charges.
     ``pair``: two floating items ("area") offer a second property (grant "title", e.g. "Quick Use") from either origin."""
@@ -409,6 +462,12 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
         row = {**row, "readied": record.data["copied"], "origin": origin}
     if pool := row.get("readied_from"):
         row = {**row, "readied": ctx.typed["payment"][pool]}
+    if name := row.get("held_in"):
+        from .typed_executor import active
+        if (held := active(ctx.engine, ctx.actor, name)) is None:
+            return
+        ctx.engine._remove_condition_instance(ctx.actor, held.instance_id, ctx.source)
+        row = {**row, "readied": held.data["technique"], "paid": True}
     if row.get("at") == "here":  # place it exactly where this effect starts, even on empty ground
         action = _pick(ctx, techniques(ctx.engine, ctx.actor, row), row["name"])
         if action:
@@ -775,10 +834,19 @@ def install(engine: Any) -> None:
     from .factory_compiler import _every_row
 
     actions = list(engine.action_catalog.values())
-    takers = {action.owner_id: (action.parameters["typed"]["numbers"], bool(row.get("seen"))) for action in actions
-              for row in _every_row(((action.parameters or {}).get("typed") or {}).get("effects")) if row.get("type") == "take_ability" and not row.get("record")}
-    for owner, rows in getattr(engine, "typed_reaction_rows", {}).items():
-        takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability" and not e.get("record")})
+    takers: dict[str, tuple[Any, str]] = {}  # their numbers, and what the copies are called
+    by_owner = [(action.owner_id, (action.parameters or {}).get("typed") or {}) for action in actions]
+    reactions = getattr(engine, "typed_reaction_rows", {})
+    standing = getattr(engine, "typed_passive_rows", {})
+    for owner, row in [*by_owner, *((who, row) for rows in (reactions, standing) for who, own in rows.items() for row in own)]:
+        for take in _every_row(row.get("effects")):
+            if take.get("type") != "take_ability" or take.get("record"):
+                continue
+            takers[owner] = (row["numbers"], "stolen" if take.get("seen") else "borrowed" if take.get("from") else "")
+            if take.get("to") == "target":  # its friends use the owner's with their own numbers
+                friends = [one.entity_id for one in engine.state.actors.values() if one.team_id == engine.state.actors[owner].team_id and one.entity_id != owner]
+                takers.update({who: (typed["numbers"], "borrowed") for who, typed in by_owner if who in friends and typed.get("numbers")})
+    for owner, rows in reactions.items():
         for row in [*rows, *engine.typed_passive_rows.get(owner, ())]:
             for effect in _every_row(row.get("effects")):
                 if terms := (effect.get("rule") or {}).get("repay"):
@@ -793,7 +861,7 @@ def install(engine: Any) -> None:
                     _install_prepared(engine, engine.state.actors[owner], effect)
     for action in actions:
         for effect in (action.parameters.get("typed") or {}).get("effects", ()):
-            if effect.get("type") == "prepare_technique" and effect.get("stock"):
+            if effect.get("type") == "prepare_technique" and (effect.get("stock") or effect.get("pay_now")):
                 _install_prepared(engine, engine.state.actors[action.owner_id], effect)
     for owner, (numbers, keeps) in takers.items():
         for action in actions:
@@ -805,8 +873,8 @@ def install(engine: Any) -> None:
                 typed["effects"] = [{"type": "remove_condition", "applies_to": "self", "condition": "borrowed_ability"}, *typed["effects"]]
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "owner_id": owner, "costs": action.costs if keeps else (),
-                "display_name": f"{action.display_name} ({'stolen' if keeps else 'reproduced'})",
-                "parameters": {**{name: value for name, value in action.parameters.items() if name not in _OWN_LIMITS}, "typed": typed}})
+                "display_name": f"{action.display_name} ({keeps or 'reproduced'})",
+                "parameters": {**{name: value for name, value in action.parameters.items() if keeps == "borrowed" or name not in _OWN_LIMITS}, "typed": typed}})
 
 
 def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:

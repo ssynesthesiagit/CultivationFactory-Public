@@ -74,7 +74,7 @@ def _gather_sources() -> list[dict]:
                      "source": {"path": "authority/bible/" + section.rel_path, "line": section.line_start, "end_line": section.line_end,
                                 "file_sha256": section.file_sha256, "text_sha256": section.section_sha256}})
     treasures = json.loads((APP / "authority/Tianxia_Treasure_Catalog_Authority_R1.json").read_bytes())
-    for table, book, key in (("wondrous", "bible_treasures", "treasure_id"), ("consumables", "bible_consumables", "consumable_id")):
+    for table, book, key in (("wondrous", "bible_treasures", "treasure_id"), ("immortals", "bible_treasures", "treasure_id"), ("consumables", "bible_consumables", "consumable_id")):
         for row in treasures[table]:
             section = bible_section_at_line(treasures["sources"][book]["path"].removeprefix("authority/bible/"), row["source"]["line_start"])
             rows.append({"id": row[key], "name": row["name"], "kind": TREASURE_KIND, "text": section.text, "aspect_id": None, "bible": True,

@@ -2586,6 +2586,7 @@
       ],
       "attacks": []
     },
+    "the_sleeper": {"name": "The Sleeper", "ac": 10, "hp": 1, "speed": 0, "attacks": []},
     "echo_decoy": {
       "name": "Echo Decoy",
       "ac": 10,
@@ -6395,7 +6396,24 @@
         "prone",
         "restrained"
       ]
-    }
+    },
+    "finger_puppet": {"name": "Finger Puppet", "creature_type": "Construct", "size": "tiny", "ac": 15, "hp": "10*pb", "speed": 0, "saves_from_owner": true, "moves_only": true},
+    "understudy": {"name": "Understudy's Robe", "creature_type": "Construct", "size": "medium", "ac": "owner", "hp": 1, "speed": 0, "saves_from_owner": true, "moves_only": true},
+    "mended_doll": {"name": "Mended Doll", "creature_type": "Construct", "size": "small", "ac": "14+pb", "hp": "5*cl", "speed": 30, "saves_from_owner": true, "moves_only": true},
+    "glued_piece": {"name": "Glued Piece", "creature_type": "Construct", "ac": 15, "hp": "5*cl", "speed": 30, "attacks": [{"name": "Shards", "attack_bonus": "atk", "dice": "3d10", "bonus": 0, "damage_type": "BLUDGEONING", "reach_ft": 5}]},
+    "coat_stand": {"name": "The Coat Stand", "creature_type": "Construct", "ac": "owner", "hp": "5*cl", "speed": "owner", "attacks": [{"name": "Hooks", "attack_bonus": "atk", "dice": "1d10", "dice_by_cl": {"1": "1d10", "11": "2d10"}, "bonus": "key", "damage_type": "BLUDGEONING", "reach_ft": 5}]},
+    "chair": {"name": "One of You", "creature_type": "Construct", "ac": "owner", "hp": 1, "speed": "owner", "immune_damage": ["POISON", "PSYCHIC"]},
+    "hungry_demon": {"name": "The Other One", "creature_type": "Fiend", "ac": "owner", "hp": "10*cl", "speed": 30, "saves_from_owner": true, "attacks": [{"name": "Eat", "attack_bonus": "atk", "dice": "8d8", "bonus": 0, "damage_type": "NECROTIC", "reach_ft": 5}]},
+    "guest_duellist": {"name": "The Duellist", "creature_type": "Humanoid", "ac": "13+pb", "hp": "6+6*cl", "speed": 30, "saves_from_owner": true, "attacks": [{"name": "Sword", "attack_bonus": "atk", "dice": "1d10", "dice_by_cl": {"1": "1d10", "11": "2d10", "17": "3d10"}, "bonus": "key", "damage_type": "SLASHING", "count_by_cl": {"5": 2}, "reach_ft": 5}]},
+    "guest_archer": {"name": "The Archer", "creature_type": "Humanoid", "ac": "12+pb", "hp": "5+5*cl", "speed": 30, "saves_from_owner": true, "attacks": [{"name": "Bow", "attack_bonus": "atk", "dice": "1d8", "dice_by_cl": {"1": "1d8", "11": "2d8", "17": "3d8"}, "bonus": "key", "damage_type": "PIERCING", "count_by_cl": {"5": 2}, "range_ft": 120}]},
+    "guest_wrestler": {"name": "The Wrestler", "creature_type": "Humanoid", "ac": "12+pb", "hp": "10+9*cl", "speed": 30, "saves_from_owner": true, "attacks": [{"name": "Seize", "attack_bonus": "atk", "dice": "1d10", "dice_by_cl": {"1": "1d10", "5": "2d10", "11": "3d10", "17": "4d10"}, "bonus": "key", "damage_type": "BLUDGEONING", "reach_ft": 5, "on_hit_effects": [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true}]}]},
+    "guest_doctor": {"name": "The Doctor", "creature_type": "Humanoid", "ac": "12+pb", "hp": "5+5*cl", "speed": 30, "saves_from_owner": true, "attacks": [{"name": "Bone Saw", "attack_bonus": "atk", "dice": "1d6", "dice_by_cl": {"1": "1d6", "5": "2d6", "11": "3d6", "17": "4d6"}, "bonus": "key", "damage_type": "SLASHING", "reach_ft": 5}], "specials": [{"id": "mend", "name": "Mend", "range_ft": 30, "target_kind": "ALLY_OR_SELF", "effects": [{"type": "healing", "applies_to": "target", "dice": {"count": 1, "sides": 8}, "formula": "2*cl"}], "parameters": {"player_only": false}}]},
+    "field_file": {"name": "File of the Dead", "creature_type": "Undead", "footprint": "large", "size_category": "large", "ac": "12+pb", "hp": "10*cl", "speed": 30, "saves_from_owner": true, "immune_conditions": ["charmed", "frightened"], "attacks": [{"name": "Spears", "attack_bonus": "atk", "dice": "1d8", "bonus": "key", "damage_type": "PIERCING", "count_by_cl": {"1": 3}, "reach_ft": 10}]},
+    "unhatched_egg_1": {"name": "The Egg", "ac": "17", "hp": "40", "size": "tiny", "size_category": "tiny", "speed": 0, "immune_conditions": ["charmed", "frightened", "grappled", "paralyzed", "petrified", "poisoned", "prone", "restrained"], "saves_from_owner": true},
+    "unhatched_egg_2": {"name": "The Egg", "ac": "19", "hp": "75", "size": "tiny", "size_category": "tiny", "speed": 0, "immune_conditions": ["charmed", "frightened", "grappled", "paralyzed", "petrified", "poisoned", "prone", "restrained"], "saves_from_owner": true},
+    "unhatched_egg_3": {"name": "The Egg", "ac": "21", "hp": "150", "size": "tiny", "size_category": "tiny", "speed": 0, "immune_conditions": ["charmed", "frightened", "grappled", "paralyzed", "petrified", "poisoned", "prone", "restrained"], "saves_from_owner": true},
+    "hatched": {"name": "What Was in the Egg", "creature_type": "Beast", "ac": "13+pb", "hp": "12*cl", "speed": 40, "saves_from_owner": true, "immune_conditions": ["charmed", "frightened"], "attacks": [{"name": "Strike", "attack_bonus": "atk", "dice": "1d10", "dice_by_cl": {"1": "1d10", "5": "2d10", "11": "3d10", "17": "4d10"}, "bonus": "key", "damage_type": "BLUDGEONING", "count_by_cl": {"1": 2}, "reach_ft": 5}]},
+    "sent_rat": {"name": "One of the Rats", "creature_type": "Beast", "ac": "owner", "hp": "1", "size": "tiny", "size_category": "tiny", "speed": 30, "climb_speed_ft": 30, "swim_speed_ft": 30, "saves_from_owner": true}
   },
   "companion_dice_by_cl": {
     "1": "1d8",

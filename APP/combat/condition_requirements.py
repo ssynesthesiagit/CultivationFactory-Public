@@ -119,7 +119,8 @@ def _ranged(typed):
 def critical_condition(engine, attacker, target, spec, roll, intent):
     rules = condition_rules(target)
     distances = [rule.get('critical_hit_within_ft') for rule in rules]
-    return any(rule.get('laid_open') for rule in rules) or any(type(distance) is int and distance >= 0 and
+    return any(rule.get('laid_open') for rule in rules) or roll.mode == "DISADVANTAGE" and any(
+               rule.get('critical_with_disadvantage') for rule in condition_rules(attacker)) or any(type(distance) is int and distance >= 0 and
                engine._distance_actor_to_actor(attacker, target) <= distance for distance in distances)
 
 
@@ -217,8 +218,10 @@ def end_concentration_on_incapacitation(engine: Any, event_type: str, kwargs: di
         release_holds_on_incapacity(engine, actor, kwargs)
         # Ending the current copy resumes the newest held copy. Keep using the
         # engine path until that resume chain is exhausted.
-        while actor.concentration is not None:
+        while (newest := actor.concentration) is not None:
             engine._end_concentration(actor, "INCAPACITATED")
+            if actor.concentration is newest:  # nothing can break this one
+                break
         from . import concentration
 
         concentration.end_all_held(engine, actor, "INCAPACITATED")

@@ -51,7 +51,7 @@ def catalog() -> dict[str, Any]:
                    "enchantments": weapons["enchantments"]},
         "armour": {"chassis": armour["chassis"], "grades": _grades(armour_rules), "materials": armour["materials"],
                    "enhancements": armour["enhancements"]},
-        "wondrous": treasures["wondrous"] + treasures["arrays"],
+        "wondrous": treasures["wondrous"] + treasures["immortals"] + treasures["arrays"],
         "consumables": treasures["consumables"] + treasures["pills"],
     }
 
@@ -248,7 +248,7 @@ class CustomItemLibrary:
 
 def pick_listed(kind: str, name: str) -> dict[str, Any]:
     data = catalog_rules.authority()
-    rows = data["wondrous"] + data["arrays"] if kind == "wondrous" else data["consumables"] + data["pills"]
+    rows = data["wondrous"] + data["immortals"] + data["arrays"] if kind == "wondrous" else data["consumables"] + data["pills"]
     row = next((row for row in rows if row["name"] == name), None)
     if row is None:
         raise _invalid("That item is not in the treasure catalog.", kind=kind, name=name)

@@ -7,6 +7,7 @@ effective_size.cells all see the same actual size. No active growth is inert.
 """
 from functools import lru_cache
 from .footprints import ActorFootprintDefinition
+from .many_bodies import swarm_row
 from .mounts import outgrown
 from .source_compilation import size_steps
 
@@ -36,7 +37,7 @@ def current_category(engine, actor):
 
 def shape(original, category):
     width = WIDTHS[CATEGORIES.index(category)]
-    if width <= max(original.width_cells, original.height_cells):
+    if width == min(4, max(original.width_cells, original.height_cells)):
         return original
     return grown_footprint(width)
 
@@ -82,13 +83,13 @@ def _placement(engine, actor, category):
 
 
 def _fit(engine, actor, wanted):
-    floor = CATEGORIES.index(base_category(engine, actor))
+    floor = min(map(CATEGORIES.index, (base_category(engine, actor), current_category(engine, actor), wanted)))  # one made smaller stays so until it has room
     for rank in range(max(floor, CATEGORIES.index(wanted)), floor-1, -1):
         category = CATEGORIES[rank]
         place = _placement(engine, actor, category)
         if place is not None:
             return category, place
-    raise ValueError('No legal space can contain the creature at its normal size.')
+    return CATEGORIES[floor], actor.position  # a swarm that ends among others: creature_passage.emerge finds it a space
 
 
 def apply_growth(engine, actor, wanted, source, *, source_actor_id, expires_on, functional_steps=0):
@@ -130,16 +131,21 @@ def apply_growth(engine, actor, wanted, source, *, source_actor_id, expires_on, 
 def sync(engine, source):
     if getattr(engine, '_syncing_size', False):
         return
+    from .typed_executor import condition_rules
+
     engine._syncing_size = True
     try:
         for actor in sorted(engine.state.actors.values(), key=lambda a:a.entity_id):
             growth = [c.data['growth_category'] for c in actor.conditions.values() if c.condition_id == CONDITION and 'growth_category' in c.data]
-            if not growth and actor.transformed_size_category is None:
+            if row := swarm_row(actor):
+                growth.append(row['size'])
+            smaller = max((rule.get('sizes_smaller', 0) for rule in condition_rules(actor)), default=0)  # a rule word: this many sizes off, Tiny at least
+            if not growth and not smaller and actor.transformed_size_category is None:
                 continue
             if any(value not in CATEGORIES for value in growth):
                 raise ValueError('A growth condition names an unknown size.')
             base = base_category(engine, actor)
-            desired = max([base, *growth], key=CATEGORIES.index)
+            desired = CATEGORIES[max(0, max(map(CATEGORIES.index, [base, *growth])) - smaller)]
             if current_category(engine, actor) == desired:
                 continue
             selected, at = _fit(engine, actor, desired)
@@ -152,7 +158,7 @@ def sync(engine, source):
             actor.transformed_size_category, actor.position = override, at
             active = [c.data.get('label', c.data['growth_category']) for c in actor.conditions.values()
                       if c.condition_id == CONDITION and 'growth_category' in c.data]
-            details = ' Active growth: ' + '; '.join(active) + '.' if active else ' Temporary growth has ended.'
+            details = ' Active growth: ' + '; '.join(active) + '.' if active else ' Temporary growth has ended.' if not smaller else ''
             functional = max((int(c.data.get('functional_size_steps', 0)) for c in actor.conditions.values()
                               if c.condition_id == CONDITION), default=0)
             if functional:

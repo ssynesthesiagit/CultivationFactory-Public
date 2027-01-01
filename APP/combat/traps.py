@@ -4,7 +4,7 @@
   stays     it stays armed once it has gone off (a tripwire); any other trap is spent
   wary      a creature that knows of it saves with Advantage (a tripwire)
   kind      another thing that lies in wait and goes off, with a count of its own: a "sigil". Enemies see it. ``beyond_limit``
-            keeps one out of the count; ``most``: no more of this very name
+            keeps one out of the count; ``most``: no more of this very name; ``most_a_round``: so many of the kind strike one creature in a round
   set_off_by  its maker chooses what sets it off as it is laid down: [[text, who, moment], ...] for every trigger that names no
             moment of its own. Moments: "enter", "struck" (what it is on takes damage), "word" (``spring_trap`` with "moment")
   holds     it holds a technique of its maker (combat/borrowed_abilities.py), which its trigger lets go ("release_technique")
@@ -87,6 +87,15 @@ def make_room(engine: Any, owner: Any, pb: int, trap: dict[str, Any] | None = No
     alike = [zone for zone in mine if zone.trigger_profile["name"] == name] if trap.get("most") else []
     for old in {zone.zone_id: zone for zone in (*mine[:max(0, len(mine) + 1 - limit)], *alike[:max(0, len(alike) + 1 - trap.get("most", 0))])}.values():
         remove(engine, old, "REPLACED")
+
+
+def _struck(engine: Any, zone: Any) -> str:
+    return f"struck_round_{engine.state.round_number}:{zone.trigger_profile['trap'].get('kind')}"
+
+
+def had_enough(engine: Any, zone: Any, creature: Any) -> bool:
+    most = (zone.trigger_profile.get("trap") or {}).get("most_a_round")
+    return bool(most and creature.turn_flags.get(_struck(engine, zone), 0) >= most)
 
 
 def set_down(engine: Any, owner: Any, zone: Any) -> None:
@@ -187,6 +196,8 @@ def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, 
     harmed = any(event.event_type == "DAMAGE_COMMITTED" and creature.entity_id in event.target_ids
                  or event.event_type == "SAVE_ROLLED" and event.actor_id == creature.entity_id and not event.payload.get("success")
                  for event in engine.events[before:])
+    if zone.trigger_profile["trap"].get("most_a_round"):
+        creature.turn_flags[_struck(engine, zone)] = creature.turn_flags.get(_struck(engine, zone), 0) + 1
     if not rearmed and not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains"):
         remove(engine, zone, "SPRUNG")
     on_creature_event(engine, creature, f"{zone.trigger_profile['trap'].get('kind') or 'trap'}_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
@@ -194,13 +205,13 @@ def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, 
 
 
 def reaching(engine: Any, actor: Any, target: Any, row: dict[str, Any]) -> dict[str, Any]:
-    """The user's armed traps (of this ``kind``) that this row can make go off at the target now."""
+    """The user's armed traps (of this ``kind``) that this row can make go off at the target now; ``anywhere``: however far off they were set."""
     from .zones import _applies, _turn_key
 
     within, moment, near = int(row.get("within_ft") or 10_000), row.get("moment") or "enter", {}
     for zone in owned(engine, actor, row.get("kind")):
         feet = min(engine.grid.distance_ft(cell, target.position) for cell in zone.affected_cells)
-        if feet <= min(within, int(zone.trigger_profile["trap"].get("reach_ft", 5))) and not any(
+        if (row.get("anywhere") or feet <= min(within, int(zone.trigger_profile["trap"].get("reach_ft", 5)))) and not any(
                 key.endswith(f":{target.entity_id}") and when == _turn_key(engine) for key, when in zone.per_turn_triggered.items()) and any(
                 moment in trigger["on"] and _applies(engine, zone, target, trigger) for trigger in zone.trigger_profile["triggers"]):
             near[zone.zone_id] = zone
@@ -208,8 +219,10 @@ def reaching(engine: Any, actor: Any, target: Any, row: dict[str, Any]) -> dict[
 
 
 def spring(ctx: Any, row: dict[str, Any]) -> None:
-    """One of the user's armed traps goes off at the target: any that reaches it (and lies ``within_ft`` of it). The user picks."""
+    """One of the user's armed traps goes off at the target: any that reaches it (and lies ``within_ft`` of it). The user picks.
+    ``otherwise``: what happens when none does."""
     from .needle import ask, checkpoint_id
+    from .typed_executor import run_effects
     from .zones import fire_trigger
 
     engine, target = ctx.engine, ctx.target
@@ -219,6 +232,8 @@ def spring(ctx: Any, row: dict[str, Any]) -> None:
                      labels={key: zone.trigger_profile.get("name") or "Trap" for key, zone in near.items()},
                      name=ctx.action.display_name, prompt="Which trap goes off?", target_id=target.entity_id, required=True)
         fire_trigger(engine, near[chosen[0]], target, row.get("moment") or "enter")
+    else:
+        run_effects(ctx, row.get("otherwise") or [])
 
 
 def _kinds(ctx: Any) -> dict[str, Any]:

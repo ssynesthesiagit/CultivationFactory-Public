@@ -697,7 +697,7 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
             zones.remove(engine, zone, "DESTROYED")
     else:
         open_panel(engine, zone, squares)
-    _tell(engine, zone, section, "structure_destroyed", source)
+    _tell(engine, zone, section, "structure_destroyed", source, amount=row["hp"])  # all the Hit Points it had when it was new
 
 
 def open_panel(engine, zone, squares):
@@ -711,14 +711,14 @@ def open_panel(engine, zone, squares):
     zones.sync_walls(engine)
 
 
-def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = None, damage_type: str | None = None) -> None:
+def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = None, damage_type: str | None = None, **more: Any) -> None:
     """The answers to this wall being struck, about to break, or broken (at ``section``); ``blow`` is the action that struck it."""
     from .typed_reactions import dispatch_creature_reactions, on_event
 
     owner, breaker = engine.state.actors.get(zone.owner_id), engine.state.actors.get(engine.state.current_actor_id)
     if owner is None or breaker is None:
         return
-    told = {"actor": breaker, "subject": owner, "source_id": zone.source_definition_id, "struck_with": blow, "damage_type": damage_type}
+    told = {"actor": breaker, "subject": owner, "source_id": zone.source_definition_id, "struck_with": blow, "damage_type": damage_type, **more}
     engine._broken_at = section
     on_event(engine, {"kind": kind, **told})
     dispatch_creature_reactions(engine, breaker, kind, source_id=zone.source_definition_id, event=told)

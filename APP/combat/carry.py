@@ -907,6 +907,8 @@ def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None
     from .item_charges import retire
     retire(engine, object_id(actor.entity_id, key), source, shared_only=True)
     engine._apply_condition(actor, DROPPED, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
+    from .zones import sync_inside
+    sync_inside(engine, source)  # what lasts only while it is borne is over
 
 
 

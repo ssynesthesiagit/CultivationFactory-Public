@@ -9,7 +9,7 @@ FEATURE = PATH + ".feature."
 CP = "resource:core.chakra"
 
 
-def fight(*ids, method=None, cl=10, moves=(), center=(), **kw):
+def fight(*ids, method=None, cl=10, moves=(), center=(), also=(), **kw):
     original = h.sheet
 
     def sheet(mids, **opts):
@@ -20,7 +20,7 @@ def fight(*ids, method=None, cl=10, moves=(), center=(), **kw):
         if method:
             sheet["identity"]["primary_method_id"] = f"METHOD-{method}"
         sheet["ability_scores_and_statistics"]["primary_resource"] = {"name": "Chakra Points", "maximum": 30}
-        sheet["path_and_subpath"] = {"path_record_ids": [PATH], "path_feature_record_ids": [FEATURE + n for n in moves],
+        sheet["path_and_subpath"] = {"path_record_ids": [PATH], "path_feature_record_ids": [FEATURE + n for n in (*moves, *also)],
                                     "wheels": {"open": [h.mechanics()[FEATURE + n]["move"] for n in moves], "primary": [], "foundation": [], "center": list(center)}}
         return sheet
 

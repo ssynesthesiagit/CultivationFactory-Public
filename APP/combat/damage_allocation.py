@@ -49,3 +49,51 @@ def maximum_packet_before_hp_floor(engine, target, amount, floor, source_actor_i
     temporary = available_temporary_hp(engine, target, amount,
                                        source_actor_id)
     return min(max(0, amount), temporary) + max(0, target.current_hp - floor)
+
+
+def _stands_with(engine, held):
+    """Everybody who bears the same ``falls_last`` state and stands within its feet of whoever gave it, that one too or nobody."""
+    feet = held.data["rule"]["falls_last"]
+    giver = engine.state.actors[held.source_actor_id]
+    row = [who for who in engine.state.actors.values() if who.active and who.current_hp > 0 and engine._distance_actor_to_actor(giver, who) <= feet
+           and any(c.condition_id == held.condition_id and c.source_actor_id == held.source_actor_id for c in who.conditions.values())]
+    return row if giver in row else []
+
+
+def falls_last(target):
+    return next((c for c in target.conditions.values() if (c.data.get("rule") or {}).get("falls_last")), None)
+
+
+def stood_by(engine, who):
+    """The HP that must go before this creature falls: its own, or those of everybody who stands for it."""
+    held = falls_last(who)
+    row = _stands_with(engine, held) if held else []
+    return sum(one.current_hp for one in row) if who in row else who.current_hp
+
+
+def nobody_falls(engine, target, loss, kind, dealer, depth):
+    """Rule word ``falls_last`` (feet): nobody of those who bear the state falls while one has more than 1 HP. Whoever would
+    drop keeps 1, and the rest goes to the one with the most HP, and on from there. Once all are at 1, the next blow fells all.
+    What ``target`` itself loses comes back."""
+    held = falls_last(target)
+    row = _stands_with(engine, held) if held else []
+    if target not in row:
+        return loss
+    left = {who.entity_id: who.current_hp for who in row}
+    share = dict.fromkeys(left, 0)
+    share[target.entity_id], rest = target.current_hp - 1, loss - target.current_hp + 1
+    left[target.entity_id] = 1
+    if target.current_hp == 1 and max(left.values()) == 1:
+        for who in row:
+            engine._remove_condition_instance(who, next(c.instance_id for c in who.conditions.values() if c.condition_id == held.condition_id), held.source_definition_id)
+        share, left = dict.fromkeys(left, 1), {}
+        share[target.entity_id] = loss
+    while rest > 0 and left and max(left.values()) > 1:
+        fullest = max(left, key=left.get)
+        taken = min(rest, left[fullest] - 1)
+        share[fullest], left[fullest], rest = share[fullest] + taken, left[fullest] - taken, rest - taken
+    for who in row:
+        if who is not target and share[who.entity_id]:
+            engine._commit_damage(who, share[who.entity_id], kind, held.source_definition_id, dealer, None,
+                                  reaction_depth=depth + 1, source_flags=("unreducible", "transferred"))
+    return share[target.entity_id]

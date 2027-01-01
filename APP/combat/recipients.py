@@ -30,6 +30,15 @@ def _bears(engine, actor, target, wanted):
     return engine._has_condition(target, wanted)
 
 
+def passed_over(engine, actor, target):
+    """Rule ``passed_over``: nothing hostile can be aimed at it; "friends": only while the other side sees a friend of it; "afar": from more than 10 feet away."""
+    from .condition_requirements import condition_rules
+    from .senses import perceives
+    how = {rule.get('passed_over') for rule in condition_rules(target)}
+    return True in how or 'afar' in how and engine._distance_actor_to_actor(actor, target) > 10 or 'friends' in how and any(
+        one.active and one is not target and one.team_id == target.team_id and perceives(engine, actor, one) for one in engine.state.actors.values())
+
+
 @pure
 def allowed(engine, actor, target, action, *, allow_remembered=False):
     """Creature eligibility; candidate builders may explicitly bind a remembered aim.
@@ -78,6 +87,12 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     from .condition_requirements import condition_rules
     if harmful and any((safe := rule.get('no_harm_to', ())) == 'all' or target.entity_id in safe for rule in condition_rules(actor)):
         return reject('NO_HARM', 'You cannot aim a hostile action at this creature for now.')
+    if harmful:
+        from .living_sources import sole_foe
+        if sole_foe(engine, actor) not in (None, target):
+            return reject('NO_HARM', f'You can harm nobody but {sole_foe(engine, actor).display_name} for now.')
+    if harmful and passed_over(engine, actor, target):
+        return reject('PASSED_OVER', 'Nobody takes any notice of this creature for now: aim at somebody else.')
     reach = None
     for rule in condition_rules(actor):
         if 'target_within_ft' in rule:

@@ -139,14 +139,19 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Bite": [
     {
-      "source": "tianxia.talent.peg_cricket.bite_the_stick",
-      "name": "Bite the Stick",
-      "text": "Bite the Stick\nAction\nRange: 5 ft\nCost: 5 Nectar\nChoose yourself or one ally. It regains 4d8 Hit Points. End Frightened on it."
+      "source": "tianxia.treasure.immortal.006.a_coat_with_twenty_rats_in_it_immortal#bite",
+      "name": "Bite",
+      "text": "Bite. As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d8 Piercing damage for each rat that bit it, or half on a success."
     },
     {
-      "source": "tianxia.subpath.gu.host.feature.they_bite_back",
-      "name": "They Bite Back",
-      "text": "CL 23 — They Bite Back\nOnce per round when a creature hits you with a melee attack, make one unarmed strike against it for no action."
+      "source": "tianxia.treasure.wondrous.493.a_coat_with_twenty_rats_in_it#bite",
+      "name": "Bite",
+      "text": "Bite. As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d4 Piercing damage for each rat that bit it, or half on a success."
+    },
+    {
+      "source": "tianxia.treasure.wondrous.494.a_coat_with_twenty_rats_in_it_imperial#bite",
+      "name": "Bite",
+      "text": "Bite. As an Action you divide your rats evenly among any enemies in your square. Each makes a Dexterity saving throw against your Technique save DC and takes 1d6 Piercing damage for each rat that bit it, or half on a success."
     }
   ],
   "Bitter Dreg": [],
@@ -178,9 +183,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Last Inch Control (Black Vein, 1/turn): Con save vs your own Save DC when gaining Black Vein Strain—on success, take PB Ruin self-damage instead of gaining Strain."
     },
     {
-      "source": "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory",
-      "name": "Sever the Mountain's Memory",
-      "text": "Sovereign Ruin Arts\nRequires: CL 15+\n- Sever the Mountain's Memory (Action Touch, 4 CP): Strike a gate, wall section, fortress barrier, bridge support or mountain seal for 24d10 Ruin. Gain 2 Black Vein Strain."
+      "source": "tianxia.treasure.wondrous.691.pot_of_gold_lacquer#mend",
+      "name": "Better Where It Broke",
+      "text": "Better Where It Broke. When your weapon takes its third Crack, or your hand its third Black Vein Strain, you paint the seam, without an action: all the Crack or Strain is gone."
     }
   ],
   "Black-Wax Seal": [
@@ -2624,14 +2629,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Wax Seal": [
     {
+      "source": "tianxia.treasure.wondrous.685.hat_of_the_beekeeper_who_said_sorry#sting",
+      "name": "The Nearest",
+      "text": "The Nearest. At the end of each of your turns every swarm flies to the nearest creature within 30 feet that isn't wearing your Wax Seal, friend or enemy, you too, and stings it for 2d6 Poison damage. Your friends will do well to accept a seal."
+    },
+    {
       "source": "tianxia.tradition.spirit.candlemaker.feature.feed_the_wick",
       "name": "Feed the Wick",
       "text": "CL23 — Feed the Wick\nAfter Candle Against the Dark resolves, you may consume one Soul-Wick Mark on the hostile source in place of choosing Burn Bright or Take the Soot. Restore half the Soul Candle’s maximum Hit Points and give the protected creature a Black-Wax Seal even if its reroll failed."
-    },
-    {
-      "source": "TAL_WAX_CLINGING_SEAL",
-      "name": "Clinging Seal",
-      "text": "Press Seal\nAction\nRange: 30 ft\nDuration: 1 minute\nCost: 1 CP\nPlace or throw a Wax Seal onto a creature, object, door, or space (Dex save for unwilling targets). Choose one base seal:\n- Clinging Seal: Target's Speed drops by 15 feet (or glues an object fast, Action + Strength check vs DC to pry loose)."
     }
   ],
   "Witness Note": [

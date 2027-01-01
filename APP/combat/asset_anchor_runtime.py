@@ -86,16 +86,16 @@ def one_area_hit_per_pool(engine, actor, obj, packets, source, *, area_scope_res
     action = engine.action_catalog.get(getattr(engine, '_active_action_source_id', ''))
     if record and intent and action and (area := (action.parameters.get('typed') or {}).get('area')):
         owner = engine.state.actors.get(obj.owner_id)
-        if owner is None or (not area_scope_resolved and not area_recipient(actor, owner, area)):
+        if owner is None or (not area_scope_resolved and not area_recipient(engine, actor, owner, area)):
             return False
         return record.get('last_area_intent') != intent.intent_id
     return None
 
 
-def area_recipient(actor, owner, area):
+def area_recipient(engine, actor, owner, area):
     """Use the shared harmful-area policy for a damageable asset owner."""
     from .area_recipients import harmful_area_subject_allowed
-    return harmful_area_subject_allowed(actor, owner, area, {'type': 'damage'},
+    return harmful_area_subject_allowed(engine, actor, owner, area, {'type': 'damage'},
                                         recipient_is_creature=False)
 
 

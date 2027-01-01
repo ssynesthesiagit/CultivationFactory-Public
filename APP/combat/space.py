@@ -98,6 +98,14 @@ def room(grid, footprint, occupied, top):
     return lambda cell: not touches(cell) and not (roofs and any(cell[2] * 5 < at < (cell[2] + tall) * 5 for at in slabs(*cell[:2])))
 
 
+def measured_apart(actor, target):
+    """The feet between two creatures that somebody has measured as a pair (rule "feet_apart" on both, by the same hand),
+    wherever they stand; else None."""
+    hands = [c.source_actor_id for c in actor.conditions.values() if "feet_apart" in (c.data.get("rule") or ())]
+    return next((c.data["rule"]["feet_apart"] for c in target.conditions.values()
+                 if c.source_actor_id in hands and "feet_apart" in (c.data.get("rule") or ())), None) if hands else None
+
+
 def gap(anchor, footprint, other, other_footprint=None):
     """Squares from one body to another, counted along the axis on which they are farthest apart. Every body the game makes
     fills the box around it; a footprint with a hole in it has to be measured cell by cell (None)."""

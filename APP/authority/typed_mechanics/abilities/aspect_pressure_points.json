@@ -2836,7 +2836,7 @@
       "name": "Meridian Stillness Field",
       "rule": {
        "no_reactions": true,
-       "healing_to_half": true,
+       "healing_to": "half",
        "save_against": {
         "mode": "DISADVANTAGE",
         "against": [

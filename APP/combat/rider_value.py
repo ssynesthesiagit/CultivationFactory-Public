@@ -65,10 +65,12 @@ ACTION_PREPARATION = Fraction(1, 2)
 # a little for having it up and more for each point spent, half as much where the Action goes to it instead of an attack.
 LASTING_WORTH = 2
 LASTING_WORTH_PER_POINT = 4
+AREA_PRICE = 4  # what the compiler adds to the damage of an area for lying there
 LASTING_KINDS = frozenset({
     "ac_becomes", "ac_bonus", "armor_ac_lost", "advantage", "choose_effects", "condition", "disadvantage", "extra_targets", "general_flight",
     "healing_reduction", "immunity", "mark", "on_event", "ongoing", "path_passive", "reaction_denied", "resistance",
     "rider_damage_state", "roll_modifier", "singleton_benefit", "speed", "stance", "state", "summon", "temp_hp", "zone"})
+FREE_GIFTS = frozenset({"extra_targets", "general_flight", "zone"})  # the free buttons worth pressing for themselves; the others switch something over
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")
 _NO_STOP: frozenset[str] = frozenset()
 _FRIENDLY_TARGETS = {"SELF", "ALLY_OR_SELF"}
@@ -151,6 +153,7 @@ def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, A
     harm = max((points for key, points in (("no_actions", 8), ("speed_zero", 4), ("no_reactions", 3),
                 ("no_dash", 1), ("no_teleport", 1), ("cant_hear", 1), ("no_cp_regain", 2), ("no_cp_spend", 4),
                 ("healing_halved", 2)) if rule.get(key) is True), default=0)
+    harm = max(harm, 4 if rule.get("items_suppressed") else 0)
     benefit = 1 if rule.get("ignore_difficult") is True else 0
     # attacks_others_have is read from the base table only; arbitrary condition
     # data does not implement it. Leave that narrower rule unvalued here.
@@ -256,10 +259,10 @@ def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy
     """What an ability that leaves something behind is worth at least, less the damage it is already credited with.
     What a creature must be willing to take is no use on an enemy."""
     rows = [row for row in typed.get("effects") or () if not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
-    if not typed.get("zone_spec") and not effect_kinds(rows) & LASTING_KINDS:
+    if not typed.get("zone_spec") and not effect_kinds(rows) & (FREE_GIFTS if economy == "none" else LASTING_KINDS):
         return 0
     paid = LASTING_WORTH_PER_POINT * sum(int(cost) for _pool, cost in costs)
-    return max(0, LASTING_WORTH + int(paid * (ACTION_PREPARATION if economy == "action" else 1)) - int(damage or 0))
+    return max(0, LASTING_WORTH + int(paid * (ACTION_PREPARATION if economy == "action" else 1)) - int(damage or 0) + (AREA_PRICE if typed.get("zone_spec") else 0))
 
 
 def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "action",
@@ -538,6 +541,8 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                 family, value, opportunity = "condition_or_mode", _mode_value(effect, aimed, source_id), True
             elif kind == "bound_object" and effect.get("blocks") and effect.get("applies_to") == "self":
                 family, value = "condition_or_mode", 3
+            elif kind == "tie" and effect.get("goes_along") and aimed == "HOSTILE_ENTITY":
+                family, value = "condition_or_mode", 2  # it stays with us, at double the price of its own steps
             elif kind == "reaction_denied":
                 # The executor's text qualifier can narrow this to opportunity
                 # attacks only, so score only that conservative floor.
@@ -574,6 +579,8 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                     continue
                 who = _recipient(effect, aimed, defaults_to_target=harmful)
                 value = amount if _useful(effect, aimed, harmful=harmful) else 0
+            elif kind in ("lift_ground", "set_ground"):  # the ground's own harm, known only once it is on the shovel
+                family, value = "condition_or_mode", 6 if effect.get("applies_to") != "self" else 0
             elif kind == "prepare_attack":
                 family, value, opportunity = "reaction_setup", 4, True
             if family and value > 0:
