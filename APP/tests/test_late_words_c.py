@@ -162,6 +162,19 @@ def test_arrival_grants_an_attack_only_beside_the_first_target():
     assert roll.actor_id == f.ally.entity_id and f.foe.entity_id in roll.target_ids and roll.payload["mode"] == "ADVANTAGE"
 
 
+def test_a_walk_by_itself_is_offered_no_farther_than_rough_ground_lets_it_go():
+    from unittest.mock import patch
+    from combat.typed_executor import Context, run_effects
+    from tests.foundation_fight import Fight
+
+    f = Fight(["TAL_AXES_HEWING_STRIKE"])
+    start, rough = f.ally.position, {(x, y) for x in range(f.e.grid.width) for y in range(f.e.grid.height)}
+    ctx = Context(f.e, f.me, f.e.action_catalog[f.me.action_ids[0]], f._intent(f.me.entity_id, f.ally.entity_id), {"numbers": {}}, [f.ally], f.ally)
+    with patch.object(f.e, "_hostile_difficult_cells", return_value=rough):
+        run_effects(ctx, [{"type": "movement", "applies_to": "target", "distance_ft": 10, "chooser": "target", "no_opportunity_attacks": True}])
+    assert f.e.grid.distance_ft(start, f.ally.position) == 5
+
+
 def test_reduction_counts_only_completed_arrivals_before_the_hit():
     from combat.typed_reactions import _arrival_reduction
     from tests.foundation_fight import Fight
