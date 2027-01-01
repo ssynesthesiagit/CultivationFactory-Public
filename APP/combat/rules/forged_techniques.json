@@ -21,6 +21,8 @@
   "answer": {"name": "Answering", "aim": "to make every attack on you cost something"}
  },
  "triggers": {
+  "A foe within 30 feet targets you with an attack or a technique": [{"kind": "attacked", "range_ft": 30}, {"kind": "technique_targets", "range_ft": 30, "where": {"by": "enemy"}}],
+  "A foe within 30 feet targets you or an ally with an attack": [{"kind": "ally_attacked", "range_ft": 30, "includes_self": true}],
   "A foe within 30 feet hits you with an attack": [{"kind": "hit", "range_ft": 30}],
   "A foe within your reach misses you with an attack": [{"kind": "missed", "melee_reach": true}],
   "A foe within 30 feet hits you or an ally with an attack": [{"kind": "ally_hit", "range_ft": 30, "includes_self": true}],

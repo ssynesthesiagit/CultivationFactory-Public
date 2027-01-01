@@ -490,7 +490,7 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
             from character_creation.constructed_arts.forge_design import restructure
             out = restructure(out)
     if mechanic.get("base_form") == "ward":  # it covers whoever was struck, not the one who struck
-        struck = "ally" if any(row["kind"] == "ally_hit" for row in reading or ()) else "self"
+        struck = "ally" if any(row["kind"] in ("ally_hit", "ally_attacked") for row in reading or ()) else "self"
         for row in out["effects"]:
             row["applies_to"] = struck if row.get("applies_to") == "target" else row.get("applies_to")
     return out
