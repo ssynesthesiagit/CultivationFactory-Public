@@ -68,7 +68,8 @@ def return_stolen(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
-    """One wound or harmful condition leaves another creature the user picks and lands on the subject."""
+    """One wound or harmful condition leaves another creature the user picks and lands on the subject.
+    ``from: "user"``: one harmful condition leaves the user itself; ``drop``: it lands on nobody."""
     from .effect_endings import found, may_change
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import run_effects
@@ -76,14 +77,15 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
     engine, subject = ctx.engine, ctx.target
     burdens: dict[str, tuple[Any, Any]] = {}
     labels = {}
-    for bearer in engine.state.actors.values():
+    own = row.get("from") == "user"
+    for bearer in [ctx.actor] if own else engine.state.actors.values():
         if not bearer.active or bearer is subject:
             continue
         for kind, key, held in found(engine, bearer, {"select": "hostile"}):
             if kind != "condition" or ".mark." in held.condition_id:
                 continue
             burdens[key], labels[key] = (bearer, held), f"{bearer.display_name}: {(held.data or {}).get('label') or held.condition_id.split('.')[-1].replace('_', ' ').title()}"
-        wounds = [event for event in engine.events if event.event_type == "DAMAGE_COMMITTED" and bearer.entity_id in event.target_ids]
+        wounds = not own and [event for event in engine.events if event.event_type == "DAMAGE_COMMITTED" and bearer.entity_id in event.target_ids]
         if wounds and bearer.current_hp < bearer.maximum_hp:
             worst = max(wounds, key=lambda event: event.payload["hp_damage"])
             burdens[f"wound:{bearer.entity_id}"], labels[f"wound:{bearer.entity_id}"] = (bearer, worst), f"{bearer.display_name}: its worst wound ({worst.payload['hp_damage']} {str(worst.payload['damage_type']).title()})"
@@ -97,7 +99,42 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
         run_effects(ctx, [{"type": "damage", "applies_to": "target", "flat": burden.payload["hp_damage"], "damage_types": [burden.payload["damage_type"]]}])
     elif may_change(ctx, bearer, burden):
         engine._remove_condition_instance(bearer, picked, ctx.source, expected=burden, actor_id=ctx.actor.entity_id)
-        engine._apply_condition(subject, burden.condition_id, ctx.source, ctx.actor.entity_id, expires_on=burden.expires_on, data=burden.data)
+        if not row.get("drop"):
+            engine._apply_condition(subject, burden.condition_id, ctx.source, ctx.actor.entity_id, expires_on=burden.expires_on, data=burden.data)
+
+
+def catch(ctx: Any, row: dict[str, Any]) -> None:
+    """What foes put on a creature within ``within_ft`` of the target is on the target too, for as long as that creature has it; each thing
+    once a fight. Only creatures within ``of_user_ft`` of the user pass it on, or (``of``) only those in this state. What Stuns or Paralyzes allows a Constitution save."""
+    from .effect_endings import found
+    from .reaction_triggers import rules
+    from .event_filters import _in_state
+    from .typed_executor import run_effects
+
+    engine, subject = ctx.engine, ctx.actor if row["applies_to"] == "self" else ctx.target
+    names = set(rules()["limits"]["conditions"]) - {"grappled"}
+    had = subject.turn_flags.setdefault("_round_caught", [])
+    for bearer in list(engine.state.actors.values()):
+        if not bearer.active or bearer is subject or engine._distance_actor_to_actor(bearer, subject) > row["within_ft"] \
+                or engine._distance_actor_to_actor(bearer, ctx.actor) > row["of_user_ft"] \
+                or row.get("of") and not _in_state(engine, ctx.actor, bearer, row["of"]):
+            continue
+        for kind, _key, held in list(found(engine, bearer, {"select": "hostile"})):
+            what, data = held.condition_id, getattr(held, "data", None) or {}
+            if kind != "condition" or what.rpartition(".")[2] not in names and not {"rows", "ongoing_effects", "rule", "speed_delta"} & set(data) \
+                    or what in had or any(c.condition_id == what for c in subject.conditions.values()):
+                continue
+            had.append(what)
+            row_of = [{"type": "caught", "held": held}]
+            if what.rpartition(".")[2] in ("stunned", "paralyzed"):
+                row_of = [{"type": "save", "ability": "con", "applies_to": "target", "on_fail": row_of, "on_success": []}]
+            run_effects(ctx.on_hit_context(subject), row_of)
+
+
+def caught(ctx: Any, row: dict[str, Any]) -> None:
+    held = row["held"]
+    ctx.engine._apply_condition(ctx.target, held.condition_id, ctx.source, held.source_actor_id, expires_on=None,
+                                data={**(held.data or {}), "ends_with_instance": held.instance_id})
 
 
 def move_condition(ctx: Any, row: dict[str, Any]) -> None:

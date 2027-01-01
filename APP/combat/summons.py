@@ -272,6 +272,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    # 'lifetime'; read by combat/gate2_engine.py). A string, so it travels with ActorState.summon
                    # through commit/reload. Absent = the creature keeps the lifetime its own printed text already gives.
                    **({"lifetime": str(source["lifetime"])} if source.get("lifetime") else {}),
+                   **({"own_will": True} if source.get("own_will") else {}),  # takes no orders: the computer plays it, whoever plays its owner
                    **({"one_hp_pool": True} if source.get("one_hp_pool") else {}),  # several bodies, one pool of Hit Points
                    **({"kin": source["kin"]} if source.get("kin") else {}),  # what other abilities call it: "beast_ally", "spirit"
                    **({"counts_as": source["counts_as"]} if source.get("counts_as") else {}),  # "counts as your Shadow Anchor"
@@ -672,7 +673,8 @@ def unled(engine: Any, owner: ActorState, creature: ActorState) -> bool:
 def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -> bool:
     """Whether the creature is one of the owner's of this group, family, command group or ``kin`` (combat/rules/summons.json:
     "beast_ally", "spirit"). "assigned:<group>" is the per-ally body assigned to this ally.
-    "mount" is whichever creature the owner rides, "pack" the owner and its Beast Allies."""
+    "mount" is whichever creature the owner rides, "pack" the owner and its Beast Allies, "servant" any creature it has brought,
+    "kind:undead" its creatures of that kind."""
     if group == "mount":
         from .mounts import mount_of
 
@@ -687,6 +689,11 @@ def of_group(engine: Any, owner: ActorState, creature: ActorState, group: str) -
     if group == "pack":
         return creature is owner or of_group(engine, owner, creature, "beast_ally")
     record = creature.summon or {}
+    if group == "servant":
+        return record.get("owner") == owner.entity_id
+    if group.startswith("kind:"):
+        from .creature_types import matches
+        return record.get("owner") == owner.entity_id and matches(creature, [group[5:]])
     if group.startswith("assigned:"):
         return record.get("for_ally") == owner.entity_id and record["group"] == group[9:]
     return record.get("owner") == owner.entity_id and group in (

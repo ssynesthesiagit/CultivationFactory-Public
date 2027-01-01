@@ -42,7 +42,7 @@ import copy
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
-from .relation_models import opposed
+from .relation_models import is_foe, is_friend, opposed
 from . import keyed_fields, senses, damage_context, joined_areas, object_interaction, traps, concentration, zone_sources
 from .area_recipients import trigger_who
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
@@ -57,6 +57,7 @@ from .space import point
 from .event_filters import touches, _in_state
 from .terrain_materials import aura_zones
 from .objects import blocking_zones
+from .dao_image import out_of_areas
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "terrain.json"
 KIND = "TYPED"
@@ -537,7 +538,8 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
         choice, = pick(engine, actor, "blessing", spec["name"], list(areas), subject=ctx.target, labels=labels, optional=False)
         source = areas[choice].trigger_profile
         spec = {**spec, "part_of_area": choice, "inside": source["inside"], "triggers": source["triggers"]}
-    key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"), spec.get("name"))
+    key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"), spec.get("name"),
+           ctx.target.entity_id if spec.get("center") == "target" else None)
     if ctx.damage_cache.get(key):
         return None
     ctx.damage_cache[key] = True
@@ -909,7 +911,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"becomes": copy.deepcopy(spec["becomes"])} if spec.get("becomes") else {}),
                          **({"team_sees": True} if spec.get("team_sees") else {}),
                          **({"at_once": spec["at_once"]} if spec.get("at_once") else {}),
-                         **{key: spec[key] for key in ("closed_in", "along") if spec.get(key)},
+                         **{key: spec[key] for key in ("closed_in", "along", "around") if spec.get(key)},
                          **{key: spec[key] for key in ("line", "sections") if spec.get(key)},  # joined_areas.stepped, effect_cover.stats
                          **({"divides": dict(spec["divides"])} if spec.get("divides") else {}),  # combat/divisions.py
                          **({"keeps_objects": dict(spec["keeps_objects"])} if spec.get("keeps_objects") else {}),  # objects._kept
@@ -1644,7 +1646,7 @@ def _inside(engine: Any, actor: ActorState, zone: ZoneState, position: Position 
     stay referenced for the frame; outside a frame every call computes afresh.
     """
     profile = zone.trigger_profile.get('profile') or {}
-    if suspended(engine, zone):
+    if suspended(engine, zone) or out_of_areas(actor):
         return False
     if voices := profile.get('sustained_by'):
         from .speech import silenced
@@ -1686,12 +1688,12 @@ def hostile_to(engine: Any, zone: ZoneState, actor: ActorState) -> bool:
     if zone.owner_id == MAP_OWNER:
         return True  # the map's own terrain takes no side
     owner = engine.state.actors.get(zone.owner_id)
-    return owner is not None and opposed(owner, actor)
+    return owner is not None and is_foe(engine, owner, actor)
 
 
 def allied_to(engine: Any, zone: ZoneState, actor: ActorState) -> bool:
     owner = engine.state.actors.get(zone.owner_id)
-    return owner is not None and owner.team_id == actor.team_id
+    return owner is not None and is_friend(engine, owner, actor)
 
 
 MAP_OWNER = "map"
@@ -1942,8 +1944,11 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     ``requires_mark`` gates before spending a trigger; ``once_per_creature`` limits it to this activation.
     ``overlap``: areas of e.g. "mist" share one trigger with extra effects where they overlap.
     ``first_each_round``: once per round for the whole area, whichever creature comes first.
-    ``first_entrant``: once ever for the whole area, whichever creature comes first."""
-    if not subject_allowed(engine, zone, creature):
+    ``first_entrant``: once ever for the whole area, whichever creature comes first.
+    ``strike_with``: its effects deal the damage of an attack of its owner's own (weapon_delivery.own_strike), "unarmed"."""
+    from .weapon_delivery import own_strike
+
+    if not subject_allowed(engine, zone, creature) or traps.had_enough(engine, zone, creature):
         return
     if trigger.get("requires_mark") and not _marked_by_owner(zone, creature, str(trigger["requires_mark"])):
         return
@@ -1993,7 +1998,7 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     if owner is None:
         return
     typed = {"effects": copy.deepcopy(trigger.get("effects") or []), "numbers": dict(zone.trigger_profile.get("numbers") or {}),
-             "weapon": None, "duration": {"kind": "instant"}, "source": trigger.get("id") or zone.source_definition_id,
+             "weapon": own_strike(engine, owner, trigger["strike_with"]).parameters["typed"]["weapon"] if trigger.get("strike_with") else None, "duration": {"kind": "instant"}, "source": trigger.get("id") or zone.source_definition_id,
              "_area_centre": (zone.center.x, zone.center.y)}  # "pulled 10 feet toward the center" (typed_executor._push)
     for effect in typed["effects"]:
         effect.setdefault("applies_to", "target")
@@ -3901,7 +3906,12 @@ def context(engine: Any, owner: Any, source: str, numbers: dict[str, Any], targe
 
     targets = list(targets)
     typed = {"effects": [], "numbers": dict(numbers), "weapon": None, "duration": {"kind": "instant"}, "source": source}
-    return Context(engine, owner, action or engine.action_catalog.get(source), getattr(engine, "_active_intent", None), typed, targets,
+    action = action or engine.action_catalog.get(source)
+    if action is None:  # a passive's: it has no button of its own
+        from .typed_reactions import generic_reaction_context
+
+        action = generic_reaction_context(engine, owner, None, {"feature_id": source, "numbers": numbers}).action
+    return Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, targets,
                    targets[0] if len(targets) == 1 else None, {})
 
 

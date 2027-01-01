@@ -38,6 +38,8 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
 
         typed = (action.parameters or {}).get('typed') or {}
         rows = condition_rules(actor, engine=engine)
+        plus = sum(row['melee_plus_ft'] for row in rows if row.get('melee_plus_ft')
+                   and ('melee_plus_for' not in row or suits(typed, set(row['melee_plus_for'])))) if rows and melee(action) else 0
         if rows and engine.labyrinth and melee(action):
             for row in rows:
                 if "melee_reach_ft" in row:
@@ -53,9 +55,9 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
             base = farther(engine, actor, int(base), typed)
         elif engine.state.current_actor_id == actor.entity_id and typed.get('weapon') and melee(action) \
                 and (longer := [row for row in _traits(engine, actor, 'turn_reach') if suits(typed, {row['group']})]):
-            base = int(base) + sum(int(row['ft']) for row in longer) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
-        elif rows and melee(action) and any(row.get('melee_plus_ft') for row in rows):
-            base = int(base) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
+            base = int(base) + sum(int(row['ft']) for row in longer) + plus
+        elif plus:
+            base = max(min(5, int(base)), int(base) + plus)
         elif int(base) > 5 and suits(typed, {'reach'}) and any('reach' in (row.get('weapon_loses') or ()) for row in rows):
             base = int(base) - 5
         if is_unarmed(action):

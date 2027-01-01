@@ -10,6 +10,7 @@ The ability that gives the blessing carries a row for each button:
     "alone_ft": 5            only while no other creature is that near,
     "computer": true         the computer may press it too,
     "while_grant": true only while the blessing's own Temporary HP remain;
+    "once_a_round": true     one use a round for all its bearers together;
     "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in, or a list of them; a button without "state" is
                              anyone's who fits "needs" (a neighbour of something the ability set up)}
 
@@ -19,6 +20,7 @@ combat/d20_rewrite.py instead ("release"); one that answers an event is an "on_e
 """
 from __future__ import annotations
 
+import itertools
 import json
 from . import item_charges
 from .gate2_runtime_models import EconomyKind
@@ -46,6 +48,8 @@ def end(engine: Any, bearer: Any, row: Any, *, reaction=True) -> None:
 def install(engine: Any) -> None:
     """One shared button for each row, offered to whoever bears its blessing (:func:`offered`); the same row under several
     options of one ability is one button."""
+    from .factory_compiler import _expected_damage
+
     made = set()
     typed_actions = [(action, typed) for action in engine.action_catalog.values() if (typed := (action.parameters or {}).get("typed"))]
     frames = {}
@@ -76,7 +80,7 @@ def install(engine: Any) -> None:
                 "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"needs_target": row.get("needs_target"), "typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
                                          "duration": {"kind": "instant"}},
-                               "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": not (row.get("use") or row.get("computer")), "free_primary": True,
+                               "blessing": {**row, "giver": action.owner_id, "key": key}, "expected_damage": _expected_damage(effects, own["numbers"]) if row.get("target") == "enemy" or row.get("computer") else 0, "player_only": not (row.get("use") or row.get("computer")), "free_primary": True,
                                "description": "Your Reaction: end the blessing for this effect." if row.get("release") and not row.get("economy") else ""}})
 
 
@@ -88,6 +92,9 @@ def _usable(engine: Any, bearer: Any, row: dict[str, Any]) -> bool:
     from .typed_reactions import _can_react
 
     if row.get("use") and not item_charges.available(engine, engine.state.actors[row["giver"]], bearer, row["use"]):
+        return False
+    if row.get("once_a_round") and any(event.source_definition_id == row["key"] for event in itertools.takewhile(
+            lambda event: event.event_type != "ROUND_STARTED", reversed(engine.events)) if event.event_type == "INTENT_ACCEPTED"):
         return False
     state = row.get("state") and held(bearer, row["state"], row["giver"])
     if row.get("state") and not state or row.get("release") and not row.get("economy") and not _can_react(engine, bearer):

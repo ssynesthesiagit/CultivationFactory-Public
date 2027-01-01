@@ -1843,14 +1843,14 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
                 on_creature_event(engine, roller, "mark_removed", by=owner, condition=grip.condition_id.split(".")[2],
                                   source_id=record.source_definition_id)
         if data.get("on_success"):
-            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_success"])
+            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held], action=engine.action_catalog.get(record.source_definition_id) or ctx.action), data["on_success"])
         if data.get("frees_another_by") and _last_check(engine) >= dc + data["frees_another_by"]:
             _free_another(ctx, roller, held, record)
     elif not success:
         note(engine, ctx.source, roller, f"{who} fails to break free of {data.get('name') or 'the hold'}.", targets=[held])
         if data.get("on_fail"):
             owner = engine.state.actors[record.source_actor_id]
-            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held]), data["on_fail"])
+            run_effects(zones.context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [held], action=engine.action_catalog.get(record.source_definition_id) or ctx.action), data["on_fail"])
     return success
 
 

@@ -32,7 +32,7 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
-from .relation_models import opposed
+from .relation_models import is_foe, is_friend
 
 SELECTOR_KEYS = frozenset({
     "who", "needs_target", "requires_mark", "requires_condition", "within_ft", "within_ft_of_first", "count",
@@ -44,17 +44,17 @@ def has_spec(spec: dict[str, Any]) -> bool:
     return any(key in spec for key in SELECTOR_KEYS)
 
 
-def _matches_relation(actor: Any, other: Any, who: str) -> bool:
+def _matches_relation(engine: Any, actor: Any, other: Any, who: str) -> bool:
     if who == "any":
         return True
     if who == "self":
         return other is actor or other.entity_id == actor.entity_id
     if who == "ally":
-        return other.team_id == actor.team_id
+        return is_friend(engine, actor, other)
     if who == "servant":  # a creature the user summoned
         return (other.summon or {}).get("owner") == actor.entity_id
     if who == "hostile":
-        return opposed(other, actor)
+        return is_foe(engine, actor, other)
     raise ValueError(f"unknown who: {who!r}")
 
 
@@ -163,7 +163,7 @@ def select_targets(ctx: Any, spec: dict[str, Any], candidates: Iterable[Any]) ->
     near_first = spec.get("within_ft_of_first")
     picked: list[Any] = []
     for other in ordered:
-        if not _matches_relation(actor, other, who):
+        if not _matches_relation(ctx.engine, actor, other, who):
             continue
         if spec.get("needs_target") and not _in_state(ctx.engine, actor, other, spec["needs_target"]):
             continue

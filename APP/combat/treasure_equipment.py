@@ -14,7 +14,8 @@ def given_item_key(index, item):
 def kit_armour(kit, owner_items):
     """The treasure armour of the starting kit with its key; a given armour worn in its place goes by its own key."""
     worn = kit.get("resolved_treasure_armor")
-    return [("treasure_armor", worn)] if worn and all((item or {}).get("record") is not worn for item in owner_items or ()) else []
+    named = [row for _, row in wondrous_equipment(kit, owner_items)]
+    return [("treasure_armor", worn)] if worn and all(row is not worn for row in [*named, *((item or {}).get("record") for item in owner_items or ())]) else []
 
 
 def wondrous_equipment(kit, owner_items):
@@ -26,6 +27,18 @@ def wondrous_equipment(kit, owner_items):
     for index, item in enumerate(owner_items or []):
         if (item or {}).get("kind") == "wondrous":
             yield given_item_key(index, item), item["record"]
+
+
+def named_arms(kit, owner_items, attuned):
+    """(the weapons among the wondrous treasures, the kit with their armour or Shield on): one that is not attuned is its plain base item."""
+    weapons = []
+    for key, row in wondrous_equipment(kit, owner_items):
+        if (row.get("chassis") or {}).get("damage"):
+            plain = {} if key in attuned else {"refinement_bonus": 0, "treasure_id": None}
+            weapons.append({**row, "inventory_key": key, **plain})
+        elif row.get("chassis") and key in attuned:
+            kit = {**kit, "resolved_treasure_armor": row}
+    return weapons, kit
 
 
 def project_ability_equipment(sheet, treasures, worn):
@@ -189,7 +202,7 @@ def weapon_hits(row, mechanics):
                 "item_property": part}
 
     return [stamped(_named(effect, row["inventory_key"]), part)
-            for part in (_part_ids(row, "enchantment_id") if row.get("treasure") else ())
+            for part in ([*_part_ids(row, "enchantment_id"), row.get("treasure_id")] if row.get("treasure") else ())
             for effect in (mechanics.get(part) or {}).get("weapon_hits") or []]
 
 
@@ -197,8 +210,8 @@ def item_profile(row, mechanics):
     """How the material and enchantments of a weapon or armour change the item itself (their records' ``item_profile``): "ranged_add_ft"
     on a bow's or crossbow's normal range, "thrown_times" both ranges of a thrown weapon, "weight_times" its weight, and
     "protected" (it cannot be disarmed or dropped against its bearer's will), "returns" a thrown weapon to hand;
-    "strength" and "stealth" stand in for the armour's own requirement and Disadvantage."""
-    return {name: value for column in ("enchantment_id", "enhancement_id") for part in _part_ids(row, column)
+    "reach_ft" is a melee weapon's own reach, "strikes" the state its target must be in ("not within 20"); "strength" and "stealth" stand in for the armour's own requirement and Disadvantage."""
+    return {name: value for column in ("enchantment_id", "enhancement_id") for part in [*_part_ids(row, column), row.get("treasure_id")]
             for name, value in ((mechanics.get(part) or {}).get("item_profile") or {}).items()}
 
 

@@ -1,6 +1,6 @@
 """An area's roster is the union of its effects. Each effect filters that roster."""
 from .effect_harm import classify_effect
-from .relation_models import opposed
+from .relation_models import is_foe, is_friend
 
 
 ENEMIES = {"enemies_in_area", "chosen_enemies_in_area"}
@@ -43,7 +43,7 @@ def harmful_effect_scope(area, effect, *, inherited=None):
         return effect_recipient_scope(effect, inherited)
 
 
-def harmful_area_subject_allowed(actor, subject, area, effect, *, explicit_self=False,
+def harmful_area_subject_allowed(engine, actor, subject, area, effect, *, explicit_self=False,
                                  recipient_is_creature=True, inherited=None):
     if not area.get("size_ft") or effect.get("applies_to") == "self":
         return True
@@ -54,9 +54,9 @@ def harmful_area_subject_allowed(actor, subject, area, effect, *, explicit_self=
         return True
     scope = effect_recipient_scope(effect, inherited)
     if scope in ENEMIES:
-        return opposed(subject, actor)
+        return is_foe(engine, actor, subject)
     if scope in ALLIES:
-        return subject.team_id == actor.team_id
+        return is_friend(engine, actor, subject)
     if scope == "other_creatures_in_area":
         return not own
     return True

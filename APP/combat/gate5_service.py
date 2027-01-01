@@ -414,6 +414,10 @@ class CombatService:
         if not actor.active:
             return "LOCAL_AUTO"
         owner = actor.owner_id if not actor.primary_combatant else None
+        if owner and actor.team_id != session.engine.state.actors[owner].team_id:
+            return "LOCAL_AUTO"  # it turned against whoever called it, who has no say in what it does
+        if (actor.summon or {}).get("own_will"):
+            return "LOCAL_AUTO"
         mode = metadata["participant_control_modes"].get(owner or actor_id, "MANUAL")
         if mode not in CONTROL_MODES:
             raise self._error(
@@ -1280,7 +1284,7 @@ class CombatService:
                 if preparing and self._wanted_lineup != actor_ids:
                     break  # the line-up changed meanwhile: these bundles know the wrong opponents
                 settings = choices[aid]
-                others = [weapon for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
+                others = [{**weapon, "holder": sheets[owner]["identity"].get("display_name") or sheets[owner]["identity"].get("name")} for owner, other_kit in equipment.items() if owner != aid for weapon in other_kit.weapons]
                 bundles.append(self._compile_factory(
                     aid[len(FACTORY_ACTOR_PREFIX):], sheet=sheets[aid], actor_id=aid, equipment=kit, held_weapons=others,
                     powering=settings.get("powering") or {}, reaction_plan=settings["reactions"],

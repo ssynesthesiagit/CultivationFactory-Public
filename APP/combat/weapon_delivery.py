@@ -93,16 +93,21 @@ def _own_and_borrowed(catalog):
 
 
 def _held_weapons(engine):
-    """Which weapons of others each creature holds."""
+    """Which weapons of others each creature holds; one stuck in its body (combat/stuck.py) is not in its hand."""
     from .item_uses import is_destroyed
 
     held = {}
     for owner in engine.state.actors.values():
         for condition in owner.conditions.values():
             holder, weapon = condition.data.get("held_by"), condition.data.get("disables_action")
-            if holder and not is_destroyed(owner, key=str(condition.data.get("item_key") or ""), weapon=str(weapon or "")):
+            if holder and not condition.data.get("stuck_in") and not is_destroyed(owner, key=str(condition.data.get("item_key") or ""), weapon=str(weapon or "")):
                 held.setdefault(holder, set()).add(weapon)
     return held
+
+
+def holds_taken(engine, actor, weapon):
+    """Whether this creature has that weapon of somebody else's in hand."""
+    return weapon in shared_query(engine, ('held_weapons',), lambda: _held_weapons(engine)).get(actor.entity_id, ())
 
 
 def _available_weapons(engine, actor, words=(), *, include_busy=False, include_native=False):
@@ -155,12 +160,32 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
                 weapons.setdefault(str(parameters["delivered_by"]).split("#", 1)[0], action)
             continue
         state = parameters.get("requires_condition")
-        if state and not condition_present(actor, state):
-            continue  # an improvised weapon nobody grabbed
+        if state and not condition_present(actor, state) or parameters.get("drawn") and (
+                include_busy or not drawable(engine, actor, None, action)):
+            continue  # an improvised weapon nobody grabbed; one drawn out of another's hand is never in this one's grip
         if words and not any(word in action.display_name.lower() for word in words):
             continue
         weapons[source] = action
     return weapons
+
+
+def drawable(engine, actor, candidate, action):
+    """"drawn" {"weapon", "within_ft", "needs"}: a weapon struck with out of its holder's hand (rules "made_weapon"). It is there
+    once a round, while its owner has it in hand, near and in sight, and the one who draws meets ``needs`` and has the hands."""
+    drawn = (getattr(action, "parameters", None) or {}).get("drawn")
+    if not drawn:
+        return None
+    from .carry import free_hands
+    from .condition_requirements import condition_present
+    from .event_filters import _in_state
+    from .stealth import sees
+
+    owner = engine.state.actors[engine.action_catalog[drawn["weapon"]].owner_id]
+    return bool(not actor.turn_flags.get("drawn:" + drawn["weapon"]) and owner.active and not condition_present(owner, "unconscious")
+                and engine._effect_distance(actor, owner) <= drawn["within_ft"] and sees(engine, actor, owner)
+                and all(_in_state(engine, actor, actor, state) for state in drawn["needs"])
+                and len(free_hands(engine, actor)) >= int(action.parameters.get("requires_hands") or 1)
+                and drawn["weapon"] in ready_weapons(engine, owner))
 
 
 def ready_weapons(engine, actor, words=()):

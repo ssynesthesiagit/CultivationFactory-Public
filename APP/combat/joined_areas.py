@@ -10,6 +10,8 @@
   A mark named in rules/typed_conditions.json "mark_lines" is a line from its maker to its bearer: "line_crossed" for anyone else.
   zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
   zone field "along": "<area>"       this area is the squares those lines run over, likewise.
+  zone field "around": {"mark": "<mark>", "feet": 10}   this area is the ground this near to everyone standing who bears the
+                                     owner's mark: it goes where they go and ends with the last of them.
   zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
                                      what its maker chooses for this one area; a chosen label is also one of the area's
                                      names. The effect "change_facets" {"area", "count": 1 | "all"} chooses again. With
@@ -70,15 +72,29 @@ def line_ground(engine: Any, owner: Any, name: str) -> list[Any]:
         (x, y, one.center.z) for one, two in lines(engine, owner, name) for x, y in engine.grid.ray_cells(one.center, two.center))]
 
 
+def ground_around(engine: Any, owner: Any, mark: str, feet: int) -> list[Any]:
+    """Every square this near to a standing creature that bears the owner's mark."""
+    from .gate2_runtime_models import Position
+    from .typed_executor import bears_mark
+
+    steps = feet // engine.grid.square_size_ft
+    return [Position(x=x, y=y, z=z) for x, y, z in dict.fromkeys(
+        (x, y, who.position.z) for who in engine.state.actors.values() if who.active and bears_mark(who, owner.entity_id, mark)
+        for x in range(max(0, who.position.x - steps), min(engine.grid.width, who.position.x + steps + 1))
+        for y in range(max(0, who.position.y - steps), min(engine.grid.height, who.position.y + steps + 1)))]
+
+
 def followed(engine: Any, owner_id: str, spec: dict[str, Any]) -> list[Any] | None:
-    """The ground an area that follows lines covers now; None for any other area (a map's own areas have no actor)."""
+    """The ground an area that follows lines or creatures covers now; None for any other area (a map's own areas have no actor)."""
+    if spec.get("around"):
+        return ground_around(engine, engine.state.actors[owner_id], spec["around"]["mark"], spec["around"]["feet"])
     if spec.get("closed_in"):
         return ground_within(engine, engine.state.actors[owner_id], spec["closed_in"])
     return line_ground(engine, engine.state.actors[owner_id], spec["along"]) if spec.get("along") else None
 
 
 def redraw(engine: Any) -> None:
-    """An area that follows lines ("closed_in", "along") changes with them and ends when they are broken."""
+    """An area that follows lines or creatures ("closed_in", "along", "around") changes with them and ends when nothing of them is left."""
     from . import zones
 
     for zone in list(zones.typed_zones(engine)):

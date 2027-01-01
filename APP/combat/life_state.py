@@ -1147,6 +1147,7 @@ def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
     """"It is reduced to 0 Hit Points and suffers two failed death saves" (``failures``), or ``dies`` outright (what answers a
     condition may refuse it: "slain")."""
     from . import typed_reactions
+    from .gate2_engine import lose_hp
 
     for subject in typed_executor.effect_subjects(ctx, eff, harmful=True):
         if subject is None or not subject.active or is_dead(subject):
@@ -1155,6 +1156,9 @@ def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
                 ctx.engine, subject, ctx.actor, "reduce_to_zero", consequence={**eff, "delayed": True, "applies_to": "target"}):
             continue
         if eff.get("dies") and typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, "slain"):
+            continue
+        if typed_reactions.stays_at_one(subject):
+            lose_hp(ctx.engine, subject, subject.current_hp, ctx.source)
             continue
         if eff.get("dies") or not wants_dying(ctx.engine, subject):
             die(ctx.engine, subject, ctx.action.display_name, ctx.source)

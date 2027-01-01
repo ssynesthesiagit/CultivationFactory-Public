@@ -6,6 +6,7 @@ movement, auras or reaction reach. Candidate identity binds the selected record.
 import math
 from contextlib import contextmanager
 from .gate2_runtime_models import Position
+from .many_bodies import swarm
 from .space import point as coordinates
 
 
@@ -39,7 +40,7 @@ def point(engine, actor):
 
 def cells(engine, actor):
     row = record_for(engine, actor)
-    if row and (body := engine.state.actors.get(row["id"])) and (body.summon or {}).get("swarm"):
+    if row and (body := engine.state.actors.get(row["id"])) and swarm(body):
         return engine._actor_cells(body)
     return {(row['position']['x'], row['position']['y'])} if row else engine._actor_cells(actor)
 
@@ -333,11 +334,14 @@ def spend_lent(engine, actor, action, origin, intent):
 
 def marked_places(engine, actor, row):
     """The creatures of one "origin_choice" row, or the creatures and places bearing its mark, within the user's reach ("reach_ft"; without one,
-    wherever the user perceives them)."""
+    wherever the user perceives them); "state": only those in this state (combat/event_filters.py), alone: everybody in it; "self": while the user is in it."""
+    from .event_filters import _in_state
     from .senses import perceives
     from .typed_executor import bears_mark, condition_rules
 
     out = []
+    if row.get('self') and not _in_state(engine, actor, actor, row['self']):
+        return out
     for other in engine.state.actors.values():
         if not other.active or other is actor and not (row.get('mark') and row.get('only')):
             continue  # "only": a mark on the user itself is one of the places, not just where it stands
@@ -348,9 +352,11 @@ def marked_places(engine, actor, row):
             if mine.get('owner') != actor.entity_id or row['summon'] not in (mine['group'], mine.get('command_group'), mine.get('kin'), mine.get('family')):
                 continue
             reach_ft = mine['command_range_ft']
-        elif bears_mark(other, row.get('by') or actor.entity_id, row.get('mark')):  # a lent origin: the lender's mark
+        elif bears_mark(other, row.get('by') or actor.entity_id, row['mark']) if row.get('mark') else row.get('state'):  # a lent origin: the lender's mark
             reach_ft = row.get('reach_ft', math.inf)
         else:
+            continue
+        if row.get('state') and not _in_state(engine, actor, other, row['state']):
             continue
         # Reach is measured from the user's own body, whatever origin is active.
         flat = not (actor.position.z or other.position.z)

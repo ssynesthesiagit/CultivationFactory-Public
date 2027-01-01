@@ -397,7 +397,8 @@ def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool |
     """An action whose own effect spends a mark is aimed only at a creature that holds it; of several marks one will do."""
     effects = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
     now = [r for r in effects if r.get("type") != "on_event"]  # what an event brings later is no part of this use
-    rows = [r for r in _walk(now) if r.get("type") == "spend_mark" and not r.get("anyone")]
+    laid = {r["mark"] for r in now if r.get("type") == "mark"}  # this use lays them itself
+    rows = [r for r in _walk(now) if r.get("type") == "spend_mark" and not r.get("anyone") and r["mark"] not in laid]
     paid_here = [r for r in rows if r.get("within_ft") or r.get("applies_to") == "self"]
     if any(not payable(engine, actor, r) for r in paid_here):
         return False

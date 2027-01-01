@@ -16576,6 +16576,30 @@
     "lightning"
    ]
   },
+  "tianxia.treasure.wondrous.472.dice_of_the_one_throw": {
+   "block": "d20_rewrite",
+   "keeps_compiling": true,
+   "rules": [
+    {
+     "name": "Have Mine",
+     "op": "set",
+     "stored": "one_throw",
+     "keeps": true,
+     "when": "before",
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "who": "other",
+     "range_ft": 30,
+     "see": true,
+     "reaction": true,
+     "limit": "fight",
+     "uses": "pb"
+    }
+   ]
+  },
   "tianxia.treasure.wondrous.032.heart_demon_warning_mirror": {
    "block": "d20_rewrite",
    "rules": [
@@ -16822,6 +16846,244 @@
    ],
    "with": "spirit",
    "keeps_compiling": true
+  },
+  "tianxia.treasure.wondrous.486.the_beggar_king_s_belt#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 2,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.487.the_beggar_king_s_belt_spiritual#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 4,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.488.the_beggar_king_s_belt_saint#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 6,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.489.the_beggar_king_s_belt_sovereign#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 9,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.490.the_beggar_king_s_belt_imperial#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 12,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.immortal.005.the_beggar_king_s_belt_immortal#places": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "reduction",
+     "amount": 13,
+     "damage_types": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+     ],
+     "requires_self": [
+      "owns only $item"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.wondrous.491.the_empty_scabbard#drawn": {
+   "block": "made_weapon",
+   "drawn": {
+    "within_ft": 30,
+    "refinement": 3,
+    "needs": [
+     "borne $item tianxia.treasure.wondrous.491.the_empty_scabbard#drawn",
+     "owns no weapon"
+    ]
+   },
+   "on_hit": [
+    {
+     "type": "damage",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ]
+    }
+   ]
+  },
+  "tianxia.treasure.immortal.005.the_beggar_king_s_belt_immortal#aura": {
+   "block": "aura",
+   "radius_ft": 60,
+   "name": "Nobody Owns Anything Here",
+   "while": "owns only $item",
+   "inside": [
+    {
+     "id": "only_things",
+     "who": "any",
+     "name": "Nobody Owns Anything Here",
+     "reading": "Treasures up to Imperial grade are only things.",
+     "rule": {
+      "items_suppressed": "below immortal"
+     }
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "tianxia.treasure.wondrous.482.the_mason_s_plumb_line#wall": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "movement_speed_grant",
+     "mode": "climb",
+     "basis": "walk",
+     "numerator": 1,
+     "denominator": 1
+    },
+    {
+     "kind": "climb_capability",
+     "climb_virtual_wall": false,
+     "climb_virtual_hold_condition": "",
+     "climb_virtual_hold_turns": 0,
+     "climb_virtual_hold_label": "",
+     "climb_ceiling": true,
+     "climb_live_test": "",
+     "climb_check_modes": [],
+     "climb_check_abilities": [],
+     "climb_check_choice_name": "",
+     "climb_check_choice_source": "",
+     "climb_without_check": true,
+     "climb_as_difficult_ground": false,
+      "requires_owned_ids": []
+    }
+   ]
   },
   "tianxia.treasure.wondrous.340.clay_goose_of_the_east_gate": {
    "block": "condition_immunity",

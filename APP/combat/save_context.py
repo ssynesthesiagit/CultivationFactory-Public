@@ -45,6 +45,13 @@ def damage_scope(ctx, subject):
         _DAMAGE_SAVE.reset(token)
 
 
+def damage_save(engine, target_id, source):
+    """The save that decided the damage now being dealt, if one did."""
+    frame = _DAMAGE_SAVE.get()
+    save = frame and frame[0] is engine and frame[1]
+    return save if save and (save.target_id, save.source_id) == (target_id, source) else None
+
+
 def use_held_save(engine, actor, caster, source, dc):
     frame = _DAMAGE_SAVE.get()
     if frame and frame[0] is engine and (save := frame[1]) and not save.failed and (

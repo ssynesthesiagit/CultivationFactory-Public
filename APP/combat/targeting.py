@@ -15,7 +15,7 @@ from .source_expressions import mechanic_of
 from .effect_cover import point, rays
 import re
 from .motion import activation_geometry as move_attack_geometry
-from .attack_reach import maximum
+from .attack_reach import maximum, melee
 from .shot_geometry import route
 
 
@@ -81,6 +81,14 @@ def line_of_effect(engine, actor, *, target=None, destination=None):
 def through_solid(action):
     """Whether the ability passes through walls and solid ground to its target (record key ``through_solid``)."""
     return bool(((action.parameters or {}).get('typed') or {}).get('through_solid'))
+
+
+def open_road(actor, target, action):
+    """Whether an effect of the target's making on the attacker (rule ``strikes_giver``) lets its melee attacks reach the
+    target from anywhere, whatever stands between them."""
+    from .typed_executor import condition_rule_instances
+    return bool(actor.conditions) and action is not None and melee(action) and any(
+        rule.get("strikes_giver") and held.source_actor_id == target.entity_id for held, rule in condition_rule_instances(actor))
 
 
 def directional_area_aim(action):
@@ -150,7 +158,7 @@ def reason(engine, actor, target, action):
                                 destination=known.position if known.mode == 'LAST_OBSERVED' else None)
     if clear is False:
         return "Can't target: no legal move within this ability's movement brings the target within attack reach and line of effect."
-    if clear is None and not bypassed and not through_solid(action):
+    if clear is None and not bypassed and not through_solid(action) and not open_road(actor, target, action):
         clear = (line_of_effect(engine, actor, destination=known.position) if known.mode == 'LAST_OBSERVED'
                  else line_of_effect(engine, actor, target=target))
     if clear is False:
@@ -330,7 +338,7 @@ def attack_line_of_effect(engine, actor, target, source):
     from .dao_image import distance
     if (gap := distance(engine, actor, target)) is not None:
         return gap < float("inf")
-    return action is not None and through_solid(action) or line_of_effect(engine, actor, target=target)
+    return action is not None and through_solid(action) or open_road(actor, target, action) or line_of_effect(engine, actor, target=target)
 
 
 def attack_missed(engine, actor, target, source, index=1, *, spec=None):

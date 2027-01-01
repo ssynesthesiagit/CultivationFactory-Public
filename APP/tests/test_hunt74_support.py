@@ -140,9 +140,9 @@ def test_a_benevolent_incoming_effect_is_not_adverse_but_an_enemy_one_is():
     me, ally, enemy = engine.state.actors[ME], engine.state.actors[ALLY], engine.state.actors[FOE]
     heal = next(a for a in engine.action_catalog.values() if a.display_name == "Healing Talisman")
     bars = next(a for a in engine.action_catalog.values() if a.display_name == "Lightning Prison Bars")
-    assert not typed_reactions._incoming_is_adverse(ally, me, heal.parameters["typed"]), \
+    assert not typed_reactions._incoming_is_adverse(engine, ally, me, heal.parameters["typed"]), \
         "the same heal is not an attack when a teammate casts it"
-    assert typed_reactions._incoming_is_adverse(enemy, me, bars.parameters["typed"]), \
+    assert typed_reactions._incoming_is_adverse(engine, enemy, me, bars.parameters["typed"]), \
         "and an enemy's Prison Bars is, even though the ability itself never changes"
 
 

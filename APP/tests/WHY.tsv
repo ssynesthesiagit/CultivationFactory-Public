@@ -663,3 +663,4 @@ APP/tests/test_trade_alchemy.py	Cups, cracks, prisoners and the furnace follow t
 APP/tests/test_trade_formations.py	Flags, gates, circles and lost ground follow the printed dice in a compiled fight	APP/authority/bible/02_aspects_of_the_dao/29_formations.md
 APP/tests/test_trade_harvest.py	The printed examples with their dice, what a fight uses up, and whole fights	APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md
 APP/tests/test_workshop.py	What an act costs reaches the purse, what nobody has found out stays hidden, and the page draws every tab	APP/combat/trades/workshop.py
+APP/tests/test_treasure_words.py	The words only the newer treasures use: each is tried once in a fight, with what it costs	APP/combat/stuck.py; APP/combat/many_bodies.py; APP/combat/sideways_fall.py; APP/combat/typed_executor.py

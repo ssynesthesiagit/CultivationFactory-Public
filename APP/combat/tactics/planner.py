@@ -1,7 +1,7 @@
 """Build a fresh tactical plan at every decision. Only the first step can be committed."""
 from __future__ import annotations
 
-from ..ai_worth import saving, weigh_search, soul_score
+from ..ai_worth import CONTROL, Worth, saving, soul_score, weigh_search
 from ..gate2_grid import SquareGrid
 from ..gate2_runtime_models import LegalCandidate
 from ..gate4_models import ComponentScore
@@ -303,6 +303,9 @@ class Turn:
             if main and ((offer.prepares and c.kind == "ACTION") or parts.get("guard")):
                 for field in ("guard", "setup", "habit", "character_policy"):
                     parts.pop(field, None)
+            if worth := info.get("worth"):
+                own = Worth(self.ctx)  # the best Action counts even when it is spent; a fighter who may not strike has a usual one
+                parts["setup"] = own.stated(offer.source, worth) * (own.strongest["ACTION"] or CONTROL)
             if self.level < 3 and offer.prepares and c.kind == "BONUS_ACTION" and main:
                 parts["follow_up"] = main if self.actions.get(offer.source, {}).get("this_turn") else 0
             steps[k] = parts

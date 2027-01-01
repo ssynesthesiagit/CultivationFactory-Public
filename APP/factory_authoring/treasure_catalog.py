@@ -43,6 +43,13 @@ def goods(kind: str) -> dict[str, dict[str, Any]]:
     return {row[GOODS[kind][0]]: row for row in authority()[kind]}
 
 
+@lru_cache(maxsize=None)
+def first_met(kind: str) -> list[dict[str, Any]]:
+    """What can be found or sold: not the later steps of a treasure that wakes ("The Only Arrow (Saint)"), which only its bearer comes to."""
+    names = {row["name"] for row in authority()[kind]}
+    return [row for row in authority()[kind] if row["name"].partition(" (")[0] not in names - {row["name"]}]
+
+
 def treasure_plan(target_cl: int, background_id: str, path_id: str, *, weapon_taken: bool = True, armor_taken: bool = True,
                   weapon_grade: str | None = None, armor_grade: str | None = None) -> dict[str, Any]:
     """How the budget splits for this character. Those from a poor home won or were given their weapon and armour, so these count for them at the rate of their wealth."""

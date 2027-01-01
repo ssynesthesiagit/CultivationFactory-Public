@@ -229,7 +229,18 @@ def resume_put_off(engine: Any, actor: Any) -> None:
             engine._run_final_riders("resolution_final", engine, actor, action, candidate, intent)
 
 
-def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, action: Any = None, via: str | None = None) -> bool:
+def _blow(engine: Any, actor: Any, action: Any, intent: Any) -> dict[str, Any]:
+    """What kind of act begins: a weapon attack, and whether it is aimed past the spaces beside its user."""
+    if action is None:
+        return {}
+    typed = action.parameters.get("typed") or {}
+    aimed = [engine.state.actors[one] for one in intent.target_ids if one in engine.state.actors]
+    far = (any(engine._distance_actor_to_actor(actor, one) > 5 for one in aimed)
+           or not aimed and intent.destination is not None and engine._distance_actor_to_cell(actor, intent.destination) > 5)
+    return {"ranged": far, **({"typed": typed} if typed else {}), **({"attack": True} if action.resolution_kind == "ATTACK" or typed.get("weapon") else {})}
+
+
+def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, action: Any = None, via: str | None = None, intent: Any = None) -> bool:
     """A creature is about to take an Action, a Bonus Action or a Reaction it has paid for (creature_acts). False: it no longer happens, and what
     it cost is lost, except that fail_act "kept" gives ``action`` and its costs back. ``via`` is the button pressed."""
     from .technique_interception import give_back
@@ -239,7 +250,7 @@ def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, act
     outer, engine._act_beginning, before = getattr(engine, "_act_beginning", None), actor.entity_id, engine.state.event_sequence
     try:
         dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
-                                    event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via})
+                                    event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via, **_blow(engine, actor, action, intent)})
         if engine._act_beginning == "kept":
             setattr(actor, economy.lower() + "_available", True)
             if action:

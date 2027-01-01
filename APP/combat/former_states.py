@@ -18,9 +18,13 @@ this mark of the user's, wherever that is. ``paid``: this many of the Cultivatio
                     rows are for a success.
   retrace           the target is moved as far as the event moved its subject, the same way or (``back``) toward where it began
   repeat_technique  the technique goes off again at the user's own numbers and for its cost: from whoever used it, at whom it was aimed,
-                    or with ``anew`` from the user or its Domain Armament at targets the user picks
+                    or with ``anew`` from the user or its Domain Armament at targets the user picks. ``free``: at no cost.
+                    One kept when the user passed the saving throw against it ("own_save_succeeded") was aimed at the user alone
   undo_technique    ``what`` it did is turned round: "damage" is healed, a "push" is taken back, a "restriction" ends and
                     the creature may walk 10 feet, "concealment" is lifted
+
+``reopen_wound`` (an effect): the target's largest fresh wound happens to it once more (twice on a Critical Hit): the same Hit
+Points, up to ``most``, of the same type, which nothing lessens a second time. ``fresh_wounds`` says what counts.
 """
 from __future__ import annotations
 
@@ -74,16 +78,17 @@ def _memory(engine: Any, creature: Any) -> list[dict[str, Any]]:
 def remember(ctx: Any, row: dict[str, Any]) -> None:
     from .roll_modifiers import cp_pool
 
-    engine, creature = ctx.engine, ctx.target
-    pool, zone, states = cp_pool(creature), _armament(engine, creature), tuple(row.get("states") or ())
-    now = {"round": engine.state.round_number, "place": creature.position.model_dump(mode="json"), "hit_points": creature.current_hp, "states": states,
-           "cultivation_points": creature.resources[pool] if pool else None, "armament": zone.center.model_dump(mode="json") if zone else None,
-           "conditions": {key: held.model_dump(mode="json") for key, held in _conditions(engine, creature, states).items()}}
-    held, data = active(engine, creature, MEMORY), {"kept": [*_memory(engine, creature), now][-_KEPT:], "label": "", "quiet": True}
-    if held:
-        engine._update_condition_data(creature, held, data, ctx.source)
-    else:
-        engine._apply_condition(creature, CONDITION_PREFIX + "state." + MEMORY, ctx.source, ctx.actor.entity_id, expires_on=None, data=data, unavoidable=True)
+    engine, states = ctx.engine, tuple(row.get("states") or ())
+    for creature in effect_subjects(ctx, row, harmful=False):
+        pool, zone = cp_pool(creature), _armament(engine, creature)
+        now = {"round": engine.state.round_number, "place": creature.position.model_dump(mode="json"), "hit_points": creature.current_hp, "states": states,
+               "cultivation_points": creature.resources[pool] if pool else None, "armament": zone.center.model_dump(mode="json") if zone else None,
+               "conditions": {key: held.model_dump(mode="json") for key, held in _conditions(engine, creature, states).items()}}
+        held, data = active(engine, creature, MEMORY), {"kept": [*_memory(engine, creature), now][-_KEPT:], "label": "", "quiet": True}
+        if held:
+            engine._update_condition_data(creature, held, data, ctx.source)
+        else:
+            engine._apply_condition(creature, CONDITION_PREFIX + "state." + MEMORY, ctx.source, ctx.actor.entity_id, expires_on=None, data=data, unavoidable=True)
 
 
 def _differs(engine: Any, creature: Any, then: dict[str, Any], what: str) -> bool:
@@ -220,6 +225,10 @@ def note_event(ctx: Any, row: dict[str, Any]) -> None:
         event["targets"] = [one.entity_id for one in flight.targets if one is not None]
         spot = getattr(flight.intent, "destination", None)
         event["destination"] = spot.model_dump(mode="json") if spot else None
+    if told["kind"] == "own_save_succeeded":  # the technique it was made against, as it came at this creature
+        if repeatable(engine, event) is None:
+            return
+        event.update(targets=[subject.entity_id], destination=subject.position.model_dump(mode="json") if engine.action_catalog[source].target_kind == "CELL" else None)
     run_effects(ctx, [{"type": "state", "name": _NOTE + row["as"], "label": f"{row['label']} (kept)", "applies_to": "self", "duration": "until_removed"}])
     held = active(engine, ctx.actor, _NOTE + row["as"])
     engine._update_condition_data(ctx.actor, held, {**held.data, "event": event}, ctx.source)
@@ -242,6 +251,35 @@ def with_event(ctx: Any, row: dict[str, Any]) -> None:
         run_effects(ctx.on_hit_context(subject), rows)
     finally:
         engine._typed_trigger_damage = before
+
+
+def fresh_wounds(engine: Any, owner: Any, who: Any, source: str) -> dict[int, tuple[int, str]]:
+    """What each single blow has taken from it since the owner's last turn ended and since it last regained Hit Points:
+    {event: (Hit Points, damage type)}. Not what this source dealt itself, nor a wound the source has opened before."""
+    wounds, opened = {}, set()
+    for event in reversed(engine.events):
+        if event.event_type == "TURN_ENDED" and event.actor_id == owner.entity_id:
+            break
+        if who.entity_id not in event.target_ids:
+            continue
+        if event.event_type == "HEALING_APPLIED":
+            break
+        if event.event_type == "WOUND_REOPENED":
+            opened.add(event.payload["wound"])
+        elif event.event_type == "DAMAGE_COMMITTED" and event.payload["hp_damage"] and event.payload["damage_type"] != "SELF" \
+                and event.source_definition_id != source and event.sequence not in opened:
+            wounds[event.sequence] = event.payload["hp_damage"], event.payload["damage_type"]
+    return wounds
+
+
+def reopen_wound(ctx: Any, row: dict[str, Any]) -> None:
+    if not (wounds := fresh_wounds(ctx.engine, ctx.actor, ctx.target, ctx.source)):
+        return
+    wound = max(wounds, key=wounds.get)
+    amount, kind = wounds[wound]
+    ctx.engine._append_event("WOUND_REOPENED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.target.entity_id,), payload={"wound": wound})
+    run_effects(ctx, [{"type": "damage", "applies_to": "target", "flat": min(amount, ctx.formula(row["most"])),
+                       "damage_types": [kind], "unreducible": True}] * (2 if ctx.critical_hit else 1))
 
 
 def retrace(ctx: Any, row: dict[str, Any]) -> None:
@@ -298,7 +336,7 @@ def repeat_technique(ctx: Any, row: dict[str, Any]) -> None:
 
     engine, event = ctx.engine, _noted(ctx, row["of"])
     action, state = repeatable(engine, event), engine.state
-    if action is None or not _pay(ctx, action):
+    if action is None or not row.get("free") and not _pay(ctx, action):
         return
     caster, targets = state.actors[event["actor"]], [state.actors[key] for key in event["targets"] if state.actors[key].active]
     place, spot = caster.position, Position.model_validate(event["destination"]) if event["destination"] else None

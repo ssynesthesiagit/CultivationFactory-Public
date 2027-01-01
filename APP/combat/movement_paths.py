@@ -61,7 +61,7 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
     if not count:
         return 0
     actual, blocked = forced_steps(engine, actor, path[1:count+1], source, intent, count, report_contact=True,
-                                  source_actor_id=source_actor_id, through=through)
+                                  source_actor_id=source_actor_id, through=[engine.state.actors[source_actor_id]] if through else ())
     return (len(actual)-1) * engine.grid.square_size_ft
 
 
@@ -93,13 +93,14 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
                and int(ev.payload.get('reduced_to', 0)) > 0 for ev in engine.events[before:]))))
 
 
-def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False, pushed=False, through=False):
+def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False, pushed=False, through=()):
     """Internal shared executor after forced-movement reactions reduced distance.
 
     Typed push/pull feeds its directional route here; plug-ins use resolve above.
     Returns (actual path, collision square). Separate forced checkpoints prevent
     willing-only riders from answering a push. end_supported stops before unsupported
     squares unless the mover can fly or hover, without reporting a collision.
+    ``through``: the creatures whose space it may cross.
     Existing zone effects resolve first
     at each landed step, so later callbacks cannot spend against a stale mover.
     """
@@ -114,8 +115,8 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
         if not valid():
             break
         occupied = engine._occupied_volumes_except(actor.entity_id)
-        if through:
-            occupied = occupied - set(engine._actor_volume(engine.state.actors[source_actor_id]))
+        for other in through:
+            occupied = occupied - set(engine._actor_volume(other))
         if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=occupied,
                                       footprint=engine._footprint(actor)):
             blocked = nxt
@@ -126,8 +127,8 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
         if interruptions or not valid():
             break
         occupied = engine._occupied_volumes_except(actor.entity_id)
-        if through:
-            occupied = occupied - set(engine._actor_volume(engine.state.actors[source_actor_id]))
+        for other in through:
+            occupied = occupied - set(engine._actor_volume(other))
         if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=occupied,
                                       footprint=engine._footprint(actor)):
             blocked = nxt

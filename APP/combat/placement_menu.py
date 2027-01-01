@@ -299,6 +299,10 @@ def search(engine, root, context, *, budget=None, held=None):
     points = [Position(x=(i // len(levels)) % width,
                        y=i // (len(levels) * width), z=levels[i % len(levels)])
               for i in sorted(indices)]
+    ground = action and ((action.parameters.get('typed') or {}).get('area') or {}).get('on_own')
+    if ground:  # aimed only at a field of its own: nothing else is worth looking at
+        from .zones import owned
+        points = [Position(x=c.x, y=c.y, z=z) for zone in owned(engine, actor, ground) for c in zone.affected_cells for z in levels]
     controller = LocalDeterministicController()
     from .gate4_controller import _deals_damage
     strike_available = any(_deals_damage(c) for c in context.legal_candidates)

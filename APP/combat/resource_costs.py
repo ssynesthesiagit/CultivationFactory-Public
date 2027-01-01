@@ -98,7 +98,7 @@ def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
 
 def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies.
-    A resource_id of "held_in_<state>" spends a stored amount instead of pool points.
+    A resource_id of "held_in_<state>" spends a stored amount instead of pool points. ``choose`` False: as much as it can, nobody is asked.
     "reserve": {"amount": 2, "on_fail": [...]} spends those extra units on a replacement for the save's damage."""
     from .typed_executor import active, pool_of, run_effects
     from .save_context import pick
@@ -115,7 +115,9 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
         if row.get("maximum_formula"):
             worth = int(ctx.formula(str(row["maximum_formula"])) or 0)
             maximum = worth if maximum is None else min(maximum, worth)
-        extra = _choose_extra(ctx, store or resource, max(0, min(int(maximum or 0) - counted, left)), str(ctx.action.display_name))
+        extra = max(0, min(int(maximum or 0) - counted, left))
+        if row.get("choose") is not False:
+            extra = _choose_extra(ctx, store or resource, extra, str(ctx.action.display_name))
     else:
         extra = left
     if held and extra:
