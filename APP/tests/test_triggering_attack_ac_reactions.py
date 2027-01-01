@@ -158,3 +158,26 @@ def test_a_ward_forged_from_an_answer_to_attacks_guards_against_the_next_one():
     guarded = faced()
     f.foe_hits()
     assert guarded == faced() + 4  # its Proficiency Bonus, spent on the first attack
+
+
+def test_sudden_aegis_turns_a_hit_into_a_miss_and_stays_up():
+    """You or a friend, against the blow that set it off and every other until the guarded one's next turn."""
+    from tests.foundation_fight import ALLY, FOE, ME, Fight
+    from tests.h1_support import script, use
+
+    for guarded in (ME, ALLY):
+        f = Fight(["tianxia.talent.protection.sudden_aegis_reaction"], cl=5, qi=9, allies=["FIRE_BASE_IGNITE"])
+        who = f.e.state.actors[guarded]
+        f.foe.position, f.ally.position = (f.me.position.model_copy(update={"x": f.me.position.x + steps}) for steps in (1, 2))
+
+        def blow(die, answered):
+            f.me.reaction_available, f.foe.action_available = answered, True
+            f.e.state.current_actor_id = FOE
+            script(f.e, [die, 3, 3])
+            return next(e.payload for e in use(f.e, "Unarmed Strike", guarded, actor_id=FOE) if e.event_type == "ATTACK_ROLLED")
+
+        plain = blow(2, False)
+        die = plain["target_ac"] - plain["total"] + 4  # hits by 2
+        blow(die, True)
+        assert who.current_hp == who.maximum_hp and f.pool("qi") == 7 and not f.me.reaction_available
+        assert blow(die, False)["target_ac"] == plain["target_ac"] + 5 and who.current_hp == who.maximum_hp
