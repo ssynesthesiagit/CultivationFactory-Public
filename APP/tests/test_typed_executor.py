@@ -6164,6 +6164,18 @@ def test_celestial_disc_sweep_rolls_one_modifier_and_asks_damage_type_in_play(mo
     assert not any(c.condition_id == "condition:typed.prone" for c in target.conditions.values())
 
 
+def test_two_questions_under_one_name_get_their_own_answers():
+    """A strike of two types with a rider of two other types: the strike's answer was
+    handed to the rider, which refused it, and the whole strike was taken back."""
+    engine = _chooser_engine()
+    asked = _chooser_answers(engine, lambda options: options[-1:])
+    ctx = _chooser_context(engine, engine.state.actors[FOE])
+    row = {"owner_chooses_type": True}
+    kinds = ["BLUDGEONING", "FORCE"], ["COLD", "NECROTIC"], ["BLUDGEONING", "FORCE"]
+    assert [typed_executor.owner_damage_type(ctx, row, two, [ctx.target]) for two in kinds] == ["FORCE", "NECROTIC", "FORCE"]
+    assert len(asked) == 2  # the first question came up again and kept its answer
+
+
 def test_cover_ally_ac_bonus_scales_at_cl11_in_play():
     """OLDDATAODRC4F1 (Bible 62_shield.md:31,46): Cover Ally grants the Active Defense
     AC increase, +3 from CL 11, at both amount readers (the triggering-reaction

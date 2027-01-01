@@ -6993,7 +6993,8 @@ def block_toggle_augment(ctx: Context, effect: dict[str, Any]) -> None:
 def _ordinary(ctx: Context, effect: dict[str, Any]) -> dict[str, Any]:
     """A Hide or Search an ability grants is the creature's ordinary one: its bonus, its mode, where it may Hide."""
     return {**next(action.parameters["typed"]["effects"][0] for action in ctx.engine.action_catalog.values()
-                   if action.owner_id == ctx.actor.entity_id and (action.parameters or {}).get("stealth") == effect["type"]), **effect}
+                   if action.owner_id == ctx.actor.entity_id and (action.parameters or {}).get("stealth") == effect["type"]
+                   and action.parameters.get("basic")), **effect}
 
 
 def block_hide(ctx: Context, effect: dict[str, Any]) -> None:
@@ -11083,7 +11084,7 @@ def owner_damage_type(ctx: Any, effect: dict[str, Any], kinds: list[str], target
     from .needle import CHOICE, ask
 
     best = choose_damage_type(ctx, list(kinds), list(targets))
-    name = str(effect.get("source_name") or "Feature")
+    name = str(effect.get("source_name") or ctx.action.display_name)
     target = targets[0] if targets else None
     slug = re.sub(r"[^a-z0-9_]+", "_", str(effect.get("source_feature") or name).lower())
     # The prompt names the feature, the action it rides on and the creature hit, as every owner prompt does (rule 9).
