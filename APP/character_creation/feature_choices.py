@@ -12,6 +12,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.core import FoundryError
+from path_keys import path_name
+from rule_files import rule_json
 
 
 @lru_cache(maxsize=1)
@@ -229,39 +231,17 @@ def repeatable(record_id):
     return bool((contracts().get(record_id, {}).get("acquisition") or {}).get("repeatable"))
 
 
-def picked_components(block):
-    """An Aspect's own base abilities. Of a base the player picks one of ("Choose 1 when learning ..."), only the picked one,
-    and the first printed until the pick is made."""
-    ids = list(block.get("automatic_aspect_component_record_ids") or [])
-    for contract in contracts().values():
-        options = [option["id"] for option in contract["options"]]
-        if contract.get("acquisition") and options[0] in ids:
-            picked = block.get(contract["acquisition"]["field"]) or options[:1]
-            ids = [key for key in ids if key not in options or key in picked]
-    return ids
-
-
-def acquisition_menu(sheet, record_id=None):
-    """The same source-bound menu for Aspect gains, talent gains and missing choices.
-
-    Pending choices are counted from ownership, never inferred from combat options.
-    One pending choice is offered at a time so repeated selections must differ.
-    """
-    block = sheet.get("aspects_and_talents") or {}
+def gained(block):
+    """By field, the features that each let the character pick one, answered or not."""
     aspects = block.get("aspect_record_ids") or []
     learned = block.get("learned_talent_record_ids") or []
     trained = block.get("trained_choices") or []
-    due, recorded = {}, {}
+    due = {}
     for feature_id, contract in contracts().items():
         acquisition = contract.get("acquisition")
         if not acquisition:
             continue
-        field = acquisition["field"]
-        aliases = {value.casefold(): o["id"] for o in contract["options"] for value in (o["id"], o["name"])}
-        recorded[field] = [aliases.get(str(v).casefold(), v) for v in block.get(field) or []]
-        if record_id is not None:
-            count = int(record_id in (feature_id, acquisition.get("aspect_id"), acquisition.get("talent_id")))
-        elif acquisition.get("aspect_id"):
+        if acquisition.get("aspect_id"):
             count = int(acquisition["aspect_id"] in aspects)
         else:
             tid = acquisition["talent_id"]
@@ -270,7 +250,69 @@ def acquisition_menu(sheet, record_id=None):
             creation_count = sum(r.get("record_id") == tid for r in trained)
             creation_count += int(block.get("background_talent_record_id") == tid)
             count = max(learned.count(tid), creation_count)
-        due.setdefault(field, []).extend([feature_id] * count)
+        due.setdefault(acquisition["field"], []).extend([feature_id] * count)
+    return due
+
+
+def picked_components(block):
+    """An Aspect's own base abilities, each with its parts. Of a base the player picks one of ("Choose 1 when learning ..."), only
+    the picked ones, the next printed for every pick not made yet, and one that an Insight of the character comes ``with``."""
+    ids = list(block.get("automatic_aspect_component_record_ids") or [])
+    insights, due = set(block.get("cultivation_insight_record_ids") or []), gained(block)
+    for contract in contracts().values():
+        options = [option["id"] for option in contract["options"]]
+        if contract.get("acquisition") and options[0] in ids:
+            field = contract["acquisition"]["field"]
+            made = list(block.get(field) or [])
+            picked = [*[*made, *(key for key in options if key not in made)][:max(1, len(made), len(due.get(field, ())))],
+                      *(option["id"] for option in contract["options"] if insights.intersection(option.get("with", ())))]
+            ids = [key for key in ids if key.split("#")[0] not in options or key.split("#")[0] in picked]
+    return ids
+
+
+def unmet(option, paths, aspects):
+    """What somebody on these Paths, with these Aspects, lacks for an option that ``needs`` something."""
+    needs = option.get("needs") or {}
+    if len(aspects) <= needs.get("other_aspects", -1):
+        return f"Needs {needs['other_aspects']} other Aspects."
+    if needs.get("paths") and not set(paths).intersection(needs["paths"]):
+        return f"Needs the Path of {' or '.join(map(path_name, needs['paths']))}."
+    return None
+
+
+def begins(owner):
+    """The talents that the page of an Aspect names for the first one: for the Aspect, or for one of the forms to pick from."""
+    return rule_json(Path(__file__).resolve().parents[1] / "rules/first_talents.json").get(owner, ())
+
+
+def first_talents(aspect_id, forms, talents):
+    """Those of these talents that a new Aspect may begin with in one of these ``forms``: the named ones, and every one where
+    the page names none or none of them is left."""
+    named = {key for owner in (aspect_id, *forms) for key in begins(owner)}
+    return [key for key in talents if key in named] or list(talents)
+
+
+def acquisition_menu(sheet, record_id=None, *, replay=False):
+    """The same source-bound menu for Aspect gains, talent gains and missing choices. A ``replay`` of recorded choices does not
+    ask again what they needed.
+
+    Pending choices are counted from ownership, never inferred from combat options.
+    One pending choice is offered at a time so repeated selections must differ.
+    """
+    block = sheet.get("aspects_and_talents") or {}
+    aspects = block.get("aspect_record_ids") or []
+    identity = sheet.get("identity") or {}
+    paths = identity.get("path_ids") or (sheet.get("path_and_subpath") or {}).get("path_record_ids") or []
+    due, recorded = gained(block) if record_id is None else {}, {}
+    for feature_id, contract in contracts().items():
+        acquisition = contract.get("acquisition")
+        if not acquisition:
+            continue
+        field = acquisition["field"]
+        aliases = {value.casefold(): o["id"] for o in contract["options"] for value in (o["id"], o["name"])}
+        recorded[field] = [aliases.get(str(v).casefold(), v) for v in block.get(field) or []]
+        if record_id and record_id in (feature_id, acquisition.get("aspect_id"), acquisition.get("talent_id")):
+            due.setdefault(field, []).append(feature_id)
     result = []
     for field, features in due.items():
         if record_id is None:
@@ -280,7 +322,7 @@ def acquisition_menu(sheet, record_id=None):
             row, = menu([{"canonical_id": feature_id, "display_name": contract["name"]}])
             row["exhausted_reason"] = "All options for " + row["name"] + " are already known."
             row["options"] = [o for o in row["options"]
-                              if not set(o["grants"][field]).intersection(recorded[field])]
+                              if not set(o["grants"][field]).intersection(recorded[field]) and (replay or not unmet(o, paths, aspects))]
             if row["options"] or record_id is not None:
                 result.append(row)
     return result
@@ -359,7 +401,7 @@ def project_acquisitions(sheet, answers=()):
     block = sheet.setdefault("aspects_and_talents", {})
     for answer in answers:
         feature_id = answer["feature_id"]
-        rows = [r for r in acquisition_menu(sheet) if r["feature_id"] == feature_id]
+        rows = [r for r in acquisition_menu(sheet, replay=True) if r["feature_id"] == feature_id]
         grant = _resolve_menu(rows, {feature_id: answer["choice"]})[feature_id]
         field = contracts()[feature_id]["acquisition"]["field"]
         block.setdefault(field, []).extend(grant[field])

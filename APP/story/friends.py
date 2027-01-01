@@ -74,8 +74,9 @@ def move(model: dict, view: dict) -> tuple[str, str]:
         path = way["paths"][0]
         opens = way["opens"][path]
         home = next(h for h in offer["homes"] if h["id"] in opens["homes"])
-        arts = [art for art in (*opens["arts"], *home["arts"][path]) if art != home["art"]]
-        return "vow", " | ".join((way["name"], path, way["scriptures"][path][0]["id"], next(iter(offer["kits"][path])), home["id"], *arts[:2], ""))
+        first = next(art for art in opens["firsts"] if art != home["art"])
+        second = next(art for art in (*opens["arts"], *home["arts"][path]) if art not in (home["art"], first))
+        return "vow", " | ".join((way["name"], path, way["scriptures"][path][0]["id"], next(iter(offer["kits"][path])), home["id"], first, second, ""))
     if fight := view["fight"]:
         return "fight", str(fight["friend"]) if fight["waits"] and fight["friend"] in fight["joins"] else ""
     story, moves = page(view)

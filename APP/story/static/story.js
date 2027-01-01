@@ -583,6 +583,13 @@ function pick(label, rows, change = () => {}) {
   return all;
 }
 const asked = art => art.asks.map(one => ({ key: one.id, name: one.name, means: one.text }));  // an art that leaves something to whoever learns it
+/** The art that a new Way begins with, and what it leaves open of the Way. */
+function begins(firsts) {
+  const of = pick("Of these, yours", []), fits = () => of.fill(firsts.filter(one => one.key === art.chosen).flatMap(asked));
+  const art = pick("The art it begins with", firsts.map(each => priced(each)), fits), all = el("div", {}, art, of);
+  fits();
+  return Object.defineProperty(all, "chosen", { get: () => [art.chosen, of.chosen].filter(Boolean).join("=") });
+}
 const priced = (one, pool = paid(one), from = "") => ({ key: one.key, name: from ? `${one.name}, of the ${from}` : one.name, means: `${one.cost ? `It takes ${one.cost} ${pool}. ` : ""}${one.inward ? `${one.inward} ` : ""}${one.about}` });
 
 /** Each Way can take one lasting version. The arts chosen alongside it must still be open. */
@@ -622,6 +629,7 @@ function reading() {
   const books = el("fieldset"), kit = el("fieldset"), known = el("textarea", { id: "known", rows: 2, maxLength: 240 }), none = el("textarea", { id: "none", rows: 2, maxLength: 600 });
   const path = pick(Object.values(ways[0].scriptures)[0][0].paths.length > 1 ? "The path you begin with" : "Your path", [], () => paths());
   const home = pick("What home taught you", [], () => arts()), first = pick("", [], () => arts()), second = pick("And one more", [], () => arts());
+  const left = { home: pick("Of these, yours", [], () => arts()), first: pick("Of these, yours", [], () => arts()), second: pick("Of these, yours", []) };  // what the three leave open
   /** What hangs on the path: the scriptures, and the gear. */
   function paths() {
     books.replaceChildren(el("legend", {}, alone ? "Three scriptures came down this road before you. You hear the first pages of one." : "The first pages of a scripture are read to you. Say which."),
@@ -637,8 +645,12 @@ function reading() {
     const { pool } = PATHS[path.chosen], known = view.offer.arts[path.chosen];
     home.fill(homes().map(one => ({ ...priced({ ...known[one.art], name: one.name }, pool, one.way), key: one.id })));
     const of = homes().find(one => one.id === home.chosen), free = (keys, ...not) => keys.filter(key => ![of.art, ...not].includes(key)).map(key => known[key]);
-    first.fill(free(open().arts).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
+    first.fill(free(Object.keys(open().firsts)).map(one => priced(one, pool)), `Your first art of the ${way().name}`);
     second.fill([...free(open().arts, first.chosen).map(one => priced(one, pool)), ...of.way === way().name ? [] : free(of.arts[path.chosen], first.chosen).map(one => priced(one, pool, of.way))]);
+    const both = of.way === way().name, had = () => [left.home.chosen, left.first.chosen];
+    left.home.fill(both ? [] : asked({ asks: of.asks[path.chosen] }));
+    left.first.fill(asked({ asks: open().firsts[first.chosen] }));
+    left.second.fill(asked(known[second.chosen]).filter(one => !had().includes(one.key)));
   }
   const turn = () => { path.fill(way().paths.map(one => ({ key: one, name: one, means: `${PATHS[one].means} It rests on your ${rests[one]}. ${odd[one] || ""}` }))); paths(); };
   const form = el("form", { className: "reading", onchange: event => { if (event.target.name === "way") turn(); },
@@ -646,9 +658,9 @@ function reading() {
   el("fieldset", {}, el("legend", {}, "These Ways come closest to who you are. Take one, or say that none of them is yours."), ways.map((one, at) => card("way", one.name, !at, `${one.name}, ${one.kind === "plain" ? "a plain skill" : "a power"}`,
     one.why && el("span", { className: "deed" }, one.why), el("span", {}, one.does), el("span", { className: "muted" }, `When it goes wrong: ${one.wrong}`)))),
   el("div", { className: "group" }, el("label", { htmlFor: "none" }, "None of them is yours? Say what you want instead, and others come. Or ask about any Way."), none, button("Say it", () => none.value.trim() ? send("you", plainly(none.value)) : none.focus())),
-  path, books, kit, home, first, second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
+  path, books, kit, home, left.home, first, left.first, second, left.second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
   form.dataset.decision = "vow";
-  form.marked = () => ({ vow: [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ") });
+  form.marked = () => ({ vow: [taken("way"), path.chosen, taken("book"), taken("kit"), ...Object.entries({ home, first, second }).map(([name, art]) => [art.chosen, left[name].chosen].filter(Boolean).join("=")), plainly(known.value)].join(" | ") });
   turn();
   return form;
 }
@@ -993,7 +1005,7 @@ function library(idle) {
     ...floors.map(floor => el("details", { open: floor.number === 1 && !!floor.books },
       el("summary", {}, "Floor " + floor.number + (floor.books ? "" : " · closed")), el("p", {}, floor.words),
       floor.books && group("On the shelves", floor.books.map(book => {
-        const first = pick("The art it begins with", book.firsts.map(each => priced(each)));
+        const first = begins(book.firsts);
         return el("li", { className: "entry" }, el("strong", {}, book.name), el("p", {}, book.about), book.why && el("p", { className: "muted" }, book.why),
           !!book.moves.length && el("details", {}, el("summary", {}, "What is in it"), ...techniques(book.moves, idle && book.actions.train, key => send("library", "train | " + book.name + "=" + key))),
           idle && first, el("div", { className: "act-row" }, ...Object.entries(book.actions).map(([key, text]) => key === "train"
@@ -1275,7 +1287,7 @@ function techniques(moves, ready, learn) {
 
 /** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
 function book(one, idle) {
-  const { look, mend, seal, moves, read, study, pages, donate, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
+  const { look, mend, seal, moves, read, study, pages, donate, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => begins(firsts));
   const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
   return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure), ...taught ? method(taught) : [],
     mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),
@@ -1728,7 +1740,7 @@ function cultivation(match) {
     group("Jade tablets", view.journal.tablets.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name),
       small("In hand: " + (one.held.join(", ") || "none") + ". Learned: " + (one.learned.join(", ") || "none") + "."), ...one.clues.map(small)))),
     group("Open to you", open.filter(match).map(one => {
-      const first = pick("The art it begins with", (one.firsts || []).map(each => priced(each)));
+      const first = begins(one.firsts || []);
       return entry(one, small(one.shut || `Learning it alone takes ${long(one.days)}, and Cultivation against ${one.dc}. A manual or a teacher would give you a second roll.`),
         idle && !one.shut && first, idle && !one.shut && button("Learn it alone", () => send("learn", `${one.said}=${first.chosen}`)));
     })),

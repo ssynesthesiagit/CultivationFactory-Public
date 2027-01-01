@@ -5404,6 +5404,9 @@
           "qiweaving_packages": [
             "QIWEAVING_BASE_HARMONIC_PACKAGE"
           ]
+        },
+        "needs": {
+          "other_aspects": 2
         }
       },
       {
@@ -5426,6 +5429,127 @@
       "repeatable": true
     },
     "options_of": "TAL_QIWEAVING_UNWEAVE_PATTERN"
+  },
+  "BEASTMASTERY_BASE_RIDER_PACKAGE": {
+    "source_id": "BEASTMASTERY_BASE_RIDER_PACKAGE",
+    "name": "Beastmastery Package",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.beastmastery",
+      "field": "beastmastery_packages"
+    },
+    "options": [
+      {
+        "id": "BEASTMASTERY_BASE_RIDER_PACKAGE",
+        "name": "Rider",
+        "grants": {
+          "beastmastery_packages": [
+            "BEASTMASTERY_BASE_RIDER_PACKAGE"
+          ]
+        }
+      },
+      {
+        "id": "BEASTMASTERY_BASE_TAMER_PACKAGE",
+        "name": "Tamer",
+        "grants": {
+          "beastmastery_packages": [
+            "BEASTMASTERY_BASE_TAMER_PACKAGE"
+          ]
+        }
+      }
+    ]
+  },
+  "TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE": {
+    "source_id": "TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE",
+    "name": "Extra Beastmastery Package",
+    "acquisition": {
+      "talent_id": "TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE",
+      "field": "beastmastery_packages"
+    },
+    "options_of": "BEASTMASTERY_BASE_RIDER_PACKAGE"
+  },
+  "GUARDIAN_BASE_CHALLENGE_PRACTICE": {
+    "source_id": "GUARDIAN_BASE_CHALLENGE_PRACTICE",
+    "name": "Guardian Practice",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.guardian",
+      "field": "guardian_practices"
+    },
+    "options": [
+      {
+        "id": "GUARDIAN_BASE_CHALLENGE_PRACTICE",
+        "name": "Challenge",
+        "grants": {
+          "guardian_practices": [
+            "GUARDIAN_BASE_CHALLENGE_PRACTICE"
+          ]
+        }
+      },
+      {
+        "id": "GUARDIAN_BASE_PATROL_PRACTICE",
+        "name": "Patrol",
+        "grants": {
+          "guardian_practices": [
+            "GUARDIAN_BASE_PATROL_PRACTICE"
+          ]
+        }
+      }
+    ]
+  },
+  "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
+    "source_id": "TAL_GUARDIAN_EXPANDED_GUARDIAN",
+    "name": "Expanded Guardian",
+    "acquisition": {
+      "talent_id": "TAL_GUARDIAN_EXPANDED_GUARDIAN",
+      "field": "guardian_practices"
+    },
+    "options_of": "GUARDIAN_BASE_CHALLENGE_PRACTICE"
+  },
+  "SWORD_BASE_SWORD_IN_HAND": {
+    "source_id": "SWORD_BASE_SWORD_IN_HAND",
+    "name": "Sword Practice",
+    "acquisition": {
+      "aspect_id": "tianxia.aspect.sword",
+      "field": "sword_practices"
+    },
+    "options": [
+      {
+        "id": "SWORD_BASE_SWORD_IN_HAND",
+        "name": "Sword in Hand",
+        "grants": {
+          "sword_practices": [
+            "SWORD_BASE_SWORD_IN_HAND"
+          ]
+        }
+      },
+      {
+        "id": "SWORD_BASE_SWORD_BEYOND_HAND",
+        "name": "Sword Beyond Hand",
+        "grants": {
+          "sword_practices": [
+            "SWORD_BASE_SWORD_BEYOND_HAND"
+          ]
+        },
+        "needs": {
+          "paths": [
+            "tianxia.path.qi_cultivation",
+            "tianxia.path.spirit_awakening",
+            "tianxia.path.chakra"
+          ]
+        },
+        "with": [
+          "insight.sword-body-adept"
+        ]
+      }
+    ]
+  },
+  "TAL_SWORD_DUAL_PRACTICE": {
+    "source_id": "TAL_SWORD_DUAL_PRACTICE",
+    "name": "Dual Practice",
+    "acquisition": {
+      "talent_id": "TAL_SWORD_DUAL_PRACTICE",
+      "field": "sword_practices"
+    },
+    "options_of": "SWORD_BASE_SWORD_IN_HAND"
   },
   "insight.empty-hand-twin-form": {
     "source_id": "insight.empty-hand-twin-form",

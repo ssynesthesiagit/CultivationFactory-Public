@@ -8,7 +8,6 @@ what is allowed (creation/shaped.py). What is legal the rules say; what the play
 from __future__ import annotations
 
 from collections import Counter
-from contextlib import suppress
 from functools import lru_cache
 from itertools import combinations, product
 import json
@@ -27,7 +26,6 @@ from factory_authoring.starting_kits import background_kit, item_definition, kit
 from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
 from proficiency_bonus import ability_cap
-from story import models
 
 from . import core, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
@@ -380,7 +378,7 @@ class Character:
         lines = {menus.text(key)["name"]: told(self.rules, key, 300) for key in keys}
         base = {}
         for aspect in dict.fromkeys(self.aspects()):
-            for key in (key for key in base_ability_index().get(aspect, []) if "#" not in key):
+            for key in (key for key in base_ability_index().get(aspect, []) if "#" not in key and key in self.walk.have["talents"]):
                 shown = menus.text(key)
                 base.setdefault(shown["text"], f"{shown['name']} ({short(menus.names[aspect])}): {told(self.rules, key, 700)}")
         return "\n".join([*(f"- {name}: {text}" for name, text in lines.items()), *(f"- {text}" for text in base.values())])
@@ -565,15 +563,6 @@ def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], model: dict, *
     if one.draft["level"] >= 15 and (not chapters or "arts" in chapters):
         one.immortal()
     return one.draft
-
-
-def warm(rules: Any, model: dict) -> None:
-    """Let a local model read what there is to choose from while the player still thinks: the first words then come seven seconds sooner."""
-    def read() -> None:
-        with suppress(OSError):
-            models.ahead(model, lists(rules)["system"], DIRECTION[:20])
-
-    Thread(target=read, daemon=True).start()
 
 
 def stream(rules: Any, draft: dict, model: dict, *, done: Callable[[dict], Any], **how: Any) -> Iterator[str]:

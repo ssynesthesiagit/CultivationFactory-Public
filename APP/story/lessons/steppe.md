@@ -161,7 +161,7 @@ Inside: Your hand goes to the purse at the first question. At the second it goes
 After: The Flint pours tea and uses up another word on you.
 
 ## The Grey Mare's Bad Side
-saddle sore | town | dawn | art One Rider, One Beast
+saddle sore | town | dawn | art Acrobatic Mount
 See: In Rope Street a grey mare backs up to a mounting block with a folded blanket in her teeth. You see a one-legged saddler climb on from the wrong side. They go over a rail together so smoothly the blanket hardly stirs.
 Closer: Ask the saddler for a ride. He points you to the mare. Let her lay the blanket where she likes and wait for her to put a foot on the block beside yours.
 Way: Earn her company by walking out together or let her choose the way home.

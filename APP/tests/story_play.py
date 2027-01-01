@@ -15,7 +15,7 @@ QI = "Qi Cultivation"  # the path that everybody walks here who wakes
 class Sheets:
     """Stands in for the game's own character sheets, which need the whole game around them."""
     ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
-    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS), "asks": dict.fromkeys(dao.PATHS, [])}
 
     VERSIONS = [{"id": "version.air.breath_bound_scripture", "group": "Way of Air", "name": "Breath-Bound Scripture", "line": "Hold your breath."},
                 {"id": "version.water.salt_bitter_scripture", "group": "Way of Water", "name": "Salt-Bitter Scripture", "line": "Water burns wounds."},
@@ -26,7 +26,7 @@ class Sheets:
         self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = {}, [], [], {}, {"won": 0}, {}, [], {}
 
     def offer(self, background, ways):
-        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
+        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "firsts": dict.fromkeys(self.ARTS, []), "homes": ["HOME"]} for path in dao.PATHS} for way in ways}, "asks": dict.fromkeys(dao.PATHS, {})}
 
     def build(self, one, learned=(), **_):
         data = one["data"]
@@ -64,7 +64,7 @@ class Sheets:
         one["body"] = self.of(one)
 
     def first(self, one, aspect):
-        return ["tianxia.talent.air.cutting_wind_cutting", "tianxia.talent.air.clear_the_air_flowing_step"]
+        return {"tianxia.talent.air.cutting_wind_cutting": [], "tianxia.talent.air.clear_the_air_flowing_step": []}
 
     def opens(self, one, aspect, art):
         self.kept[one["data"]["project"]]["learned"][aspect] = 1
@@ -335,7 +335,9 @@ def make_play(tmp_path, monkeypatch):
 def vow(seen, way, path, option, said=""):
     """What the page sends when somebody has chosen how they wake, and perhaps said what they know about themselves."""
     this = next(one for one in seen["offer"]["ways"] if one["name"] == way)
-    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], *this["opens"][path]["arts"][:2], said))
+    first = next(iter(this["opens"][path]["firsts"]))
+    second = next(art for art in this["opens"][path]["arts"] if art != first)
+    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], first, second, said))
 
 
 def scene_is(play, who, left):

@@ -520,8 +520,9 @@ def gains(scene, kind: str, this: dict, key: str, first: str, how: str, book: st
     """What has been learned is theirs, and with an art of another Way that Way stands open to them. Returns the art that came of it."""
     one, bodies = scene.actor, scene.world.bodies
     if kind == "way":
-        key = first or mortal.chance.choice(bodies.first(one, key))
-        bodies.opens(one, this["aspect"], key)
+        first = first or mortal.chance.choice([*bodies.first(one, key)])
+        bodies.opens(one, this["aspect"], first)
+        key = first.partition("=")[0]
     elif this["aspect"] in one["body"]["learned"]:
         bodies.learn(one, key)
     else:
@@ -677,7 +678,8 @@ def lessons(scene) -> dict[str, dict]:
             if (own := dao.follows(who)) and own not in arts.met(one) and not aspect_versions.refused(own, arts.held(one)):
                 out[f"Learn {subject('version', own)['name']} from {who['name']}"] = {"who": who, "kind": "version", "id": own}
         elif room and allows(one, way["record"], taught=True) and (firsts := scene.world.bodies.first(one, way["record"])):
-            out[f"Learn the {way['name']} from {who['name']}"] = {"who": who, "kind": "way", "id": way["record"], "first": dice.choice(firsts)}
+            art = dice.choice([*firsts])
+            out |= {f"Learn the {way['name']}{form['name'] and ', ' + form['name'] + ','} from {who['name']}": {"who": who, "kind": "way", "id": way["record"], "first": f"{art}={form['id']}"} for form in firsts[art] or [{"id": "", "name": ""}]}
     return out
 
 
@@ -777,7 +779,7 @@ def _view(scene, item: dict) -> dict:
             "look": None if seal or data.get("known") or "of" in spec else {"dc": 10 + 3 * this["grade"], "skill": best(one, LOOKS), "ready": ready},
             "mend": {"city": data["leaves"], "here": here == data["leaves"], "dc": FINDS, "skill": best(one, SEEKS), "cost": mortal.coins(_asked(item)), "ready": ready, "can": here == data["leaves"] and ready and one["data"]["coin"] >= _asked(item)} if torn else None,
             "shut": shut, "kind": spec["teaches"], "method": {key: dao.methods()[spec["id"]][key] for key in ("text", "holds", "rises", "does")} if spec["teaches"] == "method" else None, "dc": dc, "twice": twice and bool(data.get("known")) and not torn, "days": 7 if spec["teaches"] == "method" else PORES if spec["teaches"] == "version" else one["data"].get("halves", {}).get(spec["id"], 0),
-            "wakes": not one["body"]["level"], "firsts": [{key: each[key] for key in ("key", "name", "cost", "inward", "about")} for each in (arts.art(key, *one["body"]["walks"]) for key in world.bodies.first(one, spec["id"]))] if spec["teaches"] == "way" and not shut else []}
+            "wakes": not one["body"]["level"], "firsts": [{**{key: each[key] for key in ("key", "name", "cost", "inward", "about")}, "asks": asks} for art, asks in world.bodies.first(one, spec["id"]).items() for each in [arts.art(art, *one["body"]["walks"])]] if spec["teaches"] == "way" and not shut else []}
 
 
 def view(scene) -> dict:

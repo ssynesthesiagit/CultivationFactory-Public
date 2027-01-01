@@ -147,7 +147,7 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
 
     # A whole Way, and somebody who shares another one with them
     way, now, _ = gets("way", "tianxia.aspect.air", "whole", known=True)
-    assert now()["twice"] and [first["key"] for first in now()["firsts"]] == world.bodies.first(None, "")
+    assert now()["twice"] and [first["key"] for first in now()["firsts"]] == [*world.bodies.first(None, "")]
     does("train", f"{way}={now()['firsts'][1]['key']}", True)
     assert knows("tianxia.talent.air.clear_the_air_flowing_step") and "tianxia.aspect.air" in world.bodies.of(world.thing(who["player"]))["learned"]
     with world.saving():

@@ -578,7 +578,7 @@ def known(sheet: dict[str, Any]) -> dict[str, Any]:
     identity = sheet.get("identity") or {}
     paths_block = sheet.get("path_and_subpath") or {}
     block = sheet.get("aspects_and_talents") or {}
-    talents = set(block.get("learned_talent_record_ids") or []) | set(block.get("automatic_aspect_component_record_ids") or [])
+    talents = set(block.get("learned_talent_record_ids") or []) | set(feature_choices.picked_components(block))
     if block.get("background_talent_record_id"):
         talents.add(block["background_talent_record_id"])
     paths = list(identity.get("path_ids") or paths_block.get("path_record_ids") or [])
@@ -671,6 +671,10 @@ def talent_status(record: dict[str, Any], have: dict[str, Any], won: bool = Fals
     if str(record.get("prerequisite_evaluation_status") or "").startswith("UNRESOLVED"):
         gm = True
         reasons.append(f"GM: {record.get('raw_prerequisite_text') or 'prerequisite the rules cannot check'}")
+    if (contract := feature_choices.contracts().get(record["canonical_talent_id"], {})).get("acquisition"):
+        closed = [feature_choices.unmet(option, have.get("paths", ()), have["aspects"]) for option in contract["options"] if option["id"] not in have["talents"]]
+        if all(closed):
+            reasons.append(closed[0] if closed else "You have learned all of it.")
     if version := aspect_versions.closed(record["canonical_talent_id"], have["talents"]):
         reasons.append(f"closed by {version}")
     hard = [reason for reason in reasons if not reason.startswith("GM: ")]

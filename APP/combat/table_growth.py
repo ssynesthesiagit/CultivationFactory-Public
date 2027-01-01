@@ -140,11 +140,10 @@ def training(sheet: dict[str, Any]) -> list[str]:
 
 def standing(sheet: dict[str, Any], *, trained: Iterable[str] | None = None) -> dict[str, Any]:
     """What a character brings to the list of Insights: level, scores, resources, and how often it owns each record."""
-    from character_creation.feature_choices import picked_components, pool
+    from character_creation.feature_choices import pool
 
-    have, paths, block = ta.known(sheet), sheet.get("path_and_subpath") or {}, sheet.get("aspects_and_talents") or {}
-    talents = have["talents"] - set(block.get("automatic_aspect_component_record_ids") or [])
-    owned = Counter({*have["paths"], *have["aspects"], *talents, *picked_components(block)})
+    have, paths = ta.known(sheet), sheet.get("path_and_subpath") or {}
+    owned = Counter({*have["paths"], *have["aspects"], *have["talents"]})
     for field in ("subpath_record_ids", "path_feature_record_ids"):
         owned.update(paths.get(field) or [])
     owned.update(f"{pool(key)}#{pick['choice']}" for key, pick in (paths.get("feature_build_choices") or {}).items())
