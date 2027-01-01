@@ -51,10 +51,10 @@ function take(answer) {
 }
 
 const actions = {
-  choose(slot, picks, option, took) {
+  choose(places, option, took) {
     say(`${option.name} ${took ? "taken" : "let go"}`);
-    advice.delete(slot);
-    change(look.level, {...choices, [slot]: picks});
+    for (const slot in places) advice.delete(slot);
+    change(look.level, {...choices, ...places});
   },
   clear() {}, takeOff() {}, tryOn() {}, change: async () => "",
   known: record => texts.get(record),
