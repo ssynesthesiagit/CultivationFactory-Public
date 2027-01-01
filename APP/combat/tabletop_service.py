@@ -276,6 +276,16 @@ def _map_section(path: Path) -> dict[str, Any]:
     return {**table_section(battlefield_as_map(arena)), "map_id": None, "objects": objects}
 
 
+@functools.lru_cache(maxsize=2048)
+def _own_words(action: str) -> tuple[dict[str, Any], str, dict[str, Any] | None]:
+    """An action's row, its text and its card, from the action as JSON.  They are the same every turn of a fight."""
+    from .tabletop import engine_button_description, engine_button_layout
+
+    row = json.loads(action)
+    text = engine_button_description(row)
+    return row, text, engine_button_layout(row, fallback_text=text) if text.strip() else None
+
+
 class TabletopService:
     def __init__(self, combat: Any, data_root: Path):
         self.combat = combat
@@ -1417,7 +1427,7 @@ class TabletopService:
         ``economy`` is read from the action's own compiled row and is display only: nothing here gates, prices or
         hashes a candidate, so saved fights, candidate ids and the AI's own choice are untouched.
         """
-        from .tabletop import _cost_text, engine_button_description, engine_button_description_for_name, engine_button_layout, text_only, untyped_button_text
+        from .tabletop import _cost_text, engine_button_description_for_name, engine_button_layout, text_only, untyped_button_text
         from .settings_service import is_setting_action
 
         if engine is not None:
@@ -1429,8 +1439,7 @@ class TabletopService:
                 source = group["source_definition_id"]
                 action = engine.action_catalog.get(source)
                 if action is not None:
-                    row = action.model_dump(mode="json")
-                    text = engine_button_description(row)
+                    row, text, card = _own_words(action.model_dump_json())
                     group["economy"] = str(action.economy)
                     # A positive typed fact that pressing only stores a setting; the table may show it before the commit.
                     group["stores_setting"] = is_setting_action(action)
@@ -1475,7 +1484,7 @@ class TabletopService:
                 else:
                     # An engine candidate that is not a catalog action (Hold position).
                     row = {"source_definition_id": source, "display_name": group.get("label")}
-                    text = ""
+                    text, card = "", None
                 if not text.strip():
                     # A button with no rules entry of its own: the engine's built-in actions, a plug-in's
                     # "Feature: option" toggle or a standing choice. It used to reach the table with no rule
@@ -1487,7 +1496,7 @@ class TabletopService:
                     text = (untyped_button_text(row, owned, owned_ids=owned_ids)
                             or engine_button_description_for_name(group.get("label"), source, row.get("parameters")))
                 group["description"] = text
-                group["hover"] = engine_button_layout(row, fallback_text=text)
+                group["hover"] = card or engine_button_layout(row, fallback_text=text)
 
     @staticmethod
     def _button_states(engine: Any, shapes: dict[str, Any]) -> dict[str, Any]:
@@ -1759,6 +1768,7 @@ class TabletopService:
                 bearer, location = carry.item_location(engine, actor, item)
                 items.append({"key": item["key"], "name": item["name"], "weight_lb": item["weight_lb"], "quantity": item.get("quantity", 1),
                               "worn": location == "worn", "weapon": bool(item.get("weapon_action")), "held": bearer == actor_id,
+                              "text": item.get("text", ""),
                               "on_ground": location == "ground",
                               "drop": choices.get(("drop", item["key"])) if actor_id == (menu or {}).get("actor_id") else None,
                               "pickup": choices.get(("pickup", item["key"])) if actor_id == (menu or {}).get("actor_id") else None})
@@ -2754,23 +2764,13 @@ class TabletopService:
         from factory_authoring.owner_items import OwnerItemStore
 
         from .factory_compiler import equipment_list
-        from .treasure_equipment import given_item_key, wondrous_equipment
 
         owned = OwnerItemStore(self.combat.userdata_root / "owner_items").items(project_id)
         listing = equipment_list(sheet, owned, attuned, left_behind=left_behind)
         chosen = set(left_behind)
         kit = next((row["starting_kit"] for row in sheet["equipment"] if row.get("starting_kit")), {})
-        treasures = {**dict(wondrous_equipment(kit, owned)), **{given_item_key(index, item): item["record"] for index, item in enumerate(owned)},
-                     "treasure_weapon": kit.get("resolved_treasure_weapon"), "treasure_armor": kit.get("resolved_treasure_armor")}
-
-        def rules(row: dict[str, Any] | None) -> str:
-            """What a treasure does, as printed: its own text, its material, then each enchantment."""
-            row = row or {}
-            added = [f"**{one['name']}.** {one['text']}" for one in [*(row.get("enchantments") or []), *(row.get("enhancements") or [])]]
-            return "\n\n".join(filter(None, [row.get("text"), (row.get("material") or {}).get("property_text"), *added]))
-
         return {**listing, "coin_cc": kit.get("coin_cc"), "trinkets": [row["text"] for row in kit.get("trinkets") or []],
-                "items": [{**item, "left_behind": item["key"] in chosen, "text": rules(treasures.get(item["key"]))} for item in listing["items"]]}
+                "items": [{**item, "left_behind": item["key"] in chosen} for item in listing["items"]]}
 
     def save_attunement(self, project_id: str, keys: list[str] | None) -> dict[str, Any]:
         """Attune to these treasures: at most four slots; an unattuned treasure fights as its base

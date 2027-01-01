@@ -2167,7 +2167,8 @@ class Gate2Engine:
             return deny(source, 'HELD_WEAPON', 'You are not holding the weapon required for this action.')
         absent = action.parameters.get("requires_absent_condition")
         if absent and self._has_condition(actor, absent):
-            return deny(source, 'BLOCKING_CONDITION', 'An effect already on you prevents this action.')
+            from .presentation import condition_label
+            return deny(source, 'BLOCKING_CONDITION', f'{condition_label(absent)} is already on you.')
         blocked_flag = action.parameters.get("blocked_by_turn_flag")
         if blocked_flag and actor.turn_flags.get(blocked_flag):
             return deny(source, 'TURN_LIMIT', 'This action or its triggering benefit has already been used this turn.')

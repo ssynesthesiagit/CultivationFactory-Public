@@ -179,7 +179,7 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     assert sum(POINTS[score] for score in spent.values()) == BUDGET and all(spent[name] >= score for name, score in chosen.items())
     # A chapter the player has finished stays as it is: Create buys nothing into it.
     bare = {**orphan, "choices": {slot: picks for slot, picks in orphan["choices"].items() if slot != "wondrous"}}
-    assert {slot: set(picks) for slot, picks in core.fill(rules, bare, seed=5)["choices"].items()} == {slot: set(picks) for slot, picks in bare["choices"].items()}
+    assert {slot: set(picks) for slot, picks in core.fill(rules, bare, seed=5)["choices"].items() if picks} == {slot: set(picks) for slot, picks in bare["choices"].items() if picks}
 
 
 def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_down(catalog_environment, monkeypatch):

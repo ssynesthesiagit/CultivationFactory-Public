@@ -14,7 +14,7 @@ from factory_authoring import names, path_access
 from .menus import JOBS, jobs
 from .rows import ABILITIES, SKILL_ABILITY, numbers
 
-EXTRA = {"supporting": (1, 2), "heroic": (2, 2), "rival/boss": (TRAINING_LIMIT, TRAINING_LIMIT)}
+EXTRA = {"supporting": (1, 3), "heroic": (2, 5), "rival/boss": (TRAINING_LIMIT, TRAINING_LIMIT)}
 
 
 class Dice:

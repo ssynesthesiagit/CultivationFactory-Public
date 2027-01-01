@@ -42,6 +42,8 @@ def _do(engine, name):
 def test_dropping_lightens_the_load_and_speed_follows_it():
     bundle = compile_character(_sheet(), actor_id=ME)
     assert bundle["carrying"]["over"] and bundle["carrying"]["template_speed_ft"] == 5 and bundle["carrying"]["speed_ft"] == 30
+    said = {item["name"]: item.get("text", "") for item in bundle["carrying"]["items"]}
+    assert said["Bi Shou (Dagger)"].startswith("Damage ") and said["Lacquered Lamellar"].startswith("Armour Class ")  # the item's card
     engine = _fight(bundle)
     me = engine.state.actors[ME]
     assert engine._effective_speed(me) == 5

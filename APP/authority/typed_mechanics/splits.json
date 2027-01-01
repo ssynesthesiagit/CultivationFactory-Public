@@ -77,44 +77,109 @@
  },
  "TAL_YANG_KINDLED_RESPONSES": {
   "complete_force": {
-   "name": "Complete Force"
+   "name": "Complete Force",
+   "text_lines": [
+    0,
+    1,
+    3
+   ]
   },
   "complete_breath": {
-   "name": "Complete Breath"
+   "name": "Complete Breath",
+   "text_lines": [
+    0,
+    1,
+    7
+   ]
   },
   "complete_resolve": {
-   "name": "Complete Resolve"
+   "name": "Complete Resolve",
+   "text_lines": [
+    0,
+    1,
+    6
+   ]
   },
   "complete_aim": {
-   "name": "Complete Aim"
+   "name": "Complete Aim",
+   "text_lines": [
+    0,
+    1,
+    4
+   ]
   },
   "complete_step": {
-   "name": "Complete Step"
+   "name": "Complete Step",
+   "text_lines": [
+    0,
+    1,
+    5
+   ]
   }
  },
  "TAL_YANG_OVERKINDLED_RESPONSES": {
   "overheat_force": {
-   "name": "Overheat Force"
+   "name": "Overheat Force",
+   "text_lines": [
+    0,
+    1,
+    3
+   ]
   },
   "overcommit_step": {
-   "name": "Overcommit Step"
+   "name": "Overcommit Step",
+   "text_lines": [
+    0,
+    1,
+    5
+   ]
   },
   "overgrown_recovery": {
-   "name": "Overgrown Recovery"
+   "name": "Overgrown Recovery",
+   "text_lines": [
+    0,
+    1,
+    6
+   ]
   },
   "overexpose": {
-   "name": "Overexpose"
+   "name": "Overexpose",
+   "text_lines": [
+    0,
+    1,
+    4
+   ]
   },
   "overstrain_technique": {
-   "name": "Overstrain Technique"
+   "name": "Overstrain Technique",
+   "text_lines": [
+    0,
+    1,
+    7
+   ]
   }
  },
  "tianxia.subpath.body.bone_monarch.feature.unbroken_bones": {
   "bones": {
-   "name": "Unbroken Bones"
+   "name": "Unbroken Bones",
+   "text_lines": [
+    0,
+    2,
+    4,
+    5,
+    6
+   ]
   },
   "marrow_memory": {
-   "name": "Marrow Memory"
+   "name": "Marrow Memory",
+   "text_lines": [
+    8,
+    10,
+    11,
+    12,
+    14,
+    16
+   ]
   }
  },
  "tianxia.talent.air.gale_push_drawing_breath_vector": {
@@ -2440,7 +2505,11 @@
  },
  "tianxia.talent.berserker.savage_focus_sanguine_invigoration": {
   "savage_sanguine_invigoration": {
-   "name": "Savage & Sanguine Invigoration"
+   "name": "Savage & Sanguine Invigoration",
+   "text_lines": [
+    0,
+    1
+   ]
   },
   "sanguine_invigoration": {
    "name": "Sanguine Invigoration",
@@ -3135,7 +3204,10 @@
    ]
   },
   "calamity_chain_reaction_collapsing_aftermath": {
-   "name": "Calamity Chain Reaction & Collapsing Aftermath"
+   "name": "Calamity Chain Reaction & Collapsing Aftermath",
+   "text_lines": [
+    6
+   ]
   },
   "calamity_chain_reaction": {
    "name": "Calamity Chain Reaction",
@@ -4337,7 +4409,10 @@
    ]
   },
   "wall_touch_scripture_hidden_crack_study": {
-   "name": "Wall-Touch Scripture & Hidden Crack Study"
+   "name": "Wall-Touch Scripture & Hidden Crack Study",
+   "text_lines": [
+    5
+   ]
   },
   "faultline_transfer": {
    "name": "Faultline Transfer",
@@ -5127,7 +5202,12 @@
    ]
   },
   "premise_transfer_premise_chain": {
-   "name": "Premise Transfer & Premise Chain"
+   "name": "Premise Transfer & Premise Chain",
+   "text_lines": [
+    0,
+    1,
+    7
+   ]
   }
  },
  "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field": {
@@ -5162,7 +5242,10 @@
    ]
   },
   "suppress_item_spirit_awaken_vessel_spirit": {
-   "name": "Suppress Item Spirit & Awaken Vessel Spirit"
+   "name": "Suppress Item Spirit & Awaken Vessel Spirit",
+   "text_lines": [
+    6
+   ]
   },
   "suppress_item_spirit": {
    "name": "Suppress Item Spirit",
@@ -5845,7 +5928,10 @@
    ]
   },
   "you_meng_s_borrowed_robes_fool_s_diplomacy": {
-   "name": "You Meng's Borrowed Robes & Fool's Diplomacy"
+   "name": "You Meng's Borrowed Robes & Fool's Diplomacy",
+   "text_lines": [
+    5
+   ]
   },
   "setups": {
    "name": "Setups",
@@ -5953,7 +6039,10 @@
    ]
   },
   "debt_follows_the_hand_break_the_crooked_oath": {
-   "name": "Debt Follows the Hand & Break the Crooked Oath"
+   "name": "Debt Follows the Hand & Break the Crooked Oath",
+   "text_lines": [
+    6
+   ]
   },
   "debt_follows_the_hand": {
    "name": "Debt Follows the Hand",
@@ -6037,7 +6126,10 @@
    ]
   },
   "great_oath_red_thread_network": {
-   "name": "Great Oath & Red Thread Network"
+   "name": "Great Oath & Red Thread Network",
+   "text_lines": [
+    4
+   ]
   },
   "great_oath": {
    "name": "Great Oath",
@@ -6093,7 +6185,12 @@
    ]
   },
   "reopen_the_living_meridian_wound_memory_suturing": {
-   "name": "Reopen the Living Meridian & Wound Memory Suturing"
+   "name": "Reopen the Living Meridian & Wound Memory Suturing",
+   "text_lines": [
+    0,
+    1,
+    7
+   ]
   },
   "soul_in_the_body_treatment": {
    "name": "Soul-in-the-Body Treatment",
@@ -14150,77 +14247,171 @@
  },
  "tianxia.treasure.wondrous.011.cloudstep_jade_anklets": {
   "stride": {
-   "name": "Cloudstep Stride"
+   "name": "Cloudstep Stride",
+   "text_lines": [
+    0,
+    3,
+    4
+   ]
   },
   "leap": {
-   "name": "Cloudstep Leap"
+   "name": "Cloudstep Leap",
+   "text_lines": [
+    0,
+    5
+   ]
   }
  },
  "tianxia.treasure.wondrous.013.cliff_clinging_gecko_gloves": {
   "cling": {
-   "name": "Gecko Cling"
+   "name": "Gecko Cling",
+   "text_lines": [
+    0,
+    3,
+    4
+   ]
   },
   "catch": {
-   "name": "Gecko Catch"
+   "name": "Gecko Catch",
+   "text_lines": [
+    0,
+    5
+   ]
   }
  },
  "tianxia.treasure.wondrous.084.moon_mirror_stillwater_mantle": {
   "stillness": {
-   "name": "Stillwater Sight"
+   "name": "Stillwater Sight",
+   "text_lines": [
+    0,
+    3
+   ]
   },
   "reflection": {
-   "name": "Stillwater Reflection"
+   "name": "Stillwater Reflection",
+   "text_lines": [
+    0,
+    4,
+    5
+   ]
   }
  },
  "tianxia.treasure.wondrous.101.phoenix_feather_rescue_fan": {
   "rescue": {
-   "name": "Rescue Wind"
+   "name": "Rescue Wind",
+   "text_lines": [
+    0,
+    3,
+    4,
+    6
+   ]
   },
   "gust": {
-   "name": "Rekindling Gust"
+   "name": "Rekindling Gust",
+   "text_lines": [
+    0,
+    3,
+    5
+   ]
   }
  },
  "tianxia.treasure.wondrous.102.deep_sea_breathing_pearl": {
   "pearl": {
-   "name": "Deep-Sea Pearl"
+   "name": "Deep-Sea Pearl",
+   "text_lines": [
+    0,
+    3,
+    4
+   ]
   },
   "share": {
-   "name": "Share the Deep"
+   "name": "Share the Deep",
+   "text_lines": [
+    0,
+    5
+   ]
   }
  },
  "tianxia.treasure.wondrous.120.illusion_piercing_third_eye_circlet": {
   "eye": {
-   "name": "Third Eye"
+   "name": "Third Eye",
+   "text_lines": [
+    0,
+    3
+   ]
   },
   "open": {
-   "name": "Open the Third Eye"
+   "name": "Open the Third Eye",
+   "text_lines": [
+    0,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   }
  },
  "tianxia.treasure.wondrous.121.hidden_step_shadow_boots": {
   "stride": {
-   "name": "Hidden Stride"
+   "name": "Hidden Stride",
+   "text_lines": [
+    0,
+    3
+   ]
   },
   "step": {
-   "name": "Hidden Step"
+   "name": "Hidden Step",
+   "text_lines": [
+    0,
+    4,
+    5,
+    6
+   ]
   }
  },
  "tianxia.treasure.wondrous.135.guardian_ancestor_statue": {
   "intercession": {
-   "name": "Ancestral Intercession"
+   "name": "Ancestral Intercession",
+   "text_lines": [
+    0,
+    4,
+    5
+   ]
   },
   "guardian": {
-   "name": "Guardian Manifestation"
+   "name": "Guardian Manifestation",
+   "text_lines": [
+    0,
+    4,
+    6
+   ]
   }
  },
  "tianxia.treasure.wondrous.172.heaven_veil_imperial_mantle": {
   "ward": {
-   "name": "Heaven-Veil Ward"
+   "name": "Heaven-Veil Ward",
+   "text_lines": [
+    0,
+    3
+   ]
   },
   "veil": {
-   "name": "Heaven Veil"
+   "name": "Heaven Veil",
+   "text_lines": [
+    0,
+    4
+   ]
   },
   "step": {
-   "name": "Veil Step"
+   "name": "Veil Step",
+   "text_lines": [
+    0,
+    5,
+    6,
+    7
+   ]
   }
  }
 }

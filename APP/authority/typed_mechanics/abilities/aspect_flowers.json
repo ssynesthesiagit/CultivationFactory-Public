@@ -1927,6 +1927,13 @@
    {
     "type": "menu",
     "id": "garden_laws",
+    "words": {
+     "Thorned Bloom": "Thorns cover the ground of the Garden.",
+     "Poison Blossom": "Pockets of poisonous blossom fill parts of the Garden.",
+     "Temporary Hit Points": "Your allies in the Garden gain Temporary Hit Points equal to twice your proficiency bonus each turn.",
+     "Drowsy": "Enemies in the Garden become Drowsy.",
+     "Clear a condition": "Your allies in the Garden clear one condition at the start of their turn."
+    },
     "name": "Garden of Infinite Blossoms",
     "label": "Choose three garden laws",
     "count": 3,

@@ -198,7 +198,7 @@ body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) +
 .is-viewer-pending #ttReaction,
 .is-viewer-pending #ttSummary,
 .is-viewer-pending #ttSeat,
-.is-viewer-pending .tt-hovercard,
+.is-viewer-pending > .tt-hovercard,
 .is-viewer-pending #ttInitiative { visibility: hidden; }
 .tt-viewer-gate { display: none; }
 .is-viewer-pending .tt-viewer-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center;

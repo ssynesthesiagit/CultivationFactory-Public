@@ -2784,6 +2784,10 @@
    {
     "type": "menu",
     "id": "sound_shatter_vessel",
+    "words": {
+     "Shrapnel": "If the object is destroyed, enemies within 5 feet of it take 1d8 shrapnel damage.",
+     "Deafened": "If the object is destroyed, enemies within 5 feet of it are Deafened until the end of your next turn."
+    },
     "name": "Shatter Vessel",
     "count": 1,
     "options": [

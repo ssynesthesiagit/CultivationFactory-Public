@@ -1,5 +1,7 @@
 """Shared rules that were wrong for a player: what a phrase or event filter hears, a lasting resistance, a raised HP,
 prices that were never charged, and base abilities that now do all they print."""
+import re
+
 import pytest
 
 from combat import event_filters, reaction_triggers, typed_amounts
@@ -7,6 +9,10 @@ from combat.canonical import canonical_bytes
 from combat.gate2_engine import MAP_PICK
 from combat.gate4_models import ReactionDecision
 from combat.roll_modifiers import roll_modifiers
+from combat.action_legality import _candidate_rules
+from combat.option_text import CHOICE_LINE
+from combat.refusal_words import _why
+from combat.tabletop import engine_button_description
 from tests.foundation_fight import *
 from tests.h1_support import bundle, mechanics, sheet
 
@@ -174,5 +180,25 @@ def test_whoever_has_an_ability_can_enter_a_fight(part):
     for key, row in mechanics().items():
         if "$reach" not in str(row):
             chapters.setdefault(row.get("aspect_id") or key.rpartition(".")[0], []).append(key)
+    seen = set()
     for ids in list(chapters.values())[part::4]:
-        assert canonical_bytes(bundle(ids, cl=40))
+        made = bundle(ids, cl=40)
+        assert canonical_bytes(made)
+        assert not _wordless_choices(made, seen)  # every button that picks something says what it picks
+
+
+def _wordless_choices(made, seen):
+    wordless = []
+    for row in made["action_catalog"]:
+        parameters = row["parameters"]
+        if row["display_name"] in seen or not (parameters.get("setting_only") or (parameters.get("typed") or {}).get("option_label")):
+            continue
+        seen.add(row["display_name"])
+        said = re.sub(r"Select .+? for your next .+?\. A new selection replaces your oldest one\.", "", engine_button_description(row))
+        if said.replace(CHOICE_LINE, "").strip(" \n.").casefold() in ("", row["display_name"].casefold()):
+            wordless.append(row["display_name"])
+    return wordless
+
+
+def test_every_refusal_rule_has_its_words():
+    assert {f"{rule.__module__.rsplit('.', 1)[-1]}.{rule.__name__}" for rule in _candidate_rules()} <= set(_why())

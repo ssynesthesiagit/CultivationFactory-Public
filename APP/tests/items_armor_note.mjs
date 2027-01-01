@@ -5,6 +5,7 @@ import { initItems, renderItems } from '../static/tabletop/items.js';
 const sheet = JSON.parse(readFileSync(0, 'utf8'));
 const root = { addEventListener() {}, replaceChildren(...children) { this.children = children; } };
 const h = (tag, attrs, ...children) => ({tag, attrs, children});
+globalThis.document = {createElement: () => ({append() {}}), createTextNode: text => text};  // each item's own words
 initItems({h, $: () => root, sheet: () => sheet});
 renderItems();
 assert.ok(JSON.stringify(root.children).includes(sheet.equipment.armor_note));
