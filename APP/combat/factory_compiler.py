@@ -299,6 +299,21 @@ def equipment_list(owner_sheet: dict[str, Any], owner_items: list[dict[str, Any]
     return listing
 
 
+def stays_home(owner_sheet: dict[str, Any]) -> list[str]:
+    """What stays at home when a finished character goes to a fight: body armour it does not wear, and, while the load is
+    still more than it can carry, its ordinary gear, the heaviest first."""
+    carrying = equipment_list(owner_sheet)
+    spare = [row for row in carrying["items"] if row["kind"] == "armor" and not row["worn"] and not row.get("shield")]
+    gear = [row for row in carrying["items"] if row["kind"] == "item" and not row.get("treasure") and ".weapon." not in row["item_id"]]
+    load, home = float(carrying["weight_lb"]) - sum(float(row["weight_lb"]) for row in spare), spare
+    for row in sorted(gear, key=lambda row: -float(row["weight_lb"])):
+        if load <= carrying["capacity_lb"]:
+            break
+        load -= float(row["weight_lb"])
+        home.append(row)
+    return sorted(row["key"] for row in home)
+
+
 def _skill_bonus(owner_sheet: dict[str, Any], skill: str, fallback: int) -> int:
     """Case-insensitive lookup of a listed total; fall back for unlisted skills."""
     totals = published_skill_totals(owner_sheet.get("ability_scores_and_statistics") or {},

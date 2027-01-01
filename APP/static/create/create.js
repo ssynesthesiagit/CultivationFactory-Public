@@ -17,7 +17,8 @@ const LISTS = {
   talents: {title: "Arts", hint: "Every level brings one art, and has room for five extra ones if you like. An art goes into the lowest level that can hold it.", empty: "Your arts come from your Aspects. Choose one under Dao first."},
   manuals: {title: "Martial manuals", hint: "Books that came to you on the way. Each teaches finished techniques, and owning one costs you nothing."},
   techniques: {title: "Techniques from your manuals", hint: "A technique out of a manual takes the place of one of the five extra arts of a level. You can do it just as it is written, and in no other way. It makes the art it comes from easier to study."},
-  insights: {title: "Growth", hint: "Better scores, or an Insight that changes how you play."}, backgrounds: {title: "Background", hint: "Where you grew up: your coin, what you were trained in, a first art and better scores."}, origins: {title: "Origin Insight", hint: "What those years left in you: a small gift, and one thing you are trained in."}};
+  insights: {title: "Growth", hint: "Better scores, or an Insight that changes how you play."}, backgrounds: {title: "Background", hint: "Where you grew up: your coin, what you were trained in, a first art and better scores."}, origins: {title: "Origin Insight", hint: "What those years left in you: a small gift, and one thing you are trained in."},
+  wondrous: {title: "Wondrous treasures", whole: true, unfolded: true, search: "Name or Aspect"}, consumables: {title: "Pills, talismans and other supplies", whole: true, unfolded: true, search: "Name or Aspect"}};
 const HINTS = {key: "Sets your attack bonus and how hard your arts are to resist.", method: "How you breathe and gather power. It changes the size of your pool.", background_ability: "One score by 2, or two scores by 1.", subpath: "The school within your Path. It brings its own features as you grow.", foundation: "What your power stands on from level 5."};
 // What a character makes itself: its place in the draft, the words around it, and who knows the rules of it.
 const MADE = {forged: {title: "Forged Techniques", one: "Forged Technique", hint: "Moves nobody else has, made from the arts you know. Begin with a good one and change it as you like.", ask: (...what) => net.forge(draft, ...what)},
@@ -317,7 +318,7 @@ function ideaView() {
 // ---------------------------------------------------------------- painting
 function missingLine() {
   const open = needed().filter(c => !c.done).map(c => c.id === "person" ? "a name" : TITLES[c.id]);
-  const spare = look.chapters.flatMap(c => c.slots).filter(s => s.optional && !s.picked.length && !s.designs?.length && s.options?.some(o => o.legal !== false)).map(s => s.label);
+  const spare = look.chapters.flatMap(c => c.slots).filter(s => s.optional && !s.picked.length && !s.designs?.length && optionsOf(s).some(o => o.legal !== false)).map(s => s.label);
   return open.length ? `Still open: ${open.join(", ").replace(/, ([^,]*)$/, " and $1")}. Create fills ${open.length > 1 ? "them" : "it"} too.` : `Everything is chosen.${spare.length ? ` Left empty: ${spare.join("; ")}.` : ""}`;
 }
 

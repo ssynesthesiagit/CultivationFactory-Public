@@ -347,7 +347,7 @@ def rolled(draft: dict, catalog: dict) -> list[dict]:
     for slot, kind, extra in (("weapon", "weapon", "enchantment"), ("armor", "armour", "enhancement")):
         key = f"treasure_{slot}"
         if chassis := choices.pop(key, []):
-            spec = {"kind": kind, "grade": plan[f"{slot}_grade"], "chassis_id": chassis[0], "material_id": choices.pop(key + "_material")[0],
+            spec = {"kind": kind, "grade": choices.pop(f"{key}_grade", [plan[f"{slot}_grade"]])[0], "chassis_id": chassis[0], "material_id": choices.pop(key + "_material")[0],
                     extra + "_ids": choices.pop(f"{key}_{extra}s", [])}
             if kind == "weapon":
                 spec["name"] = _english(_record(json.dumps(spec)))

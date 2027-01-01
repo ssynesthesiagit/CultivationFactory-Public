@@ -116,9 +116,7 @@ def shape(rng, plot, dungeon):
         route.extend(_path(ways, here, k))
         here = k
 
-    actors = [f["name"] for r in rooms.values() for f in r["foes"] + r.get("watch", [])] + list(names.values())
-    pool = dict.fromkeys(n for n in plot.pop("names_pool") if all(n not in a for a in actors))
-    client, rival = rng.sample(list(pool), 2)
+    client, rival = plot.pop("people")
     keeper = rooms[end]["foes"][0]["name"] if end in fights else plot["lord"]
     places = [names[k] for k in posts]
     cast = dict(client=client, rival=rival, keeper=keeper, lord=plot["lord"], token=plot["token"],

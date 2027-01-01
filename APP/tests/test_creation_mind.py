@@ -132,6 +132,18 @@ def test_whoever_is_too_weak_for_the_weapons_of_their_aspect_still_rolls_a_treas
     assert "STR:8" in rolled["scores"] and rolled["treasure_weapon"]
 
 
+# Why: a grade that the purse is not told of, or the kit, would sell a fine weapon at the price of a plain one. The best one stands until the player says otherwise.
+def test_the_grade_the_player_chose_sets_the_price_the_purse_and_the_kit(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    draft = core.fill(rules, {"id": "x", "level": 15, "power": "heroic", "choices": {"path": ["tianxia.path.body_refining"], "background": ["tianxia.background.clan_heir"], "wondrous": [], "consumables": []}}, seed=1)
+    shop = lambda **said: Walk(rules, rules.menus, {**draft, "choices": {**draft["choices"], "treasure_weapon_material": [], "treasure_weapon_enchantments": [], **said}})
+    slot = lambda walk, name: next(slot for slot in walk.chapters["gear"] if slot["slot"] == name)
+    best, lower = shop(), shop(treasure_weapon_grade=["Spiritual"])
+    assert slot(best, "treasure_weapon_grade")["picked"] == ["Sovereign"] and slot(best, "treasure_weapon_grade")["suggested"] and "treasure_weapon_grade" not in best.choices
+    assert slot(lower, "wondrous")["line"].startswith("94,600 of") and slot(best, "wondrous")["line"].startswith("74,800 of")
+    assert slot(lower, "treasure_weapon")["line"].startswith("Of Spiritual grade, it takes 200 of")
+
+
 # Why: a build that cannot find who stands in the dark, or does nothing at all for one job of a fight, loses to whoever knows it. A sense counts
 # only if it pinpoints or sees the hidden.
 def test_an_art_is_known_by_the_jobs_it_does_and_the_dice_want_the_missing_ones(catalog_environment):

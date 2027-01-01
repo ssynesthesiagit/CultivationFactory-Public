@@ -81,6 +81,33 @@ def pool_words(text: str) -> str:
     return text
 
 
+def gold(amount: float) -> str:
+    return f"{amount:,.10g} gold taels"
+
+
+def money_words(text: str) -> str:
+    """A printed price as this page writes money."""
+    return re.sub(r"(\d[\d,.]*) GT\b", lambda found: gold(float(found[1].replace(",", ""))), text)
+
+
+def treasure_rows(rows: list[dict[str, Any]], key: str, text: str = "text", price: str = "") -> list[dict[str, Any]]:
+    """Treasury and Armory entries as options: grade, price and the first words of what each does, past the title it opens with."""
+    return [{"id": row[key], "name": row["name"], "line": (f"{gold(row[price])}. " if price else "") + line(re.sub(r"^\*\*[^*]+\*\*\s*", "", row[text])),
+             "group": row.get("grade") or row.get("minimum_grade") or ""} for row in rows]
+
+
+def shelf(kind: str) -> list[dict[str, Any]]:
+    """Every treasure or supply there is, the dearest first, with what it is found by: where it is worn, the ability it raises, its Aspects."""
+    key, price = treasure_catalog.GOODS[kind]
+    rows = sorted(treasure_catalog.goods(kind).values(), key=lambda row: -row[price])
+    for option, row in zip(options := treasure_rows(rows, key, price=price), rows):
+        worn, raises = row.get("body_slot"), row.get("ability_enhancement")
+        option["does"] = row.get("family") or ", ".join(filter(None, [worn, row["attunement_slots"] and "needs attunement"]))
+        option["tags"] = [[row["family"]]] if "family" in row else [[worn] if worn else [], [f"Raises {path_keys.ABILITY_NAMES[raises['ability']]}"] if raises else []]
+        option["aspects"] = ", ".join(row["aspect_influences"])
+    return options
+
+
 def weapon_line(row: dict[str, Any]) -> str:
     return f"{row['damage']}. {row['properties'] or 'No properties'}." if row.get("damage") else ""
 
@@ -323,7 +350,7 @@ class Menus:
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
-            "manuals": self.manuals, "techniques": self.techniques,
+            "manuals": self.manuals, "techniques": self.techniques, "wondrous": shelf("wondrous"), "consumables": shelf("consumables"),
             "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
@@ -451,7 +478,7 @@ class Menus:
                              for route in routes["route_options"] if route["background_talent_choice_id"] == record_id)
         shown = record_display(record_id)
         if shown:
-            return {"name": record.get("display_name") or shown["title"], "text": shown["text"], "html": shown["html"]}
+            return {"name": record.get("display_name") or shown["title"], "text": money_words(shown["text"]), "html": money_words(shown["html"])}
         if record_id in fm.verified_foundation_records():
             section = fm.foundation_bible_section(fm.verified_foundation_records()[record_id]).text
             return {"name": self.names[record_id], "text": section.split("\n", 1)[1].split("### Compatibility")[0]}

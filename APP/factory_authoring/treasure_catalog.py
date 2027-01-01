@@ -3,9 +3,9 @@
 One budget per character (draft §4): CL treasure budget x Background wealth
 tier.  The signature weapon is bought first, then the Path's armour; the rest is
 one purse for Wondrous Treasures and consumables, and what stays in it is the
-character's money.  Whoever goes without the weapon or the armour keeps its price.  Only
-one treasure beside weapon and armour may sit at the Realm's signature grade, and none if one of these does.
-All of them together fit the character's four Attunement slots.
+character's money.  Whoever goes without the weapon or the armour, or takes a lower
+grade of it, keeps the difference.  The purse and the Realm's grade are the only
+limits: what is attuned of it all is chosen later (combat/factory_compiler.py attunement).
 """
 
 from __future__ import annotations
@@ -22,8 +22,7 @@ from app.core import FoundryError
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Catalog_Authority_R1.json"
 ATTUNEMENT_SLOTS = 4
-MAX_WONDROUS = 4
-MAX_CONSUMABLE_BATCHES = 4
+GOODS = {"wondrous": ("treasure_id", "value_gt"), "consumables": ("consumable_id", "batch_price_gt")}  # the id and the price of each list
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -39,81 +38,64 @@ def authority() -> dict[str, Any]:
     return json.loads(data.decode("utf-8"))
 
 
-def _by_id(kind: str, key: str) -> dict[str, dict[str, Any]]:
-    return {row[key]: row for row in authority()[kind]}
+@lru_cache(maxsize=None)
+def goods(kind: str) -> dict[str, dict[str, Any]]:
+    return {row[GOODS[kind][0]]: row for row in authority()[kind]}
 
 
-def treasure_plan(target_cl: int, background_id: str, path_id: str, *, weapon_taken: bool = True, armor_taken: bool = True) -> dict[str, Any]:
+def treasure_plan(target_cl: int, background_id: str, path_id: str, *, weapon_taken: bool = True, armor_taken: bool = True,
+                  weapon_grade: str | None = None, armor_grade: str | None = None) -> dict[str, Any]:
     """How the budget splits for this character. Those from a poor home won or were given their weapon and armour, so these count for them at the rate of their wealth."""
-    from factory_authoring.treasure_armor import armor_grade, chassis_options
-    from factory_authoring.treasure_weapons import weapon_grade
+    from factory_authoring import treasure_armor, treasure_weapons
 
-    weapon = weapon_grade(target_cl, background_id)
-    armor = armor_grade(target_cl, background_id) if chassis_options(path_id) else None
+    weapon = treasure_weapons.weapon_grade(target_cl, background_id, weapon_grade)
+    armor = treasure_armor.armor_grade(target_cl, background_id, armor_grade) if treasure_armor.chassis_options(path_id) else None
     budget = weapon["budget_gt"]
     rate = min(1, weapon["wealth"]["multiplier"])
     weapon_gt, armor_gt = weapon["appraisal_gt"] * rate, armor["appraisal_gt"] * rate if armor else 0
-    armor_taken = armor_taken and bool(armor)
-    cap = weapon["realm_cap"]
     return {
         "baseline_gt": weapon["baseline_gt"],
         "wealth_tier": weapon["wealth"]["wealth_tier"],
         "budget_gt": budget,
-        "realm_cap": cap,
+        "rate": rate,
+        "realm_cap": weapon["realm_cap"],
         "weapon_grade": weapon["grade"],
         "armor_grade": armor["grade"] if armor else None,
         "weapon_gt": weapon_gt,
         "armor_gt": armor_gt,
-        "signature_used": weapon_taken and weapon["grade"] == cap or armor_taken and armor["grade"] == cap,
-        "attunement_used": weapon_taken + armor_taken,
-        "purse_gt": round(budget - weapon_gt * weapon_taken - armor_gt * armor_taken, 2),
+        "purse_gt": round(budget - weapon_gt * weapon_taken - armor_gt * (armor_taken and bool(armor)), 2),
     }
-
-
-def _cost(kind: str, key: str, price: str, ids: Sequence[str]) -> float:
-    rows = _by_id(kind, key)
-    return sum(rows[value][price] for value in ids)
 
 
 def left_gt(plan: dict[str, Any], wondrous_ids: Sequence[str], consumable_ids: Sequence[str]) -> float:
     """What is still in the purse after these purchases."""
-    return round(plan["purse_gt"] - _cost("wondrous", "treasure_id", "value_gt", wondrous_ids)
-                 - _cost("consumables", "consumable_id", "batch_price_gt", consumable_ids), 2)
+    return round(plan["purse_gt"] - sum(goods(kind)[key][GOODS[kind][1]] for kind, ids in (("wondrous", wondrous_ids), ("consumables", consumable_ids)) for key in ids), 2)
+
+
+def too_dear(price: float, left: float) -> str | None:
+    return f"{price:,.10g} gold taels. You have {left:,.10g} left." if price > left else None
+
+
+def why_not(plan: dict[str, Any], kind: str, key: str, left: float) -> str | None:
+    """Why this one cannot be bought with what is left: its grade lies above the Realm, or it costs more."""
+    from factory_authoring.treasure_weapons import authority as weapons
+
+    row, order = goods(kind)[key], authority()["grade_order"]
+    if order.index(row["grade"]) > order.index(plan["realm_cap"]):
+        return f"{row[GOODS[kind][1]]:,.10g} gold taels. {row['grade']}: from level {next(cl for cl, cap in weapons()['realm_cap_by_cl'] if order.index(cap) >= order.index(row['grade']))} on."
+    return too_dear(row[GOODS[kind][1]], left)
 
 
 def wondrous_options(plan: dict[str, Any], chosen_ids: Sequence[str], consumable_ids: Sequence[str] = ()) -> list[dict[str, Any]]:
-    """Wondrous Treasures still affordable, below the signature grade if it is taken, and attunable."""
-    if len(chosen_ids) >= MAX_WONDROUS:
-        return []
-    rows = _by_id("wondrous", "treasure_id")
-    chosen = [rows[value] for value in chosen_ids]
-    order = authority()["grade_order"]
-    cap = plan["realm_cap"]
-    signature = plan["signature_used"] or any(row["grade"] == cap for row in chosen)
-    remaining = left_gt(plan, chosen_ids, consumable_ids)
-    slots = ATTUNEMENT_SLOTS - plan["attunement_used"] - sum(row["attunement_slots"] for row in chosen)
-    return [
-        row for row in authority()["wondrous"]
-        if row["treasure_id"] not in chosen_ids
-        and row["value_gt"] <= remaining
-        and row["attunement_slots"] <= slots
-        and order.index(row["grade"]) <= order.index(cap)
-        and not (signature and row["grade"] == cap)
-    ]
+    """Wondrous Treasures up to the Realm's grade that the purse still pays for."""
+    left = left_gt(plan, chosen_ids, consumable_ids)
+    return [row for key, row in goods("wondrous").items() if key not in chosen_ids and not why_not(plan, "wondrous", key, left)]
 
 
 def consumable_options(plan: dict[str, Any], chosen_ids: Sequence[str], wondrous_ids: Sequence[str] = ()) -> list[dict[str, Any]]:
-    """Consumable batches still affordable at or below the Realm's grade."""
-    if len(chosen_ids) >= MAX_CONSUMABLE_BATCHES:
-        return []
-    order = authority()["grade_order"]
-    remaining = left_gt(plan, wondrous_ids, chosen_ids)
-    return [
-        row for row in authority()["consumables"]
-        if row["consumable_id"] not in chosen_ids
-        and row["batch_price_gt"] <= remaining
-        and order.index(row["grade"]) <= order.index(plan["realm_cap"])
-    ]
+    """The same for consumables, by the batch."""
+    left = left_gt(plan, wondrous_ids, chosen_ids)
+    return [row for key, row in goods("consumables").items() if key not in chosen_ids and not why_not(plan, "consumables", key, left)]
 
 
 def resolve_treasure_catalog(
@@ -125,9 +107,11 @@ def resolve_treasure_catalog(
     consumable_ids: Sequence[str],
     weapon_taken: bool = True,
     armor_taken: bool = True,
+    weapon_grade: str | None = None,
+    armor_grade: str | None = None,
 ) -> dict[str, Any]:
     """Validate the purchases in order and compile the Wondrous Treasures and consumable batches."""
-    plan = treasure_plan(target_cl, background_id, path_id, weapon_taken=weapon_taken, armor_taken=armor_taken)
+    plan = treasure_plan(target_cl, background_id, path_id, weapon_taken=weapon_taken, armor_taken=armor_taken, weapon_grade=weapon_grade, armor_grade=armor_grade)
     for kind, ids, options, key, others in (
         ("wondrous", wondrous_ids, wondrous_options, "treasure_id", consumable_ids),
         ("consumable", consumable_ids, consumable_options, "consumable_id", wondrous_ids),
@@ -137,8 +121,8 @@ def resolve_treasure_catalog(
             if value not in {row[key] for row in options(plan, chosen, others)}:
                 raise _invalid(f"A {kind} purchase is not legal within the treasure budget.", id=value)
             chosen.append(value)
-    wondrous = [_by_id("wondrous", "treasure_id")[value] for value in wondrous_ids]
-    consumables = [_by_id("consumables", "consumable_id")[value] for value in consumable_ids]
+    wondrous = [goods("wondrous")[value] for value in wondrous_ids]
+    consumables = [goods("consumables")[value] for value in consumable_ids]
     return {
         "schema_version": "TianxiaFoundry.ResolvedTreasureCatalogPurchases.v1",
         "plan": plan,

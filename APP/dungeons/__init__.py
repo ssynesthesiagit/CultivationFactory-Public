@@ -59,7 +59,6 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
     if site != t["places"][0]:
         t["ground"] = ground(site)
     t["places"] = [site] + [p for p in t["places"] if p != site]
-    band = foes.company(rng, t, company)
     # A numbered series deals every local objective once before reshuffling.
     if not plot and str(seed).isdecimal() and "situation" not in t:
         goals = list(t["plots"])
@@ -70,6 +69,10 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
         story = dict(t["situation"], lord=t["lord"])
     else:
         story = plots.choose(rng, t, plot)
+    # The two who speak for the job keep their names. Nobody who fights here bears them.
+    free = [n for n in dict.fromkeys(story.pop("names_pool")) if all(n not in room for room in t["rooms"])]
+    story["people"] = Random(f"{seed}/people").sample(free, 2)
+    band = foes.company(rng, t, company, story["people"])
     rooms, count, end, pack = layouts.make(rng, family, size)
     end, pack = plots.deal(rng, story, rooms, count, end, pack)
     deck = rng.sample(t["rooms"], len(t["rooms"]))

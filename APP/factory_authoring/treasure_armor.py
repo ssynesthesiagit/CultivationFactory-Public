@@ -57,14 +57,15 @@ def _matches(chassis: Mapping[str, Any], predicates: Sequence[str]) -> bool:
     return False
 
 
-def armor_grade(target_cl: int, background_id: str) -> dict[str, Any] | None:
-    """The finished grade of this character's armour: what the budget of their level still buys beside the weapon, or None."""
+def armor_grade(target_cl: int, background_id: str, grade: str | None = None) -> dict[str, Any]:
+    """The finished grade of this character's armour: the one chosen, else the best that the budget of their level still buys
+    beside the best weapon. Where it buys none, the lowest, for whoever can pay for it all the same."""
     from factory_authoring.treasure_weapons import affordable_grade, weapon_grade
 
     weapon = weapon_grade(target_cl, background_id)
     data = authority()
-    grade = affordable_grade(data, weapon["realm_cap"], weapon["baseline_gt"] - weapon["appraisal_gt"])
-    return {"grade": grade, **data["grades"][grade]} if grade else None
+    grade = grade or affordable_grade(data, weapon["realm_cap"], weapon["baseline_gt"] - weapon["appraisal_gt"]) or data["grade_order"][0]
+    return {"grade": grade, **data["grades"][grade]}
 
 
 def chassis_options(path_id: str) -> list[dict[str, Any]]:
@@ -127,11 +128,10 @@ def resolve_treasure_armor(
     chassis_id: str,
     material_id: str,
     enhancement_ids: Sequence[str],
+    grade: str | None = None,
 ) -> dict[str, Any]:
     """Validate the choices and compile the final armour entry (Chapter 3A Step 5)."""
-    grade_info = armor_grade(target_cl, background_id)
-    if grade_info is None:
-        raise _invalid("This character has no treasure armour at its CL.", target_cl=target_cl)
+    grade_info = armor_grade(target_cl, background_id, grade)
     grade = grade_info["grade"]
     if chassis_id not in {row["item_id"] for row in chassis_options(path_id)}:
         raise _invalid("The Path does not equip this armour profile.", chassis_id=chassis_id, path_id=path_id)

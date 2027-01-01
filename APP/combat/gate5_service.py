@@ -1257,7 +1257,7 @@ class CombatService:
         """Every fighter's sheet and compiled bundle, each knowing the others' weapons (it may take one up)."""
         from factory_authoring.owner_items import OwnerItemStore
 
-        from .factory_compiler import prepare_fight_equipment
+        from .factory_compiler import prepare_fight_equipment, stays_home
         from .tabletop import ButtonStore, TabletopError
 
         given = OwnerItemStore(self.userdata_root / "owner_items")  # items the owner gave (Items tab)
@@ -1276,7 +1276,8 @@ class CombatService:
                 choices[aid] = settings
                 attuned = settings.get("attuned")
                 equipment[aid] = prepare_fight_equipment(
-                    sheet, actor_id=aid, owner_items=given.items(pid), left_behind=settings.get("left_behind"),
+                    sheet, actor_id=aid, owner_items=given.items(pid),
+                    left_behind=stays_home(sheet) if guests and aid in guests else settings.get("left_behind"),
                     attuned=attuned if isinstance(attuned, list) else None,
                 )
             for aid, kit in equipment.items():
