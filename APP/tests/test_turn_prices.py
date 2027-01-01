@@ -30,6 +30,12 @@ def test_stored_dice():
     assert any(row.get("scaled") == 36 for row in rows.values())
 
 
+def test_a_choice_that_depends_on_the_target_is_read():
+    """Restorative Waters offers what the target suffers from: its row lists no options of its own."""
+    rows = profile("tianxia.talent.water.living_current_water_pressure#restorative_waters")["actions"]
+    assert any("restorative_waters" in key.lower() for key in rows)
+
+
 def test_unarmed_sequence():
     strike = dict(type="attack", attack_kind="unarmed", count=3, on_hit=[dict(type="damage", weapon_damage=True)])
     assert _expected_damage([strike], {}, weapon={"damage": dict(count=1, sides=12, modifier=5)}) == 34

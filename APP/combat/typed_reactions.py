@@ -3661,7 +3661,7 @@ def _on_attack_hit(engine: Any, attacker: Any, target: Any, spec: dict[str, Any]
                     deferred = copy.deepcopy(zero_only)
                     for effect in deferred:
                         retain_effect(engine, effect, receipt)
-                    target.turn_flags[zero_key] = [*(target.turn_flags.get(zero_key) or []), {"row": row["feature_id"], "effects": deferred}]
+                    target.turn_flags[zero_key] = [*(target.turn_flags.get(zero_key) or []), {"row": row, "effects": deferred}]
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(attacker.entity_id,),
                                      payload={"checkpoint": "ATTACK_HIT_BEFORE_DAMAGE", "ac_bonus": ac_amount, "attack_penalty": penalty,
                                               "new_ac": new_ac, "hit_after_recheck": hit_after, "pending_damage_reduction": reduction,
@@ -4515,9 +4515,8 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
         if zero_effects and pending == 0:
             zero_attacker = engine.state.actors.get(source_actor_id)
             if zero_attacker is not None:
-                for held in zero_effects:  # each under the reaction it belongs to: its numbers and its name
-                    row = next(row for row in _ordered_generic_rows(engine, target.entity_id, "hit") if row["feature_id"] == held["row"])
-                    _run_generic_effects(engine, target, zero_attacker, row, held["effects"])
+                for held in zero_effects:  # each under the reaction that was paid at the hit: its numbers and its name
+                    _run_generic_effects(engine, target, zero_attacker, held["row"], held["effects"])
     from .pending_damage import prepare
     prepare(engine, pending, getattr(engine, '_active_intent', None))
     if not pending:
@@ -6927,9 +6926,9 @@ def defend_components(engine, target, components, source_definition_id, source_a
     if not any(remaining.values()) and any(found.get('floored') and value>0 for _,value,found,_ in defended):
         remaining[next(kind for kind,value,_,_ in defended if value>0)]=1  # a reduction that "cannot reduce damage below 1"
     pending=max(0,sum(remaining.values()))
+    applied=[found for _,value,found,_ in defended if value>0 and (found['reduction'] or found.get('pre_reduction'))]
+    _spend_reductions(engine,target,{key:dict.fromkeys(one for found in applied for one in found[key]) for key in ('per_round','spends')})
     for kind,value,found,positive in defended:
-        if value>0 and (found['reduction'] or found.get('pre_reduction')):
-            _spend_reductions(engine,target,found)
         for mid in found['once']:
             modifier=target.modifiers.pop(mid,None)
             if modifier is not None:

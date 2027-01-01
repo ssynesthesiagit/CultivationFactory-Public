@@ -6552,6 +6552,12 @@ def test_a_damage_reduction_row_holds_a_standing_reduction_on_its_user():
     found, _ = defended(engine, actor, foe, "fire")
     assert found["reduction_sources"].get("action:typed.test") == 5
 
+    # "The next time" and a plate that wears down by 1 each are used once by a hit of two damage types, not once a type.
+    for extra, left in (({"next": True}, []), ({"ablative": 1}, [2])):
+        engine, actor, foe = run([{**all2, "flat": 3, **extra}], "DAMAGE-REDUCTION-TWO-TYPES")
+        typed_reactions.defend_components(engine, actor, [(10, "fire"), (10, "cold")], "action:typed.test", foe.entity_id)
+        assert [held.data["amount"] for held in _held(actor, roll_modifiers.DEFENSE_RECORD)] == left
+
 
 def test_a_chosen_weapon_row_ties_its_roll_records_to_one_weapon(monkeypatch):
     """chosen_weapon holds its roll_modifier rows for one weapon, and such a record answers only that weapon."""
