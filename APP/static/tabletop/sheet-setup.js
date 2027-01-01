@@ -1,21 +1,17 @@
 // The Set up tab: what a player decides before a fight. Every choice saves by itself.
 import {SECTIONS, sectionOf} from "./entries.js?v=tablelook1";
 import {relayed} from "./dom.js?v=tablelook1";
+import {createReactions} from "./reactions.js";
+import {rulesTextFor} from "./rules.js?v=tablelook1";
 import {PoweringPicker} from "./powering_picker.js";
 
 const NEXT = "Applies to fights started after this is saved.";
-const REACTION_NOTES = {
-  ask: "When you play this character at the table, the fight stops whenever one of its reactions can be used, and you choose Use or Pass. When the AI plays it, it reacts as Auto.",
-  custom: "Most important first. When a reaction’s moment comes, it waits if one higher on the list can still answer the same attack (a hit, the damage); if that one can’t (no stamina left, damage too small), the lower one fires. Unticked reactions are never used; free triggers still happen. A reaction that answers only your marked creature keeps your Reaction for it (while it stands) from those ranked below it.",
-  auto: "Auto uses a reaction when its trigger comes up, but keeps your Reaction for a damage soak or reduction (like Stamina Guard) instead of spending it on one that fires before the attack roll or only strikes back. An answer that stops all of the damage goes first. While a creature bearing your mark stands, a reaction that answers only that creature keeps your Reaction for it. Choose My order to rank them yourself.",
-};
-const REACTIONS_NEXT = "Applies at once, also in a fight already under way.";
-const REACTIONS_SAVED = {custom: "Your order is used from now on.", ask: "You’ll be asked at the table from now on.", auto: "Auto picks your reactions from now on."};
+const REACTIONS_NOTE = "What costs nothing and is not optional always happens and is not listed. When the computer plays the character, every reaction is on Auto.";
 
 export function initSetup(page) {
   const {h, $, toast, url, send, sheet} = page;
   const root = $("panel-setup");
-  let picker = null, find = "";
+  let picker = null, list = null, find = "";
 
   const pick = (label, value, options, onchange) => h("select", {"aria-label": label, onchange: event => onchange(event.currentTarget.value)},
     options.map(([key, text]) => h("option", {value: key, selected: String(key) === String(value ?? "")}, text)));
@@ -35,24 +31,9 @@ export function initSetup(page) {
   }
 
   function reactions() {
-    const plan = sheet().reaction_plan, choices = plan?.choices || [];
-    if (!choices.length) return null;
-    const saveAs = next => save("reactions", {mode: plan.mode, order: [], off: [], options: plan.options || {}, ...next}, "Reactions saved", REACTIONS_SAVED[next.mode || plan.mode]);
-    const byId = new Map(choices.map(row => [row.id, row])), off = new Set(plan.off);
-    const ids = [...plan.order, ...plan.off].filter(id => byId.has(id));
-    const ranked = (list, without) => saveAs({mode: "custom", order: list.filter(id => !without.has(id)), off: list.filter(id => without.has(id))});
-    const move = (id, step) => { const list = [...ids], at = list.indexOf(id); list.splice(at + step, 0, ...list.splice(at, 1)); ranked(list, off); };
-    const kept = plan.mode === "custom" ? {order: plan.order, off: plan.off} : {};
-    return part("Reactions", `${REACTION_NOTES[plan.mode] || REACTION_NOTES.auto} ${REACTIONS_NEXT}`,
-      line("Use my Reaction by", pick("How your Reaction is used", plan.mode, [["auto", "Auto (recommended)"], ["custom", "My order"], ["ask", "Ask me"]],
-        mode => saveAs({mode, order: mode === "custom" ? plan.order : []}))), // My order starts from Auto's own order
-      plan.mode === "custom" && h("ol", {class: "ranking"}, ids.map((id, i) => h("li", {class: off.has(id) && "is-off"},
-        h("span", null, byId.get(id).name, byId.get(id).when && h("small", null, byId.get(id).when)),
-        h("button", {type: "button", class: "btn", disabled: !i, "aria-label": `Move ${byId.get(id).name} up`, onclick: () => move(id, -1)}, "↑"),
-        h("button", {type: "button", class: "btn", disabled: i === ids.length - 1, "aria-label": `Move ${byId.get(id).name} down`, onclick: () => move(id, 1)}, "↓"),
-        h("label", null, h("input", {type: "checkbox", checked: !off.has(id), onchange: () => { off.has(id) ? off.delete(id) : off.add(id); ranked(ids, off); }}), "Use")))),
-      plan.mode !== "ask" && choices.filter(row => row.options?.length > 1).map(row => line(row.name,
-        pick(`${row.name}: option`, row.option, row.options.map((text, i) => [i, text]), value => saveAs({...kept, options: {...plan.options, [row.id]: Number(value)}})))));
+    const plan = sheet().reaction_plan;
+    list = plan?.choices.length ? createReactions(plan, {save: page.saveReactions, rules: id => rulesTextFor(sheet(), {id: `act:${id}`})}) : null;
+    return list && part("Reactions", REACTIONS_NOTE, list.node);
   }
 
   // Which pool pays: only a character of several Paths has a choice. The picks show at once and save together.
@@ -138,8 +119,8 @@ export function initSetup(page) {
   }
 
   function draw() {
-    root.replaceChildren(...(relayed() ? [companions(), character()] : [reactions(), powering(), companions(), buttons(), character()]).filter(Boolean));
+    root.replaceChildren(...(relayed() ? [reactions(), companions(), character()] : [reactions(), powering(), companions(), buttons(), character()]).filter(Boolean));
   }
   let drawn = null;
-  return () => { if (drawn !== page.view()) { drawn = page.view(); draw(); } };
+  return () => { if (drawn !== page.view()) { drawn = page.view(); draw(); } else list?.draw(); };
 }

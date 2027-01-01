@@ -8077,6 +8077,135 @@
         ]
       },
       "owning_path_id": "tianxia.path.spirit_awakening"
+    },
+    {
+      "canonical_id": "tianxia.subpath.gu.swarm_keeper",
+      "display_name": "Swarm Keeper",
+      "feature_progression": [
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.the_cloud",
+          "display_name": "The Cloud",
+          "granted_at_cl": 3
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.many_hands",
+          "display_name": "Many Hands",
+          "granted_at_cl": 6
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.scatter",
+          "display_name": "Scatter",
+          "granted_at_cl": 10
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.everywhere_at_once",
+          "display_name": "Everywhere at Once",
+          "granted_at_cl": 14
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.the_sky_goes_dark",
+          "display_name": "The Sky Goes Dark",
+          "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.every_crack_in_the_wall",
+          "display_name": "Every Crack in the Wall",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.swarm_keeper.feature.which_one_was_you",
+          "display_name": "Which One Was You",
+          "granted_at_cl": 33
+        }
+      ],
+      "identity": {},
+      "owning_path_id": "tianxia.path.gu"
+    },
+    {
+      "canonical_id": "tianxia.subpath.gu.jar_physician",
+      "display_name": "Jar Physician",
+      "feature_progression": [
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.kind_needle",
+          "display_name": "Kind Needle",
+          "granted_at_cl": 3
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.house_call",
+          "display_name": "House Call",
+          "granted_at_cl": 6
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.second_opinion",
+          "display_name": "Second Opinion",
+          "granted_at_cl": 10
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.ledger_of_poisons",
+          "display_name": "Ledger of Poisons",
+          "granted_at_cl": 14
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.open_the_great_jar",
+          "display_name": "Open the Great Jar",
+          "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.somebody_else_s_recovery",
+          "display_name": "Somebody Else's Recovery",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.jar_physician.feature.two_drops_from_one_jar",
+          "display_name": "Two Drops from One Jar",
+          "granted_at_cl": 33
+        }
+      ],
+      "identity": {},
+      "owning_path_id": "tianxia.path.gu"
+    },
+    {
+      "canonical_id": "tianxia.subpath.gu.host",
+      "display_name": "Host",
+      "feature_progression": [
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.skin_of_others",
+          "display_name": "Skin of Others",
+          "granted_at_cl": 3
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.claw_and_call",
+          "display_name": "Claw and Call",
+          "granted_at_cl": 6
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.third_arm_fourth_eye",
+          "display_name": "Third Arm, Fourth Eye",
+          "granted_at_cl": 10
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.hungry_skin",
+          "display_name": "Hungry Skin",
+          "granted_at_cl": 14
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.the_shape_they_wanted",
+          "display_name": "The Shape They Wanted",
+          "granted_at_cl": 18
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.they_bite_back",
+          "display_name": "They Bite Back",
+          "granted_at_cl": 23
+        },
+        {
+          "canonical_id": "tianxia.subpath.gu.host.feature.a_body_is_a_suggestion",
+          "display_name": "A Body Is a Suggestion",
+          "granted_at_cl": 33
+        }
+      ],
+      "identity": {},
+      "owning_path_id": "tianxia.path.gu"
     }
   ]
 }

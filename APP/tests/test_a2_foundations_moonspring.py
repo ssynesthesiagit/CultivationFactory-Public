@@ -46,7 +46,7 @@ def guard_row(bundle):
 
 
 def setup(tmp_path, stage, *, positions, barrier=None, owner_extra=None):
-    owner = compile_character(foundation_sheet(stage), actor_id=OWNER, reaction_plan={'ask': True})
+    owner = compile_character(foundation_sheet(stage), actor_id=OWNER, reaction_plan={"all": "ask"})
     for action in owner['action_catalog']:
         if action.get('parameters', {}).get('typed', {}).get('weapon'):
             action['attack_bonus'] = 100

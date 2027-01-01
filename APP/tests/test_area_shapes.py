@@ -312,6 +312,8 @@ def test_printed_bible_area_headers_match_the_typed_rows():
         area = mechanic.get("area") or {}
         if not area and (mechanic.get("options") or mechanic["activation"]["economy"] in ("ritual", "no_action")):
             continue  # each choice carries its own area; a rite before the fight, or a button that keeps an area already laid, aims at nothing
+        if {effect["type"] for effect in mechanic["effects"]} <= {"ring_people", "ring_crack"}:
+            continue  # the effect itself lays the ring of a formation
         same = {printed, ("emanation", printed[1]) if printed[0] == "sphere" else printed}  # a sphere around its user
         if typed not in same and printed != ("special", None):  # "special": the header names no shape
             mismatches.append((mechanic_id, printed, typed))

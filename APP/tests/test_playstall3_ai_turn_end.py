@@ -43,7 +43,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
     human_bundle = compile_character(
         sheet(["tianxia.path.qi_cultivation.feature.qi_armor"], name="Human Defender"),
         actor_id=HUMAN_ACTOR,
-        reaction_plan={"ask": True},
+        reaction_plan={"all": "ask"},
     )
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

@@ -82,6 +82,9 @@ def normalized(document: Any) -> dict[str, Any]:
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
         out["foundation_status"] = document.get("foundation_status") or ""
+        for key in ("gu", "joined_moves", "land", "spring"):
+            if key in document:
+                out[key] = document[key]
         out["lived"] = document.get("lived") or {}
         out["being"] = document.get("being") or {}
         out["notes"] = [row for row in document.get("notes") or []
@@ -285,7 +288,8 @@ def path_pools(paths: Iterable[str], method_id: str | None, context: dict[str, A
             parts += [{"role": "method_delta", "record_id": method_id, "base_formula": row["formula"]} for row in shapes if row["resource_id"] == resource["resource_id"]]
             for part in parts:
                 part["value"] = evaluate_formula(part["base_formula"]["root"], _at_path_level(context, resource["resource_id"])).value
-            total = max(0, sum(part["value"] for part in parts))
+            minimum = context["path_levels"].get(path_id, context["cl"]) if "grades" in path_keys.PATHS[path_id]["index"] else 0
+            total = max(minimum, sum(part["value"] for part in parts))
             pools.append({"resource_id": resource["resource_id"], "name": resource_name(resource["resource_id"]), "authority_components": parts, "current": total, "max": total})
     return sorted(pools, key=lambda pool: pool["name"])
 
@@ -977,11 +981,17 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
+    if "gu" not in table and "land" not in table and "joined_moves" not in table and not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
         return sheet
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
     out = copy_to_write(leveled)
+    if "land" in table:
+        out["land"] = table["land"]
+    if "gu" in table:
+        out["gu"] = table["gu"]
+    if "joined_moves" in table:
+        out["path_and_subpath"]["joined_moves"] = table["joined_moves"]
     if table["variant_key_abilities"]:
         # The printed Strength/Dexterity-or-Constitution choice for a Body
         # Refining Aspect. It is a saved table decision read by the compiler,
@@ -1058,6 +1068,15 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         built.update(resolve_feature_choices([{"canonical_id": key, "display_name": key} for key in owed], picks,
                                              required=False, existing=built))
     open_wheels(out)
+    if spring := table.get("spring"):
+        from .living_sources import PATH, active_sheet
+        paths = out["path_and_subpath"]
+        paths.update(spring=spring, depth=spring["depth"])
+        if spring["road"] == "pour":
+            from creation.gu import CALLS
+            paths["paths"] = [dict(row, status="ASLEEP") if row["path_id"] != PATH else row for row in paths["paths"]]
+            out = active_sheet(out, CALLS)
+            out["path_and_subpath"]["half_ap"] = out["identity"]["path_levels"][PATH] < out["identity"]["cultivation_level"]
     return out
 
 

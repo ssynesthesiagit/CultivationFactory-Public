@@ -486,6 +486,9 @@ def _direct_row(engine: Any, actor: Any, action: Any) -> dict[str, Any] | None:
     under its own "<source>#object" id, so the technique is recognised from either the action itself or that sibling.
     Nothing here names a particular ability."""
     typed = (action.parameters or {}).get('typed') or {}
+    # Grapple and Shove borrow the weapon for later attacks, not for choosing their target.
+    if typed.get("unarmed_option"):
+        return None
     row = _row_for(engine, actor, typed, "direct")
     attack = next((e for e in typed.get('effects') or [] if e.get('type') == 'attack'), {})
     base = str(action.source_definition_id).removesuffix('#object')
@@ -608,8 +611,10 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
                                           area_scope_resolved=area_scope_resolved),) if value is not None)
     if any(type(answer) is not bool for answer in admitted):
         raise CheckpointError("object_damage_admission must return bool or None")
-    if any(answer is False for answer in admitted):
+    from .formation_gates import dig, protected
+    if any(answer is False for answer in admitted) or protected(engine, obj, actor):
         return {"total": 0, "packets": [], "notes": [], "destroyed": bool(obj.destroyed)}
+    packets = [*packets, *dig(engine, actor, obj)]
     if (instead := (object_interaction.bound(obj) or {}).get("instead")) and not (other := engine.state.objects[instead]).destroyed:
         from .save_context import pick
         owner = engine.state.actors[object_interaction.bound(other)["owner"]]
@@ -1285,6 +1290,8 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = (), f
     Opening Beneath Heaven rolls with Advantage); native conditions and modifiers still contribute through direct_attack_mode.
     Recorded as ATTACK_ROLLED, which the fight feed reads as "... vs Wooden door (AC 15): ... Hit/Miss."""
     engine, actor = ctx.engine, ctx.actor
+    if any(c.data.get("container") == getattr(obj, "object_id", None) for c in actor.conditions.values() if c.data.get("container")):
+        return True, 0
     bonus = attack_roll_bonus(ctx)
     modes = (*modes, *(row["mode"] for row in _rows(engine, actor.entity_id, "attack") if "mode" in row))
     if (opening := (getattr(obj, "component", None) or {}).get("opening")) and actor.team_id == opening[0]:

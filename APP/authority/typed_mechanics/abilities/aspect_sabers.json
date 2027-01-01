@@ -1841,31 +1841,57 @@
    {
     "type": "on_event",
     "event": "damage_reduced",
+    "by": "self",
+    "about": "attacker",
+    "cause": "guard_cutting_parry",
+    "answers_own": true,
+    "min_cl": 5,
+    "optional": true,
+    "name": "Guard-Cutting Parry: Guard Pressured",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Guard-Cutting Parry: Guard Pressured",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 1
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 1
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 1
-        }
-       ]
-      ],
-      "effects": [
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "about": "attacker",
+    "cause": "guard_cutting_parry",
+    "answers_own": true,
+    "only_with": "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum",
+    "optional": true,
+    "name": "Wrap the Head, Return the Edge",
+    "costs": [
+     {
+      "resource_id": "resource:named.edge_momentum",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "weapon_damage": true
+       },
        {
         "type": "mark",
         "mark": "Guard Pressured",
@@ -1874,61 +1900,11 @@
          "kind": "until_start_of_your_next_turn"
         }
        }
-      ]
-     }
-    ],
-    "by": "self",
-    "about": "attacker",
-    "cause": "guard_cutting_parry",
-    "answers_own": true,
-    "min_cl": 5
-   },
-   {
-    "type": "on_event",
-    "event": "damage_reduced",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Wrap the Head, Return the Edge",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:named.edge_momentum",
-         "amount": 1
-        }
-       ]
       ],
-      "effects": [
-       {
-        "type": "attack",
-        "attack_kind": "weapon",
-        "count": 1,
-        "on_hit": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "weapon_damage": true
-         },
-         {
-          "type": "mark",
-          "mark": "Guard Pressured",
-          "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_your_next_turn"
-          }
-         }
-        ],
-        "on_miss": [],
-        "strike_with": "weapon"
-       }
-      ]
+      "on_miss": [],
+      "strike_with": "weapon"
      }
-    ],
-    "by": "self",
-    "about": "attacker",
-    "cause": "guard_cutting_parry",
-    "answers_own": true,
-    "only_with": "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum"
+    ]
    }
   ],
   "answers": [
@@ -2245,88 +2221,6 @@
    {
     "type": "on_event",
     "event": "own_hit",
-    "effects": [
-     {
-      "type": "paid_option",
-      "name": "Tiger-Butcher Short Saber Manual",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 2
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 2
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "dice": {
-           "count": 3,
-           "sides": 8
-          },
-          "damage_types": [
-           "slashing"
-          ],
-          "dice_by_cl": [
-           [
-            5,
-            9,
-            3,
-            8
-           ],
-           [
-            10,
-            14,
-            5,
-            8
-           ],
-           [
-            15,
-            40,
-            8,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "mark",
-          "mark": "Saber Wound",
-          "applies_to": "target",
-          "stacking": "2",
-          "duration": {
-           "kind": "until_end_of_scene"
-          }
-         }
-        ],
-        "on_success": [
-         {
-          "type": "half_damage"
-         }
-        ],
-        "disadvantage_if_state": "larger 1|marked Guard Pressured|bloodied"
-       }
-      ]
-     }
-    ],
     "by": "self",
     "melee": true,
     "within_ft": 5,
@@ -2336,6 +2230,70 @@
     "without": [
      "heavy",
      "two-handed"
+    ],
+    "optional": true,
+    "name": "Tiger-Butcher Short Saber Manual",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Saber Wound",
+        "applies_to": "target",
+        "stacking": "2",
+        "duration": {
+         "kind": "until_end_of_scene"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ],
+      "disadvantage_if_state": "larger 1|marked Guard Pressured|bloodied"
+     }
     ]
    }
   ],

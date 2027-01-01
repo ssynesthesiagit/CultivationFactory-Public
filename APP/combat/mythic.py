@@ -68,12 +68,17 @@ def damage_types(aspect: str) -> list[str]:
 
 def weights(sheet, mechanics):
     learned = dict.fromkeys((sheet.get("aspects_and_talents") or {}).get("learned_talent_record_ids") or [])
-    return (+Counter(sheet["nature"]) if "nature" in sheet else Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id"))).most_common()
+    return (+Counter(sheet["nature"]) if "nature" in sheet else Counter(mechanics[key]["aspect_id"] for key in learned if key in mechanics and mechanics[key].get("aspect_id") and not mechanics[key].get("family"))).most_common()
 
 
 def daos(sheet: dict[str, Any], mechanics: dict[str, Any], cl: int) -> dict[str, tuple[str, ...]]:
     """The gifts each Aspect brings, the leading one first: all of the realm for it, one realm less for an Aspect with a quarter of
     the talents, the Mark alone for one with a tenth. A creature has the practice of its body instead of talents."""
+    if "gu" in sheet:
+        from .living_sources import PATH
+        if sheet.get("land", {}).get("open") != "Dao" or not any(
+                k != PATH and v >= 21 for k, v in sheet["identity"].get("path_levels", {}).items()):
+            return {}
     weight = weights(sheet, mechanics)
     total, reached = sum(count for _, count in weight), realm(cl)
     return {aspect: GIFTS[:1 + (reached if place == 0 else reached - 1 if 4 * count >= total else 0)]
@@ -132,10 +137,13 @@ class Dao:
         self.ids, self.mechanics, self.cl, self.names, self.daos = ids, mechanics, cl, names, daos(sheet, mechanics, cl)
         self.paths = set((sheet.get("identity") or {}).get("path_ids") or [])
         ways = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids", [])
-        self.travel = cl >= 21 and (bool({"tianxia.aspect.space", "tianxia.aspect.stars"}.intersection(ways))
+        self.travel = ("gu" not in sheet or bool(self.daos)) and cl >= 21 and (bool({"tianxia.aspect.space", "tianxia.aspect.stars"}.intersection(ways))
                                     or any("TRANSPORT" in (art["dao"], art["second_dao"]) for art in designs(sheet)))
         self.texts = {}
-        self.types = list(dict.fromkeys(kind for aspect in self.daos for kind in damage_types(aspect)))
+        aspects = list(self.daos)
+        if extra := sheet.get("extra_dao_aspect"):
+            aspects.append(extra)
+        self.types = list(dict.fromkeys(kind for aspect in aspects for kind in damage_types(aspect)))
         self.leading = next(iter(self.daos), None)
         self.decree_move = None
         self.aura = 40 if BODY in self.paths else 30
@@ -317,6 +325,7 @@ class Dao:
                     self._save(ability, [*harm, *also, *fail], tuple(row for row in printed_save.get("on_success") or () if row["type"] != "half_damage"))]}
                 parts = {part: value for part, value in _joined(own, rows).items() if part not in OWN_GROUND}
                 parts["triggers"] = [blow, *(trigger for trigger in triggers if trigger["effects"])]
+                parts["profile"] = {**parts.get("profile", {}), "territory": True}
                 area = _area(name, size, **parts)
                 starts.append([area, *kept])
             start = _at_start(*starts[0]) if len(starts) == 1 else _at_start({"type": "choose_effects", "name": name, "count": 1, "options": [
@@ -360,11 +369,14 @@ def at_least(ctx: Any, dice: Any, *, strike: bool) -> Any:
     has the Proficiency Bonus on top. A strike with ``floor_again`` does it although it was done this turn."""
     from .effect_eligibility import once_gate
 
-    body = _body_of(ctx.engine, ctx.actor)
+    bearer = ctx.actor
+    if strike and (bearer.summon or {}).get("form"):
+        bearer = ctx.engine.state.actors[bearer.owner_id]
+    body = _body_of(ctx.engine, bearer)
     if not body or dice.count * (dice.sides + 1) >= body["dice"]["count"] * (body["dice"]["sides"] + 1) \
-            or not ctx.typed.get("floor_again") and once_gate(ctx.engine, ctx.actor, "once_per_turn:dao_body", "turn"):
+            or not ctx.typed.get("floor_again") and once_gate(ctx.engine, bearer, "once_per_turn:dao_body", "turn"):
         return dice.model_copy(update={"modifier": dice.modifier + ctx.numbers["pb"]}) if body and strike and body["worn"] else dice
-    once_gate(ctx.engine, ctx.actor, "once_per_turn:dao_body", "turn", spend=True)
+    once_gate(ctx.engine, bearer, "once_per_turn:dao_body", "turn", spend=True)
     return dice.model_copy(update=body["dice"])
 
 

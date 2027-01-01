@@ -2,6 +2,9 @@
 from path_keys import BY_RESOURCE, PATHS, POOL_NAMES
 from string import capwords
 
+# Counters of how often an ability can still be used, not pools a player spends from.
+COUNTERS = ('resource:uses.', 'resource:item.alchemy.', 'resource:alchemy.place')
+
 
 def exhausted_uses_reason() -> str:
     """Compiled per-fight counter explanation for native and Table fallback errors."""
@@ -17,8 +20,8 @@ def resource_name(resource_id: str, amount=None) -> str:
              'resource:core.martial_focus': 'Martial Focus'}
     if resource_id in known:
         return known[resource_id]
-    if resource_id.startswith('resource:uses.'):
-        return 'uses of this ability'
+    if resource_id.startswith(COUNTERS):
+        return 'use of this ability' if amount == 1 else 'uses of this ability'
     if resource_id.rsplit('.', 1)[-1] == 'cp':
         return 'Cultivation Points (CP)'
     label = resource_id.rsplit(':', 1)[-1].rsplit('.', 1)[-1]

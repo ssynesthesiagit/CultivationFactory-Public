@@ -53,7 +53,7 @@ body.tt-table { background: var(--cf-lacquer) top / 100% 17rem no-repeat, var(--
 .tt-initiative li { flex: 0 1 auto; min-width: 8.5rem; }
 .tt-initiative button { display: flex; gap: var(--space-2); align-items: center; width: 100%; min-height: 48px; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border: 0; border-radius: var(--cf-radius); background: transparent; text-align: left; cursor: pointer; }
 .tt-initiative button:hover { background: var(--cf-rail-deep); }
-.tt-initiative button > span:last-child { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.tt-initiative .tt-face + span { display: grid; flex: 1; gap: 2px; min-width: 0; }
 .tt-initiative :is(b, small) { overflow: hidden; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 .tt-initiative small { font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .tt-initiative .is-current button { background: var(--cf-rail-active) linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--cf-accent) 32%, transparent) 78%, color-mix(in srgb, var(--cf-rail) 14%, transparent)); color: var(--cf-on-rail-active); animation: tt-light .19s ease-out; }
@@ -196,6 +196,7 @@ body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) +
 .is-viewer-pending #ttRound,
 .is-viewer-pending #ttHint,
 .is-viewer-pending #ttReaction,
+.is-viewer-pending .rx-window,
 .is-viewer-pending #ttSummary,
 .is-viewer-pending #ttSeat,
 .is-viewer-pending > .tt-hovercard,
@@ -361,12 +362,6 @@ body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) +
 .tt-choice-list { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
 .tt-choice-list .tt-tile { text-align: left; }
 .tt-choice-list small { color: var(--cf-muted); font-size: var(--text-xs); }
-.tt-reaction-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); }
-.tt-reaction-entry > * { grid-column: 1 / -1; }
-.tt-reaction-entry > h3 { grid-column: 1; align-self: center; margin: 0; }
-.tt-reaction-entry > [data-reaction-use] { grid-area: 1 / 2; min-width: 4.5rem; }
-.tt-reaction-entry label:has(select) { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-1) 0 var(--space-2); }
-.tt-reaction-entry select { min-width: 0; }
 .tt-space-scroll { overflow: auto; max-height: 18rem; }
 .tt-space-grid { display: grid; gap: 2px; width: max-content; margin: var(--space-2) auto; }
 .tt-space { width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--cf-line-strong); background: var(--cf-tile); font-size: var(--text-xs); }
@@ -670,3 +665,10 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
   box-shadow: 0 0 18px #b598ff; background: radial-gradient(ellipse 22% 52%, #24152b 34%, #ffc566 40%, #fffbd7 69%, transparent 74%),
     radial-gradient(ellipse 67% 36%, #fff6d9 57%, #c48b42 64%, #35204e 72%); }
 .tt-storm .tt-scene { filter: brightness(var(--sky)) saturate(.75); }
+
+.tt-token[data-ridden]::after {
+  content: attr(data-ridden);
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -45%);
+  color: var(--cf-gold-text); background: var(--cf-panel); border-radius: 1em;
+  font-size: 14px; line-height: .7; padding: 0 3px; pointer-events: none;
+}

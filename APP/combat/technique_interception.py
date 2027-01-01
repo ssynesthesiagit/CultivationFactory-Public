@@ -372,33 +372,3 @@ def voice_trigger(engine: Any, reactor: Any, other: Any, row: dict) -> bool | No
     seen = senses.perceives(engine, reactor, other, locate_concealed=True)
     heard = not cant_hear(reactor) and not speech.silenced(other) and engine._line_of_sight_actor_to_actor(reactor, other)
     return None if seen or heard else False
-
-
-def owns_result(row: dict) -> bool:
-    def visit(value):
-        if isinstance(value, dict):
-            return value.get('type') == 'pending_technique_result' or any(visit(v) for v in value.values())
-        return any(visit(v) for v in value) if isinstance(value, list) else False
-    return visit(row.get('effects') or [])
-
-
-def consent(engine: Any, row: dict, reactor: Any, checkpoint: str) -> bool | None:
-    if not owns_result(row):
-        return None
-    from .needle import ask, checkpoint_id
-    from .choice_presentation import action_context
-    from .alternative_payments import quote
-    pending = getattr(engine, '_typed_pending_technique', None) or {}
-    caster = engine.state.actors.get(pending.get('actor', ''))
-    source = getattr(engine, '_active_action_source_id', '')
-    action = engine.action_catalog.get(source)
-    if caster is None or action is None:
-        return False
-    chosen = ask(engine, getattr(engine, '_active_intent', None),
-        checkpoint_id(engine, 'pending_technique_consent', reactor.entity_id, source), reactor,
-        'choice:needle.pending_technique_consent', ['answer'], labels={'answer': 'Spend Reaction and ' + quote(row.get('costs') or [])},
-        allow_decline=True, automatic=False, default='decline', name=row.get('name', 'Technique response'),
-        feature_id=row['feature_id'], target_id=caster.entity_id,
-        prompt_context=action_context(engine, caster, source, caster),
-        prompt=f"{row.get('name', 'Technique response')}: {caster.display_name} uses {action.display_name}. Spend your Reaction and {quote(row.get('costs') or [])}? A failed Constitution save stops that technique with its cost spent; a success gives its attacks Disadvantage and its targets Advantage on saves. Decline to let it resolve normally.")
-    return 'answer' in chosen

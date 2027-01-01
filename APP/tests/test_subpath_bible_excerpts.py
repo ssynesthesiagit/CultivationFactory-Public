@@ -36,7 +36,7 @@ def test_subpath_display_catalogs_match_pinned_bible_sections():
         for record_id, excerpt in rebuilt.items():
             assert installed[record_id] == excerpt, record_id
     # The original 352 are a subset of the full live catalog.
-    assert len(installed_index) == 156 + 1092
+    assert len(installed_index) == 156 + 1092 + 3 * (1 + 7)  # three Gu Subpaths with seven gifts each
     assert len(installed_owner) == 1 + 7
 
     qi = (bible / "03_paths_and_subpaths/02_qi_cultivation_subpaths.md").read_bytes().decode()

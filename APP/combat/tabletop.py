@@ -47,6 +47,7 @@ from typing import Any, Iterable
 from .effect_rows import walk_effects
 from .journal_feed import HIDDEN_LOG_EVENT_TYPES, journal_since
 from .prepared_actions import READY_TEXT
+from .reaction_plan import ASK
 
 MAP_SCHEMA = "TianxiaTabletopMap.v1"
 BUTTONS_SCHEMA = "TianxiaSheetButtons.v1"
@@ -2408,6 +2409,8 @@ def collapse_weapon_copies(buttons: list[dict[str, Any]]) -> list[dict[str, Any]
 def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
     """The order every window shows: the weapon in hand, the character's own abilities, then what every creature can
     do. ``ready`` holds the weapons it starts a fight with in hand; the others must be drawn first."""
+    if "gu_rank" in button:
+        return button["gu_rank"]
     source = str((button.get("combat") or {}).get("source_definition_id") or "")
     copy = button.get("weapon_copy")
     if ".improvised." in source:
@@ -2424,6 +2427,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
     from .settings_service import is_setting_action
     from .critical_attacks import modifier_index, variant_replaced, stem, payment_choices, price, description as rider_description
 
+    stock = next((p["stock"] for p in bundle.get("typed_passives", ()) if p["block"] == "living_sources"), {})
     modifiers = modifier_index(bundle.get("action_catalog") or [])
     buttons: list[dict[str, Any]] = []
     shapes: list[dict[str, Any]] = []
@@ -2472,12 +2476,13 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         # A maneuver on a Shove asks its save inside the contest that was won.
         save = next((effect for effect in (*shown, *walk_effects([row for row in shown if row.get("success_branch")]))
                      if effect.get("type") == "save"), None)
+        reach = row.get("range_ft") or next((effect["reach"] for effect in effects if effect.get("type") == "summon_form"), 0)
         detail = {
             "to_hit": _signed(attack_to_hit(typed)) if attack else None,
             "attacks": int(attack.get("count") or 1) if attack else None,
             "save": saving_throw_text(save, numbers),
             "damage": damage_text({**typed, "effects": shown, "numbers": {**bundle.get("actor_numbers", {}), **numbers}}, cl) or None,
-            "range": f"{row['range_ft']} ft{_measured_from(effects, names)}" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
+            "range": f"{reach} ft{_measured_from(effects, names)}" if reach else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
             "area": _area_text(typed, cl),
             "cost": _cost_text(row.get("costs")) or None,
         }
@@ -2498,8 +2503,21 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             # The shared rules text alone would not say which of the ability's printed choices this button is.
             head = f"Option: {typed['option_label']}"
             description = f"{head}\n\n{description}" if description else head
+        label, order = row["display_name"], {}
+        params = row.get("parameters") or {}
+        if gu := stock.get(params.get("stock")):
+            group = _economy_group(row.get("economy"))
+            if params.get("joined"):
+                order["gu_rank"] = -10
+            else:
+                head = gu["label"].split(" (")[0]
+                if sum(g["kind"] == gu["kind"] for g in stock.values()) > 1:
+                    head += f" · {int(params['stock']) + 1}"
+                label = f"{head}: {label}"
+                detail["grade"] = gu["grade"]
+                order["gu_rank"] = -6 if gu.get("heart") else -gu["rank"]
         buttons.append({
-            "id": f"act:{row['source_definition_id']}", "label": row["display_name"], "group": group, "kind": "combat",
+            "id": f"act:{row['source_definition_id']}", "label": label, "group": group, "kind": "combat", **order,
             "economy": row.get("economy"), "combat": {"source_definition_id": row["source_definition_id"], "target_kind": row.get("target_kind")},
             "roll": ({"expression": f"1d20{detail['to_hit']}", "kind": "attack"} if attack else None),
             "detail": detail, "tags": sorted(kind for kind in kinds if kind), "source": "auto",
@@ -2674,10 +2692,10 @@ class ButtonStore:
     def get(self, project_id: str) -> dict[str, Any]:
         path = self._path(project_id)
         if not path.is_file():
-            return {"schema": BUTTONS_SCHEMA, "buttons": [], "layout": {"hidden": [], "pinned": []}, "powering": {}, "reactions": {}}
+            return {"schema": BUTTONS_SCHEMA, "buttons": [], "layout": {"hidden": [], "pinned": []}, "powering": {}, "reactions": ASK}
         document = json.loads(path.read_text(encoding="utf-8"))
         document.setdefault("powering", {})
-        document.setdefault("reactions", {})
+        document.setdefault("reactions", ASK)
         document.setdefault("summons", {})
         return document
 
@@ -2686,7 +2704,7 @@ class ButtonStore:
         normalized = normalize_custom_buttons(document, known_ids)
         current = self.get(project_id)
         normalized["powering"] = current.get("powering") or {}
-        normalized["reactions"] = current.get("reactions") or {}
+        normalized["reactions"] = current["reactions"]
         normalized["summons"] = current.get("summons") or {}
         if current.get("display_name"):
             normalized["display_name"] = current["display_name"]
@@ -2804,30 +2822,10 @@ class ButtonStore:
         return current
 
     @serialized_write
-    def save_reactions(self, project_id: str, document: dict[str, Any], holdable: set[str],
-                       menus: dict[str, int] | None = None) -> dict[str, Any]:
-        """Which reactions the character uses, most important first, and which never. {"mode": "auto"} clears the order; the first
-        version's {"hold": id} is still read. ``options`` picks a "Choose one" reaction's option ({id: index};
-        ``menus`` is each such reaction's option count) and is kept in either mode."""
-        if document.get("hold") and not document.get("order"):
-            document = {"mode": "custom", "order": [document["hold"]], "off": sorted(holdable - {document["hold"]})}
-        plan: dict[str, Any] = {}
-        if document.get("mode") == "ask":
-            plan = {"ask": True}  # Ask me: the player answers each reaction while playing this character
-        elif document.get("mode") == "custom":
-            order = [str(key) for key in dict.fromkeys(document.get("order") or [])]
-            off = [str(key) for key in dict.fromkeys(document.get("off") or []) if key not in order]
-            unknown = [key for key in order + off if key not in holdable]
-            if unknown:
-                raise TabletopError("TABLETOP_REACTION_UNKNOWN", "That is not a reaction this character has.", 400)
-            plan = {"order": order, "off": off}
-        options: dict[str, int] = {}
-        for key, index in (document.get("options") or {}).items():
-            if key not in (menus or {}) or not isinstance(index, int) or isinstance(index, bool) or not 0 <= index < (menus or {})[key]:
-                raise TabletopError("TABLETOP_REACTION_OPTION_UNKNOWN", "That is not an option this reaction has.", 400)
-            options[str(key)] = index
-        if options:
-            plan["options"] = options
+    def save_reactions(self, project_id: str, plan: dict[str, Any], choices: list[dict[str, Any]]) -> dict[str, Any]:
+        """How the character uses its reactions (combat/reaction_plan.py); ``choices`` are the ones it has."""
+        if not plan["each"].keys() <= {row["id"] for row in choices}:
+            raise TabletopError("TABLETOP_REACTION_UNKNOWN", "That is not a reaction this character has.", 400)
         current = self.get(project_id)
         current["reactions"] = plan
         _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))

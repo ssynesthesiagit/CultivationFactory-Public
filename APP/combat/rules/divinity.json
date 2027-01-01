@@ -1,0 +1,112 @@
+{
+  "sizes": {
+    "Crumb": {"cl":15, "dc":18, "dice":8, "hold":14, "threshold":30, "stain":3, "penalty":0},
+    "Mouthful": {"cl":25, "dc":23, "dice":16, "hold":19, "threshold":60, "stain":6, "penalty":3},
+    "Marrow": {"cl":35, "dc":28, "dice":28, "hold":24, "threshold":100, "stain":10, "penalty":6}
+  },
+  "parts": {
+    "Hand": {
+      "beat":{"name":"Weight","levels":[1,7],"dc":12,"dice":2,"save":"STR","damage":"BLUDGEONING","fall":30},
+      "gifts":{
+        "Great Fist":{"range":60,"save":"STR","damage":"BLUDGEONING","condition":"prone"},
+        "Heavy Name":{"range":120,"save":"STR","rule":{"speed_zero":true,"no_reactions":true}},
+        "Down Is Over There":{"range":60,"area":"others","save":"DEX","fall":60,"damage":"BLUDGEONING","half":true,"negates":true},
+        "Broad Palm":{"area":"self","until":"start","rule":{"weapon_reduction":"half"}}
+      }
+    },
+    "Arm": {
+      "beat":{"name":"Distance","levels":[5,12],"dc":14,"dice":3,"save":"CHA","damage":"FORCE","swap":"nearest"},
+      "gifts":{
+        "Long Reach":{"range":120,"strike":true,"damage":"FORCE"},
+        "Fold":{"range":120,"swap":"pair","save":"CHA"},
+        "Nowhere Near":{"area":"self","until":"start","rule":{"target_limit":5}},
+        "Come Here":{"range":60,"area":"others","save":"STR","pull":60,"damage":"FORCE","half":true,"negates":true}
+      }
+    },
+    "Ribs": {
+      "beat":{"name":"Hardness","levels":[8,15],"dc":15,"dice":4,"save":"DEX","damage":"PIERCING","wall":true},
+      "gifts":{
+        "Not Enough":{"area":"self","until":"start","rule":{"damage_threshold":"threshold"}},
+        "Cage":{"range":60,"save":"DEX","condition":"restrained","escape":"STR"},
+        "Spurs":{"range":60,"area":"cone","save":"DEX","damage":"PIERCING","terrain":"difficult"},
+        "Not Yet":{"range":30,"benefit":true,"rule":{"hp_floor":1},"after":"NECROTIC"}
+      }
+    },
+    "Belly": {
+      "beat":{"name":"Hunger","levels":[10,17],"dc":16,"dice":5,"save":"CON","damage":"ACID","all":{"healing_denied":true}},
+      "gifts":{
+        "Swallow":{"range":10,"save":"CON","damage":"ACID","condition":"restrained"},
+        "Eat the Art":{"reaction":"paid_target","cancel":true},
+        "Famine":{"range":30,"area":"others","damage":"NECROTIC","half":true,"all":{"healing_denied":true}},
+        "Bile":{"range":100,"area":"line","width":5,"save":"DEX","damage":"ACID","ac":-4,"until":"scene"}
+      }
+    },
+    "Lungs": {
+      "beat":{"name":"Breath","levels":[13,20],"dc":18,"dice":6,"save":"STR","damage":"BLUDGEONING","wind":60},
+      "gifts":{
+        "Breathe Out":{"range":90,"area":"cone","save":"STR","push":90,"damage":"BLUDGEONING","half":true,"negates":true},
+        "Breathe In":{"range":60,"area":"others","save":"CON","condition":"stunned","requires":"breath","once":"recipient","until":"recipient"},
+        "Standing Wind":{"area":"self","rule":{"fly":120,"hover":true,"ranged_weapon_miss":true}},
+        "Last Breath":{"range":30,"benefit":true,"revive":true,"once":"life"}
+      }
+    },
+    "Throat": {
+      "beat":{"name":"The word","levels":[16,24],"dc":20,"dice":8,"save":"WIS","damage":"THUNDER","spoken":true,"rule":{"no_reactions":true}},
+      "gifts":{
+        "No":{"range":60,"reaction":"action","save":"WIS","cancel":true},
+        "Down":{"range":60,"area":"others","save":"CHA","condition":"prone","requires":"hearing","cannot_stand":true},
+        "Shout":{"range":300,"area":"line","width":10,"walls":true,"save":"CON","damage":"THUNDER"},
+        "By Name":{"range":9999,"walls":true,"save":"WIS","damage":"PSYCHIC"}
+      }
+    },
+    "Eye": {
+      "beat":{"name":"Sight","levels":[20,28],"dc":22,"dice":10,"save":"CON","damage":"RADIANT","condition":"blinded","all":{"revealed":true}},
+      "gifts":{
+        "Glance":{"range":300,"save":"CON","damage":"RADIANT","condition":"blinded","sight":true},
+        "Nothing Hidden":{"area":"allies","rule":{"see_all":300}},
+        "Shut":{"area":"self","until":"start","rule":{"obscure":30}},
+        "Stare":{"range":60,"save":"CON","condition":"petrified"}
+      }
+    },
+    "Skull": {
+      "beat":{"name":"Memory","levels":[24,34],"dc":25,"dice":12,"save":"INT","damage":"PSYCHIC","forget":true,"until":"beat"},
+      "gifts":{
+        "Forget It":{"range":120,"save":"INT","forget":true,"until":"scene"},
+        "Old Quarrel":{"range":120,"save":"WIS","rule":{"attack_nearest":true},"until":"recipient"},
+        "A Thousand Years":{"range":60,"save":"CON","damage":"NECROTIC","end_effects":true},
+        "Nobody":{"range":60,"area":"enemies","save":"WIS","rule":{"cannot_target_source":true}}
+      }
+    },
+    "Heart": {
+      "beat":{"name":"Life","levels":[30,40],"dc":28,"dice":16,"save":"CON","damage":"NECROTIC","claim":true},
+      "gifts":{
+        "Second Heart":{"area":"self","once":"scene","until":"scene","rule":{"restore_on_zero":true}},
+        "Beat":{"area":"self","beat":true},
+        "Stop":{"range":60,"save":"CON","damage":"NECROTIC","finish":true},
+        "All Blood":{"range":60,"area":"others","damage":"NECROTIC","half":true,"drain":"largest"}
+      }
+    }
+  },
+  "ruins": {
+    "Glass":{"sign":"Lamplight shows the bones","hp_divisor":2},
+    "Open Door":{"sign":"The skin crawls away from it","vulnerability":true},
+    "Rooted":{"sign":"They never lift their feet","speed_cap":10},
+    "Empty Hands":{"sign":"Sleeves tied shut","empty_hands":true},
+    "Late":{"sign":"They laugh after the joke is over","last":true,"no_reactions":true},
+    "Paper Mind":{"sign":"They repeat the end of your sentence","save_mode":{"WIS":"AUTO_FAIL"}},
+    "Chaff":{"sign":"They hold on to the furniture","save_mode":{"STR":"AUTO_FAIL"},"forced_multiplier":2},
+    "Will Not Close":{"sign":"Old cuts, still wet","healing_denied":true},
+    "Fifteen Feet":{"sign":"They turn their head like a bird","sight_limit":15},
+    "Bell":{"sign":"You hear their heart from the door","revealed":true,"no_cover":true},
+    "Smells of Dinner":{"sign":"Others lick their lips","prey":true},
+    "Wrong Arm":{"sign":"One arm belongs to somebody larger","attacks_have":"DISADVANTAGE"},
+    "The God's Joke":{"sign":"Cups break near them","critical_at":18,"fumble":3},
+    "Short Candle":{"sign":"They sit down whenever they can","tired_from":4},
+    "Thin Thread":{"sign":"No shadow at noon","dead_at_zero":true},
+    "Quick Years":{"sign":"This spring's face is not last autumn's"},
+    "No Voice":{"sign":"They point","silenced":true},
+    "On the Beat":{"sign":"They sway with nothing playing","prone_every":3},
+    "Habit":{"sign":"A little jar, always in reach"},
+    "Roll twice":{"draw":2}
+  }
+}

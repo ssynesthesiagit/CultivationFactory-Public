@@ -3758,6 +3758,15 @@
     "heading": "- **Beast-Carver Scripture"
    }
   },
+  "version.harvesting_gathering.other_people_s_orchards_scripture": {
+   "name": "Other People's Orchards Scripture",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "- **Other People's Orchards Scripture"
+   }
+  },
   "version.harvesting_gathering.root_respecting_scripture": {
    "name": "Root-Respecting Scripture",
    "aspect_id": "tianxia.aspect.harvesting_gathering",
@@ -3765,6 +3774,15 @@
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
     "heading": "- **Root-Respecting Scripture"
+   }
+  },
+  "version.harvesting_gathering.rooted_hand_scripture": {
+   "name": "Rooted Hand Scripture",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "- **Rooted Hand Scripture"
    }
   },
   "version.harvesting_gathering.sect_tithe_scripture": {
@@ -4503,6 +4521,580 @@
    },
    "kind": "path_synergy",
    "path_id": "tianxia.path.spirit_awakening"
+  },
+  "version.primal_chaos.worn_chaos_scripture": {
+   "name": "Worn Chaos Scripture",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Worn Chaos Scripture"
+   },
+   "kind": "aspect_version"
+  },
+  "version.primal_chaos.three_old_friends": {
+   "name": "Three Old Friends",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Three Old Friends"
+   },
+   "kind": "aspect_version"
+  },
+  "version.primal_chaos.the_impatient_drill": {
+   "name": "The Impatient Drill",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **The Impatient Drill"
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.qi_cultivation.primal_chaos.first_breath": {
+   "name": "First Breath",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Qi Cultivation — First Breath"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation"
+  },
+  "synergy.spirit_awakening.primal_chaos.the_unnamed_listener": {
+   "name": "The Unnamed Listener",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Spirit Awakening — The Unnamed Listener"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening"
+  },
+  "synergy.chakra.primal_chaos.seven_wheels_seven_openings": {
+   "name": "Seven Wheels, Seven Openings",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Chakra — Seven Wheels, Seven Openings"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.body_refining.primal_chaos.skin_without_edges": {
+   "name": "Skin Without Edges",
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "heading": "- **Body Refining — Skin Without Edges**"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining"
+  },
+  "HARVESTING_GATHERING_BASE_REAPING_STROKE": {
+   "name": "Reaping Stroke",
+   "kind": "base_ability",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Reaping Stroke"
+   },
+   "granted_with": [
+    "HARVESTING_GATHERING_BASE_READ_THE_SIGN"
+   ]
+  },
+  "tianxia.talent.harvesting_gathering.people_have_seams": {
+   "name": "People Have Seams",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### People Have Seams"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.warm_off_the_bone": {
+   "name": "Warm Off the Bone",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Warm Off the Bone"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.three_things_grow_here": {
+   "name": "Three Things Grow Here",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Three Things Grow Here"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.let_it_hang": {
+   "name": "Let It Hang",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Let It Hang"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.sit_down_beside_it": {
+   "name": "Sit Down Beside It",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Sit Down Beside It"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.lie_to_it_about_the_time": {
+   "name": "Lie to It About the Time",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Lie to It About the Time"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.the_garden_folds": {
+   "name": "The Garden Folds",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### The Garden Folds"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.a_vein_in_the_third_bed": {
+   "name": "A Vein in the Third Bed",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### A Vein in the Third Bed"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.what_was_taken_can_be_planted": {
+   "name": "What Was Taken Can Be Planted",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### What Was Taken Can Be Planted"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.everything_here_bites": {
+   "name": "Everything Here Bites",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Everything Here Bites"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.court_of_the_ripe_harvest": {
+   "name": "Court of the Ripe Harvest",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Court of the Ripe Harvest"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.wear_what_you_took": {
+   "name": "Wear What You Took",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Wear What You Took"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.what_the_hill_was_holding": {
+   "name": "What the Hill Was Holding",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### What the Hill Was Holding"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.nothing_left_but_the_pit": {
+   "name": "Nothing Left but the Pit",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Nothing Left but the Pit"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.a_hundred_summers_at_once": {
+   "name": "A Hundred Summers at Once",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### A Hundred Summers at Once"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.pull_up_the_ground_by_its_grass": {
+   "name": "Pull Up the Ground by Its Grass",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Pull Up the Ground by Its Grass"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.the_land_stands_up": {
+   "name": "The Land Stands Up",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### The Land Stands Up"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.given_not_taken": {
+   "name": "Given, Not Taken",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Given, Not Taken"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.somebody_else_s_crop": {
+   "name": "Somebody Else's Crop",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Somebody Else's Crop"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.everyone_here_has_an_hour": {
+   "name": "Everyone Here Has an Hour",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Everyone Here Has an Hour"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.even_the_weather_has_a_stem": {
+   "name": "Even the Weather Has a Stem",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Even the Weather Has a Stem"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.pull_the_trick_out_by_the_root": {
+   "name": "Pull the Trick Out by the Root",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### Pull the Trick Out by the Root"
+   }
+  },
+  "tianxia.talent.harvesting_gathering.it_is_not_time": {
+   "name": "It Is Not Time",
+   "kind": "talent",
+   "aspect_id": "tianxia.aspect.harvesting_gathering",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
+    "heading": "### It Is Not Time"
+   }
+  },
+  "FORMATIONS_BASE_CROOKED_FLOOR": {
+   "name": "Crooked Floor",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "7. **Crooked Floor"
+   }
+  },
+  "FORMATIONS_BASE_READ_GATES": {
+   "name": "Read the Gates",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "- **Read the Gates.** **Action**, inside the array or within 60 feet of it. Make a Formation Check, or an Intelligence (Arcana or Investigation) check, against the master's Save DC. On a success you know every gate until the array closes, however it is turned, and you may tell others."
+   }
+  },
+  "tianxia.talent.formations.name_the_gate": {
+   "name": "Name the Gate",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Name the Gate"
+   }
+  },
+  "tianxia.talent.formations.one_door_is_real": {
+   "name": "One Door Is Real",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### One Door Is Real"
+   }
+  },
+  "tianxia.talent.formations.the_ring_runs_backwards": {
+   "name": "The Ring Runs Backwards",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### The Ring Runs Backwards"
+   }
+  },
+  "tianxia.talent.formations.two_gates_have_moved": {
+   "name": "Two Gates Have Moved",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Two Gates Have Moved"
+   }
+  },
+  "tianxia.talent.formations.something_in_the_ground": {
+   "name": "Something in the Ground",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Something in the Ground"
+   }
+  },
+  "tianxia.talent.formations.i_have_been_here_before": {
+   "name": "I Have Been Here Before",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### I Have Been Here Before"
+   }
+  },
+  "tianxia.talent.formations.dig_where_it_hurts": {
+   "name": "Dig Where It Hurts",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Dig Where It Hurts"
+   }
+  },
+  "tianxia.talent.formations.the_sky_is_a_lid": {
+   "name": "The Sky Is a Lid",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### The Sky Is a Lid"
+   }
+  },
+  "FORMATIONS_BASE_PAPER_WALL": {
+   "name": "Paper Wall",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "8. **Paper Wall"
+   }
+  },
+  "FORMATIONS_BASE_COUNTING_FRAME": {
+   "name": "Counting Frame",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "9. **Counting Frame"
+   }
+  },
+  "FORMATIONS_BASE_DRUM_UNDER_THE_FLOOR": {
+   "name": "Drum Under the Floor",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "10. **Drum Under the Floor"
+   }
+  },
+  "FORMATIONS_BASE_DOUBLE_IN_THE_POND": {
+   "name": "Double in the Pond",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "11. **Double in the Pond"
+   }
+  },
+  "tianxia.talent.formations.stand_where_i_tell_you": {
+   "name": "Stand Where I Tell You",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Stand Where I Tell You"
+   }
+  },
+  "tianxia.talent.formations.a_thumb_on_the_ring": {
+   "name": "A Thumb on the Ring",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### A Thumb on the Ring"
+   }
+  },
+  "tianxia.talent.formations.two_hands_on_one_wheel": {
+   "name": "Two Hands on One Wheel",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Two Hands on One Wheel"
+   }
+  },
+  "tianxia.talent.formations.one_ring_inside_another": {
+   "name": "One Ring Inside Another",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### One Ring Inside Another"
+   }
+  },
+  "tianxia.talent.formations.the_country_has_a_ring": {
+   "name": "The Country Has a Ring",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### The Country Has a Ring"
+   }
+  },
+  "tianxia.talent.formations.wear_this_door": {
+   "name": "Wear This Door",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Wear This Door"
+   }
+  },
+  "tianxia.talent.formations.crack_the_vein": {
+   "name": "Crack the Vein",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Crack the Vein"
+   }
+  },
+  "tianxia.talent.formations.the_ground_i_carry": {
+   "name": "The Ground I Carry",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### The Ground I Carry"
+   }
+  },
+  "tianxia.talent.formations.cut_a_gate_out": {
+   "name": "Cut a Gate Out",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### Cut a Gate Out"
+   }
+  },
+  "tianxia.talent.formations.the_gate_nobody_hung": {
+   "name": "The Gate Nobody Hung",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "talent",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "### The Gate Nobody Hung"
+   }
+  },
+  "version.formations.doorless_scripture": {
+   "name": "Doorless Scripture",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "- **Doorless Scripture"
+   }
+  },
+  "version.formations.drillmasters_lineage": {
+   "name": "Drillmaster's Lineage",
+   "aspect_id": "tianxia.aspect.formations",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
+    "heading": "- **Drillmaster's Lineage"
+   }
+  },
+  "ALCHEMY_BASE_FIELD_FURNACE": {
+   "name": "Field Furnace",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "### Field Furnace"
+   }
+  },
+  "ALCHEMY_BASE_BELT": {
+   "name": "The Belt",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "### The Belt"
+   }
+  },
+  "ALCHEMY_BASE_FEVER_AND_CHILL": {
+   "name": "Fever and Chill",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "### Fever and Chill"
+   }
+  },
+  "version.alchemy.pill_hall_traditionalist": {
+   "name": "Pill Hall Traditionalist",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "- **Pill Hall Traditionalist"
+   }
+  },
+  "version.alchemy.street_doctor": {
+   "name": "Street Doctor",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "- **Street Doctor"
+   }
+  },
+  "version.alchemy.married_to_the_flame": {
+   "name": "Married to the Flame",
+   "aspect_id": "tianxia.aspect.alchemy",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
+    "heading": "- **Married to the Flame"
+   }
   }
  },
  "mundane_gear": [

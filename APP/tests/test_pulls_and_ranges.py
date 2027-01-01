@@ -324,6 +324,12 @@ _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "tianxia.talent.earth.turn_the_mountain_over",  # a wall within the printed 120 feet falls; the 30 is the length of its fall
     "tianxia.talent.source.wake_the_jade_fault",  # from a Seal within the printed 150 feet runs a 90-foot line
     "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",  # measured from the Lantern, which its user carries
+    "tianxia.talent.primal_chaos.call_a_shape",  # the Shape's square is asked for inside the summon, within the printed 60 feet
+    "tianxia.talent.primal_chaos.reshape",  # the same, for the new form's square
+    "tianxia.talent.primal_chaos.seven_days_in_one_breath",  # acts on the Shape within the printed 60 feet; the summon holds the reach
+    "tianxia.talent.primal_chaos.wear_the_nothing",  # the same
+    "tianxia.talent.primal_chaos.the_guest_who_was_here_first",  # the Guest's square is asked for inside the summon, within the printed 60 feet
+    "tianxia.talent.primal_chaos.a_handful_of_nothing",  # the object is kneaded in the user's own hands; Touch would ask for an ally
 }
 
 

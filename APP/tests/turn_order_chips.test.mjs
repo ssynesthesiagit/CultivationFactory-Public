@@ -17,7 +17,7 @@ function render(rows, {tokens = {}, currentActorId = rows[0].entity_id, terminal
   const bindings = {h, put, $: selector => document.querySelector(selector), app: {state: {tokens}, chips: new Map()},
     presentation: () => ({initiative_order: rows.map(a => a.entity_id), current_actor_id: currentActorId, terminal}),
     actorById: id => rows.find(a => a.entity_id === id), TEAM_COLORS: ['red'], teamIndex: () => 0,
-    initials: n => n.slice(0, 2).toUpperCase(), playedBy: () => 'you', lifeWord: () => '',
+    initials: n => n.slice(0, 2).toUpperCase(), playedBy: () => 'you', lifeWord: () => '', holds: () => false,
     selectActor: id => calls.push(['select', id]), phone: {on: false}, board: {centerOn: (x, y) => calls.push(['center', x, y])}};
   Function(...Object.keys(bindings), ['tokenImage', 'faceOf', 'chipFor', 'renderInitiative'].map(body).join('\n')
     + '\nrenderInitiative();')(...Object.values(bindings));

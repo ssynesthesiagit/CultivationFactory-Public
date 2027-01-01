@@ -232,6 +232,8 @@ def owned_treasures(kit, owner_items, attuning):
     batches = [*((kit.get("resolved_treasure_purchases") or {}).get("consumables") or []),
                *(item["record"] for item in owner_items or [] if item.get("kind") == "consumable")]
     for row in batches:
+        if "lifetime" in row and "action" not in row["lifetime"]:
+            continue
         uses[row.get("consumable_id")] = (uses.get(row.get("consumable_id")) or 0) + int(row.get("batch_quantity") or 1)
     return uses, parts
 

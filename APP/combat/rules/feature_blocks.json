@@ -77,6 +77,7 @@
   },
   "tianxia.path.body_refining.feature.stamina_guard": {
    "block": "damage_soak",
+   "keeps_compiling": false,
    "resource": "stamina",
    "max_spend": "pb",
    "die": 10,

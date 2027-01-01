@@ -1,0 +1,1190 @@
+{
+ "tianxia.talent.primal_chaos.unformed_bolt": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "applies_to": "target",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning"
+      ],
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        19,
+        4,
+        8
+       ],
+       [
+        20,
+        40,
+        5,
+        8
+       ]
+      ],
+      "owner_chooses_type": true,
+      "source_name": "Unformed Bolt",
+      "source_feature": "tianxia.talent.primal_chaos.unformed_bolt"
+     }
+    ],
+    "on_miss": [],
+    "family_hit": "raw_chaos"
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.primal_chaos.call_a_shape": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "call",
+    "applies_to": "self",
+    "reach": 60,
+    "price": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      20,
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.primal_chaos.reshape": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "change",
+    "applies_to": "self",
+    "reach": 60,
+    "heal": "pb"
+   }
+  ]
+ },
+ "tianxia.talent.primal_chaos.a_handful_of_nothing": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "A Handful of Nothing",
+    "applies_to": "self",
+    "rule": {}
+   }
+  ]
+ },
+ "tianxia.talent.primal_chaos.change_before_the_blow": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "intercept": 1
+  }
+ },
+ "tianxia.talent.primal_chaos.trade_places_with_nothing": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "exchange": 1
+  }
+ },
+ "tianxia.talent.primal_chaos.thrown_from_its_hand": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "cast_from": 10
+  }
+ },
+ "tianxia.talent.primal_chaos.the_drill": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "hit_growth": "pb"
+  }
+ },
+ "tianxia.talent.primal_chaos.weather_in_a_skin": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "elements": [
+    "ACID",
+    "COLD",
+    "FIRE",
+    "LIGHTNING",
+    "THUNDER"
+   ]
+  }
+ },
+ "tianxia.talent.primal_chaos.a_face_drawn_on_nothing": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "disguise": true
+  }
+ },
+ "tianxia.talent.primal_chaos.wings_on_the_tiger": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "secondary": 2
+  }
+ },
+ "tianxia.talent.primal_chaos.swallow_whole": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "engulf": 3,
+   "inside_damage": {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "damage_types": [
+     "acid"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.primal_chaos.a_hundred_small_nothings": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "cloud": 2,
+   "cloud_radius": 15,
+   "cloud_damage": {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "damage_types": [
+     "piercing"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.primal_chaos.forget_your_shape": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "Fused hands",
+      "rule": {
+       "attacks_have": "DISADVANTAGE"
+      },
+      "duration": "until_end_of_its_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_opportunity_attacks",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.primal_chaos.spilled_not_dead": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "rebirth": 2,
+   "on_death": {
+    "radius": 10,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "until_end_of_its_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  }
+ },
+ "tianxia.talent.primal_chaos.clay_remembers_a_thumb": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "revert": true
+  }
+ },
+ "tianxia.talent.primal_chaos.before_heaven_and_earth": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "name": "Before Heaven and Earth",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "state",
+          "applies_to": "target",
+          "name": "Loosened",
+          "rule": {
+           "resistance_lost": [
+            "ACID",
+            "BLUDGEONING",
+            "COLD",
+            "FIRE",
+            "FORCE",
+            "LIGHTNING",
+            "NECROTIC",
+            "PIERCING",
+            "POISON",
+            "PSYCHIC",
+            "RADIANT",
+            "SLASHING",
+            "THUNDER"
+           ]
+          },
+          "duration": "until_start_of_its_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "follows_owner": true
+  },
+  "form_trait": {
+   "family": "raw_chaos",
+   "domain": "Before Heaven and Earth"
+  }
+ },
+ "tianxia.talent.primal_chaos.it_saw_you_do_that": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "learn": 4,
+   "learn_dice": "2d8"
+  }
+ },
+ "tianxia.talent.primal_chaos.cut_the_mud_in_half": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "divide": 5
+  }
+ },
+ "tianxia.talent.primal_chaos.wear_the_nothing": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "wear",
+    "applies_to": "self",
+    "reach": 60
+   }
+  ]
+ },
+ "tianxia.talent.primal_chaos.six_is_enough": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "peak": 6,
+   "peak_ac": 2,
+   "peak_step": 15
+  }
+ },
+ "tianxia.talent.primal_chaos.unfinished_ground": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 9,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "difficult": "hostile",
+    "profile": {"opens_lesser_walls": true},
+    "name": "Unfinished Ground"
+   }
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20
+  }
+ },
+ "tianxia.talent.primal_chaos.the_faceless_emperor": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "The Faceless Emperor",
+    "rule": {
+     "senses": {
+      "blindsight": 60
+     },
+     "damage_resistances": [
+      "BLUDGEONING",
+      "PIERCING",
+      "SLASHING",
+      "FORCE"
+     ],
+     "condition_immunities": [
+      "blinded",
+      "deafened",
+      "grappled",
+      "poisoned",
+      "restrained"
+     ],
+     "no_critical_hits": true,
+     "echo_arrival": true,
+     "enhance_shot": {
+      "count": 6,
+      "sides": 10,
+      "range_ft": 120
+     },
+     "free_passage": true
+    },
+    "range_for": {
+     "tianxia.talent.primal_chaos.unformed_bolt": 120
+    }
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "tianxia.talent.primal_chaos.seven_days_in_one_breath": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "awaken",
+    "applies_to": "self",
+    "reach": 60,
+    "per_stage": 10
+   }
+  ],
+  "use_limit": "once_per_short_rest"
+ },
+ "tianxia.talent.primal_chaos.return_to_clay": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "incapacitated",
+      "duration": "until_end_of_its_next_turn"
+     },
+     {
+      "type": "speed",
+      "becomes": 10,
+      "applies_to": "target",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_its_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.primal_chaos.it_wears_your_face": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "imitate": 8,
+   "imitate_dice": "3d10"
+  }
+ },
+ "tianxia.talent.primal_chaos.the_guest_who_was_here_first": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "independent",
+    "applies_to": "self",
+    "reach": 60,
+    "group": "first_guest"
+   }
+  ],
+  "use_limit": "once_per_week"
+ },
+ "tianxia.talent.primal_chaos.it_was_already_there": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "substitute": 5
+  }
+ },
+ "tianxia.talent.primal_chaos.the_first_flood_had_no_water_in_it": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "Loosened",
+      "rule": {
+       "resistance_lost": [
+        "ACID",
+        "BLUDGEONING",
+        "COLD",
+        "FIRE",
+        "FORCE",
+        "LIGHTNING",
+        "NECROTIC",
+        "PIERCING",
+        "POISON",
+        "PSYCHIC",
+        "RADIANT",
+        "SLASHING",
+        "THUNDER"
+       ]
+      },
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "summon_form",
+    "family": "raw_chaos",
+    "operation": "renew",
+    "applies_to": "self",
+    "reach": 40,
+    "initial": 3
+   }
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
+  }
+ },
+ "version.primal_chaos.worn_chaos_scripture": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "worn": true
+  },
+  "version": {}
+ },
+ "version.primal_chaos.three_old_friends": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "known": 3,
+   "ac": 1,
+   "hp": "cl",
+   "first_save": true
+  },
+  "version": {}
+ },
+ "version.primal_chaos.the_impatient_drill": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "change_growth": 2,
+   "change_harm": "pb",
+   "extra_burst": 2
+  },
+  "version": {}
+ },
+ "synergy.qi_cultivation.primal_chaos.first_breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "first_free": true,
+   "reach": 120
+  }
+ },
+ "synergy.spirit_awakening.primal_chaos.the_unnamed_listener": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "shared_sight": true
+  }
+ },
+ "synergy.chakra.primal_chaos.seven_wheels_seven_openings": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "growth_shield": "pb"
+  }
+ },
+ "synergy.body_refining.primal_chaos.skin_without_edges": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "steady": true,
+   "worn": true
+  }
+ }
+}

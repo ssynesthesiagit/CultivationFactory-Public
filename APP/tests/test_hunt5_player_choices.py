@@ -24,7 +24,7 @@ def fixture(tmp_path, mechanic, *, melee_attack=False):
         sheet_file = tmp_path / "character_sheets" / f"{pid}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-    bundles = [compile_character(documents[0], actor_id=PLAYER, reaction_plan={"ask": True}),
+    bundles = [compile_character(documents[0], actor_id=PLAYER, reaction_plan={"all": "ask"}),
                compile_character(documents[1], actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

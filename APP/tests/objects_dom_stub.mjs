@@ -201,6 +201,8 @@ export class Element {
   scrollIntoView() {}
   releasePointerCapture() {}
   showModal() { this.open = true; }
+  show() { this.open = true; }
+  focus() { globalThis.document.activeElement = this; }
   close() { this.open = false; }
 }
 

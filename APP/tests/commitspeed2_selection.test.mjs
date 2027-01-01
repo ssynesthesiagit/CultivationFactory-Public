@@ -49,7 +49,7 @@ function harness(fog = 'own') {
     presentation: () => app.state?.presentation, actors: () => app.state?.presentation.actors || [],
     actorById: id => app.state?.presentation.actors.find(a => a.entity_id === id),
     mapFromState: () => map, wallSightCells: () => [], opacityGrid: () => null,
-    isGMView: () => false, isOwnedActor: actor => viewer.actor_ids.includes(actor.entity_id), isManualActor: () => true,
+    isGMView: () => false, holds: () => false, reactions: {update() {}}, isOwnedActor: actor => viewer.actor_ids.includes(actor.entity_id), isManualActor: () => true,
     currentViewer: () => viewer,
     ...renderBindings,
     tokenLabels: () => new Map(), visibility: () => null, teamIndex: () => 0,

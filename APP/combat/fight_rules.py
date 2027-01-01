@@ -5,8 +5,11 @@ from pathlib import Path
 from rule_files import rule_json
 from .gate2_runtime_models import TerminalKind
 from .history_feed import note
+from .divinity import PARTS
 
-ROWS = rule_json(Path(__file__).with_name("rules") / "fight_rules.json")
+ROWS = rule_json(Path(__file__).with_name("rules") / "fight_rules.json") | {
+    f"labyrinth.{part}": {"text": f"God-Corpse Labyrinth · {part}", "labyrinth": part} for part in PARTS
+}
 SOURCE = "system:combat.fight_rules"
 # Only the synchronous creation call needs the selection. A loaded fight reads its own map.
 selection = ContextVar("fight_rules", default=())
@@ -14,6 +17,17 @@ SIDES = ("team:factory", "team:opponents")
 
 
 def start(combat, *, fight_rules=(), trial=None, **setup):
+    if setup.get("starts") is not None:  # the fighters come straight from somewhere else
+        return _start_as_told(combat, fight_rules=fight_rules, trial=trial, **setup)
+    from .trades import workshop
+    sides = [[one.removeprefix("actor:factory.") for one in setup.get(side) or ()] for side in ("project_ids", "opponent_actor_ids")]
+    workshop.rest_before_fight(combat, sides)
+    fight = _start_as_told(combat, fight_rules=fight_rules, trial=trial, **setup)
+    workshop.note_fight(combat, sides, fight["match_id"])
+    return fight
+
+
+def _start_as_told(combat, *, fight_rules, trial, **setup):
     if trial is not None or "tribulation" in fight_rules:
         from . import tribulation
         return tribulation.start(combat, fight_rules=[key for key in fight_rules if key != "tribulation"], **(trial or {}), **setup)
@@ -26,6 +40,8 @@ def _start(combat, *, fight_rules, **setup):
                             retry_safe=True, recommended_action="Change the lineup or the fight rules.")
 
     rows = [ROWS[key] for key in fight_rules]
+    if sum("labyrinth" in row for row in rows) > 1:
+        refuse("Choose one part of the Labyrinth.")
     if sum("finish" in row for row in rows) > 1:
         refuse("Choose one way to win the bout.")
     for row in rows:
@@ -43,6 +59,8 @@ def _start(combat, *, fight_rules, **setup):
 def bind(engine, battlefield):
     engine.trial = (battlefield or {}).get("tribulation")
     engine.fight_rules = [ROWS[key] for key in (battlefield or {}).get("fight_rules", ())]
+    if engine.labyrinth:
+        engine.bind_labyrinth(battlefield or {})
     engine.finish = next((row["finish"] for row in engine.fight_rules if "finish" in row), None)
     engine.sight_limit = next((row["sight_ft"] for row in engine.fight_rules if "sight_ft" in row), None)
     engine.blocked_damage = {kind for row in engine.fight_rules for defense in row.get("rule", {}).get("damage_resistance_rules", ())
@@ -50,6 +68,8 @@ def bind(engine, battlefield):
 
 
 def open_fight(engine):
+    if engine.labyrinth:
+        engine.enter()
     if engine.trial:
         from .tribulation import appear
         appear(engine)
@@ -102,6 +122,8 @@ def tactics(engine, actor, candidates):
         action = engine.action_catalog.get(c.source_definition_id)
         return action.parameters if action else {}
 
+    if engine.labyrinth:
+        candidates = engine.weigh(actor, candidates)
     if engine.trial:
         from .tribulation import tactics
         return tactics(engine, actor, candidates)

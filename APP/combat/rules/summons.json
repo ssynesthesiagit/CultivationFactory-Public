@@ -1,6 +1,524 @@
 {
   "schema": "TianxiaFoundry.SummonRules.v1",
+  "form_families": {
+    "raw_chaos": {
+      "name": "Shape",
+      "source": "tianxia.talent.primal_chaos.call_a_shape",
+      "says": {
+        "compose": "Choose the Speeds and senses of one form, the Arrives effect of a second and the Leaves effect of a third. Once per Long Rest.",
+        "secondary": "Your Shape arrives as two things at once: both Arrives effects happen, and it also has the second form’s special Speeds and senses until it changes.",
+        "element": "Until it changes, your Shape has Resistance to this damage type and its hits deal it.",
+        "cloud": "The Swarm fills a 15-foot-radius cloud until it changes. Enemies in it are Lightly Obscured to one another, cannot use Half Cover, and take Piercing damage when they start their turn there.",
+        "imitate": "Your Shape looks like an enemy until it changes. It takes that enemy’s better AC, its Resistances and its Immunities, its hits deal extra damage of a type that enemy used, and that enemy attacks it with Disadvantage.",
+        "revert": "Go back to the form your Shape had just before. This costs nothing and bores no Opening.",
+        "divide": "Two bodies of the same form arrive within 15 feet of each other. They share Hit Points and Openings, and each attacks.",
+        "echo": "The new form’s Arrives effect happens a second time, from your own space.",
+        "swap": "You and your Shape change places without provoking Opportunity Attacks.",
+        "hit_growth": "Lose Hit Points equal to your Proficiency Bonus to bore one more Opening in your Shape.",
+        "engulf": "The creature your Swallower holds goes inside. It is Blinded and Restrained, and takes Acid damage at the start of each of its turns.",
+        "ally_growth": "Your ally’s hit bores one Opening in your Shape.",
+        "intercept": "Reduce the damage, then your Shape changes into another form.",
+        "substitute": "Your Shape trades places with the one being hit and takes the hit. Then it changes form and may strike back.",
+        "wake": "Your Shape stands up at full Hit Points, frightens enemies, attacks twice and then bursts. It is gone afterwards.",
+        "learn": "Until it is gone, your Shape has Resistance to this damage type and its hits deal extra damage of it.",
+        "survive": "Your Shape stays after its burst, back at three Openings."
+      },
+      "base": {
+        "hp": [
+          [
+            1,
+            "4*cl+key"
+          ],
+          [
+            5,
+            "5*cl"
+          ],
+          [
+            15,
+            "6*cl"
+          ]
+        ],
+        "ac": [
+          [
+            1,
+            "12+pb"
+          ],
+          [
+            10,
+            "13+pb"
+          ],
+          [
+            20,
+            "14+pb"
+          ]
+        ],
+        "creature_types": [
+          "Construct"
+        ],
+        "saves_from_owner": true,
+        "immune_damage": [
+          "poison",
+          "psychic"
+        ],
+        "immune_conditions": [
+          "charmed",
+          "frightened",
+          "poisoned"
+        ],
+        "senses": [
+          {
+            "sense": "darkvision",
+            "range_ft": 60
+          }
+        ]
+      },
+      "forms": {
+        "chaos_hunter": {
+          "name": "Hunter",
+          "speed": 50,
+          "attacks": [
+            {
+              "name": "Hunter strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "The first hit this turn deals one more Shape Die.",
+          "arrival": {
+            "first_hit": 1
+          },
+          "departure": {
+            "radius": 5,
+            "one": true,
+            "expose": true
+          }
+        },
+        "chaos_bulwark": {
+          "name": "Bulwark",
+          "speed": 20,
+          "attacks": [
+            {
+              "name": "Bulwark strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "Push nearby enemies 10 feet on a failed Strength save.",
+          "arrival": {
+            "radius": 5,
+            "push": true,
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "str",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                  {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "distance_ft": 10,
+                    "direction": "away",
+                    "optional_distance_ft": false
+                  }
+                ],
+                "on_success": []
+              }
+            ]
+          },
+          "departure": {
+            "radius": 10,
+            "allies": true,
+            "shield": "pb+key"
+          },
+          "size": "large",
+          "size_category": "Large",
+          "ac": [
+            [
+              1,
+              "14+pb"
+            ],
+            [
+              10,
+              "15+pb"
+            ],
+            [
+              20,
+              "16+pb"
+            ]
+          ],
+          "resist_damage": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ],
+          "cover": 2
+        },
+        "chaos_wing": {
+          "name": "Wing",
+          "speed": 20,
+          "attacks": [
+            {
+              "name": "Wing strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "Carry a willing creature up to 30 feet.",
+          "arrival": {
+            "radius": 5,
+            "one": true,
+            "allies": true,
+            "carry": 30
+          },
+          "departure": {
+            "radius": 10,
+            "effects": [
+              {
+                "type": "speed",
+                "applies_to": "target",
+                "flat": -10,
+                "duration": "until_start_of_your_next_turn"
+              }
+            ]
+          },
+          "fly_speed_ft": 60,
+          "hover": true
+        },
+        "chaos_burrower": {
+          "name": "Burrower",
+          "speed": 30,
+          "attacks": [
+            {
+              "name": "Burrower strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "Strike a grounded enemy and knock it Prone on a failed Dexterity save.",
+          "arrival": {
+            "radius": 5,
+            "one": true,
+            "ground": true,
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "dex",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice_by_cl": [
+                      [
+                        1,
+                        4,
+                        1,
+                        8
+                      ],
+                      [
+                        5,
+                        9,
+                        2,
+                        6
+                      ],
+                      [
+                        10,
+                        14,
+                        3,
+                        6
+                      ],
+                      [
+                        15,
+                        19,
+                        4,
+                        6
+                      ],
+                      [
+                        20,
+                        40,
+                        5,
+                        6
+                      ]
+                    ],
+                    "damage_types": [
+                      "bludgeoning"
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "prone",
+                    "duration": "until_standing"
+                  }
+                ],
+                "on_success": []
+              }
+            ]
+          },
+          "departure": {
+            "radius": 5,
+            "ground_patch": true
+          },
+          "burrow_speed_ft": 30,
+          "senses": [
+            {
+              "sense": "darkvision",
+              "range_ft": 60
+            },
+            {
+              "sense": "tremorsense",
+              "range_ft": 30
+            }
+          ]
+        },
+        "chaos_swallower": {
+          "name": "Swallower",
+          "speed": 30,
+          "attacks": [
+            {
+              "name": "Swallower strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "Grapple a Large or smaller creature on a failed Strength save.",
+          "arrival": {
+            "radius": 5,
+            "one": true,
+            "maximum_size": "Large",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "str",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "grappled",
+                    "duration": "until_escape",
+                    "until_escape": true
+                  }
+                ],
+                "on_success": []
+              }
+            ]
+          },
+          "departure": {
+            "radius": 5,
+            "one": true,
+            "held": true,
+            "throw": 15
+          },
+          "size": "large",
+          "size_category": "Large"
+        },
+        "chaos_swarm": {
+          "name": "Swarm",
+          "speed": 30,
+          "attacks": [
+            {
+              "name": "Swarm strike",
+              "attack_bonus": "atk",
+              "dice": "1d8",
+              "dice_by_cl": {
+                "1": "1d8",
+                "5": "2d6",
+                "10": "3d6",
+                "15": "4d6",
+                "20": "5d6"
+              },
+              "bonus": "key",
+              "damage_types": [
+                "bludgeoning",
+                "piercing",
+                "slashing",
+                "force"
+              ],
+              "save_dc": "dc"
+            }
+          ],
+          "summary": "Nearby enemies lose Opportunity Attacks until your next turn.",
+          "arrival": {
+            "radius": 5,
+            "effects": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "no_opportunity_attacks",
+                "duration": "until_start_of_your_next_turn"
+              }
+            ]
+          },
+          "departure": {
+            "radius": 5,
+            "die_damage": "piercing"
+          },
+          "climb_speed_ft": 30,
+          "half_attacks": true,
+          "immune_conditions": [
+            "charmed",
+            "frightened",
+            "poisoned",
+            "grappled",
+            "restrained",
+            "prone"
+          ]
+        }
+      },
+      "dice": {
+        "1": "1d8",
+        "5": "2d6",
+        "10": "3d6",
+        "15": "4d6",
+        "20": "5d6"
+      },
+      "stages": [
+        {
+          "name": "Left Eye",
+          "description": "Blindsight 30 feet. You know where every creature it perceives is standing.",
+          "rule": {
+            "senses": {
+              "blindsight": 30
+            }
+          },
+          "share": "blindsight"
+        },
+        {
+          "name": "Right Eye",
+          "description": "Its hits deal one more Shape Die.",
+          "extra": 1
+        },
+        {
+          "name": "Left Ear",
+          "description": "Advantage on Dexterity saves.",
+          "rule": {
+            "save_against": {
+              "abilities": [
+                "DEX"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Right Ear",
+          "description": "Attacks against it never have Advantage.",
+          "rule": {
+            "deny_incoming_advantage": true
+          }
+        },
+        {
+          "name": "Left Nostril",
+          "description": "It breathes in. At the start of its turn it regains Hit Points equal to your PB + key mod.",
+          "regen": "pb+key"
+        },
+        {
+          "name": "Right Nostril",
+          "description": "It breathes out. Its Speeds increase by 15 feet, and its hits deal two more Shape Dice.",
+          "speed": 15,
+          "extra": 2
+        },
+        {
+          "name": "Mouth",
+          "description": "It wakes.",
+          "awaken": true
+        }
+      ],
+      "counter": "Opening",
+      "burst": {
+        "1": "5d8",
+        "5": "9d8",
+        "10": "12d8",
+        "15": "14d10",
+        "20": "16d10"
+      },
+      "burst_radius": 20,
+      "fear": 30,
+      "attacks": 2
+    }
+  },
   "sources": {
+    "tianxia.talent.harvesting_gathering.given_not_taken": {"creature": "promised_beast", "arrives": "action", "count": 1, "command": "free", "range_ft": 60, "duration_rounds": 10, "choose_visible_space": true},
+    "tianxia.treasure.array.the_guard_that_was_never_paid": {"creature":"empty_armour","arrives":"field","count":3,"command":"free"},
+    "tianxia.talent.primal_chaos.the_guest_who_was_here_first#guest": {"ability": "tianxia.talent.primal_chaos.the_guest_who_was_here_first", "creature": "first_guest", "command": "free", "arrives": "action", "range_ft": 60},
     "tianxia.treasure.wondrous.154.sect_guardian_stone_lion_pair": {
       "creature": "stone_lion", "arrives": "start", "count": 2, "command": "free", "command_range_ft": 300
     },
@@ -1416,6 +1934,88 @@
     }
   },
   "creatures": {
+    "promised_beast": {"name": "Promised Beast", "creature_type": "Beast", "speed": 40, "ac": [[1, "12+pb"], [10, "13+pb"], [15, "15+pb"]], "hp": [[1, "5*cl"], [10, "6*cl"], [15, "8*cl"]], "attacks": [{"name": "Fang", "attack_bonus": "atk", "dice": "1d10", "dice_by_cl": {"1": "1d10", "10": "2d10", "15": "3d10"}, "bonus": "key", "damage_type": "PIERCING", "reach_ft": 5, "count_by_cl": {"15": 2}, "on_hit_effects": [{"type": "reaction_denied", "applies_to": "target", "expires_on": "START_OF_TARGET_NEXT_TURN", "at_cl": [10, 14]}]}]},
+    "empty_armour": {"name":"Empty Armour","creature_type":"Construct","size":"medium","ac":20,"hp":90,"speed":30,"attacks":[{"name":"Sword","attack_bonus":"atk","reach_ft":5,"dice":"6d10","bonus":0,"damage_type":"SLASHING"}]},
+    "first_guest": {
+      "name": "The Guest Who Was Here First",
+      "ac": "15+pb",
+      "hp": "10*cl",
+      "speed": 40,
+      "fly_speed_ft": 40,
+      "hover": true,
+      "creature_types": [
+        "Construct"
+      ],
+      "size": "huge",
+      "size_category": "Huge",
+      "immune_damage": [
+        "force",
+        "poison",
+        "psychic"
+      ],
+      "immune_conditions": [
+        "all"
+      ],
+      "attacks": [
+        {
+          "name": "The first blow",
+          "dice": "5d10",
+          "attack_bonus": "atk",
+          "bonus": "key",
+          "damage_type": "force",
+          "reach_ft": 15,
+          "count_by_cl": {
+            "1": 2
+          }
+        }
+      ],
+      "arrival": {
+        "radius": 30,
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice_by_cl": [
+                  [
+                    1,
+                    35,
+                    14,
+                    10
+                  ],
+                  [
+                    36,
+                    40,
+                    38,
+                    10
+                  ]
+                ],
+                "damage_types": [
+                  "force"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ]
+      },
+      "binding": {
+        "dc": 15,
+        "step": 3,
+        "blood": "2*cl",
+        "domain": "Before Heaven and Earth"
+      }
+    },
     "stone_lion": {
       "name": "Stone Lion", "creature_type": "Construct", "size": "huge", "ac": 20, "hp": 250, "speed": 50,
       "immune_damage": ["POISON", "PSYCHIC"],

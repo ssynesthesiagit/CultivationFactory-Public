@@ -33,7 +33,7 @@ def table_fight(tmp_path, talents=(), *, primary='Qi', prepare=None, foes=1, all
     for aid in [A, D, *([F] if foes == 2 else [])]:
         document = sheet(list(talents) if aid == D else [], cl=15, primary=primary)
         document['identity']['display_name'] = {A:'Attacker', D:'Defender', F:'Second foe'}[aid]
-        bundle = compile_character(document, actor_id=aid, reaction_plan={'mode':'ask', 'ask':aid == D})
+        bundle = compile_character(document, actor_id=aid, reaction_plan={"all": "ask" if aid == D else "auto"})
         if prepare:
             prepare(bundle)
             bundle.pop('bundle_sha256', None)

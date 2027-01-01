@@ -8,8 +8,8 @@ import {draftButtonStates, overlayButtonStates} from "./option-composition.js?v=
 const BOOKKEEPING = /\.(dropped_item|unburdened|shaping|augments|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/;
 // A mark named after a benefit ("Temporary Hit Point") is a misread line of a technique's text, not a mark any rule reads.
 const MISREAD = /^condition:typed\.mark\.temporary_hit_points?\./;
-// What stays as it is all fight long: a held item, a sense, a benefit waiting for its moment.
-const STEADY = /^condition:typed\.(?:held_object$|sense$|save_against$|mark\.)/;
+// What stays as it is all fight long: a held item, an awake Gu, a sense, a benefit waiting for its moment.
+const STEADY = /^condition:typed\.(?:held_object$|sense$|save_against$|mark\.|awake\.)/;
 export const shownCondition = row => !row?.hidden && !BOOKKEEPING.test(row?.condition_id || "") && !MISREAD.test(row?.condition_id || "");
 
 // The engine decides the tone (combat/condition_tone.py): what the condition does to its bearer, and whose side applied it.
@@ -41,8 +41,9 @@ const armorClass = actor => actor.defenses?.find(row => row.defense_id === "defe
 /**
  * `state` is the table's state and `actor` a creature of its presentation. `manual`: a person plays it. `draft`: the option
  * draft open for its decision (option-composition.js), or null. `pendingChoice`: what the table is asking its player.
+ * `reaction`: the sign of its Reaction (combat/reaction_spent.py), for a fighter of this screen.
  */
-export function liveActor(actor, {state, matchId, manual, sheet = null, draft = null, pendingChoice = null, conditionInfo = {}}) {
+export function liveActor(actor, {state, matchId, manual, sheet = null, draft = null, pendingChoice = null, conditionInfo = {}, reaction = null}) {
   const p = state.presentation, menu = state.menu, id = actor.entity_id;
   const current = id === p.current_actor_id && !p.terminal;
   const own = current && menu?.manual ? menu : null;
@@ -65,13 +66,13 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, draft = 
     ids: (own.ranked_slots?.[slot] || []).map(ability).filter(Boolean).flatMap(group => [`act:${group.source_definition_id}`, ...group.alias_of ? [`act:${group.alias_of}`] : []])})) : [];
   const states = state.button_states?.[id] || {};
   return {
-    type: "actor", actor_id: id, match_id: matchId, state_version: menu?.state_version,
+    type: "actor", actor_id: id, match_id: matchId, reaction, state_version: menu?.state_version,
     hp: {current: actor.hit_points.current, maximum: actor.hit_points.maximum, temporary: actor.hit_points.temporary || 0},
     armor_class: armorClass(actor), armor_base: actor.armor_base, armor_modifiers: actor.armor_modifiers || [],
     damage_defenses: actor.damage_defenses || null,
     speed_ft: actor.speed_ft, fly_speed_ft: actor.fly_speed_ft, altitude_ft: actor.altitude_ft, hover: actor.hover, on_roof: actor.on_roof, roof_height_ft: actor.roof_height_ft,
-    resources: (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.") && row.maximum > 0),
-    circuit: actor.circuit,
+    resources: (actor.resources || []).filter(row => !/^resource:(uses|item\.alchemy|alchemy\.place)/.test(row.resource_id) && row.maximum > 0),
+    circuit: actor.circuit, follow_call: own?.follow_call,
     conditions: (actor.conditions || []).filter(shownCondition).map(row => condition(row, conditionInfo)),
     // Its puppets, companions and spirits that are on the map.
     creatures: p.actors.filter(row => row.owner_id === id && row.summon_status === "present").map(row => ({display_name: row.display_name,

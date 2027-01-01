@@ -1,6 +1,7 @@
 // The tabletop board: the painted battlefield (scene-view.js), tokens, highlights, fog of war and floating words,
 // with pan and zoom.  Shared by the combat table and the map editor.  Board units are squares; one square is CELL
 // pixels at zoom 1.
+import {sign} from "./reactions.js";
 import {createSceneView} from "./scene-view.js";
 import {pictureOf} from "./gallery.js";
 import {areaRow, aimRow} from "../scene/areas.js";
@@ -523,6 +524,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       entry.data = data;
       const node = entry.node;
       node.dataset.tokenId = data.id;
+      if (data.ridden) node.dataset.ridden = data.ridden.dots;
       node.classList.toggle("is-eye", Boolean(data.eye));
       node.classList.toggle("is-soul", Boolean(data.soul));
       node.classList.toggle("is-kneeling", Boolean(data.kneeling));
@@ -550,6 +552,11 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const bar = node.querySelector(".tt-token-hp i");
       bar.style.width = `${ratio * 100}%`;
       bar.className = ratio > 0.5 ? "hp-high" : ratio > 0.25 ? "hp-mid" : "hp-low";
+      if (entry.ready !== data.ready) { // whether its Reaction is left, on the fighters of this screen
+        entry.ready = data.ready;
+        node.querySelector(".rx-sign")?.remove();
+        if (data.ready != null) node.append(sign(data.ready));
+      }
       node.classList.toggle("is-current", Boolean(data.current));
       node.classList.toggle("is-selected", Boolean(data.selected));
       node.classList.toggle("is-targetable", Boolean(data.targetable));

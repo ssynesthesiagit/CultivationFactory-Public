@@ -345,6 +345,7 @@ def search(engine, root, context, *, budget=None, held=None):
             scores = [controller._score_candidate(context, row, options, strike_available=strike_available)
                       for options in _option_sets(row)]
             scored.append((max(s.total for s in scores), row.candidate_id, row))
+    from . import field_pickups
     from .gate2_engine import ai_candidate_vetoed
     from .read_queries import candidate_pass
     # One immutable ranking query: share only declared pass-invariant facts
@@ -354,7 +355,7 @@ def search(engine, root, context, *, budget=None, held=None):
     # for every root; candidate_pass joins it instead of reopening it.
     with observed(engine), candidate_pass(engine), _searching(action):
         # These are already projected creatures, not hidden battlefield positions.
-        probe([*(a.position for a in context.actors),
+        probe([*(a.position for a in context.actors), *field_pickups.aims(actor, action),
                Position.model_validate(root.metadata['placement_witness'])], bounded=False)
         probe(points)
         if scored:

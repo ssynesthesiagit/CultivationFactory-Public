@@ -16,6 +16,12 @@ does: You swing from a rope, roll past a drawn blade and spring up behind its ow
 suits: Whoever grew up racing the other children home across the roofs.
 wrong: They pick the highest wall to climb while the cart rolls away downhill.
 
+## Way of Primal Chaos
+kind: power
+does: You call up a lump of something that has no shape yet, and knead it into what the fight needs: a wall, a jaw, a net. Every change opens another hole in it, and behind the seventh something wakes. Masters let it wake, and stand well back.
+suits: Whoever can sit in fog for an hour and never ask where the road went.
+wrong: They treat people as clay that nobody has finished yet.
+
 ## Way of the Axe
 kind: plain
 does: You catch a shield under the lip of your axe and wrench it wide. Your next swing lands in the gap. Masters split gates along the grain.

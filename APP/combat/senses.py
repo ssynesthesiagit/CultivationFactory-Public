@@ -157,7 +157,15 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     against: dict[str, list[str]] = {}
     rows = list(info.get("rows") or [])
     for condition in actor.conditions.values():
-        rows += [{"sense": sense, "range_ft": feet} for sense, feet in ((condition.data.get("rule") or {}).get("senses") or {}).items()]
+        rule = condition.data.get("rule") or {}
+        if material := rule.get("on_material"):
+            from .terrain_materials import query
+            if not any(r["material"] == material for r in query(engine, actor.position)):
+                continue
+        if rule.get("sense_origin"):
+            plain |= {sense: 0 for sense in rule["senses"] if sense not in plain}  # from another square: ``reach``
+        else:
+            rows += [{"sense": sense, "range_ft": feet} for sense, feet in (rule.get("senses") or {}).items()]
         if condition.condition_id == SENSE:
             data = condition.data or {}
             required = data.get("requires_condition")
@@ -248,8 +256,13 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
     if getattr(seen, "perception_cell", False):
         # One bare square is like the next: only the Pure Darkness around it tells them apart.
         key = ("senses.reach", id(viewer), sense, unrestricted_only, pure)
-        return shared_query(engine, key, lambda: _reach(engine, viewer, sense, seen, pure, unrestricted_only), refs=(viewer,))
-    return _reach(engine, viewer, sense, seen, pure, unrestricted_only)
+        own = shared_query(engine, key, lambda: _reach(engine, viewer, sense, seen, pure, unrestricted_only), refs=(viewer,))
+    else:
+        own = _reach(engine, viewer, sense, seen, pure, unrestricted_only)
+    if zone is None and any(rule.get("sense_origin") and engine.grid.distance_ft(viewer.position.model_copy(update=rule["sense_origin"]), seen.position)
+                            <= rule["senses"].get(sense, -1) // (1 + pure) for rule in condition_rules(viewer)):
+        return max(own, engine._distance_actor_to_actor(viewer, seen))  # it senses from another square
+    return own
 
 
 def _reach(engine: Any, viewer: Any, sense: str, seen: Any, pure: bool, unrestricted_only: bool) -> int:
@@ -428,6 +441,21 @@ def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bo
     ("eyes_away": and does not see through its own eyes meanwhile), or what is inside each of its areas of that name."""
     from . import zones
 
+    from .living_sources import rules_for
+    for held in viewer.conditions.values():
+        if family := held.data.get("share_family_senses"):
+            for eye in owned_by(engine, viewer.entity_id, family):
+                if eye.active and eye is not seen and (held.data.get("all_senses") or
+                        not sight_only and _within(engine, eye, seen, reach(engine, eye, held.data["sense"], seen))):
+                    if _perceives(engine, eye, seen, locate_concealed=locate_concealed, sight_only=sight_only, through=True):
+                        return True
+    if any(held.data.get("rule", {}).get("cloud_senses") for held in viewer.conditions.values()):
+        rules = rules_for(engine, viewer)
+        if rules.get("cloud_origins") and any(
+                _perceives(engine, viewer.model_copy(update={"position": cell}), seen,
+                           locate_concealed=locate_concealed, sight_only=sight_only, through=True)
+                for zone in zones.owned(engine, viewer, rules["call_area"]) for cell in zone.affected_cells):
+            return True
     return any(_perceives(engine, viewer.model_copy(update={"position": place}), seen,
                           locate_concealed=locate_concealed, sight_only=sight_only, through=True)
                for held in viewer.conditions.values() if (named := ((held.data or {}).get("rule") or {}).get("sees_from"))
@@ -448,6 +476,10 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
         return False
     if not viewer.active or viewer is seen:
         return False
+    if engine.labyrinth:
+        sight = engine.divine_sight(viewer, seen)
+        if sight is not None:
+            return sight
     if not physical_sight(engine, viewer, seen):
         return False
     from . import zones
@@ -664,6 +696,15 @@ def hears(engine: Any, viewer: Any, seen: Any) -> bool:
 
     from .stealth import sign_hidden
 
+    from .living_sources import heard
+    from .living_sources import rules_for
+    if is_creature(seen) and not cant_hear(viewer) and (rules := rules_for(engine, viewer)).get("cloud_origins"):
+        from .zones import owned
+        if any(engine.grid.distance_ft(cell, seen.position) <= EARSHOT_FT
+               for area in owned(engine, viewer, rules["call_area"]) for cell in area.affected_cells):
+            return True
+    if is_creature(seen) and heard(engine, viewer, seen):
+        return True
     return (is_creature(seen) and not sign_hidden(viewer, seen, "sound") and _within(engine, viewer, seen, EARSHOT_FT) and not concealed(seen) and not veil(engine, viewer, seen, sense="sound")
             and not cant_hear(viewer) and not muffled(engine, viewer) and not muffled(engine, seen)
             and not any(rule.get("undetectable") for rule in condition_rules(seen)) and physical_sight(engine, viewer, seen))

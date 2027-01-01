@@ -126,6 +126,7 @@ def _candidate_rules():
     global _CANDIDATE_RULES, _ACTION_RULES, _TARGET_RULES, _SQUARE_RULES
     if _CANDIDATE_RULES is not None:
         return _CANDIDATE_RULES
+    from . import furnace
     from . import dao_image, factory_compiler, granted_movement
     from . import alternative_payments, creature_types, event_filters, movement_budget, speech, targeting
     from . import (
@@ -192,6 +193,7 @@ def _candidate_rules():
         summon_requires_command,
         no_dash,
         objects.candidate_allowed,
+        furnace.available,
         once_per_creature.action_allowed,
         alternative_payments.legacy_option_admission,
         physiology.physiology_candidate_allowed,

@@ -48,7 +48,7 @@ def fight(tmp_path, name, *, six=False, heavenquake=False, dragon_clinch=False,
                     **({"wielded": list(wielded)} if wielded else {})}}]
         doc["identity"]["display_name"] = names[actor_id]
         doc["ability_scores_and_statistics"]["hit_points"]["maximum"] = 1000
-        bundle = compile_character(doc, actor_id=actor_id, reaction_plan={"ask": ask},
+        bundle = compile_character(doc, actor_id=actor_id, reaction_plan={"all": "ask" if ask else "auto"},
                                    held_weapons=[row for earlier in bundles for row in earlier.get("weapons", [])]
                                    if share_weapons else None,
                                    owner_items=owner_items if actor_id == IDS[0] else None)

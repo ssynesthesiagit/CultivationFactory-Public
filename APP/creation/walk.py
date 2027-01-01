@@ -20,6 +20,7 @@ from non_aspect_authority.foundation_mechanics import verified_foundation_record
 from proficiency_bonus import ability_cap, proficiency_bonus
 from stage2.ability_changes import ability_change_rule, published_path_records
 
+from . import gu
 from .dice import Dice
 from .menus import SCORE_RISES, gold, kit_label, treasure_rows, weapon_line
 from .rows import ABILITIES, numbers, path_level
@@ -92,8 +93,12 @@ class Walk:
         self.founded = False  # whether the Foundation has been asked for
         self.books: list[str] = []  # the manuals it owns, and the techniques it has learned out of them
         self.studied: list[str] = []
-        self.made = {"forged": 0, "immortal": 0}  # arts of its own the character has already
+        self.made = {"forged": 0, "immortal": 0, "joined": 0}  # arts of its own the character has already
         self.steps()
+
+    @property
+    def keeper(self):
+        return path_access.lessons_only(self.have["paths"])
 
     def steps(self) -> None:
         """The whole life of a new character. A level-up walks only the end of it (climb.py)."""
@@ -101,13 +106,18 @@ class Walk:
         self.being()
         self.origin()
         self.body()
-        self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
+        if not self.keeper:
+            self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
         self.walk_paths(1)
-        self.dao()
-        self.library()
+        if self.keeper:
+            gu.first(self)
+        else:
+            self.dao()
+            self.library()
         for cl in range(1, self.level + 1):
             self.grow(cl)
-        self.versions()
+        if not self.keeper:
+            self.versions()
         self.craft()
         self.gear()
 
@@ -177,7 +187,8 @@ class Walk:
 
     def path(self) -> None:
         wanted = self.wanted.get("path", [])
-        paths = self.slot("path", "path", "Path", self.menus.paths, needs=max(1, len(wanted)), most=len(self.menus.paths))
+        available = [row for row in self.menus.paths if row["id"] != gu.PATH or len(wanted) <= 1]
+        paths = self.slot("path", "path", "Path", available, needs=max(1, len(wanted)), most=len(self.menus.paths))
         paths.sort(key=[row["id"] for row in self.menus.paths].index)
         self.have["paths"] = paths
         for path_id in paths:
@@ -209,7 +220,7 @@ class Walk:
 
     def origin(self) -> None:
         picked = self.slot("origin", "background", "Background", self.menus.backgrounds, shared="backgrounds")
-        if picked:
+        if picked and not self.keeper:
             routes = self.menus.routes(picked[0])
             options = [{"id": row["background_talent_choice_id"], "aspect": row["canonical_aspect_id"], "name": self.menus.talents[row["canonical_talent_id"]]["option"]["name"],
                         "line": self.menus.talents[row["canonical_talent_id"]]["option"]["line"], "group": row["background_aspect_name"]} for row in routes]
@@ -220,6 +231,7 @@ class Walk:
                 self.brought = [route["canonical_aspect_id"], route["canonical_talent_id"]]
                 self.have["aspects"].add(self.brought[0])
                 self.have["talents"].update(table_advance.base_ability_index().get(self.brought[0], []), self.brought[1:])
+        if picked:
             abilities = self.menus.background_abilities(picked[0])
             self.rise("origin", "background_ability", "Ability scores the Background raises", abilities, {})
         origin = self.slot("origin", "origin", "Origin Insight", self.menus.origins, shared="origins")
@@ -267,10 +279,20 @@ class Walk:
             self.foundation(cl)
         if cl in RISE_LEVELS:
             self.advance(cl)
+        if self.keeper:
+            self.keep()
+            return
         self.train(cl)
         self.note(cl, (row["id"] for row in self.menus.aspects), self.why_aspect)
         self.note(cl, self.near(), self.why_talent)
         self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
+
+    def keep(self) -> None:
+        """A level of Gu brings lessons, and from 21 on something for the Inner Land."""
+        level = self.stood[gu.PATH]
+        gu.teach(self, level)
+        if level >= 21:
+            gu.land_choices(self, level)
 
     def walk_paths(self, cl: int, climbs: bool = True) -> None:
         """What each Path brings on the levels it passes now."""
@@ -332,7 +354,7 @@ class Walk:
                 verdicts[record_id] = self.why_insight(record_id, stands) if record_id in self.menus.insights else self.why_inheritance(record_id)
             return verdicts[record_id]
 
-        others = [*self.insights_at(cl, why), *(self.menus.inheritances if cl > 20 else ())]
+        others = [*self.insights_at(cl, why), *(self.menus.inheritances if cl > 20 and not self.keeper else ())]
         self.note(cl, (row["id"] for row in others), why)
         picked = self.rise("arts", f"rise:{cl}", f"Rise of level {cl}", list(ABILITIES), self.scores, others, why, level=cl, shared="insights")
         if not picked:
@@ -473,6 +495,10 @@ class Walk:
 
     def craft(self) -> None:
         """What the finished character makes of its arts: Forged Techniques from level 5, one Immortal Art with each level from 15 on."""
+        if self.keeper:
+            if places := gu.capacity(self.stood[gu.PATH]):
+                self.makes("joined", "Joined Moves", places, optional=True)
+            return
         if self.level >= 5:
             self.makes("forged", "Forged Techniques", self.have["pb"], optional=True)
         if self.level >= 15 and self.have["paths"]:
@@ -779,7 +805,17 @@ class Walk:
             stands = self.standing()
             lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, stands)) for key in self.menus.insights},
                                  **{row["id"]: state(row["id"], self.why_inheritance) for row in self.menus.inheritances}}
-        if self.have["paths"]:
+        if self.keeper:
+            lists["lessons"] = {}
+            for row in gu.lessons():
+                kind = gu.CALLS[row["id"]]["aspect_id"]
+                reason = f"Needs {gu.KINDS[kind]['name']}." if kind not in self.owned else f"Needs level {row['cl']}." if row["cl"] > self.level else None
+                if reason:
+                    lists["lessons"][row["id"]] = {"legal": False, "why_not": reason}
+            lists["backgrounds"] = {row["id"]: {"line": row["line"].split("Teaches ")[0] + "Teaches one lesson."} for row in self.menus.backgrounds}
+            for key in ("aspects", "talents", "manuals", "techniques"):
+                del lists[key]
+        elif self.have["paths"]:
             self.suggest(lists)
         return lists
 
@@ -811,6 +847,7 @@ class Walk:
         done = {key: all(row["slot"] not in missing for row in rows) and (bool(rows) or key in ("idea", "person")) for key, rows in self.chapters.items()}
         done["idea"], done["person"] = bool(self.draft.get("idea")), bool(self.draft.get("name"))
         return {
+            "keeper": self.keeper,
             "chapters": [{"id": key, "label": label, "done": done[key], "slots": self.chapters[key]} for key, label in CHAPTERS],
             "lists": self.lists(), "missing": self.missing, "dropped": self.dropped,
         }

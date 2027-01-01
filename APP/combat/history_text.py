@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from rule_files import rule_json
+from .resource_labels import COUNTERS
 
 
 @lru_cache(maxsize=1)
@@ -32,6 +33,7 @@ SYSTEM_SOURCE_NAMES = {
     "system:combat.summon_default": "it was not commanded",
     "system:combat.companion_default": "it Dodges automatically",
     "system:combat.summon_duration": "its 1 minute of summoning",
+    "system:labyrinth.brace": "Brace",
 }
 
 
@@ -47,9 +49,11 @@ def history_name(stable_id: str | None, names: dict[str, str]) -> str:
         return SYSTEM_SOURCE_NAMES[stable_id]
     if stable_id.startswith("resource:uses."):
         return history_name(stable_id[len("resource:uses."):], names) + " uses"
+    if stable_id.startswith(COUNTERS):
+        return "use"
     vocabulary = _vocabulary()
     whole = stable_id.split("+", 1)[0]
-    clean = whole.split("#", 1)[0]
+    clean = re.split("[#@]", whole, maxsplit=1)[0]  # "@2" is which Gu of the stock it was
     for ability in (whole, whole.split(":")[-1]):  # one ability of a heading that prints several
         if ability in vocabulary:
             return vocabulary[ability]

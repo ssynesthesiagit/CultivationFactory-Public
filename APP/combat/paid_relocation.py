@@ -947,6 +947,16 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     from .needle import CHOICE, ask, cell_id, checkpoint_id, position_of
 
     feet = int(row.get("distance_ft") or 0)
+    if reach := row.get("ally_within_ft"):
+        from .save_context import pick
+        allies = {a.entity_id: a.display_name for a in ctx.engine.state.actors.values()
+                  if a.active and a is not ctx.actor and a.team_id == ctx.actor.team_id
+                  and ctx.engine._distance_actor_to_actor(ctx.actor, a) <= reach}
+        if not allies or not (chosen := pick(ctx.engine, ctx.actor, "passenger", ctx.action.display_name,
+                                            list(allies), subject=ctx.actor, labels=allies)):
+            return False
+        # The passenger chooses a landing or declines, keeping the original attack target as the anchor.
+        ctx = replace(ctx, actor=ctx.engine.state.actors[chosen[0]])
     if row.get("applies_to") == "ally":  # the ally this Reaction protects; the user, when it protects itself
         ctx = replace(ctx, actor=ctx.engine.state.actors.get(ctx.typed.get("protects")) or ctx.actor)
     actor = ctx.actor
@@ -984,6 +994,9 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     if not chosen:
         return False
     # This hop has its own destination, even when its parent action aimed a landing burst.
+    departure = actor.position
     run_effects(ctx, [{"type": "teleport", "applies_to": "self", "distance_ft": feet, "cell": position_of(chosen[0]),
                        "evidence": row.get("evidence") or f"teleport up to {feet} feet"}])
+    if row.get("then") and actor.position != departure:
+        run_effects(ctx, row["then"])
     return True

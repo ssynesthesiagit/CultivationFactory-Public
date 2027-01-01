@@ -176,6 +176,7 @@ def test_a_walk_by_itself_is_offered_no_farther_than_rough_ground_lets_it_go():
 
 
 def test_reduction_counts_only_completed_arrivals_before_the_hit():
+    from unittest.mock import patch
     from combat.typed_reactions import _arrival_reduction
     from tests.foundation_fight import Fight
 
@@ -188,6 +189,10 @@ def test_reduction_counts_only_completed_arrivals_before_the_hit():
     f.me.position = f.me.position.model_copy(update={"x": 8})
     assert _arrival_reduction(f.e, f.me, f.ally, row, part) == 0
     f.me.position = f.me.position.model_copy(update={"x": 0})
+    # Two steps to reach the ally cost 20 feet on rough ground, beyond this 15-foot grant.
+    rough = {(x, y) for x in (1, 2) for y in range(f.e.grid.height)}
+    with patch.object(f.e, "_hostile_difficult_cells", return_value=rough):
+        assert _arrival_reduction(f.e, f.me, f.ally, row, part) == 0
     assert _arrival_reduction(f.e, f.me, f.ally, row, part) == 8
     assert f.e._distance_actor_to_actor(f.me, f.ally) == 5
 

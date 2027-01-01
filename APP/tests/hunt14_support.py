@@ -31,7 +31,7 @@ def fight(tmp_path, *, seed=0, cl=17, pb=4, offturn=False, mantle=False):
         path = tmp_path / "character_sheets" / f"{pid}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(doc))
-    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(IDS[0], {"mode": "ask"}, {"opportunity_attack"})
+    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(IDS[0], {"all": "ask", "each": {}}, [])
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     name = "offturn-yard" if offturn else "path-yard"

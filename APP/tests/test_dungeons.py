@@ -3,7 +3,7 @@ import json
 from types import SimpleNamespace
 
 from combat.land import build
-from dungeons import STYLES, bag, events, generate, parties, plots, run, things
+from dungeons import STYLES, bag, events, foes, generate, parties, plots, run, things
 
 
 def _expedition(floor, party, **more):
@@ -11,6 +11,10 @@ def _expedition(floor, party, **more):
                 match=None, depth=1, count=0, been=[], stir=0, hunts=0, here=floor["entrance"], seen=[floor["entrance"]], roll=None, message="", cover={},
                 bag=json.loads(json.dumps(bag.EMPTY)),
                 **{k: [] for k in ("searched", "rested", "found", "opened", "solved", "passed", "refused", "glimpsed", "known", "offer")}) | more
+
+
+def test_every_people_can_be_heard_and_leaves_something():
+    assert all(len(folk["doors"]) == 4 and folk["carries"] for folk in foes.DENIZENS.values())
 
 
 def test_replay_and_reach_the_keeper_without_any_secret():
@@ -232,7 +236,7 @@ def test_each_room_uses_the_partys_current_players_and_leaves_foes_to_the_ai(tmp
     state = SimpleNamespace(agent_seats=SeatRunner(table, background=False))
     table.buttons.save_player("scout-02", "LOCAL_TACTICS")
     party = [dict(id=pid, body=dict(level=3, hp=20, pools={}), data={"project": pid}) for pid in ("h5-player", "scout-02")]
-    expedition = dict(id="test", seed="glow", party=party, opened=[], cover={})
+    expedition = dict(id="test", style="glacier", seed="glow", party=party, opened=[], cover={})
     rooms = [r for r in generate("glacier", "glow", 3, 14, plot="siege", denizens="predators")["rooms"].values() if r["foes"] and all("build" in f for f in r["foes"])]
     matches = []
     monkeypatch.setattr(combat, "create_factory_match", lambda **kwargs: matches.append(kwargs) or {"match_id": mid})
@@ -251,7 +255,7 @@ def test_a_model_gets_a_manual_slot_and_its_own_seat_before_play(tmp_path):
     from agent_seats import SeatRunner
 
     requests = []
-    combat = SimpleNamespace(create_factory_match=lambda **kw: requests.append(kw) or {"match_id": "room"})
+    combat = SimpleNamespace(userdata_root=tmp_path, create_factory_match=lambda **kw: requests.append(kw) or {"match_id": "room"})
     runner = SeatRunner(SimpleNamespace(combat=combat), background=False)
     runner.set_paused = lambda mid, paused: requests.append(paused)
     runner.set_seat = lambda *seat: requests.append(seat)
@@ -301,7 +305,7 @@ def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, mo
     try:
         assert started.wait(5)
         tokens.prepare(state, plan)
-        party = dict(party=[], cover={}, opened=[], id="run", seed="3")
+        party = dict(party=[], cover={}, opened=[], id="run", style="glacier", seed="3")
         run._fight(state, party, room)
         faces = matches[0]["battlefield"]["tabletop"]["dungeon_tokens"]
         assert party["match"] == "battle" and not table._tokens_for(list(faces), faces)

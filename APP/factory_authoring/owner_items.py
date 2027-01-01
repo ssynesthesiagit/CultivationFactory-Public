@@ -51,8 +51,8 @@ def catalog() -> dict[str, Any]:
                    "enchantments": weapons["enchantments"]},
         "armour": {"chassis": armour["chassis"], "grades": _grades(armour_rules), "materials": armour["materials"],
                    "enhancements": armour["enhancements"]},
-        "wondrous": treasures["wondrous"],
-        "consumables": treasures["consumables"],
+        "wondrous": treasures["wondrous"] + treasures["arrays"],
+        "consumables": treasures["consumables"] + treasures["pills"],
     }
 
 
@@ -247,7 +247,8 @@ class CustomItemLibrary:
 
 
 def pick_listed(kind: str, name: str) -> dict[str, Any]:
-    rows = catalog_rules.authority()["wondrous" if kind == "wondrous" else "consumables"]
+    data = catalog_rules.authority()
+    rows = data["wondrous"] + data["arrays"] if kind == "wondrous" else data["consumables"] + data["pills"]
     row = next((row for row in rows if row["name"] == name), None)
     if row is None:
         raise _invalid("That item is not in the treasure catalog.", kind=kind, name=name)
@@ -304,6 +305,15 @@ class OwnerItemStore:
                                         indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         temporary.replace(path)
 
+    def change(self, project_id: str, work):
+        """Save what ``work`` does to the character's trades. If it raises, nothing has happened."""
+        from combat.trades import of
+        with self._lock:
+            items = self.items(project_id)
+            result = work(of(items))
+            self._save(project_id, items)
+        return result
+
     def give(self, project_id: str, spec: dict[str, Any], library: "CustomItemLibrary | None" = None, pieces: int | None = None) -> dict[str, Any]:
         """``pieces``: how many of a consumable, if not the whole batch it is sold in."""
         item = make_item(spec, library)
@@ -321,9 +331,96 @@ class OwnerItemStore:
             self._save(project_id, items)
         return entry
 
+    def record_uses(self, events):
+        """Only the table's committed steps consume a gift, never previews or replay."""
+        for event in events:
+            if event.event_type == "ZONE_CREATED" and (ring := event.payload["zone"]["trigger_profile"].get("ring")):
+                from combat.trades.formations import witness
+                for reader in ring.get("readers", []):
+                    if reader.startswith("actor:factory."):
+                        project_id = reader.removeprefix("actor:factory.")
+                        with self._lock:
+                            rows = self.items(project_id)
+                            for item in rows:
+                                if item["kind"] == "trades" and "formations" in item["record"] and "read" not in item["record"]["formations"].get("deeds", []):
+                                    witness(item["record"], None, None, deed="read")
+                                    self._save(project_id, rows)
+                if not event.actor_id.startswith("actor:factory."):
+                    continue
+                from combat.formation_gates import settle_zone
+                project_id = event.actor_id.removeprefix("actor:factory.")
+                with self._lock:
+                    rows = self.items(project_id)
+                    if settle_zone(rows, event.payload["zone"]):
+                        self._save(project_id, rows)
+                continue
+            if event.event_type not in ("RESOURCE_SPENT", "TRADE_GAINED") or not event.actor_id.startswith("actor:factory."):
+                continue
+            if event.event_type == "TRADE_GAINED":
+                from combat.trades import of
+                from combat.trades.harvest import gain
+                project_id = event.actor_id.removeprefix("actor:factory.")
+                with self._lock:
+                    rows = self.items(project_id)
+                    gain(of(rows), event.payload)
+                    self._save(project_id, rows)
+                continue
+            resource = event.payload["resource_id"]
+            if not resource.startswith("resource:item."):
+                continue
+            project_id = event.actor_id.removeprefix("actor:factory.")
+            with self._lock:
+                rows = self.items(project_id)
+                if resource.startswith("resource:item.alchemy."):
+                    from combat import furnace
+                    furnace.settle(rows, resource)
+                    self._save(project_id, rows)
+                    continue
+                for item in rows:
+                    record = item.get("record") or {}
+                    if item["kind"] == "trades" and resource.startswith("resource:item.harvest."):
+                        from combat.trades.harvest import consume
+                        consume(record, resource.rsplit(".", 1)[1])
+                        self._save(project_id, rows)
+                        break
+                    if item["kind"] == "consumable" and "action" in record.get("lifetime", {}) and resource == "resource:item." + record["consumable_id"].split(".")[-1]:
+                        item.update(kind="mark", day=_now()[:10], choice="")
+                        self._save(project_id, rows)
+                        break
+
+    def eat(self, project_id, item_uid, sheet, choice="", day=None, given_name=""):
+        from combat import lifetime, table_advance
+
+        with self._lock:
+            items = self.items(project_id)
+            item = next(row for row in items if row["item_uid"] == item_uid)
+            rule = item["record"]["lifetime"]
+            have = table_advance.known(sheet)
+            if "action" in rule or have["cl"] < rule.get("min_cl", 0) or len(have["paths"]) < rule.get("paths", 0):
+                raise _invalid("This character cannot eat that pill here.")
+            kind = rule.get("choice")
+            if kind and (not choice or (kind not in ("partner", "companion") and choice not in lifetime.choices(sheet, kind))):
+                raise _invalid("Choose an eligible recipient or gift.")
+            partner = self.items(choice) if kind == "partner" else None
+            if partner is not None and choice == project_id:
+                raise _invalid("Choose a different person.")
+            for rows in [items] + ([partner] if partner is not None else []):
+                marks = [r for r in rows if r["kind"] == "mark"]
+                if len(marks) >= 3 or any(r["name"] == item["name"] for r in marks):
+                    raise _invalid("Each kind works once. Three pills are the lifetime limit.")
+            item.update(kind="mark", day=day or _now()[:10], choice=choice, cl=have["cl"])
+            if kind == "companion" and not given_name.strip():
+                raise _invalid("Give your companion a name.")
+            if kind == "companion":
+                item["given_name"] = given_name
+            if partner is not None:
+                self._save(choice, [*partner, {**item, "choice": project_id}])
+            self._save(project_id, items)
+        return item
+
     def remove(self, project_id: str, item_uid: str) -> list[dict[str, Any]]:
         with self._lock:
-            items = [row for row in self.items(project_id) if row["item_uid"] != item_uid]
+            items = [row for row in self.items(project_id) if row["kind"] == "mark" or row["item_uid"] != item_uid]
             self._save(project_id, items)
         return items
 

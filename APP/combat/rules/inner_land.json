@@ -1,0 +1,903 @@
+{
+  "fields": {
+    "Meadow": "Your maximum Honey rises by 2.",
+    "Larder": "Feeds every Gu of two families, your own and those of everybody you send the harvest to, and two Undying Gu of your choice.",
+    "Nursery": "At the end of each Long Rest, up to PB of your Gu that died since the last one hatch again. Undying Gu never do.",
+    "Workshop": "Advantage on checks to raise Gu and to follow recipes. A failure no longer kills a Gu.",
+    "Village": "People who asked to come in, or had nowhere else. They farm, quarrel and pray to you. You have Advantage on the check against each calamity.",
+    "Wild Corner": "One beast of a CL at least 3 below yours lives here. Once per Long Rest as an Action, let it out within 30 feet. It fights for you for 1 minute. If it dies, you must catch another."
+  },
+  "laws": {
+    "Hungry Ground": "An enemy that starts its turn here takes `15d10` damage of a type printed on a kind of your strongest Grain. A Constitution save halves it.",
+    "My Hands Are Everywhere": "Your calls may start from any space here.",
+    "Dry Season": "Enemies can't regain Hit Points here.",
+    "Deep Mud": "Enemies have half Speed and can't teleport within the Valley.",
+    "Good Year": "You and your allies regain `4 × PB` Hit Points at the start of your turns.",
+    "Heavy Air": "The first technique each enemy uses on its turn costs it twice as much."
+  },
+  "judge": {
+    "Stone": "tianxia.aspect.earth",
+    "Tide & Frost": "tianxia.aspect.water",
+    "Wing & Wind": "tianxia.aspect.air",
+    "Voice": "tianxia.aspect.sound",
+    "Ember": "tianxia.aspect.fire",
+    "Smoke & Dream": "tianxia.aspect.dreams",
+    "Bone & Sinew": "tianxia.aspect.brute",
+    "Jar & Venom": "tianxia.aspect.poison",
+    "Blood": "tianxia.aspect.blood",
+    "Lamp": "tianxia.aspect.radiance",
+    "Silk": "tianxia.aspect.thread",
+    "Hours & Luck": "tianxia.aspect.fate"
+  },
+  "undying": {
+    "undying.grandfather_doorstep": {
+      "name": "Grandfather Doorstep",
+      "base": "undying.grandfather_doorstep",
+      "family": "Stone",
+      "call": {
+        "activation": {
+          "economy": "reaction",
+          "trigger": "When you take damage",
+          "classification": {
+            "kinds": [
+              "damaged"
+            ]
+          }
+        },
+        "effects": [
+          {
+            "type": "immunity",
+            "applies_to": "self",
+            "damage_types": [
+              "all"
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "self",
+            "name": "Grandfather Doorstep",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "forced_movement_immune": true
+            }
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 2
+            }
+          ]
+        ],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Reaction, when you take damage. You take none of it, and nothing can move you until your next turn.",
+      "part": [
+        {
+          "type": "state",
+          "applies_to": "self",
+          "name": "Grandfather Doorstep",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {
+            "damage_resistances": [
+              "all"
+            ]
+          }
+        }
+      ],
+      "part_text": "You gain Resistance to all damage until your next turn.",
+      "food": "The threshold of an old house",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.here_before_you": {
+      "name": "Here Before You",
+      "base": "undying.here_before_you",
+      "family": "Wing & Wind",
+      "call": {
+        "activation": {
+          "economy": "bonus_action"
+        },
+        "effects": [
+          {
+            "type": "travel_party",
+            "applies_to": "self",
+            "distance_ft": 5280,
+            "companions": 3
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 2
+            }
+          ]
+        ],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Bonus Action. You and up to three willing creatures within 10 feet appear in any spaces you can see within 1 mile.",
+      "part": [
+        {
+          "type": "reaction_teleport",
+          "applies_to": "self",
+          "distance_ft": 120
+        }
+      ],
+      "part_text": "Before or after the move, teleport up to 120 feet.",
+      "food": "A letter that was never delivered",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_last_coal_of_winter": {
+      "name": "The Last Coal of Winter",
+      "base": "undying.the_last_coal_of_winter",
+      "family": "Ember",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "creatures_in_area",
+            "ability": "DEX",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 30,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "fire"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          },
+          {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "name": "The Last Coal of Winter",
+            "duration": "one_minute",
+            "follows_owner": false,
+            "inside": [],
+            "triggers": [
+              {
+                "on": [
+                  "end"
+                ],
+                "who": "any",
+                "effects": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 6,
+                      "sides": 10
+                    },
+                    "damage_types": [
+                      "fire"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 3
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 300
+        },
+        "duration": {
+          "kind": "minutes",
+          "amount": 1
+        },
+        "area": {
+          "shape": "sphere",
+          "size_ft": 30
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 300 feet, 30-foot radius. 30d10 Fire, Dexterity save for half. The ground burns for 1 minute: 6d10 Fire to a creature that ends its turn there.",
+      "part": [
+        {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "burning",
+          "duration": "one_minute"
+        }
+      ],
+      "part_text": "The target is Burning.",
+      "food": "A hearth that somebody still needs",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.all_of_the_load": {
+      "name": "All of the Load",
+      "base": "undying.all_of_the_load",
+      "family": "Bone & Sinew",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "attack",
+            "applies_to": "target",
+            "attack_kind": "cultivation_melee",
+            "count": 1,
+            "on_hit": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 36,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "bludgeoning"
+                ]
+              },
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 60,
+                "direction": "away"
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_miss": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 2
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 5
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "target": {
+          "kind": "enemy"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action. One unarmed strike. On a hit it deals 36d10 Bludgeoning, throws the target 60 feet and knocks it Prone. On a miss it deals half and nothing else.",
+      "part": [
+        {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 30,
+          "direction": "away"
+        }
+      ],
+      "part_text": "The target is thrown 30 feet.",
+      "food": "A yoke worn by three generations",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.mother_of_small_debts": {
+      "name": "Mother of Small Debts",
+      "base": "undying.mother_of_small_debts",
+      "family": "Blood",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "CON",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 26,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "necrotic"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Mother of Small Debts",
+            "duration": "until_end_of_your_next_turn",
+            "rule": {
+              "healing_denied": true
+            }
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 3
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 120
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "drain_fraction": 2,
+        "target": {
+          "kind": "enemy"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 120 feet. 26d10 Necrotic, Constitution save for half. You regain half the damage dealt, and the target can't regain Hit Points until the end of your next turn.",
+      "part": [
+        {
+          "type": "portion",
+          "applies_to": "self",
+          "divisor": 4
+        }
+      ],
+      "part_text": "You regain a quarter of the damage dealt.",
+      "food": "A promise, written down and broken",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_knot_nobody_tied": {
+      "name": "The Knot Nobody Tied",
+      "base": "undying.the_knot_nobody_tied",
+      "family": "Silk",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "bind_pair",
+            "applies_to": "target",
+            "ability": "CHA"
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 3
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 120
+        },
+        "duration": {
+          "kind": "minutes",
+          "amount": 1,
+          "concentration": true
+        },
+        "target": {
+          "kind": "enemy"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 120 feet, 1 minute, Concentration. Two enemies each make a Charisma save. If both fail, whenever one takes damage the other takes half as much. Damage from the knot does not pass back. One that saves alone ends it.",
+      "part": [
+        {
+          "type": "portion",
+          "applies_to": "target",
+          "divisor": 4,
+          "reach": 30
+        }
+      ],
+      "part_text": "A second enemy within 30 feet of the target takes a quarter of the damage.",
+      "food": "Two rings from one wedding",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.what_the_lake_kept": {
+      "name": "What the Lake Kept",
+      "base": "undying.what_the_lake_kept",
+      "family": "Tide & Frost",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "creatures_in_area",
+            "ability": "STR",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 24,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "cold"
+                ]
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "restrained",
+                "duration": "until_end_of_your_next_turn"
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 3
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 200
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "area": {
+          "shape": "sphere",
+          "size_ft": 40
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 200 feet, 40-foot radius. 24d10 Cold and Restrained until the end of your next turn. A Strength save halves the damage and prevents the condition.",
+      "part": [
+        {
+          "type": "state",
+          "applies_to": "target",
+          "name": "What the Lake Kept",
+          "duration": "until_end_of_its_next_turn",
+          "rule": {
+            "speed_zero": true
+          }
+        }
+      ],
+      "part_text": "The target's Speed is 0 until its next turn ends.",
+      "food": "Something drowned, and the one who misses it",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_name_you_had_first": {
+      "name": "The Name You Had First",
+      "base": "undying.the_name_you_had_first",
+      "family": "Voice",
+      "call": {
+        "activation": {
+          "economy": "reaction",
+          "trigger": "An enemy uses an Action",
+          "classification": {
+            "kinds": [
+              "technique_used"
+            ],
+            "where": {
+              "actor": "no_higher_realm"
+            }
+          }
+        },
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "CHA",
+            "on_fail": [
+              {
+                "type": "counter_technique",
+                "applies_to": "self",
+                "against": "nothing"
+              }
+            ],
+            "on_success": []
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 3
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 120
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Reaction, 120 feet, when an enemy of no higher Realm uses an Action. It makes a Charisma save. On a failure the Action does nothing and its cost is lost.",
+      "part": [
+        {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_its_next_turn"
+        }
+      ],
+      "part_text": "The target can't use Reactions until its next turn ends.",
+      "food": "The true name of a living person",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.an_afternoon_that_never_was": {
+      "name": "An Afternoon That Never Was",
+      "base": "undying.an_afternoon_that_never_was",
+      "family": "Smoke & Dream",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "WIS",
+            "on_fail": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "incapacitated",
+                "duration": "until_end_of_its_next_turn"
+              },
+              {
+                "type": "after_turns",
+                "applies_to": "target",
+                "turns": 1,
+                "effects": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 24,
+                      "sides": 10
+                    },
+                    "damage_types": [
+                      "psychic"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 24,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "psychic"
+                ],
+                "half_now": true
+              }
+            ]
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 4
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 120
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "target": {
+          "kind": "enemy"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 120 feet. Wisdom save. On a failure one enemy is Incapacitated until the end of its next turn and then takes 24d10 Psychic. On a success it takes half at once.",
+      "part": [
+        {
+          "type": "state",
+          "applies_to": "target",
+          "name": "An Afternoon That Never Was",
+          "duration": "until_end_of_its_next_turn",
+          "rule": {
+            "next_attack_disadvantage": true
+          }
+        }
+      ],
+      "part_text": "The target has Disadvantage on its next attack.",
+      "food": "A whole day of your memory",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_patient_guest": {
+      "name": "The Patient Guest",
+      "base": "undying.the_patient_guest",
+      "family": "Jar & Venom",
+      "call": {
+        "activation": {
+          "economy": "action"
+        },
+        "effects": [
+          {
+            "type": "after_turns",
+            "applies_to": "target",
+            "turns": 3,
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "CON",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 44,
+                      "sides": 10
+                    },
+                    "damage_types": [
+                      "poison"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 2
+            }
+          ]
+        ],
+        "range": {
+          "kind": "feet",
+          "feet": 60
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "target": {
+          "kind": "enemy"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Action, 60 feet. One enemy carries the Guest. At the end of its third turn from now it takes 44d10 Poison, Constitution save for half. Only your death or another Undying Gu removes it.",
+      "part": [
+        {
+          "type": "after_turns",
+          "applies_to": "target",
+          "turns": 1,
+          "effects": [
+            {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+                "count": 4,
+                "sides": 10
+              },
+              "damage_types": [
+                "poison"
+              ]
+            }
+          ]
+        }
+      ],
+      "part_text": "The target takes 4d10 Poison at the end of its next turn.",
+      "food": "A meal cooked for somebody you mean to kill",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_noon_keeper": {
+      "name": "The Noon Keeper",
+      "base": "undying.the_noon_keeper",
+      "family": "Lamp",
+      "call": {
+        "activation": {
+          "economy": "bonus_action"
+        },
+        "effects": [
+          {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "name": "The Noon Keeper",
+            "duration": "one_minute",
+            "follows_owner": true,
+            "inside": [
+              {
+                "id": "clear",
+                "name": "The Noon Keeper",
+                "who": "ally",
+                "rule": {
+                  "save_against": {"mode": "ADVANTAGE"}
+                }
+              },
+              {
+                "id": "lit",
+                "name": "The Noon Keeper",
+                "who": "enemy",
+                "rule": {
+                  "no_advantage": true,
+                  "no_hide_near_source_ft": 60
+                }
+              }
+            ],
+            "triggers": []
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 2
+            }
+          ]
+        ],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "minutes",
+          "amount": 1
+        },
+        "area": {
+          "shape": "sphere",
+          "size_ft": 60,
+          "centered_on_self": true
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "Bonus Action, 1 minute, 60 feet around you. Nothing there is hidden, Invisible or an illusion. Allies there have Advantage on saves, and enemies can't have Advantage on attacks.",
+      "part": [
+        {
+          "type": "state",
+          "applies_to": "target",
+          "name": "The Noon Keeper",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+            "no_hide": true,
+            "no_invisibility": true
+          }
+        }
+      ],
+      "part_text": "The target can't hide or be Invisible until your next turn ends.",
+      "food": "The shadow of a sundial, cut out with its stone",
+      "manner": "Called",
+      "lessons": []
+    },
+    "undying.the_second_egg": {
+      "name": "The Second Egg",
+      "base": "undying.the_second_egg",
+      "family": "Hours & Luck",
+      "call": {
+        "activation": {
+          "economy": "no_action",
+          "trigger": "You would drop to 0 Hit Points",
+          "classification": {
+            "kinds": [
+              "drop_to_zero"
+            ]
+          }
+        },
+        "effects": [
+          {
+            "type": "hold_at_1hp",
+            "applies_to": "self"
+          },
+          {
+            "type": "return_to_egg",
+            "applies_to": "self",
+            "empty_on": 1
+          }
+        ],
+        "cost": [
+          [
+            {
+              "resource": "honey",
+              "amount": 5
+            }
+          ]
+        ],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "use_limit": "once per scene"
+      },
+      "text": "No Action, when you drop to 0 Hit Points or die. You are where you were at the start of your last turn, with the Hit Points, Nectar and Honey you had, less the cost. Roll a d6. On a 1 the Egg is empty and is gone from the world for good.",
+      "part": [
+        {
+          "type": "roll_twice",
+          "applies_to": "self"
+        }
+      ],
+      "part_text": "Roll the damage twice and keep the higher.",
+      "food": "A year of its keeper's life, the only thing that ages a landholder",
+      "manner": "Called",
+      "lessons": []
+    }
+  }
+}

@@ -1995,6 +1995,32 @@
     "with": "resource:core.stamina",
     "scope": "aspect_talents"
    }
+  },
+  "tianxia.brvariant.primal_chaos.worn-chaos-scripture": {
+   "aspect_id": "tianxia.aspect.primal_chaos",
+   "aspect_name": "Primal Chaos",
+   "variant_name": "Worn Chaos Scripture",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md"
+   },
+   "access": {
+    "kind": "default",
+    "insight_id": null,
+    "default_minimum_cl": 0,
+    "printed_minimum_cl": 0
+   },
+   "key_ability": {
+    "ability": "path_key",
+    "scope": "aspect_talents",
+    "save_dc": true,
+    "alternatives": [],
+    "if_higher": false
+   },
+   "payment": {
+    "replace": "cp",
+    "with": "resource:core.stamina",
+    "scope": "aspect_talents"
+   }
   }
  },
  "authored_upgrade_insights": {

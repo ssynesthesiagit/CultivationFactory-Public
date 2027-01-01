@@ -31,7 +31,7 @@ def fixture(tmp_path, talents, *, seed, extra_foe=False, bundle_transform=None, 
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
         bundles.append(compile_character(document, actor_id=actor_id,
-                                         reaction_plan={"ask": True} if actor_id == OWNER else None))
+                                         reaction_plan={"all": "ask"} if actor_id == OWNER else None))
     if bundle_transform:
         apply_transform(bundles, bundle_transform)
     combat = CombatService(ROOT, tmp_path)

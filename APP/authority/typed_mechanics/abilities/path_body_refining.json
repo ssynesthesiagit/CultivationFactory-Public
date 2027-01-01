@@ -50828,56 +50828,49 @@
     "event": "damage_reduced",
     "on": "self",
     "while": "waterfall_stance",
+    "of": [
+     "system:combat.falling"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "beneath_the_falls",
+    "optional": true,
+    "name": "Beneath the Falls",
     "effects": [
      {
-      "type": "paid_option",
-      "name": "Beneath the Falls",
-      "talent": "tianxia.subpath.body.yamabushi.feature.beneath_the_falls",
-      "ways": [
-       []
+      "type": "if_state",
+      "names": [
+       "peak_lift"
       ],
-      "limit": "once_per_turn",
       "effects": [
        {
-        "type": "if_state",
-        "names": [
-         "peak_lift"
+        "type": "cast_technique",
+        "name": "The Peak Bows",
+        "of": [
+         "tianxia.subpath.body.yamabushi.feature.mountain_s_wrath"
         ],
-        "effects": [
-         {
-          "type": "cast_technique",
-          "name": "The Peak Bows",
-          "of": [
-           "tianxia.subpath.body.yamabushi.feature.mountain_s_wrath"
-          ],
-          "paid": true,
-          "again": true,
-          "damage": {
-           "count": 34,
-           "sides": 10
-          }
-         }
+        "paid": true,
+        "again": true,
+        "damage": {
+         "count": 34,
+         "sides": 10
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "cast_technique",
+        "name": "Beneath the Falls",
+        "of": [
+         "tianxia.subpath.body.yamabushi.feature.mountain_s_wrath"
         ],
-        "otherwise": [
-         {
-          "type": "cast_technique",
-          "name": "Beneath the Falls",
-          "of": [
-           "tianxia.subpath.body.yamabushi.feature.mountain_s_wrath"
-          ],
-          "paid": true,
-          "damage": {
-           "count": 26,
-           "sides": 10
-          }
-         }
-        ]
+        "paid": true,
+        "damage": {
+         "count": 26,
+         "sides": 10
+        }
        }
       ]
      }
-    ],
-    "of": [
-     "system:combat.falling"
     ]
    }
   ],
@@ -51129,14 +51122,25 @@
             "names": [
              "waterfall_stance"
             ],
-            "effects": {
-             "part_of": "tianxia.subpath.body.yamabushi.feature.beneath_the_falls",
-             "part": [
-              "effects",
-              0,
-              "effects"
-             ]
-            }
+            "effects": [
+             {
+              "type": "paid_option",
+              "name": "Beneath the Falls",
+              "talent": "tianxia.subpath.body.yamabushi.feature.beneath_the_falls",
+              "ways": [
+               []
+              ],
+              "limit": "once_per_turn",
+              "effects": {
+               "part_of": "tianxia.subpath.body.yamabushi.feature.beneath_the_falls",
+               "part": [
+                "effects",
+                0,
+                "effects"
+               ]
+              }
+             }
+            ]
            }
           ]
          }

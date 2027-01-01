@@ -563,6 +563,7 @@
    {
     "type": "on_event",
     "event": "technique_paid",
+    "optional": true,
     "by": "ally",
     "about": "actor",
     "range_ft": 120,

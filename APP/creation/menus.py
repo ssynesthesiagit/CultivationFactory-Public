@@ -23,6 +23,7 @@ from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from rule_files import rule_json
 from stage2.insight_authority import compile_insight_stage2_authority
 
+from . import gu
 from .rows import ABILITIES
 
 POWERS = [
@@ -55,14 +56,6 @@ def plain_text(text: str) -> str:
     text = re.sub(r"^#+ .*$", "", text or "", flags=re.M)
     text = re.sub(r"^\s*[-•]\s*(?:\*\*[^*]+:\*\*\s*)?", "", text.strip())
     return re.sub(r"\s+", " ", re.sub(r"[*`_#]|\s*---\s*$", "", text)).strip()
-
-
-PATH_LINES = {
-    "Chakra": "Open Wheels in your body to move, protect allies and strike. Choose Constitution or Wisdom.",
-    "Body Refining": "Your body is the weapon. The most hit points, and you strike up close with fists or arms.",
-    "Qi Cultivation": "You shape Qi into techniques: strikes from afar, areas, control of the field.",
-    "Spirit Awakening": "You speak with what others cannot see: companions, blessings, curses and healing.",
-}
 
 
 def line(text: str, limit: int = 170) -> str:
@@ -273,7 +266,7 @@ class Menus:
             self.methods.append({"id": key, "name": row["name"], "line": f"{turns}{words}. {plain(row['acquisition']['access_tier'])}.", "paths": taught,
                                  "narrow": any(shape["delta_proficiency_bonus_units"] < 0 for shape in shapes)})
         taught_paths = {key for method in self.methods for key in method["paths"]}
-        self.paths = [{"id": key, "name": row["display_name"], "line": PATH_LINES[row["display_name"]]}
+        self.paths = [{"id": key, "name": row["display_name"], "line": path_keys.PATHS[key]["introduction"]}
                       for key, row in authority.path_profiles.items() if key in taught_paths]
         self.aspects = [{**row, "line": (core_loops().get(row["name"]) or row["line"]) + (f" {kept}." if (kept := path_access.access()[row["id"]].get("access_category")) else ""), "group": self._aspect_group(row["id"])} for row in options("aspect")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
@@ -359,11 +352,13 @@ class Menus:
                            for book in self.manuals for row in manuals.books()[book["id"]]["techniques"]]
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
+            "lessons": gu.lessons(),
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
             "manuals": self.manuals, "techniques": self.techniques, "wondrous": shelf("wondrous"), "consumables": shelf("consumables"),
             "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
+        self.names.update({row["id"]: row["name"] for row in self.lists["lessons"] + gu.kinds("Ancient")})
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
         self.names.update({row["id"]: row["name"] for row in (*self.spiritual_bodies, *self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
 
@@ -462,6 +457,9 @@ class Menus:
     def spiritual_body(self, walk, found=None):
         """Only a deliberate pick, even when the dice fill the rest of the chapter."""
         options = self.spiritual_bodies if found is None else [row for row in self.spiritual_bodies if row["id"] == found]
+        from combat.spiritual_bodies import BODIES
+        if gu.PATH not in walk.choices.get("path", ()):
+            options = [r for r in options if not BODIES[r["id"].split(":")[0]].get("kin")]
         picked = [row["id"] for row in options if row["id"] in walk.wanted.get("spiritual_body", ())][:1]
         walk.show("origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
                   line="Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
@@ -479,6 +477,8 @@ class Menus:
         return {"line": clip(plain_text(max(shown["text"].split("\n"), key=len)))} if shown else {}
 
     def text(self, record_id: str) -> dict[str, str]:
+        if record_id in gu.printed():
+            return {"name": (gu.KINDS.get(record_id) or gu.CALLS[record_id])["name"], "text": gu.printed()[record_id]}
         from combat.spiritual_bodies import BODIES
         if body := BODIES.get(record_id.partition(":")[0]):
             return {"name": self.names[record_id], "text": "\n\n".join(body[key] for key in ("sign", "always", "gift", "price", "mastery"))}

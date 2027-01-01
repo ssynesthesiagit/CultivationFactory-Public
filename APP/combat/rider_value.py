@@ -536,6 +536,8 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                 if len(modes.get(_mode_signature(effect, aimed, source_id), ())) > 1:
                     continue  # opposing modes for this same forthcoming roll cancel
                 family, value, opportunity = "condition_or_mode", _mode_value(effect, aimed, source_id), True
+            elif kind == "bound_object" and effect.get("blocks") and effect.get("applies_to") == "self":
+                family, value = "condition_or_mode", 3
             elif kind == "reaction_denied":
                 # The executor's text qualifier can narrow this to opportunity
                 # attacks only, so score only that conservative floor.

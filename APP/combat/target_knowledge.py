@@ -52,10 +52,11 @@ def can_see(engine: Any, viewer: Any, target: Any) -> bool:
     # a route query projects one creature object across many positions inside
     # one read-only frame. Retain the queried objects too, so a short-lived
     # projected actor's identity cannot be recycled for another footprint.
+    from .formation_gates import screened
     key = ('can_see', permitted, id(viewer), point(viewer.position),
            id(target), point(target.position), sight_action(engine, viewer))
     return shared_query(engine, key, lambda: (viewer, target, viewer.entity_id == target.entity_id or
-                        senses.perceives(engine, viewer, target, locate_concealed=True)))[2]
+                        not screened(engine, viewer, target) and senses.perceives(engine, viewer, target, locate_concealed=True)))[2]
 
 
 @pure
@@ -166,21 +167,22 @@ def knowledge(engine: Any, viewer: Any, target: Any, action: Any = None) -> Know
     if not engine._looks_on(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
         return None
     from .dao_image import distance
-    if action is not None and is_attack(action) and (gap := distance(engine, viewer, target)) is not None and gap < float("inf"):
+    attack = action is not None and is_attack(action)
+    if attack and (gap := distance(engine, viewer, target)) is not None and gap < float("inf"):
         return Knowledge('DIRECT', target.position)
     if sight_bypassed(engine, viewer, target, action):
         return Knowledge('DIRECT', target.position)
-    if action is not None and not is_attack(action) and not perceives_target(engine, viewer, target, action):
+    if action is not None and not attack and not perceives_target(engine, viewer, target, action):
         return None
-    # Personal estimates belong to explicit AI queries, never native/manual
-    # targeting or the execution of a chosen intent.
-    if active(engine):
+    # An attack names the square the attacker last saw. A teammate's newer
+    # sighting must not change its aim between the menu and the declaration.
+    if active(engine) or (attack and viewer.team_id != target.team_id):
         return personal_target(engine, viewer, target)
     if viewer.team_id == target.team_id:
         return Knowledge('DIRECT', target.position)  # The table shares teammates' current locations.
     if located(engine, viewer, target):
         return Knowledge('DIRECT', target.position)
-    if action is not None and not is_attack(action):
+    if action is not None:
         return None
     position = engine.state.observations.get(viewer.team_id, {}).get(target.entity_id)
     return Knowledge('LAST_OBSERVED', position) if position is not None else None

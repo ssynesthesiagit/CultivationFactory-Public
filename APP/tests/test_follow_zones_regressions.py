@@ -649,7 +649,7 @@ def test_haft_guard_parked_reduction_commits_and_reloads(tmp_path):
     except CombatServiceError as exc:
         raise AssertionError(exc.to_dict()) from exc
     engine = _w2_reload(tmp_path, mid)
-    assert any(HAFT in p['context']['reaction_source_id'] for p in prompts), f'Haft prompt missing: {prompts!r}'
+    assert any(one['feature_id'] == HAFT for p in prompts for one in (p.get('window') or {'answers': []})['answers']), f'Haft prompt missing: {prompts!r}'
     receipt = next(e for e in engine.events if e.event_type == 'REACTION_RESOLVED'
                    and e.source_definition_id == HAFT)
     assert receipt.payload['pending_damage_reduction'] > 0, receipt.payload

@@ -159,5 +159,185 @@
       "gift": {"activation": {"economy": "no_action", "button": true, "needs": ["not inside Shed skin", "standing Shed skin"]}, "effects": [{"type": "teleport", "applies_to": "self", "distance_ft": "$reach", "where": "Shed skin"}]},
       "price": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "zone", "name": "Shed skin", "applies_to": "self", "center": "self", "area": {"shape": "square", "size_ft": 5}, "duration": "until_start_of_your_next_turn"}]}, {"type": "on_event", "event": "turn_end", "by": "self", "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$cost", "unreducible": true}], "actor": "inside Shed skin"}]}
     }
+  },
+  {
+    "id": "red_spring",
+    "name": "Red Spring",
+    "kin": "Blood",
+    "sign": "Your cuts close before they can drip. The midwife kept the sheet.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Blood calls count one grade higher for Old Lessons. You always win over wild Blood Gu.",
+    "gift": "Every Drop Home. No Action, on your turn. Until the start of your next turn you regain Hit Points equal to half the damage your calls deal. Twice per scene at Gu CL 15, once per round. A red spring flows from your Image’s palms.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Carry a wounded enemy home through a valley of hungry Gu. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "Every Drop Home", "activation": {"economy": "no_action", "button": true, "needs": ["not this round red_spring"]}, "effects": [{"type": "state", "name": "Every Drop Home", "rule": {"drain": 2, "source_kind": "stock"}, "applies_to": "self", "duration": "until_start_of_your_next_turn"}, {"type": "remember_round", "name": "red_spring"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "second_skeleton",
+    "name": "Second Skeleton",
+    "kin": "Bone & Sinew",
+    "sign": "You lose each tooth twice.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Bone & Sinew calls count one grade higher for Old Lessons. You always win over wild Bone & Sinew Gu.",
+    "gift": "The One Underneath. No Action, when you drop to 0 Hit Points. You stand at Hit Points equal to three times your Gu CL instead. Once per Long Rest at every level. A second set of ribs moves behind your Image’s own.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Dig your way out of your own grave with both arms broken. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "The One Underneath", "activation": {"economy": "no_action", "trigger_reading": {"kind": "drop_to_zero"}}, "effects": [{"type": "hold_at_1hp", "applies_to": "self", "keep": "3*cl"}], "use_limit": "once_per_long_rest"},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "chimney_child",
+    "name": "Chimney Child",
+    "kin": "Ember",
+    "sign": "Snow will not lie on your roof.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Ember calls count one grade higher for Old Lessons. You always win over wild Ember Gu.",
+    "gift": "Every Door Open. No Action, on your turn. Until the end of this turn, damage of your calls ignores Resistance and Immunity, and a creature that takes damage from one burns at the start of its next turn: 1d10 fire damage for every two Gu CL. Twice per scene at Gu CL 15, once per round. Smoke rises through the crown of your Image.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Keep the kiln lit through a flood without burning the rafters. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "Every Door Open", "activation": {"economy": "no_action", "button": true, "needs": ["not this round chimney_child"]}, "effects": [{"type": "state", "name": "Every Door Open", "rule": {"pierce": true, "source_kind": "stock", "after_damage": {"type": "state", "name": "Smouldering", "rule": {}, "applies_to": "target", "duration": "until_start_of_its_next_turn", "on_expire": [{"type": "damage", "damage_type": "fire", "dice": {"count": "$half", "sides": 10}, "applies_to": "target"}]}}, "applies_to": "self", "duration": "until_end_of_turn"}, {"type": "remember_round", "name": "chimney_child"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "born_on_no_day",
+    "name": "Born on No Day",
+    "kin": "Hours & Luck",
+    "sign": "The clan's book has your name and a blank beside it.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Hours & Luck calls count one grade higher for Old Lessons. You always win over wild Hours & Luck Gu.",
+    "gift": "The Hour Nobody Counted. No Action, on your turn. You gain one more Action this turn, only to call a Gu. Once per Long Rest at every level. Your Image casts a shadow one hour late.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Stand watch for a night the almanac forgot. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "The Hour Nobody Counted", "activation": {"economy": "no_action", "button": true}, "effects": [{"type": "another_action", "applies_to": "self", "only": "stock"}], "use_limit": "once_per_long_rest"},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "mother_jar",
+    "name": "Mother Jar",
+    "kin": "Jar & Venom",
+    "sign": "Flies that land on you forget how to leave.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Jar & Venom calls count one grade higher for Old Lessons. You always win over wild Jar & Venom Gu.",
+    "gift": "Lift the Lid. Bonus Action. Each enemy within 30 feet makes a Constitution save. On a failure it takes 1d8 poison damage per Gu CL and is Poisoned until the end of its next turn, or takes half as much on a success. This ignores Resistance, and Immunity counts as Resistance. Twice per scene at Gu CL 15, once per round. A stoppered jar hangs where your Image’s heart should be.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Drink the last cup of a poisoned feast and name every venom. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "Lift the Lid", "activation": {"economy": "bonus_action", "needs": ["not this round mother_jar"]}, "effects": [{"type": "extra_targets", "choose": false, "range_ft": 30, "who": "hostile", "sight": false, "effects": [{"type": "save", "ability": "con", "applies_to": "target", "on_fail": [{"type": "damage", "damage_type": "poison", "dice": {"count": "$cl", "sides": 8}, "applies_to": "target"}, {"type": "condition", "condition": "poisoned", "applies_to": "target", "duration": "until_end_of_next_turn"}], "on_success": [{"type": "half_damage", "applies_to": "target"}]}]}, {"type": "ignore_resistance", "damage_types": ["poison"], "immunity_as_resistance": true}, {"type": "remember_round", "name": "mother_jar"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "seven_wicks",
+    "name": "Seven Wicks",
+    "kin": "Lamp",
+    "sign": "You have more shadows than there are lights.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Lamp calls count one grade higher for Old Lessons. You always win over wild Lamp Gu.",
+    "gift": "All Seven. Bonus Action. Each enemy within 60 feet makes a Constitution save or is Blinded until the end of its next turn. None of them can be hidden or Invisible until then. Twice per scene at Gu CL 15, once per round. Seven little flames crown your Image.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Light the road out of a blind valley for seven lost children. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "All Seven", "activation": {"economy": "bonus_action", "needs": ["not this round seven_wicks"]}, "effects": [{"type": "extra_targets", "choose": false, "range_ft": 60, "who": "hostile", "sight": false, "effects": [{"type": "save", "ability": "con", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "blinded", "applies_to": "target", "duration": "until_end_of_next_turn"}], "on_success": []}, {"type": "remove_condition", "condition": "hidden", "applies_to": "target"}, {"type": "remove_condition", "condition": "invisible", "applies_to": "target"}, {"type": "state", "name": "In the light", "rule": {"no_invisible": true, "no_hide": true}, "applies_to": "target", "duration": "until_end_of_next_turn"}]}, {"type": "remember_round", "name": "seven_wicks"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "loom_ribs",
+    "name": "Loom Ribs",
+    "kin": "Silk",
+    "sign": "Your first hair was white, a yard long, and did not burn.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Silk calls count one grade higher for Old Lessons. You always win over wild Silk Gu.",
+    "gift": "The Whole Web. Bonus Action. Up to three creatures within 60 feet each make a Strength save or are Restrained until the end of your next turn. Twice per scene at Gu CL 15, once per round. White silk runs between your Image’s ribs.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Catch a falling bridge in one thread and hold it until the last cart crosses. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "The Whole Web", "activation": {"economy": "bonus_action", "needs": ["not this round loom_ribs"]}, "effects": [{"type": "extra_targets", "count": 3, "range_ft": 60, "sight": false, "prefer": "all_hostile", "effects": [{"type": "save", "ability": "str", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_end_of_your_next_turn"}], "on_success": []}]}, {"type": "remember_round", "name": "loom_ribs"}], "range": {"kind": "feet", "feet": 60}, "target": {"kind": "any_creature"}},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "never_quite_woken",
+    "name": "Never Quite Woken",
+    "kin": "Smoke & Dream",
+    "sign": "People remember meeting you, and not where.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Smoke & Dream calls count one grade higher for Old Lessons. You always win over wild Smoke & Dream Gu.",
+    "gift": "Somebody Else's Dream. Bonus Action. Until the start of your next turn all damage to you is halved and attacks against you have Disadvantage. Twice per scene at Gu CL 15, once per round. Your Image sleeps with its eyes open.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Walk into a stranger’s nightmare and wake them before yourself. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "Somebody Else's Dream", "activation": {"economy": "bonus_action", "needs": ["not this round never_quite_woken"]}, "effects": [{"type": "state", "name": "Somebody Else's Dream", "rule": {"attacked_with": "DISADVANTAGE", "damage_divisor": 2}, "applies_to": "self", "duration": "until_start_of_your_next_turn"}, {"type": "remember_round", "name": "never_quite_woken"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "quarry_heart",
+    "name": "Quarry Heart",
+    "kin": "Stone",
+    "sign": "The cradle broke, and the next one.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Stone calls count one grade higher for Old Lessons. You always win over wild Stone Gu.",
+    "gift": "The Mountain Was Not Told. Reaction, when you take damage. You take none of it. Your Speed is 0 until the end of your next turn. Twice per scene at Gu CL 15, once per round. A mountain stands inside your Image’s chest.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Hold up a mine roof until you hear the last pick fall silent. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "The Mountain Was Not Told", "activation": {"economy": "reaction", "trigger_reading": {"kind": "damaged"}, "needs": ["not this round quarry_heart"]}, "effects": [{"type": "immunity", "duration": "triggering_attack", "damage_types": ["all"]}, {"type": "state", "name": "Rooted", "rule": {"speed_zero": true}, "applies_to": "self", "duration": "until_end_of_your_next_turn"}, {"type": "remember_round", "name": "quarry_heart"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "drowned_well",
+    "name": "Drowned Well",
+    "kin": "Tide & Frost",
+    "sign": "You were silent for a day, and then you coughed up a cup of sea.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Tide & Frost calls count one grade higher for Old Lessons. You always win over wild Tide & Frost Gu.",
+    "gift": "High Water. Bonus Action. Regain a third of your maximum Nectar. The Tide does not hurt you this turn, and your next call that deals damage this turn rolls its dice twice and keeps the higher total. Twice per scene at Gu CL 15, once per round. A tide line circles your Image’s throat.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Dive to the drowned village and bring back its bell still full of air. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "High Water", "activation": {"economy": "bonus_action", "needs": ["not this round drowned_well"]}, "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "maximum_divisor": 3}, {"type": "state", "name": "High Water", "rule": {"roll_twice": true, "source_kind": "stock"}, "applies_to": "self", "duration": "until_end_of_turn"}, {"type": "remember_round", "name": "still water"}, {"type": "remember_round", "name": "drowned_well"}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "the_unsaid_word",
+    "name": "The Unsaid Word",
+    "kin": "Voice",
+    "sign": "The dogs of the valley answered your first cry.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Voice calls count one grade higher for Old Lessons. You always win over wild Voice Gu.",
+    "gift": "Say It. Bonus Action. One creature within 60 feet that can hear you makes a Wisdom save or is Stunned until the end of its next turn. Once per Long Rest at every level. Your Image’s closed mouth shakes the leaves.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Call a stampede to a halt without raising your voice. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}]},
+      "gift": {"name": "Say It", "activation": {"economy": "bonus_action"}, "effects": [{"type": "save", "ability": "wis", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "stunned", "applies_to": "target", "duration": "until_end_of_next_turn"}], "on_success": []}], "use_limit": "once_per_long_rest", "range": {"kind": "feet", "feet": 60}, "target": {"kind": "any_creature"}, "requires_hearing": true},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
+  },
+  {
+    "id": "hollow_child",
+    "name": "Hollow Child",
+    "kin": "Wing & Wind",
+    "sign": "They tied you to the cradle.",
+    "always": "Brimming. Add three times your PB to maximum Nectar and regain your PB at the start of each turn. Overflow: once on each of your turns pay a call's Nectar twice and roll half again as many dice. Wing & Wind calls count one grade higher for Old Lessons. You always win over wild Wing & Wind Gu.",
+    "gift": "Already There. No Action, when you roll Initiative. Add 10 to the roll, and fly up to 60 feet without provoking. Your Fly Speed always equals your Speed. Your Image trails a pair of empty sleeves in the wind.",
+    "price": "The Tide. End your turn above half Nectar without an Overflow and lose half your Gu CL in HP, rounded up. Nothing reduces this. The Rising. Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.",
+    "mastery": "Catch a fledgling before it lands and return it to the nest without touching the tree. Pay half the Tide.",
+    "rules": {
+      "trait": {"effects": [{"type": "on_event", "event": "turn_start", "by": "self", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "resource:core.nectar", "flat": "$pb"}]}], "traits": {"fly_speed_ft": "walk"}, "blocks": [{"block": "initiative", "bonus": 10}]},
+      "gift": {"name": "Already There", "free": true, "activation": {"economy": "no_action", "trigger_reading": {"kind": "initiative"}}, "effects": [{"type": "general_rider_step", "applies_to": "self", "distance_ft": 60, "mode": "fly", "no_oa": true, "now": true}]},
+      "price": {"effects": [{"type": "on_event", "event": "turn_end", "by": "self", "actor": ["above_half nectar", "not this round still water", "not this round overflow"], "effects": [{"type": "hp_cost", "applies_to": "self", "amount": "$tide", "unreducible": true}]}]}
+    }
   }
 ]

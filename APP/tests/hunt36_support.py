@@ -37,7 +37,7 @@ def fight(tmp_path, owned=(), *, effects=None, seed="HUNT36-HIDDEN", kit=None, f
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-        bundle = compile_character(document, actor_id=aid, reaction_plan={"ask": aid == LEFT})
+        bundle = compile_character(document, actor_id=aid, reaction_plan={"all": "ask" if aid == LEFT else "auto"})
         # Bind scenario traits into genesis so table reloads and mechanical replay see the same actors.
         override = (actor_template_overrides or {}).get(aid, {})
         if callable(override):

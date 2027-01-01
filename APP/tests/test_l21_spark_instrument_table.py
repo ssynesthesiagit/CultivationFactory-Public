@@ -42,7 +42,7 @@ def _fixture(tmp_path):
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix(FACTORY_ACTOR_PREFIX)}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-        bundles.append(compile_character(doc, actor_id=aid, reaction_plan={"ask": True}))
+        bundles.append(compile_character(doc, actor_id=aid, reaction_plan={"all": "ask"}))
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(

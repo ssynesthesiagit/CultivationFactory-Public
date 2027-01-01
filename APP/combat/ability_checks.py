@@ -559,7 +559,8 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
         from .effect_endings import suppress
         layer = grips[0]
         if roll.total <= dc - 5:
-            ctx.actor.reaction_available = False
+            from .reaction_spent import take
+            take(ctx.engine, ctx.actor, ctx.source, lost=True)
         if success and (escape.get("reinforced") or roll.total < dc + 5):
             escape.pop("reinforced", None)
             suppress(ctx.actor, "condition", layer.instance_id, layer, engine=ctx.engine,

@@ -67,7 +67,7 @@ def fight(tmp_path, *, mids=(), foe_mids=(), kit=None, dex=None, cl=18, seed="UN
     foe = h1_support.sheet(list(foe_mids), cl=cl, primary="Stamina", score=18)
     foe["ability_scores_and_statistics"]["abilities"] = _abilities(18, dex=dex)
     foe["ability_scores_and_statistics"]["hit_points"]["maximum"] = 1000
-    bundles = [compile_character(me, actor_id=ME, reaction_plan={"ask": True},
+    bundles = [compile_character(me, actor_id=ME, reaction_plan={"all": "ask"},
                                  summon_plan={"mount": mount} if mount else None),
                compile_character(foe, actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)

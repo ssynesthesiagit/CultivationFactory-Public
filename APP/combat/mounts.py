@@ -188,9 +188,14 @@ def turn_passes(engine: Any, mount: Any) -> bool:
 
 # ------------------------------------------------------------------------------------------------ shared space
 def shared_space(engine: Any, left: Any, right: Any) -> dict[str, str] | None:
+    from .typed_executor import absent
+
     for rider, mount in ((left, right), (right, left)):
         if mount_of(engine, rider) is mount and rider_of(engine, mount) is rider:
             return {"rider_id": rider.entity_id, "mount_id": mount.entity_id}
+    if absent(left) or absent(right):  # one shut away only seems to stand in that square
+        small, large = sorted((left, right), key=lambda one: len(engine._actor_cells(one)))
+        return {"rider_id": small.entity_id, "mount_id": large.entity_id}
     return creature_attachment.shared(engine, left, right)
 
 

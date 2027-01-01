@@ -5,7 +5,7 @@ from typing import Any
 
 from combat.realm_bands import TOP, realm_of
 
-from . import sheet
+from . import gu, sheet
 from .dice import Dice
 from .forging import Forge
 from .immortal import Workshop
@@ -32,10 +32,19 @@ def attempt(rules: Rules, draft: dict[str, Any]) -> dict[str, Any]:
 
 def _walk(rules: Rules, draft: dict[str, Any], **how: Any) -> Walk:
     walk = Walk(rules, rules.menus, draft, **how)
+    if walk.keeper and draft["level"] >= 7 and sheet.made(draft, "joined"):
+        walk.settle("joined", bench(walk))
     for kind, works in (("forged", sheet.forge), ("immortal", sheet.workshop)):
-        if sheet.made(draft, kind) and sheet.ready(walk.choices):
+        if not walk.keeper and sheet.made(draft, kind) and sheet.ready(walk.choices):
             walk.settle(kind, works(rules, _whole(walk)))
     return walk
+
+
+def bench(walk):
+    land = None
+    for cl in range(21, walk.level + 1):
+        land = gu.growing(land, walk.choices, cl)
+    return gu.Joined(walk.level, walk.draft["gu"], walk.have["talents"], land)
 
 
 def _whole(walk: Walk) -> dict[str, Any]:
@@ -85,7 +94,7 @@ def fill(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None,
         finished = {row["id"] for row in _walk(rules, draft).look()["chapters"] if row["done"]}
     walk = Walk(rules, rules.menus, dice.start(rules, draft), dice, chapters, finished)
     filled = {**draft, "choices": walk.choices, "story": dict(draft.get("story") or {})}
-    crafts = lambda kind: sheet.ready(walk.choices) and (chapters and "arts" in chapters or kind not in (draft.get("designs") or {}))
+    crafts = lambda kind: not walk.keeper and sheet.ready(walk.choices) and (chapters and "arts" in chapters or kind not in (draft.get("designs") or {}))
     if draft["level"] >= 5 and "arts" not in finished and crafts("forged"):
         smith = sheet.forge(rules, filled)
         kept = [design for design in sheet.made(draft, "forged") if not smith.why_not(design)]
@@ -94,6 +103,16 @@ def fill(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None,
         works = sheet.workshop(rules, filled)
         kept = [design for design in sheet.made(draft, "immortal") if not works.why_not(design)][:works.places]
         filled["designs"] = {**(filled.get("designs") or {}), "immortal": works.compose(works.places, dice.random, kept)}
+    if walk.keeper:
+        designs = {}
+        if draft["level"] >= 7:
+            works = bench(walk)
+            moves = [move for move in sheet.made(draft, "joined") if not works.why_not(move)][:works.places]
+            if not moves and "joined" not in (draft.get("designs") or {}) and (not chapters or "arts" in chapters):
+                moves = [works.shown(move) for move in works.suggestions(most=works.places)]
+                moves = [{k: row[k] for k in ("name", "call", "lead", "supporters", "job", "picture", "idea")} for row in moves]
+            designs["joined"] = moves
+        filled["designs"] = designs
     if not chapters or "person" in chapters:
         dice.person(filled, rules.menus)
     return filled

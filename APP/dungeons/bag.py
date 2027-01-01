@@ -11,7 +11,7 @@ EMPTY = dict(coin=0, provisions=1, keys=[], curios=[], treasures=[])
 @lru_cache(maxsize=None)
 def _pills(grade):
     return [r["name"] for r in owner_items.catalog()["consumables"]
-            if treasures.GRADES.index(r["grade"]) in (grade - 1, grade) and treasures.HEALS.search(r["text"].replace("`", ""))]
+            if r["grade"] in treasures.GRADES[grade - 1:grade + 1] and treasures.HEALS.search(r["text"].replace("`", ""))]
 
 
 def pill(rng, grade):

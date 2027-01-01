@@ -46,6 +46,9 @@ button.chip { border: 0; line-height: inherit; cursor: pointer; }
 .turn > b { font-size: var(--text-md); }
 .turn > [role="status"] { flex: 1; min-width: 12rem; color: var(--cf-muted); }
 .turn > .is-asking { color: var(--cf-gold-text); font-weight: 600; }
+.turn-pool, .follow-call:empty { display: none; }
+.follow-call { margin: 0; color: var(--cf-gold-text); font-weight: 600; }
+.way-chip .why { color: inherit; font-size: var(--text-xs); font-weight: normal; }
 .pips { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .pip::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border: 1.5px solid currentColor; border-radius: 50%; background: var(--cf-ok); border-color: var(--cf-ok); }
 .pip.is-spent { color: var(--cf-muted); }

@@ -63,7 +63,7 @@ def _tamer(ids: list[str], mechanics: dict[str, Any], names: list[str]) -> bool:
 
 def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, creature: dict[str, Any], source_id: str,
                      source: dict[str, Any], names: dict[str, int], cl: int, pb: int, extra: list[dict[str, Any]],
-                     table: dict[str, Any], owned: set[str], owner_saves: dict[str, int] | None = None, reaction_ask: bool = False) -> dict[str, Any]:
+                     table: dict[str, Any], owned: set[str], owner_saves: dict[str, int] | None = None, reactions_on: str = "auto") -> dict[str, Any]:
     scores = {ability: int((creature.get("scores") or {}).get(ability, 10)) for ability in ABILITIES}
     for row in extra:
         for ability in row.get("raised_scores", ()):
@@ -93,7 +93,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                 on_hit.append({"type": "damage", "dice": {"count": extra_count, "sides": extra_sides},
                                "damage_types": [row["extra_damage"]["damage_type"].lower()], "evidence": row.get("evidence", "")})
         # Explicit creature-owned hit effects; never infer mechanics from names.
-        on_hit.extend(json.loads(json.dumps(attack.get("on_hit_effects") or [])))
+        # ``at_cl``: [first, last] level of its summoner at which the effect is there.
+        on_hit.extend(json.loads(json.dumps([row for row in attack.get("on_hit_effects") or [] if "at_cl" not in row or row["at_cl"][0] <= cl <= row["at_cl"][1]])))
         save = attack.get("on_hit_save")
         if save:
             on_hit.append({"type": "save", "ability": save["ability"], "on_fail": [{"type": "condition", "condition": save["condition"],
@@ -237,8 +238,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         dexterity_score=scores["DEX"], proficiency_bonus=pb, saving_throws=saves, resources=(),
         action_ids=tuple(row.source_definition_id for row in actions), reaction_ids=(),
     )
-    if reaction_ask:
-        reactions, passives = mark(reactions, passives, {"ask": True})
+    reactions, passives = (mark(rows, {"all": reactions_on}) for rows in (reactions, passives))
     # An attack row may name the command that unlocks it ("requires_command"); the creature's own
     # command economy stays the source's, and owner_actions adds the owner's Command button for it.
     attack_command = next((str(row["requires_command"]) for row in attack_rows if row.get("requires_command")), None)
@@ -295,7 +295,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
 
 def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str, short: str, numbers: dict[str, Any], pb: int,
                     cl: int, plan: dict[str, Any] | None = None, mods: dict[str, int] | None = None,
-                    reaction_ask: bool = False, owner_saves: dict[str, int] | None = None,
+                    reactions_on: str = "auto", owner_saves: dict[str, int] | None = None,
                     owner_sheet: dict[str, Any] | None = None) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     """(the character's creatures, {ability id: what using it does now, "_options": what the sheet offers}) -- the
     Painted Beast's own action summons the beast instead of making its Ink Fang attack itself (the typed text alone gave
@@ -322,7 +322,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         if (mechanics.get(source_id) or {}).get("inward"):  # combat/body_variants.py: it rises within reach
             source = {**source, "range_ft": REACH}
         key = source.get("group") or source["creature"]  # a "group" reuses a creature's stats under its own name (Legion's formations)
-        creature = table["creatures"][source["creature"]]
+        creature = table["beasts"][source["beast"]] if "beast" in source else table["creatures"][source["creature"]]
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
         most = max([_value(source.get("count", 1), names), *(row.get("count", 0) for row in source.get("limit") or [] if row.get("ability") in owned)]) \
@@ -336,6 +336,18 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             summoning[source_id] = {"group": key, "concentration": bool(source.get("concentration")),
                                     **({"placement_range_ft": int(source["range_ft"])}
                                        if source.get("choose_visible_space") and (count == 1 or source.get("limit")) else {})}
+    from .summon_forms import families
+    for family, spec, traits in families(ids, mechanics):
+        if traits.get("worn"):
+            continue
+        for group, form in spec["forms"].items():
+            source = dict(family=family, family_name=spec["name"], arrives="action", range_ft=traits.get("reach", 60),
+                          command_range_ft=traits.get("reach", 60), one_hp_pool=bool(traits.get("divide")), form=True)
+            creature = {**spec["base"], **form}
+            if traits.get("known"):
+                creature.update(ac=[[low, f"({ac})+{traits['ac']}"] for low, ac in creature["ac"]],
+                                hp=[[low, f"({hp})+{traits['hp']}"] for low, hp in creature["hp"]])
+            groups.append((group, spec["source"], source, creature, 2 if traits.get("divide") else 1))
     groups = _within_control_limits(groups, table, names, counts, options, owned)
     if bond:
         from .creatures import beast, sheet
@@ -400,13 +412,20 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                 extra.append(row)
         for index in range(max(0, count)):
             entity_id = f"{owner_id}.summon.{key}.{index + 1}"
-            bundle = _creature_bundle(owner_id=owner_id, short=short, entity_id=entity_id, group=key, creature=creature,
-                                      source_id=source.get("ability") or source_id, source=source, names=names, cl=cl, pb=pb, extra=extra,
+            level = cl
+            member = creature
+            for mark in (owner_sheet or {}).get("lifetime_marks", []):
+                rule = mark["record"]["lifetime"]
+                if rule.get("companion_bonus") and mark["choice"] == key and index == 0:
+                    level = min(rule["cap"], cl + rule["companion_bonus"])
+                    member = {**creature, "name": mark["given_name"]}
+            bundle = _creature_bundle(owner_id=owner_id, short=short, entity_id=entity_id, group=key, creature=member,
+                                      source_id=source.get("ability") or source_id, source=source, names={**names, "cl": level}, cl=level, pb=pb, extra=extra,
                                       table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owned=owned, owner_saves=owner_saves or mods,
-                                      reaction_ask=reaction_ask)
+                                      reactions_on=reactions_on)
             if source_id == bond:
                 from .factory_compiler import compile_character
-                native = compile_character(animal, actor_id=entity_id, reaction_plan={"ask": reaction_ask})
+                native = compile_character(animal, actor_id=entity_id, reaction_plan={"all": reactions_on})
                 template = bundle["actor_template"]
                 for field in ("speed_ft", "climb_speed_ft", "swim_speed_ft", "fly_speed_ft", "hover", "resources"):
                     if field in native["actor_template"]:
@@ -438,6 +457,13 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                 bundle["summon"]["independent"] = True
                 if source.get("per_ally"):
                     bundle["summon"]["per_ally"] = True
+            if creature.get("cover"):
+                bundle["typed_passives"].append({"block":"aura", "feature_id":source_id, "name":creature["name"],
+                    "radius_ft":5, "ally_cover":{"within_ft":5, "bonus":creature["cover"], "any_side":True}})
+            if source.get("form"):
+                bundle["summon"]["form"] = True
+            if creature.get("binding"):
+                bundle["summon"]["binding"] = creature["binding"]
             if count > 1:
                 bundle["actor_template"]["display_name"] = f"{creature['name']} {index + 1}"
             if creature.get("mountable") and (source_id == "rider" or riding or creature.get("trained")):
@@ -534,7 +560,7 @@ def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], t
         if owner is None:
             continue
         template = engine.actor_templates[actor_id]
-        present = record["arrives"] != "action"
+        present = record["arrives"] not in ("action", "field")
         footprint = engine._footprint(actor_id)
         if footprint.width_cells > 1 or footprint.height_cells > 1:
             # A starting rider may share the steed's occupied squares; every summon otherwise uses its data footprint.
@@ -716,8 +742,10 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
     it takes the Dodge action).  A summoner's turn is when its creatures' commands of the round before lapse."""
     # Timed departures belong exclusively to gate2_engine's expire_summons,
     # before any turn-start gameplay.
+    from .summon_forms import begin_turn
     for creature in owned_by(engine, actor.entity_id):
         creature.summon["commanded"] = False
+    begin_turn(engine, actor)
     record = actor.summon
     if record is None:
         return False
@@ -735,7 +763,7 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
         actor.action_available = False
         return not record["commanded"]
     owner = engine.state.actors[record["owner"]]
-    if actor.team_id != owner.team_id or (record["command"] == "free" or record["commanded"]) and not unled(engine, owner, actor):
+    if record.get("unbound") or actor.team_id != owner.team_id or (record["command"] == "free" or record["commanded"]) and not unled(engine, owner, actor):
         return False
     default_companion_movement(engine, actor)
     actor.action_available = False
@@ -776,6 +804,9 @@ def share_hp(engine: Any, creature: ActorState, source_id: str) -> None:
 def on_defeat(engine: Any, target: ActorState) -> None:
     if target.summon is not None and target.summon["status"] == "present":
         target.summon["status"] = "destroyed"
+        if target.summon.get("form"):
+            from .summon_forms import departed
+            departed(engine, target, destroyed=True)
 
 
 def on_concentration_end(engine: Any, owner: ActorState, source_id: str, reason: str) -> None:
@@ -804,8 +835,14 @@ def _leave(engine: Any, creature: ActorState, status: str, reason: str, *, log: 
     creature.action_available = creature.bonus_action_available = creature.reaction_available = False
     creature.movement_remaining_ft = 0
     creature.summon["status"] = status
+    if creature.summon.get("form"):
+        from .summon_forms import departed
+        departed(engine, creature)
     engine._append_event("SUMMON_DISMISSED", creature.summon["source"], actor_id=creature.entity_id,
                          payload={"owner": creature.summon["owner"], "reason": reason, **({"log": log} if log else {})})
+    if status == "dismissed":
+        from .field_pickups import went_home
+        went_home(engine, creature)
 
 
 def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
@@ -827,7 +864,7 @@ def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
 def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Position | None = None,
            *, destination: Position | None = None, action: Any = None, beside: tuple[Position, int | None] | None = None,
            duration: dict[str, Any] | None = None, held_by: str | None = None,
-           for_ally: str | None = None, restore: bool = False) -> list[str]:
+           for_ally: str | None = None, restore: bool = False, slot: ActorState | None = None) -> list[str]:
     """Bring the group's creatures onto the map beside the summoner (toward ``near``, e.g. the nearest foe), or within
     ``beside`` = (that place, feet), fresh. ``held_by``: the ability whose Concentration keeps it here ("it disappears when Paper Heaven ends").
     Calling one that is already out calls it again ("only one Painted Beast may be active at a time")."""
@@ -838,7 +875,7 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
     if any(rule.get("no_summoning") for rule in condition_rules(owner)):
         note(engine, source_id, owner, f"{owner.display_name} cannot summon anything now.")
         return arrived
-    for creature in called(engine, owner, group):
+    for creature in [slot] if slot is not None else called(engine, owner, group):
         if creature.summon.get("for_ally") != for_ally or restore and creature.summon["status"] != "destroyed":
             continue
         if destination is not None and not arrived:
@@ -893,7 +930,7 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
                     body.turn_flags["_round_body_spent"] = True
                     record["body"] = body.entity_id
                     break
-        record.update(status="present", commanded=False)
+        record.update(status="present", commanded=bool(record.get("form")))
         record.pop("held_by", None)
         if held_by:
             record["held_by"] = held_by

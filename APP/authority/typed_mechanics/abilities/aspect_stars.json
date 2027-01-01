@@ -1231,180 +1231,162 @@
     "type": "on_event",
     "event": "initiative",
     "by": "self",
+    "optional": true,
+    "name": "A Star Anchor you planted today stands here",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ],
     "effects": [
      {
-      "type": "paid_option",
-      "name": "A Star Anchor you planted today stands here: 2 CP",
-      "ways": [
-       [
-        {
-         "resource_id": "resource:core.qi",
-         "amount": 2
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.stamina",
-         "amount": 2
-        }
-       ],
-       [
-        {
-         "resource_id": "resource:core.resonance",
-         "amount": 2
-        }
-       ]
-      ],
-      "effects": [
+      "type": "choose_effects",
+      "name": "Star Anchor: which kind",
+      "count": 1,
+      "options": [
        {
-        "type": "choose_effects",
-        "name": "Star Anchor: which kind",
-        "count": 1,
-        "options": [
+        "label": "Technique Anchor",
+        "effects": [
          {
-          "label": "Technique Anchor",
-          "effects": [
-           {
-            "type": "zone",
-            "applies_to": "creatures_in_area",
-            "duration": {
-             "kind": "hours",
-             "amount": 24
-            },
-            "zone_spec": {
-             "name": "Star Anchor",
-             "shape": "sphere",
-             "size_ft": 30,
-             "ask_place": 60,
-             "duration": {
-              "kind": "hours",
-              "amount": 24
-             },
-             "visual": {
-              "material": "light"
-             },
-             "inside": [
-              {
-               "id": "technique_anchor",
-               "who": "self",
-               "name": "Technique Anchor",
-               "rule": {
-                "cost_plus": {
-                 "amount": -1,
-                 "least": 1,
-                 "only": "first_each_turn",
-                 "aspect": "tianxia.aspect.stars"
-                }
-               }
-              }
-             ]
-            }
-           }
-          ]
-         },
-         {
-          "label": "Observation Anchor",
-          "effects": [
-           {
-            "type": "zone",
-            "applies_to": "creatures_in_area",
-            "duration": {
-             "kind": "hours",
-             "amount": 24
-            },
-            "zone_spec": {
-             "name": "Star Anchor",
-             "shape": "sphere",
-             "size_ft": 30,
-             "ask_place": 60,
-             "duration": {
-              "kind": "hours",
-              "amount": 24
-             },
-             "visual": {
-              "material": "light"
-             }
-            }
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Star Anchor",
+           "shape": "sphere",
+           "size_ft": 30,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
            },
-           {
-            "type": "state",
-            "name": "observation_anchor",
-            "label": "Observation Anchor",
-            "applies_to": "self",
-            "duration": {
-             "kind": "hours",
-             "amount": 24
+           "visual": {
+            "material": "light"
+           },
+           "inside": [
+            {
+             "id": "technique_anchor",
+             "who": "self",
+             "name": "Technique Anchor",
+             "rule": {
+              "cost_plus": {
+               "amount": -1,
+               "least": 1,
+               "only": "first_each_turn",
+               "aspect": "tianxia.aspect.stars"
+              }
+             }
             }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Observation Anchor",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Star Anchor",
+           "shape": "sphere",
+           "size_ft": 30,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           },
+           "visual": {
+            "material": "light"
            }
-          ]
+          }
          },
          {
-          "label": "Warning Anchor",
-          "effects": [
-           {
-            "type": "zone",
-            "applies_to": "creatures_in_area",
-            "duration": {
-             "kind": "hours",
-             "amount": 24
-            },
-            "zone_spec": {
-             "name": "Star Anchor",
-             "shape": "sphere",
-             "size_ft": 30,
-             "ask_place": 60,
-             "duration": {
-              "kind": "hours",
-              "amount": 24
-             },
-             "visual": {
-              "material": "light"
-             },
-             "triggers": [
+          "type": "state",
+          "name": "observation_anchor",
+          "label": "Observation Anchor",
+          "applies_to": "self",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       },
+       {
+        "label": "Warning Anchor",
+        "effects": [
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Star Anchor",
+           "shape": "sphere",
+           "size_ft": 30,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           },
+           "visual": {
+            "material": "light"
+           },
+           "triggers": [
+            {
+             "on": [
+              "enter"
+             ],
+             "effects": [
               {
-               "on": [
-                "enter"
-               ],
-               "effects": [
-                {
-                 "type": "exposed",
-                 "applies_to": "enemies_in_area",
-                 "benefits": "hidden",
-                 "against": "self",
-                 "duration": "until_start_of_next_turn"
-                }
-               ]
+               "type": "exposed",
+               "applies_to": "enemies_in_area",
+               "benefits": "hidden",
+               "against": "self",
+               "duration": "until_start_of_next_turn"
               }
              ]
             }
-           }
-          ]
-         },
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Wayfinding Anchor",
+        "effects": [
          {
-          "label": "Wayfinding Anchor",
-          "effects": [
-           {
-            "type": "zone",
-            "applies_to": "creatures_in_area",
-            "duration": {
-             "kind": "hours",
-             "amount": 24
-            },
-            "zone_spec": {
-             "name": "Star Anchor",
-             "shape": "sphere",
-             "size_ft": 30,
-             "ask_place": 60,
-             "duration": {
-              "kind": "hours",
-              "amount": 24
-             },
-             "visual": {
-              "material": "light"
-             }
-            }
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Star Anchor",
+           "shape": "sphere",
+           "size_ft": 30,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           },
+           "visual": {
+            "material": "light"
            }
-          ]
+          }
          }
         ]
        }

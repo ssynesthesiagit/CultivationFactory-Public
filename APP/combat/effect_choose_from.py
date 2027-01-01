@@ -428,8 +428,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     if kind == "if_lower_cl":
         return all(idle(engine, actor, subject, row) for row in [*effect["effects"], *(effect.get("otherwise") or [])])
     if kind == "if_creature_kind":
-        from .creature_types import matches
-        rows = effect.get("effects" if matches(subject, effect["kinds"], actor) else "else") or []
+        from .creature_types import fits
+        rows = effect.get("effects" if fits(engine, actor, subject, effect) else "else") or []
         return all(idle(engine, actor, subject, row) for row in rows)
     if kind == "remove_condition" and effect.get("applies_to") == "target":
         return not any(engine._has_condition(subject, f"condition:typed.{name}") for name in effect.get("conditions") or [effect["condition"]])

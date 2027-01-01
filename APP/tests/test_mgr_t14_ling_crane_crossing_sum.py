@@ -18,7 +18,7 @@ def crane_bundle(cl=5, key_score=8, stage="Perfected", actor_id=OWNER):
     """A Perfected White Crane Cloud-Step character: CL ``cl``, CON ``key_score`` (8 -> -1)."""
     doc = sheet([CRANE], cl=cl, key="INT", score=key_score, foundation={
         "foundation_id": FOUNDATION, "stage": stage})
-    return compile_character(doc, actor_id=actor_id, reaction_plan={"ask": True})
+    return compile_character(doc, actor_id=actor_id, reaction_plan={"all": "ask"})
 
 
 def setup(tmp_path, cl=5, key_score=8):

@@ -172,7 +172,7 @@ def _build(app_state: Any, rules: Rules, draft: dict[str, Any], project: dict[st
         project_id, target_cl=1, path_ids=choices["path"], method_id=choices["method"][0],
         access_source_records=[learn_method(rules, project_id, access)],
         foundation_id=None, background_id=choices["background"][0],
-        background_route_ids=rules.background_route(choices),
+        background_route_ids=rules.background_route(choices) if "background_talent" in choices else None,
         path_attainment_by_id={path_id: 1 for path_id in choices["path"]}, subpath_ids=[],
         trusted_initial_creation=True, _initial_creation_authority=_TRUSTED_INITIAL_CREATION_BOUNDARY,
     )

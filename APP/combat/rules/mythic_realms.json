@@ -39,6 +39,7 @@
   },
   "aspects": {
    "chakra_imbuement": {"surface": "incandescent saffron prayer wheels", "light": "#ffab38", "material": "Rings of burning saffron", "gesture": "lift"},
+   "primal_chaos": {"surface": "soft, unformed clay", "light": "#dbc6ab", "material": "Wet grey clay", "gesture": "shaken"},
    "drain": {"surface": "thirsty jet veins siphoning amber", "light": "#933e82", "material": "Thirsty veins of jet", "gesture": "pull 3"},
    "vitality": {"surface": "warm golden breath over glowing marrow", "light": "#ffd98a", "material": "Golden breath over living marrow", "gesture": "push 3"},
    "predator": {"surface": "sleek midnight hide over coiled muscle, pale claws", "light": "#e8e06a", "material": "Sleek hide over coiled haunches", "gesture": "prone"},
@@ -139,6 +140,7 @@
      {"type": "save", "applies_to": "target", "ability": "con", "dc": "technique_save_dc", "on_fail": [{"type": "damage", "applies_to": "target", "dice": {"count": 34, "sides": 10}, "damage_types": "$types"}], "on_success": [{"type": "half_damage", "applies_to": "target"}]}]}]}}
  },
  "aspects": {
+  "primal_chaos": {"mark": [{"type": "state", "applies_to": "target", "name": "Loosened", "rule": {"resistance_lost": ["ACID", "BLUDGEONING", "COLD", "FIRE", "FORCE", "LIGHTNING", "NECROTIC", "PIERCING", "POISON", "PSYCHIC", "RADIANT", "SLASHING", "THUNDER"]}, "duration": "until_start_of_your_next_turn"}], "body": {"aura": {"inside": [{"id": "unformed", "name": "Unformed", "who": "self", "rule": {"phases": {"mundane": true}, "free_passage": true}}]}}, "domain": "tianxia.talent.primal_chaos.before_heaven_and_earth", "territory": {"save": "con", "fail": [{"type": "state", "applies_to": "target", "name": "Loosened", "rule": {"resistance_lost": ["ACID", "BLUDGEONING", "COLD", "FIRE", "FORCE", "LIGHTNING", "NECROTIC", "PIERCING", "POISON", "PSYCHIC", "RADIANT", "SLASHING", "THUNDER"]}, "duration": "until_start_of_its_next_turn"}]}, "decree": {"on": [{"event": "damaged", "own_summon": "raw_chaos"}], "effects": [{"type": "condition", "applies_to": "target", "condition": "dazed", "duration": "until_end_of_its_next_turn"}]}, "origin": {"of": ["tianxia.talent.primal_chaos.the_guest_who_was_here_first"], "set": {"use_limit": null}}, "world": {}},
   "chakra_imbuement": {
    "mark": [{"type": "state", "applies_to": "target", "name": "overmatched", "duration": "until_start_of_your_next_turn", "rule": {"against_bearer": "DISADVANTAGE"}}],
    "body": {"aura": {"inside": [{"id": "charged_armor", "name": "Charged armor", "who": "ally", "modifiers": [{"field": "armor_class", "operation": "ADD", "value": 3}], "is": "charges 1"}, {"id": "holding_vessel", "name": "Vessel stride", "who": "self", "rule": {"climb_without_check": true, "climb_ceiling": true}, "is": "holding vessel"}]}},
@@ -458,6 +460,7 @@
    "world": {"acts": [{"name": "Jade Gate", "activation": {"economy": "reaction", "trigger": "Lower-Realm damage lands", "trigger_reading": [{"kind": "damaged", "where": {"actor": "lower_realm"}}, {"kind": "ally_damaged", "range_ft": "$reach", "where": {"actor": "lower_realm"}}]}, "free": true, "use_limit": "once_per_turn", "effects": [{"type": "damage_modifier", "half": true}]}]}
   },
   "harvesting_gathering": {
+   "domain": "tianxia.talent.harvesting_gathering.court_of_the_ripe_harvest",
    "mark": [{"type": "end_effect", "applies_to": "target", "select": "beneficial", "defensive_only": true, "quiet": true}, {"type": "mark", "applies_to": "target", "mark": "Clean-cut mark", "duration": {"kind": "until_start_of_your_next_turn"}}],
    "marked": [{"type": "on_event", "event": "hit", "by": "self", "subject": "marked Clean-cut mark", "effects": [{"type": "spend_mark", "applies_to": "target", "mark": "Clean-cut mark"}, {"type": "damage", "applies_to": "target", "formula": "2*pb", "damage_types": "$types"}]}],
    "body": {"moves": {"walk": 30}, "blocks": [{"block": "motion", "rules": [{"kind": "terrain_immunity", "names": ["jungle", "thorns", "forest", "spirit-veins"], "parts": ["difficult", "move_through"], "owner": "any"}]}], "effects": [{"type": "on_event", "event": "own_turn_start", "effects": [{"type": "find_traps", "range_ft": "$aura"}]}], "aura": {"inside": [{"id": "ripeness", "who": "ally", "name": "Ripeness sense", "rule": {"damage_resistance_rules": [{"kind": "immunity", "damage_types": ["POISON"]}], "condition_immunities": ["poisoned"]}}]}},

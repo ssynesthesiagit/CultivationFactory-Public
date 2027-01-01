@@ -31,7 +31,7 @@ import json
 import re
 from pathlib import Path
 
-from path_keys import BY_SHORT_NAME
+from path_keys import BY_SHORT_NAME, PATHS
 
 APP = Path(__file__).resolve().parents[1]
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
@@ -301,7 +301,9 @@ PATH_KITS = {
         "option_b_coin_cc": 500,
     },
 }
-PATH_KITS[BY_SHORT_NAME["Chakra"]] = PATH_KITS[BY_SHORT_NAME["Body"]]
+for path_id, path in PATHS.items():
+    if path_id not in PATH_KITS:
+        PATH_KITS[path_id] = PATH_KITS[BY_SHORT_NAME[path["index"]["path_profile"].get("starting_kit", "Body")]]
 
 
 def sha256_file(path: Path) -> str:

@@ -67,7 +67,11 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-        bundle = compile_character(doc, actor_id=aid, reaction_plan={"ask": reaction_ask, **({"options": reaction_options} if reaction_options else {})})
+        bundle = compile_character(doc, actor_id=aid, reaction_plan={"all": "ask" if reaction_ask else "auto"})
+        for row in bundle["typed_reactions"]:  # a "Choose one" answer that runs another option than its first
+            if row.get("feature_id") in (reaction_options or {}):
+                mode = next(mode for mode in row["reaction_modes"] if mode["index"] == reaction_options[row["feature_id"]])
+                row.update(option=mode["index"], effects=mode["effects"])
         if effects:
             fixture_effects = deepcopy(list(effects))
             action_id = "action:test.worker1." + aid
@@ -134,7 +138,7 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         sheet_file = tmp_path / "character_sheets" / f"{witness.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-        bundle = compile_character(doc, actor_id=witness, reaction_plan={"ask": True})
+        bundle = compile_character(doc, actor_id=witness, reaction_plan={"all": "ask"})
         bundle.pop("bundle_sha256", None)
         bundle["bundle_sha256"] = canonical_sha256(bundle)
         bundles.append(bundle)
@@ -277,7 +281,7 @@ def triple_fight(tmp_path, talents=(), *, aspects=(), third_ally=False, left_sco
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-        bundle = compile_character(doc, actor_id=aid, reaction_plan={"ask": True})
+        bundle = compile_character(doc, actor_id=aid, reaction_plan={"all": "ask"})
         if cause_stun and aid == RIGHT:
             action_id = "action:test.worker1.third_stun"
             bundle["actor_template"]["action_ids"].append(action_id)

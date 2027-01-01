@@ -114,7 +114,7 @@ function harness({menu = MENU, currentActor = TABIK, state = true, shapes = SHAP
     // readTableState also reads the browser's remembered token ids through preferenceStorage.
     preferenceStorage: {getItem: () => null},
     app, calls, posts, refreshes: 0, freshMenu: null, actors: () => actors,
-    viewerStore, currentViewer, DEFAULT_FOG_VIEW, NO_FOG_VIEW, isGMView:()=>currentViewer().status === 'gm',
+    viewerStore, currentViewer, holds: () => false, reactions: {update() {}, wipe() {}}, DEFAULT_FOG_VIEW, NO_FOG_VIEW, isGMView:()=>currentViewer().status === 'gm',
     reconcileViewerIdentity:()=>false, resetViewerPresentation() {}, renderViewerIdentity() {},
     synchronizePresets: async () => {},
     enc: v => v, escapeHtml: v => String(v), sleep: async () => {}, isManualActor: () => true, toast() {}, hint(text) { context.hintText = text; },

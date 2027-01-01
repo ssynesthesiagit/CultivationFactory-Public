@@ -24,7 +24,7 @@ def fight(tmp_path, *, dc=30, cl=16, nonbreather=False, automatic=False, foe_pos
         sheet_file = tmp_path / "character_sheets" / f"{who.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-    bundles = [compile_character(docs[who],actor_id=who,reaction_plan={'ask':True}) for who in ids]
+    bundles = [compile_character(docs[who],actor_id=who,reaction_plan={"all": "ask"}) for who in ids]
     svc = CombatService(ROOT,tmp_path)
     table = TabletopService(svc,tmp_path)
     arena = svc.factory_arena('battlefield:factory_pillar_arena', include_retired=True)

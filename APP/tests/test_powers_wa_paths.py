@@ -136,6 +136,7 @@ def test_a_pool_earned_each_turn_fills_in_another_turn_too():
 # A blow cut to half or less feeds the vessel; a scratch taken off a huge one does not.
 def test_only_a_blow_cut_to_half_feeds_the_vessel():
     f = fight(Q + "calamity_devouring_tribulation_vessel.feature.devour_the_blow")
+    f.player_uses("devour_the_blow")
     f.me.maximum_hp = f.me.current_hp = 900
     held = []
     for damage in (400, 8):

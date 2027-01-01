@@ -1,0 +1,337 @@
+{
+ "name": "The Walking Sick",
+ "about": "In the red monsoon porters race the dying out before a beat can kill them and keep their souls. The road has flooded and the ferry has room for one bed.",
+ "color": "#b44638",
+ "look": "red rain on black lacquer and copper rivets",
+ "land": "ocean",
+ "habitat": "water",
+ "shape": "warren",
+ "places": [
+  "rice_terraces",
+  "river_ferry",
+  "stilt_houses",
+  "reed_marsh",
+  "village"
+ ],
+ "layouts": [
+  "descent",
+  "sunken",
+  "tower",
+  "spiral"
+ ],
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "denizens": [
+  "bowl_crews",
+  "blood_cult",
+  "mad_pilgrims",
+  "body_refiners",
+  "two_enemies"
+ ],
+ "aspects": [
+  "Life",
+  "Blood",
+  "Death"
+ ],
+ "templates": [
+  "elder",
+  "ancient",
+  "desolate",
+  "primordial"
+ ],
+ "plots": [
+  "rescue",
+  "plague_ward",
+  "flooding",
+  "wedding_or_funeral",
+  "escape_only",
+  "siege"
+ ],
+ "rooms": [
+  "Litter Steps",
+  "Pulse Ferry",
+  "Wakeful Inn",
+  "Rush Bed",
+  "Bedpost Ford",
+  "Broth Queue",
+  "Cane Walk",
+  "Mourning Toll",
+  "Shoulder Rest",
+  "Dry Pillow"
+ ],
+ "details": [
+  "A woman leans out of a litter to keep the porter awake.",
+  "The rain beats a quick march on a hundred soup bowls. A man too weak to sit taps along with one nail.",
+  "A barefoot porter steps into a deep print. Red water comes up to his knees.",
+  "Two empty chairs knock their poles together in the current.",
+  "A sick man's written will is still warm inside a loaf of bread.",
+  "A porter counts a pulse with beans. He has both cheeks full.",
+  "A funeral band is playing a marching tune in knee deep water.",
+  "A porter knots a pair of empty boots to his pole. The toes point home.",
+  "Someone has drawn a dry road on the back of a wet shirt.",
+  "A hand comes up through the flood with exact fare. A nose follows.",
+  "A tired boy has tied his own hair to the handle of a bell.",
+  "A row of rush mats rises and falls with the pounding underfoot.",
+  "Two sisters practise carrying their father on a pole. He corrects their step.",
+  "A widow is unpicking her husband's name from a pillow. He keeps asking her to hurry."
+ ],
+ "finds": [
+  "a pulse tally with a notch missing",
+  "a pair of shoulder cushions",
+  "a fistful of bitter wake beans",
+  "a rush pillow stuffed with dry tea",
+  "a bronze litter foot worn like a heel",
+  "a copper bell on a hairpin",
+  "a bamboo tube of strong broth",
+  "a plaster shaped to fit the crook of a shoulder",
+  "a soaked roll of last requests",
+  "a gourd pierced to count a sick man's breaths",
+  "a shirt map marked in lampblack",
+  "a pair of paper shoes wrapped in wax"
+ ],
+ "lords": [
+  {
+   "name": "The Walking Physician",
+   "sign": "An ink line joins the pulse points on a hundred wrists.",
+   "aim": "get the weakest patients out ahead of the paying ones"
+  },
+  {
+   "name": "The Toll Bride",
+   "sign": "A red wedding sash holds a ferry chain across the ford.",
+   "aim": "collect a passenger in place of her missing groom"
+  },
+  {
+   "name": "The Captain Who Stayed",
+   "sign": "A boatman's coat is tucked round a patient on each stranded bed.",
+   "aim": "break up the ferry to make a raft wide enough for the ward"
+  },
+  {
+   "name": "The Last Cook",
+   "sign": "Every ladle is tied to a long bamboo pole.",
+   "aim": "feed the hands reaching through the flood before they take a porter"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A line of empty litters breaks loose from a rescue raft. Their poles swing chest high across the flooded steps.",
+   "skills": [
+    "Perception",
+    "Athletics"
+   ],
+   "answer": "A tow line swings the poles sideways and the chairs pile up in the reeds."
+  },
+  "barrier": {
+   "text": "The flood has pushed a ward of floating beds tight against the footbridge.",
+   "skills": [
+    "Athletics",
+    "Medicine"
+   ],
+   "answer": "The nurse rolls the patients onto their sides. Freed of the rail, the beds float through one at a time."
+  },
+  "lock": {
+   "text": "A ferry pay box has a pulse drum set in its lid.",
+   "skills": [
+    "Medicine",
+    "Performance"
+   ],
+   "answer": "The drumhead slackens and the coins drop into a tray.",
+   "clue": "A ferryman's wrist band gives the pay beat. Two quick taps, a pause, one slow tap."
+  },
+  "puzzle": {
+   "text": "The Heart keeps the souls of those its pounding kills. A ferryman drowned between beats. A bearer died of the beat itself. A nurse survived it and died of fever later. Which family should leave the soul boat untended?",
+   "skills": [
+    "Religion",
+    "Medicine"
+   ],
+   "answer": "The bearer's paper boat waits at the bank. Its passenger can never leave.",
+   "options": [
+    "The bearer's",
+    "The ferryman's",
+    "The nurse's"
+   ]
+  },
+  "trial": {
+   "text": "A single bearer must cross a narrow plank with a sleeping patient who rolls toward the sound of water.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "The patient reaches dry straw still snoring, one arm trailing in the rain."
+  },
+  "bargain": {
+   "text": "A night nurse offers space on a dry platform for any find to keep her last patient interested in morning.",
+   "skills": [
+    "Persuasion",
+    "Medicine"
+   ],
+   "answer": "She lifts the ladder and sets a pot of ginger broth on the coals."
+  }
+ },
+ "things": [
+  {
+   "kind": "container",
+   "name": "Bedpost Drawer",
+   "look": "A long black drawer runs the length of a litter pole under the patient's right hand.",
+   "close": "The pull is a copper loop just loose enough for a swollen finger."
+  },
+  {
+   "kind": "container",
+   "name": "Doctor's Duck",
+   "look": "A lacquer duck with a brass hinge at the neck floats on a leash of bandages.",
+   "close": "A loop round the bill lets a nurse tow it with her little finger while she works."
+  },
+  {
+   "kind": "container",
+   "name": "Mourner's Hamper",
+   "look": "A tall hamper in white hemp stands on the shoulders of two carved bearers.",
+   "close": "Their backs bow so low the rain runs up their poles and into their ears."
+  },
+  {
+   "kind": "remains",
+   "name": "Last in Line",
+   "look": "A dead porter sits on a submerged stool with his number between his lips.",
+   "close": "He has folded the paper small to leave room for a breath."
+  },
+  {
+   "kind": "remains",
+   "name": "Woman Under Reeds",
+   "look": "A dead woman lies under a mat held clear of her face by a pair of chopsticks.",
+   "close": "Somebody has tied the sticks together at the top to keep the little roof up in the rain."
+  },
+  {
+   "kind": "records",
+   "name": "Ward Rounds",
+   "look": "A roll of black silk hangs between two poles with a line of white ink for each bed.",
+   "close": "A trail of dots marks the jolts where the brush leaves the cloth.",
+   "reads": "I write on the run and beg the reader to forgive my hand."
+  },
+  {
+   "kind": "records",
+   "name": "Ferry Song",
+   "look": "Verses cut deep into a handrail run under the red flood and come up on the other side.",
+   "close": "The chorus has a thumb rest at each place where the singers draw breath.",
+   "reads": "Sing out of time with the ground, my boys, and listen while you climb."
+  },
+  {
+   "kind": "plant",
+   "name": "Waking Root",
+   "look": "A white root breaks the red mud in little knobs like clenched teeth.",
+   "close": "The end the bearers chew has bitten clean through its wrapping of rush."
+  },
+  {
+   "kind": "plant",
+   "name": "Bed Straw Caps",
+   "look": "Thin brown mushrooms crowd the straw of a litter washed up on its side.",
+   "close": "Their gills open wide on the beat and shed sweet dust on the pillow."
+  },
+  {
+   "kind": "person",
+   "name": "Spare Daughter",
+   "look": "A woman with a string of family tablets runs alongside a drifting cot.",
+   "close": "Each tablet bears a different pet name in a fond old hand.",
+   "says": "I can be anybody's little girl for half a mile, longer if they know me.",
+   "wants": "a story about home"
+  },
+  {
+   "kind": "person",
+   "name": "Dumpling Runner",
+   "look": "A boy cups a hot dumpling in each hand and dances from foot to foot.",
+   "close": "A patient has blown a cool patch in the steam over the smaller one.",
+   "says": "Hurry up and choose, I can smell my fingers cooking.",
+   "wants": "a scrap of oiled paper"
+  },
+  {
+   "kind": "perilous",
+   "name": "Pearl Ear Trumpet",
+   "look": "A pearl ear trumpet floats mouth down in a whirlpool full of broken bed rails.",
+   "close": "At each turn it lets out a little of the roar beneath the water."
+  },
+  {
+   "kind": "perilous",
+   "name": "Physician's Gold Needle",
+   "look": "A long gold needle quivers in the far post of a footbridge bucking on every beat.",
+   "close": "The thread still tied to it saws a wet line across the boards."
+  },
+  {
+   "kind": "spring",
+   "name": "Bowl of Quiet Broth",
+   "look": "One bowl of clear broth sits quite still while the rest jump on the shelf.",
+   "close": "A ring of dead flies lies on the shelf just where the stillness ends."
+  },
+  {
+   "kind": "altar",
+   "name": "Bank of Departures",
+   "look": "Little paper boats crowd a mud ledge below a dish for travelling money.",
+   "close": "One boat keeps nosing back under the dish hard enough to lift it."
+  },
+  {
+   "kind": "machine",
+   "name": "Bearer's Lift",
+   "look": "A hanging bed rides between two posts with a heel bar at each end.",
+   "close": "The bars are worn bright where bearers kick them together on the upstroke."
+  },
+  {
+   "kind": "statue",
+   "name": "Lord of Long Breath",
+   "look": "A blackwood man holds a bubble of rock crystal between his puffed cheeks.",
+   "close": "A tiny paper ferry sails across the bubble toward his open throat."
+  },
+  {
+   "kind": "vantage",
+   "name": "High Water Pillow",
+   "look": "A tall porcelain headrest offers a dry view through a gap in the reeds.",
+   "close": "A sick man's cheek has warmed the glaze on the side that looks back."
+  },
+  {
+   "kind": "nest",
+   "name": "Rush Rail Hen",
+   "look": "A water hen fans her wings over a nest riding the rail of a bed.",
+   "close": "Her beak darts at each bubble that breaks too close to the eggs."
+  },
+  {
+   "kind": "game",
+   "name": "Bet on a Bean",
+   "look": "Dry beans leap in a ring of copper cups with every thump below.",
+   "close": "The bean with the best odds has sprouted a little green hook that catches on the rim."
+  },
+  {
+   "kind": "vault",
+   "name": "Night Ward Gate",
+   "look": "A black gate with padded bars stands deep in a bank of red clay.",
+   "close": "A hollow in the centre fits the forked foot of a fine travelling bed.",
+   "key": "Twin Copper Hooves"
+  },
+  {
+   "kind": "cache",
+   "name": "Sleeper's Bundle",
+   "look": "A traveller's roll rests high in the crook of a ferry rope.",
+   "close": "The knot lets a man lying flat draw it down with one toe."
+  },
+  {
+   "kind": "trace",
+   "name": "Bitter Wake",
+   "look": "A green slick of medicine winds between the red pools on the path.",
+   "close": "Every few paces a bare heel skids in it and two poles dig in together."
+  },
+  {
+   "kind": "echo",
+   "name": "Rest for Two",
+   "look": "Two shoulder hollows in a beam rise and fall long after the bearers have gone.",
+   "close": "For a moment you carry the front alone and feel the man behind you grow light."
+  },
+  {
+   "kind": "bell",
+   "name": "Ward Fish",
+   "look": "A hollow wooden fish hangs over the flood with a pestle in its mouth.",
+   "close": "A night nurse has wrapped the handle in linen to spare the hand that never rests.",
+   "call": "A dry knock races the pounding below and falls behind."
+  }
+ ],
+ "stairs": [
+  "Red rain runs down the steps in bursts and the handrail kicks against your palm.",
+  "Below the landing a rope dips into the flood to the tune of men counting out of step.",
+  "A narrow flight drops under the beds and you hear the sleepers calling to each other through the boards."
+ ]
+}

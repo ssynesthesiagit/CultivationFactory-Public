@@ -9,12 +9,13 @@ from catalog_authority.aspect_identity import resolve_aspect_id
 from path_keys import PATHS as PATH_TABLE
 from non_aspect_authority.subpath_excerpts import BibleSection, bible_sections
 
-METHODS_BOOK = "04_methods_and_foundations/01_cultivation_methods_catalog.md"
+METHODS_BOOKS = ("04_methods_and_foundations/01_cultivation_methods_catalog.md", "04_methods_and_foundations/03_gu_methods.md")
+METHODS_BOOK = METHODS_BOOKS[0]
 FOUNDATIONS_BOOK = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
 PATHS = {row["name"]: row["compact"] for row in PATH_TABLE.values()}
 POOLS = {row["compact"]: (row["resource_id"], row["points"]) for row in PATH_TABLE.values()}
 # What a Method's Resource Shape adds to the greatest size of a pool, in Proficiency Bonuses.
-SHAPES = {"Neutral": 0, "Narrow Channel": -1, "Deep Reservoir": 1, "Great Reservoir": 2, "Strained Reservoir": 2, "Overdrawn Reservoir": 3}
+SHAPES = {"Burst": -1, "Neutral": 0, "Narrow Channel": -1, "Deep Reservoir": 1, "Great Reservoir": 2, "Strained Reservoir": 2, "Overdrawn Reservoir": 3}
 # A circulation runs from the day the Method is learned; the great one opens with the Golden Core.
 CIRCULATIONS = {"Circulation": 1, "Great Circulation": 10}
 SCOPES = {1: "SINGLE_PATH", 2: "DUAL_PATH", 3: "TRIPLE_ORTHODOX_PATH"}
@@ -51,16 +52,20 @@ def _source(section: BibleSection) -> dict[str, Any]:
             "anchor": f"lines:{section.line_start}-{section.line_end}"}
 
 
-def _method(heading: str, section: BibleSection) -> dict[str, Any]:
+def _method(heading: str, section: BibleSection, partner: str = "") -> dict[str, Any]:
     key, name = heading.split(" — ", 1)
     head, said = _head(section), section.text.split("\n", 2)[2].strip()
     lines = _lines(said)
     paths, _, shared = head["Granted Path(s)"].partition(" (at least ")
+    if partner:
+        key = f"METHOD-{int(key[7:]) + list(p for p in PATHS if p != paths.split()[0]).index(partner)}"
+        paths, name = paths.split()[0] + ", " + partner, f"{name} ({partner})"
+        head["Routing"] += " (owner distributed)"
     granted = {PATHS[path]: least or ("at least " + shared.rstrip(")") if shared else None)
                for path, least in re.findall(r"([^,(]+?)(?: \(min (.+?)\))?(?:, |$)", paths)}
     mode, rule = re.fullmatch(r"(\w+) \((.+)\)", head["Routing"]).groups()
     shape = lambda kind, path: lines.get(f"{next(one for one in PATHS if PATHS[one] == path)} {kind} Shape") or lines[f"{kind} Shape"]
-    key_of = lambda words: words.split(" — ")[0]
+    key_of = lambda words: words.split(" — ")[0].split(",")[0]
     pools = [shape("Resource", path) for path in granted]
     return {
         "method_id": key, "number": int(key.removeprefix("METHOD-")), "name": name, "source": _source(section),
@@ -84,7 +89,15 @@ def _method(heading: str, section: BibleSection) -> dict[str, Any]:
 
 @cache
 def methods() -> dict[str, dict[str, Any]]:
-    return {row["method_id"]: row for row in sorted((_method(*entry) for entry in bible_sections(METHODS_BOOK, 3).items()), key=lambda row: row["number"])}
+    rows = []
+    for book in METHODS_BOOKS:
+        for heading, section in bible_sections(book, 3).items():
+            paths = _head(section)["Granted Path(s)"]
+            if "and one other Path" in paths:
+                rows.extend(_method(heading, section, name) for name in PATHS if name != paths.split()[0])
+            else:
+                rows.append(_method(heading, section))
+    return {row["method_id"]: row for row in sorted(rows, key=lambda row: row["number"])}
 
 
 def _foundation(heading: str, section: BibleSection) -> dict[str, Any]:

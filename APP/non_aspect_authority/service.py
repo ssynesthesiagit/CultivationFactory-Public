@@ -203,7 +203,7 @@ class NonAspectAuthorityService:
     def _validate_loaded_authority(self) -> None:
         if set(self.path_profiles) != set(CANONICAL_TO_COMPACT):
             raise FoundryError("NS1R_PATH_AUTHORITY_MISMATCH", "The Path profiles must match the Path table.", details={"paths": sorted(self.path_profiles)}, status_code=500)
-        if len(self.subpaths) != 156 + self.owner_subpath_count:
+        if len(self.subpaths) != 159 + self.owner_subpath_count:
             raise FoundryError("NS1R_CHARACTER_AUTHORITY_COUNT_MISMATCH", "Subpath/tradition authority is incomplete.", status_code=500)
 
     def _build_background_route_authority(self) -> dict[str, dict[str, Any]]:
@@ -379,6 +379,7 @@ class NonAspectAuthorityService:
         if minimum_formula is not None:
             minimum = {
                 "0": {"op": "constant", "value": 0},
+                f"{profile['display_name']} CL": {"op": "cl"},
                 f"2 × {profile.get('display_name')} CL": {"op": "multiply", "terms": [{"op": "constant", "value": 2}, {"op": "cl"}]},
             }.get(minimum_formula)
             if minimum is None:

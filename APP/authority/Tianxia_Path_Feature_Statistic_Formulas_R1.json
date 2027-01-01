@@ -37,6 +37,41 @@
       }
     },
     {
+      "applicability": "While not wearing armor; a shield is permitted. One base AC calculation applies; alternates replace rather than stack.",
+      "display_name": "The Open Dantian",
+      "feature_id": "tianxia.path.gu.feature.the_open_dantian",
+      "formula": {
+        "formula_id": "tianxia.path.gu.the_open_dantian.ac",
+        "root": {
+          "op": "add",
+          "terms": [
+            {
+              "op": "constant",
+              "value": 10
+            },
+            {
+              "ability": "DEX",
+              "op": "ability_modifier"
+            },
+            {
+              "ability": "path_key",
+              "op": "ability_modifier",
+              "path_id": "tianxia.path.gu"
+            }
+          ]
+        },
+        "schema_version": "TianxiaFoundry.SafeFormula.v1"
+      },
+      "kind": "base_ac_calculation",
+      "rule_id": "tianxia.path.gu.feature.the_open_dantian.ac_calculation",
+      "source": {
+        "heading": "CL 1 — The Open Dantian",
+        "line": 230,
+        "path": "authority/bible/01_cultivators_handbook/06b_gu.md",
+        "source_sha256": "0b96f9aff9568bc9e31ba1c987fad2a6d45cc88974546d5500ed6fbeaaea92e1"
+      }
+    },
+    {
       "applicability": "While the chosen AC calculation is Unarmored Defense. Does not stack with itself.",
       "bonus": 1,
       "display_name": "Tempered Flesh",
@@ -138,6 +173,6 @@
   ],
   "schema_version": "TianxiaFoundry.PathFeatureStatisticFormulas.v1",
   "scope": "Passive statistics granted by acquired Path and Subpath features: base Armor Class calculations and always-on AC bonuses. Conditional, stance, wielded-item and triggered bonuses are listed only so the ledger can name them as pending execution.",
-  "seal_sha256": "f28cd2a804a30fecd649adcf0b4e2929f35293b16cfc2563af76e98776e15a82",
+  "seal_sha256": "31f75da39717942d59366be753ec79aef470f8ccff9bf7d906cef93f40f9c492",
   "version": "1.0.0"
 }

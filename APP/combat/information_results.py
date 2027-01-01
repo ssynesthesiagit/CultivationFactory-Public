@@ -238,7 +238,14 @@ def _recovery(engine, reader, creature):
     return f"{hit_dice_left(engine, creature)} Hit Dice, Exhaustion {level(creature)}, {_record(creature)['bad']} failed death saves"
 
 
-_FACTS = {"recovery": _recovery, "defenses": _defenses, "attack": _attack, "poison": _poison, "body_state": _body_state,
+def _ailments(engine, reader, creature):
+    return ", ".join(name for name in ("poisoned", "diseased", "possessed")
+                     if any(c.condition_id.endswith("." + name) for c in creature.conditions.values())) or "No poison, disease or possession"
+
+
+from .living_sources import audible
+
+_FACTS = {"ailments": _ailments, "awake": audible, "recovery": _recovery, "defenses": _defenses, "attack": _attack, "poison": _poison, "body_state": _body_state,
           "weaknesses": lambda e, r, c: _defenses(e, r, c, weaknesses=True),
           "hp": lambda e, r, c: f"{c.current_hp} of {c.maximum_hp} HP", "current_hp": lambda e, r, c: f"{c.current_hp} HP",
           "hp_percent": lambda e, r, c: f"{-(-100 * c.current_hp // c.maximum_hp)}% HP",
@@ -248,6 +255,7 @@ _FACTS = {"recovery": _recovery, "defenses": _defenses, "attack": _attack, "pois
           "effects": lambda e, r, c: _conditions(e, r, c, relative=True), "systems": _systems,
           "path": lambda e, r, c: "Path: " + (", ".join(path for pool, path in ((pool, PATHS[key]["name"].split()[0]) for key, pool in POOLS.items()) if c.resource_maximums.get("resource:core." + pool)) or "none"),
           "saves": lambda e, r, c: f"highest save {max(c.saving_throws, key=c.saving_throws.get)}, lowest {min(c.saving_throws, key=c.saving_throws.get)}",
+          "size": lambda e, r, c: str(c.transformed_size_category or c.size_category),
           "speeds": lambda e, r, c: ", ".join(f"{mode} {ft} ft" for mode, ft in {"walk": e._effective_speed(c), **held(e, c, "speeds")}.items()),
           "cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "bled": _bled, "hurt_us": _hurt_us, "warded": _warded,
           "direction": lambda engine, reader, creature: "to the " + _direction(reader.position, creature.position)[1] + " of you", "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
@@ -315,7 +323,9 @@ def for_observer(engine, observer):
         return []
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise ValueError('observer_information must return a list of fact dictionaries')
-    return list(rows)
+    from .living_sources import heard
+    return [*rows, *({"kind": "living_sources", "details": {"heard": sounds, "creature_id": creature.entity_id}} for creature in engine.state.actors.values()
+                     if creature is not observer and creature.active and (sounds := heard(engine, observer, creature)))]
 
 
 def creature_name(engine, observer, creature_id, fallback='The selected creature'):
@@ -377,7 +387,9 @@ def describe(engine, observer, facts):
             # private identity or an arbitrary action/choice payload.
             lines.append(f"{fact.get('ability') or 'Observation'}: {fact['text']}")
             continue
-        if kind == 'direction':
+        if kind == "living_sources":
+            lines.append(f"{reference(details['creature_id'], 'Something nearby')} carries {details['heard']}.")
+        elif kind == 'direction':
             line = f'A creature at half its maximum HP or less is {where}.'
         elif kind == 'resonance':
             line = 'You detect visible or audible supernatural resonance.'

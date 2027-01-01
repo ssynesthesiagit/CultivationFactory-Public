@@ -1,0 +1,156 @@
+/* What reactions.js and reaction-window.js draw: the sign, the list, the question, and the note when Auto spent the Reaction.
+   Colours, type scale and spacing come from themes.css. */
+.rx-sign { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--cf-on-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rx-sign circle { fill: var(--cf-ok); stroke: none; }
+.rx-sign.is-spent { stroke: var(--cf-line-strong); }
+.rx-sign.is-spent circle { fill: var(--cf-bg-deep); stroke: inherit; stroke-width: 2; }
+
+/* ---------- the sign in words: under the name, or among what is left of the turn */
+.rx-line { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 44px; margin-left: -10px; padding: var(--space-1) 10px; border: 0; border-radius: var(--cf-radius); background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.rx-line:hover { background: var(--cf-tile); }
+.rx-line .rx-sign { grid-row: 1 / span 2; width: 22px; height: 22px; }
+.rx-line b { font-weight: 600; }
+.rx-line b:last-child { grid-row: 1 / span 2; }
+.rx-line small { grid-column: 2; color: var(--cf-muted); font-size: var(--text-xs); }
+.pips .rx-line { gap: 0 6px; min-height: 0; margin: 0; padding: 0; }
+.pips .rx-line .rx-sign { width: 18px; height: 18px; }
+.pips .rx-line small { position: absolute; clip-path: inset(50%); }
+
+/* the sign on the map, in the turn order and in the story */
+.tt-token .rx-sign { position: absolute; top: -4px; right: -4px; width: clamp(22px, calc(15px / var(--tt-zoom, 1)), 34px); height: auto; pointer-events: none; }
+.tt-initiative button { position: relative; }
+.tt-initiative .rx-sign { position: absolute; top: 27px; left: 28px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cf-rail-deep); }
+.tt-feed .rx-sign { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+/* While the panel shows what is left of the turn, the sign stands there. */
+.tt-side-body:has(.tt-dock .turn) > #ttReady { display: none; }
+
+/* ---------- the switch */
+.rx-set { display: inline-grid; grid-template-columns: repeat(3, 44px); padding: 2px; border-radius: var(--cf-radius); background: var(--cf-input); }
+.rx-set button { min-height: 30px; padding: 0; border: 0; border-radius: var(--cf-radius-sm); background: none; color: var(--cf-faint); font: inherit; font-size: var(--text-xs); text-align: center; cursor: pointer; }
+.rx-set button:hover { color: var(--cf-text); }
+.rx-set [aria-pressed="true"] { background: var(--cf-tile); color: var(--cf-text); font-weight: 600; }
+.rx-set [data-v="ask"][aria-pressed="true"] { background: var(--cf-chip); color: var(--cf-chip-text); }
+
+/* ---------- the list */
+.rx-list { display: grid; grid-template-columns: minmax(0, 46rem); font-size: var(--text-sm); }
+.rx-list :is(h3, p, ul) { margin: 0; padding: 0; list-style: none; }
+.rx-list h3 { display: flex; gap: var(--space-2); align-items: center; font: 600 var(--text-sm)/1.3 var(--cf-font-body); }
+.rx-list :is(.head, li) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; padding-inline: var(--space-2); }
+.rx-list .head { min-height: 44px; border: 0; }
+.rx-list .note { padding: 0 var(--space-2) var(--space-3); color: var(--cf-muted); font-size: var(--text-xs); }
+.rx-list section { margin-bottom: var(--space-4); }
+.rx-list ul { display: grid; gap: 2px; }
+.rx-list li { padding-block: 6px; border-radius: var(--cf-radius-sm); background: var(--cf-panel); }
+.rx-list .about-row { min-height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.rx-list li b { margin-right: var(--space-2); font-weight: 600; }
+.rx-list .when { display: block; color: var(--cf-muted); font-size: var(--text-xs); }
+.rx-list .cost { font-size: var(--text-xs); white-space: nowrap; }
+.rx-list .is-off :is(.about-row b, .when, .cost) { color: var(--cf-faint); font-weight: 400; }
+.rx-list li > :is(.lib-text, .hush) { grid-column: 1 / -1; font-size: var(--text-xs); }
+.rx-list .hush { color: var(--cf-gold-text); }
+
+/* ---------- a window over the panel: the question, and the list where no panel shows it. The map beside it stays in view. */
+.rx-window { position: absolute; inset: 0 0 0 auto; z-index: 8; width: clamp(21.5rem, 29vw, 38rem); max-width: none; height: auto; max-height: none; margin: 0; padding: 0; flex-direction: column; border: 0; border-left: 3px solid; border-image: var(--cf-shell) 1; background: var(--cf-bg); color: var(--cf-text); font-size: var(--text-sm); }
+.rx-window[open] { display: flex; }
+.rx-window :is(h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.rx-window > h2 { display: flex; flex: none; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 3px solid; border-image: var(--cf-rail-shell) 1; background: linear-gradient(180deg, var(--cf-rail), var(--cf-rail-deep)); color: var(--cf-rail-text); font: 700 var(--text-lg)/1.2 var(--cf-font-display); outline: 0; }
+.rx-window > h2 .tt-face { width: 44px; height: 44px; }
+.rx-window > h2 .icon-btn { margin: -4px -8px -4px auto; color: inherit; }
+.rx-window > .inside { display: flex; flex: 1; flex-direction: column; gap: var(--space-3); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-4); }
+.tt-main:has(> #ttAsk[open]) .tt-stage::after { content: ""; position: absolute; inset: 0; z-index: 4; background: color-mix(in srgb, var(--cf-scrim) 22%, transparent); pointer-events: none; }
+
+/* ---------- the question */
+.rx-ask :is(.note, .gone, small) { font-size: var(--text-xs); }
+.rx-ask .note { color: var(--cf-muted); }
+.rx-ask .fighter { display: flex; gap: var(--space-2); align-items: center; font-weight: 600; }
+.rx-ask .fighter .tt-face { width: 28px; height: 28px; font-size: 11px; }
+.rx-ask .stakes { display: grid; gap: var(--space-2); }
+.rx-ask .bar { display: flex; height: 12px; overflow: hidden; border-radius: 4px; background: var(--cf-input); }
+.rx-ask .bar b { background: var(--cf-shell); }
+.rx-ask .bar i { background: repeating-linear-gradient(115deg, var(--cf-danger) 0 4px, var(--cf-danger-bg) 4px 7px); }
+.rx-ask .ends { display: flex; gap: var(--space-3); justify-content: space-between; font-size: var(--text-xs); }
+.rx-ask .ends b { color: var(--cf-danger-text); }
+.rx-ask .track { display: flex; gap: 4px; font-size: var(--text-xs); }
+.rx-ask .track li { flex: 1; padding-top: 4px; border-top: 4px solid var(--cf-tile); color: var(--cf-muted); }
+.rx-ask .track .was { border-color: var(--cf-line-strong); }
+.rx-ask .track [aria-current] { border-color: var(--cf-danger); color: var(--cf-text); font-weight: 600; }
+.rx-ask section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.rx-ask h3 { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); align-items: baseline; justify-content: space-between; font: 600 var(--text-sm)/1.35 var(--cf-font-body); }
+.rx-ask h3 span { color: var(--cf-muted); font-size: var(--text-xs); font-weight: 400; }
+.rx-ask :is(.pick, .more, .choose button, .hush) { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.rx-ask :is(.box, .more) svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px; }
+.rx-ask .answer { position: relative; border-radius: var(--cf-radius); background: var(--cf-panel); }
+.rx-ask .answer.is-on { background: var(--cf-chip); box-shadow: inset 0 0 0 2px var(--cf-accent); }
+.rx-ask .pick { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; padding: 10px 12px; border-radius: var(--cf-radius); text-align: left; }
+.rx-ask button.pick:hover { background: color-mix(in srgb, var(--cf-text) 5%, transparent); }
+.rx-ask .box { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--cf-line-strong); }
+.rx-ask .box.is-round { border-radius: 50%; }
+.rx-ask .box svg { visibility: hidden; width: 14px; height: 14px; stroke-width: 3; }
+.rx-ask .is-on > .pick > .box { background: var(--cf-accent); box-shadow: none; color: var(--cf-on-accent); }
+.rx-ask .is-on > .pick > .box svg { visibility: visible; }
+.rx-ask .is-solo .box { display: none; }
+.rx-ask .is-solo .pick { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
+.rx-ask .name { font-weight: 600; }
+.rx-ask .does { grid-column: 2 / -1; min-height: 26px; padding-right: 36px; color: var(--cf-muted); }
+.rx-ask .is-solo .does { grid-column: 1 / -1; }
+.rx-ask .is-on .does { color: var(--cf-text); }
+.rx-ask .price { line-height: 1.3; text-align: right; }
+.rx-ask .price strong { display: flex; gap: 6px; align-items: center; justify-content: flex-end; font-weight: 600; white-space: nowrap; }
+.rx-ask .price small { display: block; color: var(--cf-muted); }
+.rx-ask .takes strong { color: var(--cf-gold-text); }
+.rx-ask .price .stays { color: var(--cf-ok-text); }
+.rx-ask .more { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: var(--cf-radius-sm); color: var(--cf-muted); }
+.rx-ask .more:hover { background: color-mix(in srgb, var(--cf-text) 8%, transparent); color: var(--cf-text); }
+.rx-ask .choose { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 0 44px 10px 42px; }
+.rx-ask .choose button { min-width: 40px; min-height: 36px; padding: 0 10px; border-radius: var(--cf-radius-sm); box-shadow: inset 0 0 0 1px var(--cf-line-strong); }
+.rx-ask .choose [aria-pressed="true"] { background: var(--cf-accent); box-shadow: none; color: var(--cf-on-accent); font-weight: 600; }
+.rx-ask .choose small { margin-left: 4px; color: var(--cf-muted); }
+.rx-ask .detail { display: grid; gap: var(--space-2); padding: 0 44px 12px 42px; font-size: var(--text-xs); }
+.rx-ask .detail > p { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+.rx-ask .is-solo :is(.choose, .detail) { padding-left: 12px; }
+.rx-ask .under { display: grid; gap: 4px; margin-left: 30px; }
+.rx-ask .gone { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: var(--cf-radius); box-shadow: inset 0 0 0 1px var(--cf-line); }
+.rx-ask .gone .rx-sign { width: 22px; height: 22px; }
+.rx-ask summary { min-height: 32px; color: var(--cf-muted); font-size: var(--text-xs); line-height: 32px; cursor: pointer; }
+.rx-ask details li { padding: 2px 0 4px 13px; font-size: var(--text-xs); }
+.rx-ask .hush { align-self: flex-start; min-height: 36px; padding: 0; color: var(--cf-accent-text); font-size: var(--text-xs); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.rx-ask .foot { display: grid; flex: none; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--cf-line); }
+.rx-ask .foot .btn { flex-direction: column; gap: 0; min-height: 52px; font-weight: 600; line-height: 1.25; text-align: center; }
+.rx-ask .foot [data-cancel-ability] { grid-column: 1 / -1; min-height: 36px; }
+.rx-ask .foot small { font-weight: 500; }
+.rx-ask .foot .btn:disabled { background: var(--cf-tile); color: var(--cf-muted); cursor: default; }
+.rx-window :focus-visible, .rx-list :focus-visible, .rx-line:focus-visible { outline: 2px solid var(--cf-focus); outline-offset: 2px; }
+
+/* ---------- Auto spent the Reaction: said where the player looks, until their turn or a press */
+.rx-note { position: absolute; bottom: var(--space-5); left: 50%; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-3); align-items: center; width: min(34rem, calc(100% - 24px)); padding: var(--space-3) var(--space-4); border-radius: var(--cf-radius); background: var(--cf-panel); box-shadow: inset 0 0 0 1px var(--cf-gold), 0 8px 24px var(--cf-shadow); font-size: var(--text-sm); transform: translateX(-50%); }
+.rx-note[hidden] { display: none; }
+.rx-note .rx-sign { width: 28px; height: 28px; }
+.rx-note p { margin: 0; }
+.rx-note b { display: block; color: var(--cf-gold-text); }
+.rx-note div { display: flex; flex-wrap: wrap; grid-column: 2; gap: var(--space-2); }
+
+/* ---------- on a phone: a sheet from below, and room for a thumb */
+@media (max-width: 699px), (max-height: 500px) {
+  .rx-set { grid-template-columns: repeat(3, 46px); }
+  .rx-set button, .rx-list .about-row { min-height: 44px; }
+  .rx-list .head { min-height: 52px; }
+  .rx-window { z-index: 9; width: auto; border-top: 3px solid; border-left: 0; }
+  .rx-window > h2 { padding: var(--space-2) var(--space-3); font-size: var(--text-md); }
+  .rx-window > h2 .tt-face { width: 34px; height: 34px; }
+  .rx-window > .inside { gap: 10px; padding: 10px var(--space-3); }
+  #ttReactions { inset: 0; }
+  #ttAsk { inset: auto 0 0; max-height: calc(100% - 150px); }
+  .rx-ask .does { min-height: 36px; font-size: var(--text-xs); line-height: 1.35; }
+  .rx-ask .pick { gap: 0 10px; padding: var(--space-2) var(--space-3); }
+  .rx-ask .more { right: 0; bottom: 0; width: 44px; height: 44px; }
+  .rx-ask .choose button { min-width: 44px; min-height: 44px; }
+  .rx-ask :is(.hush, summary) { min-height: 44px; }
+  .rx-ask summary { line-height: 44px; }
+  .rx-ask .foot { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px var(--space-2); padding: var(--space-2) var(--space-3); }
+  .rx-ask .foot .btn { padding: 6px var(--space-2); }
+  .rx-note { top: var(--space-2); bottom: auto; }
+}
+/* lying on its side: the map left, the question right */
+@media (max-height: 500px) and (min-width: 700px) {
+  #ttAsk, #ttReactions { inset: 0 0 0 auto; width: 52%; max-height: none; border-top: 0; }
+}

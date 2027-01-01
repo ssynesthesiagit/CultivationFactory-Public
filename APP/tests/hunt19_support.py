@@ -22,8 +22,8 @@ def fight(tmp_path, talents, *, right_types=(), rider=False, right_rider=False, 
         sheet_file = tmp_path / "character_sheets" / f"{PROJECTS[name]}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-    if ask:
-        ButtonStore(tmp_path / 'tabletop_buttons').save_reactions(PROJECTS['left'], {'mode': 'ask'}, {'opportunity_attack'})
+    for name, project in PROJECTS.items():
+        ButtonStore(tmp_path / 'tabletop_buttons').save_reactions(project, {"all": "ask" if ask and name == 'left' else "auto", "each": {}}, [])
     combat = CombatService(ROOT, tmp_path)
     combat.tabletop_maps.save({'display_name': 'Hunt19 regression yard', 'width_squares': 16, 'height_squares': 12,
                               'walls': walls or [], 'starts': {'team1': [[4, 4], [4, 7]], 'team2': [[7, 4]]}})

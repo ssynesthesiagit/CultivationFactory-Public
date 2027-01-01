@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import * as seats from '../static/tabletop/seats.js';
 import {glossaryText, resourceText, GLOSSARY} from '../static/tabletop/newcomer.js';
-import {RESOURCE_RULES} from '../static/tabletop/newcomer-data.js';
+import {RESOURCE_RULES, PATH_POOLS} from '../static/tabletop/newcomer-data.js';
 import {playerError} from '../static/tabletop/error-text.js';
 import {api, ApiError} from '../static/tabletop/api.js';
 import {installGlossary} from '../static/tabletop/newcomer.js';
@@ -33,7 +33,7 @@ test('token hover condition projection uses a neutral label when display text is
   // This condition-wording fixture explicitly uses the GM role. Independent
   // player bindings and covered frames have their own production wiring tests.
   const currentViewer = () => resolveViewerIdentity({version:1,role:'gm',actor_ids:[]},[],{seats:{}});
-  const ctx = vm.createContext({app, heightFeet, flightText, tokenSensePresentation, fogAudience:()=>[], currentViewer, isGMView:()=>true, isOwnedActor:()=>false,
+  const ctx = vm.createContext({app, heightFeet, flightText, tokenSensePresentation, fogAudience:()=>[], currentViewer, isGMView:()=>true, isOwnedActor:()=>false, holds:()=>false,
     reconcileViewerIdentity:()=>false, roofAudience:()=>[], $:()=>null,
     document:{body:{classList:{toggle() {}}}},
     board: {map: {width: 10}, setTokens: rows => {rendered = rows;}, setFog() {}, setLight() {}, setRoofView() {}},
@@ -81,7 +81,7 @@ test('terms have whole-word, case-insensitive help without changing text', () =>
 });
 
 test('resources explain live amounts and distinct recovery, never infer an unknown rule', () => {
-  for (const name of ['Qi', 'Stamina', 'Resonance']) {
+  for (const name of Object.values(PATH_POOLS)) {
     const text = resourceText({display_name: name, current: 0, maximum: 51});
     assert.match(text, /0 current \/ 51 maximum/);
     assert.match(text, /Short Rest|Short rest/);
@@ -98,7 +98,8 @@ test('resources explain live amounts and distinct recovery, never infer an unkno
   const help = resourceText({name: 'Qi'}, abilities);
   assert.match(help, /Your sheet's listed costs:\nTechnique: 2 Qi, 1 use/);
   assert.doesNotMatch(help, /Other: 2 Devil Qi/);
-  assert.match(resourceText({name: 'CP'}), /Ask the GM which of Qi, Stamina, Resonance, or Chakra Points pays/);
+  const pools = Object.values(PATH_POOLS);
+  assert.ok(resourceText({name: 'CP'}).includes(`Ask the GM which of ${pools.slice(0, -1).join(', ')}, or ${pools.at(-1)} pays`));
   assert.equal(RESOURCE_RULES['Edict Seal'][0].source,
     'authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md');
   assert.match(resourceText({name: 'Edict Seal'}), /Frequency: once per round/i);

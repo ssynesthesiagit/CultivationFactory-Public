@@ -261,6 +261,19 @@ def test_shared_space_rechecks_a_third_partys_miss_without_granting_advantage():
     assert f.foe.current_hp < before
 
 
+def test_a_larger_creature_shares_the_space_of_a_smaller_one():
+    """It was put onto the foe and no longer counted as sharing its space, so the fight stopped on two creatures in one square."""
+    from combat import creature_attachment, dynamic_size
+    from tests.h1_support import script
+    from tests.foundation_fight import FOE
+    f = Fight(['tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training'])
+    dynamic_size.apply_growth(f.e, f.me, 'Large', 'action:test.growth', source_actor_id=ME, expires_on='START_OF_SOURCE_NEXT_TURN')
+    script(f.e, [1, 20])
+    f.me_uses('Close Quarters Training', FOE)
+    assert creature_attachment.carrier(f.e, f.me) is f.foe and set(f.e._actor_cells(f.foe)) < set(f.e._actor_cells(f.me))
+    f.e._assert_invariants()
+
+
 def test_marked_nodes_and_their_domain_share_one_activation():
     from combat.action_geometry import mark_cells
     f = Fight(['tianxia.talent.verdant_growth.sovereign_grove_arts#forest_without_center',

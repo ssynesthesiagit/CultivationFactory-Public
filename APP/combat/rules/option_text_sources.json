@@ -81,5 +81,51 @@
   "printed_option:Beast Forms": {
     "rel_path": "03_paths_and_subpaths/01_body_refining_subpaths.md",
     "heading": "Beast Forms"
+  },
+  "tianxia.divinity.gift.": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "The Gifts",
+    "rows": "Gift",
+    "also": [
+      "Using a Gift"
+    ]
+  },
+  "tianxia.divinity.ruin.": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "The Ruins",
+    "rows": "Ruin"
+  },
+  "tianxia.divinity.beat.": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "The Nine Beats",
+    "rows": "The dead law, and its Beat",
+    "also": [
+      "Brace"
+    ]
+  },
+  "tianxia.divinity.close_the_gates": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "Open and Closed",
+    "item": "Close the gates (Bonus Action)"
+  },
+  "tianxia.divinity.open_the_gates": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "Open and Closed",
+    "item": "Open the gates (Action)"
+  },
+  "tianxia.divinity.god_wax": {
+    "rel_path": "07_immortal_arts_and_mythic/06_the_god_corpse_labyrinth.md",
+    "heading": "How the Careful Do It",
+    "item": "God-wax"
+  },
+  "tianxia.path.gu.temper.": {
+    "rel_path": "08_book_of_jars/tempers.md",
+    "heading": "Tempers",
+    "rows": "Temper"
+  },
+  "undying.": {
+    "rel_path": "01_cultivators_handbook/06c_gu_inner_land.md",
+    "heading": "The Twelve Everyone Has Heard Of",
+    "rows": "Undying Gu"
   }
 }

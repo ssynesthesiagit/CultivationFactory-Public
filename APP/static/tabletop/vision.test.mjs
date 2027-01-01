@@ -56,7 +56,7 @@ test('actual renderTokens sends visible fallen tokens and fogged items to the bo
     unseenByViewers: actor => tokenHiddenByFog(actor, viewers, perception),
     tokenSensePresentation, combineLightPayloads, fogAudience: () => viewers,
     heightFeet, flightText, TEAM_HEX: ['white'], teamIndex: () => 0, isManualActor: () => true,
-    currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), isGMView: () => false,
+    currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), holds: () => false, isGMView: () => false,
     roofAudience: () => viewers, reconcileViewerIdentity: () => false,
     fogAudience: () => viewers, perceivedObjects, rememberFog: () => null,
     document: {body: {classList: {toggle() {}}}},

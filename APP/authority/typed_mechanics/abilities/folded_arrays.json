@@ -1,0 +1,1267 @@
+{
+ "tianxia.treasure.array.the_borrowed_noon": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Borrowed Noon",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "The Borrowed Noon eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17
+    },
+    "inside": [
+     {
+      "id": "field",
+      "name": "The Borrowed Noon",
+      "who": "any",
+      "rule": {
+       "no_benefit_from": [
+        "hidden",
+        "invisible"
+       ],
+       "hiding_denied": [
+        "visual_concealment",
+        "sound_reliance"
+       ],
+       "no_invisible": true
+      }
+     }
+    ],
+    "visual": {
+     "light": {
+      "bright_ft": 60
+     }
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "damage_types": [
+           "radiant"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ],
+      "requires_kind": [
+       "undead",
+       "daemonic",
+       "demon",
+       "fiend"
+      ]
+     }
+    ],
+    "dispels": {
+     "kinds": [
+      "darkness"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.honest_scales": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Honest Scales",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "Honest Scales eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17,
+     "share_damage": true,
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_silent_court": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Silent Court",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "The Silent Court eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17,
+     "protection": 10
+    },
+    "inside": [
+     {
+      "id": "field",
+      "name": "The Silent Court",
+      "who": "unkeyed",
+      "rule": {
+       "silenced": true,
+       "cost_plus": {
+        "amount": 2
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.array.one_last_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "One Last Wall",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "One Last Wall eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17,
+     "protection": 10
+    },
+    "wall": {
+     "ring": "outside",
+     "blocks_movement": true,
+     "height_ft": 120,
+     "cover": "total",
+     "material": "force"
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_kitchen_ledger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Kitchen Ledger",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "The Kitchen Ledger eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17,
+     "healing_per_cp": 5,
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.a_crowd_of_paper": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "A Crowd of Paper",
+    "centre_object": {
+     "ac": 19,
+     "hp": 120,
+     "name": "A Crowd of Paper eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 17,
+     "intercept_hits": 1,
+     "protection": 20
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_burial_of_ten_thousand_swords": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Burial of Ten Thousand Swords",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Burial of Ten Thousand Swords eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "follow_hit": {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "unkeyed",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 9,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.array.a_room_with_no_door": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "A Room with No Door",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "A Room with No Door eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "wrap_save": "INT",
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_sea_on_a_table": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Sea on a Table",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Sea on a Table eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "extinguish": true,
+     "water_depth_ft": 15
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "unkeyed",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "dispels": {
+     "kinds": [
+      "fire"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_guard_that_was_never_paid": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Guard That Was Never Paid",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Guard That Was Never Paid eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "summon_group": "empty_armour",
+     "protection": 33
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.four_seasons_at_each_other_s_throats": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Four Seasons at Each Other's Throats",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "Four Seasons at Each Other's Throats eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "cycle": {
+      "Spring": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        }
+       }
+      ],
+      "Summer": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 9,
+           "sides": 10
+          },
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ],
+      "Autumn": [
+       {
+        "type": "condition",
+        "condition": "healing_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "healing_denied": true,
+         "save_against": {
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ],
+      "Winter": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 9,
+           "sides": 10
+          },
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "speed",
+          "halved": true,
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     "protection": 33
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_tiger_eats_the_jar": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Tiger Eats the Jar",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Tiger Eats the Jar eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "imprison": {
+      "save": "CHA",
+      "failures": 3,
+      "hp_multiple": 2
+     },
+     "protection": 0,
+     "control": 35
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_farmer_s_theft": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Farmer's Theft",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Farmer's Theft eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19,
+     "drain_cp": 5,
+     "drain_save": "CON",
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_wedding_table_of_the_dead": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Wedding Table of the Dead",
+    "centre_object": {
+     "ac": 19,
+     "hp": 200,
+     "name": "The Wedding Table of the Dead eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 19
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "unkeyed",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "damage_types": [
+           "necrotic"
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "frightened",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.array.yesterday": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Yesterday",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "Yesterday eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "restore_on_close": true,
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_board": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Board",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "The Board eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "reposition": {
+      "count": 5,
+      "feet": 30,
+      "save": "CHA"
+     },
+     "protection": 10
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.two_mountains_one_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Two Mountains, One Gate",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "Two Mountains, One Gate eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "travel_to_anchor": true
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_valley_that_is_not_there": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Valley That Is Not There",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "The Valley That Is Not There eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "protection": 10
+    },
+    "inside": [
+     {
+      "id": "field",
+      "name": "The Valley That Is Not There",
+      "who": "keyed",
+      "condition_from_center": "invisible",
+      "rule": {
+       "unseen_until_attack": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.treasure.array.the_hill_goes_up": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Hill Goes Up",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "The Hill Goes Up eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "lift_ft": 60
+    }
+   }
+  ]
+ },
+ "tianxia.treasure.array.catch_the_sky_s_hand": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "charges": 1,
+  "cost": [
+   [
+    {
+     "resource": "charge",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Catch the Sky's Hand",
+    "centre_object": {
+     "ac": 19,
+     "hp": 350,
+     "name": "Catch the Sky's Hand eye"
+    },
+    "profile": {
+     "key_limit": 20,
+     "minimum_dc": 21,
+     "absorb": 3,
+     "release": {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "lightning"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     "release_ft": 120,
+     "protection": 44
+    }
+   }
+  ]
+ }
+}

@@ -247,6 +247,15 @@ def bible_file_sha(root: Path, rel: str) -> str:
     return sha256((root / rel).read_bytes()).hexdigest()
 
 
+# Bible Book 3 books that carry entries: file, id prefix, owning Path, entry heading level.
+ENTRY_BOOKS = (
+    ("03_paths_and_subpaths/01_body_refining_subpaths.md", "tianxia.subpath.body", "tianxia.path.body_refining", 2),
+    ("03_paths_and_subpaths/02_qi_cultivation_subpaths.md", "tianxia.subpath.qi", "tianxia.path.qi_cultivation", 3),
+    ("03_paths_and_subpaths/03_spirit_awakening_traditions.md", "tianxia.tradition.spirit", "tianxia.path.spirit_awakening", 2),
+    ("03_paths_and_subpaths/06_gu_subpaths.md", "tianxia.subpath.gu", "tianxia.path.gu", 3),
+)
+
+
 def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str = "PIN.txt"):
     """A key's Bible text and provenance, or None if it does not map.
 
@@ -255,7 +264,7 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
     if key.startswith("tianxia.path."):
         from path_keys import PATHS
         path = PATHS.get(key.partition(".feature.")[0])
-        if path and path["index"].get("wheels"):
+        if path and ("wheels" in path["index"] or "grades" in path["index"]):
             index = path["index"]
             section = next(row["source_sections"][0] for row in index["features"] if row["canonical_id"] == key)
             source = section.get("factory_path", index["source"]["factory_path"])
@@ -268,13 +277,9 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
         excerpt = subpath_excerpt(key)
         if not excerpt:
             return None
-        book = {
-            "body": "01_body_refining_subpaths.md",
-            "qi": "02_qi_cultivation_subpaths.md",
-            "spirit": "03_spirit_awakening_traditions.md",
-        }[key.split(".")[2]]
+        book = next(rel for rel, prefix, _, _ in ENTRY_BOOKS if key.startswith(prefix + "."))
         heading = excerpt.partition("\n")[0].lstrip("# ")
-        section = bible_section("03_paths_and_subpaths/" + book, heading, root=root, pin_list=pin_list)
+        section = bible_section(book, heading, root=root, pin_list=pin_list)
         return section.text, {"path": "authority/bible/" + section.rel_path, "line": section.line_start,
                               "end_line": section.line_end, "file_sha256": section.file_sha256,
                               "text_sha256": section.section_sha256}
@@ -303,6 +308,11 @@ def published_subpaths(app: Path = APP) -> dict:
     index = json.loads((authority / "Tianxia_Subpath_Tradition_Index_Master_P2B.json").read_bytes())
     printed = json.loads((authority / "subpath_tradition_index_bible.json").read_bytes())["entries"]
     gifts = {row["canonical_id"]: row["feature_progression"] for row in printed}
+    # New schools printed after the master index are open from the first Subpath level.
+    indexed = {row["canonical_id"] for row in index["entries"]}
+    for row in printed:
+        if row["canonical_id"] not in indexed:
+            index["entries"].append({**row, "catalog_order": len(index["entries"]) + 1, "access": {"tier": "open"}})
     for row in index["entries"]:
         row["feature_progression"] = [{**gift, "source": _source_pointer(gift["canonical_id"])}
                                       for gift in gifts[row["canonical_id"]]]

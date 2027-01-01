@@ -16,7 +16,8 @@ from contextlib import contextmanager
 
 from combat import needle, typed_executor, typed_reactions
 from combat import ability_checks, effect_endings, loadout, save_context  # noqa: F401  they keep needle.ask as they find it: load them before a test puts another in its place
-from combat.gate2_runtime_models import ActionIntent, DiceSpec
+from combat.gate2_runtime_models import ActionIntent, DiceSpec, ReactionDecision
+from combat.reaction_moment import QUESTION
 from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
 from tests.h1_support import ALLY, FOE, ME, amount, duel, force_save, give, mechanics, ready, script, use
@@ -83,8 +84,20 @@ class Fight:
     def me_hits(self, button="Unarmed Strike"): self._strike(15, button); self.show("I hit")
     def me_misses(self): self.foe.armor_class = 40; self._strike(2); self.foe.armor_class = 10; self.show("I miss")
     def me_uses(self, name, target=None): self.e.state.current_actor_id = ME; ready(self.e); use(self.e, name, target); self.show("I use " + name)
+    def player_uses(self, word):
+        """A player holds this fighter and always picks these answers; what else there is stays on Auto."""
+        for row in self.e.typed_reaction_rows[ME]:
+            if word in row["feature_id"]: row["ask"] = True
+        def decide(intent, checkpoint, reactor_id, source, context=None):
+            if "window" not in (getattr(self.e, "_reaction_trigger", None) or {}): return None  # a choice within an ability
+            asked = self.e._reaction_trigger["window"]["answers"]
+            picks = tuple(one["usual"] for one in asked if word in one["feature_id"])
+            return ReactionDecision(checkpoint=checkpoint, reactor_id=reactor_id, reaction_source_id=source, selection="USE" if picks else "DECLINE",
+                                    option_ids=picks if source.startswith(QUESTION) else ())
+        self.e.typed_ask_reactors, self.e._reaction_decision = frozenset({ME}), decide
     def foe_hits(self, damage=24, kind="SLASHING", who=ME, die=19, reach=5, source="test:attack", **more):
         self.me.reaction_available = True; self.e.state.current_actor_id = FOE; script(self.e, [die, 4])
+        self.foe.action_available = False  # spent on this blow
         spec = {"attack_bonus": 40 if die > 2 else -40, "damage": DiceSpec(count=1, sides=4, modifier=damage - 4), "damage_type": kind, "reach_ft": reach, "source_definition_id": source, **more}
         i = self.e._active_intent = self._intent(FOE, who)
         hit = self.e._resolve_attack_spec(self.foe, self.e.state.actors[who], spec, i, source_definition_id=source, attack_index=1)

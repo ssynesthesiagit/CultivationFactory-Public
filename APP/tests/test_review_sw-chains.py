@@ -37,7 +37,7 @@ def _compiled(aspect, talents, dc=FAILS, cl=17):
              'aspects_and_talents': {'aspect_record_ids': ['tianxia.aspect.' + aspect],
                                     'learned_talent_record_ids': list(talents)}}
     return compile_character(sheet, actor_id=ME,
-        reaction_plan={'options': {'TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN': 0}})
+        reaction_plan={"all": "auto"})
 
 
 def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6), foe_cl=None):

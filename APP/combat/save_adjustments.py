@@ -339,7 +339,7 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
     fallback = preferred[:maximum]
     if ctx.intent is None or not hasattr(ctx.engine, "_gate4_reaction_cache"):
         return fallback
-    # The AI preview pauses TYPED checkpoints; reserve that prefix for player Ask me owners.
+    # The AI preview pauses TYPED checkpoints; reserve that prefix for the players who are asked.
     prefix = "TYPED:" if chooser.entity_id in getattr(ctx.engine, "typed_ask_reactors", ()) else "CHOICE:"
     checkpoint = f"{prefix}{ctx.action.display_name} {kind}@{ctx.engine.state.event_sequence}:{chooser.entity_id}"
     context = {"actor_id": ctx.actor.entity_id, "target_id": chooser.entity_id, "ability": ctx.action.display_name,

@@ -1,0 +1,2819 @@
+{
+  "tianxia.base.pallbearers_watch.count_the_bearers": {
+    "name": "Count the Bearers",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "thunder"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+              "beside 2"
+            ],
+            "effects": [
+              {
+                "type": "state",
+                "applies_to": "target",
+                "name": "Count the Bearers",
+                "duration": "until_start_of_your_next_turn",
+                "rule": {
+                  "speed_zero": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.pallbearers_watch.family_plot": {
+    "name": "Family Plot",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "thunder"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "state",
+                "applies_to": "target",
+                "name": "Family Plot",
+                "duration": "until_start_of_your_next_turn",
+                "rule": {
+                  "speed_zero": true
+                }
+              },
+              {
+                "type": "state",
+                "applies_to": "self",
+                "name": "Family Plot",
+                "duration": "until_start_of_your_next_turn",
+                "rule": {
+                  "speed_zero": true
+                }
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "states": [
+              "beside 2"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.pallbearers_watch.change_the_guard": {
+    "name": "Change the Guard",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "redirect_damage_to_self",
+        "applies_to": "self",
+        "half": true
+      },
+      {
+        "type": "swap_places",
+        "applies_to": "protected"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.talent.pallbearers_watch.walk_behind": {
+    "name": "Walk Behind",
+    "grade": 15,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "STR",
+        "on_fail": [
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "direction": "toward"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "states": [
+              "beside 2"
+            ]
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.pallbearers_watch.open_casket": {
+    "name": "Open Casket",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+          "count": 8,
+          "sides": 8
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "requires_state": [
+        "down"
+      ]
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.talent.pallbearers_watch.burial_detail": {
+    "name": "Burial Detail",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Burial Detail",
+        "once": true,
+        "duration": "one_minute",
+        "own_turn_start": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "CON",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 10,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "thunder"
+                ]
+              },
+              {
+                "type": "if_target_state",
+                "applies_to": "target",
+                "effects": [
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "prone",
+                    "duration": null
+                  },
+                  {
+                    "type": "reaction_denied",
+                    "applies_to": "target",
+                    "duration": "until_start_of_your_next_turn"
+                  }
+                ],
+                "states": [
+                  "beside 2"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.pallbearers_watch.bury_the_hour": {
+    "name": "Bury the Hour",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CHA",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 16,
+              "sides": 10
+            },
+            "damage_types": [
+              "thunder"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "stunned",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      },
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "stunned",
+        "duration": "until_end_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 15
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_state": [
+        "beside 2"
+      ]
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.base.odd_shoe.miss_a_step": {
+    "name": "Miss a Step",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "force"
+            ],
+            "formula": "key_ability_modifier"
+          }
+        ],
+        "on_miss": [
+          {
+            "type": "reaction_teleport",
+            "applies_to": "self",
+            "distance_ft": 60,
+            "beside_target": true
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.odd_shoe.wrong_foot": {
+    "name": "Wrong Foot",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "force"
+            ],
+            "formula": "key_ability_modifier"
+          }
+        ],
+        "on_miss": [
+          {
+            "type": "reaction_teleport",
+            "applies_to": "self",
+            "distance_ft": 60,
+            "beside_target": true,
+            "ally_within_ft": 5
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.odd_shoe.shoe_on_the_stair": {
+    "name": "Shoe on the Stair",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 60,
+        "beside_target": true,
+        "then": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "DEX",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 5,
+                  "sides": 8
+                },
+                "damage_types": [
+                  "force"
+                ]
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.odd_shoe.other_wedding": {
+    "name": "Other Wedding",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "force"
+            ],
+            "formula": "key_ability_modifier"
+          }
+        ],
+        "on_miss": [
+          {
+            "type": "reaction_teleport",
+            "applies_to": "self",
+            "distance_ft": 60,
+            "where": "beside_ally"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.odd_shoe.follow_the_shoe": {
+    "name": "Follow the Shoe",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 60,
+        "beside_target": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    },
+    "use_limit": "once per round"
+  },
+  "tianxia.talent.odd_shoe.lend_me_your_luck": {
+    "name": "Lend Me Your Luck",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "reaction_teleport",
+        "applies_to": "self",
+        "distance_ft": 60,
+        "beside_target": true,
+        "then": [
+          {
+            "type": "advantage",
+            "applies_to": "self",
+            "roll_target": {
+              "kind": "attack",
+              "next": true
+            },
+            "duration": "until_end_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.odd_shoe.wedding_dance": {
+    "name": "Wedding Dance",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 60,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "attack",
+            "applies_to": "target",
+            "attack_kind": "cultivation_ranged",
+            "count": 1,
+            "on_hit": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 8,
+                  "sides": 8
+                },
+                "damage_types": [
+                  "force"
+                ]
+              }
+            ],
+            "on_miss": [
+              {
+                "type": "reaction_teleport",
+                "applies_to": "self",
+                "distance_ft": 60,
+                "beside_target": true
+              }
+            ]
+          }
+        ],
+        "prefer": "all_hostile",
+        "each": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.base.supper_fly.if_only": {
+    "name": "If Only",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": "$twice",
+          "sides": 8
+        }
+      },
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "prone",
+        "duration": null
+      },
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "If Only",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 2
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.supper_fly.empty_chair": {
+    "name": "Empty Chair",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Empty Chair",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 2
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.supper_fly.my_share": {
+    "name": "My Share",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "redirect_damage_to_self",
+        "applies_to": "self",
+        "resisted": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.talent.supper_fly.set_a_place": {
+    "name": "Set a Place",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Set a Place",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 5
+        }
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Set a Place",
+        "once": true,
+        "duration": "until_start_of_your_next_turn",
+        "received_miss": [
+          {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.talent.supper_fly.stay_for_supper": {
+    "name": "Stay for Supper",
+    "grade": 15,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "flat": 1
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "dice": {
+          "count": 6,
+          "sides": 8
+        },
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "ally",
+      "requires_state": [
+        "down"
+      ]
+    }
+  },
+  "tianxia.talent.supper_fly.room_for_one_more": {
+    "name": "Room for One More",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "swap_places",
+        "applies_to": "target"
+      },
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+          "count": 4,
+          "sides": 8
+        }
+      },
+      {
+        "type": "healing",
+        "applies_to": "self",
+        "dice": {
+          "count": 4,
+          "sides": 8
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.talent.supper_fly.bring_them_home": {
+    "name": "Bring Them Home",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+          "count": 8,
+          "sides": 8
+        }
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 15
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "requires_state": [
+        "down"
+      ]
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.base.late_bell_spider.strike_late": {
+    "name": "Strike Late",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "rider_damage_state",
+            "applies_to": "target",
+            "name": "Strike Late",
+            "once": true,
+            "duration": "one_minute",
+            "own_turn_start": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": "$rank",
+                  "sides": 8
+                },
+                "damage_types": [
+                  "thunder"
+                ],
+                "formula": "key_ability_modifier"
+              },
+              {
+                "type": "speed",
+                "applies_to": "target",
+                "amount": -10,
+                "duration": "until_end_of_current_turn"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.late_bell_spider.after_the_blow": {
+    "name": "After the Blow",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "After the Blow",
+            "duration": "until_end_of_next_turn",
+            "rule": {
+              "no_dash": true
+            },
+            "on_expire": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": "$rank",
+                  "sides": 8
+                },
+                "damage_types": [
+                  "thunder"
+                ],
+                "formula": "key_ability_modifier"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.late_bell_spider.quiet_interval": {
+    "name": "Quiet Interval",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "deafened",
+            "duration": "until_end_of_next_turn"
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.late_bell_spider.set_the_bell": {
+    "name": "Set the Bell",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Set the Bell",
+        "once": true,
+        "duration": "one_minute",
+        "own_turn_start": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "CON",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 9,
+                  "sides": 8
+                },
+                "damage_types": [
+                  "thunder"
+                ]
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.late_bell_spider.borrow_the_silence": {
+    "name": "Borrow the Silence",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 9,
+          "sides": 8
+        }
+      },
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "deafened",
+        "duration": "until_end_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.talent.late_bell_spider.dinner_gong": {
+    "name": "Dinner Gong",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Dinner Gong",
+        "once": true,
+        "duration": "one_minute",
+        "near_hostile_turn_start": {
+          "radius_ft": 20,
+          "effects": [
+            {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "CON",
+              "on_fail": [
+                {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "dice": {
+                    "count": 8,
+                    "sides": 8
+                  },
+                  "damage_types": [
+                    "thunder"
+                  ]
+                },
+                {
+                  "type": "state",
+                  "applies_to": "target",
+                  "name": "Dinner Gong",
+                  "duration": "until_end_of_next_turn",
+                  "rule": {
+                    "no_bonus_actions": true
+                  }
+                }
+              ],
+              "on_success": [
+                {
+                  "type": "half_damage",
+                  "applies_to": "target"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.late_bell_spider.the_missing_hour": {
+    "name": "The Missing Hour",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 14,
+              "sides": 10
+            },
+            "damage_types": [
+              "thunder"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "stunned",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      },
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "stunned",
+        "duration": "until_end_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 15
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.base.loaded_weevil.heavy_side_down": {
+    "name": "Heavy Side Down",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "force"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "by_parity",
+            "applies_to": "target",
+            "even": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+              }
+            ],
+            "odd": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "toward"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.loaded_weevil.palm_the_grain": {
+    "name": "Palm the Grain",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "force"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true,
+            "unwilling": false
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.loaded_weevil.bad_throw": {
+    "name": "Bad Throw",
+    "grade": 5,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "toward"
+      },
+      {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn",
+        "roll_target": {
+          "kind": "attack",
+          "next": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.loaded_weevil.two_cups": {
+    "name": "Two Cups",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 2,
+        "range_ft": 60,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "DEX",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 4,
+                  "sides": 8
+                },
+                "damage_types": [
+                  "force"
+                ]
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ],
+            "swap_instead": "forced_movement"
+          }
+        ],
+        "prefer": "all_hostile"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.loaded_weevil.bet_the_house": {
+    "name": "Bet the House",
+    "grade": 10,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+          "kind": "attack",
+          "next": true
+        },
+        "duration": "until_end_of_turn"
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Bet the House",
+        "once": true,
+        "duration": "until_start_of_your_next_turn",
+        "received_hit": [
+          {
+            "type": "condition",
+            "applies_to": "self",
+            "condition": "prone",
+            "duration": null
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.loaded_weevil.knuckle_bones": {
+    "name": "Knuckle Bones",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "DEX",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 10
+            },
+            "damage_types": [
+              "force"
+            ],
+            "remember_roll": true
+          },
+          {
+            "type": "by_parity",
+            "applies_to": "target",
+            "of": "damage",
+            "even": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "odd": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 20,
+                "direction": "away"
+              }
+            ]
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.loaded_weevil.shake_again": {
+    "name": "Shake Again",
+    "grade": 15,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+          "count": 6,
+          "sides": 8
+        },
+        "damage_types": [
+          "force"
+        ]
+      },
+      {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+          "kind": "attack",
+          "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.base.second_pulse.try_again": {
+    "name": "Try Again",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "second_chance",
+        "duration": "one_minute",
+        "condition_data": {
+          "label": "Try Again",
+          "on_roll": {
+            "rolls": [
+              "save"
+            ],
+            "who": "team",
+            "range_ft": 60,
+            "then": {
+              "success": [
+                {
+                  "type": "healing",
+                  "applies_to": "protected",
+                  "dice": {
+                    "count": "$rank",
+                    "sides": 8
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.second_pulse.steady_hand": {
+    "name": "Steady Hand",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "second_chance",
+        "duration": "one_minute",
+        "condition_data": {
+          "label": "Steady Hand",
+          "on_roll": {
+            "rolls": [
+              "attack"
+            ],
+            "who": "team",
+            "range_ft": 60,
+            "then": {
+              "success": [
+                {
+                  "type": "healing",
+                  "applies_to": "protected",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.second_pulse.hold_your_breath": {
+    "name": "Hold Your Breath",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "second_chance",
+        "duration": "one_minute",
+        "condition_data": {
+          "label": "Hold Your Breath",
+          "on_roll": {
+            "rolls": [
+              "save"
+            ],
+            "who": "team",
+            "range_ft": 60,
+            "then": {
+              "success": [
+                {
+                  "type": "healing",
+                  "applies_to": "protected",
+                  "dice": {
+                    "count": 2,
+                    "sides": 8
+                  }
+                },
+                {
+                  "type": "remove_condition",
+                  "applies_to": "protected",
+                  "condition": "prone"
+                }
+              ]
+            },
+            "abilities": [
+              "CON"
+            ]
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.talent.second_pulse.late_medicine": {
+    "name": "Late Medicine",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 4,
+          "sides": 8
+        }
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "poisoned"
+      },
+      {
+        "type": "advantage",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "roll_target": {
+          "kind": "save",
+          "next": true
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.second_pulse.pass_the_beat_on": {
+    "name": "Pass the Beat On",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "second_chance",
+        "duration": "one_minute",
+        "condition_data": {
+          "label": "Pass the Beat On",
+          "on_roll": {
+            "rolls": [
+              "save"
+            ],
+            "who": "team",
+            "range_ft": 60,
+            "then": {
+              "success": [
+                {
+                  "type": "healing",
+                  "applies_to": "self",
+                  "dice": {
+                    "count": 3,
+                    "sides": 8
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.talent.second_pulse.count_to_two": {
+    "name": "Count to Two",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "second_chance",
+        "duration": "one_minute",
+        "condition_data": {
+          "label": "Count to Two",
+          "on_roll": {
+            "rolls": [
+              "save"
+            ],
+            "who": "team",
+            "range_ft": 60,
+            "then": {
+              "success": [
+                {
+                  "type": "healing",
+                  "applies_to": "protected",
+                  "dice": {
+                    "count": 4,
+                    "sides": 8
+                  }
+                },
+                {
+                  "type": "healing",
+                  "applies_to": "self",
+                  "dice": {
+                    "count": 4,
+                    "sides": 8
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.talent.second_pulse.heart_starts_late": {
+    "name": "Heart Starts Late",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Heart Starts Late",
+        "once": true,
+        "duration": "one_minute",
+        "received_hit": [
+          {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            }
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.base.tab_beetle.on_the_slate": {
+    "name": "On the Slate",
+    "grade": 5,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "set_terms",
+        "applies_to": "target",
+        "name": "Tab",
+        "consequence": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.tab_beetle.sign_here": {
+    "name": "Sign Here",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "set_terms",
+        "applies_to": "target",
+        "name": "Tab",
+        "consequence": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          }
+        ],
+        "mutual": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.tab_beetle.under_the_tongue": {
+    "name": "Under the Tongue",
+    "grade": 5,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.tab_beetle.interest": {
+    "name": "Interest",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "set_terms",
+        "applies_to": "target",
+        "name": "Tab",
+        "consequence": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          }
+        ],
+        "renew": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 8,
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.tab_beetle.paid_in_full": {
+    "name": "Paid in Full",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "set_terms",
+        "applies_to": "target",
+        "name": "Tab",
+        "consequence": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          }
+        ],
+        "pay": [
+          {
+            "type": "healing",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.tab_beetle.witness_my_hand": {
+    "name": "Witness My Hand",
+    "grade": 10,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ],
+        "requires_mark": "Tab"
+      }
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+          "count": 5,
+          "sides": 8
+        },
+        "damage_types": [
+          "psychic"
+        ]
+      },
+      {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.tab_beetle.close_the_books": {
+    "name": "Close the Books",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "settle_terms",
+        "applies_to": "self",
+        "collect": true,
+        "then": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.base.well_uncle.ask_again": {
+    "name": "Ask Again",
+    "grade": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.well_uncle.at_the_bottom": {
+    "name": "At the Bottom",
+    "grade": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.well_uncle.pass_the_penny": {
+    "name": "Pass the Penny",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30,
+        "donor": "self"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.talent.well_uncle.ask_a_friend": {
+    "name": "Ask a Friend",
+    "grade": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30,
+        "donor": "ally"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.well_uncle.drop_the_penny": {
+    "name": "Drop the Penny",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30,
+        "uses": 2
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.well_uncle.refuse_the_answer": {
+    "name": "Refuse the Answer",
+    "grade": 10,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30,
+        "reverse": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.talent.well_uncle.all_around_the_well": {
+    "name": "All Around the Well",
+    "grade": 15,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "recall_die",
+        "applies_to": "self",
+        "range_ft": 30,
+        "every": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  }
+}

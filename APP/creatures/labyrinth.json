@@ -1,0 +1,825 @@
+{
+  "Hand": [
+    {
+      "name": "Mother Mattress",
+      "level": 12,
+      "state": "Great",
+      "seed": 5100,
+      "picture": "elderly cotton worker in a many-layered quilt, chalked apron, bare heels",
+      "trade": "cotton beater",
+      "path": "Body Refining",
+      "gifts": [
+        {
+          "gift": "Down Is Over There",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Broad Palm",
+          "size": "Crumb"
+        },
+        {
+          "gift": "Great Fist",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Rooted",
+        "Glass",
+        "No Voice"
+      ],
+      "place": "House of Sleeves",
+      "court": "quilting grandmothers",
+      "plan": "Tip the crowd into bare walls. Protect against volleys.",
+      "weakness": "Keep away from the seams and come without arrows.",
+      "hp_per_level": 42
+    },
+    {
+      "name": "Bao of the Soft Landings",
+      "level": 2,
+      "state": "Grown",
+      "seed": 5200,
+      "picture": "porter dragging a wardrobe trailing white chalk dust",
+      "trade": "porter",
+      "path": "Body Refining",
+      "aspect": "Way of Athletics",
+      "gifts": [
+        {
+          "gift": "Down Is Over There",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Rooted"
+      ],
+      "description": "Bao delivered wardrobes until the day he arrived inside one. He shuffles along a chalk line in the plaster, selling fast trips sideways into a quilt for a pair of dry socks. Rob him and he aims everybody at the bare brick between quilts. His heels have worn two deep furrows. Step outside the circle of dropped socks. He takes an age to close the gap."
+    },
+    {
+      "name": "The Biscuit Ram",
+      "level": 3,
+      "state": "Grown",
+      "seed": 5201,
+      "picture": "huge ram with biscuit crumbs in its fleece",
+      "animal": "giant_goat",
+      "gifts": [
+        {
+          "gift": "Great Fist",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Fifteen Feet",
+        "Glass"
+      ],
+      "description": "The school bought him to eat the spoiled batting. Now children feed him biscuits through a long tube. Turn a lamp on him and count his ribs through his fleece. He turns his head from side to side to find the hand with the biscuit. He flattens anyone he sees carrying a cane. Drop the cane and roll a biscuit past his nose from well out."
+    },
+    {
+      "name": "Granny Five Coats",
+      "level": 4,
+      "state": "Turning",
+      "seed": 5202,
+      "picture": "bent old woman in five padded coats gripping a rail",
+      "trade": "quilt tester",
+      "path": "Chakra",
+      "aspect": "Way of Traps",
+      "gifts": [],
+      "ruins": [
+        "Chaff",
+        "Will Not Close"
+      ],
+      "description": "She came looking for a landing soft enough for her broken back. All five coats have the same wet stain. She keeps both hands on a bed rail and one foot through the loop that tips a load of roof tiles into the street. She wants to be carried home feet first, awake. Lash her bed to a cart and she will show the dry route.",
+      "hp_per_level": 20
+    }
+  ],
+  "Arm": [
+    {
+      "name": "Shen Half Fare",
+      "level": 13,
+      "state": "Great",
+      "seed": 5101,
+      "picture": "white-eyed old porter with a single enormous hand and a worn mailbag",
+      "trade": "station porter",
+      "path": "Chakra",
+      "gifts": [
+        {
+          "gift": "Fold",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Long Reach",
+          "size": "Mouthful"
+        },
+        {
+          "gift": "Come Here",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Late",
+        "Wrong Arm",
+        "Quick Years"
+      ],
+      "place": "Mile of Relatives",
+      "court": "station porters",
+      "plan": "Reach past the front rank or trade a safe perch for a dangerous one.",
+      "weakness": "Stay close together on level ground.",
+      "hp_per_level": 55
+    },
+    {
+      "name": "Clerk Dou",
+      "level": 5,
+      "state": "Grown",
+      "seed": 5203,
+      "picture": "silent mounted courier pointing across a ford",
+      "trade": "post rider",
+      "path": "Qi Cultivation",
+      "aspect": "Way of the Scoundrel",
+      "gifts": [
+        {
+          "gift": "Fold",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "No Voice"
+      ],
+      "description": "He lost his voice trying to grow a better pair of legs. He sells crossings by exchanging willing travellers on opposite banks. To catch a thief he swaps him with a dog in a barred pen. He points twice before he does it, once to each party, out of professional habit. Open the pen on the first point. His fee is news of the sea.",
+      "hp_per_level": 20
+    },
+    {
+      "name": "Governor",
+      "level": 2,
+      "state": "Grown",
+      "seed": 5204,
+      "picture": "mastiff licking burnt rice beside a clay pot",
+      "animal": "mastiff",
+      "gifts": [
+        {
+          "gift": "Long Reach",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Bell",
+        "Empty Hands"
+      ],
+      "description": "Once a kitchen dog, he still expects the crisp rice from the bottom of the pot. Nothing stays between his paws. A groom serves him in a hole. A second heartbeat comes through the dust long before his teeth reach across the road. He bites the one who strikes a runner. Take the parallel track beyond a long bowshot and send the pot down on a cord."
+    },
+    {
+      "name": "The Spare Bridegroom",
+      "level": 7,
+      "state": "Turning",
+      "seed": 5205,
+      "picture": "wedding escort bursting out of a red silk jacket",
+      "trade": "wedding escort",
+      "path": "Body Refining",
+      "aspect": "Way of the Spear",
+      "gifts": [],
+      "ruins": [
+        "Late",
+        "Quick Years"
+      ],
+      "description": "He rode in place of a soldier who had to miss his wedding. In five months he has put on five years. The soldier's coat won't button. He laughs a little after everyone else. Robbers get the whole bridal carriage driven at them, red curtains flying. Step aside while he gathers the reins. He will trade the team for company at supper and someone to laugh with him on the second telling."
+    }
+  ],
+  "Ribs": [
+    {
+      "name": "The Lady of Rented Rooms",
+      "level": 12,
+      "state": "Great",
+      "seed": 5102,
+      "picture": "stocky bricklayer with knotted sleeves and a purse pinned to her breast",
+      "trade": "brick carrier",
+      "path": "Body Refining",
+      "gifts": [
+        {
+          "gift": "Cage",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Not Enough",
+          "size": "Mouthful"
+        },
+        {
+          "gift": "Spurs",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Empty Hands",
+        "Paper Mind",
+        "Fifteen Feet"
+      ],
+      "place": "Short Lease",
+      "court": "rent collectors",
+      "plan": "Cage a pursuer and wait out weak blows.",
+      "weakness": "Show a rent string up close. Her mind gives way easily.",
+      "hp_per_level": 27
+    },
+    {
+      "name": "Mud Finger",
+      "level": 6,
+      "state": "Grown",
+      "seed": 5206,
+      "picture": "tile setter drawing with a brush tied to his chin",
+      "trade": "tile setter",
+      "path": "Qi Cultivation",
+      "aspect": "Way of Earth",
+      "gifts": [
+        {
+          "gift": "Cage",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Empty Hands"
+      ],
+      "description": "His son ties a brush to his chin each morning. With both sleeves knotted he can still draw a whole street on a breakfast bun. He cages the first trespasser, then runs to bolt the yard. He can never get the bolt across. Lift it for him from outside and he will draw a way through for the price of a bun. He wants to see a house with stairs.",
+      "hp_per_level": 20
+    },
+    {
+      "name": "The Lime Hen",
+      "level": 3,
+      "state": "Grown",
+      "seed": 5207,
+      "picture": "white crane nesting on bone spires with a blue tile",
+      "animal": "crane",
+      "gifts": [
+        {
+          "gift": "Spurs",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "On the Beat"
+      ],
+      "description": "She used to pick snails out of a kiln pond. Now she nests on little pillars of bone and wants shining things for the gaps. She sways on both legs before toppling into the nest. From there she rakes a whole lane into spikes. Keep to different lanes and slide a bright tile down the empty one."
+    },
+    {
+      "name": "Aunt Chisel",
+      "level": 9,
+      "state": "Turning",
+      "seed": 5208,
+      "picture": "muscular older mason warming her hands over coals",
+      "trade": "mason",
+      "path": "Body Refining",
+      "aspect": "Way of the Iron Fist",
+      "gifts": [],
+      "ruins": [
+        "Paper Mind",
+        "Open Door"
+      ],
+      "vulnerability": "COLD",
+      "description": "The best demolition hand in the quarry sits by a brazier repeating the ends of other people's sentences. Even the skin of her lips draws back from cold tea. She wants somebody to cut the piece out. Cornered, she knocks the single wedge out of a leaning tenement. Bring a physician up the alley behind it. She pays in the keys of houses she spared."
+    }
+  ],
+  "Belly": [
+    {
+      "name": "Soup Father An",
+      "level": 15,
+      "state": "Great",
+      "seed": 5103,
+      "picture": "round cook perched on a stool, feet in pink bowls, little crab",
+      "trade": "river cook",
+      "path": "Qi Cultivation",
+      "gifts": [
+        {
+          "gift": "Bile",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Eat the Art",
+          "size": "Crumb"
+        },
+        {
+          "gift": "Famine",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Smells of Dinner",
+        "Short Candle",
+        "Will Not Close"
+      ],
+      "place": "Smoking Estuary",
+      "court": "galley hands",
+      "plan": "Cut off healing, spit along the bank and consume the reply.",
+      "weakness": "Spread out on overturned crocks. His old wounds stay open.",
+      "hp_per_level": 42
+    },
+    {
+      "name": "The Soup Admiral",
+      "level": 5,
+      "state": "Grown",
+      "seed": 5209,
+      "picture": "galley cook with a great arm in a fishing net",
+      "trade": "galley cook",
+      "path": "Spirit Awakening",
+      "aspect": "Way of Water",
+      "gifts": [
+        {
+          "gift": "Bile",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Wrong Arm",
+        "Will Not Close"
+      ],
+      "description": "His old galley sank. He hangs the huge left arm in a fishing net to keep it out of the soup. The right still bleeds where a creditor bit him. Show him a pair of fine tweezers and he will feed a crew for the trouble of getting the tooth out. Boarders get a straight furrow of acid through their ranks. Come abreast in separate bowls."
+    },
+    {
+      "name": "Six Copper",
+      "level": 2,
+      "state": "Grown",
+      "seed": 5210,
+      "picture": "little red crab dragging its claws over a dinner plate",
+      "animal": "crab",
+      "gifts": [
+        {
+          "gift": "Swallow",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Rooted",
+        "Bell"
+      ],
+      "description": "Six coppers bought him at a fish stall. He got loose in a kitchen and has been working his way across the same dinner table ever since. Hear the knocking under the plate. See the long scratches where his toes drag. He wants the live shrimp in the vinegar dish. Any cook within ten feet goes into his terrible little mouth. Slide the dish along with a long oar. He will follow it off the table."
+    },
+    {
+      "name": "The Guest in the Jar",
+      "level": 8,
+      "state": "Turning",
+      "seed": 5211,
+      "picture": "pearl diver emerging from a green glazed jar with a chain",
+      "trade": "pearl diver",
+      "path": "Chakra",
+      "aspect": "Way of Athletics",
+      "gifts": [],
+      "ruins": [
+        "Thin Thread",
+        "Short Candle"
+      ],
+      "description": "She rides in a pickle jar to save her strength. At noon the jar casts a shadow and her head casts none. Her one weapon is a net of hook and chain hung under the ferry. She hauls it tight at the first splash. Pull from the bank till she has to sit. She knows a cool crossing and wants to see her younger sisters swim it once."
+    }
+  ],
+  "Lungs": [
+    {
+      "name": "Pear Blossom of the High Air",
+      "level": 14,
+      "state": "Great",
+      "seed": 5104,
+      "picture": "orchard keeper clinging to flowering pear wood with a clay jar at her belt",
+      "trade": "orchard keeper",
+      "path": "Spirit Awakening",
+      "gifts": [
+        {
+          "gift": "Breathe Out",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Last Breath",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Chaff",
+        "Bell",
+        "Habit"
+      ],
+      "place": "Orchard Road",
+      "court": "orchard hands",
+      "plan": "Blow climbers off the road and recall a fallen helper.",
+      "weakness": "Stay low under the nets and turn the wind against her.",
+      "hp_per_level": 36
+    },
+    {
+      "name": "Kite Brother Ren",
+      "level": 7,
+      "state": "Grown",
+      "seed": 5212,
+      "picture": "kite runner flying with shears and a spool of silk",
+      "trade": "line walker",
+      "path": "Chakra",
+      "aspect": "Way of Thread",
+      "gifts": [
+        {
+          "gift": "Standing Wind",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Glass",
+        "Habit"
+      ],
+      "description": "Once he chased broken kites for a living. His bones shine behind his cheeks when he flies across the sun. His sister wraps a daily scrap for him in wet clay. For beeswax he will carry a line across a gulf. In a fight he flies above the arrows and cuts the bridge ropes with ordinary shears. Meet him at the knots with a long pole.",
+      "hp_per_level": 32
+    },
+    {
+      "name": "Big Sleeve",
+      "level": 4,
+      "state": "Grown",
+      "seed": 5213,
+      "picture": "huge dark bat curled in the lining of a scarlet robe",
+      "animal": "giant_bat",
+      "gifts": [
+        {
+          "gift": "Breathe In",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Fifteen Feet",
+        "Open Door"
+      ],
+      "vulnerability": "FIRE",
+      "description": "A temple bat came south in the lining of a winter robe. She still sleeps in clothes and wants a warm fold for her pup. She twists her face toward the nearest rustle. She empties the air and bites while the clothes thief stands gasping. Her wing skin puckers away from a coal. Leave a better robe in the rafters, then bring a lantern up slowly under the old one.",
+      "hollow": false
+    },
+    {
+      "name": "Master of the Second Crop",
+      "level": 11,
+      "state": "Turning",
+      "seed": 5214,
+      "picture": "weathered orchard keeper under a living veil of bees",
+      "trade": "beekeeper",
+      "path": "Spirit Awakening",
+      "aspect": "Way of Beastmastery",
+      "gifts": [],
+      "ruins": [
+        "Smells of Dinner",
+        "Late"
+      ],
+      "description": "He once hired out bees to orchards. Now every eater for miles comes licking its lips and he sleeps inside a veil of bees. His one defence is to lift the veil and turn the swarm loose. The bees settle on a new branch before he notices. Walk a smoking bundle of damp straw round him. He will trade the last queen for a sealed room till morning.",
+      "hp_per_level": 20,
+      "companion": {
+        "animal": "swarm_of_insects",
+        "name": "Orchard bees"
+      }
+    }
+  ],
+  "Throat": [
+    {
+      "name": "The Defendant Wu",
+      "level": 16,
+      "state": "Great",
+      "seed": 5105,
+      "picture": "painted opera comic in motley, wooden bucket, cracked porcelain",
+      "trade": "comic actor",
+      "path": "Chakra",
+      "gifts": [
+        {
+          "gift": "Shout",
+          "size": "Marrow"
+        },
+        {
+          "gift": "No",
+          "size": "Mouthful"
+        },
+        {
+          "gift": "Down",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "The God's Joke",
+        "Glass",
+        "On the Beat"
+      ],
+      "place": "Gallery of Appeals",
+      "court": "travelling players",
+      "plan": "Shout through successive doors and object to the answer.",
+      "weakness": "Get off the line of doors and strike when he sways.",
+      "hp_per_level": 100
+    },
+    {
+      "name": "Little Objection",
+      "level": 6,
+      "state": "Grown",
+      "seed": 5215,
+      "picture": "usher seated on a low chair holding a brass bell",
+      "trade": "court usher",
+      "path": "Qi Cultivation",
+      "aspect": "Way of Sound",
+      "gifts": [
+        {
+          "gift": "No",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Short Candle"
+      ],
+      "description": "She took the job for the chair. She has sawn the legs off twice so she can open the door sitting down. In a scuffle she spends her objection on the first hand that goes up. Have one companion reach for the bell as another takes the latch. She wants a wheel under each leg. Bring a set and she will roll ahead through six benches of angry plaintiffs."
+    },
+    {
+      "name": "Ink Beak",
+      "level": 3,
+      "state": "Grown",
+      "seed": 5216,
+      "picture": "large magpie with one wing stained in black ink",
+      "animal": "magpie",
+      "gifts": [
+        {
+          "gift": "By Name",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "The God's Joke",
+        "Wrong Arm"
+      ],
+      "description": "A copying clerk raised him on the windowsill, reading the roll out loud. One great wing drags through the ink. Cups split where he lands. He wants to hear his own name called first. He can hurt anyone whose name he has learned, right through a screen. Leave the roll covered, call him by name and use finger signs for one another."
+    },
+    {
+      "name": "The Laughing Bass",
+      "level": 10,
+      "state": "Turning",
+      "seed": 5217,
+      "picture": "brawny opera wrestler gripping a red pillar",
+      "trade": "opera wrestler",
+      "path": "Body Refining",
+      "aspect": "Way of Wrestling",
+      "gifts": [],
+      "ruins": [
+        "No Voice",
+        "Chaff"
+      ],
+      "description": "The great bass sits with one arm hooked through a pillar, pointing to a sketch of his understudy. His one good throw sends a man clean off the stage. He has to let go of the pillar to try it. A shove then will do. He gives away his painted armour to anyone willing to carry a last set of stage directions to the boy."
+    }
+  ],
+  "Eye": [
+    {
+      "name": "Grandfather Plain",
+      "level": 12,
+      "state": "Great",
+      "seed": 5106,
+      "picture": "stooped salt worker holding two folded letters to his nose, salt-white eyebrows",
+      "trade": "salt washer",
+      "path": "Spirit Awakening",
+      "gifts": [
+        {
+          "gift": "Glance",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Nothing Hidden",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Fifteen Feet",
+        "Open Door",
+        "Thin Thread"
+      ],
+      "vulnerability": "COLD",
+      "place": "White Levee",
+      "court": "salt workers",
+      "plan": "Expose hidden visitors and blind anyone coming near.",
+      "weakness": "Keep back with a cold cloth. His skin recoils from it.",
+      "hp_per_level": 66
+    },
+    {
+      "name": "The Veil Repairer",
+      "level": 8,
+      "state": "Grown",
+      "seed": 5218,
+      "picture": "salt smuggler carrying a funeral urn under a black veil",
+      "trade": "salt smuggler",
+      "path": "Chakra",
+      "aspect": "Way of the Hidden Eye",
+      "gifts": [
+        {
+          "gift": "Shut",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Bell"
+      ],
+      "description": "She once moved salt in funeral urns. Today she sells a moment of privacy for changing a bandage or kissing a child goodbye. Her own heart booms under the cloth. She hides a whole knot of knife men from distant eyes. Walk inside the dark circle by the sound. From there the men are plain to see. She wants a drum loud enough to sleep beside.",
+      "hp_per_level": 20
+    },
+    {
+      "name": "Old Gourd",
+      "level": 5,
+      "state": "Grown",
+      "seed": 5219,
+      "picture": "huge green toad sitting in a brine jar",
+      "animal": "giant_toad",
+      "gifts": [
+        {
+          "gift": "Stare",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Rooted",
+        "Paper Mind"
+      ],
+      "description": "The portrait school kept him in a brine jar to eat flies. He drags his belly along the same groove each morning to catch the sun. His throat croaks the last sounds he hears. He turns a bird to stone for a moment and waits underneath with his mouth open. He wants the swallow that nests above the stall. Cross more than sixty feet from his groove while he waits for it to dive.",
+      "hollow": false
+    },
+    {
+      "name": "The Man with Two Left Eyes",
+      "level": 13,
+      "state": "Turning",
+      "seed": 5220,
+      "picture": "portrait guard with a tattooed third eye and a mirror shield",
+      "trade": "portrait guard",
+      "path": "Body Refining",
+      "aspect": "Way of the Shield",
+      "gifts": [],
+      "ruins": [
+        "Glass",
+        "On the Beat"
+      ],
+      "description": "A tattooist put the spare eye on his cheek for luck. By lamplight the needle marks show right down to the bone. His mirror shield throws the noon glare down a straight alley. When he rocks on his heels the bright stripe climbs a wall and he falls. Cross in its wake. He wants a last portrait in which the tattoo is covered."
+    }
+  ],
+  "Skull": [
+    {
+      "name": "Head Pupil Ma",
+      "level": 18,
+      "state": "Great",
+      "seed": 5107,
+      "picture": "broad timber merchant with a saw at his side, sitting on a low stool",
+      "trade": "timber merchant",
+      "path": "Body Refining",
+      "gifts": [
+        {
+          "gift": "A Thousand Years",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Forget It",
+          "size": "Mouthful"
+        },
+        {
+          "gift": "Nobody",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Quick Years",
+        "Rooted",
+        "Short Candle"
+      ],
+      "place": "School of Useful Losses",
+      "court": "bench pupils",
+      "plan": "End a sustained art and take away the last trick used.",
+      "weakness": "Use a disposable flourish before staking weight on a technique.",
+      "hp_per_level": 90
+    },
+    {
+      "name": "Snow Aunt",
+      "level": 9,
+      "state": "Grown",
+      "seed": 5221,
+      "picture": "grey haired tutor at an icy lake edge carrying a pupil coat",
+      "trade": "tutor",
+      "path": "Qi Cultivation",
+      "aspect": "Way of Ice",
+      "gifts": [
+        {
+          "gift": "Forget It",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Quick Years"
+      ],
+      "description": "She was a pupil three winters ago. Her school coat has gone to her niece. The niece combs the grey hairs out of it. She hires out as a guide for the price of a new lesson. She makes a pursuer forget the trick he just used. Show her a flourish before trusting weight to the ice. She keeps a list of things to learn before her knees go.",
+      "hp_per_level": 20
+    },
+    {
+      "name": "Porridge Thief",
+      "level": 4,
+      "state": "Grown",
+      "seed": 5222,
+      "picture": "macaque lapping gruel from the ground",
+      "animal": "macaque",
+      "gifts": [
+        {
+          "gift": "Old Quarrel",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Empty Hands",
+        "Thin Thread"
+      ],
+      "description": "He once turned the pages for a travelling lecturer. Now the bowl slides out of his fingers and he laps from the floor in full sun without casting a shadow. He sets the nearest friends at each other's throats and eats their breakfast. Approach alone. Let him get nearer than anybody else before he starts a quarrel.",
+      "hollow": false
+    },
+    {
+      "name": "The Last Man on the Saw",
+      "level": 12,
+      "state": "Turning",
+      "seed": 5223,
+      "picture": "timber cutter on a sled carrying a broad axe and a tiny jar",
+      "trade": "timber cutter",
+      "path": "Body Refining",
+      "aspect": "Way of the Axe",
+      "gifts": [],
+      "ruins": [
+        "Habit",
+        "Fifteen Feet"
+      ],
+      "description": "His partner went through the ice. Now he looks sideways like a bird for the little jar his partner filled each day. He can split a laden sled with the long axe but must wait for the runners to come close. Call from the bank and offer him the back seat. He will build the whole sledge for the ride out."
+    }
+  ],
+  "Heart": [
+    {
+      "name": "The Last to Be Carried",
+      "level": 20,
+      "state": "Great",
+      "seed": 5108,
+      "picture": "stretcher bearer with one long arm and two bamboo poles on a flooded road",
+      "trade": "stretcher bearer",
+      "path": "Body Refining",
+      "gifts": [
+        {
+          "gift": "All Blood",
+          "size": "Marrow"
+        },
+        {
+          "gift": "Stop",
+          "size": "Mouthful"
+        },
+        {
+          "gift": "Second Heart",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Wrong Arm",
+        "Bell",
+        "Paper Mind"
+      ],
+      "place": "Road of Wet Feet",
+      "court": "relief bearers",
+      "plan": "Drain a crowd, stop one survivor and stand again.",
+      "weakness": "Avoid giving him a crowd. His mind is unguarded.",
+      "hp_per_level": 64
+    },
+    {
+      "name": "The Loan Widow",
+      "level": 6,
+      "state": "Grown",
+      "seed": 5224,
+      "picture": "litter bearer in patched shoulder pads carrying a ledger",
+      "trade": "litter bearer",
+      "path": "Body Refining",
+      "aspect": "Way of the Guardian",
+      "gifts": [
+        {
+          "gift": "Second Heart",
+          "size": "Mouthful"
+        }
+      ],
+      "ruins": [
+        "Will Not Close"
+      ],
+      "description": "She buys sick porters' debts for a copper each and works their shifts. The sick owe her a day's work if they live. Blood still comes through yesterday's shoulder pads. Once in a fight she stands up fresh from a killing stroke. After that each cut stays open. She wants a partner who can keep walking when she drops. Offer to take the back pole in place of a debtor."
+    },
+    {
+      "name": "Rice Drum",
+      "level": 7,
+      "state": "Grown",
+      "seed": 5225,
+      "picture": "black water buffalo with a horn looped round a post",
+      "animal": "water_buffalo",
+      "gifts": [
+        {
+          "gift": "Beat",
+          "size": "Crumb"
+        }
+      ],
+      "ruins": [
+        "Chaff",
+        "Bell"
+      ],
+      "description": "The ferry ox knows a queue by the sound of bowls. The answering thud in his chest shakes water out of them. He hooks a horn round a post to stay upright and brings the pounding early if anyone touches the grain. Tie on before approaching, keep a hand free to brace and push his horn off the post from the bank.",
+      "hollow": false
+    },
+    {
+      "name": "The Night Cook's Boy",
+      "level": 5,
+      "state": "Turning",
+      "seed": 5226,
+      "picture": "kitchen runner with a brass ladle beside a cauldron",
+      "trade": "kitchen runner",
+      "path": "Chakra",
+      "aspect": "Way of Traps",
+      "gifts": [],
+      "ruins": [
+        "Late",
+        "Open Door"
+      ],
+      "vulnerability": "LIGHTNING",
+      "description": "He ate the bit left in a ladle meant for his grandmother. His skin bunches away from a spark. He hears the dinner gong a breath after everybody else. He has rigged a cauldron of boiling broth to tip down the steps if the raiders come back for the last beds. Take the handrail path and catch the cord before he does. He wants someone to tell Grandmother he ate well.",
+      "hp_per_level": 20
+    }
+  ]
+}

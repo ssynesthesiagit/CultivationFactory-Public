@@ -87,6 +87,7 @@ Way of the Void | sealed | Where his sleeve brushed the warrant even the paper w
 Way of Force | lower | Still pushing pebbles across a tray at his age? Get him a place on a towrope before his father sees.
 Way of the Source | lower | All that pure qi and he can't say what kind it is. Sit him with the beginners and give him a bigger cushion.
 Way of Qiweaving | lower | My niece could tie a knot in her breath at seven. We made her unpick it and start a proper Way.
+Way of Primal Chaos | watched | His lump of clay followed him home from the potter's. The clerk licensed it as a dog and left room for corrections.
 Way of Death | sealed | A bell to walk a coffin home is honest work under licence. Let the corpse answer and the Jade Curtain comes for the whole household.
 Way of Spirit Companions | sealed | Call it a pet and the neighbours smile. Give it a place at supper and somebody slips your name under the inspector's door.
 Way of the Daemon | sealed | A second mouth spoke out of his collar. His own father held him down till the men from the Curtain came.

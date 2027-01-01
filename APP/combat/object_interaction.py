@@ -509,7 +509,12 @@ def holding(engine: Any, creature: Any) -> Any | None:
 
 
 def set_up(engine: Any, owner: Any, name: str, *, within_ft: int | None = None, holder: str = "", broken: bool = False, choose: str = "") -> list[Any]:
-    """Standing objects of the owner ("object": "Ward"), optionally within reach; ``broken`` includes their ruins."""
+    """Standing objects of the owner ("object": "Ward"), optionally within reach; ``broken`` includes their ruins. A creature under the
+    rule ``is_object`` is that object of its own."""
+    from .typed_executor import condition_rules
+
+    if any(rule.get("is_object") == name for rule in condition_rules(owner)):
+        return [owner]
     found = [obj for obj in engine.state.objects.values()
              if (broken or not obj.destroyed) and (bound(obj) or {}).get("owner") == owner.entity_id and str(obj.component["name"]).lower() == name.lower()
              and (not holder or bound(obj)["holder"] == holder) and (within_ft is None or engine._distance_actor_to_cell(owner, obj.position) <= within_ft)]
@@ -549,6 +554,9 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     from . import borrowed_abilities, object_rules, zones
     from .gate2_runtime_models import RuntimeObjectState
 
+    if spec.get("kind") == "eye" and zone_ids and (ring := ctx.engine.state.zones[zone_ids[0]].trigger_profile.get("ring")):
+        from .trades.formations import eye_hp
+        spec = {**spec, "hp": eye_hp(ring, formula(spec["hp"], ctx.numbers))}
     if spec.get("improve"):
         from .object_layers import improved
         spec = improved(ctx, spec)
@@ -572,6 +580,8 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     record = {"holder": getattr(holder, "entity_id", "") or "", "owner": ctx.actor.entity_id, "source": ctx.source,
               "conditions": sorted(instance_ids), "zones": sorted(zone_ids), "numbers": keep,
               "on_destroyed": list(spec.get("on_destroyed") or [])}
+    if spec.get("releases_occupants"):
+        record["releases_occupants"] = True
     if spec.get("instead") and (others := set_up(engine, ctx.actor, spec["instead"]["object"], holder=record["holder"])):
         record["instead"] = others[0].object_id
     if (area := spec.get("area_beside")) and area["kind"] == spec["kind"]:
@@ -672,6 +682,8 @@ def bound_object(ctx: Any, row: dict[str, Any]) -> None:
             from .terrain_materials import free_square
 
             position = free_square(ctx, {"name": row["name"], "within_ft": row.get("within_ft", 5)}, holder.position) or holder.position
+        elif at == "destination":
+            position = ctx.intent.destination
         elif at in SIDES:
             position = _cardinal_points(zone)[SIDES.index(at)]
         else:
@@ -823,6 +835,9 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
             remove_instance(engine, holder, iid, SOURCE)
     for zone_id in record.get("zones") or []:
         zone = engine.state.zones.get(zone_id)
+        if zone and "ring" in zone.trigger_profile and record.get("auxiliary"):
+            from .formation_gates import fallen
+            fallen(engine, zone, obj)
         left, holds = sum(not bound(post).get("auxiliary") for post in standing_posts(engine, zone_id)), record.get("holds") or {"least": 1, "free": 0}
         if zone is not None and zone.active and left >= holds["least"]:
             note(engine, record.get("source") or SOURCE, owner or record.get("owner"), f"{name} is destroyed; {left} still hold the area.")
@@ -848,6 +863,11 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
                           "source_id": record.get("source"), "struck_with": blow.source_definition_id, "at": obj.position})
         if freed:
             on_creature_event(engine, holder, "bound_object_broken", by=owner, source_id=record["source"], struck_with=blow.source_definition_id)
+    if record.get("releases_occupants"):
+        for creature in engine.state.actors.values():
+            for held in list(creature.conditions.values()):
+                if held.condition_id == typed_executor.RETURN and held.data.get("container") == obj.object_id:
+                    engine._remove_condition_instance(creature, held.data["absence_id"], record["source"])
     rows = record.get("on_destroyed") or []
     action = engine.action_catalog.get(record.get("source") or "")
     held = holder or owner  # an object that holds nobody (it carries an area): its rows are its owner's

@@ -2131,7 +2131,9 @@
    "amount": null,
    "concentration": false
   },
-  "target": {"text": "One commanded servant"},
+  "target": {
+   "text": "One commanded servant"
+  },
   "effects": [
    {
     "type": "on_event",
@@ -2201,7 +2203,9 @@
    "concentration": false,
    "text": "Until the scene ends"
   },
-  "target": {"text": "Self"},
+  "target": {
+   "text": "Self"
+  },
   "effects": [
    {
     "type": "on_event",
@@ -2732,7 +2736,9 @@
    "amount": null,
    "concentration": false
   },
-  "target": {"text": "Self"},
+  "target": {
+   "text": "Self"
+  },
   "effects": [
    {
     "type": "on_event",
@@ -14060,6 +14066,7 @@
   "effects": []
  },
  "insight.imperial-examination-laureate": {
+  "grants_aspect": true,
   "activation": {
    "economy": "passive",
    "trigger": null,
@@ -16758,6 +16765,7 @@
   "effects": []
  },
  "insight.legacy-sect-legacy": {
+  "grants_aspect": true,
   "activation": {
    "economy": "passive",
    "trigger": null,
@@ -23535,7 +23543,10 @@
    },
    {
     "type": "on_event",
-    "event": "pattern_unwoven",
+    "event": [
+     "pattern_unwoven",
+     "technique_countered"
+    ],
     "by": "self",
     "aspects": [
      "tianxia.aspect.music"
@@ -23728,6 +23739,7 @@
   ]
  },
  "insight.restricted-aspect-license": {
+  "grants_aspect": true,
   "activation": {
    "economy": "passive",
    "trigger": null,
@@ -31566,5 +31578,352 @@
    }
   ],
   "wheel_power": true
+ },
+ "insight.seventh-form": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "compose": true
+  }
+ },
+ "insight.kind-friends": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "ally_growth": 5
+  }
+ },
+ "insight.plug-the-mouth": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "survive": 3
+  }
+ },
+ "insight.mud-on-the-boots": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "change_step": 10
+  }
+ },
+ "insight.nobody-home": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "form_trait": {
+   "family": "raw_chaos",
+   "mental": 4
+  }
+ },
+ "insight.crooked-gardener": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.miners-ear": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "gain_sense",
+      "applies_to": "self",
+      "sense": "tremorsense",
+      "range_ft": 30,
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "insight.the-beast-came-back": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "field_rules": {
+   "promise_back": {
+    "of": "tianxia.talent.harvesting_gathering.given_not_taken",
+    "from": 4
+   }
+  }
+ },
+ "insight.third-night-nerves": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "field_rules": {
+   "extra_turn": 1
+  },
+  "blocks": [
+   {
+    "block": "defense",
+    "defenses": [
+     {
+      "kind": "save_advantage",
+      "against": [
+       "exhaustion"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "insight.ripe-and-aware-of-it": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "Own Leaf",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "self",
+    "max_hp_divisor": 2
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "cp",
+    "formula": "4*pb"
+   }
+  ],
+  "use_limit": "once_per_long_rest",
+  "trade_cost": "Own Leaf"
+ },
+ "insight.the-tree-with-your-name-on-it": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "Heirloom",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self"
+   }
+  ],
+  "free": true,
+  "trade_cost": "Heirloom",
+  "use_limit": "once_per_long_rest"
+ },
+ "insight.nothing-is-a-weed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "field_rules": {
+   "waive_mark": true,
+   "pickups_of": "tianxia.talent.harvesting_gathering.three_things_grow_here"
+  }
+ },
+ "insight.counts-doors": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.mud-on-the-knees": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.drill-yard-throat": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.left-handed-ring": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.tomb-openers-patience": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.house-on-a-vein": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.the-gates-know-my-friends": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "insight.ninth-seat": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
  }
 }

@@ -37,7 +37,7 @@ def opening_fight(tmp_path):
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"ask": aid == ME}))
+        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"all": "ask" if aid == ME else "auto"}))
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(
         bundles, ids,
@@ -116,7 +116,7 @@ def prefight_fight(data_dir, preflight):
         document["identity"]["display_name"] = NAMES[aid]
         document["ability_scores_and_statistics"]["hit_points"]["maximum"] = 200
         document["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
-        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"ask": aid == ME}))
+        bundles.append(compile_character(document, actor_id=aid, reaction_plan={"all": "ask" if aid == ME else "auto"}))
     preflight(bundles[0], bundles[1])
     combat = CombatService(ROOT, data_dir)
     mid = combat._finish_factory_match(

@@ -556,6 +556,14 @@ def _technique_barred(actor: Any, action: Any) -> bool:
 
 
 def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
+    if action is not None and (source := action.parameters.get("field_release")):
+        from .keyed_fields import charged
+        if not charged(engine, source):
+            return False
+    if action is not None and (action.parameters.get("exchange_stock") or action.parameters.get("transfer_pool")):
+        from .living_sources import allowed
+        if not allowed(engine, actor, action):
+            return False
     if action is not None and _technique_barred(actor, action):
         return False
     if action is not None and any(row.get("minimum_speed_ft") and engine._effective_speed(actor) < row["minimum_speed_ft"]

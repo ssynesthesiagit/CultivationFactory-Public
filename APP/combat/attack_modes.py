@@ -119,7 +119,7 @@ def crossing_cover(engine, actor, target, source_id=None):
     cover = ac = 0
     for zone in zones.typed_zones(engine):
         for row in (zone.trigger_profile or {}).get('shot_cover') or ():
-            if not zones.continuous_rule_applies(engine, zone, target, {'who': row.get('who') or 'any'}):
+            if not zones.continuous_rule_applies(engine, zone, target, {'who': row.get('who') or 'any', 'while': row.get('while')}):
                 continue
             if row.get('weapon') and not _weapon_shot(engine, source_id):
                 continue
@@ -406,6 +406,14 @@ def owned_modes(engine, attacker, target, ranged):
     from .typed_executor import bears_mark, condition_rule_instances
 
     rows = []
+    for held, rule in condition_rule_instances(target):
+        if rule.get("disadvantage_from") == attacker.entity_id:
+            rows.append(("DISADVANTAGE", "", source(engine, "DISADVANTAGE", effect=held.data["label"], owner=target)))
+        if mode := rule.get("attacked_mode"):
+            rows.append((mode, "", source(engine, mode, effect=held.data["label"], owner=target)))
+    if engine.state.zones:
+        from .formation_laws import hinders
+        rows += [("DISADVANTAGE", "", source(engine, "DISADVANTAGE", effect=name, owner=target)) for name in hinders(engine, attacker, target)]
     for held, rule in condition_rule_instances(attacker):  # {"state": "not crowded 5", "mode": "ADVANTAGE"}: its attacks on a creature in that state
         if _near_giver(engine, held, target) or (rule.get("advantage_against_mark") and
                 bears_mark(target, held.source_actor_id, rule["advantage_against_mark"])):
@@ -506,6 +514,8 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
     tokens.extend(effect.get('remove_modes') or ())
     if target is not None:
         for held, rule in condition_rule_instances(target):
+            if rule.get("deny_incoming_advantage"):
+                tokens.append("ADVANTAGE")
             if reach := rule.get("reveal_to_team_ft"):
                 viewer = engine.state.actors[held.source_actor_id]
                 if attacker.team_id == viewer.team_id and engine._distance_actor_to_actor(attacker, viewer) <= reach:

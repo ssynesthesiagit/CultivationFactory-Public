@@ -29,6 +29,8 @@ NEVER = 21  # "cannot score critical hits": no die reaches it (a natural 20 stil
 
 def lowest(engine, attacker, target, spec, *, typed_ctx=None):
     answers = []
+    if getattr(engine, "labyrinth", None) and (threshold := engine.ruin(target, "critical_at")):
+        answers.append(threshold)
     frame = getattr(engine, '_typed_critical_scope', None)
     if typed_ctx is None and frame and frame[0].actor is attacker and frame[1] is target and frame[2] is spec:
         typed_ctx = frame[0]
@@ -62,6 +64,8 @@ def qualifies(engine, attacker, target, spec, roll, intent, threshold):
 def resolve(engine, attacker, target, spec, roll, intent, source, threshold, *, qualified=None):
     from .loadout import confirmed_paid_roll
     critical = qualifies(engine, attacker, target, spec, roll, intent, threshold) if qualified is None else qualified
+    if critical and any(c.data.get("rule", {}).get("no_critical_hits") for c in target.conditions.values()):
+        critical = False
     if threshold != 20 or critical and (roll.natural_result or 0) < threshold:
         engine._append_event('ATTACK_CRITICAL_RESOLVED', source, actor_id=attacker.entity_id,
                              target_ids=(target.entity_id,), payload={'roll_id': roll.roll_id,

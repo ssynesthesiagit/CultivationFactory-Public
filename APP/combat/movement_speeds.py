@@ -209,6 +209,8 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
                     raise ValueError('fly_speed_percent must be an integer percentage of Fly Speed')
                 percent = min(percent, value)
             feet = feet * percent // 100
+            for limit in motion._active(engine, actor, "fly_cap"):
+                feet = min(feet, limit["ft"])
             with grant_basis(engine, actor):
                 if engine._effective_speed(actor) <= 0:
                     feet = 0
@@ -218,6 +220,8 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
             if halved_by_state(engine, actor) or any(m.target_field == 'speed_halved' and m.movement_mode == mode and not m.consumed
                                                      for m in actor.modifiers.values()):
                 feet //= 2
+        if engine.labyrinth and (limit := engine.ruin(actor, "speed_cap")):
+            feet = min(feet, limit)
         return SpeedReading(carry.speed_limit(engine, actor, feet), keyed_zero=before_keyed > 0 and feet == 0)
     finally:
         if entered:

@@ -149,7 +149,7 @@ def _owner_bundle(talents, *, insight=True, cl=11):
         {'name': 'Stamina', 'max': 30}]
     if insight:
         document['aspects_and_talents']['cultivation_insight_record_ids'] = [BODY_AS_CENTER_INSIGHT]
-    return compile_character(document, actor_id=OWNER, reaction_plan={'ask': True})
+    return compile_character(document, actor_id=OWNER, reaction_plan={"all": "ask"})
 
 
 def _variant(bundle, name):

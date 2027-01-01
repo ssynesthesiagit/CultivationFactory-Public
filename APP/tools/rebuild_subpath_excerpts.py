@@ -17,8 +17,9 @@ APP = Path(__file__).resolve().parents[1]
 if str(APP) not in sys.path:
     sys.path.insert(0, str(APP))
 
-from non_aspect_authority.owner_subpaths import TIERS
+from path_keys import PATHS
 from non_aspect_authority.subpath_excerpts import (
+    ENTRY_BOOKS,
     Heading,
     _books,
     _read_book,
@@ -32,12 +33,7 @@ INDEX_EXCERPTS = "subpath_index_excerpts.json"
 OWNER_EXCERPTS = "owner_subpath_excerpts.json"
 _LEADING_NUMBER_RE = re.compile(r"^\d+\s+")
 _CL_RE = re.compile(r"^CL\s*(\d+)\s*(?:\u2014|-|\u2013)\s*(.+)$")
-# Bible Book 3 books that carry entries: file, id prefix, owning Path, entry heading level.
-_ENTRY_BOOKS = (
-    ("03_paths_and_subpaths/01_body_refining_subpaths.md", "tianxia.subpath.body", "tianxia.path.body_refining", 2),
-    ("03_paths_and_subpaths/02_qi_cultivation_subpaths.md", "tianxia.subpath.qi", "tianxia.path.qi_cultivation", 3),
-    ("03_paths_and_subpaths/03_spirit_awakening_traditions.md", "tianxia.tradition.spirit", "tianxia.path.spirit_awakening", 2),
-)
+
 
 
 def _slug(text: str) -> str:
@@ -70,7 +66,7 @@ def bible_entries(bible: Path) -> list[dict]:
     """
     entries: list[dict] = []
     seen: set[str] = set()
-    for rel_path, prefix, path_id, level in _ENTRY_BOOKS:
+    for rel_path, prefix, path_id, level in ENTRY_BOOKS:
         book = _read_book(bible, rel_path)
         for index, heading in enumerate(book.headings):
             if heading.level != level or _CL_RE.match(heading.raw) or heading.raw.startswith("Cultivation Level "):
@@ -92,8 +88,8 @@ def bible_entries(bible: Path) -> list[dict]:
             display_name = re.sub(r"^\d+\.\s*", "", heading.raw)
             canonical_id = f"{prefix}.{_slug(display_name)}"
             tiers = tuple(tier for tier, _name in features)
-            if tiers != TIERS:
-                raise ValueError(f"{canonical_id}: feature tiers {tiers}, expected {TIERS}")
+            if tiers != PATHS[path_id]["subpath_levels"]:
+                raise ValueError(f"{canonical_id}: feature tiers {tiers}, expected {PATHS[path_id]['subpath_levels']}")
             if canonical_id in seen:
                 raise ValueError(f"{canonical_id}: duplicate Bible entry heading")
             seen.add(canonical_id)

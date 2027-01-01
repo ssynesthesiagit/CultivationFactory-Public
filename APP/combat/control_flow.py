@@ -38,16 +38,6 @@ def response_failure_pending(exc=None):
     return RESPONSE_FRAME.get() is not None or isinstance(exc, ResponseFailure)
 
 
-class OptionalFollowupTargetConflict(ValueError):
-    """More than one plug-in answered the one-owner optional_followup_target seam.
-
-    Transactional: the caller rolls back. A discovery pass that answers prompts
-    with a synthetic decline may catch exactly this rejection, because the
-    decline can leave another consumer as the only apparent answer; every other
-    error still surfaces (combat/gate5_service.py).
-    """
-
-
 _LISTING = {"legal_candidates", "_action_candidates", "_candidates", "_move_candidates", "vetoing_hooks"}
 
 

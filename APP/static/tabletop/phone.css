@@ -13,7 +13,7 @@ body.tt-table { --pad: var(--space-2); grid-template: auto auto minmax(0, 1fr) /
 
 /* ---------- turn order and menu */
 .tt-table > .tt-top { gap: var(--space-2); min-height: 0; padding: 0 var(--pad); }
-.tt-top > .tt-brand, .tt-initiative li:not(.is-current) button > span:last-child, #ttInitiative .meter { display: none; }
+.tt-top > .tt-brand, .tt-initiative li:not(.is-current) .tt-face + span, #ttInitiative .meter { display: none; }
 .tt-round { font-size: var(--text-md); }
 .tt-initiative { scrollbar-width: none; }
 .tt-initiative li { flex: none; min-width: 44px; }
@@ -67,7 +67,9 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
 .tt-dock { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .tt-dock > .turn, .tt-moving { display: contents; }
 .tt-dock .turn > .pips { order: -2; flex: 1 0 100%; min-height: 24px; margin-bottom: calc(-1 * var(--space-2)); align-items: center; }
-.tt-dock .pips { flex-wrap: nowrap; gap: 0 var(--space-3); white-space: nowrap; }
+.tt-dock .pips { flex-wrap: nowrap; gap: 0 var(--space-2); white-space: nowrap; }
+body:is(:not([data-drawer]), [data-drawer=""]) .tt-dock .turn-pool { display: block; margin-left: auto; overflow: hidden; text-overflow: ellipsis; color: var(--cf-gold-text); }
+.tt-dock .pip::before { width: 7px; height: 7px; margin-right: 3px; }
 .tt-dock > .pinned { order: -1; flex: 0 0 calc(100% + 2 * var(--pad)); flex-wrap: nowrap; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
 .tt-dock > .pinned[hidden] { display: none; }
 .pinned > .btn { display: grid; align-content: center; max-width: min(44vw, 176px); height: 46px; padding: 3px var(--space-2); font-size: var(--text-sm); line-height: 19px; text-align: left; }
@@ -87,6 +89,7 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
 .tt-dock .search .input { font-size: 16px; } /* a smaller field makes the phone zoom in */
 .tt-dock .search:not(:focus-within, :has(input:not(:placeholder-shown))) .input { width: 44px; }
 .tt-dock-body .entry-head { min-height: 44px; }
+.tt-dock-body .way-chip.is-refused:has(.why:not(:empty)) .facts { display: none; }
 .tt-dock-body .sections { display: flex; flex-direction: column; }
 .tt-dock-body section:not(:has(> :not(details) .entry-head)) { order: 1; } /* nothing ready there: last */
 
@@ -125,7 +128,7 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
 .tt-dialog.tt-picker { width: 100vw; height: 94dvh; }
 .tt-dialog[open] { animation-name: tt-rise-in; }
 .tt-dialog-close .tt-tool { width: 44px; margin-top: -4px; }
-.tt-dialog :is(select, input:is([type="search"], [type="number"], :not([type]))), .tt-dialog label:has(> input), .tt-dialog summary, .tt-answers > .tt-tool, .tt-reaction-entry > .tt-primary { min-height: 44px; }
+.tt-dialog :is(select, input:is([type="search"], [type="number"], :not([type]))), .tt-dialog label:has(> input), .tt-dialog summary, .tt-answers > .tt-tool { min-height: 44px; }
 .tt-dialog summary { padding-block: 10px; }
 .tt-answers > .tt-tool { flex: 1 1 auto; justify-content: center; }
 .tt-picker-field { flex: 1 1 40%; }

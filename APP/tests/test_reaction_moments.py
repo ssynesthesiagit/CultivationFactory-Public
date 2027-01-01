@@ -8,7 +8,7 @@ from pathlib import Path
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
-from combat.gate2_runtime_models import Position
+from combat.gate2_runtime_models import ActionIntent, Position
 from tests.generic_reactions_support import FOE, FOE_SHEET, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +124,8 @@ def test_an_ally_about_to_drop_to_zero_can_be_saved():
     engine = _engine([_row("ally_drop_to_zero", heal, range_ft=30)])
     ally = engine.state.actors[ALLY]
     ally.current_hp = 8
-    left = typed_reactions._offer_drop_to_zero_or_bloodied(engine, ally, engine.state.actors[FOE], 12, 0, FOE)
+    left = typed_reactions.on_damage_final(engine, ally, 12, "FORCE", "test", FOE,
+                                           ActionIntent(intent_id="i", decision_id="d", candidate_id="c", state_version=0, actor_id=FOE, target_ids=(ALLY,)))
     assert left == 2 and not engine.state.actors[REACTOR].reaction_available
 
 
@@ -140,3 +141,56 @@ def test_grapples_and_named_follow_ups():
     engine = _engine([counter, follow])
     typed_reactions._run_generic_effects(engine, engine.state.actors[REACTOR], engine.state.actors[FOE], counter, [])
     assert _fired(engine) and engine.state.actors[REACTOR].reaction_available  # the follow-up rides it
+
+
+MARK = [{"type": "mark", "mark": "Waning Mark", "applies_to": "attacker", "duration": {"kind": "until_end_of_your_next_turn"}}]
+COUNTER = [{"type": "damage", "flat": 30, "applies_to": "attacker", "damage_types": ["force"]}]
+
+
+def _round(rows: list[dict], foes: int = 2, acting: int = 0):
+    """A round after the reactor's own turn: its foes act one after the other, and ``acting`` is the one whose turn it is."""
+    names = [FOE, "actor:factory.foe_b", "actor:factory.foe_c"][:foes]
+    bundles = (compile_character(SHEET, actor_id=REACTOR, typed_authority={"mechanics": {}}), *(foe_bundle(name, cl=10) for name in names))
+    engine = Gate2Engine(ROOT, match_seed="MOMENTS", typed_bundles=bundles, roster_setup={
+        "primary_actor_ids": [REACTOR, *names], "team_by_actor": {REACTOR: "team:a", **dict.fromkeys(names, "team:b")}})
+    engine.typed_reaction_rows[REACTOR] = [{**row, "feature_id": f"TEST_{number}"} for number, row in enumerate(rows)]
+    engine.state.initiative_order, engine.state.current_actor_id = [REACTOR, *names], names[acting]
+    for place, foe in enumerate(map(engine.state.actors.get, names)):
+        foe.position, foe.maximum_hp, foe.current_hp = Position(x=6, y=5 + place), 100, 100
+    engine.state.actors[REACTOR].position = Position(x=5, y=6)
+    engine.state.actors[names[acting]].action_available = False  # its Action is what the reactor answers
+    return engine, engine.state.actors[REACTOR], [engine.state.actors[name] for name in names]
+
+
+def _used(engine: Gate2Engine) -> set[str]:
+    return {e.source_definition_id for e in engine.events if e.event_type == "REACTION_WINDOW_OPENED" and e.actor_id == REACTOR}
+
+
+def test_auto_keeps_the_reaction_for_a_strong_counter_while_foes_are_still_to_act():
+    """A mark for a foe's step waits, and the next foe's hit meets the counter; the last foe's step is answered with the mark."""
+    rows = [_row("enters_range", MARK, range_ft=10), _row("hit", COUNTER)]
+    step = Position(x=9, y=6), Position(x=7, y=6)
+    engine, reactor, foes = _round(rows, foes=3)
+    typed_reactions.on_moved_geometry(engine, foes[0], *step)
+    assert reactor.reaction_available and not _used(engine)
+    engine.state.current_actor_id = foes[1].entity_id
+    typed_reactions.on_attack_hit(engine, foes[1], reactor, {"range_ft": None}, 25, 15, 14)
+    assert _used(engine) == {"TEST_1"} and foes[1].current_hp == 70
+
+    engine, reactor, foes = _round(rows, foes=3, acting=2)
+    typed_reactions.on_moved_geometry(engine, foes[2], *step)
+    assert _used(engine) == {"TEST_0"} and not reactor.reaction_available
+
+
+def test_auto_takes_the_best_of_two_answers_and_the_one_that_keeps_it_standing():
+    guard = [{"type": "damage_modifier", "flat": 10, "applies_to": "self"}]
+    engine, reactor, foes = _round([_row("damaged", MARK), _row("damaged", guard)])
+    assert typed_reactions.on_damage(engine, reactor, 20, 0, "test:attack", foes[0].entity_id) == 10
+    assert _used(engine) == {"TEST_1"}
+
+    stand = [{"type": "hold_at_1hp", "applies_to": "self"}]
+    for life, used in ((60, "TEST_0"), (15, "TEST_1")):  # thirty damage: a wound, or the end that a guard of ten does not turn
+        engine, reactor, foes = _round([_row("damaged", guard), _row("drop_to_zero", stand)], acting=1)
+        reactor.current_hp = life
+        typed_reactions.on_damage(engine, reactor, 30, 0, "test:attack", foes[1].entity_id)
+        assert _used(engine) == {used}

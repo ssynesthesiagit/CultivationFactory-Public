@@ -77,6 +77,8 @@ from typing import Any
 
 from .event_filters import widest
 from . import blessings
+from .reaction_moment import Answer, Moment, roll_store
+from .reaction_plan import off, player_decision
 from .cultivation_access import cl
 from .paid_relocation import activation
 
@@ -118,7 +120,7 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
             for name, effects in (change.get("then") or {}).items():
                 then.setdefault(name, []).extend(effects)
         made.append({**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",
-                     **{name: value for name, value in rule.items() if name not in ("costs", "ask")}, "always_ask": bool(rule.get("ask")), "ways": rule.get("costs") or [{}],
+                     **{name: value for name, value in rule.items() if name != "costs"}, "ways": rule.get("costs") or [{}],
                      "key": f"{row['feature_id']}/{index}", "numbers": numbers, "then": then,
                      "uses": total([rule.get("uses", 1)]),
                      "dice": next((dice for low, high, *dice in rule.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None),
@@ -381,6 +383,11 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     if row["op"] == "none":
         if not result:
             return False
+    elif row["when"] == "below_value":
+        if roll.natural_result >= row["value"]:
+            return False
+    elif row.get("choose_extreme") and actor.entity_id in (getattr(engine, "typed_ask_reactors", None) or ()):
+        pass
     elif row["when"] == "can_crit":
         if not roll.natural_result < (context["spec"] or {}).get("critical_threshold", 20) <= 20:
             return False
@@ -405,7 +412,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if not own and row.get("range_ft") and user is actor and gap_ft(engine, actor, roller, row.get("or_mark")) > widest(engine, actor, row, "range_ft"):
         return False
-    if not own and row.get("see") and not stealth.sees(engine, actor, roller):
+    if not own and row.get("see") and not (row.get("choose_extreme") and context.get("target_id") == actor.entity_id) and not stealth.sees(engine, actor, roller):
         return False
     return not row.get("reaction") or _can_react(engine, user, row)
 
@@ -413,6 +420,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
 def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any, open_rows: list) -> bool:
     """Whether a fixed change turns the outcome, alone or together with the others open as well: a paid one with those that cost
     nothing, a free one with every one its owner can pay for, so that the free one comes first and the paid one decides."""
+    if row["when"] == "below_value":
+        return True
     if row.get("branches"):
         return not row.get("within_die") or context["ac"] - roll.total <= _signed(engine, row, actor, roller, roll)
     if row["op"] not in ("bonus", "plain") and (not row.get("value") or row["when"] == "before"):
@@ -447,35 +456,25 @@ def _roll_name(engine: Any, context: dict[str, Any]) -> str:
     return source.split("#", 1)[0].rsplit(":", 1)[-1].rsplit(".", 1)[-1].replace("_", " ").replace("-", " ").title()
 
 
-def _accepts(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any,
-             price: list[tuple[str, int]]) -> bool:
-    """The AI decides for itself. Somebody played by hand is asked Use / Pass on its own turn, and on the others' turns
-    when its Reactions are set to Ask me."""
-    from .typed_reactions import _consent
+def _about(engine: Any, roller: Any, context: dict[str, Any], roll: Any, hidden: bool = False) -> dict[str, Any]:
+    """What a question about this roll tells; ``hidden``: not what the die shows."""
+    kind = context["kind"]
+    return {"actor_id": context["source_actor_id"] if kind == "save" else roller.entity_id if kind == "attack" else None,
+            "target_id": roller.entity_id, "source_id": context["source_id"], "roll_kind": kind, "action_name": _roll_name(engine, context),
+            "roll_record_id": roll.roll_id, "roll_roller_id": roller.entity_id, "roll_ability": context["ability"],
+            "roll_dc": context["dc"], **({} if hidden else {"roll_natural": roll.natural_result, "roll_total": roll.total}),
+            "roll_outcome": {True: "success", False: "failure", None: "unknown"}[None if hidden else succeeded(engine, context, roll)],
+            "roll_victim_id": context["target_id"] if kind == "attack" else None}
 
-    if not price and not row.get("reaction") and not row.get("optional") and row.get("limit") in (None, "target_turn"):
-        return True  # always there: "+2 AC against it"
-    chooser = _user(engine, row, actor, roller)
-    if (chooser.entity_id not in (getattr(engine, "typed_ask_reactors", None) or ())
-            or not (row.get("ask") or row.get("always_ask") or engine.state.current_actor_id == chooser.entity_id)):
-        return _worth_it(engine, actor, row, roller, context, roll)
-    from .decision_text import costs_text
 
-    kind, uses = context["kind"], row["uses"]
+def _answer(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any, price: list[tuple[str, int]]) -> Answer:
+    """The option as an answer to the roll; one that is always there ("+2 AC against it") is nobody's choice."""
+    uses, friend = row["uses"], roller.team_id == actor.team_id
     left = f" ({uses - _used(engine, actor, row, roller)} of {uses} uses left this fight)" if uses > 1 else ""
-    moment = (f"D20_REROLL_{kind.upper()}" if roller is actor or row["when"] == "hit"
-              else "D20_REROLL_ALLY" if roller.team_id == actor.team_id else "D20_REWRITE_ROLL")
-    return _consent(engine, {"feature_id": row["feature_id"], "ask": True}, chooser, moment, trigger={
-        "actor_id": context["source_actor_id"] if kind == "save" else roller.entity_id if kind == "attack" else None,
-        "target_id": roller.entity_id, "source_id": context["source_id"], "roll_kind": kind,
-        "action_name": _roll_name(engine, context),
-        "d20_rewrite_name": row["name"] + (f": {_kept(actor, row, roller.team_id == actor.team_id)[1]}" if row.get("stored") else "") + left,
-        "cost": ("Reaction + " if row.get("reaction") else "") + (costs_text(price) or "no resource cost"),
-        "paying_pool": next((pool for pool, _amount in price if pool != _POOLS["focus"]), ""),
-        "roll_record_id": roll.roll_id, "roll_roller_id": roller.entity_id, "roll_ability": context["ability"],
-        "roll_dc": context["dc"], **({} if row["when"] == "before" else {"roll_natural": roll.natural_result, "roll_total": roll.total}),
-        "roll_outcome": {True: "success", False: "failure", None: "unknown"}[None if row["when"] == "before" else succeeded(engine, context, roll)],
-        "roll_victim_id": context["target_id"] if kind == "attack" else None})
+    kept = f": {_kept(actor, row, friend)[1]}" if row.get("stored") else ""
+    return Answer({**row, "costs": [{"resource_id": pool, "amount": amount} for pool, amount in price]}, _user(engine, row, actor, roller),
+                  lambda: not _worth_it(engine, actor, row, roller, context, roll), settled=not player_decision(row), name=row["name"] + kept + left,
+                  **({"choose": {"20": "Make it a 20", "1": "Make it a 1"}, "usual": "20" if friend else "1"} if row.get("choose_extreme") else {}))
 
 
 def _hampered(roll: Any, friend: bool) -> bool:
@@ -581,7 +580,8 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
                 engine._record_roll(die)
                 rolled = max(rolled, die.total)
             if row.get("counter") and roller.reaction_available and cl(engine, roller.entity_id) >= row["numbers"]["cl"]:
-                roller.reaction_available = False
+                from .reaction_spent import take
+                take(engine, roller, source, (actor.entity_id,))
                 if engine._roll_save(roller, row["counter"], row["numbers"]["save_dc"], source).total >= row["numbers"]["save_dc"]:
                     rolled //= 2
         if before := (row.get("menu") or {}).get("before"):
@@ -633,6 +633,17 @@ def _branch(engine, actor, row, roller, context, roll):
     return choices.get(chosen[0]) if chosen else None
 
 
+def _group_answers(m):
+    """One answer for every failure of the group: the first pays, the others follow."""
+    (row, roller, context, price), *_ = m.entries
+    if not (yield _answer(m.engine, m.actor, row, roller, context, m.rolls[roller.entity_id], price)):
+        return
+    for _, target, frame, _ in m.entries:
+        with m.engine.d20_scope(frame):
+            m.rolls[target.entity_id] = _use(m.engine, m.actor, row, target, frame, m.rolls[target.entity_id], price)
+        row, price = {**row, "limit": None, "then": {}}, []
+
+
 def grouped_saves(engine, draws, group):
     """Stream ordinary saves; hold a qualifying failure until its companions have rolled."""
     for draw in draws:
@@ -642,36 +653,51 @@ def grouped_saves(engine, draws, group):
         pending = [draw, *draws]
         rolls = {item[0].entity_id: item[-2] for item in pending}
         for (owner, _), entries in group.items():
-            actor = engine.state.actors[owner]
-            row, roller, context, price = entries[0]
-            if (len(entries) < row["group_failures"] and engine.state.current_actor_id != owner) or not _accepts(engine, actor, row, roller, context, rolls[roller.entity_id], price):
-                continue
-            for _, target, frame, _ in entries:
-                with engine.d20_scope(frame):
-                    rolls[target.entity_id] = _use(engine, actor, row, target, frame, rolls[target.entity_id], price)
-                row, price = {**row, "limit": None, "then": {}}, []
+            row, roller, context, _price_ = entries[0]
+            if len(entries) >= row["group_failures"] or engine.state.current_actor_id == owner:
+                Moment(engine, "D20_REROLL_SAVE", _group_answers, _about(engine, roller, context, rolls[roller.entity_id]),
+                       actor=engine.state.actors[owner], entries=entries, rolls=rolls).run()
         for item in pending:
             yield (*item[:-2], rolls[item[0].entity_id], item[-1])
 
 
 def rewrite(engine: Any, roll: Any) -> Any:
     """The final roll, after every ability that may change it has been used or passed on."""
-    rows = [pair for pair in _rows(engine) if not pair[1].get("held_back")]
+    rows = [pair for pair in _rows(engine) if not off(engine, pair[0].entity_id, pair[1])]
     roller = engine.state.actors.get(roll.actor_id)
     if roller:
-        rows.extend((roller if rule.get("chooser") == "target" else engine.state.actors[c.source_actor_id], {**rule, "held": c})
+        rows.extend((roller if rule.get("chooser") == "target" else engine.state.actors[c.source_actor_id], {**rule, "block": BLOCK, "held": c})
                     for c in roller.conditions.values() if (rule := c.data.get("rewrite")) and not c.condition_id.startswith("condition:typed.suppressed."))
     context = engine.d20_context(roll) if rows else None
     if context is None or roller is None or roll.natural_result is None or context["auto_fail"]:
         return roll
     kinds = {context["kind"], "death_save" if roll.reason == "SAVE:death" else None}
     rows = sorted((pair for pair in rows if kinds & {*pair[1]["rolls"]}),
-                  key=lambda pair: (pair[1]["when"] != "before", _ORDER.get(pair[1]["op"], 1), bool(pair[1].get("dice")), _paid(pair[1]), pair[0].entity_id, pair[1]["key"]))
-    done, rerolled = set(), False
-    while True:
-        for actor, row in rows:
-            option = (actor.entity_id, row["feature_id"], row["name"])  # one printed option is asked once, however many entries spell it out
-            if option in done or (rerolled and (row["op"] in _DICE or row["when"] == "good")):  # not the roll that made the debt
+                  key=lambda pair: (_ORDER.get(pair[1]["op"], 1), bool(pair[1].get("dice")), _paid(pair[1]), pair[0].entity_id, pair[1]["key"]))
+    done: set = set()  # one printed option is asked once, however many entries spell it out
+    checkpoint = f"D20_REROLL_{context['kind'].upper()}"
+    for hidden in (True, False):  # an answer that may not know the die is asked before it is told
+        if not any((row["when"] == "before") is hidden for _, row in rows):
+            continue
+        from .typed_reactions import after_roll
+
+        moment = Moment(engine, "D20_REROLL_HIDDEN" if hidden else checkpoint, _rewrite_answers, _about(engine, roller, context, roll, hidden),
+                        store=None if hidden or context["dc"] is context["ac"] is None else roll_store(engine), ahead=None if hidden else after_roll, hidden=hidden,
+                        rows=rows, roller=roller, context=context, roll=roll, done=done, rerolled=False)
+        moment.run()
+        roll = moment.roll
+    return roll
+
+
+def _rewrite_answers(m: Any) -> Any:
+    engine, roller, context = m.engine, m.roller, m.context
+    seen, asked_again = set(m.done), True
+    while asked_again:  # after each change the roll stands differently: from the start
+        asked_again = False
+        for actor, row in m.rows:
+            option = (actor.entity_id, row["feature_id"], row["name"])
+            if (row["when"] == "before") is not m.hidden or option in seen \
+                    or m.rerolled and (row["op"] in _DICE or row["when"] == "good"):  # not the roll that made the debt
                 continue
             if row.get("share_payment") and engine._active_intent and (actor.entity_id, row["feature_id"]) in engine._active_intent._shared_answers:
                 row = {**row, "reaction": False, "optional": True, "limit": None, "once": None, "ways": [{}], "then": {}}
@@ -680,37 +706,42 @@ def rewrite(engine: Any, roll: Any) -> Any:
                 if grant := no_cost(engine, actor, row):
                     row = {**row, "ways": [{}], "waiver": grant}
             price = _price(actor, row)
-            if price is None or not _qualifies(engine, actor, row, roller, context, roll) or not _matters(
-                    engine, actor, row, roller, context, roll, [pair for pair in rows if (pair[0].entity_id, pair[1]["key"]) not in done]):
+            if price is None or not _qualifies(engine, actor, row, roller, context, m.roll) \
+                    or not _matters(engine, actor, row, roller, context, m.roll, m.rows):
                 continue
-            if row.get("group_failures"):
-                done.add(option)
-                if (group := engine._d20_scopes[-1].get("save_group")) is not None and not succeeded(engine, context, roll):
-                    group.setdefault((actor.entity_id, row["key"]), []).append((row, roller, context, price))
+            seen.add(option)
+            grouped = row.get("group_failures")
+            if grouped and (engine._d20_scopes[-1].get("save_group") is None or succeeded(engine, context, m.roll)):
                 continue
-            done.add(option)
+            used = yield Answer(row, actor, settled=True) if grouped or row.get("branches") else _answer(engine, actor, row, roller, context, m.roll, price)
+            if used is None:  # only looked at
+                continue
+            m.done.add(option)
+            if row.get("choose_extreme"):
+                row = {**row, "value": int(used or 1)}
+            if grouped:
+                engine._d20_scopes[-1]["save_group"].setdefault((actor.entity_id, row["key"]), []).append((row, roller, context, price))
+                continue
             if row.get("branches"):
                 engine._remove_condition_instance(roller, row["held"].instance_id, row["feature_id"])
-                row = _branch(engine, actor, row, roller, context, roll)
+                row = _branch(engine, actor, row, roller, context, m.roll)
                 if not row:
                     continue
                 row.pop("held")
-                accepted = True
-            else:
-                accepted = _accepts(engine, actor, row, roller, context, roll, price)
-            if (held := row.get("held")) and not row.get("recurring") and (accepted or row.get("consume") == "next"):
+            if (held := row.get("held")) and not row.get("recurring") and (used or row.get("consume") == "next"):
                 if row.get("upkeep"):
                     engine._update_condition_data(roller, held, {**held.data, "rewrite": {**held.data["rewrite"], "ways": row["upkeep"]}}, row["feature_id"])
                 elif row.get("on"):  # a stored die on an independent mark or blessing
                     engine._update_condition_data(roller, held, {k: v for k, v in held.data.items() if k != "rewrite"}, row["feature_id"])
                 else:
                     engine._remove_condition_instance(roller, held.instance_id, row["feature_id"])
-            if accepted:
-                roll = _use(engine, actor, row, roller, context, roll, price)
-                rerolled = rerolled or row["op"] in _DICE
-                break  # the roll stands differently now: ask again from the start
-        else:
-            return roll
+            if used:
+                m.roll = _use(engine, actor, row, roller, context, m.roll, price)
+                m.rerolled = m.rerolled or row["op"] in _DICE
+                m.event = _about(engine, roller, context, m.roll, m.hidden)
+                m.best.clear()
+                asked_again = True
+                break
 
 
 def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
@@ -758,10 +789,12 @@ def decision_text(engine: Any, context: dict[str, Any], printed_rules: dict[str,
     """The question names the printed option it is about and shows that option's own line."""
     from .decision_text import plain
 
-    name = (context.get("choice_trigger") or {}).get("d20_rewrite_name")
-    if not name:
+    trigger = context.get("choice_trigger") or {}
+    if not str(trigger.get("checkpoint")).startswith("D20_REROLL") or len(trigger["window"]["answers"]) > 1:
         return None
-    feature = str(context.get("reaction_source_id") or "").removeprefix("reaction:typed.")
-    printed = (line.removeprefix("- ") for line in plain(printed_rules.get(feature, "")).splitlines())
+    answer, = trigger["window"]["answers"]
+    name = answer["name"]
+    printed = (line.removeprefix("- ") for line in plain(printed_rules.get(answer["feature_id"], "")).splitlines())
     line = next((line for line in printed if line.startswith(name.split(" (")[0] + ":")), None)
-    return {"name": name, **({"summary": line} if line else {})}
+    return {"name": name, "cost": ("Reaction + " if answer["takes_reaction"] else "") + (answer["price"] or "no resource cost"),
+            **({"summary": line} if line else {})}

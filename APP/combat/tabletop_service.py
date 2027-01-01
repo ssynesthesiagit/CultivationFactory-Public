@@ -502,6 +502,17 @@ class TabletopService:
         return {"status": "REACTION_REQUIRED", "reaction": pending["reaction"],
                 "events": self.events(match_id, after), "state": self.state(match_id)}
 
+    def _answers(self, match_id, reactions, session):
+        """The answers so far. One that passes with ``quiet`` ({"turn", "abilities"}, both from its question) also passes on
+        those abilities until that fighter's turn."""
+        answers = [dict(one) for one in reactions or []]
+        for one in answers:
+            if passed := one.pop("quiet", None):
+                since = int(one["checkpoint"].rpartition("@")[2])
+                self.combat.set_reaction_quiet(match_id, one["reactor_id"], {
+                    "turn": passed["turn"], "since": dict.fromkeys(passed["abilities"], since)}, session)
+        return answers
+
     def _check_pending_request(self, match_id, menu, method, request, reactions, engine=None):
         """Reserve the action and answers; let a newly AI-owned chooser resolve.
 
@@ -536,11 +547,12 @@ class TabletopService:
                 engine = self.combat._load_session(match_id).engine
             actors = {actor_id: actor.display_name for actor_id, actor in engine.state.actors.items()}
             definitions = {source_id: getattr(row, "display_name", source_id) for source_id, row in engine.action_catalog.items()}
-            # The opening journal names instances. Each law is permanent, with its own public title.
+            # The opening journal names instances. Each law and each Ruin is permanent, with its own public title.
             if engine.fight_rules:
                 from .fight_rules import SOURCE
+                from .labyrinth import SOURCE as RUIN
                 definitions.update((held.instance_id, held.data["label"]) for actor in engine.state.actors.values()
-                                   for held in actor.conditions.values() if held.source_definition_id == SOURCE)
+                                   for held in actor.conditions.values() if held.source_definition_id in (SOURCE, RUIN))
             # Reactions and plug-in passives (including d20 rewrites) are not actions.
             # Keep their feature names available for the feed and decision prompts.
             for store in ("typed_reaction_rows", "typed_passive_rows"):
@@ -995,6 +1007,19 @@ class TabletopService:
         # separate concern owned by MENUBLOAT (perf/menu-lazy-targets); this is the
         # one marked spot where the two lanes touch the same file.
         unavailable = self._unavailable_reasons(engine, menu, presentation=presentation)
+        if menu and menu.get("follow_call"):
+            from . import living_sources
+            actor = engine.state.actors[menu["actor_id"]]
+            called = actor.turn_flags["lead_call"]
+            for key in unavailable:
+                action = engine.action_catalog.get(key.removeprefix("act:"))
+                if action and action.owner_id == actor.entity_id and "stock" in action.parameters and action.economy == "ACTION":
+                    if action.parameters["stock"] in called:
+                        unavailable[key] = "Called this turn"
+                    elif action.parameters.get("joined"):
+                        unavailable[key] = "Needs an Action"
+                    elif living_sources.offer(engine, actor, action).parameters.get("step", 1) == 1:
+                        unavailable[key] = "Grade too high"
         self._rank_menu(menu, engine, combat=self.combat, session=session, refused=unavailable)
         if engine is not None:
             # Named terrain painted on the map (combat/zones.py map_zones): read from the arena, not the
@@ -1026,6 +1051,12 @@ class TabletopService:
                 spatial[actor.entity_id] = {"altitude_ft": actor.position.z * 5,
                     "fly_speed_ft": capability.speed_ft, "hover": capability.hover,
                     "flying_movement_remaining_ft": remaining(engine, actor, "fly")}
+                for passive in engine.typed_passive_rows.get(actor.entity_id, ()):
+                    if passive["block"] == "living_sources" and "instinct" in passive:
+                        n = passive["instinct"]
+                        stage, sight = (("Bitten", "One thing is wrong with it."), ("Nested", "The coat moves."),
+                                        ("Riddled", "It has stopped limping on the broken leg."), ("Hive", "You hear it first."))[n]
+                        spatial[actor.entity_id]["ridden"] = {"stage": stage, "sight": sight, "dots": "•" * (n + 1)}
                 roof_height = engine.grid.roof_height_at(actor.position.x, actor.position.y)
                 if roof_height is not None:
                     spatial[actor.entity_id].update(roof_height_ft=roof_height,
@@ -1439,6 +1470,18 @@ class TabletopService:
                 source = group["source_definition_id"]
                 action = engine.action_catalog.get(source)
                 if action is not None:
+                    if "stock" in action.parameters:
+                        from . import living_sources
+                        owner = engine.state.actors[action.owner_id]
+                        action = living_sources.offer(engine, owner, action)
+                        group["move_cost"] = _cost_text(action.costs) or "Free"
+                        if action.parameters.get("step", 1) > 1:
+                            rules = living_sources.rules_for(engine, owner)
+                            first = owner.turn_flags["lead_call"][0]
+                            rank = rules["proxy_rank"] if first is None else rules["stock"][first]["rank"]
+                            grade = list(living_sources.GRADES)[rank - 1]
+                            menu["follow_call"] = (f"Second Call · Bonus Action · below {grade}" if action.parameters["step"] == 2
+                                                   else f"Third Call · No action · two grades below {grade} or lower")
                     row, text, card = _own_words(action.model_dump_json())
                     group["economy"] = str(action.economy)
                     # A positive typed fact that pressing only stores a setting; the table may show it before the commit.
@@ -1869,7 +1912,9 @@ class TabletopService:
         raise TabletopError("TABLETOP_TOKEN_NONE", "No such token.", 404)
 
     def _dropped_items(self, match_id: str, engine: Any = None) -> list[dict[str, Any]]:
-        """Weapons a Disarm knocked away, where they lie until picked up."""
+        """Weapons a Disarm knocked away, where they lie until picked up, and what a fighter's field grows."""
+        from . import field_pickups
+
         if engine is None:
             try:
                 engine = self.combat._load_session(match_id).engine
@@ -1889,6 +1934,9 @@ class TabletopService:
                     name = str(getattr(action, "display_name", "") or "Weapon").removesuffix(" attack")
                     items.append({"id": f"item:{condition.instance_id}", "x": int(spot["x"]), "y": int(spot["y"]),
                                   "name": f"{name} (dropped by {actor.display_name})", "owner_id": actor.entity_id})
+        for owner, rule, x, y, kinds in field_pickups.lying(engine):
+            items.append({"id": f"pickup:{owner.entity_id}:{x},{y}", "x": x, "y": y, "owner_id": owner.entity_id, "label": rule["pickup_symbol"],
+                          "name": f"{kinds[0]} {rule['pickup_name']} of {owner.display_name}"})
         return items
 
     def events(self, match_id: str, after: int, *, engine: Any = None) -> dict[str, Any]:
@@ -1916,10 +1964,20 @@ class TabletopService:
         economies = {key: getattr(row.economy, "value", str(row.economy)) for key, row in engine.action_catalog.items()}
         feed = format_history_feed(events, own_rolls, post_state={}, actor_names=actors, definition_names=definitions,
                                    action_profiles=profiles, action_economies=economies)
+        pictures = {}
         for row in feed:  # the stream has no pre-move state; the table animates the path instead
             # Expose the journal cursor under both the canonical and display keys.
             # All writers (including model seats) share this committed sequence.
             row["sequence"] = row["event_sequence"]
+            action = engine.action_catalog.get(row["source_definition_id"])
+            if row["event_type"] == "INTENT_ACCEPTED" and action and action.parameters.get("joined"):
+                project = action.owner_id.removeprefix(FACTORY_PREFIX)
+                if project not in pictures:
+                    saved = self.buttons.get(project).get("advancement") or {}
+                    pictures[project] = {move["name"]: move.get("picture") for move in saved.get("joined_moves", ())}
+                if picture := pictures[project].get(action.display_name):
+                    row["summary"] += " " + picture
+                    row["brief"]["ability"] += " — " + picture
             row["summary"] = str(row.get("summary") or "").replace(" moved from unknown cell to ", " moved to ")
         dice = dice_rows(own_rolls, actors, definitions)
         return {"events": feed, "dice": dice, "last_sequence": last,
@@ -2071,7 +2129,7 @@ class TabletopService:
             request["option_ids"] = list(option_ids)
         if movement_path is not None:
             request.update(movement_path=movement_path, movement_mode=movement_mode, actor_id=actor_id)
-        reactions = list(reactions or [])
+        reactions = self._answers(match_id, reactions, session)
         pending_response = self._check_pending_request(match_id, context, "act", request, reactions, session.engine)
         if pending_response:
             return pending_response
@@ -2119,12 +2177,12 @@ class TabletopService:
         if movement_path is not None:
             intent.update(movement_path=movement_path, movement_mode=movement_mode)
         try:
-            self.combat.submit_intent(match_id, intent, list(reactions or []), None, session=session)
-        except Exception as exc:  # noqa: BLE001 -- only the Ask me pause is handled here
+            self.combat.submit_intent(match_id, intent, reactions, None, session=session)
+        except Exception as exc:  # noqa: BLE001 -- only the pause for a question is handled here
             diagnostic = getattr(exc, "diagnostic", None)
             if getattr(diagnostic, "code", None) != "COMBAT_REACTION_DECISION_REQUIRED":
                 raise
-            # Step 16: a reaction of a character you play, set to Ask me, came up; nothing was committed.
+            # Step 16: a reaction of a character you play, set to ask, came up; nothing was committed.
             context = (getattr(diagnostic, "details", None) or {}).get("reaction_context") or {}
             reaction = self._reaction_prompt(match_id, context, engine=session.engine)
             if gather:
@@ -2143,7 +2201,7 @@ class TabletopService:
                                              'pending_id': attempt_id}
             self._save_pending_action(match_id, {"schema": "TabletopPendingAction.v2", "method": "act",
                 "request": request,
-                "reactions": list(reactions or []), "reaction": reaction, "reaction_context": context,
+                "reactions": reactions, "reaction": reaction, "reaction_context": context,
                 "pending_id": attempt_id if reaction.get('cancel_action') else None})
             return {"status": "REACTION_REQUIRED", "reaction": reaction,
                     "events": self.events(match_id, after, engine=session.engine), "state": self.state(match_id)}
@@ -2177,7 +2235,7 @@ class TabletopService:
         and prompt labels. Only a later explicit commit may save anything.
         """
         engine = session.engine
-        preview = self.combat.preview(match_id, intent, list(reactions or []), session=session,
+        preview = self.combat.preview(match_id, intent, self._answers(match_id, reactions, session), session=session,
                                       projected_engine=projected_engine)
         if preview["status"] == "REACTION_REQUIRED":
             reaction = self._reaction_prompt(match_id, preview["reaction_context"], engine=projected_engine or engine)
@@ -2316,17 +2374,17 @@ class TabletopService:
                 or (reactions and decision_id is None and not pending)):
             raise TabletopError("TABLETOP_STALE", "The fight moved on; the table has refreshed.", 409)
         request = {"after": int(after), "decision_id": context["decision_id"], "state_version": context["state_version"]}
-        reactions = list(reactions or [])
+        reactions = self._answers(match_id, reactions, session)
         pending_response = self._check_pending_request(match_id, context, "auto_step", request, reactions, session.engine)
         if pending_response:
             return pending_response
         # Local Auto already accepts a loaded session. Keep its choice/commit on
         # the decision checked above instead of reloading a later turn.
-        result = self.combat.local_step(match_id, list(reactions or []), session=session, include_match=False)
+        result = self.combat.local_step(match_id, reactions, session=session, include_match=False)
         if result.get("status") == "AWAITING_REACTION":
             reaction = self._reaction_prompt(match_id, result.get("reaction_context") or {}, engine=session.engine)
             self._save_pending_action(match_id, {"schema": "TabletopPendingAction.v2", "method": "auto_step",
-                "request": request, "reactions": list(reactions or []), "reaction": reaction,
+                "request": request, "reactions": reactions, "reaction": reaction,
                 "reaction_context": result.get("reaction_context")})
             if _receipt:
                 return self._execution_receipt(session, "REACTION_REQUIRED")
@@ -2372,9 +2430,10 @@ class TabletopService:
                     "D20_REROLL_SAVE": "fails a saving throw (may change the roll)",
                     "D20_REROLL_ATTACK": "is hit (may change the attack roll)",
                     "D20_REROLL_CHECK": "fails a check (may change the roll)",
-                    "D20_REROLL_ALLY": "an ally has rolled a d20 (may change it)",
-                    "D20_REWRITE_ROLL": "a foe has rolled a d20 (may change it)",
                     "D20_FOX_MISDIRECT": "makes an attack roll (may impose Disadvantage on it)",
+                    "ITEM_RELEASED": "releases the charge of an item", "ITEM_PICKED_UP": "takes up a charged weapon",
+                    "RELEASE_RELAYED": "may act in turn", "ASKED_TO_GUARD": "is asked to guard an ally",
+                    "ASKED_TO_FOLLOW": "may follow an ally", "MARK_CARRIED_ON": "may act on a mark",
                     "ALLY_CHECK_ROLLED": "an ally within 30 feet has rolled a check (Release)",
                     "WAR_DRUM_TEMP_HP": "may echo the Shout next turn: Temporary HP (War Drum Cadence, 1 Martial Focus)",
                     "WAR_DRUM_SPEED": "may echo the Shout next turn: +10 feet Speed (War Drum Cadence, 1 Martial Focus)",
@@ -2412,14 +2471,6 @@ class TabletopService:
 
     def _reaction_prompt(self, match_id: str, context: dict[str, Any], *, engine: Any = None) -> dict[str, Any]:
         """One presentation builder for every decision; the answer contract remains untouched."""
-        choices = context.get("reaction_choices") or []
-        if choices:
-            from .reaction_presentation import annotate_reactions
-            if engine is None and hasattr(self, "combat"):
-                engine = self.combat._load_session(match_id).engine
-            prompts = [self._reaction_prompt(match_id, row, engine=engine) for row in choices]
-            prompts = annotate_reactions(prompts, choices, engine)
-            return {**prompts[0], "alternatives": prompts}
         from .decision_text import build_decision_text
 
         if engine is None and hasattr(self, "combat"):
@@ -2430,12 +2481,12 @@ class TabletopService:
         result = build_decision_text(engine, context, prompt, actors, definitions, _rules_texts())
         from .choice_presentation import space_choice
         result = space_choice(result, context, engine)
-        if not result.get("choice"):
+        if not result.get("choice") or result.get("window"):
             result["moment"] = result["trigger"]
         return result
 
     def _reaction_prompt_fields(self, match_id: str, context: dict[str, Any], *, engine: Any = None) -> dict[str, Any]:
-        """What the table shows for an Ask me reaction, with the exact context to answer."""
+        """What the table shows for a reaction that is asked about, with the exact context to answer."""
         # The live roster wins over the lifetime cache, so a creature that joined the fight after the
         # cache was filled is named rather than shown as an actor id (change standard item 13).
         cached, definitions = self._names_for(match_id)
@@ -2476,7 +2527,8 @@ class TabletopService:
             (trigger.get("target_id") or "") if trigger.get("target_id") != reactor_id else "")
         asked_name = str(actors.get(_asked_id, ""))
         spec = context.get("extension_choice")
-        if spec:
+        offer = trigger.get("window")  # the answers answers to the moment: the moment is told like any other
+        if spec and not offer:
             # A choice riding the reaction transport (Needle's Exploit, Footwork...): the options by name, not Use/Pass on a
             # raw id (e.g. choice:needle.exploit, where Use did nothing).
             trigger = dict(context.get("choice_trigger") or {})
@@ -2568,10 +2620,22 @@ class TabletopService:
             affected_id = (trigger.get("target_id") or damaged_id
                            or context.get("protected_target_id"))
             affected = (actors.get(affected_id) or _UNKNOWN_CREATURE) if affected_id else ""
+        asked = {}
+        if offer:
+            from .reaction_words import printed
+
+            rules = _rules_texts()
+            asked = {"window": {**offer, "answers": [
+                {**one, "does": one["does"] or printed(rules.get(one["feature_id"], ""), one["name"]), "rules": rules.get(one["feature_id"], "")}
+                for one in offer["answers"]]}}
+            if spec:
+                asked["choice"] = {"options": [option for one in offer["answers"] for option in one["options"]], "minimum": 1,
+                                   "maximum": spec["maximum_selections"], "allow_decline": True, "preferred": list(spec["preferred_option_ids"])}
         return {
+            **asked,
             "context": {key: context.get(key) for key in ("checkpoint", "reactor_id", "reaction_source_id")},
             "reactor": actors.get(reactor_id, reactor_id),
-            "reaction": trigger.get("readied") or ("Opportunity Attack" if feature in ("opportunity_attack", "system:combat.opportunity_attack") else definitions.get(feature, feature)),
+            "reaction": trigger.get("name") if offer and spec else offer["answers"][0]["name"] if offer else ("Opportunity Attack" if feature in ("opportunity_attack", "system:combat.opportunity_attack") else definitions.get(feature, feature)),
             "moment": said,
             "by": actors.get(attacker_id or "", ""),
             "trigger_actor": actors.get(attacker_id or "", "") if attacker_id else "",
@@ -2614,7 +2678,7 @@ class TabletopService:
         given = OwnerItemStore(self.combat.userdata_root / "owner_items")
         saved = self.buttons.get(project_id)
         bundle = compile_character(sheet, actor_id=FACTORY_PREFIX + project_id, owner_items=given.items(project_id),
-                                   powering=saved.get("powering") or {}, reaction_plan=saved.get("reactions") or None,
+                                   powering=saved.get("powering") or {}, reaction_plan=saved["reactions"],
                                    summon_plan=saved.get("summons") or None,
                                    left_behind=saved.get("left_behind") or None,
                                    attuned=saved["attuned"] if isinstance(saved.get("attuned"), list) else None)
@@ -2622,7 +2686,9 @@ class TabletopService:
 
     def sheet(self, project_id: str) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
+        from creation import gu
         from .settings_service import sheet_rows
+        from .trades.workshop import owned
         from .display_values import armor_class_display
 
         if (creature := _sheet.get("creature")) and not creature.get("cultivation"):
@@ -2692,6 +2758,9 @@ class TabletopService:
         from .portraits import described
         return {
             "schema": "TianxiaTabletopSheet.v1",
+            "lifetime_marks": _sheet.get("lifetime_marks", []),
+            **({"gu": gu.jars(_sheet)} if "gu" in _sheet and not creature else {}),
+            "trades": [] if creature else owned(_sheet),
             "library": library,
             "choices": feature_choices.shown(_sheet),
             "project_id": project_id,
@@ -2703,8 +2772,7 @@ class TabletopService:
             # Which Path pool pays each choosable ability; empty "choices" for
             # a single-Path character.
             "powering": bundle.get("powering") or {"pools": [], "choices": {}},
-            # Which reactions the character uses and in what order: Auto or its own order.
-            "reaction_plan": bundle.get("reaction_plan") or {"mode": "auto", "order": [], "off": [], "choices": []},
+            "reaction_plan": bundle["reaction_plan"],  # which reactions are asked about, run on Auto or are off
             # 2024 Carrying Capacity: what the kit weighs against 15 x Strength.
             "carrying": bundle.get("carrying"),
             # Summoned creatures and companions it brings (combat/summons.py).
@@ -2731,6 +2799,78 @@ class TabletopService:
             },
         }
 
+    @serialized_write
+    def gu(self, project_id, body):
+        from creation import gu
+        from . import table_advance
+        sheet = self.combat._factory_owner_sheet(project_id)
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        level = sheet["identity"]["cultivation_level"]
+        action = body["do"]
+        if action == "bench":
+            bench = gu.Joined(gu.level_of(sheet), sheet["gu"], sheet["aspects_and_talents"]["learned_talent_record_ids"], gu.inner_land.opened(sheet))
+            bench.places += sheet.get("joined_moves", 0)
+            return bench.answer(body.get("design"), job=body.get("job"), have=sheet["path_and_subpath"].get("joined_moves", []))
+        if action in ("field", "law", "open"):
+            saved["land"] = gu.alter(sheet, action, body)
+        elif action == "joined":
+            saved["joined_moves"] = body["designs"]
+        else:
+            saved["gu"], saved["joined_moves"] = gu.change(sheet, action, body["ids"])
+        self._save_campaign_growth(project_id, saved)
+        return self.sheet(project_id)
+
+    @serialized_write
+    def give_gu(self, project_id, body):
+        """For practice: a lesson, a Gu or a higher grade for nothing. The phone relay does not pass its address."""
+        from creation import gu
+        from . import table_advance
+        sheet = self.combat._factory_owner_sheet(project_id)
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        if body["do"] == "spring":
+            saved = gu.come_late(sheet, body["road"], body["guest"], saved=saved, base=body.get("base"),
+                                 key=body.get("key", "WIS"), talents=body.get("talents"))
+        elif body["do"] == "learn":
+            saved["talents"].append({"id": body["ids"][0], "cl": sheet["identity"]["cultivation_level"], "source": "campaign", "gm": False, "at": table_advance.now()})
+        else:
+            saved["gu"], saved["joined_moves"] = gu.change(sheet, body["do"], body["ids"], body.get("temper"))
+        self._save_campaign_growth(project_id, saved)
+        return self.sheet(project_id)
+
+    def _workshop(self, project_id):
+        from factory_authoring.owner_items import OwnerItemStore
+        from .trades import coin, workshop
+        sheet = self.combat._factory_owner_sheet(project_id)
+        kit = next((row["starting_kit"] for row in sheet["equipment"] if row.get("starting_kit")), {})
+        return workshop, OwnerItemStore(self.combat.userdata_root / "owner_items"), sheet, lambda record: coin(kit, record)
+
+    @serialized_write
+    def trades(self, project_id, open_book=False):
+        workshop, store, sheet, money = self._workshop(project_id)
+        from .trades import of
+        record = of(store.items(project_id))
+        if "fight" in record:
+            store.change(project_id, lambda saved: saved.update(news=saved.get("news", []) + workshop.after_fight(self.combat, saved, sheet)))
+            record = of(store.items(project_id))
+        return workshop.page(record, sheet, money(record), open_book=open_book)
+
+    @serialized_write
+    def work(self, project_id, body, *, given=False):
+        """One act of a trade with what it changed and the page after it; or what the shelf offers for a ``place``."""
+        workshop, store, sheet, money = self._workshop(project_id)
+        open_book = body.get("open_book", False)
+        from .trades import of
+        if "place" in body:
+            return workshop.offers(of(store.items(project_id)), sheet, body["trade"], body["place"], open_book=open_book)
+
+        def work(record):
+            told = workshop.act(record, sheet, money(record), body.get("trade"), body["do"], body.get("args") or {}, given=given)
+            return {"told": told, "page": workshop.page(record, sheet, money(record), open_book=open_book)}
+        try:
+            return store.change(project_id, work)
+        except ValueError as exc:
+            raise TabletopError("TRADE_REFUSED", str(exc)) from exc
+
     def save_buttons(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
         known = {row["id"] for row in auto_buttons(bundle, summary)}
@@ -2739,10 +2879,7 @@ class TabletopService:
     def save_reactions(self, project_id: str, document: dict[str, Any]) -> dict[str, Any]:
         """How the character uses its reactions, in new fights and in the ones it is fighting now."""
         _sheet, bundle, _summary = self._bundle_and_summary(project_id)
-        choices = (bundle.get("reaction_plan") or {}).get("choices") or []
-        holdable = {row["id"] for row in choices}
-        menus = {row["id"]: len(row["options"]) for row in choices if row.get("options")}
-        saved = self.buttons.save_reactions(project_id, document, holdable, menus)
+        saved = self.buttons.save_reactions(project_id, document, bundle["reaction_plan"]["choices"])
         actor_id = FACTORY_PREFIX + project_id
         for fight in self.combat.list_matches():
             if fight["status"] == "ACTIVE" and actor_id in fight["participant_control_modes"]:
@@ -2752,11 +2889,11 @@ class TabletopService:
     @_one_at_a_time
     @_pending_writer
     def _plan_reactions(self, match_id, actor_id, plan):
-        """A question still open for a fighter that no longer wants to be asked is withdrawn: nothing of that step has
-        happened yet, so it is taken again under the new setting."""
+        """A question still open for the fighter is withdrawn: nothing of that step has happened yet, so it is taken again
+        under the new settings."""
         self.combat.set_reaction_plan(match_id, actor_id, plan)
         asked = ((self._saved_question(match_id) or {}).get("reaction") or {}).get("context") or {}
-        if not plan.get("ask") and f"{asked.get('reactor_id')}.".startswith(actor_id + "."):  # or a creature of its own
+        if f"{asked.get('reactor_id')}.".startswith(actor_id + "."):  # or a creature of its own
             self._save_pending_action(match_id, None)
         fight_stream.publish_changed(match_id)
 
@@ -2764,12 +2901,13 @@ class TabletopService:
         from factory_authoring.owner_items import OwnerItemStore
 
         from .factory_compiler import equipment_list
+        from .trades import coin, of
 
         owned = OwnerItemStore(self.combat.userdata_root / "owner_items").items(project_id)
         listing = equipment_list(sheet, owned, attuned, left_behind=left_behind)
         chosen = set(left_behind)
         kit = next((row["starting_kit"] for row in sheet["equipment"] if row.get("starting_kit")), {})
-        return {**listing, "coin_cc": kit.get("coin_cc"), "trinkets": [row["text"] for row in kit.get("trinkets") or []],
+        return {**listing, "coin_cc": coin(kit, of(owned)) if kit else None, "trinkets": [row["text"] for row in kit.get("trinkets") or []],
                 "items": [{**item, "left_behind": item["key"] in chosen} for item in listing["items"]]}
 
     def save_attunement(self, project_id: str, keys: list[str] | None) -> dict[str, Any]:
@@ -2852,6 +2990,12 @@ class TabletopService:
         names = self._aspect_names()
         talents = self._catalog_talents()
         by_id = {row.get("canonical_talent_id"): row for row in talents}
+        gu_only = "gu" in sheet and len(have["paths"]) == 1
+        if "gu" in sheet:
+            from creation.gu import lessons
+            by_id.update({row["id"]: {"display_name": row["name"]} for row in lessons()})
+            if gu_only:
+                names = {}
         from . import table_growth
         stands = table_growth.standing(sheet)
         insights = []
@@ -2902,7 +3046,7 @@ class TabletopService:
                          "history": table_levelup.gained_levels(saved), "built": table_levelup.built_levels(base)},
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
-            "insights": insights, "immortal": self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
+            "insights": insights, "immortal": None if gu_only else self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
             "ability_panel": {"scores": scores, "key_ability": key_ability, "default_spread": table_advance.default_spread(key_ability),
                               "respec_bonuses": history["bonuses"],
                               "point_buy_budget": table_advance.POINT_BUY_BUDGET, "point_buy_cost": table_advance.POINT_BUY_COST,
@@ -2921,6 +3065,9 @@ class TabletopService:
             "forge": {"minimum_cl": 5, "places": forge.places,
                       "designs": [{**forge.shown(design, forged), "gm": row["gm"], "source": row["source"]} for design, row in zip(forged, saved["forged"])]},
         }
+        if "gu" not in sheet and len(have["paths"]) == 1 and have["cl"] >= 2 and not sheet.get("creature"):
+            from creation.gu import roads
+            result["spring"] = roads(sheet)
         return result
 
     @serialized_write

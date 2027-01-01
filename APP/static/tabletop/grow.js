@@ -201,7 +201,7 @@ function render(inPlace = false) {
     $("grow-root").replaceChildren(h("div", {class: "def-block"}, h("p", null, data.recovery_error)));
     return;
   }
-  const gmOn = gm();
+  const gmOn = gm(), jars = deps.sheet().gu, alone = jars && !data.immortal; // Gu and no other Path
   const added = data.added || { aspects: [], talents: [] };
   const addedRows = [
     ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, false]),
@@ -213,7 +213,7 @@ function render(inPlace = false) {
       h("span", null, `CL ${data.cl} · ${data.realm} · ${(data.paths || []).map((p) => p.split(".").pop().replace(/_/g, " ")).join(" + ")}`),
       h("label", { class: "grow-gm", title: "Add what the rules don't allow; it is marked as a GM grant" },
         h("input", { type: "checkbox", id: "grow-gm", checked: gmOn || null }), " GM override")),
-    h("p", { class: "def-note" }, "What you add here counts at the table and in every new fight. The character you built in the " +
+    h("p", { class: "def-note" }, alone ? jars.training : "What you add here counts at the table and in every new fight. The character you built in the " +
       "Factory stays as it was. An Aspect is open when one of your Paths can learn it; a talent is legal when you know its " +
       "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
@@ -253,11 +253,16 @@ function render(inPlace = false) {
   const sourcePicker = h("label", { class: "powering-row" }, "Learning source ",
     h("select", { id: "grow-source", class: "input" }, ...(data.sources || ["campaign", "manual", "jade tablet"]).map((value) =>
       h("option", { value, selected: learningSource === value || null }, value === "campaign" ? "Campaign reward or training" : value === "manual" ? "Martial manual" : "Jade tablet"))));
-  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), abilityBlock(), addedBlock, insightBlock(), sourcePicker, talentBlock, aspectBlock].filter(Boolean);
+  const lessons = jars && h("section", {class: "def-block"}, h("h2", null, "Lessons"),
+    jars.learn.map(row => h("div", {class: "grow-row"}, h("span", {title: row.line}, row.name, " · ", row.group),
+      h("button", {type: "button", class: "btn", disabled: busy, onclick: () => run("Lesson not learned",
+        () => post("advancement/gu", {do: "learn", ids: [row.id]}), async () => { await deps.reloadSheet(); await loadGrow(); })}, "Learn"))));
+  const children = [head, featureChoiceBlock(), methodBlock(), levelBlock(), springBlock(), abilityBlock(), addedBlock, insightBlock(), lessons, ...(alone ? [] : [sourcePicker, talentBlock, aspectBlock])].filter(Boolean);
   if (inPlace) patchGrowNode($("grow-root"), h("div", {id:"grow-root"}, ...children));
   else $("grow-root").replaceChildren(...children);
-  forge.node.hidden = data.cl < data.forge.minimum_cl;
-  raise.node.hidden = !data.immortal.places;
+  forge.node.hidden = Boolean(alone) || data.cl < data.forge.minimum_cl;
+  raise.node.hidden = Boolean(alone) || !data.immortal.places;
+  if (alone) return;
   if (busy) return; // data does not know yet what is being saved
   forge.update(data.forge.designs, data.forge.places);
   raise.update(data.immortal.designs, data.immortal.places);
@@ -313,10 +318,25 @@ function levelBlock() {
     r.foundation ? h("p",null,"Foundation: "+r.foundation.name+" — "+r.foundation.stage) : null));
   return h("section",{id:"grow-level-panel",class:"def-block"},h("h3",null,"Level up"),
     h("div",{class:"powering-row"},
-      data.cl < 40 ? h("a",{class:"btn btn-accent",href:"/static/level/level.html?project="+encodeURIComponent(deps.projectId())},"Level up") : h("p",null,"Cultivation level 40 is the highest."),
+      data.cl < (deps.sheet().gu?.top || 40) ? h("a",{class:"btn btn-accent",href:"/static/level/level.html?project="+encodeURIComponent(deps.projectId())},"Level up") : h("p",null,`Cultivation level ${deps.sheet().gu?.top || 40} is the highest.`),
       info.history?.length ? h("button",{type:"button",class:"btn",disabled:busy || null,dataset:{levelUndo:"1"},
         title:"Undo one level at a time; remove any later campaign gains first."},"Undo last level") : null),
     ...review);
+}
+
+/** For practice: what three nights in the spring would bring, without the nights (creation/gu.py come_late). */
+function springBlock() {
+  const {h} = deps, {spring} = data;
+  if (!spring) return null;
+  const pick = (label, rows) => h("label", null, label, " ", h("select", {class: "input", "aria-label": label}, rows.map(({id, name}) => h("option", {value: id}, name))));
+  const guest = pick("Guest", spring.guests), heart = pick("Heart from", spring.hearts), key = pick("Key ability", [{id: "WIS", name: "Wisdom"}, {id: "INT", name: "Intelligence"}]);
+  const chosen = label => label.querySelector("select").value;
+  const open = (label, road) => h("button", {type: "button", class: "btn", disabled: busy || null, onclick: () => run("The spring stayed shut",
+    () => post("advancement/gu", {do: "spring", road, guest: chosen(guest), base: chosen(heart), key: chosen(key)}), async () => { await deps.reloadSheet(); await loadGrow(); })}, label);
+  return h("section", {id: "grow-spring", class: "def-block"}, h("h3", null, "Open the dantian to Gu"),
+    h("p", {class: "def-note"}, "Begins at Gu level 1. In the game this takes a spring in the Gu Wilds and three nights that can kill you."),
+    h("div", {class: "powering-row"}, guest, key, open("Keep Both Fires", "keep")),
+    h("div", {class: "powering-row"}, heart, open("Pour It Out", "pour")));
 }
 
 // Re-mark keyed panel nodes in place: retain focus, scroll and open sections.

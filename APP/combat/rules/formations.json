@@ -1,0 +1,1690 @@
+{
+  "gates": [
+    {
+      "name": "Rest",
+      "line": "A bench in the shade. The bench is real.",
+      "effect": "It gains Temporary HP equal to your PB. While it stands here, nothing else in this array can affect it against its will, Pulses included.",
+      "number": 0,
+      "save": "",
+      "kind": "kind",
+      "card": "{pb} Temporary HP, and nothing else here can touch them."
+    },
+    {
+      "name": "Life",
+      "line": "It smells of bread.",
+      "effect": "It regains one roll of gate dice in HP, once between Short Rests.",
+      "number": 1,
+      "save": "",
+      "kind": "kind",
+      "card": "{n}d{s} HP, once between Short Rests."
+    },
+    {
+      "name": "Harm",
+      "line": "Tall grass, and something in it at the height of the knee.",
+      "effect": "Dexterity save: gate dice of damage, half on a success.",
+      "number": 2,
+      "save": "dex",
+      "kind": "unkind",
+      "card": "{n}d{s} {kind}, Dexterity save DC {dc} for half."
+    },
+    {
+      "name": "Block",
+      "line": "The road goes on. You don't.",
+      "effect": "Strength save, or its Speed is 0 until the end of the current turn.",
+      "number": 3,
+      "save": "str",
+      "kind": "unkind",
+      "card": "Speed 0 for the turn, Strength save DC {dc}."
+    },
+    {
+      "name": "View",
+      "line": "Everything, at last. Everything also sees you.",
+      "effect": "It now knows which gate is which. While it stands here, it can't be Hidden or Invisible and has no benefit from cover.",
+      "number": 4,
+      "save": "cha",
+      "kind": "view",
+      "card": "They learn the gates, and can't hide or take cover."
+    },
+    {
+      "name": "Death",
+      "line": "The birds have stopped. Only now do you notice that there were birds.",
+      "effect": "Constitution save: twice the gate dice, half on a success. On a failure it also can't regain HP until the start of its next turn. Once Death has touched a creature, it is only Harm to it until the array closes.",
+      "number": 5,
+      "save": "con",
+      "kind": "unkind",
+      "card": "{n2}d{s} {kind}, Constitution save DC {dc} for half. Whoever fails can't be healed for a round."
+    },
+    {
+      "name": "Fright",
+      "line": "Somebody calls you by the name your mother used.",
+      "effect": "Wisdom save, or Frightened of the Eye until the end of its next turn.",
+      "number": 6,
+      "save": "wis",
+      "kind": "unkind",
+      "card": "Frightened of the Eye for a turn, Wisdom save DC {dc}."
+    },
+    {
+      "name": "Open",
+      "line": "A gate. It is only a gate, which is why people walk past it.",
+      "effect": "Until the end of the turn its Speed is 10 feet higher, and nothing in this array can slow it, hold it or keep it from leaving.",
+      "number": 7,
+      "save": "",
+      "kind": "kind",
+      "card": "10 ft more Speed, and nothing here holds them."
+    }
+  ],
+  "virtues_in_gates": [
+    {
+      "virtue": "Mends",
+      "kind_effect": "`2 × W` Temporary HP; Bleeding and Poisoned end.",
+      "unkind_effect": "It can't regain HP.",
+      "unkind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_mends",
+          "rule": {
+            "healing_denied": true
+          }
+        }
+      ],
+      "kind": [
+        {
+          "type": "temp_hp",
+          "per_weight": {
+            "flat": 2
+          }
+        },
+        {
+          "type": "remove_condition",
+          "condition": "bleeding"
+        },
+        {
+          "type": "remove_condition",
+          "condition": "poisoned"
+        }
+      ]
+    },
+    {
+      "virtue": "Opens",
+      "kind_effect": "It may move 10 feet at once without provoking.",
+      "unkind_effect": "Its AC is 2 lower.",
+      "unkind": [
+        {
+          "type": "ac_bonus",
+          "flat": -2
+        }
+      ]
+    },
+    {
+      "virtue": "Binds",
+      "kind_effect": "It can't be moved against its will or knocked Prone.",
+      "unkind_effect": "It can't Dash, Disengage or teleport.",
+      "kind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_binds",
+          "rule": {
+            "condition_immunities": [
+              "forced_movement",
+              "prone"
+            ]
+          }
+        }
+      ],
+      "unkind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_binds",
+          "rule": {
+            "no_dash": true,
+            "no_disengage": true,
+            "no_teleport": true
+          }
+        }
+      ]
+    },
+    {
+      "virtue": "Wakes",
+      "kind_effect": "Advantage on its next attack roll.",
+      "unkind_effect": "Disadvantage on its next saving throw.",
+      "kind": [
+        {
+          "type": "roll_modifier",
+          "roll": "attack",
+          "mode": "ADVANTAGE"
+        }
+      ],
+      "unkind": [
+        {
+          "type": "roll_modifier",
+          "roll": "save",
+          "mode": "DISADVANTAGE"
+        }
+      ]
+    },
+    {
+      "virtue": "Stills",
+      "kind_effect": "Advantage on Concentration saves.",
+      "unkind_effect": "It can't take Reactions.",
+      "kind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_stills",
+          "rule": {
+            "concentration_mode": "ADVANTAGE"
+          }
+        }
+      ],
+      "unkind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_stills",
+          "rule": {
+            "no_reactions": true
+          }
+        }
+      ]
+    },
+    {
+      "virtue": "Hardens",
+      "kind_effect": "The next damage it takes is `2 × W` lower.",
+      "unkind_effect": "It can't take a Bonus Action.",
+      "unkind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_hardens",
+          "rule": {
+            "no_bonus_actions": true
+          }
+        }
+      ],
+      "kind": [
+        {
+          "type": "held_defense",
+          "per_weight": {
+            "amount": 2
+          },
+          "next": true
+        }
+      ]
+    },
+    {
+      "virtue": "Kills",
+      "kind_effect": "Its next hit deals `W` more damage.",
+      "unkind_effect": "The Lot deals its weight in damage twice.",
+      "kind": [
+        {
+          "type": "roll_modifier",
+          "roll": "damage",
+          "per_weight": {
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "virtue": "Hides",
+      "kind_effect": "Half Cover.",
+      "unkind_effect": "Disadvantage on attack rolls against anything more than 10 feet away.",
+      "kind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_hides",
+          "rule": {
+            "cover": 2
+          }
+        }
+      ],
+      "unkind": [
+        {
+          "type": "ongoing",
+          "condition": "lot_hides",
+          "rule": {
+            "attacks_beyond": {
+              "feet": 10,
+              "mode": "DISADVANTAGE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "virtue": "Shows",
+      "kind_effect": "It sees what is Invisible or Hidden within 60 feet.",
+      "unkind_effect": "The next attack roll against it has Advantage.",
+      "unkind": [
+        {
+          "type": "roll_modifier",
+          "roll": "attacked",
+          "mode": "ADVANTAGE"
+        }
+      ],
+      "kind": [
+        {
+          "type": "gain_sense",
+          "sense": "blindsight",
+          "range_ft": 60,
+          "duration": {
+            "kind": "rounds",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "virtue": "Carries",
+      "kind_effect": "It may teleport to a free space in another kind gate of the array.",
+      "unkind_effect": "You move it 10 feet inside the array. The gate it lands in touches it too."
+    },
+    {
+      "virtue": "Feeds",
+      "kind_effect": "It regains `W ÷ 2` CP, once between Short Rests.",
+      "unkind_effect": "It loses 1 CP, or 2 if `W` is 8 or more."
+    },
+    {
+      "virtue": "Turns",
+      "kind_effect": "It may change places with a willing creature inside.",
+      "unkind_effect": "You may change its place with that of any other enemy inside. No gate touches either for it."
+    }
+  ],
+  "crossings": [
+    {
+      "pair": "Mends · Kills",
+      "name": "The Knife Pays the Doctor",
+      "effect": "Once per round, when a gate damages an enemy, the ally inside with the fewest Hit Points regains half as much.",
+      "hook": "doctor"
+    },
+    {
+      "pair": "Opens · Binds",
+      "name": "The Swinging Door",
+      "effect": "The first enemy each round to leave by any gate but Open makes an Intelligence save, or finds itself coming in again on the opposite side. That gate touches it.",
+      "hook": "return"
+    },
+    {
+      "pair": "Wakes · Stills",
+      "name": "The Held Breath",
+      "effect": "The first Reaction an enemy inside takes in each round fails, unless it makes a Charisma save.",
+      "hook": "breath"
+    },
+    {
+      "pair": "Hides · Shows",
+      "name": "The Lamp Behind the Screen",
+      "effect": "From outside nobody can see in, and no enemy inside can see out. You and your allies see both ways.",
+      "hook": "screen"
+    },
+    {
+      "pair": "Hardens · Carries",
+      "name": "The House Walks",
+      "effect": "When you Pulse the array, you may first move all of it up to 10 feet. This touches nobody.",
+      "hook": "walk"
+    },
+    {
+      "pair": "Feeds · Turns",
+      "name": "The Grinding Floor",
+      "effect": "Once per round, when an enemy inside spends CP, you regain 2 CP.",
+      "hook": "grind"
+    }
+  ],
+  "ranks": [
+    {
+      "name": "1. Cord-Puller",
+      "deed": "One enemy is touched by two of your gates in one turn.",
+      "opens": "Masons let you touch their walls."
+    },
+    {
+      "name": "2. Peg-Driver",
+      "deed": "Win a fight against an enemy of higher level that began a turn in your array.",
+      "opens": "Modest clients, and Common diagrams at market price."
+    },
+    {
+      "name": "3. Gate-Hanger",
+      "deed": "Feed your first flag, and read the gates of somebody else's array.",
+      "opens": "You are hired to break things. Uncommon diagrams can be bought."
+    },
+    {
+      "name": "4. Ring-Turner",
+      "deed": "One enemy is touched by four different gates in one fight.",
+      "opens": "Other masters play you for stakes."
+    },
+    {
+      "name": "5. Groundmaster",
+      "deed": "Write a diagram of your own with five Lots.",
+      "opens": "Once a year you may trade a diagram for another of the same grade, by letter."
+    },
+    {
+      "name": "6. Opener of Houses",
+      "deed": "Take the Eye of a Very Rare array.",
+      "opens": "Rare diagrams can be bought. Great houses ask you for an opinion before they bury anyone."
+    },
+    {
+      "name": "7. Hall-Raiser",
+      "deed": "A Sect or Grand Formation of yours stands through an attack by somebody of higher level than you.",
+      "opens": "Cities pay the materials of your Grand Formations."
+    },
+    {
+      "name": "8. Vein-Keeper",
+      "deed": "Hold a Dragon for a year and a day.",
+      "opens": "Nobody lays a city without writing to you."
+    },
+    {
+      "name": "9. Hand of the Ground",
+      "deed": "Lay a Legendary diagram in a fight, and beat a master of the eighth or ninth rank over nine squares.",
+      "opens": "There are never more than nine. If there were nine already, the one you beat is not one of them any more."
+    }
+  ],
+  "requests": [
+    {
+      "die": "1",
+      "name": "Blood",
+      "price": "Your maximum HP are lower by twice your PB until you next gain a level.",
+      "asks": "It wants blood. You would be weaker for it until you next gain a level.",
+      "paid": "You let it drink. Your knees are weak when you get up."
+    },
+    {
+      "die": "2",
+      "name": "A name",
+      "price": "Choose somebody you know. You can't remember what they are called, or be told. It ends when the flag is destroyed.",
+      "asks": "It wants a name. Somebody you know would have none for you any more, and nobody could tell you.",
+      "paid": "You say the name once more, and then you don't know whose it was."
+    },
+    {
+      "die": "3",
+      "name": "A year",
+      "price": "You are one year older. So is the flag.",
+      "asks": "It wants a year. You would be a year older, and so would the flag.",
+      "paid": "The cloth goes grey at the hem, and so do you."
+    },
+    {
+      "die": "4",
+      "name": "Something dear",
+      "price": "A treasure of at least 200 GT that you have owned for a month. It burns green.",
+      "asks": "It wants something dear, a treasure worth at least two hundred gold taels that you have had for a month.",
+      "paid": "It burns green, and then there is nothing left of it."
+    },
+    {
+      "die": "5",
+      "name": "A secret",
+      "price": "One thing you have never told anybody. The flag will tell it to the first person who takes an Eye of yours.",
+      "asks": "It wants a secret, one thing you have never told anybody. It will tell it to the first person who takes an Eye of yours.",
+      "paid": "You say it into the cloth. The cloth says nothing."
+    },
+    {
+      "die": "6",
+      "name": "Warmth",
+      "price": "Disadvantage on saves against Cold damage for a year.",
+      "asks": "It wants your warmth. For a year the cold would find you easily.",
+      "paid": "It takes the warmth out of your hands, and they stay cold.",
+      "fight": {
+        "rewrite": {
+          "rolls": [
+            "save"
+          ],
+          "against": [
+            "cold",
+            "damage:cold"
+          ],
+          "op": "disadvantage",
+          "when": "before"
+        }
+      }
+    }
+  ],
+  "vein_visitors": [
+    {
+      "total": "up to 12",
+      "effect": "Nobody. You hear digging, and it is a badger.",
+      "told": "Nobody comes. You hear digging, and it is a badger."
+    },
+    {
+      "total": "13–16",
+      "effect": "The poor. `1d6` cultivators below CL 5 ask to sit at the edge. Take them in, and this month's AP are halved, but from next month they keep watch: 2 less on this roll while they stay.",
+      "told": "{poor} poor cultivators ask to sit at the edge of your vein.",
+      "accept": "Take them in",
+      "refuse": "Send them away"
+    },
+    {
+      "total": "17–19",
+      "effect": "A beast of your level has made its den on the warm spot.",
+      "told": "A beast as strong as you has made its den on the warm spot."
+    },
+    {
+      "total": "20–22",
+      "effect": "Another master of your level taps the vein a mile upstream. Play nine squares for it, fight, or share by halves.",
+      "told": "Another master taps your vein a mile upstream. You can play nine squares for it, fight, or share by halves.",
+      "accept": "Share by halves",
+      "refuse": "Settle it, and keep all of it"
+    },
+    {
+      "total": "23–25",
+      "effect": "A paper. The land belongs to somebody, who would like half the AP. If you refuse, add 5 to next month's roll.",
+      "told": "Somebody brings a paper. The land belongs to a person who would like half of what you take.",
+      "accept": "Pay half",
+      "refuse": "Refuse"
+    },
+    {
+      "total": "26–28",
+      "effect": "A house. Nine disciples four levels below you stand around your hill, and an elder one level above you calls the gates.",
+      "told": "Nine disciples stand around your hill, and an elder who is stronger than you calls the gates."
+    },
+    {
+      "total": "29 or more",
+      "effect": "Whoever drank here before you wakes up. It is three levels above you, and has been asleep since before your sect had a name.",
+      "told": "Whoever drank here before you wakes up. They have been asleep since before your sect had a name, and they are much stronger than you."
+    }
+  ],
+  "lodged_gates": [
+    {
+      "die": "1",
+      "name": "Rest",
+      "gives": "Two hours of sleep are a Long Rest for you.",
+      "costs": "You can't take Reactions in the first round of a fight.",
+      "fight": {
+        "events": [
+          {
+            "event": "initiative",
+            "by": "self",
+            "effects": [
+              {
+                "type": "condition",
+                "condition": "lodged_gate",
+                "applies_to": "self",
+                "duration": {
+                  "kind": "rounds",
+                  "amount": 1
+                },
+                "condition_data": {
+                  "label": "The bench",
+                  "rule": {
+                    "no_reactions": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "die": "2",
+      "name": "Life",
+      "gives": "When you regain HP from any effect, you regain your PB more.",
+      "costs": "So does the nearest enemy within 30 feet.",
+      "fight": {
+        "events": [
+          {
+            "event": "healed",
+            "on": "self",
+            "effects": [
+              {
+                "type": "recovery_bonus",
+                "applies_to": "self",
+                "formula": "pb"
+              },
+              {
+                "type": "extra_targets",
+                "who": "hostile",
+                "count": 1,
+                "range_ft": 30,
+                "effects": [
+                  {
+                    "type": "healing",
+                    "applies_to": "target",
+                    "formula": "pb"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "die": "3",
+      "name": "Harm",
+      "gives": "A creature that hits you in melee takes damage equal to your PB.",
+      "costs": "So does anybody who heals you by touch.",
+      "fight": {
+        "events": [
+          {
+            "event": "hit",
+            "by": "any",
+            "on": "self",
+            "to": "actor",
+            "melee": true,
+            "effects": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                  "force"
+                ],
+                "formula": "pb"
+              }
+            ]
+          },
+          {
+            "event": "healed",
+            "by": "other",
+            "on": "self",
+            "to": "actor",
+            "by_within_ft": 5,
+            "effects": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                  "force"
+                ],
+                "formula": "pb"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "die": "4",
+      "name": "Block",
+      "gives": "You can't be pushed, pulled or knocked Prone.",
+      "costs": "Your Speed is 5 feet lower, and doors stick.",
+      "fight": {
+        "passives": [
+          {
+            "block": "condition_immunity",
+            "conditions": [
+              "forced_movement",
+              "prone"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "event": "initiative",
+            "by": "self",
+            "effects": [
+              {
+                "type": "condition",
+                "condition": "lodged_gate",
+                "applies_to": "self",
+                "duration": "until_removed",
+                "condition_data": {
+                  "label": "Heavy feet",
+                  "speed_delta": -5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "die": "5",
+      "name": "View",
+      "gives": "Advantage on Perception checks.",
+      "costs": "You can't be Hidden or Invisible.",
+      "fight": {
+        "rewrite": {
+          "rolls": [
+            "check"
+          ],
+          "skills": [
+            "perception"
+          ],
+          "op": "advantage"
+        },
+        "events": [
+          {
+            "event": "initiative",
+            "by": "self",
+            "effects": [
+              {
+                "type": "condition",
+                "condition": "lodged_gate",
+                "applies_to": "self",
+                "duration": "until_removed",
+                "condition_data": {
+                  "label": "Seen by everything",
+                  "rule": {
+                    "no_hide": true,
+                    "no_invisible": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "die": "6",
+      "name": "Death",
+      "gives": "Once per Long Rest, when you would fall to 0 HP, you fall to 1.",
+      "costs": "Hit Dice give you half. Flowers don't last in your room.",
+      "fight": {
+        "power": {
+          "activation": {
+            "economy": "no_action",
+            "trigger": "You would fall to 0 HP",
+            "trigger_reading": [
+              {
+                "kind": "drop_to_zero"
+              }
+            ]
+          },
+          "use_limit": "once_per_long_rest",
+          "free": true,
+          "effects": [
+            {
+              "type": "hold_at_1hp",
+              "applies_to": "self",
+              "keep": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "die": "7",
+      "name": "Fright",
+      "gives": "You can't be surprised, and have Advantage on Intimidation checks.",
+      "costs": "No animal carries you. Somebody calls your name at night, and you need two more hours for a Long Rest.",
+      "fight": {
+        "passives": [
+          {
+            "block": "condition_immunity",
+            "conditions": [
+              "surprised"
+            ]
+          }
+        ],
+        "rewrite": {
+          "rolls": [
+            "check"
+          ],
+          "skills": [
+            "intimidation"
+          ],
+          "op": "advantage"
+        }
+      }
+    },
+    {
+      "die": "8",
+      "name": "Open",
+      "gives": "Restrained and Grappled end on you at the end of your turn.",
+      "costs": "Nothing you lock stays locked.",
+      "fight": {
+        "events": [
+          {
+            "event": "turn_end",
+            "by": "self",
+            "effects": [
+              {
+                "type": "remove_condition",
+                "applies_to": "self",
+                "condition": "restrained"
+              },
+              {
+                "type": "remove_condition",
+                "applies_to": "self",
+                "condition": "grappled"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vein_sizes": [
+    {
+      "name": "Thread",
+      "dc": 15,
+      "ap_month": 50,
+      "lss_cut": 3,
+      "dead_miles": 0.5,
+      "dead_years": 1,
+      "bend_miles": 10
+    },
+    {
+      "name": "Stream",
+      "dc": 18,
+      "ap_month": 150,
+      "lss_cut": 15,
+      "dead_miles": 2,
+      "dead_years": 10,
+      "bend_miles": 5
+    },
+    {
+      "name": "River",
+      "dc": 22,
+      "ap_month": 400,
+      "lss_cut": 80,
+      "dead_miles": 10,
+      "dead_years": 50,
+      "bend_miles": 2
+    },
+    {
+      "name": "Dragon",
+      "dc": 28,
+      "ap_month": 1000,
+      "lss_cut": 500,
+      "dead_miles": 50,
+      "dead_years": 300,
+      "bend_miles": 1
+    },
+    {
+      "name": "Ancestor",
+      "dc": 34,
+      "ap_month": 2000,
+      "lss_cut": 3000,
+      "dead_miles": 200,
+      "dead_years": null,
+      "bend_miles": 0.25
+    }
+  ],
+  "standing_grades": [
+    {
+      "step": 1,
+      "grade": "Common",
+      "rings": 1,
+      "dc": 12,
+      "save_dc": 12,
+      "dice": [
+        1,
+        8
+      ]
+    },
+    {
+      "step": 2,
+      "grade": "Uncommon",
+      "rings": 1,
+      "dc": 15,
+      "save_dc": 14,
+      "dice": [
+        2,
+        8
+      ]
+    },
+    {
+      "step": 3,
+      "grade": "Rare",
+      "rings": 2,
+      "dc": 18,
+      "save_dc": 16,
+      "dice": [
+        3,
+        8
+      ]
+    },
+    {
+      "step": 4,
+      "grade": "Very Rare",
+      "rings": 2,
+      "dc": 22,
+      "save_dc": 18,
+      "dice": [
+        4,
+        8
+      ]
+    },
+    {
+      "step": 5,
+      "grade": "Legendary",
+      "rings": 3,
+      "dc": 28,
+      "save_dc": 20,
+      "dice": [
+        5,
+        8
+      ]
+    },
+    {
+      "step": 6,
+      "grade": "Secret",
+      "rings": 4,
+      "dc": 34,
+      "save_dc": 22,
+      "dice": [
+        6,
+        10
+      ]
+    }
+  ],
+  "diagrams": {
+    "Henhouse Fence": {
+      "step": 1,
+      "min_cl": 1,
+      "cp": 1,
+      "found_where": "burnt into the inside of barn doors",
+      "wicked": false,
+      "law": "A Beast, or a creature with an Intelligence of 4 or less, that wants to enter the array makes a Wisdom save or can't until its next turn.",
+      "wish_virtue": "Shows",
+      "wish_gate": "Fright",
+      "wish_effect": "Those who fail are also Frightened of the Eye and spend their next movement going away from it.",
+      "does": {
+        "inside": [
+          {
+            "id": "henhouse",
+            "who": "any",
+            "name": "Henhouse Fence",
+            "kinds": [
+              "beast"
+            ],
+            "dull": -3,
+            "rule": {
+              "save_to_cross": {
+                "ability": "wis",
+                "way": "in"
+              }
+            }
+          }
+        ]
+      },
+      "wished": {
+        "inside": [
+          {
+            "id": "henhouse",
+            "who": "any",
+            "name": "Henhouse Fence",
+            "kinds": [
+              "beast"
+            ],
+            "dull": -3,
+            "rule": {
+              "save_to_cross": {
+                "ability": "wis",
+                "way": "in"
+              },
+              "on_fail": [
+                {
+                  "type": "condition",
+                  "condition": "frightened",
+                  "applies_to": "target",
+                  "duration": "until_end_of_its_next_turn"
+                },
+                {
+                  "type": "compelled_walk",
+                  "applies_to": "target",
+                  "from": "area",
+                  "direction": "away"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Grandmother's Doorstep": {
+      "step": 1,
+      "min_cl": 1,
+      "cp": 1,
+      "found_where": "stitched into kitchen curtains, as a pattern of geese",
+      "wicked": false,
+      "law": "The first enemy to enter the array makes a Charisma save or can't attack until the end of its turn. It wipes its feet.",
+      "wish_virtue": "Binds",
+      "wish_gate": "Rest",
+      "wish_effect": "The first enemy in each round.",
+      "does": {
+        "enter": {
+          "who": "enemy",
+          "fight": true,
+          "save": "CHA",
+          "effects": [
+            {
+              "type": "ongoing",
+              "condition": "wiped_feet",
+              "condition_label": "It wipes its feet",
+              "rule": {
+                "no_attacks": true
+              },
+              "duration": "end_of_current_turn"
+            }
+          ]
+        }
+      },
+      "wished": {
+        "enter": {
+          "who": "enemy",
+          "limit": 1,
+          "save": "CHA",
+          "effects": [
+            {
+              "type": "ongoing",
+              "condition": "wiped_feet",
+              "condition_label": "It wipes its feet",
+              "rule": {
+                "no_attacks": true
+              },
+              "duration": "end_of_current_turn"
+            }
+          ]
+        }
+      }
+    },
+    "The Drover's Pen": {
+      "step": 1,
+      "min_cl": 1,
+      "cp": 1,
+      "found_where": "cut into gateposts along cattle roads",
+      "wicked": false,
+      "law": "An enemy that leaves the array through any gate but Open is touched by Block first, whatever gate it stands in.",
+      "wish_virtue": "Hardens",
+      "wish_gate": "Block",
+      "wish_effect": "It has Disadvantage on that save.",
+      "does": {
+        "leave": {
+          "who": "enemy",
+          "out": [
+            "Open"
+          ],
+          "touch": "Block",
+          "do": "block_back"
+        }
+      },
+      "wished": {
+        "leave": {
+          "who": "enemy",
+          "out": [
+            "Open"
+          ],
+          "touch": "Block",
+          "mode": "DISADVANTAGE",
+          "do": "block_back"
+        }
+      }
+    },
+    "Salt Line": {
+      "step": 1,
+      "min_cl": 1,
+      "cp": 1,
+      "found_where": "in the huts of drowned fishermen's wives",
+      "wicked": false,
+      "law": "For Undead and spirits the unkind gates roll one more die, and the damage counts as Radiant.",
+      "wish_virtue": "Mends",
+      "wish_gate": "Life",
+      "wish_effect": "Nothing that is dead can enter the Life Gate at all.",
+      "does": {
+        "salt": [
+          "undead",
+          "spirit"
+        ]
+      },
+      "wished": {
+        "shut": {
+          "gate": "Life",
+          "kinds": [
+            "undead",
+            "spirit"
+          ]
+        }
+      }
+    },
+    "Cat's Cradle": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "a string game of river children, who don't know that it is one",
+      "wicked": false,
+      "law": "Each time you have Pulsed the array, you may turn the ring once more by one step.",
+      "wish_virtue": "Turns",
+      "wish_gate": "View",
+      "wish_effect": "By two steps.",
+      "does": {
+        "turn_again": 1
+      },
+      "wished": {
+        "turn_again": 2
+      }
+    },
+    "The Debt Collector's Circle": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "drawn in the back of a pawnbroker's ledger *(wicked)*",
+      "wicked": true,
+      "law": "An enemy that has damaged one of your allies inside since its last turn is touched by Harm at the start of its turn, wherever in the array it stands.",
+      "wish_virtue": "Kills",
+      "wish_gate": "Harm",
+      "wish_effect": "You may hurt an ally for your PB yourself, and say that the enemy did it. The array does not investigate.",
+      "does": {
+        "harmed": {
+          "who": "enemy",
+          "anywhere": true,
+          "do": "owe"
+        },
+        "start": {
+          "who": "enemy",
+          "noted": "debts",
+          "touch": "Harm"
+        }
+      },
+      "wished": {
+        "owner_turn": {
+          "do": "frame"
+        }
+      }
+    },
+    "Two Wells": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "on the floor tiles of a house with two families",
+      "wicked": false,
+      "law": "You set a second ring of 10-foot radius within 60 feet of the first. It has the same gates, Lots and position of Rest, and turns when the first turns. It has no Eye.",
+      "wish_virtue": "Carries",
+      "wish_gate": "Rest",
+      "wish_effect": "Your allies can step from the Rest of one into the Rest of the other for 5 feet of movement.",
+      "does": {
+        "second": 2
+      },
+      "wished": {
+        "touched": {
+          "who": "ally",
+          "gate": [
+            "Rest"
+          ],
+          "do": "other_well"
+        }
+      }
+    },
+    "The Surgeon's Tent": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "painted on the canvas of an army that lost",
+      "wicked": false,
+      "law": "The Life Gate can touch the same creature twice between Short Rests, and doesn't touch enemies.",
+      "wish_virtue": "Mends",
+      "wish_gate": "Life",
+      "wish_effect": "A creature at 0 HP in the Life Gate is stable.",
+      "does": {
+        "life_touches": 2,
+        "life_spares": true
+      },
+      "wished": {
+        "down": {
+          "gate": [
+            "Life"
+          ],
+          "do": "steady"
+        },
+        "start": {
+          "gate": [
+            "Life"
+          ],
+          "down": true,
+          "do": "steady"
+        }
+      }
+    },
+    "The Scarecrow Watch": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "hung in three fields of the same farm",
+      "wicked": false,
+      "law": "Three straw figures stand in three gates of your choice, one in each. An attack against an ally within 5 feet of one hits the straw in its place on a `1d6` roll of 1 to 3. That figure is then gone.",
+      "wish_virtue": "Hides",
+      "wish_gate": "Fright",
+      "wish_effect": "When a figure is hit, Fright touches the attacker.",
+      "does": {
+        "figures": 3
+      },
+      "wished": {
+        "straw_frightens": true
+      }
+    },
+    "The Smuggler's Turnstile": {
+      "step": 2,
+      "min_cl": 5,
+      "cp": 2,
+      "found_where": "on a quay wall, below the waterline",
+      "wicked": false,
+      "law": "An ally that leaves the array through a kind gate is Invisible until the start of its next turn or until it attacks.",
+      "wish_virtue": "Hides",
+      "wish_gate": "Open",
+      "wish_effect": "It may come out of any edge of the array, whichever gate it used.",
+      "does": {
+        "leave": {
+          "who": "ally",
+          "gate": [
+            "Rest",
+            "Life",
+            "Open"
+          ],
+          "effects": [
+            {
+              "type": "condition",
+              "condition": "invisible",
+              "applies_to": "target",
+              "duration": "until_start_of_its_next_turn"
+            }
+          ],
+          "do": "smuggle"
+        }
+      },
+      "wished": {
+        "leave": {
+          "who": "ally",
+          "gate": [
+            "Rest",
+            "Life",
+            "Open"
+          ],
+          "effects": [
+            {
+              "type": "condition",
+              "condition": "invisible",
+              "applies_to": "target",
+              "duration": "until_start_of_its_next_turn"
+            }
+          ],
+          "do": "smuggle",
+          "any_edge": true
+        }
+      }
+    },
+    "A Toll at Every Door": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "on the milestones of a road that isn't there",
+      "wicked": false,
+      "law": "Whenever a gate touches an enemy, it loses 1 CP. If it has none, it takes `2d8` Force damage.",
+      "wish_virtue": "Feeds",
+      "wish_gate": "View",
+      "wish_effect": "You regain 1 CP for the first toll in each round.",
+      "does": {
+        "touched": {
+          "who": "enemy",
+          "do": "toll"
+        }
+      },
+      "wished": {
+        "touched": {
+          "who": "enemy",
+          "do": "toll",
+          "gain": true
+        }
+      }
+    },
+    "The Widow's Veil": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "woven into a scarf that nobody has dared to wash",
+      "wicked": false,
+      "law": "An ally that falls to 0 HP inside is hidden by the ground. Enemies can't see, target or damage it while it is at 0 HP in the array.",
+      "wish_virtue": "Hides",
+      "wish_gate": "Rest",
+      "wish_effect": "At the end of its first turn there it also regains one roll of gate dice in HP.",
+      "does": {
+        "veil": true
+      },
+      "wished": {
+        "end": {
+          "who": "ally",
+          "down": true,
+          "do": "under_the_veil"
+        }
+      }
+    },
+    "The Butcher's Clock": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "in the floor of a slaughterhouse, under the drain *(wicked)*",
+      "wicked": true,
+      "law": "The ring turns by one step clockwise at the start of every creature's turn, before any gate touches. You can't turn it, and nobody else can. Everybody hears it tick, and anybody can count.",
+      "wish_virtue": "Wakes",
+      "wish_gate": "Death",
+      "wish_effect": "On every third tick it turns two steps.",
+      "does": {
+        "clock": 1
+      },
+      "wished": {
+        "clock": 2
+      }
+    },
+    "Nine Beggars, One Bowl": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "on the underside of a begging bowl",
+      "wicked": false,
+      "law": "*(You lay this one in an Array Made of People.)* When a serving member would fall to 0 HP, another may lose as many HP as the blow would have dealt. Nothing reduces it.",
+      "wish_virtue": "Binds",
+      "wish_gate": "Rest",
+      "wish_effect": "The loss may be shared among any number of members.",
+      "does": {
+        "people": true,
+        "bowl": 1
+      },
+      "wished": {
+        "bowl": 9
+      }
+    },
+    "The Well-Digger's Mistake": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "on a map, where a village used to be",
+      "wicked": false,
+      "law": "The Death Gate is a shaft, 30 feet deep. Whoever fails the save there falls in (`3d6` damage) and has to climb. When the ring turns, those in the shaft go round with it.",
+      "wish_virtue": "Binds",
+      "wish_gate": "Death",
+      "wish_effect": "The walls give no hold. Climbing them needs a DC 15 Strength (Athletics) check each turn.",
+      "does": {
+        "shaft": 30,
+        "inside": [
+          {
+            "id": "shaft",
+            "who": "any",
+            "listed": "pit",
+            "name": "The shaft",
+            "rule": {
+              "speed_zero": true
+            }
+          }
+        ]
+      },
+      "wished": {
+        "shaft_check": 15
+      }
+    },
+    "A Gate for the Beaten": {
+      "step": 3,
+      "min_cl": 10,
+      "cp": 3,
+      "found_where": "carved over the door of a small, very old sect with no enemies",
+      "wicked": false,
+      "law": "An enemy that starts its turn in the Open Gate with at most half its Hit Points may give up. It leaves the fight unharmed and can't harm any of you for a year and a day. Enemies played by the computer accept when they have at most a quarter.",
+      "wish_virtue": "Opens",
+      "wish_gate": "Open",
+      "wish_effect": "Whoever leaves puts down one treasure or weapon of your choice first.",
+      "does": {
+        "start": {
+          "who": "enemy",
+          "gate": [
+            "Open"
+          ],
+          "do": "give_up"
+        }
+      },
+      "wished": {
+        "start": {
+          "who": "enemy",
+          "gate": [
+            "Open"
+          ],
+          "do": "give_up",
+          "leaves": true
+        }
+      }
+    },
+    "Trial Without a Judge": {
+      "step": 4,
+      "min_cl": 15,
+      "cp": 5,
+      "found_where": "in a court archive, filed under furniture",
+      "wicked": false,
+      "law": "The first enemy in each round that deals damage inside the array is touched by Death on the spot, wherever it stands.",
+      "wish_virtue": "Shows",
+      "wish_gate": "Harm",
+      "wish_effect": "If it damaged somebody who had not yet attacked in this fight, it has Disadvantage on the save.",
+      "does": {
+        "hurts": {
+          "who": "enemy",
+          "limit": 1,
+          "touch": "Death"
+        }
+      },
+      "wished": {
+        "hurts": {
+          "who": "enemy",
+          "limit": 1,
+          "touch": "Death",
+          "mode": "DISADVANTAGE",
+          "unfought": true
+        }
+      }
+    },
+    "The Bride's Seven Doors": {
+      "step": 4,
+      "min_cl": 15,
+      "cp": 5,
+      "found_where": "in the lid of a dowry chest, with one door scratched out",
+      "wicked": false,
+      "law": "Once per round, when an enemy enters a gate, you choose where it comes out: a free space in any other gate. The new gate touches it, the old one doesn't.",
+      "wish_virtue": "Turns",
+      "wish_gate": "Open",
+      "wish_effect": "Twice per round.",
+      "does": {
+        "bride": 1
+      },
+      "wished": {
+        "bride": 2
+      }
+    },
+    "The Graveyard Shift": {
+      "step": 4,
+      "min_cl": 15,
+      "cp": 5,
+      "found_where": "chalked inside a coffin lid, by somebody who had time *(wicked)*",
+      "wicked": true,
+      "law": "An enemy that dies inside stands up as a Node. It counts as a Lot of your choice of Phase, weight 8, Virtue Kills, in the gate where it fell, even if another Lot lies there. It has `2 × CL` HP and lies down when the array closes.",
+      "wish_virtue": "Wakes",
+      "wish_gate": "Death",
+      "wish_effect": "On each of your turns one of them may walk 30 feet into another gate.",
+      "does": {
+        "dies": {
+          "who": "enemy",
+          "do": "rise"
+        }
+      },
+      "wished": {
+        "owner_turn": {
+          "do": "walk_dead"
+        }
+      }
+    },
+    "The Tax Year": {
+      "step": 4,
+      "min_cl": 15,
+      "cp": 5,
+      "found_where": "between two pages of a census that were glued together",
+      "wicked": false,
+      "law": "An enemy that ends its third turn in a row in the array makes a Constitution save, and another at the end of each turn after it. On a failure it ages ten years and gains 1 level of Exhaustion.",
+      "wish_virtue": "Feeds",
+      "wish_gate": "Life",
+      "wish_effect": "For each failure, one ally in the Life Gate loses 1 level of Exhaustion.",
+      "does": {
+        "end": {
+          "who": "enemy",
+          "stay": 3,
+          "save": "CON",
+          "effects": [
+            {
+              "type": "exhaustion",
+              "amount": 1,
+              "applies_to": "target"
+            }
+          ],
+          "do": "age"
+        }
+      },
+      "wished": {
+        "end": {
+          "who": "enemy",
+          "stay": 3,
+          "save": "CON",
+          "effects": [
+            {
+              "type": "exhaustion",
+              "amount": 1,
+              "applies_to": "target"
+            }
+          ],
+          "do": "age",
+          "relief": [
+            {
+              "type": "exhaustion",
+              "amount": -1,
+              "applies_to": "target"
+            }
+          ]
+        }
+      }
+    },
+    "The City That Ate Its Wall": {
+      "step": 5,
+      "min_cl": 20,
+      "cp": 8,
+      "found_where": "a rubbing from a foundation stone; the city is on no map",
+      "wicked": false,
+      "law": "At the start of each of your turns, the radius of the array grows by 10 feet, up to 120. The growing touches nobody. Most people notice when it is behind them.",
+      "wish_virtue": "Feeds",
+      "wish_gate": "Harm",
+      "wish_effect": "It grows by 20 feet, and the Eye regains 20 HP each time.",
+      "does": {
+        "owner_turn": {
+          "do": "grow",
+          "cells": 2
+        }
+      },
+      "wished": {
+        "owner_turn": {
+          "do": "grow",
+          "cells": 4,
+          "eye": 20
+        }
+      }
+    },
+    "Nobody in the Chair": {
+      "step": 5,
+      "min_cl": 20,
+      "cp": 8,
+      "found_where": "on a throne, under the cushion",
+      "wicked": false,
+      "law": "The array has no Eye. In the middle stands an empty chair, and nothing can damage it. The array ends when its time is over, or when you leave it or fall to 0 HP. If you sit down in the chair (10 feet of movement), you may turn the ring twice with every Pulse for as long as you sit. You can't move, and attacks against you have Advantage.",
+      "wish_virtue": "Stills",
+      "wish_gate": "Rest",
+      "wish_effect": "While you sit, no damage breaks your Concentration.",
+      "does": {
+        "no_eye": true,
+        "inside": [
+          {
+            "id": "chair",
+            "who": "any",
+            "listed": "seated",
+            "name": "The chair",
+            "rule": {
+              "speed_zero": true,
+              "attacked_mode": "ADVANTAGE"
+            }
+          }
+        ]
+      },
+      "wished": {
+        "inside": [
+          {
+            "id": "chair",
+            "who": "any",
+            "listed": "seated",
+            "name": "The chair",
+            "rule": {
+              "speed_zero": true,
+              "attacked_mode": "ADVANTAGE",
+              "unshaken_by": [
+                "acid",
+                "bludgeoning",
+                "cold",
+                "fire",
+                "force",
+                "lightning",
+                "necrotic",
+                "piercing",
+                "poison",
+                "psychic",
+                "radiant",
+                "slashing",
+                "thunder"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "The Washing Line of Heaven": {
+      "step": 5,
+      "min_cl": 20,
+      "cp": 8,
+      "found_where": "found three times, each time in a laundry",
+      "wicked": false,
+      "law": "At the start of each of your turns, take one condition from every ally inside and hang it on the enemy inside that is nearest to the Eye. It makes a Charisma save against each of them, and keeps those it fails for 1 minute. It repeats each save at the end of its turns.",
+      "wish_virtue": "Carries",
+      "wish_gate": "Life",
+      "wish_effect": "You choose which enemy, and damage over time goes on the line as well.",
+      "does": {
+        "owner_turn": {
+          "do": "hang"
+        }
+      },
+      "wished": {
+        "owner_turn": {
+          "do": "hang",
+          "choose": true
+        }
+      }
+    },
+    "Everyone You Buried": {
+      "step": 5,
+      "min_cl": 20,
+      "cp": 8,
+      "found_where": "no page; it is dictated by somebody who stands behind you *(wicked)*",
+      "wicked": true,
+      "law": "At the start of each of your turns, one person whom you have killed steps out of the Death Gate and goes for the nearest enemy: `12d10` Necrotic damage, Constitution save for half. Then it goes back. If you have killed fewer people than there are rounds, it is somebody you let die.",
+      "wish_virtue": "Mends",
+      "wish_gate": "Death",
+      "wish_effect": "It looks at you first. You may ask it one question, and it has to answer.",
+      "does": {
+        "owner_turn": {
+          "do": "buried",
+          "dice": [
+            12,
+            10
+          ],
+          "by": "CON"
+        }
+      },
+      "wished": {
+        "owner_turn": {
+          "do": "buried",
+          "dice": [
+            12,
+            10
+          ],
+          "by": "CON",
+          "asks": true
+        }
+      }
+    }
+  },
+  "touches": {
+    "Open": [
+      {
+        "type": "speed",
+        "flat": 10,
+        "duration": "end_of_current_turn"
+      }
+    ],
+    "Block": [
+      {
+        "type": "ongoing",
+        "condition": "locked_in_place",
+        "condition_label": "The Block Gate",
+        "rule": {
+          "speed_zero": true
+        },
+        "duration": "end_of_current_turn"
+      }
+    ],
+    "Fright": [
+      {
+        "type": "condition",
+        "condition": "frightened",
+        "duration": "until_end_of_its_next_turn"
+      }
+    ],
+    "Death": [
+      {
+        "type": "ongoing",
+        "condition": "no_healing",
+        "condition_label": "The Death Gate",
+        "rule": {
+          "healing_denied": true
+        },
+        "duration": "until_start_of_its_next_turn"
+      }
+    ]
+  },
+  "inside": [
+    {
+      "id": "gate_view",
+      "gate": "View",
+      "who": "any",
+      "name": "The View Gate",
+      "rule": {
+        "no_invisible": true,
+        "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+        ],
+        "loses_cover": true
+      }
+    },
+    {
+      "id": "doorless",
+      "needs": "doorless",
+      "who": "any",
+      "name": "No way out",
+      "rule": {
+        "healing_denied": true
+      }
+    }
+  ],
+  "spirits": {
+    "Wood": {
+      "nature": "nosy",
+      "favour": "Your arrays have 5 ft more radius.",
+      "wakes": "It is Wood, and it is nosy. It asks who everybody is."
+    },
+    "Fire": {
+      "nature": "vain",
+      "favour": "When an enemy falls inside, it may turn the ring once more.",
+      "wakes": "It is Fire, and it is vain. It waits to be praised."
+    },
+    "Earth": {
+      "nature": "slow",
+      "favour": "Your Eye has {eye} more HP.",
+      "wakes": "It is Earth, and it is slow. It answers something you asked last week."
+    },
+    "Metal": {
+      "nature": "exact",
+      "favour": "The Temper of your arrays counts as 0.",
+      "wakes": "It is Metal, and it is exact. It corrects your grammar."
+    },
+    "Water": {
+      "nature": "sly",
+      "favour": "Your gates are 3 harder to read.",
+      "wakes": "It is Water, and it is sly. It lies to you about its name, to stay in practice."
+    }
+  },
+  "projects": {
+    "Sect Formation": {
+      "talent": "sect_formation_design",
+      "days": 30,
+      "gt": 500,
+      "lss": 5,
+      "parts": "One Core and five Anchors"
+    },
+    "Heavenly Grand Formation": {
+      "talent": "heavenly_grand_formation",
+      "days": 365,
+      "gt": 5000,
+      "lss": 50,
+      "parts": "One Major Core and nine Anchors"
+    }
+  },
+  "astrolabe": {
+    "longer": "It stands one step longer.",
+    "cheaper": "A quarter less for materials.",
+    "hidden": "Nobody sees its Anchors.",
+    "harder": "Its Save DC is 1 higher."
+  },
+  "sky": {
+    "Hold it": "You hold the ring where it is. For ten years no tribulation comes to anybody in the world, and in spring everyone who has been afraid for a century breaks through.",
+    "Turn it": "You turn the ring. Life and Death change places over two lands. In one every vein grows, and in the other every vein shrinks, for good.",
+    "Strike the Eye": "You strike the Eye. Your greatest tribulation comes back for you, and you face it alone. If you live, you know who hung the gates, and they know who knocked."
+  }
+}

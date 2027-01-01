@@ -183,9 +183,12 @@ class Gate4Persistence(Gate3Persistence):
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
     ) -> Gate4PersistentSession:
-        from .fight_rules import selection
+        from .fight_rules import ROWS, selection
         if names := selection.get():
             battlefield = {**battlefield, "fight_rules": list(names)}
+            for key in names:
+                if part := ROWS[key].get("labyrinth"):
+                    battlefield["labyrinth"] = part
         base = super().create_match(
             match_seed=match_seed, maximum_rounds=maximum_rounds,
             genesis_setup=genesis_setup, roster_setup=roster_setup,

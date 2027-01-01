@@ -14,7 +14,7 @@ def support_fight(tmp_path, *, owns=True, ask=True, ward_actor=OWNER, initial=0)
         'foundation_id': 'origin_spirit_body_v0_2B', 'stage': 'Awakened',
         'resource': {'name': 'Spirit-Source Dew', 'resource_id': 'tianxia.resource.test',
                      'maximum': 1, 'current': initial}})
-    bundle = compile_character(doc, actor_id=OWNER, reaction_plan={'ask': ask})
+    bundle = compile_character(doc, actor_id=OWNER, reaction_plan={"all": "ask" if ask else "auto"})
 
     def delivery(bundles):
         add_action(bundles[2], 'Force packet',

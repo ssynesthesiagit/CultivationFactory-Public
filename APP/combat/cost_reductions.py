@@ -173,11 +173,19 @@ def quote(engine: Any, actor: Any, source_id: str, rows, *, target_id=None) -> t
     """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
     if not any(amount for _rid, amount in rows):
         return tuple(rows), []
+    action = engine.action_catalog.get(source_id)
+    if action and (form := action.parameters.get("summon_form")) and form["operation"] == "change":
+        from .summon_forms import free_change
+        if free_change(engine, actor, form):
+            return (), []
     if credit := actor.turn_flags.get("once_per_round:free_form"):
         action = engine.action_catalog.get(source_id)
         if action and action.parameters.get("typed", {}).get("source") == credit:
             return (), []
     listed = tuple(rows)
+    if actor.conditions and not actor.turn_flags.get("once_per_turn:heavy_air") and engine.state.current_actor_id == actor.entity_id:
+        if any((c.data.get("rule") or {}).get("double_first") for c in actor.conditions.values()):
+            listed = tuple((rid, n * 2 if rid in CP_POOLS or rid == "resource:named.honey" else n) for rid, n in listed)
     rows, used = apply(engine, actor, listed, source_id), []
     for found in (next_cut(engine, actor, source_id, target_id), cheaper(engine, actor, source_id)):
         if found and not (found[1].get("nonstacking") and any(now < full for (_, now), (_, full) in zip(rows, listed))):
@@ -186,6 +194,20 @@ def quote(engine: Any, actor: Any, source_id: str, rows, *, target_id=None) -> t
             if found[1].get("once") != "always" and any(amount for rid, amount in rows if rid in pools):
                 used.append((found[0], sum(amount for _rid, amount in rows) - sum(amount for _rid, amount in paid_for)))
             rows = paid_for
+    from .typed_reactions import _rows
+    if any(r.get("free_techniques") for r in condition_rules(actor)):
+        return tuple((rid, n) for rid, n in rows if rid not in CP_POOLS), []
+    if any(rid in CP_POOLS and n for rid, n in rows) and _rows(engine, actor.entity_id, "shared_cp"):
+        # Use the listed pool first, then take only the shortfall from the others.
+        due = sum(n for rid, n in rows if rid in CP_POOLS)
+        paid = [(rid, n) for rid, n in rows if rid not in CP_POOLS]
+        order = dict.fromkeys([rid for rid, _ in rows if rid in CP_POOLS] + list(CP_POOLS))
+        for rid in order:
+            if take := min(due, actor.resources.get(rid, 0)):
+                paid.append((rid, take))
+                due -= take
+        if not due:
+            rows = tuple(paid)
     return rows, used
 
 

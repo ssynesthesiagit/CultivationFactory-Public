@@ -15,7 +15,9 @@ from . import draft
 def key(foe):
     # The same roll can buy a different body on another difficulty.
     form = foe.get("build", {}).get("template", "")
-    kind = foe.get("animal") or mortal.slug(foe["path"] + foe["aspect"].removeprefix("Way of"))
+    if "picture" in foe:
+        return f"guest-resident-{foe['seed']}"
+    kind = foe.get("animal") or mortal.slug(foe["path"])  # the seed tells two of a Path apart; a file name has room for 64 letters
     return f"guest-{kind}-{foe['seed']}-{foe['level']}" + ("-" + form if form else "")
 
 
@@ -39,7 +41,9 @@ FACES = ("a bearded man with iron grey hair", "a stern woman with black braids",
 
 
 def prompt(state, place, foe, variant):
-    if "build" in foe:
+    if "picture" in foe:
+        subject = f"{foe['picture']}, centered, clear silhouette. {foe['sign']}."
+    elif "build" in foe:
         made = beast.build(**foe["build"])
         body = made["body"]
         element = made.get("cultivation", {}).get("dao", {}).get("verb", "").partition(".")[0]

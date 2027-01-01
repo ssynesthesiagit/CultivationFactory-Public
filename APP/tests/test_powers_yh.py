@@ -83,6 +83,7 @@ def test_a_technique_is_beaten_as_it_is_cast():
         use(e, next(c.display_name for c in e.legal_candidates() if c.display_name.startswith("Set Array: Killing Line at 3,6")))
         caster.position = caster.position.model_copy(update={"x": 12, "y": 6})
         ready(e); e.state.current_actor_id = ALLY
+        e.state.initiative_order = [ALLY, ME, FOE]  # no other foe acts before its own turn
         script(e, [check] + [18] * 13)
         use(e, next(c.display_name for c in e.legal_candidates() if "Push Target" in c.display_name and ME in c.target_ids), ME, actor_id=ALLY)
         lost.append(1000 - me.current_hp)

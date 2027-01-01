@@ -4,12 +4,15 @@ import json
 from typing import Any
 
 
-def lose(engine, actor, source, source_actor_id, why):
-    """All of a creature's Temporary HP goes."""
-    before, actor.temporary_hp = actor.temporary_hp, 0
-    if before:
+def lose(engine, actor, source, source_actor_id, why, *, maximum=None):
+    """Remove up to the stated amount, or the whole pool."""
+    before = actor.temporary_hp
+    amount = min(before, maximum) if maximum is not None else before
+    actor.temporary_hp -= amount
+    if amount:
         engine._append_event('TEMP_HP_GRANTED', source, actor_id=source_actor_id, target_ids=(actor.entity_id,),
-                             payload={'offered': 0, 'before': before, 'after': 0, 'removed_by': why})
+                             payload={'offered': 0, 'before': before, 'after': actor.temporary_hp, 'removed_by': why})
+    return amount
 
 
 def is_temp_hp_term(effect: dict[str, Any]) -> bool:

@@ -126,7 +126,7 @@ function harness(prompts) {
     actors: () => app.state.presentation.actors, actorById: id => app.state.presentation.actors.find(a => a.entity_id === id),
     objectById: () => null, presentation: () => app.state.presentation,
     visibility: () => null, unseenByViewers: () => false, teamIndex: () => 0, isManualActor: () => true,
-    currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), isGMView: () => currentViewer().status === 'gm',
+    currentViewer, isOwnedActor: actor => currentViewer().isOwned(actor), holds: () => false, isGMView: () => currentViewer().status === 'gm',
     roofAudience: () => [], fogAudience: () => [], reconcileViewerIdentity: () => false,
     squareFogDebug: () => false, visibleCells: () => [], rememberedCells: () => null,
     shownCondition: () => false, tableObjectTokens: () => [],

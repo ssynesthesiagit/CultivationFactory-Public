@@ -32,7 +32,7 @@ def path_table(root: Path) -> dict[str, dict[str, Any]]:
         chapter = (root / row["source"]["factory_path"]).read_text(encoding="utf-8")
         chassis = dict(re.findall(r"^\| \*\*(.+?)\*\* \| (.+?) \|$", chapter, re.M))
         paths[key] = {
-            "name": row["display_name"], "compact": key.rsplit(".", 1)[1].upper(),
+            "name": row["display_name"], "introduction": row["introduction"], "compact": key.rsplit(".", 1)[1].upper(),
             "resource_id": row["resource_id"], "points": row["resource_name"],
             "pool": row["resource_id"].rsplit(".", 1)[1], "hit_die": int(profile["hit_die"][1:]),
             "options": tuple(codes[name] for name in profile["key_ability"]["options"]),

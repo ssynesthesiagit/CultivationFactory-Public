@@ -555,8 +555,9 @@ def create_app(
     @app.get("/api/combat/creatures")
     def combat_creatures() -> dict[str, Any]:
         from combat.creatures import beast, bodies, divinities, kinds
+        from combat.divinity import PARTS
 
-        return {"kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
+        return {"parts": list(PARTS), "kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
 
     @app.get("/api/combat/creatures/forms")
     def combat_creature_forms(animal: str, adult: bool = False) -> list[dict[str, Any]]:
@@ -566,7 +567,10 @@ def create_app(
 
     @app.post("/api/combat/creatures")
     def combat_creature_add(body: CombatCreatureRequest) -> dict[str, Any]:
-        project_id = combat.add_creature(body.model_dump())
+        build = body.model_dump(exclude={"gu", "mountain"} if not body.gu else set())
+        if not build["labyrinth"]:
+            build.pop("labyrinth")
+        project_id = combat.add_creature(build)
         return next(row for row in combat.creatures_made() if row["project_id"] == project_id)
 
     @app.get("/api/combat/factory-arenas")
@@ -726,6 +730,20 @@ def create_app(
     def items_give(project_id: str, body: OwnerItemSpecRequest) -> dict[str, Any]:
         entry = owner_item_store.give(project_id, body.model_dump(), custom_item_library)
         return {"project_id": project_id, "item": entry, "items": owner_item_store.items(project_id)}
+
+    @app.get("/api/items/owned/{project_id}/choices/{kind}")
+    def pill_choices(project_id: str, kind: str):
+        from combat.lifetime import choices
+        if kind == "companion":
+            _, bundle, _ = tabletop._bundle_and_summary(project_id)
+            return {row["actor_id"].split(".summon.")[1].rsplit(".", 1)[0]: row["actor_template"]["display_name"]
+                    for row in bundle["summons"] if row["actor_id"].endswith(".1")}
+        return choices(combat._factory_owner_sheet(project_id), kind)
+
+    @app.post("/api/items/owned/{project_id}/{item_uid}/eat")
+    def items_eat(project_id: str, item_uid: str, body: dict):
+        return owner_item_store.eat(project_id, item_uid, combat._factory_owner_sheet(project_id),
+                                    body.get("choice", ""), body.get("day"), body.get("given_name", ""))
 
     @app.delete("/api/items/owned/{project_id}/{item_uid}")
     def items_remove(project_id: str, item_uid: str) -> dict[str, Any]:
@@ -994,6 +1012,28 @@ def create_app(
     @app.post("/api/tabletop/characters/{project_id}/reactions")
     def tabletop_character_reactions(project_id: str, body: TabletopReactionsRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_reactions(project_id, body.model_dump(mode="json")))
+
+    @app.post("/api/tabletop/characters/{project_id}/gu")
+    def tabletop_gu(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.gu(project_id, body))
+
+    @app.post("/api/tabletop/characters/{project_id}/advancement/gu")
+    def tabletop_give_gu(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.give_gu(project_id, body))
+
+    @app.get("/api/tabletop/characters/{project_id}/trades")
+    def tabletop_trades(project_id: str, open_book: bool = False) -> dict[str, Any]:
+        """``open_book``: also what the character has not found out. A player's phone asks without it."""
+        return _tabletop(lambda: tabletop.trades(project_id, open_book))
+
+    @app.post("/api/tabletop/characters/{project_id}/trades")
+    def tabletop_trade_work(project_id: str, body: dict[str, Any]) -> Any:
+        return _tabletop(lambda: tabletop.work(project_id, body))
+
+    @app.post("/api/tabletop/characters/{project_id}/advancement/trades")
+    def tabletop_give_trade_work(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        """For practice: also rest, time and Lots for nothing. The phone relay does not pass this address."""
+        return _tabletop(lambda: tabletop.work(project_id, body, given=True))
 
     @app.get("/api/tabletop/characters/{project_id}/advancement")
     def tabletop_advancement(project_id: str) -> dict[str, Any]:

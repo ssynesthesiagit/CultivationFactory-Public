@@ -5,6 +5,268 @@
   "Sovereign": 20000,
   "Spiritual": 200
  },
+ "arrays": [
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "The Borrowed Noon",
+   "source": {
+    "line_end": 174,
+    "line_start": 172
+   },
+   "text": "**The Borrowed Noon** · 60-foot radius\nIt is midday inside. Nothing there can be hidden or Invisible, and magical darkness goes out. An undead or daemonic creature that starts its turn inside takes `6d10` Radiant damage, Constitution save for half.\n*Laid:* The same over a house or a street, day and night. Nobody has slept well there, and nothing has crept in.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_borrowed_noon"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "Honest Scales",
+   "source": {
+    "line_end": 178,
+    "line_start": 176
+   },
+   "text": "**Honest Scales** · 40-foot radius\nWhenever a keyed creature inside takes damage, all keyed creatures inside share it equally. Nothing reduces it further after that.\n*Laid:* A table at which everybody feels a lie as a small pain, and nobody knows whose it was.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.honest_scales"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "The Silent Court",
+   "source": {
+    "line_end": 182,
+    "line_start": 180
+   },
+   "text": "**The Silent Court** · 40-foot radius\nCreatures that are not keyed can't speak, and every technique they use costs 2 CP more.\n*Laid:* A hall in which only those may speak to whom the lord has given the word.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_silent_court"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "One Last Wall",
+   "source": {
+    "line_end": 186,
+    "line_start": 184
+   },
+   "text": "**One Last Wall** · 20-foot radius\nNothing passes its edge in either direction until the start of your next turn: no creature, no technique, no sound. Then it closes.\n*Laid:* The wall rises by itself once a month, the first time anybody inside is attacked.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.one_last_wall"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "The Kitchen Ledger",
+   "source": {
+    "line_end": 190,
+    "line_start": 188
+   },
+   "text": "**The Kitchen Ledger** · 60-foot radius\nWhenever a creature that is not keyed spends CP inside, the keyed creature with the fewest Hit Points there regains 5 Hit Points for each point.\n*Laid:* Everyone who takes a Long Rest under this roof also loses one more level of Exhaustion. Guests pay for it without noticing.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_kitchen_ledger"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Sovereign",
+   "item_type": "Folded Array",
+   "name": "A Crowd of Paper",
+   "source": {
+    "line_end": 194,
+    "line_start": 192
+   },
+   "text": "**A Crowd of Paper** · 60-foot radius\nEvery keyed creature is surrounded by paper copies of itself. The first attack that would hit it in each round hits paper.\n*Laid:* From outside, the place always looks busy.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.a_crowd_of_paper"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Burial of Ten Thousand Swords",
+   "source": {
+    "line_end": 200,
+    "line_start": 198
+   },
+   "text": "**The Burial of Ten Thousand Swords** · 60-foot radius\nOld blades stand up out of the ground. A creature that is not keyed takes `9d10` Force damage when it starts its turn inside, Dexterity save for half. Once per round, when a keyed creature hits with an attack inside, a sword follows it for `4d10` more.\n*Laid:* Anybody who draws a weapon here without a key is answered.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_burial_of_ten_thousand_swords"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "A Room with No Door",
+   "source": {
+    "line_end": 204,
+    "line_start": 202
+   },
+   "text": "**A Room with No Door** · 40-foot radius\nWhoever is not keyed and crosses the edge comes in again at the opposite side. No teleport leads out. At the end of its turn a creature can make an Intelligence save to see the way; it may then leave freely.\n*Laid:* A vault, or a marriage chamber for two families that have to agree by morning.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.a_room_with_no_door"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Sea on a Table",
+   "source": {
+    "line_end": 208,
+    "line_start": 206
+   },
+   "text": "**The Sea on a Table** · 60-foot radius\nBlack water stands 15 feet deep inside an edge you can't see. Keyed creatures walk on it and breathe in it. Any other must swim. When it starts its turn inside it makes a Strength save, or takes `6d10` Bludgeoning damage and is dragged 20 feet where you like. Nothing burns.\n*Laid:* A lake where there was none, with the house at the bottom of it, dry.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_sea_on_a_table"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Guard That Was Never Paid",
+   "source": {
+    "line_end": 212,
+    "line_start": 210
+   },
+   "text": "**The Guard That Was Never Paid** · 60-foot radius\nThree empty suits of armor stand up and obey you. Each has AC 20, 90 Hit Points and a Speed of 30 feet, acts after you, and strikes once for `6d10` Slashing damage with your attack bonus. They can't leave.\n*Laid:* Nine of them, who stand watch. They still want their wages and will tell anybody who asks.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_guard_that_was_never_paid"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "Four Seasons at Each Other's Throats",
+   "source": {
+    "line_end": 216,
+    "line_start": 214
+   },
+   "text": "**Four Seasons at Each Other's Throats** · 60-foot radius\nAt the start of each of your turns the season turns, beginning with the one you name. **Spring:** keyed creatures inside regain `6d10` Hit Points. **Summer:** the others take `9d10` Fire damage, Dexterity save for half. **Autumn:** the others can't regain Hit Points and have Disadvantage on saves until your next turn. **Winter:** the others take `9d10` Cold damage and their Speed is halved until your next turn, Constitution save for half and no slowing.\n*Laid:* Four courtyards, each always in its own season. Good for herbs and for poets.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.four_seasons_at_each_other_s_throats"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Tiger Eats the Jar",
+   "source": {
+    "line_end": 220,
+    "line_start": 218
+   },
+   "text": "**The Tiger Eats the Jar** · one creature within 60 feet\nIt makes a Charisma save. On a failure it is inside the seed, out of reach of everybody, and can do nothing but try to get out. It repeats the save at the end of each of its turns, and comes out where it stood. If it fails three times in all, the jar closes, and it stays there until somebody opens it. A creature with more Hit Points than twice your own comes out after one round.\n*Laid:* A prison with one cell. It has to be fed.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_tiger_eats_the_jar"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Farmer's Theft",
+   "source": {
+    "line_end": 224,
+    "line_start": 222
+   },
+   "text": "**The Farmer's Theft** · 60-foot radius\nA creature that is not keyed and starts its turn inside makes a Constitution save or loses 5 CP. You regain as much, once per round.\n*Laid, 300 feet:* It steals the qi of ten miles of country. A Full Cultivation Session here earns twice the AP, for up to five people a day. The fields outside go grey within a season, and the neighbours can count.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_farmer_s_theft"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Imperial",
+   "item_type": "Folded Array",
+   "name": "The Wedding Table of the Dead",
+   "source": {
+    "line_end": 228,
+    "line_start": 226
+   },
+   "text": "**The Wedding Table of the Dead** · 60-foot radius\nEverybody who ever died here sits down to eat. Creatures that are not keyed make a Wisdom save when they start their turn inside, or take `6d10` Necrotic damage and are Frightened of the table until their next turn. Keyed creatures may each ask one of the guests one question.\n*Laid:* Once a month the table is set again. Bring something. They remember who did not.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_wedding_table_of_the_dead"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "Yesterday",
+   "source": {
+    "line_end": 234,
+    "line_start": 232
+   },
+   "text": "**Yesterday** · 60-foot radius\nOnce while it stands, as a Reaction or when it closes, call it back: every keyed creature that was inside as it opened returns to the place where it stood then, with the Hit Points it had then. So do those who have died since. The array closes.\n*Laid:* One room in which it is always the day on which the array was laid. What is broken there is whole again at dawn. So is what was healed.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.yesterday"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "The Board",
+   "source": {
+    "line_end": 238,
+    "line_start": 236
+   },
+   "text": "**The Board** · 60-foot radius\nAt the start of each of your turns, move up to five creatures inside by up to 30 feet each, to any places inside where they can stand. Unwilling ones make a Charisma save. This provokes nothing.\n*Laid:* The doors of the house lead wherever its owner wants them to lead today.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_board"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "Two Mountains, One Gate",
+   "source": {
+    "line_end": 242,
+    "line_start": 240
+   },
+   "text": "**Two Mountains, One Gate** · 30-foot radius\nEvery keyed creature inside that wishes to go is standing at the place where you last laid out this array. Then it closes.\n*Laid:* With two seeds: a gate 10 feet wide between two places in the same world, however far apart, for everybody keyed. Empires have been lost by way of a gate like that.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.two_mountains_one_gate"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "The Valley That Is Not There",
+   "source": {
+    "line_end": 246,
+    "line_start": 244
+   },
+   "text": "**The Valley That Is Not There** · 60-foot radius\nKeyed creatures inside are Invisible. One that attacks can be seen until its next turn starts.\n*Laid, 1 mile:* The valley can't be seen, mapped or divined. Roads go around it. Whoever leaves without a key forgets that they were there.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_valley_that_is_not_there"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "The Hill Goes Up",
+   "source": {
+    "line_end": 250,
+    "line_start": 248
+   },
+   "text": "**The Hill Goes Up** · 30-foot radius\nThe ground you chose comes loose with everybody on it and rises 60 feet. On each of your turns you may move it up to 60 feet in any direction. When the minute is over it settles gently.\n*Laid, half a mile:* A hill, with the house, the trees and the well, rises into the sky and stays there. It sails as fast as a good horse walks, day and night, where the holder of the seed wants it.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.the_hill_goes_up"
+  },
+  {
+   "attunement_slots": 1,
+   "family": "Array Seed",
+   "grade": "Immortal",
+   "item_type": "Folded Array",
+   "name": "Catch the Sky's Hand",
+   "source": {
+    "line_end": 254,
+    "line_start": 252
+   },
+   "text": "**Catch the Sky's Hand** · 60-foot radius\nThe first three times that Lightning damage or an area technique of an enemy would harm keyed creatures inside, the array swallows it, and it does nothing to them. Then, as an Action, you may throw back what it has eaten: `8d10` Lightning damage for each one, to a creature within 120 feet, Dexterity save for half.\nIn a tribulation it swallows one whole wave. Then the seed sleeps for a year.\n\nA great city formation takes a spirit vein, a generation and a tax. The Way of Formations takes a lifetime. Between the two lies an older trade that has died out: masters who finished an array completely, folded it, and wrote it down so that a fool could open it.\n\nYou need two things. They are seldom found in the same place.\n\n- The **scroll** is the array, written out to the last stroke. Anyone can study one in a Full Cultivation Session. No Formations are needed.\n- The **seed** is a treasure the size of a plum that does the work. Every seed has a grade: Sovereign, Imperial or Immortal. It can hold one array of its grade or lower. Changing the array takes a week. A seed needs one Attunement Slot.\n\n### Opening One\n\n**Throw it open.** **Action** | **Range:** 120 ft | **Duration:** 1 minute, no Concentration | **Use Limit:** Once per Long Rest for each seed\nThe array unfolds around the seed at its printed size. Name up to twenty creatures as you do so: they are **keyed**. Everyone else is not.\n\n**Lay it out.** With nine flags and a day of work the same array stands for good. It uses its *Laid* line. The seed stays in the middle and eats Spirit Stones worth 50 GT a month for Sovereign, 200 for Imperial and 1,000 for Immortal. You may change who is keyed at dawn.\n\n- **The eye.** The seed hangs in the middle where all can see it, AC 19. It has 120 Hit Points if Sovereign, 200 if Imperial and 350 if Immortal. At 0 the array closes and the seed sleeps until your next Long Rest. It does not break.\n- **Save DC.** 17 for Sovereign, 19 for Imperial and 21 for Immortal, or your own Save DC if that is higher.\n- **One at a time.** You can have one thrown array open. Two that overlap both go out.\n- **For those who know the trade.** If you have the Way of Formations you may add one of your own Pattern Layers as you open it, and Pulse that layer as usual. At CL 15 or higher you can copy a scroll you have studied in 30 days, and grow a seed from a Major Core in a year.",
+   "treasure_id": "tianxia.treasure.array.catch_the_sky_s_hand"
+  }
+ ],
  "batch_price_gt": {
   "Imperial": 100000,
   "Saint": 1000,
@@ -4147,7 +4409,9 @@
   }
  ],
  "counts": {
+  "arrays": 20,
   "consumables": 176,
+  "pills": 27,
   "wondrous": 440
  },
  "grade_order": [
@@ -4157,8 +4421,647 @@
   "Sovereign",
   "Imperial"
  ],
+ "pills": [
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.second_hearth",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "foundation"
+   },
+   "name": "Second Hearth",
+   "source": {
+    "line_end": 33,
+    "line_start": 31,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Choose a Foundation whose requirements you meet. You hold it beside your own. It begins at the Awakened stage and can rise as far as Refined.\n*Recipe:* DC 34, one year. Ash from a hearth that burned for a hundred years · the cornerstone of a house nobody was ever turned away from · the Foundation of somebody who gives it up willingly."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_door_nobody_drew",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "outside_aspect"
+   },
+   "name": "The Door Nobody Drew",
+   "source": {
+    "line_end": 37,
+    "line_start": 35,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Choose one Aspect that no Path of yours can reach. You learn it with its base abilities, and from now on you train its talents like those of any other Aspect you know.\n*Recipe:* DC 34, one year. Ink that has never been used to write a lie · a key whose lock was destroyed · the first lesson of a master of that Aspect, spoken into the furnace."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.somebody_else_s_bones",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "spiritual_body"
+   },
+   "name": "Somebody Else's Bones",
+   "source": {
+    "line_end": 41,
+    "line_start": 39,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You gain one Spiritual Body of your choice. If you were born with one, the new one takes its place. Either way it hurts for a month.\n*Recipe:* DC 36, three years. A bone from someone who had that Body, given and not taken · marrow of a beast of CL 21 or higher · milk from your own mother, or a stone from her grave."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.one_more_room",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "immortal_art_slots": 1,
+    "joined_moves": 2,
+    "places": 1
+   },
+   "name": "One More Room",
+   "source": {
+    "line_end": 45,
+    "line_start": 43,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You gain one more Immortal Art slot. A Gu keeper gains one more Place and can know two more Joined Moves.\n*Recipe:* DC 32, one year. A page from a manual whose last reader is dead · amber with something still awake in it · silence from a place where nobody has ever spoken, carried in a stoppered jar."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_garden_under_the_ribs",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "garden": {
+     "acres": 1,
+     "growth": 10
+    }
+   },
+   "name": "The Garden Under the Ribs",
+   "source": {
+    "line_end": 49,
+    "line_start": 47,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "One acre of good soil opens inside your dantian. It has weather. Plants grow there ten times as fast, and herbs ripen ten years in one. You can step in alone during a rest, and you can take in or bring out anything that has roots. Your enemies do not know it is there unless they cut you open, and then it is only earth.\n*Recipe:* DC 32, one year. Seed of a tree that is the last of its kind · rain that fell upwards · a handful of soil from a field that fed the same family for thirty generations."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.ladder_for_a_mortal",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "restore_path": true
+   },
+   "name": "Ladder for a Mortal",
+   "source": {
+    "line_end": 53,
+    "line_start": 51,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "A person who can't cultivate becomes able to. They choose a Path and stand at CL 1. Given to a cultivator whose Path was crippled, sealed or torn out, it puts back everything that was lost. A divinity's work it can't undo.\n*Recipe:* DC 30, 100 days. Sweat of a mortal who did a cultivator's work · a rung from a gallows ladder · one full year of a cultivator's life, given for nothing."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.two_thoughts_at_once",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "linked_concentration": 2
+   },
+   "name": "Two Thoughts at Once",
+   "source": {
+    "line_end": 59,
+    "line_start": 57,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You can hold Concentration on two effects. When damage would break it, you make one save for both. If you fail, both end.\n*Recipe:* DC 36, one year. Brain of a two-headed beast whose heads disagreed · a mirror that was broken and healed · a question that nobody could answer, with its answer."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_breath_between",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "passives": [
+     {
+      "block": "reaction_economy",
+      "covers": {
+       "any": true
+      },
+      "grant": "extra"
+     }
+    ]
+   },
+   "name": "The Breath Between",
+   "source": {
+    "line_end": 63,
+    "line_start": 61,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You have two Reactions each round. You can't use both for the same trigger.\n*Recipe:* DC 36, one year. The eyelid of a creature that never slept · sand from an hourglass that stopped by itself · the last breath of a duelist who lost by a moment."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_empty_bowl",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "no_needs": true,
+    "passives": [
+     {
+      "block": "spares_empty_pool"
+     }
+    ]
+   },
+   "name": "The Empty Bowl",
+   "source": {
+    "line_end": 67,
+    "line_start": 65,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You no longer need food, water, air or sleep. A pool that falls to 0 no longer gives you Exhaustion, and no hunger, thirst, drowning or long road can. Food still tastes good. That is the pill's only joke.\n*Recipe:* DC 32, one year. A begging bowl that was never filled · dew from a place where it has never rained · the tooth of somebody who starved by choice."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.two_rivers_one_bed",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "passives": [
+     {
+      "block": "shared_cp"
+     }
+    ],
+    "paths": 2
+   },
+   "name": "Two Rivers, One Bed",
+   "source": {
+    "line_end": 71,
+    "line_start": 69,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "*(Needs two Paths.)* Your CP pools stay separate, but every one of them can pay for what another would have to, point for point.\n*Recipe:* DC 34, one year. Water from two rivers that hate each other · a bridge nail on which both banks have hanged somebody · salt from the place where they meet."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.ten_thousand_small_deaths",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "events": [
+     {
+      "by": "any",
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "formula": "cl",
+        "type": "damage"
+       }
+      ],
+      "event": "hit",
+      "limit": "once_per_turn",
+      "melee": true,
+      "on": "self",
+      "to": "actor"
+     }
+    ],
+    "passives": [
+     {
+      "block": "defense",
+      "damage_types": [
+       "POISON"
+      ],
+      "kind": "immunity"
+     },
+     {
+      "block": "condition_immunity",
+      "conditions": [
+       "poisoned",
+       "disease",
+       "diseased"
+      ]
+     }
+    ]
+   },
+   "name": "Ten Thousand Small Deaths",
+   "source": {
+    "line_end": 75,
+    "line_start": 73,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You are immune to Poison damage, the Poisoned condition and every disease. Your blood is a poison. Once on each turn, a creature that hits you in melee takes Poison damage equal to your CL. Kiss nobody who is not warned.\n*Recipe:* DC 32, 300 days. A hundred poisons, each of which has killed · the antidote to none of them · a patient who says thank you."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_flesh_remembers",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "events": [
+     {
+      "actor": [
+       "bloodied",
+       "not down"
+      ],
+      "by": "self",
+      "effects": [
+       {
+        "applies_to": "self",
+        "formula": "2 * pb",
+        "regeneration": true,
+        "type": "healing"
+       }
+      ],
+      "event": "turn_start"
+     }
+    ]
+   },
+   "name": "The Flesh Remembers",
+   "source": {
+    "line_end": 79,
+    "line_start": 77,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "At the start of each of your turns in a fight, if you have at least 1 Hit Point and no more than half, you regain Hit Points equal to twice your Proficiency Bonus. What was cut off grows back in one night, even if it was lost years ago.\n*Recipe:* DC 34, one year. The tail of a lizard as old as a town · a scar that was given up, cut out whole · blood from a wound that never closed."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.eyes_from_the_bottom_of_the_well",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "range_ft": 60,
+    "sense": "truesight"
+   },
+   "name": "Eyes From the Bottom of the Well",
+   "source": {
+    "line_end": 83,
+    "line_start": 81,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You have Truesight out to 60 feet. You also see the dead wherever they are. They notice.\n*Recipe:* DC 34, one year. Both eyes of somebody who saw something and never told · water from a well in which a star can be seen at noon · a candle that burned down beside a corpse."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_quiet_heart",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "passives": [
+     {
+      "block": "condition_immunity",
+      "conditions": [
+       "charmed",
+       "frightened",
+       "heart_demon"
+      ]
+     }
+    ]
+   },
+   "name": "The Quiet Heart",
+   "source": {
+    "line_end": 87,
+    "line_start": 85,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You can't be Charmed or Frightened, and Heart Demons find nobody at home. Breakthrough checks that a Heart Demon would trouble are made without it. Those who love you will say that you have become very polite.\n*Recipe:* DC 32, one year. The letter you never sent · a tear from somebody who has stopped · ice from the middle of a lake, cut in the seventh month."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_other_one",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "second_body_months": 9
+   },
+   "name": "The Other One",
+   "source": {
+    "line_end": 93,
+    "line_start": 91,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Over nine months a second body grows wherever you buried the shell of the pill. It is you: the same memories up to that day, and half your CL. It leads its own life, and it may not like yours. When you die, you wake in it, and it has always been you. Then there is no other.\n*Recipe:* DC 36, nine months. Your own shadow, cut off at noon · clay from a riverbank where you were happy · a name that your parents nearly gave you."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.one_regret",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "retrain": 1
+   },
+   "name": "One Regret",
+   "source": {
+    "line_end": 97,
+    "line_start": 95,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Take back one choice of your cultivation: a Subpath, a Foundation, a Method, or one Aspect with everything you learned in it. Choose again as if you had never chosen, with just as much in its place. You remember both lives.\n*Recipe:* DC 34, one year. Something you threw away and had to buy back · a road that is no longer on any map · the person who advised you then, telling you that they were wrong."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.a_century_by_morning",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "seclusion_years": 100
+   },
+   "name": "A Century by Morning",
+   "source": {
+    "line_end": 101,
+    "line_start": 99,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You sleep for one night and have sat in seclusion for a hundred years. You wake with all the Attainment Points that your next level costs. A Realm gate still has to be broken through. You are a hundred years older, and if you did not have a hundred years, you do not wake.\n*Recipe:* DC 36, ten years. A cushion on which somebody died in meditation · a hundred dawns in a jar, collected one at a time · a clock that has never been wrong."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.heaven_looks_away",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "skip_tribulation": true
+   },
+   "name": "Heaven Looks Away",
+   "source": {
+    "line_end": 105,
+    "line_start": 103,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Your next Realm gate has no tribulation. Until you reach it, and for a year after, no divination, scrying or reading of fate finds you. You are a hole in the page. Heaven does look back eventually, and it knows how to count.\n*Recipe:* DC 36, one year. Glass made by lightning that missed · a judge's blindfold, worn through a wrong verdict · a feather of something that heaven struck down."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.sixteen_again",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "age": 16,
+    "purify": true
+   },
+   "name": "Sixteen Again",
+   "source": {
+    "line_end": 109,
+    "line_start": 107,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "You are sixteen, with everything you know and the whole span of your Realm before you. Every Hidden Injury, curse of age and grain of Pill Impurity is gone. Your children may find this difficult.\n*Recipe:* DC 34, one year. A peach that took three thousand years · first hair of a child that is now old · a promise made at sixteen and kept."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.a_stranger_s_face",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "new_identity": true
+   },
+   "name": "A Stranger's Face",
+   "source": {
+    "line_end": 113,
+    "line_start": 111,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Wake with another body, voice, scent and aura, of any age, sex and people. Nothing you were can be read from you. Tracks, tokens and oracles that lead to the old you end at the bed in which you slept. Nobody you love will know you unless you can prove it.\n*Recipe:* DC 30, 100 days. A portrait of a person who never existed · the mask of an actor who died on stage · your own name, sold."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_sky_owes_you_one",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "rewrite": {
+     "ask": true,
+     "choose_extreme": true,
+     "limit": "fight",
+     "op": "set",
+     "optional": true,
+     "rolls": [
+      "attack",
+      "save",
+      "check",
+      "death_save"
+     ],
+     "see": true,
+     "who": "any"
+    }
+   },
+   "name": "The Sky Owes You One",
+   "source": {
+    "line_end": 117,
+    "line_start": 115,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Once a year, after any d20 is rolled that you can see or that is rolled about you, say that it is a 20, or that it is a 1. It is.\n*Recipe:* DC 36, one year. A die that has won a city · a coin that landed on its edge · an honest gambler."
+  },
+  {
+   "activation": "Action",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_last_lamp_oil",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "action": {
+     "applies_to": "self",
+     "duration": {
+      "amount": 10,
+      "kind": "rounds"
+     },
+     "rule": {
+      "extra_actions": 1,
+      "fatal_expiry": true,
+      "free_techniques": true,
+      "hp_floor": 1,
+      "maximum_multiplier": 2
+     },
+     "type": "state"
+    }
+   },
+   "name": "The Last Lamp Oil",
+   "source": {
+    "line_end": 121,
+    "line_start": 119,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "**Action.** For 1 minute your Hit Points are full and your maximum is doubled, your techniques cost nothing, and on each of your turns you have one more Action. You can't fall below 1 Hit Point. When the minute is over you are dead. No pill of this shelf and no body grown from one will bring you back. Most people who ate it were smiling.\n*Recipe:* DC 30, 49 days. Oil from a lamp that burned beside a deathbed · the sword of somebody who stayed behind · your own will, written and witnessed."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.bread_for_two",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "partner",
+    "share_damage": 2
+   },
+   "name": "Bread for Two",
+   "source": {
+    "line_end": 127,
+    "line_start": 125,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Two people who trust each other eat half each. Each always knows where the other is and whether they are well. Once per round, without using a Reaction, one can take half of the damage that the other takes, at any distance. When one dies, the other falls to 1 Hit Point, and may speak with them for one hour each year.\n*Recipe:* DC 32, one year. Grain sown by one and reaped by the other · salt from a shared meal in a siege · a ring that is too small for both."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.called_by_name",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "cap": 40,
+    "choice": "companion",
+    "companion_bonus": 3
+   },
+   "name": "Called by Name",
+   "source": {
+    "line_end": 131,
+    "line_start": 129,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Feed it to a beast, a spirit companion or a puppet with a soul, and give it a name. It can take the shape of a person whenever it likes. It speaks, it can lie, and it can leave you. If it stays your companion, its statistics count your CL as 3 higher, up to 40.\n*Recipe:* DC 32, one year. A collar that was taken off · the first word of a child · a mirror in which the beast has recognized itself."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.the_cook_s_tongue",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "minimum_die": 10,
+    "skill": "alchemy"
+   },
+   "name": "The Cook's Tongue",
+   "source": {
+    "line_end": 135,
+    "line_start": 133,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Taste a crumb of any pill and you know its recipe, whole, whoever hid it. When you make an Alchemy Check, treat a d20 roll of 9 or lower as a 10. You will never again enjoy anybody else's soup.\n*Recipe:* DC 34, one year. The tongue of a taster who died on duty · broth that has simmered since before the dynasty · a dish nobody will give you the secret of, and its secret."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.dust_of_an_older_sky",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "second_aspect",
+    "min_cl": 21
+   },
+   "name": "Dust of an Older Sky",
+   "source": {
+    "line_end": 141,
+    "line_start": 139,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Choose a second Aspect you know. Your Dao Body, Territory and Decree can use its damage types as well as their own, and your Dao Image takes something from it that everybody can see.\n*Recipe:* DC 38, ten years. Dust that lay on something before the sun was made · a drop from two immortals of different Dao who agreed on one thing · your own old tribulation scar."
+  },
+  {
+   "activation": "Outside combat",
+   "batch_quantity": 1,
+   "batch_unit": "pill",
+   "consumable_id": "tianxia.treasure.pill.a_tooth_of_the_storm",
+   "family": "Pills of the Last Furnace",
+   "grade": "Immortal",
+   "item_type": "Pill",
+   "lifetime": {
+    "choice": "dao_damage",
+    "min_cl": 21
+   },
+   "name": "A Tooth of the Storm",
+   "source": {
+    "line_end": 145,
+    "line_start": 143,
+    "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+   },
+   "text": "Choose one damage type of your Dao. Yours ignores Resistance and Immunity. You are Immune to it yourself.\n*Recipe:* DC 38, ten years. A tribulation bolt, caught before it landed · the jaw of something that eats weather · an apology to heaven, sincerely meant."
+  }
+ ],
  "schema_version": "TianxiaFoundry.TreasureCatalogAuthority.v1",
  "sources": {
+  "arrays": {
+   "path": "authority/bible/06_treasury_and_armory/05_the_last_shelf.md"
+  },
   "bible_consumables": {
    "path": "authority/bible/06_treasury_and_armory/03_consumables_pills_and_talismans.md"
   },

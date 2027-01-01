@@ -14,8 +14,8 @@ def test_target_response_priority_and_free_response_overlap(free):
     target = engine.state.actors[REACTOR]
     typed_reactions.on_technique_start(engine, engine.state.actors[H1_FOE], [target, target], {"numbers": {}})
     events = [e for e in engine.events if e.event_type == "REACTION_RESOLVED"]
-    assert [e.source_definition_id for e in events] == [target_row["feature_id"]] + ([used_row["feature_id"]] if free else [])
-    assert target.temporary_hp == (7 if free else 3)
+    assert [e.source_definition_id for e in events] == ([target_row["feature_id"]] if free else []) + [used_row["feature_id"]]  # the better of the two
+    assert target.temporary_hp == 7
     assert not target.reaction_available
 
 

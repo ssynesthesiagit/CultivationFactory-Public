@@ -23,8 +23,22 @@ def carrier(engine, actor):
     return other if other and other.active and actor.active else None
 
 
-def contained(engine, actor, other):
-    return set(engine._actor_volume(actor)) <= set(engine._actor_volume(other))
+def contained(engine, actor, other, at=None):
+    """Whether the smaller of the two is wholly inside the larger one's space: who shares a space may be the larger."""
+    mine, theirs = set(engine._actor_volume(actor, at)), set(engine._actor_volume(other))
+    return mine <= theirs or theirs <= mine
+
+
+def _spot(engine, climber, host):
+    """The nearest place for the climber in the host's space that no third creature holds, or None."""
+    here, shape = climber.position, engine._footprint(climber)
+    taken = engine._occupied_volumes_except(climber.entity_id, ignore_actor_ids=(host.entity_id,))
+    reach = range(1 - shape.width_cells, engine._footprint(host).width_cells)
+    at = host.position
+    spots = (at.model_copy(update={'x': at.x + x, 'y': at.y + y, 'z': at.z + z}) for x in reach for y in reach for z in reach
+             if min(at.x + x, at.y + y, at.z + z) >= 0)
+    return min((spot for spot in spots if contained(engine, climber, host, spot) and engine.grid.volume_legal(spot, footprint=shape, occupied_cells=taken)),
+               key=lambda spot: max(abs(spot.x - here.x), abs(spot.y - here.y), abs(spot.z - here.z)), default=None)
 
 
 def cling(ctx, row):
@@ -32,14 +46,16 @@ def cling(ctx, row):
     engine, climber, host = ctx.engine, ctx.actor, ctx.target
     if row.get("passenger"):
         climber, host = host, climber
+    spot = _spot(engine, climber, host)
+    if spot is None:
+        return
     if mount := mount_of(engine, climber):
         unbind(engine, climber, mount)  # it leaps from the saddle; the mount stays where it stands
     if held := receipt(climber):
         engine._remove_condition(climber, CONDITION, held.source_definition_id)  # it lets go of the last one
     before = climber.position
     bind(engine, climber, host, ctx.source, bool(row.get('guarded')), row.get('share_space', False), row.get('passenger', False))
-    x, y, z = min(engine._actor_volume(host), key=lambda cell: max(abs(cell[0] - before.x), abs(cell[1] - before.y), abs(cell[2] - before.z)))
-    climber.position = before.model_copy(update={'x': x, 'y': y, 'z': z})
+    climber.position = spot
     engine._append_event('MOVEMENT_COMMITTED', ctx.source, actor_id=climber.entity_id, payload={
         'destination': climber.position.model_dump(mode='json'), 'cost_ft': 0, 'without_provoking': True,
         'path': [before.model_dump(mode='json'), climber.position.model_dump(mode='json')]})
@@ -66,7 +82,8 @@ def shared(engine, left, right):
         return {"rider_id": small.entity_id, "mount_id": large.entity_id}
     for actor, other in ((left, right), (right, left)):
         if carrier(engine, actor) is other:
-            return {'rider_id': actor.entity_id, 'mount_id': other.entity_id, 'contained': True}
+            small, large = sorted((actor, other), key=lambda a: len(engine._actor_cells(a)))
+            return {'rider_id': small.entity_id, 'mount_id': large.entity_id}
 
 
 def reconcile(engine, moved):

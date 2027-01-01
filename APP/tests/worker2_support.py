@@ -65,7 +65,7 @@ def fixture(tmp_path, talents, *, ally_talents=(), cl=15, seed="WORKER2", ask=Tr
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-    bundles = [compile_character(doc, actor_id=aid, reaction_plan={'ask': ask},
+    bundles = [compile_character(doc, actor_id=aid, reaction_plan={"all": "ask" if ask else "auto"},
                **({'summon_plan': owner_plan} if aid == OWNER and owner_plan else {}))
                for aid, doc in zip(ids, documents)]
     if owner_bundle is not None:
@@ -134,6 +134,8 @@ def settle(table, mid, cid, picks=None, decline_after=None, *, choices=None, aut
             # A question the rules do not let the player skip (Needle ask's default): answer its
             # first option instead of submitting an invalid DECLINE.
             default = 'first'
+        if window := p.get('window'):  # several answers in one question, each picked by its own id
+            default = [one['options'][0]['id'] for one in window['answers'] if one['asks'] in selected] or None
         choice = selected.get(rid, default)
         used = seen.get(rid, 0)
         seen[rid] = used + 1

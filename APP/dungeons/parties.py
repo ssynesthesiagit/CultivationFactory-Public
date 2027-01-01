@@ -200,7 +200,10 @@ def begin(state, floor, party, room, players, opponent=None):
     guests = {}
     for foe in pack:
         aid = FACTORY_ACTOR_PREFIX + f"guest-{foe['seed']}"
-        if "build" in foe:
+        if "picture" in foe:
+            from creatures.residents import page
+            guests[aid] = page(state.creation.rules(), foe)
+        elif "build" in foe:
             guests[aid] = creatures.sheet(foe["build"])
         else:
             rules = state.creation.rules()
@@ -210,6 +213,10 @@ def begin(state, floor, party, room, players, opponent=None):
     enemies = [arena.actor(h) for h in theirs] or [k for k in guests if k not in rivals]
     edge = party.pop("edge", -1 if party.get("curse") else 0)
     field = to_battlefield(board(floor, party, room))
+    if floor["style"].startswith("god_"):
+        field["labyrinth"] = floor["style"].removeprefix("god_").title()
+    elif pack and "divinity" in pack[0].get("build", pack[0]):
+        field["labyrinth"] = pack[0].get("build", pack[0])["divinity"]["part"]
     field["tabletop"]["dungeon_tokens"] = {aid: tokens.key(foe) for aid, foe in zip(guests, pack)}
     if "id" in party:
         field["tabletop"]["dungeon"] = dict(id=party["id"], room=room["name"])

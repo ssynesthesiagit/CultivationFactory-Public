@@ -235,7 +235,7 @@ def test_minute_summon_duration_is_evented_and_expires_on_its_tenth_round():
 
 def test_companions_inherit_the_owners_ask_me_reaction_policy():
     bundle = compile_character(_sheet(["tianxia.subpath.body.bone_monarch.feature.bone_guard_manifestation"], cl=10),
-                               actor_id=OWNER, reaction_plan={"ask": True})
+                               actor_id=OWNER, reaction_plan={"all": "ask"})
     guard = next(row for row in bundle["summons"] if row["summon"]["group"] == "bone_guard")
     assert any(row["name"] == "Guard the Sovereign" and row["ask"] for row in guard["typed_reactions"])
 
@@ -313,11 +313,11 @@ def test_a_guarding_servant_takes_the_edge_off_a_blow_beside_it():
     servant, owner = summons.owned_by(engine, OWNER)[0], engine.state.actors[OWNER]
     servant.position = Position(x=owner.position.x, y=owner.position.y + 1)
     foe = engine.state.actors[FOE]
-    assert typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, FOE) == 20  # not Guarding: no reaction
+    assert typed_reactions.on_damage(engine, owner, 20, 0, "test", FOE) == 20  # not Guarding: no reaction
     engine.state.current_actor_id = servant.entity_id
     servant.action_available = True
     _use(engine, servant.entity_id, ".guard")
-    reduced = typed_reactions._offer_ally_damaged(engine, owner, foe, 20, 0, FOE)
+    reduced = typed_reactions.on_damage(engine, owner, 20, 0, "test", FOE)
     assert max(0, 20 - 28) <= reduced <= 20 - 7 and not servant.reaction_available  # 3d8 + PB at CL 10
 
 

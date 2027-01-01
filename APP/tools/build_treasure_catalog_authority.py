@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the treasure catalog from the pinned Bible's two treasury chapters.
+"""Build the treasure catalog from the pinned Bible's treasury chapters.
 
 The checked-in authority supplies published IDs and legacy metadata not printed
 in the Bible. A renamed entry or changed mechanical field requires reconciliation before
@@ -150,6 +150,39 @@ def _rows(raw: bytes, existing: list[dict], kind: str, parse_fields, guarded_fie
     return sorted(rows, key=lambda row: row["number"])
 
 
+SHELF = f"{TREASURY}/05_the_last_shelf.md"
+
+
+def lifetime_pills(app):
+    chapter = (app / SHELF).read_text().split("## 2.")[0]
+    rules = json.loads((app / "combat/rules/lifetime_pills.json").read_text())
+    for match in re.finditer(r"^\*\*(.+?)\*\*\n(.+\n\*Recipe:\* .+)$", chapter, re.M):
+        name, text = match.groups()
+        rule = rules[name]
+        start = chapter.count("\n", 0, match.start()) + 1
+        yield {"name": name, "text": text, "grade": "Immortal", "item_type": "Pill",
+               "family": "Pills of the Last Furnace", "batch_quantity": 1, "batch_unit": "pill",
+               "activation": "Action" if "action" in rule else "Outside combat",
+               "consumable_id": "tianxia.treasure.pill." + slug(name), "lifetime": rule,
+               "source": {"path": SHELF, "line_start": start, "line_end": start + 2}}
+
+
+def folded_arrays(app):
+    lines = (app / SHELF).read_text().splitlines()
+    start = lines.index("## 2. Folded Arrays")
+    opening = "\n".join(lines[start + 2:lines.index("### Sovereign Arrays")]).strip()
+    for i in range(start, lines.index("## 3. Where They Are")):
+        line = lines[i]
+        if line.startswith("### ") and line.endswith(" Arrays"):
+            grade = line.split()[1]
+        if match := re.fullmatch(r"\*\*(.+?)\*\* · (.+)", line):
+            name = match[1]
+            yield {"name": name, "treasure_id": "tianxia.treasure.array." + slug(name),
+                   "item_type": "Folded Array", "family": "Array Seed", "grade": grade, "attunement_slots": 1,
+                   "text": "\n".join(lines[i:i+3]) + "\n\n" + opening,
+                   "source": {"line_start": i + 1, "line_end": i + 3}}
+
+
 def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
     """Resolve printed data against the catalog's published names and IDs."""
     wondrous = (app / WONDROUS).read_bytes()
@@ -162,6 +195,7 @@ def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
         "consumables": _rows(consumables, baseline["consumables"], "consumable", _consumable,
                              ("grade", "activation", "family", "batch_price_gt", "batch_quantity", "batch_unit")),
     }
+    rows["pills"], rows["arrays"] = list(lifetime_pills(app)), list(folded_arrays(app))
     wondrous_count, consumable_count = expected_counts
     if [row["number"] for row in rows["wondrous"]] != list(range(1, wondrous_count + 1)):
         raise SystemExit(f"expected Wondrous Treasures 1-{wondrous_count}, found {len(rows['wondrous'])}")
@@ -172,6 +206,7 @@ def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
         **baseline, **rows,
         "sources": {
             "bible_treasures": {"path": WONDROUS},
+            "arrays": {"path": SHELF},
             "bible_consumables": {"path": CONSUMABLES},
         },
         "counts": {kind: len(entries) for kind, entries in rows.items()},

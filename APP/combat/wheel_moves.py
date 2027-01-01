@@ -20,8 +20,27 @@ def form_values(cl, pb):
             "$dice": 1 + min(4, cl // 5)}
 
 
+def rank_values(rank):
+    """What a call of this rank prints, Wild being 1."""
+    return {"$rank": rank, "$reach": rank * 10, "$length": rank * 5, "$less": rank - 1, "$twice": 2 * (rank - 1), "$distance": 20 * (rank - 1)}
+
+
+def gu_values(level):
+    """What a keeper's own features print at this Gu level."""
+    claw = next((dice for low, dice in ((15, "2d10"), (10, "2d8"), (5, "1d10"), (3, "1d8")) if level >= low), None)
+    return {"$cloud": 20 if level >= 14 else 10, "$claw": claw, "$shell": 3 * level, "$cloud_dice": min(4, 1 + level // 5)}
+
+
+def read_values(cl, pb):
+    """For an ability read without a fighter's own Wheels or Gu: the owner's level stands in for all of them."""
+    values = form_values(cl, pb)
+    return {**values, **rank_values(min(4, values["$N"])), **gu_values(cl)}
+
+
 def fill_form(value, values):
     if isinstance(value, dict):
+        if "by_rank" in value:
+            return value["by_rank"][values["$rank"] - 1]
         return {k: fill_form(v, values) for k, v in value.items()}
     if isinstance(value, list):
         return [fill_form(v, values) for v in value]
@@ -139,13 +158,13 @@ def prices(engine, actor, source, costs):
     return {**({"points": f"{points} CP"} if _holds(engine, actor, pool, points) else {}), "blood": f"{hp} HP"}
 
 
-def payment(engine, actor, name, options, *, reaction=False, attack=False):
-    if not reaction and len(options) == 1:
+def payment(engine, actor, name, options, *, attack=False):
+    if len(options) == 1:
         return next(iter(options))
     if ai_controlled(engine, actor):
         return "blood" if attack or "points" not in options else "points"
     choice = pick(engine, actor, "move_price", name, list(options), labels=options, subject=actor,
-                  optional=reaction, prompt=f"{name} — how will you pay?",
+                  optional=False, prompt=f"{name} — how will you pay?",
                   prompt_context={"cost": " or ".join(options.values())})
     return choice[0] if choice else None
 

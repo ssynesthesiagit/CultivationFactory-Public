@@ -59,6 +59,11 @@ def store(engine: Any, target: Any, pending: int, source_id: str, source_actor_i
     """What is left of a packet after the bearer's own store has taken what it can hold."""
     if pending <= 0 or target.entity_id not in getattr(engine, "typed_actor_ids", ()) or source_id == CONDITION:
         return pending
+    for row in _waiting(target):
+        if row.data.get("all"):
+            amount = row.data["amount"] + pending
+            engine._update_condition_data(target, row, {**row.data, "amount": amount, "label": f"{row.data['name']}: {amount} damage waiting"}, source_id)
+            return 0
     keeper, size = capacity(engine, target)
     taken = min(pending, size - held(target, keeper)) if keeper else 0
     if taken > 0:
@@ -100,6 +105,14 @@ def defer(engine: Any, target: Any, amount: int, source_id: str, source_actor_id
         engine._update_condition_data(target, waiting, data, source_id)
     else:
         engine._apply_condition(target, CONDITION, source_id, target.entity_id, expires_on=None, data=data, unavoidable=True)
+
+
+def defer_all(ctx: Any, row: dict[str, Any]) -> None:
+    """The target takes no damage until the end of its ``turns``th turn from now. Then it takes all of it."""
+    target = ctx.target
+    ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id, expires_on=None, unavoidable=True, data={
+        "amount": 0, "due": target.turns_started + row["turns"], "from": ctx.actor.entity_id, "all": True, "name": ctx.action.display_name,
+        "label": f"{ctx.action.display_name}: no damage until it is over"})
 
 
 def reduce(engine: Any, target: Any, amount: int, source_id: str, *, excess=True) -> int:

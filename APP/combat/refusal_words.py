@@ -467,11 +467,33 @@ def _shield(engine, actor, candidate, action):
     return "To put your Shield on you must carry it, have it off, wield no other and have a free hand."
 
 
+def _furnace(engine, actor, candidate, action):
+    from .furnace import _doses, _occupied, _pot_on_map
+
+    rule = action.parameters["alchemy"]
+    if rule.get("held"):
+        return "This pill harms whoever swallows it. Only an art that puts it into a foe can use it."
+    if rule.get("pill") and not _doses(engine, actor, rule["pill"]):
+        return "You have none of this pill left."
+    if rule.get("pot"):
+        if not (pot := _pot_on_map(engine, actor)):
+            return "Your furnace does not stand on the map."
+        if _occupied(engine, actor):
+            return "Somebody is inside your furnace."
+        if engine._distance_actor_to_cell(actor, pot.position) > rule["pot"][0]:
+            return f"You must be within {rule['pot'][0]} feet of your furnace."
+        return f"Nobody it can take is within {rule['pot'][1]} feet of your furnace."
+    if "loops" in rule:
+        return "Every loop of your belt is full."
+    return "Nobody in range can take it."
+
+
 def _why() -> dict[str, Any]:
     """{rule's "module.function": its sentence, or the function that says it}."""
     return {
         "event_filters.needs_met": _needs,
         "armour.equip_allowed": _shield,
+        "furnace.available": _furnace,
         "event_filters.target_needs_met": lambda e, a, c, x: f"No target in range will do: it must {need(_params(x)[0]['needs_target'])}.",
         "effect_cover.wall_candidates": _wall,
         "objects.candidate_allowed": _objects,

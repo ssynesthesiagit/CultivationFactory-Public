@@ -280,3 +280,9 @@ def use(engine, name, target=None, actor_id=ME, *, candidates=None):
 
 def held(actor, prefix):
     return [c for c in actor.conditions.values() if c.condition_id.startswith(prefix)]
+
+
+def no_saving_up(monkeypatch):
+    """Whether Auto would rather keep its Reaction is not what is looked at here."""
+    from combat import reaction_moment
+    monkeypatch.setattr(reaction_moment, "judge", lambda engine, reactor, answers, event: next(iter(answers), None))

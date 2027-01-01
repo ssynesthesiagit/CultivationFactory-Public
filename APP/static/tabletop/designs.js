@@ -66,7 +66,7 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
   /** The bench is done. What the player did not type stays as it was while the pieces are the same. For other pieces the AI says it anew; while it cannot, the server's words stay. */
   async function finish() {
     const {at, before, typed} = bench, design = {...bench.design, ...Object.fromEntries(Object.keys(WORDS).map(key => [key, bench.design[key].trim() || bench.design.own[key]]))};
-    const open = ["idea", "picture"].filter(key => !typed.has(key));
+    const open = design.supporters ? [] : ["idea", "picture"].filter(key => !typed.has(key));
     if (pieces(design) === pieces(before)) for (const key of open) design[key] = before[key];
     else if (open.length) {
       const mine = ++asked;
@@ -118,12 +118,12 @@ export function createDesigns({title, hint, one, ask, save, extra = () => []}) {
 
   function drawBench() {
     const {design, groups, at} = bench;
-    const words = Object.entries(WORDS).map(([key, [label, rows]]) => {
+    const words = Object.entries(WORDS).filter(([key]) => !design.supporters || key !== "idea").map(([key, [label, rows]]) => {
       const field = h(rows > 1 ? "textarea" : "input", {class: "input", rows: rows > 1 ? rows : null, "data-piece": key, oninput: () => { design[key] = field.value; bench.typed.add(key); }});
       field.value = design[key];
       return h("label", {class: "design-word"}, h("span", null, label), field);
     });
-    return [h("div", {class: "bench-now"}, h("div", {class: "design-words"}, words), h("p", {class: "made-cost"}, `${design.use}, ${design.cost}`), h("ul", {class: "made-lines"}, design.lines.map(line => h("li", null, line))), design.why_not.map(why => h("p", {class: "note"}, why)),
+    return [h("div", {class: "bench-now"}, h("div", {class: "design-words"}, words), h("p", {class: "made-cost"}, `${design.use}, ${design.cost}`), h("ul", {class: "made-lines"}, design.lines.map(line => h("li", null, design.supporters ? [h("b", null, line.slice(0, line.indexOf(":") + 1)), line.slice(line.indexOf(":") + 1)] : line))), design.why_not.map(why => h("p", {class: "note"}, why)),
       h("div", {class: "made-acts"}, h("button", {type: "button", class: "btn btn-accent", disabled: design.why_not.length > 0, onclick: finish}, at < 0 ? "Take it" : "Keep the changes"), act("Leave it", () => { bench = null; asked++; put(said, ""); node.classList.remove("is-asking"); draw(); node.focus({preventScroll: true}); }))),
       h("div", {class: "piece-groups"}, groups.map(drawGroup))];
   }

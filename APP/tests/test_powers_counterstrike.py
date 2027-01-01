@@ -303,6 +303,7 @@ def test_the_counter_stance_prepares_itself_with_two_talents():
 @pytest.mark.parametrize("save,stunned", [(LOW, True), (20, False)])
 def test_answer_before_crosses_sixty_feet_to_stop_an_act(save, stunned):
     f = Fight([ANSWER], cl=17)
+    f.player_uses(ANSWER)
     f.foe.position = f.foe.position.model_copy(update={"x": 10})
     move(f, FOE, 12, HIT, 3, *[5] * 14, save, save)
     assert 2000 - f.foe.current_hp >= 70 and f.me.position.x > 3

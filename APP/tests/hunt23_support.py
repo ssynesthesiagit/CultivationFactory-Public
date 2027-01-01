@@ -23,7 +23,7 @@ def fight(tmp_path, left=(), right=(), *, effects=None, target="SELF", seed="HUN
         sheet_file = tmp_path / "character_sheets" / f"{aid.removeprefix('actor:factory.')}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(document))
-        bundle = compile_character(document, actor_id=aid, reaction_plan={"ask": aid == LEFT})
+        bundle = compile_character(document, actor_id=aid, reaction_plan={"all": "ask" if aid == LEFT else "auto"})
         if legacy_reactions:
             # Recreate the old sealed row shape, before the compiler retained sight.
             for row in bundle["typed_reactions"]:

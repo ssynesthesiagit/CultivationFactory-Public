@@ -47,7 +47,7 @@ def test_forged_downburst_keeps_its_source_save_and_damage(tmp_path, dc, prone):
     doc["forged_techniques"] = [{"technique_id": "forged:h212.downburst", "name": "Forged Downburst",
         "primary_aspect_effect": {"talent_id": DOWNBURST, "talent_name": "Downburst"}, "base_form": {"form_id": "burst"},
         "drawbacks": [], "augments": [], "table_choices": {}, "action_type": "action"}]
-    owner = compile_character(doc, actor_id=OWNER, reaction_plan={"ask": True})
+    owner = compile_character(doc, actor_id=OWNER, reaction_plan={"all": "ask"})
     combat, table, mid = fixture(tmp_path, [DOWNBURST], owner_bundle=owner,
         bundle_transform=prepare, seed=f"H212-DOWN-{dc}")
     cast = candidate(combat, mid, "Forged Downburst", at=(6, 6))
@@ -69,7 +69,7 @@ def test_moon_sea_gain_expires_at_end_of_next_owner_turn(tmp_path):
                      "maximum": 1, "current": 0}}
     # The visible pressure save provides the native own_save_failed producer.
     doc = sheet([GEN, "tianxia.talent.force.compression_field_pressure_pin_force_wall"], cl=17, dc=100, foundation=foundation)
-    owner = compile_character(doc, actor_id=OWNER, reaction_plan={"ask": True})
+    owner = compile_character(doc, actor_id=OWNER, reaction_plan={"all": "ask"})
     combat, table, mid = fixture(tmp_path, [GEN], owner_bundle=owner,
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MOON")
     cast = candidate(combat, mid, "Pressure Pin", target=FOE)

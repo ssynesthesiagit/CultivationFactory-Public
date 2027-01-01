@@ -91,11 +91,10 @@ def strike(table, match, label='Probe'):
     return send
 
 
-def table_fight(tmp_path, talents, *, weaken=800, attacks=(("Probe", hit(210)),), prepare=MEND,
-                reaction_options=None):
+def table_fight(tmp_path, talents, *, weaken=800, attacks=(("Probe", hit(210)),), prepare=MEND):
     """A creature brought to ``1000 - weaken`` Hit Points by a real committed blow."""
     combat, table, match = fight(tmp_path, talents, prepare=prepare, prepare_target="SELF",
-                                 cause=hit(weaken), reaction_options=reaction_options,
+                                 cause=hit(weaken),
                                  bundle_edit=extra_attacks(*attacks))
     turn(table, match, RIGHT)
     assert act(table, match, 'Cause', target_id=LEFT)['status'] == 'COMMITTED'
@@ -109,15 +108,15 @@ def conditions(engine):
     return sorted(c.condition_id for c in engine.state.actors[LEFT].conditions.values())
 
 
-# --- the printed Choose One menu the reaction plan carries ------------------
-def test_the_reaction_row_costs_fourteen_cp_and_runs_the_saved_option():
-    """The compiled row: 14 CP plus the Reaction, and the option the reaction plan picked."""
+# --- the printed Choose One menu of the reaction ---------------------------
+def test_the_reaction_row_costs_fourteen_cp_and_names_its_options():
+    """The compiled row: 14 CP plus the Reaction, and its three options."""
     from tests.h1_support import sheet
     from tests.test_carry import KIT
 
     document = sheet([OUTLIVES], cl=18, kit={"starting_kit": KIT})
     bundle = compile_character(document, actor_id="actor:factory.shadow",
-                               reaction_plan={"ask": True, "options": {OUTLIVES: 0}})
+                               reaction_plan={"all": "ask"})
     row = next(r for r in bundle["typed_reactions"] if r.get("feature_id") == OUTLIVES)
     assert row["kind"] == "drop_to_zero"
     assert row["costs"] == [{"resource_id": "resource:core.qi", "amount": 14},
@@ -126,7 +125,7 @@ def test_the_reaction_row_costs_fourteen_cp_and_runs_the_saved_option():
     assert row["option"] == 0
     assert row["option_labels"] == [option["label"] for option in MECH["options"]]
     choice = next(c for c in bundle["reaction_plan"]["choices"] if c["id"] == OUTLIVES)
-    assert choice["option"] == 0 and len(choice["options"]) == 3
+    assert choice["takes_reaction"] and "14" in choice["price"]
 
 
 @pytest.mark.parametrize("damage_type,damage,weaken", [("slashing", 50, 960), ("force", 960, 800)])
@@ -198,7 +197,6 @@ def test_the_zero_hp_trigger_offers_the_mode_that_answers_it(tmp_path):
     """Of the three printed modes only "drop to 50 HP" answers a blow that would drop its user to 0 HP."""
     _, table, match = table_fight(tmp_path, [OUTLIVES])
     _, prompts = settle(strike(table, match), answer('drop to 50 hp'))
-    labels = ' '.join(str(o.get('label', '')) for prompt in prompts
-                      for o in ((prompt.get('choice') or {}).get('options') or []))
-    assert 'Drop to 50 HP instead of 0 HP' in labels, prompts
-    assert 'Turn the failed saving throw into a success' not in labels, prompts
+    offered = ' '.join(answer['name'] for prompt in prompts for answer in prompt['window']['answers'])
+    assert 'Drop to 50 HP instead of 0 HP' in offered, prompts
+    assert 'Turn the failed saving throw into a success' not in offered, prompts

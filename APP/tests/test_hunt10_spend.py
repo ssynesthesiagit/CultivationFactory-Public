@@ -54,14 +54,15 @@ def test_player_chooses_guard_payment(monkeypatch, tmp_path, ai_turn, amount, af
     result = send([])
     assert result["status"] == "REACTION_REQUIRED"
     prompt = result["reaction"]
-    assert [o["id"] for o in prompt["choice"]["options"]] == [str(n) for n in range(1, affordable + 1)]
+    assert [o["id"] for o in prompt["window"]["answers"][0]["options"]] == [f"{GUARD}:Stamina Guard|{n}" for n in range(1, affordable + 1)]
     assert "Stamina Guard" in prompt["reaction"] and "Left" in prompt["trigger"]
     assert combat._load_session(mid).engine.state.model_dump(mode="json") == before
     if amount == 1 and affordable == 4 and not ai_turn:
         with pytest.raises(Exception):
-            send([{**prompt["context"], "selection": "USE", "option_ids": ["5"]}])
+            send([{**prompt["context"], "selection": "USE", "option_ids": [f"{GUARD}:Stamina Guard|5"]}])
         assert combat._load_session(mid).engine.state.model_dump(mode="json") == before
-    answer = {**prompt["context"], "selection": "USE" if amount else "DECLINE", "option_ids": [str(amount)] if amount else []}
+    answer = {**prompt["context"], "selection": "USE" if amount else "DECLINE",
+              "option_ids": [f"{GUARD}:Stamina Guard|{amount}"] if amount and affordable > 1 else []}
     assert send([answer])["status"] == "COMMITTED"
     loaded = CombatService(combat.source_root, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[LEFT]

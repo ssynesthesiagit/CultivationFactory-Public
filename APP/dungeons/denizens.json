@@ -269,7 +269,7 @@
     "paths": ["Body Refining", "Spirit Awakening"],
     "ways": ["Beastmastery", "Chains", "Sound", "Spirit Companions", "the Warleader", "the Spear"],
     "formations": ["tamer", "chief", "pack", "giant", "pair"],
-    "animals": ["local", "mastiff", "wolfhound", "blood_hawk", "giant_boar", "giant_bat", "winged_tiger", "lion_guardian"],
+    "animals": ["local", "mastiff", "wolfhound", "blood_hawk", "giant_boar", "giant_bat", "winged_tiger", "lion_guardian", "basket_quail", "egg_spoon", "first_hen", "the_ninth_summer"],
     "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
     "signs": [
       "A brass whistle gives two sharp notes.",
@@ -293,7 +293,7 @@
     "paths": [],
     "ways": [],
     "formations": ["giant", "pair", "pack", "chief", "watch"],
-    "animals": ["meat", "constrictor_snake", "panther", "wolf", "lynx", "giant_weasel", "giant_badger", "dire_wolf", "saber-toothed_tiger", "shadow_panther", "white_tiger"],
+    "animals": ["meat", "constrictor_snake", "panther", "wolf", "lynx", "giant_weasel", "giant_badger", "dire_wolf", "saber-toothed_tiger", "shadow_panther", "white_tiger", "milk_tooth_pika", "splint_harrier", "old_chisel", "the_marrow_dredge"],
     "templates": ["dire", "elder", "ancient", "desolate", "ancient-desolate", "imperial", "primordial"],
     "signs": [
       "A fresh kill hangs just out of reach.",
@@ -339,7 +339,7 @@
     "paths": [],
     "ways": [],
     "formations": ["pack", "chief", "giant", "pair", "watch"],
-    "animals": ["giant_fly", "giant_spider", "giant_wasp", "swarm_of_insects", "giant_centipede", "giant_fire_beetle", "praying_mantis", "giant_wolf_spider", "hundred_legged_centipede", "dreamweaver_spider"],
+    "animals": ["giant_fly", "giant_spider", "giant_wasp", "swarm_of_insects", "giant_centipede", "giant_fire_beetle", "praying_mantis", "giant_wolf_spider", "hundred_legged_centipede", "dreamweaver_spider", "candle_chick", "lace_spitter", "lantern_cock", "house_within"],
     "templates": ["dire", "elder", "desolate", "ancient-desolate", "imperial", "primordial"],
     "signs": [
       "A sheet of warm wax bulges and splits.",
@@ -385,7 +385,7 @@
     "paths": ["Chakra", "Spirit Awakening"],
     "ways": ["Flowers", "Verdant Growth", "Life", "the Piercing Needle", "the Harvest", "Thread"],
     "formations": ["tamer", "healer", "pack", "chief", "giant"],
-    "animals": ["constrictor_snake", "cobra", "giant_venomous_snake", "giant_centipede", "scorpion", "giant_wasp", "giant_spider", "giant_toad", "great_scorpion", "horned_serpent"],
+    "animals": ["constrictor_snake", "cobra", "giant_venomous_snake", "giant_centipede", "scorpion", "giant_wasp", "giant_spider", "giant_toad", "great_scorpion", "horned_serpent", "dust_bib", "bonnet_shrike", "yellow_apron", "mother_of_morels"],
     "templates": ["dire", "elder", "desolate", "ancient-desolate", "sacred"],
     "signs": [
       "A gardener’s glove curls up in a spill of sap.",
@@ -505,7 +505,7 @@
     "paths": [],
     "ways": [],
     "formations": ["pack", "pair", "chief", "giant", "watch"],
-    "animals": ["giant_lizard", "giant_rat", "swarm_of_rats", "magpie", "macaque", "giant_badger", "giant_crab", "giant_ape", "stone_monkey", "six_eared_macaque"],
+    "animals": ["giant_lizard", "giant_rat", "swarm_of_rats", "magpie", "macaque", "giant_badger", "giant_crab", "giant_ape", "stone_monkey", "six_eared_macaque", "penny_back", "star_drill", "the_green_buck", "millstone_clam"],
     "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
     "signs": [
       "A half-chewed coin spins across the floor.",
@@ -552,7 +552,7 @@
     "paths": ["Qi Cultivation", "Spirit Awakening"],
     "ways": ["Weather", "Lightning", "Air", "Sound", "Force", "the Barrage"],
     "formations": ["archers", "tamer", "pair", "chief", "giant"],
-    "animals": ["giant_eagle", "blood_hawk", "eagle", "giant_owl", "giant_bat", "thunder_roc", "winged_serpent", "great_peng"],
+    "animals": ["giant_eagle", "blood_hawk", "eagle", "giant_owl", "giant_bat", "thunder_roc", "winged_serpent", "great_peng", "whistle_snipe", "wide_yawn", "pipe_major", "cloud_quilt"],
     "templates": ["dire", "elder", "desolate", "sacred", "primordial"],
     "signs": [
       "A copper kite line spits sparks.",
@@ -600,7 +600,7 @@
     "paths": ["Spirit Awakening", "Qi Cultivation"],
     "ways": ["Water", "Death", "the Flowing River", "Pressure Points", "Gravity", "Darkness"],
     "formations": ["tamer", "chief", "pack", "giant", "pair"],
-    "animals": ["giant_crab", "crab", "otter", "crocodile", "giant_crocodile", "giant_constrictor_snake", "great_spirit_crab", "xuanwu"],
+    "animals": ["giant_crab", "crab", "otter", "crocodile", "giant_crocodile", "giant_constrictor_snake", "great_spirit_crab", "xuanwu", "eave_spitter", "bell_diver", "rain_mouth", "plug_nose"],
     "templates": ["dire", "elder", "ancient", "desolate", "imperial", "primordial"],
     "signs": [
       "Water runs out of a sailor’s boots at every step.",
@@ -648,7 +648,7 @@
     "paths": ["Chakra", "Qi Cultivation"],
     "ways": ["Sand", "Glass", "Earth", "Traps", "the Sniper", "Weather"],
     "formations": ["archers", "tamer", "chief", "pair", "giant"],
-    "animals": ["camel", "jackal", "giant_lizard", "cobra", "giant_scorpion", "great_scorpion", "golden_crow"],
+    "animals": ["camel", "jackal", "giant_lizard", "cobra", "giant_scorpion", "great_scorpion", "golden_crow", "coal_heel", "long_stocking", "red_skipping_rope", "the_bottom_wick"],
     "templates": ["dire", "elder", "desolate", "ancient-desolate", "primordial"],
     "signs": [
       "A water skin drips into a measuring cup.",
@@ -688,6 +688,78 @@
     ],
     "carries": ["a hand wrap stiff with chalk", "a practice brick, broken clean", "a jar of bone salve"],
     "talk": "“Good shoulders. Do you talk, or do you lift?”"
+  },
+  "patch_carriers": {
+    "name": "The People of the Long Stitch",
+    "names": ["Basting", "Loose End", "Nine Patches", "Darning Egg", "Thimble", "Purl"],
+    "ranks": ["Mender", "Stretcher", "Catcher"],
+    "paths": ["Chakra", "Qi Cultivation"],
+    "ways": ["Thread", "Traps", "the Piercing Needle", "Metal", "the Hidden Eye", "Water"],
+    "formations": ["tamer", "pair", "watch", "chief", "pack"],
+    "animals": ["goat", "ox", "giant_spider", "macaque", "giant_goat"],
+    "templates": ["dire", "elder", "ancient", "sacred"],
+    "signs": [
+      "A square of felt is sewn over the place where the ground last split.",
+      "A goat pays out blue thread from a spool between its horns.",
+      "A row of needles stands on end as the gravel lifts.",
+      "A catcher sews his own sleeve to a stranger's coat."
+    ],
+    "doors": [
+      "Scissors snip twice. Somebody bites off a thread.",
+      "A goat bleats overhead, where there should only be roof.",
+      "Something taps along the wall, button by button, as if it were counting them.",
+      "You smell fried silkworms and hot salt."
+    ],
+    "carries": ["a button from a baby's first house", "a spool of blue thread, chewed at one end", "a sleeve with nine different buttons"],
+    "talk": "“Hold on to something. No, something that is sewn down. Good. Now, who are you?”"
+  },
+  "relay_kennels": {
+    "name": "The Pack That Carries People",
+    "names": ["Forepaw", "Mutton Bone", "Sock Thief", "Sit", "Milk Tooth", "Drool"],
+    "ranks": ["Runner", "Feeder", "Groom"],
+    "paths": ["Body Refining", "Spirit Awakening"],
+    "ways": ["Beastmastery", "Chains", "Sound", "Spirit Companions", "the Warleader", "the Spear"],
+    "formations": ["tamer", "chief", "pair", "pack", "watch"],
+    "animals": ["mastiff", "wolfhound", "wolf", "dire_wolf"],
+    "templates": ["dire", "elder", "ancient", "imperial"],
+    "signs": [
+      "A dog stands very still while its rider straps both feet into the saddle.",
+      "A whistle calls the dogs to heel and the runners to all fours.",
+      "Wax flakes off six muzzles as the stones begin to stir.",
+      "A puppy learns to haul a man by the seat of his trousers."
+    ],
+    "doors": [
+      "Forty tails beat against the boards. A whistle, and not one of them moves.",
+      "You smell wet dog, hot sand and millet.",
+      "Somebody barks. Somebody else laughs, and then barks the answer.",
+      "Claws come up to the door at a run and stop. Something breathes along the sill."
+    ],
+    "carries": ["a letter with tooth marks in the corners", "a whistle that only dogs turn round for", "a saddle strap, chewed through and mended"],
+    "talk": "“You smell of a long road. Sit there, in the shade. What did you leave behind, and who is carrying it?”"
+  },
+  "bowl_crews": {
+    "name": "The Pilots of the Porcelain Fleet",
+    "names": ["Crackle", "Blue Spot", "Scoop", "Grain of Rice", "Kiln Kiss", "Wet Cuff"],
+    "ranks": ["Bailer", "Glazer", "Pilot"],
+    "paths": ["Spirit Awakening", "Qi Cultivation"],
+    "ways": ["Water", "Death", "the Flowing River", "Pressure Points", "Gravity", "Darkness"],
+    "formations": ["tamer", "pair", "chief", "pack", "watch"],
+    "animals": ["crab", "giant_crab", "otter", "great_spirit_crab", "giant_toad"],
+    "templates": ["dire", "elder", "desolate", "primordial"],
+    "signs": [
+      "A crab tests a bowl for cracks with a silver hammer.",
+      "The pilots seal a scrap of red meat in unfired clay.",
+      "Little clay anchors bang against a row of porcelain hulls.",
+      "A sailor throws a stone. It hangs in the air and every oar comes in."
+    ],
+    "doors": [
+      "Somebody taps a bowl with a fingernail, listens, and taps it again.",
+      "Mud sucks at a hull. An oar knocks on the wall, low down.",
+      "You smell eels, rice wine and wet clay.",
+      "Something with a great many legs walks over crockery and breaks none of it."
+    ],
+    "carries": ["a blue spoon with a chip in the rim", "a clay anchor as long as a thumb", "a cup that rings a little flat"],
+    "talk": "“Step where the mud is dull, never where it shines. Have you eaten? Then take a blue spoon. They are lucky.”"
   },
   "two_enemies": {
     "name": "The Broken Truce",

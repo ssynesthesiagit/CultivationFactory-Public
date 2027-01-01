@@ -225,7 +225,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("no_summoning"):
         lines.append("It can't summon anything")
     if rule.get("no_harm_to"):
-        lines.append("It can't aim a hostile action at the creature named to it")
+        lines.append("It can't aim a hostile action at " + ("anybody" if rule["no_harm_to"] == "all" else "the creature named to it"))
     if rule.get("no_crossing"):
         lines.append(f"It can't willingly cross the edge of the {rule['no_crossing'].title()}")
     if "target_within_ft" in rule:
@@ -499,7 +499,8 @@ def run_affliction(ctx: Any, eff: dict[str, Any]) -> None:
                     payload={"condition_id": old.condition_id, "instance_id": iid}, expected=old)
         ctx.engine._apply_condition(subject, condition_id(), ctx.source, ctx.actor.entity_id, expires_on=expires, data=data)
         if data["rule"].get("no_reactions"):
-            subject.reaction_available = False  # as typed_executor.block_condition does for a condition that takes Reactions
+            from .reaction_spent import take
+            take(ctx.engine, subject, ctx.source, lost=True)  # as typed_executor.block_condition does for a condition that takes Reactions
         _companions(ctx.engine, subject, data, ctx.source, ctx.actor.entity_id, expires)
 
 

@@ -125,7 +125,7 @@ function stepView(slot) {
 }
 
 /** The arts a character makes itself: the same builder as in creation and on the sheet. */
-const MAKES = {forged: ["technique", "/forge"], immortal: ["Immortal Art", "/raise"]};
+const MAKES = {joined: ["Joined Move", "/joined"], forged: ["technique", "/forge"], immortal: ["Immortal Art", "/raise"]};
 function makeView(slot) {
   const step = () => look.steps.find(row => row.slot === slot), first = step(), title = h("h1", {tabindex: -1}, first.label), said = h("p", {class: "advice", role: "status"}), [one, where] = MAKES[slot];
   const made = createDesigns({title: "New", one, hint: "", ask: (design, job) => ask(where, draft({design, job})), save: list => { advice.delete(slot); change(look.level, choices, slot === "forged" ? reforged(designs, list) : {...designs, [slot]: list}); }});
@@ -136,6 +136,7 @@ function makeView(slot) {
     put(said, advice.get(slot) || "");
     if (!stale && !asking) made.update(row.designs, row.needs);
     put(suggest, thinking ? "Thinking …" : look.ai === "ready" ? "Suggest" : `Suggest (AI ${look.ai})`);
+    suggest.hidden = slot === "joined";
     suggest.disabled = thinking || row.designs.length >= row.needs;
     next.disabled = open(row);
     put(next, row.optional && !row.designs.length ? "Not now" : "Next");

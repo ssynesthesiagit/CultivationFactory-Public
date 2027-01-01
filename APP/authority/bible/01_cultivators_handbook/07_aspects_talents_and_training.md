@@ -2,7 +2,7 @@
 
 Aspects are the combat and utility engine of Tianxia. While your Path supplies your body, CP pool, and Realm architecture, your **Aspects** and **Talents** define what you actually do on the battlefield and in the world.
 
-For the full rules of all 90 Aspects—rebalanced to the high-power xianxia standard—see **Book 2: Aspects of the Dao**.
+For the full rules of all 91 Aspects—rebalanced to the high-power xianxia standard—see **Book 2: Aspects of the Dao**.
 
 ---
 

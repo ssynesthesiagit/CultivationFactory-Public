@@ -1973,6 +1973,28 @@
    "type": "Forbidden Power Aspect (Stolen Vitality, Counterattacks & Suppression)",
    "power": true,
    "access_category": "Forbidden"
+  },
+  "tianxia.aspect.primal_chaos": {
+   "name": "Primal Chaos",
+   "primary": [
+    "tianxia.path.qi_cultivation"
+   ],
+   "open": [
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
+   ],
+   "conditional": {
+    "tianxia.path.body_refining": true
+   },
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/91_primal_chaos.md",
+    "body_refining_variant": {
+     "variant_id": "tianxia.brvariant.primal_chaos.worn-chaos-scripture",
+     "heading": "Worn Chaos Scripture"
+    }
+   },
+   "type": "Power Aspect (Called Shapes, Transformation & Gathering Ruin)",
+   "power": true
   }
  }
 }

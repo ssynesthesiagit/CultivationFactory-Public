@@ -12,6 +12,11 @@ NEUTRAL_TEAM = 'team:neutral'
 SIDES = {'team:factory': ('Your characters', 0), 'team:opponents': ('Opponents', 1), NEUTRAL_TEAM: ('Neutral', 2)}
 
 
+def side(team_id: str) -> tuple[str, int]:
+    """Its name and colour; a creature that has broken loose is a side of its own."""
+    return SIDES.get(team_id, ('Against everybody', 3))
+
+
 def opposed(a, b) -> bool:
     """Whether two creatures are on opposing sides; somebody neutral is on nobody's side."""
     return a.team_id != b.team_id and NEUTRAL_TEAM not in (a.team_id, b.team_id)

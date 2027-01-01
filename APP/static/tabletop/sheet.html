@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/static/tabletop/character-sheet.css?v=tablelook1">
   <link rel="stylesheet" href="/static/tabletop/sheet.css?v=journal1">
   <link rel="stylesheet" href="/static/tabletop/designs.css">
+  <link rel="stylesheet" href="/static/tabletop/reactions.css">
   <script type="module" src="/static/tabletop/sheet.js?v=journal1"></script>
 </head>
 <body>
@@ -28,6 +29,7 @@
         <h1 id="char-name">Loading…</h1>
         <p id="char-sub"></p>
         <a class="btn btn-accent" id="level-up" hidden>Level up</a>
+        <a class="btn" id="workshop" hidden>Workshop</a>
       </div>
       <div id="numbers"></div>
     </header>
@@ -50,6 +52,7 @@
           <button type="button" role="tab" id="tab-abilities" aria-controls="panel-abilities" aria-selected="false" tabindex="-1" data-tab="abilities">Abilities</button>
           <button type="button" role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" tabindex="-1" data-tab="journal">Journal</button>
           <button type="button" role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1" data-tab="items">Items</button>
+          <button hidden type="button" role="tab" id="tab-gu" aria-controls="panel-gu" aria-selected="false" tabindex="-1" data-tab="gu">Gu</button>
           <button type="button" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-tab="setup">Set up</button>
           <button type="button" role="tab" id="tab-grow" aria-controls="panel-grow" aria-selected="false" tabindex="-1" data-tab="grow">Grow</button>
         </div>
@@ -57,6 +60,7 @@
           <div role="tabpanel" id="panel-fight" aria-labelledby="tab-fight"></div>
           <div role="tabpanel" id="panel-abilities" aria-labelledby="tab-abilities" hidden></div>
           <div role="tabpanel" id="panel-journal" aria-labelledby="tab-journal" hidden><div id="journal-root"></div><section><h2>Your own notes</h2><div id="notes-root"></div></section></div>
+          <div role="tabpanel" id="panel-gu" aria-labelledby="tab-gu" hidden></div>
           <div role="tabpanel" id="panel-items" aria-labelledby="tab-items" hidden>
             <p id="held"></p>
             <div id="items-root"></div>

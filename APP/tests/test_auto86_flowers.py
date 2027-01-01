@@ -47,7 +47,7 @@ def flowers_fight(tmp_path, mids, *, cl=18, dc=18, foe_mids=(), ask_reactions=Tr
     doc["ability_scores_and_statistics"].update(overrides)
     foe = sheet(list(foe_mids), cl=cl, primary="Stamina")
     foe["ability_scores_and_statistics"]["hit_points"]["maximum"] = 1000
-    bundles = [compile_character(doc, actor_id=ME, **({"reaction_plan": {"ask": True}} if ask_reactions else {})),
+    bundles = [compile_character(doc, actor_id=ME, **({"reaction_plan": {"all": "ask"}} if ask_reactions else {})),
                compile_character(foe, actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

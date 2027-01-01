@@ -19,7 +19,7 @@ def fight(tmp_path, mids=(), *, cl=18, dc=100, kit=None, foe_mids=(), training=N
         doc["sect_stewardship_training"] = dict(training)
     foe = sheet(list(foe_mids), cl=cl, primary="Stamina")
     foe["ability_scores_and_statistics"]["hit_points"]["maximum"] = 1000
-    bundles = [compile_character(doc, actor_id=ME, reaction_plan={"ask": True}),
+    bundles = [compile_character(doc, actor_id=ME, reaction_plan={"all": "ask"}),
                compile_character(foe, actor_id=FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)

@@ -87,7 +87,7 @@ def _table(tmp_path, feature, *, victim_ft, attacker_ft, dc=60):
         sheet_file = tmp_path / "character_sheets" / f"{project}.json"
         sheet_file.parent.mkdir(parents=True, exist_ok=True)
         sheet_file.write_text(json.dumps(doc))
-    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS[0], {"mode": "ask"}, {feature})
+    ButtonStore(tmp_path / "tabletop_buttons").save_reactions(PROJECTS[0], {"all": "ask", "each": {}}, [])
     service = CombatService(ROOT, tmp_path)
     service.tabletop_maps.save({"display_name": "Range reference yard", "width_squares": 25,
         "height_squares": 10, "walls": [], "starts": {

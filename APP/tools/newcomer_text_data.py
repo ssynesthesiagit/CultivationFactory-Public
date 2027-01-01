@@ -73,12 +73,14 @@ def build_data():
     # Counter names only (typed ids): which printed passages to gather. No
     # prose from this file is written; every text below is Bible-sourced.
     names.update(row["name"] for row in authority["resources"].values())
+    # A counter that belongs to an Aspect or a Subpath is not explained by a Path's feature that shares a word with it.
+    owned = {row["name"] for row in authority["resources"].values() if any(who.startswith(("Aspect:", "Subpath:")) for who in row.get("owners") or ())}
     result = {}
     for name in sorted(names):
         pattern = re.compile(r"(?<!\w)" + re.escape(name).replace("'", "['’]") + r"(?!\w)", re.I)
         references = []
         for key, text in sorted(rules.items()):
-            if not pattern.search(text):
+            if not pattern.search(text) or name in owned and authority["mechanics"].get(key, {}).get("kind") == "path_feature":
                 continue
             # Include the whole printed rule, preserving prerequisites, limits and
             # counterplay. Extracting only a 'regain' sentence loses its trigger.

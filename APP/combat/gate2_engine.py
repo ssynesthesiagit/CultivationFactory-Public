@@ -61,6 +61,7 @@ from .movement_speeds import can_move, speed as mode_speed
 from .object_geometry import target_cells
 from .passage_routes import reachable as receipt_routes
 from .placement_menu import aiming, foes_only, reaching, representative, squares
+from .reaction_spent import take
 from .recipients import allowed
 from .resource_labels import resource_name
 from .roof_movement import profile as climbing_profile, valid_drop
@@ -571,6 +572,8 @@ def destination_map_pick(engine: Any, choice: dict, context: dict) -> dict[str, 
 
 def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0, tests_concentration: bool = True) -> int:
     """HP loss that ignores Resistance, reductions and Temporary HP."""
+    from .typed_executor import condition_rules
+    floor = max([floor, *(rule.get("hp_floor", 0) for rule in condition_rules(actor))])
     amount = max(0, min(int(amount), actor.current_hp - floor))
     if amount <= 0:
         return 0
@@ -599,6 +602,8 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
         if ctx.actor.turn_flags.get(key):
             return
         ctx.actor.turn_flags[key] = True
+    if eff.get("half_current"):
+        eff = {**eff, "amount": (ctx.actor.current_hp + 1) // 2}
     amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
                                                                 formula=eff.get("formula")), "HP_COST")
     if amount > 1 and not eff.get("unreducible"):
@@ -791,6 +796,15 @@ class Gate2Engine:
     # The candidate_allowed hook is honored here unless a subclass applies it in
     # its own generation pass (Gate 4 does, together with availability journaling).
     applies_plugin_candidate_vetoes = True
+
+    labyrinth = None
+
+    def __new__(cls, *args, typed_bundles=(), battlefield=None, **kwargs):
+        # Select the optional fight rules once, also on restoration.
+        if (battlefield or {}).get("labyrinth") or any("divinity" in b for b in typed_bundles):
+            from .labyrinth import fight_class
+            cls = fight_class(cls)
+        return super().__new__(cls)
 
     def __init__(
         self,
@@ -1236,6 +1250,7 @@ class Gate2Engine:
         slow = surprise(self, actors)
         quick: set[str] = set()
         bonus = dict.fromkeys(selected_primary, 0)
+        alert: list[tuple[str, str]] = []  # who rolls better for a Reaction, and by what
         for entity_id in selected_primary:
             actor = actors[entity_id]
             for row in self.typed_passive_rows.get(entity_id, ()):
@@ -1252,7 +1267,7 @@ class Gate2Engine:
                 for one in team[:row["allies"]] if "allies" in row else [entity_id]:
                     bonus[one] += row["bonus"]
                 if row["reaction"]:
-                    actor.reaction_available = False
+                    alert.append((entity_id, row["feature_id"]))
         for entity_id in selected_primary:
             actor = actors[entity_id]
             roll = self.roller.d20(modifier=actor.initiative_bonus + bonus[entity_id], actor_id=entity_id, reason="INITIATIVE",
@@ -1303,6 +1318,8 @@ class Gate2Engine:
         # The creation record the accepted Gate 2 run kept: each initiative roll, then round 1.
         for roll in initiative_rolls:
             self._append_event("INITIATIVE_ROLLED", SYSTEM_INITIATIVE, actor_id=roll.actor_id, payload=roll.model_dump(mode="json"))
+        for entity_id, ability in alert:
+            take(self, self.state.actors[entity_id], ability)
         from .fight_setup import collect
         self.state.setup_tasks = collect(self)
         return self.state
@@ -1599,6 +1616,9 @@ class Gate2Engine:
             return
         if getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
             typed_reactions.on_turn_start(self, actor)
+        if not self.summon_records and actor.conditions:
+            from .summon_forms import begin_turn
+            begin_turn(self, actor)
         if self.summon_records and self.state.terminal_result is None:
             from . import summons  # an uncommanded or absent creature's turn passes by itself
             self._summon_skip = summons.on_turn_start(self, actor)
@@ -1628,6 +1648,9 @@ class Gate2Engine:
             actor = self.state.actors[actor_id]
             from .prepared_attack import resume_put_off
             resume_put_off(self, actor)
+            if self.summon_records or actor.conditions:
+                from .summon_forms import finish_turn
+                finish_turn(self, actor)
             self._expire_for_checkpoint("END_OF_TURN", actor_id)
             self._append_event("TURN_ENDED", SYSTEM_TURN, actor_id=actor_id, payload={"round": self.state.round_number})
             if getattr(self, "_ext_event_depth", 0) > 0:
@@ -1647,6 +1670,8 @@ class Gate2Engine:
                 self.state.current_slot_index += 1
                 if self.state.current_slot_index >= len(self.state.initiative_order):
                     self.state.current_slot_index = 0
+                    if self.labyrinth and self.round_over():
+                        return
                     if self.trial and tribulation.strike(self):
                         return
                     if self.finish == "survive" and self.state.round_number == self.state.maximum_rounds:
@@ -2071,6 +2096,11 @@ class Gate2Engine:
         return out
 
     def _action_candidates(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
+        if "stock" in action.parameters:
+            from .living_sources import allowed, offer
+            action = offer(self, actor, action)
+            if not allowed(self, actor, action):
+                return deny(action.source_definition_id, "CALL", "This source or payment is unavailable.")
         source = action.source_definition_id
         if action.economy == EconomyKind.ACTION and not actor.action_available:
             return deny(source, 'ACTION', 'Your action has already been used this turn.')
@@ -2178,6 +2208,10 @@ class Gate2Engine:
             return deny(source, 'RESOURCE_PREREQUISITE', f'You must have {needs} available before using this action.')
         if action.parameters.get("requires_grappling") and not self._dragged_by(actor):
             return deny(source, 'GRAPPLE', 'You must be grappling a creature before dragging it.')
+        if form := action.parameters.get("summon_form"):
+            from .summon_forms import allowed as form_allowed
+            if not form_allowed(self, actor, form):
+                return deny(source, "SUMMON_FORM", "That form is unavailable now.")
         if action.parameters.get("summon_command") and not self._summons_commandable(actor, action):
             return deny(source, 'SUMMON_COMMAND', 'No active summon of this group is within command range and still able to receive this command.')
         if action.parameters.get("summon_group") and self._summons_called(actor, action.parameters["summon_group"]):
@@ -2992,7 +3026,7 @@ class Gate2Engine:
                     continue
                 with typed_reactions.reaction_dispatch(), typed_reactions.reaction_resolution(self, reactor, waiver_row["action_id"], independent=True):
                     self._append_event("REACTION_WINDOW_OPENED", SYSTEM_OPPORTUNITY, actor_id=mover.entity_id, target_ids=(reactor.entity_id,), payload={"checkpoint":"LEAVE_REACH"})
-                    typed_reactions.spend_reaction(self, reactor, waiver_row)
+                    typed_reactions.spend_reaction(self, reactor, waiver_row, on=(mover.entity_id,))
                     typed_reactions.opportunity_attack(self, reactor, mover, intent, trigger="movement")
                     self._append_event("REACTION_RESOLVED", SYSTEM_OPPORTUNITY, actor_id=reactor.entity_id, target_ids=(mover.entity_id,))
                 # Outside the block: an interrupted Reaction leaves it early, and is spent all the same.
@@ -3005,7 +3039,7 @@ class Gate2Engine:
                 self._append_event("REACTION_DECLINED", SYSTEM_OPPORTUNITY, actor_id=reactor.entity_id, target_ids=(mover.entity_id,))
                 continue
             with typed_reactions.reaction_dispatch(), typed_reactions.reaction_resolution(self, reactor, SYSTEM_OPPORTUNITY, independent=True):
-                typed_reactions.spend_reaction(self, reactor, waiver_row)
+                typed_reactions.spend_reaction(self, reactor, waiver_row, on=(mover.entity_id,))
                 typed_reactions.opportunity_attack(self, reactor, mover, intent, trigger="movement")
                 self._append_event("REACTION_RESOLVED", SYSTEM_OPPORTUNITY, actor_id=reactor.entity_id, target_ids=(mover.entity_id,))
                 if not mover.active:
@@ -3022,7 +3056,7 @@ class Gate2Engine:
         roll = self.roller.d20(modifier=actor.saving_throws.get("DEX", 0), actor_id=actor.entity_id, reason="QI_HAZARD_DEX_SAVE",
                                mode=self.direct_save_mode(actor, "DEX", 12, SYSTEM_HAZARD))
         self._record_roll(roll)
-        self._append_event("SAVE_ROLLED", SYSTEM_HAZARD, actor_id=actor.entity_id, payload=roll.model_dump(mode="json"))
+        self._append_event("SAVE_ROLLED", SYSTEM_HAZARD, actor_id=actor.entity_id, payload={**roll.model_dump(mode="json"), "dc": 12, "success": roll.total >= 12})
         if roll.total < 12:
             dmg = self.roller.roll(ONE_D4, actor_id=actor.entity_id, reason="QI_HAZARD_DAMAGE")
             self._record_roll(dmg)
@@ -3037,6 +3071,15 @@ class Gate2Engine:
         from . import typed_reactions
         from .action_geometry import activate
         from .technique_interception import activation
+        if "stock" in action.parameters:
+            from .living_sources import offer
+            action = offer(self, actor, action)
+            origin = candidate.metadata.get("effect_origin")
+            if origin and origin.get("willing"):
+                from .targeting import asks_consent
+                if not asks_consent(self, intent, self.state.actors[origin["id"]], action.display_name,
+                                    "Let this call start from your hand?", prefer_accept=True, asker=actor):
+                    return False
         typed_activation = getattr(action.resolution_kind, "value", action.resolution_kind) == "TYPED"
         stored = False
         try:
@@ -3346,7 +3389,8 @@ class Gate2Engine:
                 # answer cancelling an earlier effect explains the cancellation.
                 later_receipts.extend(later_source(self, row) for row in filtered_checkpoints)
             remember(self, [row for row in later_receipts if row])
-            attack_bonus = int(spec.get("attack_bonus") or 0)
+            from . import tempers
+            attack_bonus = int(spec.get("attack_bonus") or 0) + tempers.attack(self, actor, target, source_definition_id, ranged_attack)
             from . import critical_attacks
             from .history_text import history_name
             named_action = self.action_catalog.get(source_definition_id)
@@ -3445,8 +3489,10 @@ class Gate2Engine:
                 effective_ac, provisional_hit = on_attack_hit(self, actor, target, spec, total, natural, effective_ac,
                                                                correct_ac_miss=correct_at_ac,
                                                                replace_ac_miss=replace_at_ac)
-            if not provisional_hit:
+            from . import keyed_fields
+            if not provisional_hit or keyed_fields.intercept(self, target):
                 return False, target
+            keyed_fields.follow_hit(self, actor, target)
             attack_roll = spec["settled_roll"]["roll"]
             natural, total = attack_roll.natural_result, attack_roll.total + spec["settled_roll"]["penalty"]
             critical_qualified = critical_attacks.qualifies(self, actor, target, spec, attack_roll, intent, critical_threshold)
@@ -3561,6 +3607,10 @@ class Gate2Engine:
             from .summons import struck_already
             if struck_already(self, target, source_definition_id, intent):
                 return 0
+        if amount and self.state.zones:
+            from .keyed_fields import swallowed
+            if swallowed(self, target, damage_type, source_definition_id, source_actor_id, intent):
+                return 0
         pending = max(0, amount)
         from . import penalty_instances
         from .typed_executor import condition_rules
@@ -3570,11 +3620,25 @@ class Gate2Engine:
         from .damage_context import frame, LASTING
         from .source_authority import damage_multiplier, effective_level
         factor = 1
+        from . import tempers
+        from .living_sources import harmless
+        if harmless(self, striker, source_definition_id, target):
+            return 0
+        attack = self.damage_context()
+        if pending and striker and attack and attack.component == "primary" and attack.attacker_id == striker.entity_id:
+            adjustment = tempers.hit(self, striker, target, attack.kind)
+            if adjustment:
+                pending = max(0, pending + adjustment)
+                if components:
+                    components = ((max(0, components[0][0] + adjustment), components[0][1]), *components[1:])
         if pending and striker is not None and "transferred" not in packet.source_flags and frame(self)["hazard"] in ("", LASTING):
-            factor = damage_multiplier(effective_level(self, striker), effective_level(self, target))
+            level = self.gift_levels.get(source_definition_id) if self.labyrinth else None
+            factor = damage_multiplier(level or effective_level(self, striker), effective_level(self, target))
         if factor == 2:
             pending *= factor
             components = tuple((factor * n, kind) for n, kind in components)
+        if self.labyrinth:
+            pending = self.protected_damage(target, pending, source_definition_id)
         if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
                 and typed_reactions._typed(self, source_definition_id).get("weapon"):
             pending //= 2
@@ -3621,6 +3685,10 @@ class Gate2Engine:
             pending = 0
         elif any(m.target_field == "damage_resistance" and str(m.value) == typed_kind for m in target.modifiers.values()):
             pending //= 2
+        change = None
+        if self.summon_records and attack and attack.component == "primary":
+            from .summon_forms import protect
+            target, pending, change = protect(self, target, striker, pending, source_definition_id)
         if cover:
             pending = typed_reactions.apply_declared_cover(self, striker, target, pending, cover, intent)
         self._append_event("REACTION_WINDOW_OPENED", source_definition_id, actor_id=source_actor_id, target_ids=(target.entity_id,), payload={"checkpoint":"DAMAGE_APPLICATION","pending_damage":pending,"reaction_depth":reaction_depth})
@@ -3662,6 +3730,9 @@ class Gate2Engine:
         from .deferred_damage import absorb, store
         if not unreducible:
             pending = absorb(self, target, pending)
+            if pending > 1 and typed_reactions.transfers_allowed(self, target):
+                from .lifetime import share
+                pending = share(self, target, pending, damage_type, source_actor_id, intent, reaction_depth)
         for bond in target.conditions.values() if pending > 1 and typed_reactions.transfers_allowed(self, target) else ():
             if bond.source_definition_id != source_definition_id and bond.data.get("split_damage") and (partner := self.state.actors[bond.data["other_end"]]).active:
                 share = pending // 2
@@ -3671,12 +3742,22 @@ class Gate2Engine:
                 break
         pending = store(self, target, pending, source_definition_id, source_actor_id)
         # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
+        from .living_sources import shells
+        pending = max(0, pending - shells(self, target))
         substituted = typed_reactions.on_damage_final(self, target, pending, damage_type,
             source_definition_id, source_actor_id, intent, reaction_depth=reaction_depth)
         pending = pending if unreducible else substituted
+        if pending and not unreducible and self.state.zones:
+            from .keyed_fields import divide
+            pending = divide(self, target, pending, damage_type, source_actor_id, reaction_depth)
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
+        if hp_damage >= target.current_hp > 0:
+            from .typed_executor import condition_rules
+            for rule in condition_rules(target):
+                if rule.get("hp_floor"):
+                    hp_damage = min(hp_damage, target.current_hp - rule["hp_floor"])
         if pending and (dealer := self.state.actors.get(source_actor_id)):
             for held in list(dealer.conditions.values()):
                 if (held.data.get("rule") or {}).get("ends_on_dealing_damage"):
@@ -3690,6 +3771,16 @@ class Gate2Engine:
                 hp_damage = target.current_hp - 1
                 block_condition(Context(self, self.state.actors[source_actor_id], self.action_catalog[source_definition_id],
                                         intent, typed, [target], target), hold)
+        if self.labyrinth and hp_damage >= target.current_hp > 0:
+            hp_damage = self.lethal_damage(target, hp_damage)
+        from .typed_executor import _states, _fire
+        waiting = _states(target) if pending else ()
+        rescue = None
+        if hp_damage >= target.current_hp > 0 and not unreducible:
+            rescue = next((held for held in waiting if held.data["spec"].get("at_zero")), None)
+            if rescue:
+                hp_damage = target.current_hp - 1
+                pending = temp_absorb + hp_damage
         initial_damage_excess = max(0, hp_damage - target.current_hp)
         hp_before = target.current_hp
         before_blow = {
@@ -3723,6 +3814,13 @@ class Gate2Engine:
             "remaining_hp": target.current_hp,
             **receipt_facts,
         })
+        for held in waiting:
+            if held is rescue:
+                _fire(self, target, target, held, held.data["spec"]["at_zero"])
+            elif hp_before * 2 > target.maximum_hp >= target.current_hp * 2 and held.data["spec"].get("bloodied"):
+                _fire(self, target, target, held, held.data["spec"]["bloodied"])
+            elif pending and held.data["spec"].get("received_damage"):
+                _fire(self, target, target, held, held.data["spec"]["received_damage"])
         if pending > 0 and target.concentration is not None and target.active:
             from .attached_concentration import defer
             from .concentration import steady
@@ -3730,13 +3828,31 @@ class Gate2Engine:
             if not steady(target, [kind for _n, kind in components or ()] or [damage_type]) and not defer(self, target, pending, source_actor_id, source_definition_id):
                 self._concentration_check(target, pending, source_actor_id=source_actor_id,
                                           damage_source_id=source_definition_id)
+        if rescue := target.turn_flags.pop("after_rescue", None):
+            owner, row, effects = rescue
+            typed_reactions._run_generic_effects(self, self.state.actors[owner], target, row, effects, protects=target, doer=striker)
+        if pending and striker and "Spiteful" in tempers.active(target):
+            target.turn_flags.setdefault("hurt_by", []).append(striker.entity_id)
+        if hp_before and not target.current_hp and striker and striker.team_id != target.team_id:
+            from .living_sources import POOL, rules_for
+            if (rules := rules_for(self, striker)).get("hunger"):
+                self._gain_resource(striker, POOL, rules["pb"] * (2 if rules.get("perfected") else 1), source_definition_id, by=striker.entity_id)
+        if hp_damage >= 2 and target.conditions:
+            from .inner_land import share
+            share(self, target, hp_damage, damage_type, source_definition_id)
         if hp_damage and target.summon is not None:
             from .summons import share_hp
             share_hp(self, target, source_definition_id)
         if broken:
             dao_image.pay_break(self, broken, target, source_definition_id)
+        if hp_damage and self.state.zones:
+            from .keyed_fields import recall
+            recall(self, target)
         if target.current_hp == 0 and target.active:
             self._defeat(target, source_definition_id, initial_damage_excess=initial_damage_excess)
+        if striker and (self.summon_records or target.conditions):
+            from .summon_forms import wounded
+            wounded(self, target, striker, pending, damage_type, attack, change)
         self._check_victory()
         return hp_damage
 
@@ -3756,6 +3872,8 @@ class Gate2Engine:
         from .source_authority import effective_level
         giver = self.state.actors.get(source_actor_id)
         source_cl = effective_level(self, giver) if giver is not None else None
+        if self.labyrinth:
+            source_cl = self.gift_levels.get(source_id, source_cl)
         if not unavoidable and condition_id.startswith(CONDITION_PREFIX) and condition_immune(self, target, condition_id[len(CONDITION_PREFIX):], source_cl, source=giver):
             self._append_event('PASSIVE_TRIGGERED', source_id, actor_id=source_actor_id, target_ids=(target.entity_id,),
                                payload={'log': f'{target.display_name} is immune to {condition_id[len(CONDITION_PREFIX):].replace("_", " ").title()}.'})
@@ -3939,6 +4057,8 @@ class Gate2Engine:
             on_own_event(self, actor, None, "losing_concentration")
             failed = self._typed_roll_outcome.pop(actor.entity_id, None) != "success"
         if failed and not concentration.upkeep(self, actor, failed=True):
+            if concentration.linked(self, actor):
+                concentration.end_all_held(self, actor, "FAILED_DAMAGE_CHECK")
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
 
     # ------------------------------------------------------------------
@@ -3962,6 +4082,9 @@ class Gate2Engine:
         payment(self, actor, resource_id, amount, source_id)
         self._append_event("RESOURCE_SPENT",source_id,actor_id=actor.entity_id,payload={"resource_id":resource_id,"amount":amount,"remaining":actor.resources[resource_id]})
         from .typed_executor import empties_pool, pool_emptied
+        if self.state.zones:
+            from .keyed_fields import paid
+            paid(self, actor, resource_id, amount)
         if empties_pool(resource_id, current, current - amount):
             pool_emptied(self, actor, resource_id, source_id)
 
@@ -4007,13 +4130,18 @@ class Gate2Engine:
     def _consume_economy(self,actor:ActorState,action:ActionDefinition) -> None:
         if action.economy==EconomyKind.ACTION:
             if not actor.action_available:raise ValueError("action unavailable")
-            actor.action_available=False
+            from .typed_executor import condition_rules
+            extra = sum(rule.get("extra_actions", 0) for rule in condition_rules(actor))
+            spent = actor.turn_flags.get("extra_actions_spent", 0)
+            actor.action_available = spent < extra
+            if actor.action_available:
+                actor.turn_flags["extra_actions_spent"] = spent + 1
         elif action.economy==EconomyKind.BONUS_ACTION:
             if not actor.bonus_action_available:raise ValueError("bonus action unavailable")
             actor.bonus_action_available=False
         elif action.economy==EconomyKind.REACTION:
             if not actor.reaction_available:raise ValueError("reaction unavailable")
-            actor.reaction_available=False
+            take(self, actor, action.source_definition_id)
         if action.parameters.get("once_a_turn"):
             actor.turn_flags[action.parameters["blocked_by_turn_flag"]]=True
 
@@ -4497,7 +4625,9 @@ class Gate2Engine:
             additional_bonus = (roll_context or {}).get('additional_bonus', 0)
             if type(additional_bonus) is not int:
                 raise ValueError('Save additional_bonus must be an integer')
+            from . import tempers
             modifier = target.saving_throws.get(ability, 0) + status_bonus + detailed_bonus + additional_bonus
+            modifier += tempers.save(target, ability, source_id == SYSTEM_CONCENTRATION)
             self._d20_scopes[-1]["auto_fail"] = auto_fail  # no die can change it
             roll=self.roller.d20(modifier=modifier,actor_id=target.entity_id,reason=f"SAVE:{source_id}:{ability}",mode=mode)
             if auto_fail:

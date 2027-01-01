@@ -131,7 +131,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   a word for any of several ("states" in combat/rules/typed_conditions.json: aligned),
                   "kind undead" (that kind of creature), "absent <group>" (one of its summons is spatially absent), "my <group>" (one of the owner's creatures: beast_ally, mount, spirit, pack),
                   "beset 2 <group>" (that many of them threaten it), "with 30 <group>" (one of them is within
-                  that many feet of it), unmounted, under_mount (smaller than the owner's mount),
+                  that many feet of it), unmounted, under_mount (smaller than the owner's mount), people for a ring (two who have drilled with who),
                   unsighted (it cannot see the owner), unseen and unheard (the owner cannot see or hear it, respectively), "feet 5" (it has that much of its movement left this turn),
                   unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
                   "charged 20" (its latest walk this turn had a straight stretch that long), "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
@@ -820,6 +820,15 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import held_away
 
         return any(held_away(other, who.entity_id) for other in engine.state.actors.values())
+    if state.startswith("level "):
+        from .source_expressions import numbers_of
+        return numbers_of(engine, who)["cl"] >= int(state[6:])
+    if state.startswith("territory holds "):  # the owner's own object of this name stands in its Dao Territory
+        from .mythic import _body_of
+        from .object_interaction import set_up
+        ground = (_body_of(engine, owner) or {}).get("territories", ())
+        return any(pot.position in zone.affected_cells for pot in set_up(engine, owner, state[16:]) for zone in engine.state.zones.values()
+                   if zone.active and zone.owner_id == owner.entity_id and zone.source_definition_id in ground)
     if state.startswith("knows "):
         return any(state[6:] in brings(engine.action_catalog[key].parameters.get("typed")) for key in who.action_ids)
     if state == "known personally":
@@ -951,6 +960,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
                    and e.payload.get("hp_damage") for e in engine.events)
     if state in HIT_WITHIN:  # an attack of the owner hit it since that many of the owner's turns began
         return _hit_within(engine, owner, who, HIT_WITHIN[state])
+    if state == "emerged":
+        from .movement_history import _turn_paths
+        from .movement_speeds import speed
+
+        # The board records ground movement. A burrower can spend its last ground route underground.
+        return next((p.get("movement_mode", "walk") in ("walk", "burrow") and all(not cell.z for cell in path)
+                     and p["cost_ft"] <= speed(engine, who, "burrow") for p, path in _turn_paths(engine, who)), False)
     if state.startswith("descended "):
         from .movement_history import descended_ft
 
@@ -1163,6 +1179,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return who.current_hp < who.maximum_hp
     if state.startswith("this round "):
         return who.turn_flags.get("once_per_round:fact." + state[11:]) == engine.state.round_number
+    if state.startswith("above_half "):
+        pool = "resource:core." + state.split()[1]
+        return 2 * who.resources[pool] > who.resource_maximums[pool]
     if state.startswith("spent_half "):
         pool = "resource:core." + state.split()[1]
         return 2 * who.resources[pool] < who.resource_maximums[pool]
@@ -1297,6 +1316,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .effect_endings import found
 
         return bool(found(engine, who, {"select": "any", "kinds": [state[13:]], "spares_secret": True}))
+    if state == "carries_gu":
+        from .living_sources import roster
+        return bool(roster(engine, who))
     if state == "temp_hp":
         return who.temporary_hp > 0
     if state.startswith("paid "):  # the technique it is using cost it some of that pool
@@ -1657,11 +1679,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .dynamic_size import CATEGORIES, current_category
 
         return CATEGORIES.index(current_category(engine, who)) >= CATEGORIES.index(current_category(engine, owner)) + int(state[7:])
-    if state == "lower_realm":
+    if state in ("lower_realm", "no_higher_realm"):
         from .mythic import realm
         from .unmaking import cultivation_level
 
-        return realm(cultivation_level(engine, who)) < realm(cultivation_level(engine, owner))
+        gap = realm(cultivation_level(engine, who)) - realm(cultivation_level(engine, owner))
+        return gap <= 0 if state == "no_higher_realm" else gap < 0
     if state == "lower_cl":
         from .unmaking import cultivation_level
 
@@ -1673,6 +1696,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return mount is not None and _mount_movement_spent(who, mount) >= int(state[12:])
     if state == "mount_ready":
         return _in_state(engine, owner, who, "mounted") and not who.turn_flags.get("mount_action_used")
+    if state == "people for a ring":  # two who have drilled with them, beside themselves
+        from .formation_people import drilled
+
+        return len(drilled(engine, who)) >= 2
     if state in ("unmounted", "under_mount"):
         from .mounts import mount_of
 

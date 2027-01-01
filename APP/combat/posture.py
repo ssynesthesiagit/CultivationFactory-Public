@@ -67,7 +67,8 @@ def _standing_cost_parts(engine, actor, *, cost=None, ignore_speed=False):
         if type(cost) is not int or cost < 0:
             raise ValueError('standing cost must be a nonnegative integer')
         return cost, 0
-    base = speed // 2
+    from .tempers import active
+    base = 5 if 'Lame' in active(actor) else speed // 2
     answer = stand_cost(engine, actor, base)
     if answer is not None:
         if type(answer) is not int or answer < 0:

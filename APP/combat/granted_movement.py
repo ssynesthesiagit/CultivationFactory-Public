@@ -375,11 +375,8 @@ def _commit_candidate(engine, actor, candidate, source, feet, intent, provokes, 
     """Shared settlement for path grants and full native candidate grants."""
     exempt = tuple(ignore_oa_from) if provokes else tuple(engine.state.actors)
     start = len(engine.events)
-    from .reaction_trigger import trigger_scope
-    with trigger_scope(engine, 'LEAVE_REACH', actor_id=actor.entity_id,
-                       target_id=actor.entity_id, source_id=source, roll_kind=''):
-        engine._resolve_movement(actor, candidate, intent, granted_ft=None if use_movement else feet,
-                                 ignore_oa_from=exempt, grant_source=source)
+    engine._resolve_movement(actor, candidate, intent, granted_ft=None if use_movement else feet,
+                             ignore_oa_from=exempt, grant_source=source)
     receipt = next((e for e in reversed(engine.events[start:]) if e.event_type == 'MOVEMENT_COMMITTED'
                     and e.actor_id == actor.entity_id and e.source_definition_id == source), None)
     return int(receipt.payload['cost_ft' if use_movement else 'granted_cost_ft']) if receipt is not None else 0
@@ -791,7 +788,8 @@ def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("spends") == "reaction":
         if not _in_state(engine, ctx.actor, walker, "can_react"):
             return
-        walker.reaction_available = False
+        from .reaction_spent import take
+        take(engine, walker, ctx.source)
         walker.movement_remaining_ft = engine._effective_speed(walker)
     toward = row["direction"] == "toward"
     gap = lambda square: max(5, engine.grid.distance_ft(square, aim)) if toward else -engine.grid.distance_ft(square, aim)  # noqa: E731
@@ -1007,6 +1005,8 @@ def reposition(ctx, row):
             cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
             if row.get("engage"):
                 cells = [cell for cell in cells if engine._distance_actor_to_cell(ctx.target, cell) <= row["engage"]]
+        if row.get("beside_target"):
+            cells = [cell for cell in cells if engine._distance_actor_to_cell(ctx.target, cell) <= 5]
         if row.get("beside_user") or row.get("within_user_ft"):
             radius = row.get("within_user_ft", 5)
             cells = [cell for cell in cells if engine._distance_actor_to_actor(controller, subject.model_copy(update={"position": cell})) <= radius]
@@ -1019,13 +1019,14 @@ def reposition(ctx, row):
             began = engine.grid.distance_ft(origin, subject.position)
             cells = [cell for cell in cells if (engine.grid.distance_ft(origin, cell) - began) * (1 if row["heading"] == "away" else -1) > 0]
         # A physical reposition needs a legal continuous path, unlike a teleport.
-        routes = {}
+        mark = row.get("oa_unless_marked")
+        free_walk = row.get("chooser") == "target" and row.get("no_opportunity_attacks")
+        paths = {}
         if not teleport and altitude:
-            routes = physical_routes(engine, subject, cells, feet)
-            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in routes]
+            paths = physical_routes(engine, subject, cells, feet)
+            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in paths]
         elif not teleport:
             around, body = engine._occupied_volumes_except(subject.entity_id), engine._footprint(subject)
-            itself = row.get("oa_unless_marked") or row.get("chooser") == "target" and row.get("no_opportunity_attacks")
             def fits(a, b):
                 if row.get("continuous") and not any(zones._inside(engine, subject, zone, position=b) for zone in fields):
                     return False
@@ -1034,13 +1035,16 @@ def reposition(ctx, row):
                     if not in_water(engine, subject, b):
                         return False
                 return engine.grid.volume_step_legal(a, b, occupied_cells=around, footprint=body)
-            if feet == engine.grid.square_size_ft:
-                routes = {(cell.x, cell.y, cell.z): (subject.position, cell) for cell in cells if fits(subject.position, cell)}
+            if mark or free_walk:
+                # Granted walks pay terrain costs, even when they provoke no attacks.
+                paths = {(cell.x, cell.y, cell.z): path for cell, (path, _, _) in
+                         routes(engine, subject, feet, mode="walk", edge_allowed=fits).items()}
+            elif feet == engine.grid.square_size_ft:
+                paths = {(cell.x, cell.y, cell.z): (subject.position, cell) for cell in cells if fits(subject.position, cell)}
             elif subject.position.z == 0:
-                routes = {(cell.x, cell.y, cell.z): route for cell, (route, _) in engine.grid.reachable(subject.position, movement_ft=feet,
-                          occupied_cells=engine._occupied_cells_except(subject.entity_id), footprint=body, edge_allowed=fits).items()}
-            cells = [cell for cell in cells if (route := routes.get((cell.x, cell.y, cell.z)))
-                     and (not itself or path_cost(engine, subject, route) <= feet)]  # it walks: rough ground costs double
+                paths = {(cell.x, cell.y, cell.z): route for cell, (route, _) in engine.grid.reachable(subject.position, movement_ft=feet,
+                         occupied_cells=engine._occupied_cells_except(subject.entity_id), footprint=body, edge_allowed=fits).items()}
+            cells = [cell for cell in cells if (cell.x, cell.y, cell.z) in paths]
         # The settled save, not an unrelated latest journal roll, owns the
         # printed failure-margin exception. Absent metadata remains safe-only.
         margin = (int(ctx.save_dc) - int(ctx.save_result.total)
@@ -1145,12 +1149,11 @@ def reposition(ctx, row):
                 engine._heal(subject, hit_points_left(end, end.center), ctx.source, controller.entity_id, notify_healed=True)
         else:
             # "without Opportunity Attacks from marked foes": it walks by itself, and only those foes let it go
-            mark = row.get("oa_unless_marked")
             walks = {"kind": "granted", "provokes": True, "ignore_oa_from": tuple(
                 other.entity_id for other in engine.state.actors.values() if bears_mark(other, controller.entity_id, mark))} if mark else {"kind": "forced"}
-            if row.get("chooser") == "target" and row.get("no_opportunity_attacks"):
+            if free_walk:
                 walks = {"kind": "granted", "provokes": False}
-            path = routes[(destination.x, destination.y, destination.z)]
+            path = paths[(destination.x, destination.y, destination.z)]
             resolve(engine, subject, path, ctx.source, **walks, feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
             if row.get("carry_first") and passenger.position == passenger_start and subject.position in path:
                 from .space import ray
@@ -1487,6 +1490,11 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
                    if any(engine.grid.distance_ft(candidate.destination, cell) < engine.grid.distance_ft(actor.position, cell) for cell in cells)}
     if row.get("exact_cell"):
         options = {key: c for key, c in options.items() if c.destination == row["exact_cell"]}
+    if row.get('inside_area'):
+        from .typed_executor import in_area
+        source = engine.state.actors[ctx.action.owner_id]
+        options = {key: c for key, c in options.items()
+                   if in_area(engine, source.position, ctx.intent.destination, c.destination, ctx.typed['area'])}
     if row.get('beside_target') and ctx.target is not None:
         from .attack_reach import melee_reach
         reach = melee_reach(engine, actor) if row['beside_target'] == 'melee' else engine.grid.square_size_ft
@@ -1552,6 +1560,8 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
             preferred = min(options, key=lambda key: (engine.grid.distance_ft(goal, options[key].destination), options[key].movement_cost_ft))
         else:
             preferred = max(options, key=lambda key: engine.grid.distance_ft(actor.position, options[key].destination))
+    if row.get("prefer_enemy") and foes:
+        preferred = min(options, key=lambda k: min(engine.grid.distance_ft(options[k].destination, f) for f in foes))
     if row.get("obstacle") or row.get("exact_distance"):
         preferred = best
     if 'offer' in row:

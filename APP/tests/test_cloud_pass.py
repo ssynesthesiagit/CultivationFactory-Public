@@ -32,7 +32,7 @@ def test_the_painting_starts_before_unfolding_and_is_kept(tmp_path, monkeypatch)
     effect = {"rule": {"dao_image": {"material": "Mirror panes", "aspects": ["metal"], "path": "stamina",
                                      "surround": "Paper cranes", "sign": "Frosted brows."}}}
     action = SimpleNamespace(parameters={"typed": {"numbers": {"cl": 31, "save_dc": 20}, "effects": [effect]}})
-    engine = SimpleNamespace(action_catalog={"gift": action})
+    engine = SimpleNamespace(action_catalog={"gift": action}, state=SimpleNamespace(zones={}))
     row = {"weapon_copies": []}
     table._dao_picture("fight", engine, actor, row)
     table._dao_picture("fight", engine, actor, row)

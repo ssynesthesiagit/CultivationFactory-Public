@@ -18,7 +18,9 @@ def ground(place):
     return data["bank"] if data["layout"] in ("deck", "isles") else next(iter(data["ground"]))
 
 
-for theme in STYLES.values():
+for key, theme in STYLES.items():
+    if key.startswith("god_"):
+        theme["plots"].append("slay_the_keeper")
     theme.setdefault("ground", ground(theme["places"][0]))
 
 
@@ -47,11 +49,18 @@ DIFFICULTIES = {
 def generate(style, seed, level, size=10, difficulty="standard", plot="", layout="", lord="", denizens="", place="", *, challenges=events.OBSTACLES):
     rng = Random(f"{style}/{seed}")
     t = STYLES[style].copy()
+    if style.startswith("god_"):
+        t["labyrinth"] = {"part": style.removeprefix("god_").title()}
     # Draw every part even when pinned, so pinning the result replays the same floor.
     leader = rng.choice(t["lords"])
     if lord:
         leader = next(l for l in t["lords"] if l["name"] == lord)
     t.update(lord=leader["name"], aim=leader["aim"])
+    if "labyrinth" in t:
+        from creatures.residents import COUNTRIES
+        ruler = COUNTRIES[t["labyrinth"]["part"]][0]
+        if abs(ruler["level"] - level) <= 2:
+            t["lord"] = ruler["name"]
     family = rng.choice(t["layouts"])
     company = rng.choice(t["denizens"])
     site = rng.choice(t["places"])
@@ -85,6 +94,8 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
         if room["kind"] in ("battle", "lord"):
             role = story["role"] if i == end else story["pack"]
             room["foes"], line = foes.group(rng, t, band, level, difficulty, role)
+            if "court" in room["foes"][0]:
+                room["name"] = room["foes"][0]["place"]
             room["text"] += " " + line
     rooms[pack]["text"] += " " + leader["sign"]
     ordinary = [r for r in rooms[:count] if r is not rooms[end]]

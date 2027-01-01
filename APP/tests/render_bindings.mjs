@@ -18,7 +18,7 @@ export const renderBindings = Object.freeze({
   renderTokens: noop,
   renderZones: noop,
   renderInitiative: noop,
-  renderInspector: noop,
+  renderInspector: noop, holds: () => false, reactions: {update() {}, wipe() {}},
   renderActionBar: noop,
   renderItemsPanel: noop,
   scheduleAutoPlay: noop,

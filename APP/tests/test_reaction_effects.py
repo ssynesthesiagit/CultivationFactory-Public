@@ -13,6 +13,7 @@ import pytest
 from combat import typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
+from combat.gate2_runtime_models import ActionIntent
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,27 +56,25 @@ REACTOR_SHEET = {
 }
 
 
-def _engine(hold: str | None = None) -> Gate2Engine:
-    bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_hold=hold)
+def _engine(only: str | None = None) -> Gate2Engine:
+    bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY,
+                               reaction_plan={"all": "ask", "each": {only: "auto"}} if only else None)
     return Gate2Engine(ROOT, match_seed="REACTION-EFFECTS-ENGINE", typed_bundles=(bundle, foe_bundle()),
                        roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
 
 
-@pytest.mark.parametrize("ranked", [False, True])
-def test_ask_me_keeps_hit_defense_even_when_auto_would_save_reaction(monkeypatch, ranked):
-    """The player's legal choices cannot be filtered by automatic usefulness/ranking."""
+def test_ask_me_keeps_hit_defense_even_when_auto_would_save_reaction(monkeypatch):
+    """The player's legal choices cannot be filtered by automatic usefulness."""
     engine = _engine()
     engine.typed_ask_reactors = frozenset({REACTOR})
     rows = engine.typed_reaction_rows[REACTOR]
     for row in rows:
         row["ask"] = True
-        if ranked:
-            row["priority"] = 0 if row["feature_id"] == "SCALE_WARD" else 1
     asked = []
-    def decline(engine, row, reactor, checkpoint, **kwargs):
-        asked.append(row["feature_id"])
-        return False
-    monkeypatch.setattr(typed_reactions, "_consent", decline)
+    def decline(*_question, **_context):
+        asked.extend(answer["feature_id"] for answer in engine._reaction_trigger["window"]["answers"])
+    monkeypatch.setattr(engine, "_reaction_decision", decline)
+    engine._active_intent = ActionIntent(intent_id="i", decision_id="d", candidate_id="c", state_version=0, actor_id=FOE, target_ids=(REACTOR,))
     target, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
     target.reaction_available = True
     typed_reactions.on_attack_hit(engine, attacker, target, {"range_ft": None}, 40, 10, 14)
@@ -165,28 +164,27 @@ def test_an_attacked_reaction_ac_bonus_counts_pb_and_lasts_until_the_next_turn()
     assert [(m.value, m.expires_on) for m in guards] == [(4, "START_OF_SELF_NEXT_TURN")]
 
 
-def test_hold_up_and_auto():
-    """Owner 2026-09-26 ("make a hold up and auto option"): Hold keeps the Reaction for one reaction and holds the
-    rest back (free triggers still fire); Auto keeps it for a damage soak/reduction rather than spending it on a
-    reaction that cannot see the roll (Liu Ling's Cloud-Sleeve Guard used it up before Stamina Guard every round)."""
-    held = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_hold="SCALE_WARD")
-    rows = {row["feature_id"]: row for row in held["typed_reactions"]}
-    assert held["reaction_plan"]["mode"] == "custom" and held["reaction_plan"]["order"] == ["SCALE_WARD"]
-    assert rows["CLOUD_SLEEVE"].get("held_back") and not rows["SCALE_WARD"].get("held_back")
-    assert not rows["GATHER_RESOLVE"].get("held_back")  # a free trigger never spends the Reaction
-    assert {row["id"] for row in held["reaction_plan"]["choices"]} >= {"CLOUD_SLEEVE", "SCALE_WARD", "IRON_WILL"}
-    assert "GATHER_RESOLVE" not in {row["id"] for row in held["reaction_plan"]["choices"]}
-    unknown = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_hold="NOT_MINE")
-    assert unknown["reaction_plan"]["mode"] == "auto"  # an unknown hold is Auto
+def test_each_reaction_has_its_own_setting_and_auto_keeps_the_reaction_for_the_damage():
+    """A reaction set to off is never used while its player plays the fighter; the computer plays everything on Auto. Auto
+    keeps the Reaction for a damage soak or reduction rather than spending it on one that cannot see the roll."""
+    plan = {"all": "auto", "each": {"SCALE_WARD": "off", "DEFLECTING_STANCE": "off", "IRON_WILL": "ask"}}
+    bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_plan=plan)
+    rows = {row["feature_id"]: row for row in bundle["typed_reactions"]}
+    assert rows["SCALE_WARD"]["held_back"] and rows["IRON_WILL"]["ask"] and not {"ask", "held_back"} & rows["CLOUD_SLEEVE"].keys()
+    shown = {row["id"]: row["setting"] for row in bundle["reaction_plan"]["choices"]}
+    assert shown["SCALE_WARD"] == "off" and shown["IRON_WILL"] == "ask" and shown["opportunity_attack"] == "auto"
+    assert "GATHER_RESOLVE" not in shown  # a free trigger just happens
 
-    for hold, fires in ((None, False), ("SCALE_WARD", False), ("CLOUD_SLEEVE", True)):
-        engine = _engine(hold)
+    for played_by_hand, fires in ((False, False), (True, True)):  # the better answers off, and the foe's last blow: nothing is left to wait for
+        engine = Gate2Engine(ROOT, match_seed="REACTION-EFFECTS-ENGINE", typed_bundles=(bundle, foe_bundle()),
+                             roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+        engine.typed_ask_reactors = frozenset({REACTOR} if played_by_hand else ())
         reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
         reactor.reaction_available = True
+        engine.state.current_actor_id, attacker.action_available = FOE, not fires  # can it still do worse this round?
         spec = {"attack_bonus": 8, "range_ft": None}
         typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
-        assert (spec["attack_bonus"] == 2) is fires, hold
-        assert reactor.reaction_available is not fires, hold  # Auto and Hold Scale Ward keep it for the damage
+        assert (spec["attack_bonus"] == 2) is fires and reactor.reaction_available is not fires
     # With nothing to soak or reduce the damage, Auto uses the early reaction after all.
     only = {"mechanics": {"CLOUD_SLEEVE": AUTHORITY["mechanics"]["CLOUD_SLEEVE"]}}
     sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["CLOUD_SLEEVE"]}}
@@ -206,64 +204,34 @@ def test_auto_spends_an_item_only_without_stamina_or_against_a_mortal_blow():
     item = "tianxia.treasure.consumable.165.sugar_figure_with_your_face"
     figure = {"consumable_id": item, "name": "Sugar Figure", "batch_quantity": 1}
     kit = {"starting_kit": {"resolved_treasure_purchases": {"consumables": [figure]}}}
-    for stamina, hp, kept in ((6, 60, 1), (0, 60, 0), (6, 12, 0)):
+    for stamina, hp, damage, kept in ((6, 60, 12, 1), (0, 60, 12, 0), (6, 12, 12, 1), (6, 12, 30, 0)):  # the guard is enough, or not
         f = Fight(["tianxia.path.body_refining.feature.stamina_guard"], primary="Stamina", stamina=stamina, kit=kit)
         f.me.current_hp = hp
-        f.foe_hits(12, "FIRE")
-        assert f.me.resources["resource:item.sugar_figure_with_your_face"] == kept
+        f.foe_hits(damage, "FIRE")
+        assert f.me.current_hp > 0 and f.me.resources["resource:item.sugar_figure_with_your_face"] == kept
         assert f.pool("stamina") == (3 if kept else stamina) and not f.me.reaction_available
 
 
 def test_auto_keeps_a_retaliation_for_the_damage_reduction():
     """Owner 2026-09-26: Du Daoyuan's Spines Answer Violence (strikes back on a hit) spent the Reaction before
     Stamina Guard every time. On Auto a hit-stage reaction that neither turns the hit into a miss nor reduces it
-    waits for the damage-stage answer; held, it fires."""
+    waits for the damage-stage answer; with that one off, it fires."""
     spines = _mechanic("SPINES", "Spines", "reaction",
                        [{"type": "damage", "applies_to": "attacker", "flat": 3, "evidence": "the attacker takes 3 piercing damage"}],
                        trigger="A creature hits you with a melee attack")
     authority = {"mechanics": {"SPINES": spines, "SCALE_WARD": AUTHORITY["mechanics"]["SCALE_WARD"]}}
     sheet = {**REACTOR_SHEET, "aspects_and_talents": {"learned_talent_record_ids": ["SPINES", "SCALE_WARD"]}}
-    for hold, fires in ((None, False), ("SPINES", True)):
-        bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority, reaction_hold=hold)
+    for off, fires in ({}, False), ({"SCALE_WARD": "off"}, True):
+        bundle = compile_character(sheet, actor_id=REACTOR, typed_authority=authority, reaction_plan={"all": "auto", "each": off})
         engine = Gate2Engine(ROOT, match_seed="REACTION-AUTO-SPINES", typed_bundles=(bundle, foe_bundle()),
                              roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
+        engine.typed_ask_reactors = frozenset({REACTOR})  # "off" counts while its player plays the fighter
         reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
         reactor.reaction_available = True
+        attacker.maximum_hp = attacker.current_hp = 60  # three points are a scratch
         ac = reactor.armor_class
         assert typed_reactions.on_attack_hit(engine, attacker, reactor, {"range_ft": None}, ac + 5, 15, ac)[1] is True
-        assert reactor.reaction_available is not fires, hold
-
-
-def test_an_order_of_importance_with_some_turned_off():
-    """Several reactions can be held up in order of importance; some may not apply."""
-    plan = {"order": ["SCALE_WARD", "CLOUD_SLEEVE"], "off": ["IRON_WILL"]}
-    bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_plan=plan)
-    rows = {row["feature_id"]: row for row in bundle["typed_reactions"]}
-    assert (rows["SCALE_WARD"]["priority"], rows["CLOUD_SLEEVE"]["priority"]) == (0, 1)
-    assert rows["IRON_WILL"].get("held_back") and "priority" not in rows["GATHER_RESOLVE"]
-    assert rows["DEFLECTING_STANCE"]["priority"] == 2  # not mentioned: used, after the ranked ones
-    # Every fighter also has its Opportunity Attack in the plan (owner 2026-09-26), used after the ranked ones.
-    assert bundle["reaction_plan"]["order"] == ["SCALE_WARD", "CLOUD_SLEEVE", "DEFLECTING_STANCE", "opportunity_attack"]
-    assert bundle["reaction_plan"]["off"] == ["IRON_WILL"]
-    auto = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY)["reaction_plan"]
-    assert auto["mode"] == "auto" and auto["order"][0] == "SCALE_WARD"  # Auto's own order starts with the damage soak
-
-    def declared(order):
-        bundle = compile_character(REACTOR_SHEET, actor_id=REACTOR, typed_authority=AUTHORITY, reaction_plan={"order": order})
-        engine = Gate2Engine(ROOT, match_seed="REACTION-ORDER", typed_bundles=(bundle, foe_bundle()),
-                             roster_setup={"primary_actor_ids": [REACTOR, FOE], "team_by_actor": {REACTOR: "team:a", FOE: "team:b"}})
-        reactor, attacker = engine.state.actors[REACTOR], engine.state.actors[FOE]
-        reactor.reaction_available = True
-        spec = {"attack_bonus": 8, "range_ft": None}
-        typed_reactions.on_attacked(engine, attacker, reactor, spec, None)
-        return spec["attack_bonus"], engine, reactor
-
-    assert declared(["SCALE_WARD", "CLOUD_SLEEVE"])[0] == 8  # waits: Scale Ward, more important, can answer the damage
-    bonus, engine, reactor = declared(["CLOUD_SLEEVE", "SCALE_WARD"])
-    assert bonus == 2 and not reactor.reaction_available  # most important: fires before the roll
-    # Ranked first, Scale Ward then answers the damage itself.
-    _bonus, engine, reactor = declared(["SCALE_WARD", "CLOUD_SLEEVE"])
-    assert typed_reactions.on_damage(engine, reactor, 20, 0) < 20 and not reactor.reaction_available
+        assert reactor.reaction_available is not fires, off
 
 
 # A hit reaction carrying the one printed shape this file is about: an AC bonus and a rider that
@@ -320,5 +288,6 @@ def test_guard_leaves_no_damage_for_a_shell_plate():
                           "maximum": 3, "current": 3, "initial_current": 3}}
     f = Fight(["tianxia.path.body_refining.feature.stamina_guard", "foundation.emerald_scarab_shell.cast_a_plate"],
               primary="Stamina", stamina=6, foundation=shell)
+    f.foe.action_available = False  # its last blow: nothing bigger can still come
     f.foe_hits(1)
     assert f.pool("stamina") == 5 and f.me.resources["resource:foundation.shell_plate"] == 3

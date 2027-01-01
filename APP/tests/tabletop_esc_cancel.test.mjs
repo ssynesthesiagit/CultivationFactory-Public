@@ -37,9 +37,9 @@ function harness() {
     state: {last_sequence: 0, pending_action: null, menu: {actor_id: 'hero', decision_id: 'd', state_version: 1},
       presentation: {current_actor_id: 'hero', actors: [{entity_id: 'hero', controller: 'MANUAL', active: true}]}}, seatStatus: {},
     menu: {actor_id: 'hero', decision_id: 'd', state_version: 1}, busy: false};
-  const context = {phone: {on: false}, objectById: () => null, app, sent, rendered, reads, console, decisionChanged,
+  const context = {reactions: {ask(prompt, answer) { context.moment = answer; return {key() {}, close() { context.moment = null; }}; }}, phone: {on: false}, objectById: () => null, app, sent, rendered, reads, console, decisionChanged,
     crypto: {randomUUID: () => 'draft-request'}, chooseLocalOption: () => false,
-    $: id => { if (id === '#ttReaction') return dialog; if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
+    $: id => { if (id === '#ttReaction' || id === '#ttAsk') return dialog; if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
     decisionText: () => '', paragraph: () => '', rulesText: () => '', howMany: () => '', playsHere: () => true, spaceGrid: () => '',
     document: {addEventListener(event, fn) { listeners[event] = fn; },
       body: {classList: {add: (...names) => names.forEach(name => classes.add(name)),
@@ -63,13 +63,10 @@ function harness() {
     ${source.match(/^const automaticSlot = .*$/m)[0]}
     ${source.match(/^const playerOf = .*$/m)[0]}
     ${['hint', 'answersHere', 'waitingFor', 'otherQuestion', 'closeChoice', 'cancelTargeting', 'refuseCoveredView', 'abilityChoiceActive', 'abilityReserved', 'releaseMapPick', 'cancelAbilityChoice',
-      'wireReactionDialog', 'showChoiceDialog', 'askChoice', 'askReactionInput', 'askReactionMenu', 'reactionMenuAnswers', 'reactionMenuRows', 'reactionMenuChoice', 'requestDeferredMenu', 'refresh', 'resumeServerPrompt', 'askReaction', 'pollTable',
+      'wireReactionDialog', 'showChoiceDialog', 'askChoice', 'askReactionInput', 'askMoment', 'requestDeferredMenu', 'refresh', 'resumeServerPrompt', 'askReaction', 'pollTable',
       'reconcileRemoteDecision', 'appendReactionAnswer', 'withReactions', 'act', 'actOnce', 'useGroup', 'aimComposedAction', 'autoStep', 'modelTurnNow'].map(piece).join('\n')}
     ${source.slice(source.indexOf('$("#ttViewport").addEventListener("contextmenu"'),
       source.indexOf('// Keep a watching table in step'))}`, context);
-  context.reactionMenuRows = prompt => prompt.alternatives.map((row, index) => ({
-    key: String(index), label: row.reaction, modes: [{row, index}], useful: true, priority: 0,
-  }));
   return {context, app, nodes, listeners, sent, rendered, reads, dialog, classes,
     // An action with drafted settings: its choices are gathered first, and its prompts are saved once it is sent.
     compose(candidate) {
@@ -195,34 +192,23 @@ test('production plain reaction dispatch wires optional Escape-to-decline and cl
   assert.equal(h.dialog.cancelButton.hidden, true);
 });
 
-test('production grouped reaction dispatch wires optional Escape-to-decline', async () => {
+test('the question of a moment wires optional Escape-to-decline', async () => {
   const h = harness();
-  const prompt = {alternatives: [{reaction: 'Parry', context: {reaction_source_id: 'parry', reactor_id: 'hero'}}]};
+  const prompt = {window: {}, context: {reaction_source_id: 'parry', reactor_id: 'hero'}};
   h.app.waitingReaction = {reserved: true, matchId: 'm'};
   const pending = h.context.askReactionInput(prompt);
   h.escape();
-  const answers = await pending;
-  assert.equal(answers.length, 1);
-  assert.equal(answers[0].reactor_id, 'hero');
-  assert.equal(answers[0].reaction_source_id, 'parry');
-  assert.equal(answers[0].selection, 'DECLINE');
+  assert.equal(await pending, 'DECLINE');
+  assert.equal(h.app.question, null);
   assert.equal(h.app.declineReaction, null);
 });
 
-test('production grouped reaction dispatch completes a selected reaction', async () => {
+test('the question of a moment completes a selected reaction', async () => {
   const h = harness();
-  const use = {dataset: {reactionUse: '0'}, onclick: null, disabled: false};
-  const originalQuery = h.dialog.querySelectorAll;
-  h.dialog.querySelectorAll = selector => selector === '[data-reaction-use]' ? [use] : originalQuery(selector);
-  const prompt = {alternatives: [{reaction: 'Parry', context: {reaction_source_id: 'parry', reactor_id: 'hero'}}]};
+  const prompt = {window: {}, context: {reaction_source_id: 'parry', reactor_id: 'hero'}};
   const pending = h.context.askReactionInput(prompt);
-  assert.equal(typeof use.onclick, 'function');
-  use.onclick();
-  const answers = await pending;
-  assert.equal(answers.length, 1);
-  assert.equal(answers[0].reactor_id, 'hero');
-  assert.equal(answers[0].reaction_source_id, 'parry');
-  assert.equal(answers[0].selection, 'USE');
+  h.context.moment.done({selection: 'USE'});
+  assert.deepEqual(await pending, {selection: 'USE'});
   assert.equal(h.app.finishReaction, null);
 });
 
@@ -602,13 +588,9 @@ for (const stage of ['settings', 'route quote']) {
 
 test('a cancelled deferred destination quote cannot touch a newer grouped prompt', async () => {
   const h = harness(), quote = deferred();
-  const use = {dataset: {reactionUse: '0'}, onclick: null, disabled: false};
-  const originalQuery = h.dialog.querySelectorAll;
-  h.dialog.querySelectorAll = selector => selector === '[data-reaction-use]' ? [use] : originalQuery(selector);
   h.app.state.menu.moves = [{candidate_id: 'far', deferred_route: true, destination: {x: 3, y: 1}, movement_mode: 'walk'}];
   h.app.pendingMove = {path: 'before'};
-  const prompt = {context: {choice: 'grouped'},
-    alternatives: [{reaction: 'Parry', context: {reaction_source_id: 'parry', reactor_id: 'hero'}}]};
+  const prompt = {window: {}, context: {reaction_source_id: 'parry', reactor_id: 'hero'}};
   let acts = 0;
   h.context.api = async path => {
     h.sent.push(path);
@@ -626,16 +608,16 @@ test('a cancelled deferred destination quote cannot touch a newer grouped prompt
   const nextAction = h.context.act('other');
   await until(() => h.app.waitingReaction);
   const nextChoice = h.app.abilityChoice, waiting = h.app.waitingReaction;
-  assert.equal(typeof use.onclick, 'function', 'the newer grouped prompt is showing');
+  assert.ok(h.context.moment, 'the newer grouped prompt is showing');
   quote.resolve({candidate: {candidate_id: 'quoted-far', canonical_path: [{x: 1, y: 1}, {x: 3, y: 1}]}});
   await tick();
   assert.equal(h.app.abilityChoice, nextChoice, 'the late quote cannot retire the newer choice');
   assert.equal(h.app.waitingReaction, waiting, 'the late quote cannot close the newer prompt');
-  assert.equal(typeof use.onclick, 'function', 'the newer prompt keeps its answer handler');
+  assert.ok(h.context.moment, 'the newer prompt keeps its answer handler');
   assert.deepEqual(h.app.pendingMove, {path: 'before'}, 'the late quote cannot replace the path');
   assert.equal(h.sent.some(path => path.endsWith('/movement-path/commit')), false, 'no continuation of the cancelled action');
   assert.doesNotMatch(h.nodes.get('#ttHint').firstChild.textContent, /Loading ability choices/);
-  use.onclick();
+  h.context.moment.done({selection: 'USE'});
   assert.equal(await nextAction, true, 'the newer action completes with its own answer');
   assert.equal(acts, 2, 'only the newer action asks and commits');
   assert.equal(h.app.busy, false);

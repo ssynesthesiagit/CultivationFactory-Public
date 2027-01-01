@@ -28,10 +28,11 @@ def _templates(packs):
 SPIRITS = _templates(SPIRIT_PACKS)
 PEOPLES = _templates(PEOPLE_PACKS)
 DESERT = _templates(json.loads((HERE / 'desert_dead.json').read_text(encoding='utf-8')))
+GU_WILDS = _templates(json.loads((HERE / 'gu_wilds.json').read_text(encoding='utf-8')))
 PACKS = {**SPIRIT_PACKS, **PEOPLE_PACKS}
-BODIES = {**SPIRITS, **PEOPLES, **DESERT}
+BODIES = {**SPIRITS, **PEOPLES, **DESERT, **GU_WILDS}
 FAMILIES = {name: pack['templates'] for name, pack in PACKS.items()}
-FAMILIES.update(dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
+FAMILIES.update(gu_wilds=GU_WILDS, dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
                 jambudvipa={k: t for k, t in PEOPLES.items() if t['origin'] == 'Jambudvipa'})
 DRAGON_DAOS = json.loads((HERE / 'dragon_mythic.json').read_text(encoding='utf-8'))
 TEMPLATES = json.loads((HERE / 'beast_templates.json').read_text(encoding='utf-8'))
@@ -188,6 +189,8 @@ def spirit_body(key):
     body['anatomy'] = t['template']
     if 'level' in t:
         body['level'] = t['level']
+    if 'gu' in t:
+        body.update({k: t[k] for k in ('gu', 'mountain', 'rank', 'take', 'village')})
     if 'sign' in t:
         body.update(sign=t['sign'], approach=t['approach'])
     return body
@@ -210,7 +213,8 @@ def _resolve_body(frame, t, name):
             reach, dice = t['strikes'][i]
         n, sides = map(int, dice.split('d'))
         avg = n * (sides + 1) // 2 + attack
-        actions.append(f'{strike}. Melee Attack Roll: {pb + attack:+}, reach {reach} ft. '
+        mode, span = ('Ranged', 'range') if t.get('ranged') else ('Melee', 'reach')
+        actions.append(f'{strike}. {mode} Attack Roll: {pb + attack:+}, {span} {reach} ft. '
                        f'Hit: {avg} ({dice} + {attack}) {damage} damage. ' + rider)
     if 'follow' in t:
         actions.append(t['follow'])
@@ -219,7 +223,7 @@ def _resolve_body(frame, t, name):
     body = dict(name=name,
                 kind=t.get('kind', frame['kind']), cr=frame['cr'], languages=t.get('languages', frame['languages']),
                 size=t['size'], speed=t['speed'], pb=pb, ac=t['ac'], initiative=mods['DEX'],
-                scores=scores.copy(), hp=hd * (die + 1) // 2 + flat, hit_dice=f'{hd}d{die}{flat:+}',
+                scores=scores.copy(), hp=t.get('hp', hd * (die + 1) // 2 + flat), hit_dice=f'{hd}d{die}{flat:+}',
                 saves={k: v + (pb if k in t.get('saves', frame['saves']) else 0) for k, v in mods.items()},
                 skills=skills, senses=t['senses'], passive=10 + skills['Perception'],
                 attack_key=t['attack_key'], dc_key=dc_key,
@@ -560,7 +564,7 @@ def great_build(key):
 
 
 def build(animal='random', row=None, column=None, *, core=None, seed=None, name=None, deed=None,
-          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None):
+          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gu=None, mountain=None, labyrinth=None, divinity=None):
     """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core."""
     rng = random.Random(seed)
     animal = _body_key(animal)
@@ -592,6 +596,8 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
     tags = ['Beast', 'Swarm'] if kind.startswith('Swarm') else [kind]
     sheet = {'animal': animal, 'body': body, 'creature_types': tags, 'name': name or body['name'],
              'attribution': FAUNA['attribution'], 'adaptation': FAUNA['adaptation']}
+    if animal in GU_WILDS:
+        tags.append(body['name'])
     tags.extend(DESERT.get(animal, {}).get('tags', ()))
     if great:
         rule = GREAT[great]
@@ -657,6 +663,35 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
         sheet['plane'] = fold(plane, seed=seed)
     if divine:
         sheet = apply_divine(sheet, divine, seed=seed)
+    if labyrinth or divinity:
+        from combat.divinity import inhabitant, signs
+        record = divinity or inhabitant(seed=seed, **labyrinth)
+        sheet["divinity"] = record
+        sheet["body"]["sign"] = " ".join(filter(None, (body.get("sign"), signs(record))))
+        if record["hollow"]:
+            for key in ("imprint", "core_features", "cultivation"):
+                sheet.pop(key, None)
+            sheet["creature_types"] = [t for t in tags if t not in ("Demon", "Tennin")]
+    if gu:
+        from combat.typed_numbers import AUTHORITY_PATH
+        from rule_files import rule_json
+        data = rule_json(AUTHORITY_PATH)
+        index = PATHS[BY_SHORT_NAME["Gu"]]["index"]
+        stage = index["stages"][gu]
+        level = (cl or 2 * pb) + stage["levels"]
+        grade = max(index["grades"], key=lambda name: index["grades"][name] if index["grades"][name] <= level else 0)
+        _extra_hp(sheet["body"], stage["hp"] * (cl or sheet.get("hit_dice_available", count)))
+        sheet["infestation"] = {"stage": gu, "level": level, "free": stage["free"]}
+        arts = data["mechanics"]
+        kinds = {key: row for key, row in data["living_aspects"].items() if arts[row["base"]]["grade"] <= level and row.get("access") != "recipe"}
+        sheet["gu"] = []
+        for _ in range(stage["count"]):
+            roll = rng.randrange(6)
+            family = index["mountains"][mountain.lower()][roll >= 3] if mountain and roll < 5 else None
+            key = rng.choice([k for k in kinds if kinds[k]["family"] == family] or list(kinds))
+            lesson = rng.choice([k for k in kinds[key]["lessons"] if arts[k]["grade"] <= level])
+            sheet["gu"].append({"kind": key, "grade": grade, "awake": True, "heart": False,
+                                "temper": rng.choice(index["tempers"]), "lesson": lesson})
     return sheet
 
 
@@ -735,7 +770,9 @@ def card(sheet):
                 out.append(f"**{key.replace('_', ' ').title()}:** {text}")
     if 'great' in sheet:
         out.append(sheet['great']['warning'] + '. ' + sheet['great']['rule'])
-    if 'sign' in b:
+    if 'gu' in b:
+        out.extend([b['sign'], '**How it fights.** ' + b['approach'], '**Take.** ' + b['take'], '**In the village.** ' + b['village']])
+    elif 'sign' in b:
         out.extend(['**Sign.** ' + b['sign'], '**Approach.** ' + b['approach']])
     if 'swarm' in sheet:
         out.append(sheet['swarm'])
@@ -785,21 +822,22 @@ def main():
     parser.add_argument('--seed', type=int, help='local encounter seed, not a formation roll')
     parser.add_argument('--name', help='individual name')
     parser.add_argument('--deed', help='replace the example origin with an actual deed')
-    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *PACKS, 'spirit_beasts', 'peoples', 'jambudvipa', 'dragons'], help='list pack choices')
+    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *PACKS, 'gu_wilds', 'spirit_beasts', 'peoples', 'jambudvipa', 'dragons'], help='list pack choices')
     parser.add_argument('--json', action='store_true')
     args = vars(parser.parse_args())
     listing = args.pop('list')
     as_json = args.pop('json')
     saved = args.pop('saved')
-    if listing in PACKS or listing in ('spirit_beasts', 'peoples', 'jambudvipa'):
+    if listing in PACKS or listing in ('gu_wilds', 'spirit_beasts', 'peoples', 'jambudvipa'):
         if as_json:
-            groups = dict(spirit_beasts=SPIRIT_PACKS, peoples=PEOPLE_PACKS, jambudvipa=FAMILIES['jambudvipa'])
+            groups = dict(gu_wilds=GU_WILDS, spirit_beasts=SPIRIT_PACKS, peoples=PEOPLE_PACKS, jambudvipa=FAMILIES['jambudvipa'])
             print(json.dumps(PACKS.get(listing, groups.get(listing)),
                              ensure_ascii=False, indent=2))
         else:
             for key, t in FAMILIES[listing].items():
                 b = spirit_body(key)
-                print(f"{key} | {t['template']} | AC {b['ac']} · {b['hp']} HP | {t['follow'].split('.')[0]}")
+                feature = t['mountain'] + ' Mountain' if listing == 'gu_wilds' else t['follow'].split('.')[0]
+                print(f"{key} | {t['template']} | AC {b['ac']} · {b['hp']} HP | {feature}")
         return
     if listing == 'dragons':
         if as_json:

@@ -4019,7 +4019,7 @@ def test_spiritual_pressure_heavy_soul_lands_and_ends_at_start_of_your_next_turn
         doc = sheet([MIND_SPIKE], cl=17, dc=100, primary="Resonance")
         doc["identity"].update(path="Spirit Awakening", display_name="Lin")
         doc["ability_scores_and_statistics"]["primary_resource"]["maximum"] = 100
-        bundles[0] = compile_character(doc, actor_id=R.OWNER, reaction_plan={"ask": True})
+        bundles[0] = compile_character(doc, actor_id=R.OWNER, reaction_plan={"all": "ask"})
 
     combat, table, mid, send, commit = R.fixture(tmp_path, [MIND_SPIKE], bundle_transform=spirit)
     # The standing Spiritual Pressure choice is offered as a free pick button.
@@ -5198,7 +5198,7 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
         sheet_file.write_text(json.dumps(doc))
 
     bundles = [compile_character(doc, actor_id=actor_id,
-                reaction_plan={"ask": True} if index == 0 else None)
+                reaction_plan={"all": "ask"} if index == 0 else None)
                for index, (actor_id, doc) in enumerate(zip(IDS, docs))]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
@@ -5964,14 +5964,8 @@ def test_the_creature_it_lands_on_chooses_to_abandon_or_resolve_then_suffer():
                  else "Resolve it, then be Flustered")
 
         def provider(request):
-            # Same answer shape as the PENDELSE1 sibling below: the pending
-            # technique's consent checkpoint and the reaction's own consent
-            # come before the effect_choices question this test stages.
+            # The reaction's own question comes before the effect_choices question this test stages.
             source = str(request.get("reaction_source_id") or "")
-            if "pending_technique_consent" in source:
-                return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
-                                        reaction_source_id=source, selection="USE",
-                                        option_ids=("answer",)), None
             if source.startswith("reaction:typed."):
                 return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
                                         reaction_source_id=source, selection="USE"), None
@@ -6057,13 +6051,8 @@ def test_pending_technique_otherwise_denies_reactions_only_without_an_attack_rol
         reactor.reaction_available = True
 
         def provider(request):
-            # Spend the Reaction when asked: the pending-technique consent checkpoint
-            # comes before the reaction's own save, and an unanswered ask declines it.
+            # Spend the Reaction when asked: an unanswered question declines it.
             source = str(request.get("reaction_source_id") or "")
-            if "pending_technique_consent" in source:
-                return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
-                                        reaction_source_id=source, selection="USE",
-                                        option_ids=("answer",)), None
             if source.startswith("reaction:typed."):
                 return ReactionDecision(checkpoint=request["checkpoint"], reactor_id=request["reactor_id"],
                                         reaction_source_id=source, selection="USE"), None
@@ -7129,7 +7118,8 @@ def _probe_sdmerge42_damage_priority(tmp_path, monkeypatch):
     def prepare(bundles):
         bundles[0]['typed_reactions'].extend([
             {'block': 'generic', 'kind': 'attacked', 'feature_id': 'test:early_guard',
-             'name': 'Early guard', 'costs': [], 'effects': []},
+             'name': 'Early guard', 'costs': [],
+             'effects': [{'type': 'temp_hp', 'flat': 1, 'applies_to': 'self'}]},
             {'block': 'generic', 'kind': 'damaged', 'feature_id': 'test:damage_answer',
              'name': 'Damage answer', 'costs': [['resource:core.qi', 1]],
              'effects': [{'type': 'temp_hp', 'flat': 1, 'applies_to': 'self'}]},
@@ -7243,7 +7233,7 @@ def _owner_bundle_sd36(talents, *, insight=True, cl=11):
         {'name': 'Stamina', 'max': 30}]
     if insight:
         document['aspects_and_talents']['cultivation_insight_record_ids'] = ['insight.body-as-center']
-    return compile_character(document, actor_id=OWNER, reaction_plan={'ask': True})
+    return compile_character(document, actor_id=OWNER, reaction_plan={"all": "ask"})
 
 
 def _probe_body_as_center_without_insight(tmp_path):

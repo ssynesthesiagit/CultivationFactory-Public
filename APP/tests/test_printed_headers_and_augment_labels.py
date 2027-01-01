@@ -59,7 +59,7 @@ def _menu(tmp_path, *talents: str, tag: str = "text") -> dict:
     state answer -- not the engine's candidates seen from the side."""
     combat = CombatService(ROOT, tmp_path)
     mid = combat._finish_factory_match(
-        [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"ask": False}),
+        [compile_character(_sheet(*talents), actor_id=ME, reaction_plan={"all": "auto"}),
          compile_character(_sheet(), actor_id=FOE)], [ME, FOE], {ME: "team:factory", FOE: "team:opponents"},
         {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}},
         combat.factory_arena("battlefield:factory_pillar_arena", include_retired=True), [ME], [FOE],

@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import {reactionCardHarness} from './reaction_card_harness.mjs';
 
 const source = readFileSync(new URL("../static/tabletop/tabletop.js", import.meta.url), "utf8");
 const diceSource = readFileSync(new URL("../static/tabletop/dice3d.js", import.meta.url), "utf8");
@@ -37,7 +36,7 @@ function harness() {
     broadcastActors() {}, renderShapePanel() {}, renderActionBar() {}, phone: {on: false},
     chooseFromList() { throw new Error("unexpected list"); },
   };
-  for (const name of ["refuseCoveredView", "closeChoice", "cancelTargeting", "abilityChoiceActive", "abilityReserved", "releaseMapPick", "cancelAbilityChoice", "reactionMenuAnswers", "reactionMenuMapAnswer", "actOnce", "preferredTargets", "useGroup", "onTokenClick", "selectActor", "pickTarget", "pickObjectInSquare", "targetChoiceAt", "takeTargetChoice"]) {
+  for (const name of ["refuseCoveredView", "closeChoice", "cancelTargeting", "abilityChoiceActive", "abilityReserved", "releaseMapPick", "cancelAbilityChoice", "actOnce", "preferredTargets", "useGroup", "onTokenClick", "selectActor", "pickTarget", "pickObjectInSquare", "targetChoiceAt", "takeTargetChoice"]) {
     runInNewContext(declaration(name), context);
   }
   return {app, calls, context};
@@ -123,68 +122,6 @@ for (const kind of ["target", "area", "destination"]) {
     assert.equal(prevented, true);
   });
 }
-
-test("reaction menu answers preserve every Pass and bind a later mode to its own source", () => {
-  const context = {};
-  runInNewContext(declaration("reactionMenuAnswers"), context);
-  const alternatives = ["guard", "corrupt:mode:0", "corrupt:mode:3"].map(reaction_source_id => ({
-    context: {checkpoint: "TYPED:HEALED@8", reactor_id: "player", reaction_source_id}}));
-  const pass = context.reactionMenuAnswers({alternatives}, -1);
-  assert.equal(pass.length, 3);
-  assert.ok(pass.every(d => d.selection === "DECLINE"));
-  const picked = context.reactionMenuAnswers({alternatives}, 1, "USE");
-  assert.equal(picked.length, 2);
-  assert.equal(picked[0].selection, "DECLINE");
-  assert.equal(picked[1].reaction_source_id, "corrupt:mode:0");
-  assert.equal(picked[1].selection, "USE");
-});
-
-test("the reaction menu renders the complete set and Pass without an automatic answer", async () => {
-  const {context, root, dialog} = reactionCardHarness();
-  const alternatives = Array.from({length: 25}, (_, i) => ({reaction: `Reaction ${i}`, trigger: "Enemy heals",
-    summary: "Affects Enemy until your next turn.", cost: "Reaction; 5 Qi",
-    limits: "Cannot suppress artifact protections.", table_note: "The GM applies this effect manually.",
-    rules: "The target makes a Charisma saving throw.",
-    context: {checkpoint: "TYPED:HEALED@8", reactor_id: "player", reaction_source_id: `reaction:${i}`}}));
-  let settled = false;
-  const pending = context.askReactionMenu({alternatives}).then(answer => { settled = true; return answer; });
-  await Promise.resolve();
-  assert.equal(settled, false, "the player must explicitly answer");
-  const entries = dialog.querySelectorAll('[data-reaction-entry]');
-  assert.equal(entries.length, 25, "no top-N or hidden cutoff");
-  const html = root.querySelector('#ttReactionText').innerHTML;
-  for (const text of ['Cannot suppress artifact protections', 'GM applies this effect manually', 'Charisma saving throw']) {
-    assert.equal(html.split(text).length - 1, 25, 'each response retains its qualifications');
-  }
-  assert.equal(dialog.querySelector('[data-answer="DECLINE"]').textContent, 'Skip');
-  assert.equal(dialog.querySelector('[data-answer="USE"]').hidden, true, 'no default reaction is presented as chosen');
-  dialog.querySelector('[data-reaction-use="24"]').onclick();
-  const answers = await pending;
-  assert.equal(answers.length, 25);
-  assert.equal(answers.at(-1).reaction_source_id, "reaction:24");
-  assert.equal(answers.at(-1).selection, "USE");
-});
-
-test('a reaction with spatial options opens the map, without a coordinate dropdown', async () => {
-  const {context, root, dialog} = reactionCardHarness();
-  const row = {reaction: 'Free step', reactor: 'Mei', cost: 'No additional cost',
-    context: {checkpoint: 'step:1', reactor_id: 'actor:mei', reaction_source_id: 'choice:step'},
-    choice: {minimum: 1, maximum: 1, map_pick: {},
-      options: [{id: 'cell:4,6', label: 'Square 4, 6', cell: {x: 4, y: 6}}]}};
-  const seen = [];
-  context.askChoice = async prompt => {
-    assert.equal(dialog.open, false, 'the modal must uncover the main map');
-    seen.push(prompt);
-    return {selection: 'USE', option_ids: ['cell:4,6']};
-  };
-  const pending = context.askReactionMenu({alternatives: [row]});
-  assert.doesNotMatch(root.querySelector('#ttReactionText').innerHTML, /Square 4, 6|<select/);
-  await dialog.querySelector('[data-reaction-use="0"]').onclick();
-  const answers = await pending;
-  assert.equal(seen[0], row);
-  assert.deepEqual(Array.from(answers[0].option_ids), ['cell:4,6']);
-  assert.equal(answers[0].reaction_source_id, 'choice:step');
-});
 
 test("Escape on the hint-bar list uses the same cancellation as its Cancel button", async () => {
   const {app, calls, context} = harness();
@@ -375,7 +312,7 @@ test("feed roll rows show the visible label whose hover lists the reasons", () =
     const context = {
       $: id => id === "#ttFeed" ? feed : {checked: true},
       feedClass: () => "is-roll",
-      settleFeed() {},
+      settleFeed() {}, spentHere: () => false,
       rollModeHover, rollModeLabel,
       document: {createElement: makeNode, createTextNode: () => " "},
     };

@@ -47,6 +47,13 @@ class CharacterSheetService:
         built = self.projections.reduce(project_id, path_record=path_record)
         project = self.projects.get_project(project_id)["project"]
         sheet = self._build_snapshot(project, built.ledger, built.rules_selection_packets, built.project_display_contract)
+        draft = self._user_locks(project).get("character_creation.draft")
+        if draft and "heart" in draft["choices"]:
+            from creation import gu
+            from creation.sheet import trained
+            sheet["gu"] = gu.stock(draft["choices"], draft["level"], draft.get("id"))
+            sheet["path_and_subpath"].update(gu.birth(draft))
+            sheet["aspects_and_talents"]["learned_talent_record_ids"] = trained(None, draft["choices"], 1)[1]
         sheet["installed_rules_sha256"] = self.projects.installed_rules_sha256()
         sheet["changed_at"] = project["updated_at"]  # the file is also rewritten when the rules change
         self.write(project_id, sheet)

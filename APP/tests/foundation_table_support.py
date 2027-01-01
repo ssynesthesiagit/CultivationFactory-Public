@@ -26,7 +26,7 @@ def owner_bundle(kind, initial=1, stage='Awakened', actor_id=OWNER):
     doc = sheet(['foundation.' + g + '.' + slug], foundation={
         'foundation_id': g, 'stage': stage, 'resource': {
             'name': resource, 'resource_id': 'tianxia.resource.test', 'maximum': 1, 'current': initial}})
-    return compile_character(doc, actor_id=actor_id, reaction_plan={'ask': True})
+    return compile_character(doc, actor_id=actor_id, reaction_plan={"all": "ask"})
 
 def add_action(bundle, name, effects, *, target_kind='HOSTILE_ENTITY', economy='ACTION', bonus=8, dc=30):
     source = 'action:test.foundations3.' + bundle['actor_id'].split('.')[-1] + '.' + name.lower().replace(' ', '_')

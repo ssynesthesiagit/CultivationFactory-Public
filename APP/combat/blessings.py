@@ -8,6 +8,7 @@ The ability that gives the blessing carries a row for each button:
     "target": "ally", "range_ft": 30   an ally, or "enemy", it is aimed at (default: the bearer itself),
     "cp": "pb"               Cultivation Points of the bearer's own that it costs,
     "alone_ft": 5            only while no other creature is that near,
+    "computer": true         the computer may press it too,
     "while_grant": true only while the blessing's own Temporary HP remain;
     "needs": "inside <area>" a state (combat/event_filters.py) the bearer must be in, or a list of them; a button without "state" is
                              anyone's who fits "needs" (a neighbour of something the ability set up)}
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import json
 from . import item_charges
+from .gate2_runtime_models import EconomyKind
 from typing import Any
 
 PREFIX = "system:blessing."
@@ -35,7 +37,8 @@ def end(engine: Any, bearer: Any, row: Any, *, reaction=True) -> None:
     from .concentration import end_recipient
 
     if reaction:
-        bearer.reaction_available = False
+        from .reaction_spent import take
+        take(engine, bearer, row.source_definition_id)
     end_recipient(engine, engine.state.actors[row.source_actor_id], row.source_definition_id, bearer, "RELEASED",
                   applied_sequence=row.applied_sequence)
 
@@ -69,11 +72,11 @@ def install(engine: Any) -> None:
             own = {name: value for name, value in typed.items() if name not in ("zone_spec", "target")}
             engine.action_catalog[key] = action.model_copy(update={
                 "source_definition_id": key, "display_name": row["name"], "owner_id": "*", "costs": (),
-                "economy": "NONE" if row.get("economy", "no_action") == "no_action" else row["economy"].upper(),
+                "economy": EconomyKind.NONE if row.get("economy", "no_action") == "no_action" else EconomyKind(row["economy"].upper()),
                 "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"needs_target": row.get("needs_target"), "typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
                                          "duration": {"kind": "instant"}},
-                               "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": not row.get("use"), "free_primary": True,
+                               "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": not (row.get("use") or row.get("computer")), "free_primary": True,
                                "description": "Your Reaction: end the blessing for this effect." if row.get("release") and not row.get("economy") else ""}})
 
 

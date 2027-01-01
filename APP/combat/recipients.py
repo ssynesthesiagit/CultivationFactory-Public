@@ -76,7 +76,7 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                        for c in actor.conditions.values()):
         return reject('CHARMED', 'You cannot use this harmful action against the creature charming you.')
     from .condition_requirements import condition_rules
-    if harmful and any(target.entity_id in rule.get('no_harm_to', ()) for rule in condition_rules(actor)):
+    if harmful and any((safe := rule.get('no_harm_to', ())) == 'all' or target.entity_id in safe for rule in condition_rules(actor)):
         return reject('NO_HARM', 'You cannot aim a hostile action at this creature for now.')
     reach = None
     for rule in condition_rules(actor):
