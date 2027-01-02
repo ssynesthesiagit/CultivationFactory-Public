@@ -5,6 +5,7 @@ Each case plays a real fight between two made-up characters and looks at the mov
 import pytest
 
 from combat import placement_menu
+from combat.action_text import BONUS_ACTION, SELF_ACTION
 from combat.ai_worth import Worth
 from combat.carry import lay_down
 from combat.daoheart.past import about, person
@@ -15,6 +16,7 @@ from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
 from combat.tactics import TacticsController
 from combat.target_knowledge import personal_memory
+from combat.typed_executor import rules
 from combat.work_budget import WorkBudget
 from factory_authoring.aspect_dao import character_dao, controller_policy, sheet_dao
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
@@ -34,6 +36,21 @@ def spent(session):
 
 
 # ---- what it does
+@pytest.mark.parametrize("bonus, quick, expected", [(0, False, [SELF_ACTION]), (1, False, [BONUS_ACTION, "walk"]), (0, True, [BONUS_ACTION, "walk"])])
+def test_held_away_from_everybody_it_breaks_free_and_then_walks_up(tmp_path, bonus, quick, expected):
+    combat, _, session = fight(tmp_path, melee=True, foe_at={"x": 7, "y": 5})
+    engine, actor, done = session.engine, session.engine.state.actors[OWNER], []
+    rule = {**rules()["conditions"]["restrained"], "quick_escape": quick}
+    engine._apply_condition(actor, "condition:typed.restrained", "action:typed.test", FOE, expires_on="UNTIL_REMOVED", data={"rule": rule})
+    engine._apply_condition(actor, "condition:typed.escape_option", "action:typed.test", FOE, expires_on="UNTIL_REMOVED",
+                            data={"guards": list(actor.conditions), "kind": "check", "abilities": ["STR"], "dc": 1, "bonus": bonus})
+    for _step in expected:
+        choice, candidate = selected(context_for(combat, session))
+        engine.execute_intent(choice.intent)
+        done.append(candidate.source_definition_id if candidate.kind != "MOVE" else "walk")
+    assert done == expected and not actor.conditions
+
+
 def test_the_strongest_affordable_strike_is_used_paid_and_saved(tmp_path):
     combat, mid, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
     combat.controller = LocalDeterministicController()  # the scores alone, without the character's own taste

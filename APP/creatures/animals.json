@@ -3517,7 +3517,7 @@
       "languages": "None",
       "attack_key": "STR",
       "dc_key": null,
-      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 – 1) Piercing damage.",
+      "actions": "Bite. Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 - 1) Piercing damage.",
       "supports": [
         "air",
         "ground",

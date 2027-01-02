@@ -1566,7 +1566,7 @@ The DC is the user's Cultivation Save DC (its compiled save_dc). The record is a
                                      helping actions at allies; "a creature" in the print is normally the held one's ally)
 Success ends exactly the guarded condition instances (and the record); failure spends the Action. The record goes by itself
 when the hold ends some other way. The roll is the shared ability-check path (ability modifier, check bonuses, check modes,
-check floors); skill proficiency is not added, as for every other escape check on this table. Nothing is offered to a creature
+check floors), with the training in the skill where the hold prints one. Nothing is offered to a creature
 that holds no record, and no ability without an ``escape_option`` row is affected.
 
 Impaling Garden's older single-ability escape ("Escape source restraint", data inside its
@@ -1654,8 +1654,6 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
                 **({"bonus": 1} if row.get("bonus") else {})}
         if row.get("help_mode") == "advantage":
             data["help_mode"] = "advantage"
-        if row.get("skill_proficiency"):
-            data["skill_proficiency"] = 1
         if row.get("cultivation"):
             data["cultivation"] = "or" if row["cultivation"] == "or" else 1
         for name in ("price", "keeps_hold", "advantage", "check_mode"):
@@ -1702,12 +1700,16 @@ def _quick(actor: Any) -> bool:
     return any(rule.get("quick_escape") for rule in condition_rules(actor))
 
 
+def tries(actor: Any, action: Any) -> list[tuple[str, Any]]:
+    """The holds on this creature that its own Break free button can go against."""
+    bonus = action.economy == "BONUS_ACTION"
+    return [(key, c) for key, c in options(actor) if live(actor, c) and (bool(c.data.get("bonus")) == bonus or bonus and _quick(actor))]
+
+
 def _offered(engine: Any, actor: Any) -> list[str]:
     if SELF_ACTION not in engine.action_catalog:
         return []
-    out = []
-    held = {bool(c.data.get("bonus")) for _k, c in options(actor) if live(actor, c)}
-    out += [key for bonus, key in ((False, SELF_ACTION), (True, BONUS_ACTION)) if bonus in held or held and bonus and _quick(actor)]
+    out = [key for key in (SELF_ACTION, BONUS_ACTION) if tries(actor, engine.action_catalog[key])]
     if any(_helpable(engine, actor, other) for other in engine.state.actors.values() if other is not actor):
         out.append(HELP_ACTION)
     return out
@@ -1716,8 +1718,7 @@ def _offered(engine: Any, actor: Any) -> list[str]:
 def _allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     kind = (getattr(action, "parameters", None) or {}).get("escape_option")
     if kind == "self":
-        bonus = action.economy == "BONUS_ACTION"
-        return any(live(actor, c) and (bool(c.data.get("bonus")) == bonus or bonus and _quick(actor)) for _k, c in options(actor))
+        return bool(tries(actor, action))
     if kind == "help":
         targets = [engine.state.actors.get(t) for t in getattr(candidate, "target_ids", None) or ()]
         return bool(targets) and all(t is not None and _helpable(engine, actor, t) for t in targets)
@@ -1729,55 +1730,96 @@ def _button(action: dict[str, Any]) -> str | None:
     return parameters.get("description") if parameters.get("escape_option") else None
 
 
-def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
-    """One try: ``roller`` rolls (the held creature, or a helper for a check). Success ends the guarded holds and the record."""
-    from copy import copy
-    from . import zones
-    from .source_expressions import numbers_of
-    from .typed_executor import rules, check_modes, run_effects
-    from .ability_checks import ability_modifier, ordinary_check_bonus
-    from .needle import ask, checkpoint_id
-    from .condition_requirements import remove_instance
-    from .ability_checks import escape_hook_modes, resolve_escape_check
+def _grips(held: Any, data: dict[str, Any]) -> tuple[list[Any], tuple[str, ...]]:
+    """The live holds a record ends, and what they count as. Only the selected hold supplies hazard scope, including
+    custom conditions that carry the complete base Grappled/Restrained rule."""
+    from .typed_executor import rules
 
-    data = record.data or {}
-    dc = int(data.get("dc") or 10)
-    abilities = [a for a in data.get("abilities") or ["STR"] if a in _ABILITY] or ["STR"]
-    engine = ctx.engine
     grips = [held.conditions[iid] for iid in data.get("guards") or [] if iid in held.conditions]
     hazards = {c.condition_id.removeprefix("condition:typed.") for c in grips}
-    # Only the selected hold supplies hazard scope, including custom conditions
-    # that carry the complete base Grappled/Restrained rule.
     for grip in grips:
         rule = (grip.data or {}).get("rule") or {}
         for name in ("grappled", "restrained"):
             base = rules()["conditions"][name]
             if all(rule.get(k) == v for k, v in base.items()):
                 hazards.add(name)
+    return grips, tuple(sorted(hazards))
 
-    def preference(ability: str) -> float:
-        if data.get("kind") == "save":
-            return held.saving_throws.get(ability, 0)
-        modes = check_modes(roller, ability, _skill(data, ability) or None,
-                            engine=engine, hazards=tuple(sorted(hazards)))
-        modes.update(escape_hook_modes(engine, roller, grips, ability, _skill(data, ability) or None))
-        bonus = ability_modifier(roller, ability)
-        if data.get("skill_proficiency"):
-            bonus = ordinary_check_bonus(engine, roller, ability, _skill(data, ability),
-                                         numbers={"ability_mods": {ability: bonus}})
-        chance = min(20, max(0, 21 + bonus - dc)) / 20
-        if modes == {"ADVANTAGE"}:
-            return 1 - (1 - chance) ** 2
-        if modes == {"DISADVANTAGE"}:
-            return chance ** 2
-        return chance
+
+def _abilities(data: dict[str, Any]) -> list[str]:
+    return [a for a in data.get("abilities") or ["STR"] if a in _ABILITY] or ["STR"]
+
+
+def _bonus(engine: Any, roller: Any, data: dict[str, Any], ability: str) -> int:
+    from .ability_checks import ability_modifier, ordinary_check_bonus
+    from .source_expressions import numbers_of
+
+    bonus = ability_modifier(roller, ability)
+    if skill := _skill(data, ability):  # training in the printed skill counts
+        bonus = ordinary_check_bonus(engine, roller, ability, skill, numbers={"ability_mods": {ability: bonus}})
+    if data.get("cultivation"):
+        own = numbers_of(engine, roller)
+        cultivated = int(own["pb"]) + int(own["key_mod"])
+        bonus = max(bonus, cultivated) if data["cultivation"] == "or" else cultivated
+    return bonus
+
+
+def _odds(engine: Any, roller: Any, held: Any, data: dict[str, Any], ability: str) -> float:
+    """How likely one try with this ability ends the hold."""
+    from .ability_checks import escape_hook_modes
+    from .typed_executor import check_modes
+
+    if data.get("kind") == "certain":
+        return 1
+    dc = int(data.get("dc") or 10)
+    if data.get("kind") == "save":
+        return min(20, max(0, 21 + held.saving_throws.get(ability, 0) - dc)) / 20
+    grips, hazards = _grips(held, data)
+    modes = check_modes(roller, ability, _skill(data, ability) or None, engine=engine, hazards=hazards)
+    modes.update(escape_hook_modes(engine, roller, grips, ability, _skill(data, ability) or None))
+    chance = min(20, max(0, 21 + _bonus(engine, roller, data, ability) - dc)) / 20
+    if modes == {"ADVANTAGE"}:
+        return 1 - (1 - chance) ** 2
+    if modes == {"DISADVANTAGE"}:
+        return chance ** 2
+    return chance
+
+
+def way_out(engine: Any, actor: Any, action: Any) -> float:
+    """How likely its user gets out of a hold with this action (0: that is not what it does)."""
+    if action.parameters.get("escape_option") == "self":
+        return max((_odds(engine, actor, actor, c.data, ability) for _k, c in tries(actor, action) for ability in _abilities(c.data)), default=0)
+    typed = action.parameters.get("typed") or {}
+    if any(e.get("type") == "escape_grapple" for e in typed.get("effects") or ()):
+        from .posture import HOLDS
+        dcs = [int(c.data["escape_dc"]) for c in actor.conditions.values()
+               if c.data.get("escape_dc") and c.condition_id.removeprefix("condition:typed.") in HOLDS]
+        return min(20, max(0, 21 + int(typed["numbers"]["escape_bonus"]) - max(dcs))) / 20 if dcs else 0
+    return 0
+
+
+def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
+    """One try: ``roller`` rolls (the held creature, or a helper for a check). Success ends the guarded holds and the record."""
+    from copy import copy
+    from . import zones
+    from .source_expressions import numbers_of
+    from .typed_executor import run_effects
+    from .needle import ask, checkpoint_id
+    from .condition_requirements import remove_instance
+    from .ability_checks import resolve_escape_check
+
+    data = record.data or {}
+    dc = int(data.get("dc") or 10)
+    abilities = _abilities(data)
+    engine = ctx.engine
+    grips, hazards = _grips(held, data)
 
     if data.get("price"):
         payer = engine.state.actors[record.source_actor_id]
         run_effects(zones.context(engine, payer, record.source_definition_id, numbers_of(engine, payer), [held]), data["price"])
     ability = abilities[0]
     if len(abilities) > 1 and data.get("kind") != "certain":
-        ability = max(abilities, key=preference)
+        ability = max(abilities, key=lambda one: _odds(engine, roller, held, data, one))
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "escape_ability", held.entity_id, key),
                      roller, "choice:needle.escape_ability", abilities,
                      preferred=[ability], labels={a: _ABILITY[a] for a in abilities},
@@ -1800,17 +1842,9 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
     else:
         check_ctx = copy(ctx)
         check_ctx.actor = roller
-        bonus = ability_modifier(roller, ability)
-        if data.get("skill_proficiency"):
-            bonus = ordinary_check_bonus(engine, roller, ability, _skill(data, ability),
-                                         numbers={"ability_mods": {ability: bonus}})
-        if data.get("cultivation"):
-            own = numbers_of(engine, roller)
-            cultivated = int(own["pb"]) + int(own["key_mod"])
-            bonus = max(bonus, cultivated) if data["cultivation"] == "or" else cultivated
         success = resolve_escape_check(
-            check_ctx, {"bonus": bonus, "check_mode": data.get("check_mode")},
-            dc, grips, tuple(sorted(hazards)), target_id=held.entity_id, source_id=record.source_definition_id,
+            check_ctx, {"bonus": _bonus(engine, roller, data, ability), "check_mode": data.get("check_mode")},
+            dc, grips, hazards, target_id=held.entity_id, source_id=record.source_definition_id,
             source_actor_id=record.source_actor_id, check_ability=ability, check_skill=_skill(data, ability) or None,
             check_name=f"{data.get('name') or 'Hold'}: {_ABILITY.get(ability, ability)}"
                        + (f" ({_skill(data, ability)})" if _skill(data, ability) else ""))
@@ -1932,7 +1966,7 @@ def _status(engine: Any, holder: Any, row: Any, data: Any) -> dict[str, Any] | N
     if (row or {}).get("condition_id") != OPTION:
         return None
     text = str((data or {}).get("label") or "")
-    return {"text": text, "handling": "Use the Break free button (an Action) to try it; it goes away when the hold ends."} if text else None
+    return {"text": text, "handling": f"Use the Break free button ({'a Bonus Action' if data.get('bonus') else 'an Action'}) to try it; it goes away when the hold ends."} if text else None
 
 
 def assistance_mode(engine: Any, roller: Any, grips: list[Any]) -> str | None:

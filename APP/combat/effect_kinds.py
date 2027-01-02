@@ -900,7 +900,7 @@ def escape_option_attempt(ctx: Any, row: dict[str, Any]) -> None:
     ``advantage`` leaves that record first, so the try that follows rolls with Advantage on a
     check-kind hold; ``attempt`` spends the record on its roll either way.
     """
-    from .action_text import ASSIST, attempt, live, options
+    from .action_text import ASSIST, attempt, live, options, tries
     from .needle import ask, checkpoint_id
     from .history_feed import note
 
@@ -908,8 +908,7 @@ def escape_option_attempt(ctx: Any, row: dict[str, Any]) -> None:
     held = ctx.target if helping else ctx.actor
     if held is None:
         return
-    choices = [(k, c) for k, c in options(held) if live(held, c) and (
-        c.data.get("help") if helping else bool(c.data.get("bonus")) == (ctx.action.economy == "BONUS_ACTION"))]
+    choices = [(k, c) for k, c in options(held) if live(held, c) and c.data.get("help")] if helping else tries(held, ctx.action)
     if not choices:
         return
     if len(choices) > 1:
