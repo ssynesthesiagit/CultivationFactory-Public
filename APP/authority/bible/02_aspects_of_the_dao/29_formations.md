@@ -244,8 +244,8 @@ What the ring can do depends on how many serve at that moment. Each line include
 |---:|---|---|
 | **Three** | CL 1 | Every member counts as one level higher for the Gap of Cultivation. |
 | **Five** | CL 5 | Two levels. Once per round, when a member takes damage from the quarry, another may take half of it instead. |
-| **Seven** | CL 10 | Three levels. The quarry can't Disengage, and when it leaves an eighth of the ring, the member there can make an Opportunity Attack. |
-| **Nine** | CL 15 | Four levels. The quarry has Disadvantage on saves against the gates. Eight carry a gate; the ninth is you, and you may stand anywhere within 60 feet. |
+| **Seven** | CL 10 | One realm higher instead. The quarry can't Disengage, and when it leaves an eighth of the ring, the member there can make an Opportunity Attack. |
+| **Nine** | CL 15 | The quarry has Disadvantage on saves against the gates. Eight carry a gate; the ninth is you, and you may stand anywhere within 60 feet. |
 
 Sects drill this from the first winter. When seven children in grey coats spread out around you without a word, look for the one whose lips are moving.
 

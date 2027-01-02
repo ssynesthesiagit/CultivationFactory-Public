@@ -1,4 +1,5 @@
 """What one creature's own level is, and the conditions that end with the scene."""
+from .realm_bands import rank
 
 
 def scene_conditions_end(engine):
@@ -24,7 +25,7 @@ def effective_level(engine, actor):
         level = int(numbers(engine, engine.state.actors[actor.summon["owner"]]).get("cl") or 1)
     if engine.state.zones:
         from .formation_people import bonus
-        level += bonus(engine, actor)
+        level += bonus(engine, actor, level)
     for condition in actor.conditions.values():
         if climbs := ((condition.data or {}).get("rule") or {}).get("gap_levels"):  # {"mark", "each"}: so many levels for each such mark of its own on it
             from .mark_limits import count
@@ -33,4 +34,5 @@ def effective_level(engine, actor):
 
 
 def damage_multiplier(dealer_level, target_level):
-    return 2 if dealer_level - target_level >= 3 else 1
+    """The Gap of Cultivation: each realm between them adds the damage once more."""
+    return 1 + max(0, rank(dealer_level) - rank(target_level))

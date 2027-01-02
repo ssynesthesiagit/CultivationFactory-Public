@@ -67,7 +67,7 @@ Harmful area effects from **Martial** and **Hybrid Martial** Aspects (and martia
 - Identically named bonuses, penalties, and conditions from the same source do not stack; apply the strongest effect and refresh the duration.
 - Temporary Hit Points do not stack; if you gain a new pool of Temporary HP, keep the higher amount.
 - When Gap of Cultivation, Resistance, damage reduction, and Temporary HP all apply to incoming damage, apply them in this order:
-  1. **Gap of Cultivation** doubling (when a creature deals damage to a creature whose cultivation level is three or more below its own; see *Attacks, Saves, Damage & Special Actions*).
+  1. **Gap of Cultivation** (when a creature deals damage to a creature of a lower realm; see *Attacks, Saves, Damage & Special Actions*).
   2. Immunity, Resistance, or Vulnerability.
   3. Flat prevention and reduction, reactions included (such as Stamina Guard or Ash Ward), unless a feature says "before Resistance".
   4. Temporary Hit Points.
@@ -103,7 +103,7 @@ Tianxia combat uses **3D grid geometry** measured in 5-foot steps:
 
 - **Cultivation Attacks:** Roll `d20 + PB + Path Key Ability Modifier` against target AC. On a hit, **all 0-CP Aspect base attacks deal their listed dice + Path Key Ability Modifier**.
 - **Cultivation Saves:** Target rolls `d20 + save modifier` against `8 + PB + Path Key Ability Modifier`.
-- **Gap of Cultivation:** When a creature deals damage to a creature whose cultivation level is three or more below its own, that damage is doubled. Double it once, after the dice are rolled (a critical hit's dice included) and before reductions, Resistance or Vulnerability, and Temporary Hit Points. Damage that no creature deals, such as a fall or a natural hazard, is not doubled. A creature without a cultivation level counts by its Challenge Rating instead (at least 1).
+- **Gap of Cultivation:** When a creature deals damage to a creature of a lower realm, that damage is doubled. Each further realm between them adds the damage once more: two realms make it three times, three realms four times, and so on. Multiply after the dice are rolled (a critical hit's dice included) and before reductions, Resistance or Vulnerability, and Temporary Hit Points. Damage that no creature deals, such as a fall or a natural hazard, is not multiplied. A creature without a cultivation level counts by its Challenge Rating instead (at least 1).
 - **Countering Techniques:** You can counter or dispel another cultivator's technique only when a feature explicitly grants a counter/dispel procedure. When Source CL matters, compare the counter's Source CL against the target effect's Source CL.
 - **Forged Techniques in Combat:** A Forged Technique uses one of the ten standard Base Forms below, delivering its Primary Aspect Effect (dice and save) plus any Secondary Aspect Effects (their conditions and their damage) and Augments:
 

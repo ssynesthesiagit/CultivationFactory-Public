@@ -3694,7 +3694,7 @@ class Gate2Engine:
         if pending and striker is not None and "transferred" not in packet.source_flags and frame(self)["hazard"] in ("", LASTING):
             level = self.gift_levels.get(source_definition_id) if self.labyrinth else None
             factor = damage_multiplier(level or effective_level(self, striker), effective_level(self, target))
-        if factor == 2:
+        if factor > 1:
             pending *= factor
             components = tuple((factor * n, kind) for n, kind in components)
         if self.labyrinth:
@@ -3869,7 +3869,7 @@ class Gate2Engine:
             **packet_metadata(self, source_definition_id, self.damage_context(), getattr(self, "_damage_packet_label", None)),
             **pressure_receipt,
             "rolled_or_pending_damage": amount,
-            **({"level_doubled": True} if factor == 2 else {}),
+            **({"realm_factor": factor} if factor > 1 else {}),
             **({'damage_components':[{'amount':n,'damage_type':kind} for n,kind in components],
                 'defended_components':[{'amount':n,'damage_type':kind} for n,kind in defended_components]} if components else {}),
             "reduced_to": pending,

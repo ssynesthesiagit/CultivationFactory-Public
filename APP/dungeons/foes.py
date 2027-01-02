@@ -7,7 +7,7 @@ from combat import creatures
 from creation import gu
 from creatures import beast
 from factory_authoring import path_access
-from story import beasts, body, dao
+from story import beasts, body, dao, mortal
 
 DENIZENS = json.loads(Path(__file__).with_name("denizens.json").read_text())
 BODIES = beast.ANIMALS | beast.SPIRITS | beast.GU_WILDS
@@ -34,12 +34,14 @@ def company(rng, style, key, people=()):
     return dict(folk=folk, sides=sides, people=people, names=set(people), seen={}, formations=set(), signs=[])
 
 
-def _levels(rng, style, band, level, count, role):
-    # A side spends the sum of its levels, a pack on more bodies. But nobody
-    # stands more than two levels above or below the dungeon: three levels double
-    # every hit, and a room full of such foes falls to one blow.
-    total, cap = level * count, min(20, level + 2)
-    sizes = {"giant": 1, "duel": 1, "pair": 2, "pack": min(total, count + rng.randint(1, 2)),
+def _levels(rng, style, band, level, count, role, over):
+    # A side spends the sum of its levels, a pack on more bodies. But nobody stands
+    # more than two levels above or below the dungeon, or in another realm: a realm
+    # doubles every hit, and a room full of such foes falls to one blow. Where the
+    # watch is at its hardest, its leader may stand over that edge by one level.
+    realm = mortal.within(level)
+    total, least, cap = level * count, max(realm[0], level - 2), min(realm[-1], level + 2)
+    sizes = {"giant": 1, "duel": 1, "pair": 2, "pack": min(total // least, count + rng.randint(1, 2)),
              "chief": count, "watch": count, "healer": max(2, count), "archers": max(2, count),
              "tamer": max(2, count), "herd": max(2, count), "feud": min(total, max(2, count))}
     choices = [f for f in band["folk"]["formations"] if sizes[f] <= total <= sizes[f] * cap
@@ -56,11 +58,11 @@ def _levels(rng, style, band, level, count, role):
     n = sizes[form]
     levels = []
     if form in ("chief", "tamer", "herd") and n > 1:
-        levels.append(min(cap, total - n + 1, total // n + 2))
+        levels.append(min(20, level + 2, realm[-1] + over, total - n + 1, total // n + 2))
         total -= levels[0]
         n -= 1
     share, extra = divmod(total, n)
-    return form, [max(level - 2, one) for one in levels + [share + (i < extra) for i in range(n)]]
+    return form, [max(least, one) for one in levels + [share + (i < extra) for i in range(n)]]
 
 
 def _animals(style, folk, form, first, level):
@@ -112,7 +114,7 @@ def group(rng, style, denizens, level, difficulty, role):
     from . import DIFFICULTIES
     band = company(rng, style, denizens) if isinstance(denizens, str) else denizens
     _, _, count, weights = DIFFICULTIES[difficulty]
-    form, levels = _levels(rng, style, band, level, count, role)
+    form, levels = _levels(rng, style, band, level, count, role, difficulty in ("hard", "dire"))
     foes, row, names = [], (), set(band["people"])
     for i, cost in enumerate(levels):
         folk = band["sides"][i % len(band["sides"])]

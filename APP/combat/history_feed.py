@@ -7,7 +7,7 @@ from .condition_names import condition_label, printed_name
 from .display_text import display_text
 from .item_uses import DESTROYED
 from .state_events import is_retained_update
-from .feed_brief import LEVEL_REASON, additions, brief
+from .feed_brief import additions, brief, realm_reason
 from .unmaking import NO_REACTIONS_AGAINST
 
 # Items and the load (combat/carry.py): said plainly, not as conditions.
@@ -207,9 +207,9 @@ def _damage_gap(payload: dict[str, Any], reduced_by: Iterable[str] = ()) -> str:
         return ""
     notes = []
     before = rolled
-    if payload.get("level_doubled"):
-        before *= 2
-        notes.append(f"{LEVEL_REASON} ({before})")
+    if factor := payload.get("realm_factor"):
+        before *= factor
+        notes.append(f"{realm_reason(factor)} ({before})")
     if type(reduced_to) is int and 0 <= reduced_to < before:
         causes = _named_causes(reduced_by)
         notes.append(f"reduced from {before} to {reduced_to}{f' by {causes}' if causes else ''}")

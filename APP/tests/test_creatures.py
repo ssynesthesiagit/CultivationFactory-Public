@@ -86,8 +86,8 @@ def test_a_dragon_fights_with_the_realm_gifts_of_its_page():
 def test_a_huge_beast_fills_its_squares_and_bites(tmp_path):
     _install(tmp_path, "5f1c2d3e", SHEET)
     combat = CombatService(ROOT, tmp_path)
-    beast_id = combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "name": "Grey"})
-    assert beast_id == combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "name": "Grey"}), "the same build is the same fighter"
+    beast_id = combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "cl": 15, "seed": 0, "name": "Grey"})
+    assert beast_id == combat.add_creature({"animal": "tyrannosaurus_rex", "core": "base", "cl": 15, "seed": 0, "name": "Grey"}), "the same build is the same fighter"
     with pytest.raises(ValueError):  # what the rules cannot make is no fighter, and the list of the others still opens
         combat.add_creature({"animal": "wolf", "core": "base", "cl": 25})
     assert combat.add_creature({"animal": "sky_dragon", "adult": True, "template": "ancient", "core": "base", "cl": 25}), "a dragon's cultivation goes on past 20, whatever its body"

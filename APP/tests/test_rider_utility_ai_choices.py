@@ -63,13 +63,13 @@ def _bundle(mids, *, hints: bool = True, cl: int = 12):
         compiler._with_rider_utility = saved
 
 
-def _duel(bundle, *, seed: str = "PRO16F2-DUEL"):
+def _duel(bundle, *, seed: str = "PRO16F2-DUEL", foe_cl: int = 1):
     """The compiled character beside the stock sparring foe, on its own turn.
 
     Its movement is spent, so the decision is between abilities rather than a step
     toward the enemy, the foe's armour is low enough that any attack roll lands, and
     the foe has enough hit points to stay standing."""
-    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=(bundle, foe_bundle(cl=foe_cl)),
                                    roster_setup={"primary_actor_ids": [ME, FOE],
                                                  "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6},
@@ -197,7 +197,7 @@ def test_an_edge_for_the_rest_of_the_turn_comes_before_the_strike_or_not_at_all(
 
 def test_a_form_that_only_helps_later_is_worth_its_price_before_the_strike():
     """Forms, wards and marks had no value at all, so about 680 buttons always lost to ending the turn."""
-    engine = _duel(_bundle(["TAL_WAX_LIVING_WAX_FORM"]))
+    engine = _duel(_bundle(["TAL_WAX_LIVING_WAX_FORM"]), foe_cl=12)
     choice, _context, picked = _decide(engine)
     assert "LIVING_WAX_FORM" in picked.source_definition_id, picked.display_name
     engine.execute_intent(choice.intent)

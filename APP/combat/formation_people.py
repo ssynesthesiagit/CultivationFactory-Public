@@ -5,10 +5,11 @@ holds ``one`` = its gate. Everything a touch does is formation_gates.resolve."""
 
 from . import zones, formation_gates as gates
 from .movement_passage import incapacitated
+from .realm_bands import next_realm
 from .state_events import record_zone_update
 from .trades import formations as rules
 
-LEVELS = ((9, 15, 4), (7, 10, 3), (5, 5, 2), (3, 1, 1))  # serving, the master's CL, levels for the Gap of Cultivation
+STAGES = ((9, 15, 4), (7, 10, 3), (5, 5, 2), (3, 1, 1))  # serving, the master's CL, the line of the table
 
 
 def quarry(e, z):
@@ -115,15 +116,16 @@ def strength(e, z, middle=None):
     return n + (n == 8 and near)
 
 
-def level(e, z, middle=None):
+def stage(e, z, middle=None):
     n, cl = strength(e, z, middle), z.trigger_profile["ring"]["cl"]
-    return next((levels for least, needs, levels in LEVELS if n >= least and cl >= needs), 0)
+    return next((line for least, needs, line in STAGES if n >= least and cl >= needs), 0)
 
 
-def bonus(e, actor):
-    """Levels a serving member counts as higher (source_authority.effective_level)."""
-    return max((level(e, z) for z in e.state.zones.values() if z.active and actor.entity_id in z.trigger_profile.get("ring", {}).get("people", ())
-                and actor.entity_id in serving(e, z).values()), default=0)
+def bonus(e, actor, own):
+    """Levels a serving member counts as higher (source_authority.effective_level): one, two, or the way to the next realm."""
+    line = max((stage(e, z) for z in e.state.zones.values() if z.active and actor.entity_id in z.trigger_profile.get("ring", {}).get("people", ())
+                 and actor.entity_id in serving(e, z).values()), default=0)
+    return line if line < 3 else next_realm(own) - own
 
 
 def check(e, z):
@@ -136,7 +138,7 @@ def began(e, z, a):
     r, owner = z.trigger_profile["ring"], e.state.actors[z.owner_id]
     if a is owner:
         r["touched"].clear()
-    if a is quarry(e, z) and level(e, z) >= 3:
+    if a is quarry(e, z) and stage(e, z) >= 3:
         gates.keyed_fields.apply(e, z, a, [dict(type="ongoing", condition="ringed_in", rule={"no_disengage": True}, applies_to="target",
                                                 duration="until_end_of_current_turn", label="Ringed in")])
     if a.entity_id in serving(e, z).values() and (g := r["people"][a.entity_id]) in gates.kind(r):
@@ -151,7 +153,7 @@ def began(e, z, a):
 def ran(e, z, a, start, end):
     """Seven: when the enemy leaves an eighth of the ring, the member who stands there may strike at it."""
     r = z.trigger_profile["ring"]
-    if a is not quarry(e, z) or r.get("ran") == zones._turn_key(e) or e.state.current_actor_id != a.entity_id or level(e, z, start) < 3:
+    if a is not quarry(e, z) or r.get("ran") == zones._turn_key(e) or e.state.current_actor_id != a.entity_id or stage(e, z, start) < 3:
         return
     member = serving(e, z, start).get(rules.direction(end.x - start.x, start.y - end.y))
     if member:
@@ -174,7 +176,7 @@ def touched_by(e, z, member, target):
     r = z.trigger_profile["ring"]
     g = r["people"].get(member.entity_id)
     if target is quarry(e, z) and g and g not in gates.kind(r) and member.entity_id in serving(e, z).values():
-        gates.resolve(e, z, target, g, mode="DISADVANTAGE" if level(e, z) == 4 else None)
+        gates.resolve(e, z, target, g, mode="DISADVANTAGE" if stage(e, z) == 4 else None)
 
 
 def divide(e, target, amount, by, depth):
@@ -196,7 +198,7 @@ def divide(e, target, amount, by, depth):
                 for i, key in enumerate(chosen):
                     lose_hp(e, e.state.actors[key], share + (i < extra), z.source_definition_id)
                 return 0
-        if by == z.trigger_profile["anchor_id"] and level(e, z) >= 2 and others and amount > 1:
+        if by == z.trigger_profile["anchor_id"] and stage(e, z) >= 2 and others and amount > 1:
             best = strong[:1] if e.state.actors[strong[0]].current_hp > target.current_hp else []
             if r.get("halved") != e.state.round_number and (chosen := gates.choose(
                     e, e.state.actors[z.owner_id], "halve:" + target.entity_id, "Take half of it", others, best, labels=others,
