@@ -134,17 +134,18 @@ def test_a_broken_piece_of_a_wall_bursts():
         assert f.ally.maximum_hp - f.ally.current_hp == hurt
 
 
-@pytest.mark.parametrize("walked", [True, False])
-def test_a_method_granted_by_a_hit_takes_effect(walked):
-    """Catches: Thousand-Change Weapon Step asking for a method that then does nothing, or granting it without the 10 feet walked."""
+@pytest.mark.parametrize("walked,blow", [(True, "Jian (Straight Sword) attack"), (False, "Jian (Straight Sword) attack"), (True, "Unarmed Strike")])
+def test_a_method_granted_by_a_hit_takes_effect(walked, blow):
+    """Catches: Thousand-Change Weapon Step asking for a method that then does nothing, or granting it without the 10 feet walked,
+    or stopping the fight when the blow is struck with a bare fist, which has no method."""
     f = Fight(parts("#thousand_change_weapon_step"), cl=20, kit=SWORD_KIT)
     f.ally.position = f.ally.position.model_copy(update={"x": 1, "y": 1})
     if walked:
         for y in (7, 8, 7, 6):
             f.me.movement_remaining_ft = 30
             press(f, f"Move to 3,{y}")
-    press(f, "Jian (Straight Sword) attack", FOE, (15,), best=lambda c: "+" not in c.display_name)
-    assert any(m.target_field == "attack_mode_vs" for m in f.foe.modifiers.values()) is walked
+    press(f, blow, FOE, (15,), best=lambda c: "+" not in c.display_name)
+    assert any(m.target_field == "attack_mode_vs" for m in f.foe.modifiers.values()) is (walked and blow != "Unarmed Strike")
 
 
 RETORT, SIGNATURE, ECHOES = "#weapon_breaking_retort", "#one_weapon_ten_thousand_forms", "samsara_wheel_cultivator.feature.echoes_of_former_lives"

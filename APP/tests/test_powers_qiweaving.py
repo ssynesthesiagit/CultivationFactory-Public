@@ -1,5 +1,6 @@
 """Qiweaving, Source, Space, Force and Illusion powers fire on their printed condition with the printed number. One table per shape."""
-from combat import needle, typed_reactions
+from combat import needle, placement_menu, typed_reactions
+from combat.gate2_runtime_models import ActionIntent
 from tests.foundation_fight import *
 from tests.h1_support import duel, ready, script, use
 
@@ -191,3 +192,22 @@ def test_a_loose_end_undoes_only_patterns_up_to_its_rank():
         assert worn() == ["ninefold"]
     use(f.e, "Break free", None, actor_id=ALLY)
     assert not [c for c in f.ally.conditions.values() if "loose_end" in c.condition_id]
+
+
+def test_two_patterns_one_breath_takes_another_aimed_art():
+    """Its Action is for a different technique: the art it is spent on is not "used" while its square is being chosen."""
+    hill, fire = "What the Hill Was Holding", "Conflagration"
+    e = duel([T + "qiweaving.two_patterns_one_breath", T + "harvesting_gathering.what_the_hill_was_holding", "FIRE_BASE_CONFLAGRATION"], cl=17)
+
+    def aim(name):
+        with placement_menu.query():
+            root = next((c for c in e.legal_candidates() if c.display_name == name + " — choose a square"), None)
+        if root:
+            square = next(c.destination for c in placement_menu.cells(e, root) if c.metadata["hostiles_in_area"])
+            e.execute_intent(ActionIntent(intent_id=name, decision_id=root.decision_id, candidate_id=root.candidate_id, state_version=root.state_version,
+                                          actor_id=ME, target_ids=(), placement_destination=square))
+        return bool(root)
+
+    assert aim(hill)
+    use(e, "Two Patterns, One Breath")
+    assert [aim(hill), aim(fire)] == [False, True]

@@ -2011,11 +2011,9 @@ class Gate2Engine:
                 stopped = True
                 for iid, condition in self._event_items(other.conditions):
                     if condition.condition_id == 'condition:typed.grappled' and condition.source_actor_id == actor.entity_id:
-                        del other.conditions[iid]
-                        self._append_event('CONDITION_REMOVED', condition.source_definition_id,
-                            actor_id=actor.entity_id, target_ids=(other.entity_id,),
-                            payload={'condition_id': condition.condition_id, 'instance_id': iid,
-                                     'reason': 'DRAG_CANNOT_RETAIN_HOLD'})
+                        if not self._remove_condition_instance(other, iid, condition.source_definition_id, actor_id=actor.entity_id,
+                                                               payload={'reason': 'DRAG_CANNOT_RETAIN_HOLD'}, expected=condition):
+                            continue
                         self._append_event('GM_RIDER', condition.source_definition_id,
                             actor_id=actor.entity_id, target_ids=(other.entity_id,),
                             payload={'rider': f'{actor.display_name} releases {other.display_name}: the hold cannot be maintained after this step.'})

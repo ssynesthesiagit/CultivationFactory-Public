@@ -1826,7 +1826,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                         for effect in rows:
                             if effect["type"] == kind:
                                 effect[branch].extend(rider)
-                filled += lessened(rows, row.get("fewer_dice", 0))
+                filled += lessened(fill(rows), row.get("fewer_dice", 0))
                 if row.get("at_least"):
                     at_least(filled, row["at_least"])
             elif isinstance(row, dict) and row.get("type") == "area_talents":
@@ -6606,7 +6606,8 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
                                                      "key_ability_modifier": int(numbers.get("key_mod") or 0),
                                                      "attack_ability_modifier": attack_mod,
                                                      "cl": int(numbers.get("cl") or 0)}.get(str(effect.get("formula") or ""), 0)
-        for key in ("on_fail", "on_hit", "effects"):  # "effects" is if_marked's nested branch (owner 2026-09-26)
+        # "effects" is if_marked's nested branch; a contest's blow lands when its user wins it
+        for key in ("on_fail", "on_hit", "effects", *(["on_success"] if effect.get("type") == "contest_against" else [])):
             total += _expected_damage(effect.get(key) or [], numbers, weapon=weapon, source=source, others=secondary)
     # Some actions find all their victims themselves. Only then is that their damage estimate.
     return sum(secondary) if others is None and not total else total

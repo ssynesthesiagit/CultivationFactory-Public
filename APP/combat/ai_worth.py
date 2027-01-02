@@ -462,7 +462,7 @@ class Worth:
         if unshielded := info.get("unshielded_damage"):
             parts["harm"] += sum(self.harm(unshielded, foe) for foe in targets.values() if not foe.temporary_hp)
         if later := info.get("delayed_damage"):
-            parts["harm"] += NEXT_TURN * sum(self.harm(later, foe) * self.chance(info, foe) for foe in targets.values())
+            parts["harm"] += NEXT_TURN * sum(self.harm(later, foe) * self.chance(info, foe) for foe in targets.values() if foe.entity_id not in info.get("laid", ()))
         if "lays" in info and (caught or not targets):  # without a blow of its own, its damage is that of the area
             parts["standing"] = self.held_ground(info["lays"][0], set(facts.get("creatures_in_area", ())) - set(info["lays"][1]), info)
         if "primes" in info:

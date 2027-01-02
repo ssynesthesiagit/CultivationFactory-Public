@@ -320,8 +320,10 @@ def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy
     if any((row.get("rule") or {}).get("speed_zero") and row.get("applies_to") == "self" and not str(row.get("duration")).endswith("next_turn")
            for row in typed.get("effects") or ()):
         return 0
+    strikes = any(row.get("type") == "granted_weapon_attack" for row in typed.get("effects") or ())
     rows = [row for row in typed.get("effects") or () if "records" not in row  # taking note of something changes nothing yet
-            and not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
+            and not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")
+            and not ((row.get("roll_target") or {}).get("next") and strikes)]  # an edge for its own blow is spent with it
     if not typed.get("zone_spec") and not effect_kinds(rows) & (FREE_GIFTS if economy == "none" else LASTING_KINDS):
         return 0
     paid = LASTING_WORTH_PER_POINT * sum(int(cost) for _pool, cost in costs)
