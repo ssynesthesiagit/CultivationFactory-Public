@@ -44,7 +44,7 @@ def bench(walk):
     land = None
     for cl in range(21, walk.level + 1):
         land = gu.growing(land, walk.choices, cl)
-    return gu.Joined(walk.level, walk.draft["gu"], walk.have["talents"], land)
+    return gu.Joined(walk.level, gu.stock(walk.choices, walk.level, walk.draft.get("id")), land)
 
 
 def _whole(walk: Walk) -> dict[str, Any]:
@@ -94,7 +94,7 @@ def fill(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None,
         finished = {row["id"] for row in _walk(rules, draft).look()["chapters"] if row["done"]}
     walk = Walk(rules, rules.menus, dice.start(rules, draft), dice, chapters, finished)
     filled = {**draft, "choices": walk.choices, "story": dict(draft.get("story") or {})}
-    crafts = lambda kind: not walk.keeper and sheet.ready(walk.choices) and (chapters and "arts" in chapters or kind not in (draft.get("designs") or {}))
+    crafts = lambda kind: walk.choices.get("aspect") and sheet.ready(walk.choices) and ("arts" in chapters if chapters else kind not in (draft.get("designs") or {}))
     if draft["level"] >= 5 and "arts" not in finished and crafts("forged"):
         smith = sheet.forge(rules, filled)
         kept = [design for design in sheet.made(draft, "forged") if not smith.why_not(design)]
@@ -109,8 +109,7 @@ def fill(rules: Rules, draft: dict[str, Any], chapters: list[str] | None = None,
             works = bench(walk)
             moves = [move for move in sheet.made(draft, "joined") if not works.why_not(move)][:works.places]
             if not moves and "joined" not in (draft.get("designs") or {}) and (not chapters or "arts" in chapters):
-                moves = [works.shown(move) for move in works.suggestions(most=works.places)]
-                moves = [{k: row[k] for k in ("name", "call", "lead", "supporters", "job", "picture", "idea")} for row in moves]
+                moves = [works.design(move) for move in works.suggestions(most=works.places)]
             designs["joined"] = moves
         filled["designs"] = designs
     if not chapters or "person" in chapters:

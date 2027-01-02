@@ -1,5 +1,7 @@
 import {createDesigns} from "./designs.js";
-import {relayed} from "./dom.js?v=tablelook1";
+import {icon, relayed} from "./dom.js?v=tablelook1";
+
+const MANY = 40; // cards drawn at once; the search finds the others
 
 export function initGu(page) {
   const {h} = page, root = page.$("panel-gu");
@@ -8,32 +10,54 @@ export function initGu(page) {
   const give = (label, body) => act(label, body, "advancement/gu"); // practice on the computer: for nothing
   const bench = createDesigns({title: "Joined Moves", one: "Joined Move", hint: "Choose who leads and who joins.",
     ask: (design, job) => post({do: "bench", design, job}), save: designs => change({do: "joined", designs})});
+  const jarred = finder("Find a Gu you own"), all = finder("Find any Gu");
+  let shelf = null, adding = false;
 
   async function change(body, path) {
     root.inert = true;
     try {
-      Object.assign(page.sheet(), await post(body, path));
+      const after = await post(body, path);
+      Object.assign(page.sheet(), after);
       await page.redraw();
+      return after;
     } catch (error) { page.toast("error", "Gu unchanged", error.message); }
     finally { draw(); }
   }
 
-  function card(row, list) {
-    const lesson = one => h("p", null, h("b", null, one.name, " · ", one.grade), " ", one.text);
-    const more = row.lessons.filter(one => !one.known);
-    return h("article", {class: "made"},
-      h("p", {class: "made-job"}, row.heart && "Heart Gu · ", row.family, " · ", row.grade),
-      h("h3", null, row.name), row.hunger && h("p", {class: "note"}, row.hunger, " · ", row.food),
-      h("p", null, h("b", null, row.temper.name), " · ", row.temper.text),
-      h("p", null, row.base), h("p", null, h("b", null, "Part · "), row.part),
-      row.lessons.filter(one => one.known).map(lesson),
-      more.length > 0 && h("details", null, h("summary", null, "More"), more.map(lesson)),
-      !relayed() && row.raise_with?.map(id => h("details", null, h("summary", null, row.raise_label),
-        h("div", {class: "made-acts"}, [row, list[id]].map(other =>
-          give("Keep " + other.temper.name, {do: "raise", ids: [row.id, id], temper: other.temper.name}))))),
-      row.action && act(row.label, {do: row.action, ids: [row.id]}));
+  /** A search field and a family: `show(rows, card)` fills `list` with what fits both. */
+  function finder(label) {
+    let rows = [], card = null;
+    const search = h("input", {type: "search", class: "input", placeholder: label, "aria-label": label, oninput: fill});
+    const family = h("select", {class: "input", "aria-label": "Family", onchange: fill});
+    const list = h("div", {class: "made-list"}), rest = h("p", {class: "note"});
+    function fill() {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const fits = rows.filter(row => (!family.value || row.family === family.value)
+        && words.every(word => `${row.name} ${row.family} rank ${row.rank} ${row.base}`.toLowerCase().includes(word)));
+      list.replaceChildren(...fits.slice(0, MANY).map(card));
+      rest.textContent = fits.length > MANY ? `${fits.length - MANY} more. Search or choose a family.` : fits.length ? "" : "No Gu fits.";
+    }
+    return {node: h("section", {class: "designs"}, h("div", {class: "tools-row"}, h("label", {class: "search"}, icon("search"), search), family), list, rest), show(now, draws) {
+      const chosen = family.value, families = [...new Set(now.map(row => row.family))].sort();
+      [rows, card] = [now, draws];
+      family.replaceChildren(h("option", {value: ""}, "Every family"), ...families.map(name => h("option", {value: name, selected: name === chosen}, name)));
+      fill();
+    }};
   }
 
+  const head = row => [h("p", {class: "made-job"}, row.heart && "Heart Gu · ", row.family, row.rank && ` · rank ${row.rank}`), h("h3", null, row.name)];
+
+  function card(row, list) {
+    const tempers = new Map([[row.temper.name, row.raise_with?.[0]], ...(row.raise_with || []).map(id => [list[id].temper.name, id])]);
+    return h("article", {class: "made"}, head(row),
+      row.hunger && h("p", {class: "note"}, row.hunger, " · eats ", row.food),
+      h("p", null, row.base), h("p", null, h("b", null, "Part · "), row.part),
+      h("p", {class: "made-of"}, h("b", null, row.temper.name), " · ", row.temper.text),
+      h("div", {class: "made-acts"}, row.action && act(row.label, {do: row.action, ids: [row.id]}),
+        !relayed() && row.raise_with && [...tempers].map(([temper, id]) =>
+          give(tempers.size > 1 ? `${row.raise_label}, ${temper}` : row.raise_label, {do: "raise", ids: [row.id, id], temper})),
+        !relayed() && row.can_bind && give("Bind as Heart Gu", {do: "heart", ids: [row.id]})));
+  }
 
   function innerLand(land) {
     const choose = (label, value, entries, body) => h("label", null, label,
@@ -53,25 +77,54 @@ export function initGu(page) {
       h("h3", null, "Fields"), h("p", {class: "note"}, "Change one Field and your laws in a Full Cultivation Session."),
       h("div", {class: "made-list"}, land.fields.map(field)),
       land.laws.length > 0 && h("h3", null, "Closed Valley"),
-      land.laws.length > 0 && h("div", {class: "made-list"}, land.laws.map(law)),
-      h("h3", null, "Undying Gu"), h("p", null, land.heart_name, " · Undying Heart"),
-      h("div", {class: "made-list"}, land.rare.map(gu => h("article", {class: "made"},
-        h("p", {class: "made-job"}, gu.family, " · ", gu.call.cost[0][0].amount + (land.grain[gu.family] ? 0 : 1), " Honey"),
-        h("h3", null, gu.name), h("p", null, gu.text), h("p", null, h("b", null, "Part · "), gu.part_text),
-        h("p", {class: "note"}, "Eats ", gu.food)))));
+      land.laws.length > 0 && h("div", {class: "made-list"}, land.laws.map(law)));
+  }
+
+  /** The short life of a rare body: its clock, and on the computer the ways to win time. */
+  function short(tide) {
+    async function go(way, pick) {
+      const after = await change({do: "tide", way, pick}, "advancement/gu");
+      if (after?.told) page.toast("info", tide.name, after.told);
+      if (after?.rises) location.href = page.$("level-up").href;
+    }
+    const row = way => {
+      const pick = way.of && h("select", {class: "input", "aria-label": way.label}, way.of.map(({id, name}) => h("option", {value: id}, name)));
+      return h("article", {class: "made"}, h("h3", null, way.label), h("p", null, way.line),
+        way.of?.length === 0 ? h("p", {class: "note"}, "You own none.")
+          : h("div", {class: "made-acts"}, pick, h("button", {type: "button", class: "btn", onclick: () => go(way.do, pick && Number(pick.value))}, way.label)));
+    };
+    return h("section", {class: "designs"}, h("h2", null, `The tide of the ${tide.name}`), h("p", null, tide.line),
+      !relayed() && tide.ways.length > 0 && h("details", null, h("summary", null, "Win time, or let it pass"), h("div", {class: "made-list"}, tide.ways.map(row))));
+  }
+
+  /** For practice on the computer: what the jars could become, and every Gu there is. */
+  function practice(jars) {
+    async function open(event) {
+      adding = event.target.open;
+      if (!adding || shelf) return;
+      shelf = (await post({do: "shelf"}, "advancement/gu")).shelf.map(({id, name, group, line, rank}) => ({id, name, family: group, base: line, rank}));
+      all.show(shelf, offer);
+    }
+    const offer = kind => h("article", {class: "made"}, head(kind), h("p", null, kind.base), h("div", {class: "made-acts"}, give("Add", {do: "add", ids: [kind.id]})));
+    const recipe = row => h("article", {class: "made"}, h("p", {class: "made-job"}, row.from.join(" + ")), h("h3", null, row.name), h("p", null, row.line),
+      h("div", {class: "made-acts"}, give("Make it", {do: "combine", ids: [row.id]})));
+    return [jars.recipes.length > 0 && h("h2", null, "Recipes you have everything for"), jars.recipes.length > 0 && h("div", {class: "made-list"}, jars.recipes.map(recipe)),
+      h("details", {open: adding, ontoggle: open}, h("summary", null, "Add a Gu"), all.node)];
   }
 
   function draw() {
-    const jars = page.sheet().gu;
-    const cards = awake => h("div", {class: "made-list"}, jars.list.filter(row => row.awake === awake).sort((a, b) => b.heart - a.heart).map(row => card(row, jars.list)));
+    const jars = page.sheet().gu, draws = row => card(row, jars.list);
+    const byRank = jars.list.toSorted((a, b) => b.heart - a.heart || b.rank - a.rank || a.name.localeCompare(b.name));
+    const asleep = byRank.filter(row => !row.awake);
+    jarred.show(asleep, draws);
     if (jars.joined) bench.update(jars.joined.designs, jars.joined.places);
     root.inert = Boolean(page.live());
-    root.replaceChildren(...(jars.land ? [innerLand(jars.land)] : []), h("div", {class: "designs"},
-      h("h2", null, jars.title, " · ", jars.depth), cards(true),
-      h("h2", null, "In the jars"), cards(false),
-      !relayed() && jars.kinds && h("details", null, h("summary", null, "Add a Gu"),
-        h("div", {class: "made-acts"}, jars.kinds.map(kind => give(kind.name, {do: "add", ids: [kind.id]}))))),
-      ...(jars.joined ? [bench.node] : []));
+    root.replaceChildren(...[jars.land && innerLand(jars.land), jars.tide && short(jars.tide),
+      h("div", {class: "designs"}, h("h2", null, `Awake · ${jars.title} · ${jars.depth} dantian`),
+        h("p", {class: "note"}, "Families · ", jars.standing.map(([family, n]) => `${family} ${n}`).join(" · ")),
+        h("div", {class: "made-list"}, byRank.filter(row => row.awake).map(draws)),
+        asleep.length > 0 && [h("h2", null, `Asleep in the jars · ${asleep.length}`), jarred.node], !relayed() && practice(jars)),
+      jars.joined && bench.node].filter(Boolean));
   }
   page.onLive(() => { root.inert = Boolean(page.live()); });
   return draw;

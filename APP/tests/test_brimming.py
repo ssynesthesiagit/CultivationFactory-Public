@@ -10,13 +10,14 @@ from creation.menus import Menus
 from creation.rows import being
 from creation.walk import Walk
 from tests import h1_support as h
-from tests.test_gu import bout, keeper, names
+from tests.test_gu import HEART, bout, insect, keeper, names
 
 
 def fight(key, cl=10):
     sheet = keeper(cl)
     choices = {"spiritual_body": [key]}
     sheet["being"] = being(choices)
+    sheet["gu"].append(insect("kiln_grub.open_the_flue", 2))
     sheet["path_and_subpath"].update(gu.birth({"choices": choices}))
     engine, me = bout(sheet)
     return engine, me, engine.state.actors[h.FOE]
@@ -51,7 +52,7 @@ def test_nectar_and_tide(mark, loss):
 
 
 def stamp(e):
-    return h.use(e, "Heel Stamp · Heart", h.FOE)
+    return h.use(e, HEART, h.FOE)
 
 
 def test_every_drop_home():
@@ -69,8 +70,9 @@ def test_every_drop_home():
 
 def test_kin_and_every_door_open():
     e, me, foe = fight("chimney_child")
-    flue = next(a for a in e.action_catalog.values() if a.display_name == "Open the Flue")
-    assert next(r for r in _every_row(flue.parameters["typed"]["effects"]) if r.get("dice"))["dice"]["count"] == 9
+    for call, dice in (("Open the Flue", 9), ("Break the Brick", 3)):  # 6 and 2 at rank 2
+        row = next(a for a in e.action_catalog.values() if a.display_name == "Kiln Grub · " + call)
+        assert next(r for r in _every_row(row.parameters["typed"]["effects"]) if r.get("dice"))["dice"]["count"] == dice
     h.use(e, "Every Door Open")
     h.script(e, [1] + [2] * 8)
     stamp(e)
@@ -86,7 +88,7 @@ def test_extra_action():
     h.use(e, "The Hour Nobody Counted")
     stamp(e)
     assert me.action_available
-    h.use(e, "Heel Stamp", h.FOE)
+    h.use(e, "Anvil Beetle · Heel Stamp", h.FOE)
     assert not me.action_available
 
 

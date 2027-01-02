@@ -1,9 +1,20 @@
 """Exercise the printed actions against real fighters with fixed rolls."""
+import json
+
 import pytest
 
 from combat import carry, creatures, falling, flight, typed_executor as effects, typed_reactions, zones
 from combat.gate2_runtime_models import ActionIntent, Position
 from tests import h1_support as h1
+
+
+def test_a_beast_carries_the_gu_it_is_given():
+    given = [{"kind": "tianxia.gu." + kind, "rank": rank, "awake": True, "heart": False, "temper": "Nosy"} for kind, rank in (("anvil_beetle", 2), ("clot_beetle", 1))]
+    build = {"animal": "wolf", "core": "base", "gu": "nested", "lodgers": given}
+    for saved in (build, json.loads(json.dumps(build))):
+        beast = creatures.beast.build(**saved)
+        assert beast["gu"] == given and beast["infestation"]["stage"] == "nested"
+        assert beast["body"]["hp"] > creatures.beast.build("wolf", core="base")["body"]["hp"]
 
 
 @pytest.mark.parametrize("animal,name,result,ally", [

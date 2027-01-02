@@ -48,21 +48,25 @@ HOW A FIGHT WORKS
 - Arts are paid from a pool that grows with the level and the main ability. Attacks and saves of the arts use the main ability, so it is always the highest score.
 {paths}
 
-THE ASPECTS, each with the paths it belongs to and what one does with it in play
-{aspects}
+{dao}
 
 THE BACKGROUNDS: the life before, its wealth, three abilities of which one or two rise, its skills, the art it leaves them and that art's Aspect, and the weapon it brings
 {backgrounds}
 
 THE ORIGIN INSIGHTS: what they knew about life before anybody taught them to fight
 {origins}"""
+ASPECTS = "THE ASPECTS, each with the paths it belongs to and what one does with it in play\n"
+FAMILIES = """This person is a keeper of Gu: insects and worms, each of them one small law of the world become a living thing. They live in the keeper's body and do one thing each. The keeper alone can do next to nothing: what they can do is what their Gu do, and that is lopsided. Who owns nothing that heals does not heal. All that is called an art elsewhere is a Gu here.
+
+THE FAMILIES OF GU, and what those of each do
+"""
 
 DIRECTION = """Answer with these lines:
 DEED | the idea once more in other plain words, as something one sees them do in a fight, in at most 20 words: who does what, and what comes of it
-ASPECT | the Aspect whose line lets one do that very thing. What they do counts, not where or in what mood: who calls wolves out of the snow needs an Aspect of beasts, not of ice
-{second}CONCEPT | who this is, in one sentence of at most 35 words that a player would repeat to a friend: everything the idea names is in it, and it becomes one particular person with a trade, an oddity and something they want. Without a name, and without words from the game
+{dao}
+CONCEPT | who this is, in one sentence of at most 35 words that a player would repeat to a friend: everything the idea names is in it, and it becomes one particular person with a trade, an oddity and something they want. Without a name, and without words from the game
 PEOPLE | Human. Another only where the idea itself says that this is no ordinary human: {peoples}
-PATH | one the Aspect belongs to, or another where the idea needs it
+PATH | {path}
 WHY PATH | what in this person made them walk that path and no other, in at most 15 plain words
 ABILITIES | all six from highest to lowest: the main ability of the path, then CON and DEX, because they are HP and AC and nobody lives long without them, then what this person is good at
 BACKGROUND | the life they come from, and the art it left them. The main ability has to be one of its three: {lives}
@@ -84,6 +88,35 @@ Whoever fights has six jobs to do, and < > behind the name of an art says which 
 Answer with these lines:
 PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the arts for the Action, the Bonus Action and the Reaction
 {lines}"""
+
+SHELF = """Now the Gu. A keeper of level {level} wakes Gu up to rank {rank}. Without any Gu this person has:
+{given}
+
+THE GU THEY CAN OWN, by family, with the rank each is first seen at.
+{gu}
+{more}
+Choose what makes this one person good at the way of fighting you gave them. First the Gu that do what the idea promises, by what their text says: each thing the idea names has a Gu here. Then a blow or a bolt of a high rank, something for the Bonus Action, something for the Reaction. Then what makes those better.
+Whoever fights has six jobs to do, and < > behind the name of a Gu says which of them it does: {jobs}. One Gu for each job that the idea does not rule out, more for the jobs that their way of fighting lives by. At most two that need Concentration. Pass over Gu that answer something they never do.
+Answer with these lines:
+EACH | go through the idea from its first word to its last: every body, creature, weapon and trick in it, each followed by = and the two or three Gu from above that do it, with ; between them. All of these Gu come again further down, each of them in one line only and once
+PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the Gu for the Action, the Bonus Action and the Reaction
+{lines}"""
+
+JOINED = """Now what several of their Gu do at once. One Gu leads, and its call is made. Up to {limit} others join, and each adds its part and more dice. Each of these moves works once in a scene, so it is what people tell of afterwards.{before}
+
+WHO CAN LEAD
+{leads}
+
+WHO CAN JOIN
+{joins}
+
+Make {count}. First what the idea names and nothing above does yet, then another job in a fight for each. The Gu of one move serve one picture: what one sees is one thing, not several beside each other.
+Answer with these lines:
+{lines}"""
+JOIN = """LEAD {n} | the Gu that leads move {n}
+WITH {n} | who joins it, with ; between them
+SEEN {n} | in one sentence of at most 18 words, what one sees when all of them act at once. Stop before it lands
+NAME {n} | two to five plain words for what is seen, as those would say it who saw it and lived. No name of a Gu, no two built alike"""
 
 PERSON = """Now the person, in plain words and in particulars, without words from the game. Nothing you have said before is said again.
 Answer with these lines:
@@ -193,10 +226,13 @@ def lists(rules: Any) -> dict[str, Any]:
                            + (f"; {', '.join(sorted(brings))}" if brings else ""))
     kin = [(one["name"], {"people": [one["id"]]}, one["line"]) for one in menus.peoples if one["id"] != HALF_SPIRIT]
     kin += [(f"{HALF_SPIRIT}: {one['name']}", {"people": [HALF_SPIRIT], "likeness": [one["id"]]}, one["line"]) for one in menus.likenesses]
+    systems = {name: SYSTEM.format(paths="\n".join(f"- {p['name']}: main ability {' or '.join(p['keys'])}. {p['line']}" for p in walked), dao=dao, backgrounds="\n".join(backgrounds),
+                                   origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins))
+               for name, walked, dao in (("system", paths, ASPECTS + aspects), ("keeper", [p for p in paths if p["id"] == gu.PATH], FAMILIES + "\n".join(f"{one['name']}: {one['line']}" for one in gu.families())))}
     return {
         "paths": paths, "aspects": {short(one["name"]): one["id"] for one in menus.aspects}, "lives": lives, "origins": {one["name"]: one["id"] for one in menus.origins},
         "peoples": {name: choices for name, choices, _ in kin}, "kin": "; ".join(f"{name} ({line.split('.')[0].lower()})" for name, _, line in kin[1:]),
-        "system": SYSTEM.format(paths="\n".join(f"- {p['name']}: main ability {' or '.join(key_options(p['id']))}. {p['line']}" for p in menus.paths), aspects=aspects, backgrounds="\n".join(backgrounds), origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins)),
+        "families": [one["name"] for one in gu.families()], **systems,
     }
 
 
@@ -234,6 +270,8 @@ def told(rules: Any, record_id: str, limit: int = 420) -> str:
 
 class Character:
     """One character in the making: the draft, what has been said about it, and who hears of each choice."""
+    system = "system"
+    walks = "one the Aspect belongs to, or another where the idea needs it"
 
     def __init__(self, rules: Any, draft: dict, tell: Callable[[dict], Any], row: dict, chapters: list[str] | None, wish: str):
         self.rules, self.tell, self.row, self.wish, self.before = rules, tell, row, wish, draft
@@ -283,14 +321,33 @@ class Character:
                 last = monotonic()
                 self.write(*texts[tag], said, False)
 
-        answer = shaped.ask(self.row, lists(self.rules)["system"], [*self.talk, question], heard, limit=limit, shape=f"root ::= {shape}\n{WORDS}", **habits)
+        answer = shaped.ask(self.row, lists(self.rules)[self.system], [*self.talk, question], heard, limit=limit, shape=f"root ::= {shape}\n{WORDS}", **habits)
         heard(answer + "\n")
         self.talk += [question, answer]
+
+    def dao(self, ways: dict[str, str]) -> tuple[str, str, dict[str, Callable[[str], None]]]:
+        """The Aspects, each way followed by the life and the paths it leaves open: the shape of these lines, what they ask for, and who hears the answer."""
+        known, picks, groups = lists(self.rules)["aspects"], self.draft["choices"], {}
+        for name, aspect in known.items():
+            paths = tuple(rule for key, rule in ways.items() if path_access.can_learn(aspect, [key], taught=True))
+            if paths and picks.get("aspect", [aspect]) == [aspect]:
+                groups.setdefault(paths, []).append(name)
+        others = 0 if "training:1" in picks else 1 + self.draft["level"] // 8
+        later = f' "\\nSECOND | " {' "; " '.join([one_of(known)] * others)}' if others else ""
+
+        def second(name: str) -> None:
+            learned = dict.fromkeys(known[one] for one in name.split("; "))
+            self.second, self.later = (rest := [one for one in learned if [one] != picks["aspect"]])[:1], rest[1:]
+
+        asks = "ASPECT | the Aspect whose line lets one do that very thing. What they do counts, not where or in what mood: who calls wolves out of the snow needs an Aspect of beasts, not of ice"
+        if others:
+            asks += f"\nSECOND | {'an Aspect' if others == 1 else f'{others} different Aspects'} they learned later, with ; between them: what else the idea names, or what helps the first do its work"
+        return (" | ".join(f'"ASPECT | " {one_of(names)}{later} life ({" | ".join(paths)})' for paths, names in groups.items()), asks,
+                {"ASPECT": lambda name: self.put("dao", {"aspect": [known[name]]}), "SECOND": second})
 
     def direct(self) -> None:
         """Who they are, how they fight, and the choices that everything else hangs on."""
         known, picks, story = lists(self.rules), self.draft["choices"], self.draft["story"]
-        trained = "training:1" not in picks
         same = lambda slot, one: picks.get(slot, [one]) == [one]
         main = next((picks[name][0] for name in picks if name.startswith("key:")), "")
         order = sorted(ABILITIES, key=lambda one: (one != main, -numbers(picks["scores"])[one])) if "scores" in picks else None
@@ -319,27 +376,16 @@ class Character:
                     mains.append(f'({json.dumps(", ".join(order)) if order else json.dumps(main) + ' ", " ability' * 5} "\\nBACKGROUND | " life{number}{main})')
             ways[path["id"]] = f"path{number}"
             rules.append(f'path{number} ::= "{path["name"]}\\nWHY PATH | " said "\\nABILITIES | " ({" | ".join(mains)})')
-        others = 1 + self.draft["level"] // 8 if trained else 0
-        second = f'"\\nSECOND | " {' "; " '.join([one_of(known["aspects"])] * others)} ' if trained else ""
         origins = [name for name, one in known["origins"].items() if same("origin", one)]
-        groups = {}
-        for name, aspect in known["aspects"].items():
-            paths = tuple(rule for key, rule in ways.items() if path_access.can_learn(aspect, [key], taught=True))
-            if paths and same("aspect", aspect):
-                groups.setdefault(paths, []).append(name)
-        rules.append(f'life ::= {second}"\\nCONCEPT | " {text("concept", "said")} "\\nPEOPLE | " {one_of(peoples)} "\\nPATH | "')
-        routes = " | ".join(f'{one_of(names)} life ({" | ".join(paths)})' for paths, names in groups.items())
-        shape = (f'"DEED | " said "\\nASPECT | " ({routes}) '
+        routes, dao, hears = self.dao(ways)
+        rules.append(f'life ::= "\\nCONCEPT | " {text("concept", "said")} "\\nPEOPLE | " {one_of(peoples)} "\\nPATH | "')
+        shape = (f'"DEED | " said "\\n" ({routes}) '
                  f'"\\nFIGHTS | " {text("fights", "told")} "\\nORIGIN | " {one_of(origins)} "\\nWHY ORIGIN | " said\nability ::= {one_of(ABILITIES)}\n' + "\n".join(rules))
         here: dict[str, Any] = {}
 
         def path(name: str) -> None:
             here["path"] = next(one for one in known["paths"] if one["name"] == name)
             self.put("path", {"path": [here["path"]["id"]]})
-
-        def second_aspect(name: str) -> None:
-            learned = dict.fromkeys(known["aspects"][one] for one in name.split("; "))
-            self.second, self.later = (rest := [one for one in learned if [one] != picks["aspect"]])[:1], rest[1:]
 
         def abilities(said: str) -> None:
             self.order = list(dict.fromkeys([*said.split(", "), *ABILITIES]))
@@ -351,8 +397,8 @@ class Character:
             self.score()
 
         self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], peoples=known["kin"], weapons=", ".join(weapons), lives="; ".join(f"{main} for {', '.join(names)}" for main, names in raising.items()),
-                                  second=f"SECOND | {'an Aspect' if others == 1 else f'{others} different Aspects'} they learned later, with ; between them: what else the idea names, or what helps the first do its work\n" if trained else ""),
-                 shape, {"DEED": self.why("dao"), "ASPECT": lambda name: self.put("dao", {"aspect": [known["aspects"][name]]}), "SECOND": second_aspect, "PEOPLE": lambda name: self.put("origin", known["peoples"][name]),
+                                  dao=dao, path=self.walks),
+                 shape, {"DEED": self.why("dao"), **hears, "PEOPLE": lambda name: self.put("origin", known["peoples"][name]),
                          "PATH": path, "WHY PATH": self.why("path"), "ABILITIES": abilities, "BACKGROUND": life,
                          "WEAPON": lambda name: self.put("gear", arms(here["path"]["id"], here["life"]["background"][0], self.draft["level"])[name]),
                          "ORIGIN": lambda name: self.put("origin", {"origin": [known["origins"][name]]}), "WHY ORIGIN": self.why("origin")},
@@ -409,9 +455,10 @@ class Character:
                      for row in self.rules.authority.subpath_catalog(path_id)["records"]}
         return sorted(legal, key=lambda one: (-goes_with[one["id"]], random.random()))[:12]
 
-    def arts(self) -> None:
-        """The arts, the school and the later gains, chosen together with their printed texts in view."""
-        menus, picks, level = self.rules.menus, self.draft["choices"], self.draft["level"]
+    def branches(self) -> tuple[dict[str, dict], list[str], list[str], list[str], dict[str, Callable[[str], None]], Callable[[], None]]:
+        """What hangs on the path: the school, the method, the foundation and the gains of later levels. Gives the open places, the printed texts,
+        the lines asked for, their shapes, who hears each, and what puts the gains into the draft in the end."""
+        menus = self.rules.menus
         waiting = self.open()
         # Open the Wheels before asking which Foundation can sit on one of them.
         openings = [name for name, slot in waiting.items() if slot.get("told") == "open_wheels"]
@@ -446,6 +493,21 @@ class Character:
             lines.append(f"GAINS | for the levels {', '.join(map(str, rises))}: better scores, or the name of one of these. Better scores come first unless one of these makes their every turn better")
             shape.append('"GAINS | " ' + ' "; " '.join(one_of(["better scores", *(title for title, one in insights.items() if one["cl"] <= cl)]) for cl in rises))
             take["GAINS"] = lambda said: gains.extend(said.split("; "))
+
+        def risen() -> None:
+            used: set[str] = set()
+            for cl, said in zip(rises, gains):
+                if said in insights and said not in used:
+                    used.add(said)
+                    self.put("arts", {f"rise:{cl}": [insights[said]["id"]], f"rise_ability:{cl}": [f"{self.order[0]}:1"]})
+            self.score()
+
+        return waiting, more, lines, shape, take, risen
+
+    def arts(self) -> None:
+        """The arts, the school and the later gains, chosen together with their printed texts in view."""
+        menus, level = self.rules.menus, self.draft["level"]
+        waiting, more, lines, shape, take, risen = self.branches()
         free = sum(name.startswith(("aspect_talent", "talent:", "bonus:")) for name in waiting) + sum(min(EXTRA[self.draft["power"]][1], slot["needs"]) - len(slot["picked"]) for name, slot in waiting.items() if name.startswith("training:"))
         reach, waits = self.reach()
         lacks = Dice.lacks(self.walk)
@@ -467,12 +529,7 @@ class Character:
                              arts="\n".join(f"{short(menus.names[aspect])}\n" + "\n".join(rows) for aspect, rows in printed.items())),
                  ' "\\n" '.join(shape) + (f"\nart ::= {one_of(by_name)}" if count else ""), take, {}, 900,
                  presence_penalty=1.5, repeat_last_n=400)  # looks back over this answer only, so that no art is named again and again
-        used: set[str] = set()
-        for cl, said in zip(rises, gains):
-            if said in insights and said not in used:
-                used.add(said)
-                self.put("arts", {f"rise:{cl}": [insights[said]["id"]], f"rise_ability:{cl}": [f"{self.order[0]}:1"]})
-        self.score()
+        risen()
         chosen = list(dict.fromkeys(by_name[name] for name in learned))
         # What nobody does yet and the answer left out: one art in four is kept for it.
         for job in [job for job in lacks if not any(job in jobs(key) for key in chosen[:free])][:free // 4]:
@@ -481,6 +538,13 @@ class Character:
         kinds = [menus.talents[key]["kind"] for key in chosen]
         spare = [key for at, key in enumerate(chosen) if kinds[at] and kinds[:at].count(kinds[at]) >= 2]
         self.grant([*self.second, *(key for key in chosen if key not in spare), *self.later, *spare], ["arts"])
+
+    def own(self) -> None:
+        """The techniques they worked out alone, and the arts of an Immortal."""
+        if self.draft["level"] >= 5:
+            moves.make(self)
+        if self.draft["level"] >= 15:
+            self.immortal()
 
     def immortal(self) -> None:
         """What the Dao makes of the arts they have by now."""
@@ -515,7 +579,7 @@ class Character:
             shape.append('"SKILLS | " ' + ' "; " '.join([one_of(skills)] * (wanted + 2)))
             take["SKILLS"] = lambda said: learned.extend(said.split("; "))
         named = re.search(r"\b(?:named|called|name is)\s+((?:[A-Z][\w'-]+ ?){1,3})", draft["idea"])
-        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao="Gu" if path_access.lessons_only(picks["path"]) else self.rules.menus.names[picks["aspect"][0]])]
+        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao="Gu" if path_access.gu_only(picks["path"]) else self.rules.menus.names[picks["aspect"][0]])]
         for tag, part, hint, form in (
             ("NAME", "name", f"the one that fits: {', '.join(offered)}", one_of(offered)),
             ("TITLE", "title", "what people call them behind their back, two to four words", "title"),
@@ -547,6 +611,139 @@ class Character:
         return f"Begin from {roll(('a woman', 'a man'))} of {random.randint(16, 75)}, {temper}, on the path of {roll([path['name'] for path in lists(self.rules)['paths']])}, with a life like {lives}.\n"
 
 
+class Keeper(Character):
+    """A keeper of Gu: families in the place of Aspects, Gu in the place of arts."""
+    system = "keeper"
+    walks = "Gu"
+
+    def dao(self, ways: dict[str, str]) -> tuple[str, str, dict[str, Callable[[str], None]]]:
+        count = 3 + (self.draft["level"] >= 9) + (self.draft["level"] >= 17)
+        return (f'"FAMILIES | " {' "; " '.join([one_of(lists(self.rules)["families"])] * count)} life {ways[gu.PATH]}',
+                f"FAMILIES | the {count} families of Gu whose lines do what the idea names, with ; between them, the most important first. What they do counts, not in what mood: who calls wolves out of the snow needs Gu that command beasts, not Gu of ice. Each thing the idea names has its family here",
+                {"FAMILIES": lambda said: setattr(self, "families", list(dict.fromkeys(said.split("; "))))})
+
+    def aspects(self) -> list[str]:
+        return []
+
+    def clan(self) -> None:
+        """The clan breeds their own families, as far as any clan does."""
+        if slot := self.open().get("clan_families"):
+            bred = [one["id"] for one in slot["options"]]
+            own = [family for family in self.families if family in bred][:slot["needs"]]
+            self.put("dao", {"clan_families": own + random.sample([one for one in bred if one not in own], slot["needs"] - len(own))})
+
+    def shelf(self, rank: int) -> list[dict]:
+        """The Gu of their families and of the clan's, and for each job nobody there does a few of other families."""
+        rows = [row for row in gu.kinds() + gu.immortals() if row["rank"] <= rank]
+        families = {*self.families, *self.draft["choices"]["clan_families"]}
+        near = [row for row in rows if row["group"] in families]
+        done = {job for row in near for job in row["jobs"]}
+        for job in JOBS.keys() - done:
+            able = [row for row in rows if job in row["jobs"]]
+            near += random.sample(able, min(5, len(able)))
+        return near
+
+    def arts(self) -> None:
+        """All their Gu, each asked for with the others of its rank, the school and the later gains, with the printed texts in view."""
+        level = self.draft["level"]
+        self.clan()
+        waiting, more, lines, shape, take, risen = self.branches()
+        rank = gu.rank_at(level)
+        shelf = self.shelf(rank)
+        shape.insert(0, '"EACH | " told')
+        take["EACH"] = str  # only for the model itself: it finds the Gu of every part before it chooses
+        places: dict[str, tuple[list[dict], dict[str, dict]]] = {}  # the open places of one line, and the Gu that fit them
+        for name, slot in waiting.items():
+            kind, top = name.partition(":")[0], gu.rank_at(slot.get("level", 1))
+            if kind == "heart":
+                tag, fit = "HEART", [row for row in shelf if row["rank"] == min(top, gu.MORTAL)]
+            elif kind == "clan_gu":
+                tag, fit = "CLAN", [row for row in shelf if row["rank"] == 1 and row["group"] in self.draft["choices"]["clan_families"]]
+            elif kind == "gu":
+                tag, fit = f"RANK {min(top, gu.MORTAL)}", [row for row in shelf if row["rank"] <= min(top, gu.MORTAL)]
+            elif kind == "immortal_gu":
+                tag, fit = f"RANK {top}", [row for row in shelf if gu.MORTAL < row["rank"] <= top]
+            elif kind in ("field", "laws"):  # of the land inside them
+                tag, fit = kind.upper(), slot["options"]
+                if tag not in places:
+                    more.append(f"\n{'WHAT THE FIELDS OF THEIR INNER LAND CAN BE' if kind == 'field' else 'THE LAWS THEY CAN GIVE IT'}\n" + "\n".join(f"- {row['name']}: {row['line']}" for row in fit))
+            else:
+                continue
+            places.setdefault(tag, ([], {row["name"]: row for row in fit}))[0].append(slot)
+        says = {"HEART": f"of rank {min(rank, gu.MORTAL)}, no other, bound to their heart, awake at all times: what the idea names first{', then another thing it names' if level >= gu.SECOND_HEART else ''}", "CLAN": f"of rank 1 from {' and '.join(self.draft['choices']['clan_families'])}, which their clan breeds"}
+        rules = []
+        for number, (tag, (slots, fit)) in enumerate(places.items()):
+            count = sum(slot["needs"] - len(slot["picked"]) for slot in slots)
+            lines.append(f"{tag} | {count} {'of these' if tag in ('FIELD', 'LAWS') else 'different Gu ' + (says.get(tag) or f'of rank {tag[-1]}, lower ones only where nothing of this rank fits them')}, with ; between them, the most important first")
+            shape.append(f'"{tag} | " ' + ' "; " '.join([f"gu{number}"] * count))
+            rules.append(f"gu{number} ::= {one_of(fit)}")
+            take[tag] = lambda said, slots=slots, fit=fit: self.fill(slots, [fit[name] for name in said.split("; ")], list(fit.values()))
+        if not places:
+            return
+        within = {row["id"] for row in shelf}
+        if moves := [move for move in gu.moves() if all(len(within.intersection(need["of"])) >= need["count"] for need in move["needs"])]:
+            names = self.rules.menus.names
+            more.append("\nMOVES OF SEVERAL GU, which a keeper has as soon as the Gu for one are there\n" + "\n".join(
+                f"- {move['name']} ({' + '.join(f'{need['count']} of ' * (len(need['of']) > 1) + ', '.join(names[key] for key in need['of'] if key in within) for need in move['needs'])}): {move['line']}" for move in moves))
+        families: dict[str, list[str]] = {}
+        for row in sorted(shelf, key=lambda row: row["rank"]):
+            families.setdefault(row["group"], []).append(f"- {row['name']} [rank {row['rank']}]{f' <{', '.join(row['jobs'])}>' if row['jobs'] else ''}: {row['line']}")
+        self.ask(SHELF.format(level=level, rank=rank, given=self.given(), jobs="; ".join(f"{job}: {does}" for job, does in JOBS.items()), more="\n".join(more), lines="\n".join(lines),
+                              gu="\n".join(f"{family}\n" + "\n".join(rows) for family, rows in families.items())),
+                 ' "\\n" '.join(shape) + "\n" + "\n".join(rules), take, {}, 1400, presence_penalty=1.5, repeat_last_n=400)
+        risen()
+        self.grant([*self.draft["choices"].get("heart", []), *self.families], ["dao", "arts"])
+
+    def own(self) -> None:
+        """Moves of several Gu: the written ones that theirs are enough for, and up to three of their own."""
+        self.open()
+        bench = core.bench(self.walk)
+        made = (self.draft.get("designs") or {}).get("joined", [])
+        made += [bench.design({"written": key}) for key in bench.written if key not in {move.get("written") for move in made}][:bench.places - len(made)]
+        self.joined(made)
+        count = min(bench.places - len(made), 3)
+        if count <= 0 or not bench.limit:
+            return
+        leads = {bench.name(i): i for i in bench.leads[:16]}
+        joins = {bench.name(i): i for i in sorted(range(len(bench.stock)), key=lambda i: -bench.stock[i]["rank"])[:40]}
+        now, take, shape = {}, {}, []
+
+        def join(said: str) -> None:
+            for name in said.split("; "):  # whoever the lead cannot take stays away
+                move = {**now["move"], "supporters": [*now["move"]["supporters"], joins[name]]}
+                if not bench.why_not(move):
+                    now["move"] = move
+
+        def finish(name: str) -> None:
+            if now["move"]["supporters"]:
+                made.append(bench.design({**now["move"], "name": name, "picture": now["seen"]}))
+                self.joined(made)
+
+        for n in range(1, count + 1):
+            shape += [f'"LEAD {n} | " {one_of(leads)}', f'"WITH {n} | " with{' ("; " with)?' * (bench.limit - 1)}', f'"SEEN {n} | " said', f'"NAME {n} | " title']
+            take.update({f"LEAD {n}": lambda said: now.update(move={"lead": leads[said], "supporters": []}), f"WITH {n}": join,
+                         f"SEEN {n}": lambda said: now.update(seen=said), f"NAME {n}": finish})
+        before = "".join(f"\nThey already have {move['name']}: {' '.join(bench.shown(move)['lines'])}" for move in made)
+        self.ask(JOINED.format(limit=bench.limit, before=before, count=f"{count} moves" if count > 1 else "one move", lines="\n".join(JOIN.format(n=n) for n in range(1, count + 1)),
+                               leads="\n".join(f"- {name}: {bench.call(i)}" for name, i in leads.items()), joins="\n".join(f"- {name}: {bench.part(i)}" for name, i in joins.items())),
+                 ' "\\n" '.join(shape) + f"\nwith ::= {one_of(joins)}", take, {}, 700)
+
+    def joined(self, made: list[dict]) -> None:
+        self.draft["designs"] = {**(self.draft.get("designs") or {}), "joined": list(made)}
+        self.tell({"chapter": "arts", "say": "", "choices": {}, "story": {}, "designs": self.draft["designs"]})
+
+    def fill(self, slots: list[dict], chosen: list[dict], others: list[dict]) -> None:
+        """Each Gu once, into the places of its line in the order of the levels. For one named twice comes another of their families, the highest first."""
+        owned = {key for picks in self.draft["choices"].values() for key in picks}
+        random.shuffle(others)
+        others.sort(key=lambda row: (row.get("group") not in self.families, -row.get("rank", 0)))
+        fresh = [key for key in dict.fromkeys(row["id"] for row in [*chosen, *others]) if key not in owned]
+        for slot in slots:
+            count = slot["needs"] - len(slot["picked"])
+            self.put(slot["chapter"], {slot["slot"]: [*slot["picked"], *fresh[:count]]})
+            fresh = fresh[count:]
+
+
 IDEAS = """You write the ideas on the first page where a player makes a character for Tianxia, a tabletop game of cultivators in an ancient, cruel, half-imaginary China. The player taps one, and a whole person grows out of it.
 
 You get four rolls of the dice. Write one idea for each, as a player says it to a friend in one breath: first who it is, then how they fight.
@@ -576,28 +773,15 @@ TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter",
 
 def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], model: dict, *, chapters: list[str] | None = None, wish: str = "") -> dict:
     """Design the character of this draft, or these chapters of it. ``tell`` hears of every choice when it is made."""
-    one = Character(rules, draft, tell, model, chapters, wish)
-    if (draft["choices"].get("path") == [gu.PATH] or
-                                 not draft["choices"].get("path") and re.search(r"\bgu(?: keeper| master| path| cultivator)?\b", draft["idea"], re.I)):
+    keeper = draft["choices"].get("path") == [gu.PATH] or not draft["choices"].get("path") and re.search(r"\bgu(?: keeper| master| path| cultivator)?\b", draft["idea"], re.I)
+    one = (Keeper if keeper else Character)(rules, draft, tell, model, chapters, wish)
+    if keeper:
         one.put("path", {"path": [gu.PATH]})
-        if "heart" not in one.fixed:
-            kinds = gu.kinds(gu.highest(draft["level"]))
-            options = {row["name"]: row["id"] for row in kinds}
-            one.ask("Pick a Heart Gu for this keeper. " + wish + "\n" + one.so_far(draft) + "\n" +
-                    "\n".join(row["name"] + ": " + row["line"] for row in kinds),
-                    f'"HEART | " {one_of(options)}', {"HEART": lambda name: one.put("dao", {"heart": [options[name]]})}, {}, 80)
-        one.draft = core.fill(rules, one.draft)
-        tell({"chapter": "arts", "choices": one.draft["choices"], "story": one.draft["story"]})
-        one.talk += [one.so_far(one.draft), "HEART | " + ", ".join(gu.KINDS[key]["name"] for key in one.draft["choices"]["heart"])]
-        one.person()
-        return one.draft
     one.direct()
     one.arts()
     one.person()
-    if one.draft["level"] >= 5 and (not chapters or "arts" in chapters):
-        moves.make(one)
-    if one.draft["level"] >= 15 and (not chapters or "arts" in chapters):
-        one.immortal()
+    if not chapters or "arts" in chapters:
+        one.own()
     return one.draft
 
 

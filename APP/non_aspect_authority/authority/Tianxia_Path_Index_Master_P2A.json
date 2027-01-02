@@ -123,7 +123,7 @@
         "bytes": 18072,
         "line_count": 267
       },
-      "introduction": "Keep living insects in your dantian. Call those awake and learn their lessons."
+      "introduction": "Keep living insects in your dantian. Each of them does one thing when you call it."
     }
   ],
   "feature_lookup": {
@@ -2006,7 +2006,7 @@
     "tianxia.path.gu.feature.undying_gu": {
       "path_id": "tianxia.path.gu",
       "path_name": "Gu",
-      "display_name": "Undying Gu",
+      "display_name": "Immortal Gu",
       "minimum_cl": 21,
       "granted_at_cl": [
         21

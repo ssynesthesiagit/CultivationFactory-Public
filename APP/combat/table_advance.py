@@ -67,7 +67,7 @@ NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (a sane cap)
 
 # What is no part of a level or of a Method change, so that neither blocks an Undo of one nor is taken back by it: notes, the health of the
 # Foundation, and what the person is: its "people", a Half-Spirit's "likeness", a devil's "hunger", the "core" it carries ("flame.mend"); and what a life has shown
-# of it ("lived"): the "nature" (a trigram) and the "lead" (an Aspect).
+# of it ("lived"): the "nature" (a trigram) and the "lead" (an Aspect). A Brimming keeper's "tide" and changed "depth" stand there too (creation/tide.py).
 BESIDE_LEVELS = {"foundation_status": "", "being": {}, "lived": {}, "notes": []}
 
 
@@ -288,7 +288,7 @@ def path_pools(paths: Iterable[str], method_id: str | None, context: dict[str, A
             parts += [{"role": "method_delta", "record_id": method_id, "base_formula": row["formula"]} for row in shapes if row["resource_id"] == resource["resource_id"]]
             for part in parts:
                 part["value"] = evaluate_formula(part["base_formula"]["root"], _at_path_level(context, resource["resource_id"])).value
-            minimum = context["path_levels"].get(path_id, context["cl"]) if "grades" in path_keys.PATHS[path_id]["index"] else 0
+            minimum = context["path_levels"].get(path_id, context["cl"]) if "ranks" in path_keys.PATHS[path_id]["index"] else 0
             total = max(minimum, sum(part["value"] for part in parts))
             pools.append({"resource_id": resource["resource_id"], "name": resource_name(resource["resource_id"]), "authority_components": parts, "current": total, "max": total})
     return sorted(pools, key=lambda pool: pool["name"])
@@ -983,6 +983,10 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     table = normalized(document)
     if "gu" not in table and "land" not in table and "joined_moves" not in table and not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
         return sheet
+    if ebb := table["being"].get("tide", {}).get("out"):  # levels a keeper has let out: they rest in the record until the tide brings them back
+        levels = table["levels"][:-ebb]
+        cl = levels[-1]["cl"] if levels else 1
+        table.update({key: [row for row in table[key] if row["cl"] <= cl] for key in ("abilities", "insights", "method_changes")}, levels=levels)
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
     out = copy_to_write(leveled)
@@ -1003,6 +1007,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         out["lived"] = table["lived"]
     if table["being"]:
         being = out["being"] = table["being"]
+        if "depth" in being:
+            out["path_and_subpath"]["depth"] = being["depth"]
         if being.get("people"):
             out["identity"]["species"] = being["people"]
         if beast.kind_of_core(being.get("core")) == "demonic":

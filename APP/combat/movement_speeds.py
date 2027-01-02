@@ -60,6 +60,12 @@ def land_speed_grant(engine, actor, mode='fly', numerator=1, denominator=1):
             mode + '_speed_uses_walk_bonus': 1}
 
 
+def as_fast_as_it_walks(engine, actor, data):
+    """The Speeds that a state gives as "walk", in feet, as their readers take them."""
+    return {key: feet for mode in MODES[1:] if data.get(mode + '_speed_ft') == 'walk'
+            for key, feet in land_speed_grant(engine, actor, mode).items()}
+
+
 def _mapped_rows(engine, actor):
     from .read_queries import memo
     from .source_compilation import speed_grants

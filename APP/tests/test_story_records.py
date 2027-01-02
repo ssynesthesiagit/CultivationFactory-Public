@@ -188,11 +188,12 @@ def test_one_characters_deed_reaches_another_later(play):
     assert "burned the west granary" not in play.tellings[-1]
     with play.game.world.saving():
         play.game.world.set("clock", play.game.world.now + 120)
+    play.stage(soon, ("GO", "West Granary", "silos", "Baizha"))  # what stays in a town is known in that town
     play.stage(soon, ("PLACE", "Cai Mo's lane", "narrow"))
     assert play.act(soon, "People talk.", text="I walk to Cai Mo's lane.")["place"]["name"] == "Cai Mo's lane"
     play.stage(soon, ("PERSON", "Ferrywoman Qin", "a carter with a wet coat", "", "here"))
     scene_is(play, soon, 0)
-    heard = play.act(soon, "People talk.", text="I listen for news of who burned the granary.")
+    heard = play.act(soon, "People talk.", text="I listen for news of the granary that burned.")
     assert any("Ferrywoman Qin" in row["text"] and "burned the west granary" in row["text"] for row in heard["lines"])
     assert "burned the west granary" in play.tellings[-1] and play.game.world.thing(first["player"])["name"] not in play.tellings[-1]
     play.game.delete(first["player"])

@@ -6,8 +6,8 @@
 - **Resource Shape:** Neutral, no modifier
 - **Breakthrough Shape:** Baseline, no modifier
 - **Foundation Shape:** Open, no specific Foundation theme
-- **Circulation: First Out of the Jar:** When you roll Initiative, call one Wild Gu that affects only you or an ally, for no action and no Nectar.
-- **Great Circulation: The Lid Stays Off:** From level 10 that Gu may be Tended, and you also use Quick Jar once for free.
+- **Circulation: First Out of the Jar:** When you roll Initiative, call one Gu of rank 1 that affects only you or an ally, for no action and no Nectar.
+- **Great Circulation: The Lid Stays Off:** From level 10 that Gu may be of rank 2, and you also use Quick Jar once for free.
 
 The first lesson is to sit still while something walks over your face and decides.
 
@@ -51,6 +51,6 @@ Three generations built the fence. The fourth learned what it was for.
 - **Breakthrough Shape:** Baseline, no modifier
 - **Foundation Shape:** Open, no specific Foundation theme
 - **Circulation: Feed One from the Other:** Once per Short or Long Rest, as a Bonus Action, move up to PB points from one of the two pools into the other. This leaves at least 1 point in the first and cannot fill the second above its maximum.
-- **Great Circulation: Both Burn:** From level 10, once per turn when you use a technique of the other Path with your Action, you may use Second Call as if you had called a Gu one grade below your highest.
+- **Great Circulation: Both Burn:** From level 10, once per turn when you use a technique of the other Path with your Action, you may use Second Call as if you had called a Gu one rank below your highest.
 
 One flame is for reading and the other is so that nobody sees which book.

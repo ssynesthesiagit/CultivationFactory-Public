@@ -76,7 +76,7 @@ def test_every_sentence_is_printed_or_listed_with_a_reason():
     assert not [(row["files"], key) for number, row in enumerate(allowed) for key in row["keys"] if (number, key) not in used]
 
 
-WORD_NUMBERS = {"touch": 5, "touched": 5, "melee": 5, "reach": 5, "beside": 5, "adjacent": 5, "mile": 5280, "twice": 2, "double": 2, "triple": 3, "thrice": 3}
+WORD_NUMBERS = {"touch": 5, "touched": 5, "melee": 5, "reach": 5, "beside": 5, "adjacent": 5, "mile": 5280, "minute": 10, "twice": 2, "double": 2, "triple": 3, "thrice": 3}
 WORD_NUMBERS |= {word: number for number, word in enumerate(
     "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
     "eighteen nineteen twenty".split(), 2)}
@@ -89,7 +89,7 @@ def typed_numbers(value, key=""):
     ("part") and what a part is worth to the computer's fighters."""
     if isinstance(value, dict):
         for name, item in value.items():
-            if name not in ("max_cl", "part", "worth") and (name, item) not in (("width_ft", 5), ("size_ft", 5), ("within_ft", 5), ("within_ft_of_target", 5), ("max_hp_divisor", 2)):  # one square, half
+            if name not in ("max_cl", "part", "worth") and (name, item) not in (("width_ft", 5), ("size_ft", 5), ("within_ft", 5), ("within_ft_of_target", 5), ("reach_ft", 5), ("max_hp_divisor", 2)):  # one square, half
                 yield from typed_numbers(item, name)
     elif isinstance(value, list):
         if key.endswith("by_cl") and isinstance(value[0], int):  # [first level, last level, number, ...]

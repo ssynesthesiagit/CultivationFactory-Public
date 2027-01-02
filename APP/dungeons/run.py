@@ -3,11 +3,12 @@ import json
 from random import Random
 from secrets import token_hex
 
+import path_keys
 from combat import table_advance
 from combat.tabletop import SingleTeamPresetStore, _atomic_write
 from story import arena, arts, dao, mortal, treasures
 
-from . import DIFFICULTIES, PINS, STYLES, WRITTEN, bag, discover, events, foes, generate, parties, plots, things, tokens
+from . import DIFFICULTIES, PINS, STYLES, WRITTEN, bag, discover, events, foes, generate, jars, parties, plots, things, tokens
 from .parties import after as _after, starting as _starting, current as _current, living as _living
 from .invent import kept
 
@@ -76,7 +77,7 @@ def _hero(combat, pid):
     stats, have = page["ability_scores_and_statistics"], table_advance.known(page)
     pool = stats["primary_resource"]
     levels = table_advance.path_levels(page)
-    body = dict(level=have["cl"], pb=have["pb"], hp=stats["hit_points"]["maximum"], scores=table_advance.current_scores(page),
+    body = dict(level=have["cl"], pb=have["pb"], key=path_keys.sheet_key(page), hp=stats["hit_points"]["maximum"], scores=table_advance.current_scores(page),
                 skills={row["skill"]: row["bonus"] for row in stats["skills"]}, die=max(dao.PATH_TABLE[k]["hit_die"] for k in have["paths"]),
                 paths={k: dict(level=levels[k], pool=dao.PATH_TABLE[k]["points"]) for k in have["paths"]},
                 pools={row["name"]: row.get("max", row.get("maximum")) for row in pool.get("definitions") or [pool]})
@@ -173,6 +174,7 @@ def _out(state, run, status):
         if not item["holder"]:
             bag.give(state, item, _living(run)[0])
     run["status"] = status
+    _say(run, " ".join(jars.home(state, run)))
 
 
 def _fallen(state, run):
@@ -206,6 +208,7 @@ def view(state, key):
         run.update(match=None, status="exploring", message="", roll=None)
         out = parties.finish(_floor(run, floor), run, engine)
         bag.settle(state, run, engine.state.actors)
+        _say(run, jars.lotus(state, run, False))
         if ambush == "hunt":
             run["stir"] = 0
         else:
@@ -215,6 +218,8 @@ def view(state, key):
             _fallen(state, run)
         elif out["winner"] == arena.TEAMS[0]:
             _say(run, "It is over, and you are still standing. They leave " + bag.add(state, run, _spoils(run, pack)) + ".")
+            if caught := jars.catch(run, engine, Random(pack[0]["seed"])):
+                _say(run, f"Still alive in them: {jars.names(caught)}. You jar them.")
             _collect(state, run, out)
             if ambush in floor["rooms"]:
                 plots.progress(floor["plot"], run)["cleared"].append(ambush)
@@ -366,6 +371,7 @@ def _rest(state, run, floor, room, what):
     run.pop("curse", None)
     run["rested"].append(room["id"])
     _say(run, "You take a short rest. The place does not.")
+    _say(run, jars.lotus(state, run, True))
     _noise(run, 3)
     _advance(state, run, floor, "rest")
 
@@ -491,9 +497,11 @@ def _camp(state, run, floor, room, what):
     run["bag"]["provisions"] -= 1
     for hero in run["party"]:
         mortal.rest(hero, True)
+        hero["data"].pop("lotus", None)
     run.pop("curse", None)
     run["stir"] = 0
     _say(run, "You eat, you keep watch in turns, and you sleep. In the morning everybody is whole, and nobody is looking for you any more.")
+    _say(run, " ".join(jars.night(state, run)))
 
 
 def _next(run):
@@ -567,7 +575,8 @@ def _bag(run):
         rows.append(dict(name=bag.title(item), text=item["text"], holder=item["holder"],
                          give=[dict(id=f"give:{item['id']}:{h['id']}", label=h["name"]) for h in run["party"] if now and h["id"] != item["holder"]],
                          use=[dict(id=f"use:{item['id']}:{h['id']}", label=h["name"]) for h in run["party"] if now and bag.usable(item, h)]))
-    return dict(run["bag"], curios=[dict(name=c["curio"], worth=c["worth"], wanted=c.get("wanted", False)) for c in run["bag"]["curios"]], treasures=rows)
+    return dict(run["bag"], curios=[dict(name=c["curio"], worth=c["worth"], wanted=c.get("wanted", False)) for c in run["bag"]["curios"]], treasures=rows,
+                jars=jars.names(run["bag"].get("jars", [])))
 
 
 def _skilled(run, key, label, skill, stir=0, detail=""):

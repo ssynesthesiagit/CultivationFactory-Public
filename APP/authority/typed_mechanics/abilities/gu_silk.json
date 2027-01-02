@@ -1,7 +1,302 @@
 {
-  "tianxia.base.bowstring_spider.pluck": {
+  "tianxia.gu.hem_moth": {
+    "name": "Turn the Edge",
+    "rank": 1,
+    "activation": {
+      "trigger": "You or an ally are hit by a melee attack",
+      "classification": {
+        "kinds": [
+          "hit",
+          "ally_hit"
+        ],
+        "melee_only": true
+      },
+      "economy": "reaction"
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "ally",
+        "dice": {
+          "count": "$rank",
+          "sides": 8
+        },
+        "formula": "key_ability_modifier"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gu.hem_moth.fasten_down": {
+    "name": "Fasten Down",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Fasten Down",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "condition_immunities": [
+            "forced_movement"
+          ]
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gu.hem_moth.loose_seam": {
+    "name": "Loose Seam",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Loose Seam",
+        "duration": "one_minute",
+        "once": true,
+        "received_melee_hit": [
+          {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "now": true,
+            "no_oa": true,
+            "prefer_distance": true
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gu.hem_moth.baste": {
+    "name": "Baste",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "dice": {
+          "count": "$rank",
+          "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "duration": "one_minute",
+        "next": true,
+        "melee_only": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gu.hem_moth.catch_the_blade": {
+    "name": "Catch the Blade",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gu.hem_moth.fold_together": {
+    "name": "Fold Together",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "resistance",
+        "applies_to": "allies_in_area",
+        "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gu.hem_moth.funeral_coat": {
+    "name": "Funeral Coat",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Funeral Coat",
+        "duration": "one_minute",
+        "once": true,
+        "at_zero": [
+          {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per long rest",
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gu.bowstring_spider": {
     "name": "Pluck",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -54,9 +349,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.bowstring_spider.across_the_path": {
+  "tianxia.gu.bowstring_spider.across_the_path": {
     "name": "Across the Path",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -130,9 +425,9 @@
       "size_ft": 15
     }
   },
-  "tianxia.talent.bowstring_spider.finger_guard": {
+  "tianxia.gu.bowstring_spider.finger_guard": {
     "name": "Finger Guard",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "bonus_action"
     },
@@ -169,9 +464,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.bowstring_spider.nail_to_the_post": {
+  "tianxia.gu.bowstring_spider.nail_to_the_post": {
     "name": "Nail to the Post",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -227,9 +522,9 @@
       "requires_mark": "Pinned Sleeve"
     }
   },
-  "tianxia.talent.bowstring_spider.bent_bow": {
+  "tianxia.gu.bowstring_spider.bent_bow": {
     "name": "Bent Bow",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "passive"
     },
@@ -243,9 +538,9 @@
       ]
     ]
   },
-  "tianxia.talent.bowstring_spider.draw_to_the_ear": {
+  "tianxia.gu.bowstring_spider.draw_to_the_ear": {
     "name": "Draw to the Ear",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action"
     },
@@ -314,9 +609,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.bowstring_spider.cut_the_pass": {
+  "tianxia.gu.bowstring_spider.cut_the_pass": {
     "name": "Cut the Pass",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action"
     },
@@ -381,9 +676,9 @@
       "size_ft": 120
     }
   },
-  "tianxia.base.door_spider.mind_the_door": {
+  "tianxia.gu.door_spider": {
     "name": "Mind the Door",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "action"
     },
@@ -432,9 +727,9 @@
       "size_ft": "$reach"
     }
   },
-  "tianxia.talent.door_spider.let_the_cat_through": {
+  "tianxia.gu.door_spider.let_the_cat_through": {
     "name": "Let the Cat Through",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "passive"
     },
@@ -447,9 +742,9 @@
       "kind": "instant"
     }
   },
-  "tianxia.talent.door_spider.wake_the_house": {
+  "tianxia.gu.door_spider.wake_the_house": {
     "name": "Wake the House",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "action"
     },
@@ -479,9 +774,9 @@
       "size_ft": 30
     }
   },
-  "tianxia.talent.door_spider.knotted_end": {
+  "tianxia.gu.door_spider.knotted_end": {
     "name": "Knotted End",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -524,9 +819,9 @@
       "inside": "Mind the Door"
     }
   },
-  "tianxia.talent.door_spider.look_in": {
+  "tianxia.gu.door_spider.look_in": {
     "name": "Look In",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "bonus_action"
     },
@@ -561,9 +856,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.door_spider.carry_a_thread": {
+  "tianxia.gu.door_spider.carry_a_thread": {
     "name": "Carry a Thread",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -614,9 +909,9 @@
       "requires_mark": "Door Thread"
     }
   },
-  "tianxia.talent.door_spider.spiders_house": {
+  "tianxia.gu.door_spider.spiders_house": {
     "name": "Spider's House",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action"
     },
@@ -654,9 +949,9 @@
       "size_ft": 60
     }
   },
-  "tianxia.base.spindle_worm.twist_the_wrist": {
+  "tianxia.gu.spindle_worm": {
     "name": "Twist the Wrist",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "action"
     },
@@ -688,13 +983,7 @@
             },
             "duration": "until_start_of_your_next_turn"
           }
-        ],
-        "variants": {
-          "type": "choose_effects",
-          "name": "Twist the Wrist",
-          "riders": "Attack variant",
-          "free": true
-        }
+        ]
       }
     ],
     "cost": [],
@@ -709,9 +998,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.spindle_worm.ankle_loop": {
+  "tianxia.gu.spindle_worm.ankle_loop": {
     "name": "Ankle Loop",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "action"
     },
@@ -756,14 +1045,11 @@
     },
     "target": {
       "kind": "enemy"
-    },
-    "offered_as": [
-      "Attack variant"
-    ]
+    }
   },
-  "tianxia.talent.spindle_worm.wind_in": {
+  "tianxia.gu.spindle_worm.wind_in": {
     "name": "Wind In",
-    "grade": 1,
+    "rank": 1,
     "activation": {
       "economy": "passive"
     },
@@ -777,9 +1063,9 @@
       ]
     ]
   },
-  "tianxia.talent.spindle_worm.cross_the_strings": {
+  "tianxia.gu.spindle_worm.cross_the_strings": {
     "name": "Cross the Strings",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -833,9 +1119,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.spindle_worm.unravel": {
+  "tianxia.gu.spindle_worm.unravel": {
     "name": "Unravel",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -870,9 +1156,9 @@
       "kind": "ally_or_self"
     }
   },
-  "tianxia.talent.spindle_worm.wrong_hand": {
+  "tianxia.gu.spindle_worm.wrong_hand": {
     "name": "Wrong Hand",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -925,9 +1211,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.spindle_worm.work_the_puppet": {
+  "tianxia.gu.spindle_worm.work_the_puppet": {
     "name": "Work the Puppet",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action"
     },
@@ -989,9 +1275,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.base.apron_spider.spread_the_apron": {
+  "tianxia.gu.apron_spider": {
     "name": "Spread the Apron",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -1033,9 +1319,9 @@
       "size_ft": "$length"
     }
   },
-  "tianxia.talent.apron_spider.flour_sieve": {
+  "tianxia.gu.apron_spider.flour_sieve": {
     "name": "Flour Sieve",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "passive"
     },
@@ -1048,18 +1334,18 @@
       "kind": "instant"
     }
   },
-  "tianxia.talent.apron_spider.tie_the_strings": {
+  "tianxia.gu.apron_spider.tie_the_strings": {
     "name": "Tie the Strings",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "passive"
     },
     "effects": [],
     "cost": []
   },
-  "tianxia.talent.apron_spider.quick_catch": {
+  "tianxia.gu.apron_spider.quick_catch": {
     "name": "Quick Catch",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action"
     },
@@ -1099,9 +1385,9 @@
       "kind": "ally_or_self"
     }
   },
-  "tianxia.talent.apron_spider.shake_out": {
+  "tianxia.gu.apron_spider.shake_out": {
     "name": "Shake Out",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action",
       "needs": [
@@ -1157,9 +1443,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.apron_spider.gather_the_corners": {
+  "tianxia.gu.apron_spider.gather_the_corners": {
     "name": "Gather the Corners",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action",
       "needs": [
@@ -1209,9 +1495,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.apron_spider.lift_the_dough": {
+  "tianxia.gu.apron_spider.lift_the_dough": {
     "name": "Lift the Dough",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action",
       "needs": [
@@ -1264,9 +1550,9 @@
       "kind": "self"
     }
   },
-  "tianxia.base.buttonhole_worm.sew_a_pair": {
+  "tianxia.gu.buttonhole_worm": {
     "name": "Sew a Pair",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -1304,13 +1590,7 @@
             "mark": "Button",
             "duration": "one_minute"
           }
-        ],
-        "variants": {
-          "type": "choose_effects",
-          "name": "Sew a Pair",
-          "riders": "Attack variant",
-          "free": true
-        }
+        ]
       }
     ],
     "cost": [],
@@ -1325,9 +1605,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.buttonhole_worm.button_to_the_wall": {
+  "tianxia.gu.buttonhole_worm.button_to_the_wall": {
     "name": "Button to the Wall",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -1378,14 +1658,11 @@
     },
     "target": {
       "kind": "enemy"
-    },
-    "offered_as": [
-      "Attack variant"
-    ]
+    }
   },
-  "tianxia.talent.buttonhole_worm.tug_the_coat": {
+  "tianxia.gu.buttonhole_worm.tug_the_coat": {
     "name": "Tug the Coat",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action"
     },
@@ -1430,9 +1707,9 @@
       "requires_mark": "Button"
     }
   },
-  "tianxia.talent.buttonhole_worm.fasten_inside_out": {
+  "tianxia.gu.buttonhole_worm.fasten_inside_out": {
     "name": "Fasten Inside Out",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action"
     },
@@ -1480,14 +1757,11 @@
     },
     "target": {
       "kind": "enemy"
-    },
-    "offered_as": [
-      "Attack variant"
-    ]
+    }
   },
-  "tianxia.talent.buttonhole_worm.loose_button": {
+  "tianxia.gu.buttonhole_worm.loose_button": {
     "name": "Loose Button",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "bonus_action"
     },
@@ -1525,9 +1799,9 @@
       "requires_mark": "Button"
     }
   },
-  "tianxia.talent.buttonhole_worm.rip_the_seam": {
+  "tianxia.gu.buttonhole_worm.rip_the_seam": {
     "name": "Rip the Seam",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action"
     },
@@ -1583,9 +1857,9 @@
       "size_ft": 15
     }
   },
-  "tianxia.talent.buttonhole_worm.button_the_row": {
+  "tianxia.gu.buttonhole_worm.button_the_row": {
     "name": "Button the Row",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action"
     },
@@ -1648,9 +1922,9 @@
       "size_ft": 20
     }
   },
-  "tianxia.base.bridge_spider.a_thread_across": {
+  "tianxia.gu.bridge_spider": {
     "name": "A Thread Across",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "action"
     },
@@ -1709,9 +1983,9 @@
       "size_ft": 40
     }
   },
-  "tianxia.talent.bridge_spider.return_ticket": {
+  "tianxia.gu.bridge_spider.return_ticket": {
     "name": "Return Ticket",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "bonus_action",
       "needs": [
@@ -1753,18 +2027,18 @@
       "other_ally": true
     }
   },
-  "tianxia.talent.bridge_spider.two_banks": {
+  "tianxia.gu.bridge_spider.two_banks": {
     "name": "Two Banks",
-    "grade": 5,
+    "rank": 2,
     "activation": {
       "economy": "passive"
     },
     "effects": [],
     "cost": []
   },
-  "tianxia.talent.bridge_spider.cut_underfoot": {
+  "tianxia.gu.bridge_spider.cut_underfoot": {
     "name": "Cut Underfoot",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "action",
       "needs": [
@@ -1824,9 +2098,9 @@
       "inside": "A Thread Across"
     }
   },
-  "tianxia.talent.bridge_spider.safety_line": {
+  "tianxia.gu.bridge_spider.safety_line": {
     "name": "Safety Line",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action",
       "needs": [
@@ -1872,9 +2146,9 @@
       "kind": "ally_or_self"
     }
   },
-  "tianxia.talent.bridge_spider.collect_the_toll": {
+  "tianxia.gu.bridge_spider.collect_the_toll": {
     "name": "Collect the Toll",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action",
       "needs": [
@@ -1933,9 +2207,9 @@
       "kind": "enemy"
     }
   },
-  "tianxia.talent.bridge_spider.all_come_over": {
+  "tianxia.gu.bridge_spider.all_come_over": {
     "name": "All Come Over",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action",
       "needs": [
@@ -1992,9 +2266,9 @@
     },
     "use_limit": "once per scene"
   },
-  "tianxia.base.slow_coat.cut_to_fit": {
+  "tianxia.gu.slow_coat": {
     "name": "Cut to Fit",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action"
     },
@@ -2015,7 +2289,8 @@
                 null,
                 null,
                 20,
-                30
+                30,
+                40
               ]
             },
             "duration": "one_minute",
@@ -2042,9 +2317,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.slow_coat.turn_the_coat": {
+  "tianxia.gu.slow_coat.turn_the_coat": {
     "name": "Turn the Coat",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action"
     },
@@ -2085,9 +2360,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.slow_coat.lend_the_coat": {
+  "tianxia.gu.slow_coat.lend_the_coat": {
     "name": "Lend the Coat",
-    "grade": 10,
+    "rank": 3,
     "activation": {
       "economy": "bonus_action"
     },
@@ -2130,18 +2405,18 @@
       "other_ally": true
     }
   },
-  "tianxia.talent.slow_coat.a_day_s_wear": {
-    "name": "A Day’s Wear",
-    "grade": 10,
+  "tianxia.gu.slow_coat.a_day_s_wear": {
+    "name": "A Day's Wear",
+    "rank": 3,
     "activation": {
       "economy": "passive"
     },
     "effects": [],
     "cost": []
   },
-  "tianxia.talent.slow_coat.the_patch_remembers": {
+  "tianxia.gu.slow_coat.the_patch_remembers": {
     "name": "The Patch Remembers",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "action"
     },
@@ -2183,9 +2458,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.slow_coat.worn_thin": {
+  "tianxia.gu.slow_coat.worn_thin": {
     "name": "Worn Thin",
-    "grade": 15,
+    "rank": 4,
     "activation": {
       "economy": "bonus_action"
     },
@@ -2238,9 +2513,9 @@
       "kind": "self"
     }
   },
-  "tianxia.talent.slow_coat.a_whole_day": {
+  "tianxia.gu.slow_coat.a_whole_day": {
     "name": "A Whole Day",
-    "grade": 15,
+    "rank": 5,
     "activation": {
       "economy": "action"
     },

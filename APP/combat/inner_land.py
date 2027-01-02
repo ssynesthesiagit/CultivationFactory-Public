@@ -1,15 +1,13 @@
 """Chapter 6C. Permanent choices belong to the sheet, fight state to its owner."""
-from collections import Counter
-from copy import deepcopy
 from pathlib import Path
 
 from rule_files import rule_json
 from .mythic import realm, _ability
 
 BOOK = rule_json(Path(__file__).with_name("rules") / "inner_land.json")
-UNDYING = BOOK["undying"]
 HONEY = "resource:named.honey"
 PREFIX = "inner_land."
+DEPTHS = ("Shallow", "Middling", "Deep", "Bottomless", "Brimming")
 
 
 def opened(sheet):
@@ -18,21 +16,18 @@ def opened(sheet):
 
 
 def fields(depth, cl):
-    return ("Shallow", "Middling", "Deep", "Bottomless", "Brimming").index(depth) + 1 + realm(cl)
+    return DEPTHS.index(depth) + 1 + realm(cl)
 
 
-def honey(land, pb, bare=()):
-    return pb + 2 * sum(f["use"] == "Meadow" and not f["bare"] and i not in bare for i, f in enumerate(land["fields"]))
-
-
-def lessons(learned, mechanics):
-    return Counter(mechanics[k]["family"] for k in learned if mechanics.get(k, {}).get("family"))
+def honey(land, pb):
+    return pb + 2 * sum(f["use"] == "Meadow" and not f["bare"] for f in land["fields"])
 
 
 def judge(sheet):
     from factory_authoring.path_access import TYPED
-    grain = (sheet.get("land") or {}).get("grain") or lessons(
-        sheet["aspects_and_talents"]["learned_talent_record_ids"], rule_json(TYPED)["mechanics"])
+    from .living_sources import standing
+    grain = (sheet.get("land") or {}).get("grain") or standing(
+        sheet["gu"], sheet["aspects_and_talents"]["learned_talent_record_ids"], rule_json(TYPED)["gu"])
     return BOOK["judge"][max(grain, key=grain.get)]
 
 
@@ -44,30 +39,6 @@ def calamity(land, roll, margin, chosen):
         first = list(BOOK["fields"])[roll-1] if roll <= 6 else None
         field = next((f for f in land["fields"] if not f["bare"] and f["use"] == first), land["fields"][chosen])
         field["bare"] = True
-
-
-def stock(gu, land):
-    """Keep a named Gu at the same slot in a design and in combat."""
-    if not land:
-        return gu
-    return [*({**row, "undying": i == land["heart"]} for i, row in enumerate(gu)),
-            *({"kind": key, "undying": True, "unique": True, "grade": "Ancient",
-               "awake": True, "heart": False, "temper": ""} for key in land["undying"])]
-
-
-def call(key, level, grain):
-    from .factory_compiler import _every_row
-    entry = UNDYING[key]
-    row = deepcopy(entry["call"])
-    for effect in _every_row(row["effects"]):
-        if effect.get("type") == "return_to_egg":
-            effect.update(after_damage=True, honey_paid=row["cost"][0][0]["amount"] + int(not grain.get(entry["family"])))
-        if effect.get("type") == "damage":
-            effect["dice"]["count"] += 4 * (realm(level) - 1)
-            if effect.pop("half_now", False):
-                effect["dice"]["count"] //= 2
-    row["cost"][0][0]["amount"] += int(not grain.get(entry["family"]))
-    return _ability(key, entry["name"], entry["text"], **row, grade=15, family=entry["family"])
 
 
 def valley(land, level, pb):
@@ -152,13 +123,13 @@ def grain_floor(engine, actor, rules, item):
 
 
 def force(ctx, dice):
-    from .living_sources import rules_for
+    from .living_sources import MORTAL, rules_for
     from .typed_reactions import _turn_number
     actor, engine = ctx.actor, ctx.engine
     rules = rules_for(engine, actor)
     item = rules["stock"][ctx.action.parameters["stock"]]
     extra = ctx.action.parameters.get("extra_dice", 0)
-    if item.get("undying") or ctx.typed.get("honeyed"):
+    if item["rank"] > MORTAL or ctx.typed.get("honeyed"):
         family = item["family"]
         grain = rules["land"]["grain"].get(family, 0)
         opposed = ctx.target and rules_for(engine, ctx.target).get("land", {}).get("grain", {}).get(family, 0) > grain
@@ -188,8 +159,8 @@ def strip(ctx, row):
     index, = pick(engine, actor, "strip_field", "Which Field falls bare?", list(options), labels=options, subject=actor, optional=False)
     bare = actor.turn_flags.setdefault("land_round_bare", [])
     bare.append(int(index))
-    cap = honey(rules["land"], rules["pb"], bare)
-    engine._set_resource_maximum(actor, HONEY, cap, ctx.source)
+    if rules["land"]["fields"][int(index)]["use"] == "Meadow":
+        engine._set_resource_maximum(actor, HONEY, actor.resource_maximums[HONEY] - 2, ctx.source)
     if row.get("step_inside"):
         actor.current_hp = min(100, actor.maximum_hp)
         from .typed_executor import disappear
@@ -266,7 +237,7 @@ def return_to_start(ctx, row):
     actor = ctx.actor
     pos, hp, nectar, saved = actor.turn_flags["land_round_start"]
     actor.current_hp, actor.resources[POOL] = hp, nectar
-    actor.resources[HONEY] = min(actor.resource_maximums[HONEY], max(0, saved - row["honey_paid"]))
+    actor.resources[HONEY] = min(actor.resource_maximums[HONEY], max(0, saved - sum(n for pool, n in ctx.action.costs if pool == HONEY)))
     teleport_subject(ctx, actor, Position.model_validate(pos))
     from .gate2_engine import _roll
     if _roll(ctx.engine, actor.entity_id, "1d6", "EMPTY_EGG") == row["empty_on"]:
@@ -274,14 +245,13 @@ def return_to_start(ctx, row):
 
 
 def settle(ctx, rules, slot, start):
-    from .living_sources import AWAKE
+    from .living_sources import AWAKE, MORTAL
     from .save_context import pick_creature
     from .typed_executor import run_effects
     engine, actor, p = ctx.engine, ctx.actor, ctx.action.parameters
-    if p.get("joined") and rules["stock"][slot].get("undying"):
-        actor.turn_flags["land_round_joined"] = True
-    for i in p.get("joined", [slot]):
-        if rules["stock"][i].get("unique") or p.get("joined") and rules["stock"][i].get("undying"):
+    for i in p.get("joined", ()):
+        if rules["stock"][i]["rank"] > MORTAL:  # a move with immortals sends them to sleep
+            actor.turn_flags["land_round_joined"] = True
             engine._remove_condition(actor, AWAKE+i, ctx.source)
     hits = [e for e in engine.events[start:] if e.event_type == "DAMAGE_COMMITTED" and e.actor_id == actor.entity_id
             and e.source_definition_id == ctx.source and actor.entity_id not in e.target_ids]

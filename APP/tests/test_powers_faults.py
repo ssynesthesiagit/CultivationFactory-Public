@@ -7,7 +7,7 @@ import pytest
 
 from combat import event_filters, reaction_triggers, typed_amounts
 from combat.canonical import canonical_bytes
-from combat.factory_compiler import TYPED_AUTHORITY
+from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from combat.gate2_engine import MAP_PICK
 from combat.gate4_models import ReactionDecision
 from combat.roll_modifiers import roll_modifiers
@@ -177,16 +177,27 @@ def test_cremation_touch_adds_fire_to_a_qi_hit():
 
 @pytest.mark.parametrize("part", range(4))
 def test_whoever_has_an_ability_can_enter_a_fight(part):
-    """One row the compiler cannot read, or the fight store cannot keep, keeps its owner out of every fight. A realm gift's "$reach" is filled in when it is taken, a Gu's calls by the Gu that is called (test_gu_a, test_gu_b)."""
-    living, chapters = json.loads(TYPED_AUTHORITY.read_bytes())["living_aspects"], {}
+    """One row the compiler cannot read, or the fight store cannot keep, keeps its owner out of every fight. A realm gift's "$reach" is filled in when it is taken, a Gu's calls by the Gu that is called (the test below)."""
+    chapters = {}
     for key, row in mechanics().items():
-        if "$reach" not in str(row) and row.get("aspect_id") not in living and ".gu." not in key:
+        if "$reach" not in str(row) and ".gu." not in key:
             chapters.setdefault(row.get("aspect_id") or key.rpartition(".")[0], []).append(key)
     seen = set()
     for ids in list(chapters.values())[part::4]:
         made = bundle(ids, cl=40)
         assert canonical_bytes(made)
         assert not _wordless_choices(made, seen)  # every button that picks something says what it picks
+
+
+def test_whoever_owns_a_gu_can_enter_a_fight():
+    from tests.test_gu import insect, keeper
+    shelf, seen = json.loads(TYPED_AUTHORITY.read_bytes())["gu"], set()
+    kinds, sheet = list(shelf), keeper(40)
+    for start in range(0, len(kinds), 60):
+        sheet["gu"] = [insect(key.removeprefix("tianxia.gu."), shelf[key]["rank"]) for key in kinds[start:start + 60]]
+        made = compile_character(sheet, actor_id="keeper")
+        assert canonical_bytes(made)
+        assert not _wordless_choices(made, seen)
 
 
 def _wordless_choices(made, seen):

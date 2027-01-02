@@ -257,7 +257,10 @@ def damage_against(action: Any, owner_id: str, target: Any) -> int:
 
 def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy: str = "action", target_kind: str = "") -> int:
     """What an ability that leaves something behind is worth at least, less the damage it is already credited with.
-    What a creature must be willing to take is no use on an enemy."""
+    What a creature must be willing to take is no use on an enemy, and what nails its own user down past the next turn is no gain."""
+    if any((row.get("rule") or {}).get("speed_zero") and row.get("applies_to") == "self" and not str(row.get("duration")).endswith("next_turn")
+           for row in typed.get("effects") or ()):
+        return 0
     rows = [row for row in typed.get("effects") or () if not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
     if not typed.get("zone_spec") and not effect_kinds(rows) & (FREE_GIFTS if economy == "none" else LASTING_KINDS):
         return 0

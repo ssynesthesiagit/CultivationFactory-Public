@@ -51,7 +51,7 @@ class CharacterSheetService:
         if draft and "heart" in draft["choices"]:
             from creation import gu
             from creation.sheet import trained
-            sheet["gu"] = gu.stock(draft["choices"], draft["level"], draft.get("id"))
+            sheet["gu"] = gu.stock(draft["choices"], 1, draft.get("id"))
             sheet["path_and_subpath"].update(gu.birth(draft))
             sheet["aspects_and_talents"]["learned_talent_record_ids"] = trained(None, draft["choices"], 1)[1]
         sheet["installed_rules_sha256"] = self.projects.installed_rules_sha256()

@@ -240,6 +240,15 @@ def jobs(record_id: str) -> list[str]:
     return [job for job in JOBS if job in done]
 
 
+@lru_cache(maxsize=None)
+def stills(record_id: str) -> bool:
+    """Whether who wears it can't attack for as long as a fight lasts."""
+    mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
+    row = mechanics.get(record_id) or {}
+    return any(state.get("rule", {}).get("no_attacks") for key in (record_id, *(row.get("split_into") or [])) if key in mechanics
+               for effect in mechanics[key].get("effects") or [] if effect.get("event") == "initiative" for state in effect["effects"])
+
+
 def plain(value: str) -> str:
     """"SECT_TEACHER_LINEAGE" as "Sect teacher lineage"."""
     return value.replace("_", " ").capitalize()
@@ -352,13 +361,13 @@ class Menus:
                            for book in self.manuals for row in manuals.books()[book["id"]]["techniques"]]
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
-            "lessons": gu.lessons(),
+            "gu": gu.kinds(), "immortal_gu": gu.immortals(),
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
             "manuals": self.manuals, "techniques": self.techniques, "wondrous": shelf("wondrous"), "consumables": shelf("consumables"),
             "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
-        self.names.update({row["id"]: row["name"] for row in self.lists["lessons"] + gu.kinds("Ancient")})
+        self.names.update({row["id"]: row["name"] for row in gu.kinds() + gu.immortals()})
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
         self.names.update({row["id"]: row["name"] for row in (*self.spiritual_bodies, *self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
 
@@ -454,15 +463,16 @@ class Menus:
         return [{"id": key, "name": row["display_name"], "line": fm.foundation_in_short(row), "group": row.get("grade") or ""} for key, row in fm.verified_foundation_records().items()]
 
 
-    def spiritual_body(self, walk, found=None):
-        """Only a deliberate pick, even when the dice fill the rest of the chapter."""
-        options = self.spiritual_bodies if found is None else [row for row in self.spiritual_bodies if row["id"] == found]
+    def spiritual_body(self, walk):
+        """Only a deliberate pick, even when the dice fill the rest of the chapter. A keeper has twelve more, beside the depth of the dantian."""
         from combat.spiritual_bodies import BODIES
-        if gu.PATH not in walk.choices.get("path", ()):
-            options = [r for r in options if not BODIES[r["id"].split(":")[0]].get("kin")]
+        keeper = gu.PATH in walk.choices.get("path", ())
+        kin = [row for row in self.spiritual_bodies if BODIES[row["id"].split(":")[0]].get("kin")]
+        options = (kin if keeper else []) + [row for row in self.spiritual_bodies if row not in kin]
         picked = [row["id"] for row in options if row["id"] in walk.wanted.get("spiritual_body", ())][:1]
-        walk.show("origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
-                  line="Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
+        walk.show("dao" if keeper else "origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
+                  line="Twelve rare bodies, the Brimming, lie deeper than Bottomless: three times your proficiency bonus more Nectar, and some of it back every turn. One family of Gu is their kin. The tide inside can kill them." if keeper
+                  else "Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
 
     def does(self, record_id: str) -> dict[str, str]:
         """What a form to pick from does, in a line. Of an ability the longest of its text, past the action, range and cost; of an Aspect
@@ -477,8 +487,8 @@ class Menus:
         return {"line": clip(plain_text(max(shown["text"].split("\n"), key=len)))} if shown else {}
 
     def text(self, record_id: str) -> dict[str, str]:
-        if record_id in gu.printed():
-            return {"name": (gu.KINDS.get(record_id) or gu.CALLS[record_id])["name"], "text": gu.printed()[record_id]}
+        if kind := gu.KINDS.get(record_id):
+            return {"name": kind["name"], "text": "\n\n".join([kind["look"], f"Eats {kind['eats'][:1].lower()}{kind['eats'][1:]}.", gu.printed(record_id), f"**Part:** {kind['part_text']}"])}
         from combat.spiritual_bodies import BODIES
         if body := BODIES.get(record_id.partition(":")[0]):
             return {"name": self.names[record_id], "text": "\n\n".join(body[key] for key in ("sign", "always", "gift", "price", "mastery"))}

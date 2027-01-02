@@ -474,6 +474,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
                              "name": str(record.get("name") or mechanic_id), "free": True,
                              "numbers": dict(row_numbers),
                              **({"optional": True} if declaration.get("costs") else {}),  # paid: the player's plan decides
+                             **({"stock": record["stock"]} if "stock" in record else {}),
                              **declaration})
     return {"reactions": reactions, "passives": passives, "automated": automated, "defended": defended}
 
@@ -483,6 +484,7 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
 
 def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     from .borrowed_abilities import loan_rows
+    from .living_sources import AWAKE
     from .souls import soul
     if actor_id in engine.state.actors and soul(engine.state.actors[actor_id]):
         return []
@@ -493,6 +495,7 @@ def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     who = engine.state.actors.get(actor_id)
     sealed = who is not None and any("system_sealed_" in c.condition_id for c in who.conditions.values())
     rows = sorted((row for row in rows if row.get("block") == block and not off(engine, actor_id, row)
+                   and not ("stock" in row and who and not engine._has_condition(who, AWAKE + row["stock"]))  # a Gu that sleeps
                    and not (sealed and is_sealed(who, str(row.get("feature_id") or "")))),
                   key=lambda row: row.get("priority", 0))
     if closed := chosen_system.barred(engine.state.actors[actor_id]) if actor_id in engine.state.actors else ():
@@ -2986,10 +2989,8 @@ def _can_trigger(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
     Free rows still respect reaction denial, but do not require an unspent Reaction.
     """
-    if "stock" in row:
-        from .living_sources import AWAKE
-        if row["stock"] in actor.turn_flags.get("once_per_turn:joined", ()) or not engine._has_condition(actor, AWAKE + row["stock"]):
-            return False
+    if "stock" in row and row["stock"] in actor.turn_flags.get("once_per_turn:joined", ()):
+        return False
     # One predicate for every reaction path (can_react): a condition's reaction_denied (condition or datum)
     # and no_reactions block a free row too; only the Reaction spend is waived for a free row.
     if not row.get("while_incapacitated") and not can_react(engine, actor, row, free=bool(row.get("free"))):

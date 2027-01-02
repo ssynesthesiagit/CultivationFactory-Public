@@ -114,10 +114,6 @@ class Climb(Walk):
             self.grow(cl)
         if not self.keeper:
             self.versions(first - 1)
-        elif self.kept < 15 <= self.stood[gu.PATH]:
-            self.slot("path", "second_heart", "Second Heart Gu", [
-                {"id": str(i), "name": f"{gu.KINDS[row['kind']]['name']} · {row['temper']}"}
-                for i, row in enumerate(self.sheet["gu"]) if not row["heart"]], level=15)
         self.craft()
 
     def stand(self) -> None:
@@ -137,7 +133,6 @@ class Climb(Walk):
         self.taught = {field: list(block.get(field) or []) for field in fields}
         self.made = {"forged": len(have["forged"]), "immortal": len(immortal.designs(sheet))}
         if self.keeper:
-            self.owned = {row["kind"] for row in sheet["gu"]}
             self.made["joined"] = len(sheet["path_and_subpath"].get("joined_moves", []))
         self.founded = table_foundation.possessed(sheet)
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
@@ -248,13 +243,12 @@ class Climb(Walk):
             self.rows.append(self.chapters["arts"][-1])
 
     def joined(self):
-        stock = [dict(row) for row in self.sheet["gu"]]
-        if second := self.choices.get("second_heart"):
-            stock[int(second[0])].update(heart=True, awake=True)
-        land = self.sheet.get("land")
-        for cl in range(max(21, self.kept + 1), self.stood[gu.PATH] + 1):
-            land = gu.growing(land, self.choices, cl)
-        return gu.Joined(self.stood[gu.PATH], stock, self.have["talents"], land)
+        stock, land = self.sheet["gu"], self.sheet.get("land")
+        for cl in range(self.kept + 1, self.stood[gu.PATH] + 1):
+            stock = gu.gain(stock, self.choices, cl, self.draft["id"], self.sheet.get("places", 0))
+            if cl >= 21:
+                land = gu.growing(land, self.choices, cl)
+        return gu.Joined(self.stood[gu.PATH], stock, land)
 
     def smith(self) -> Forge:
         """Where the character forges once it has the new levels."""
@@ -363,10 +357,11 @@ class Climb(Walk):
 
 def climbed(rules: Any, now: dict[str, Any], walk: Climb, draft: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """The character with the new levels, and its growth record."""
-    draft = {**(draft or walk.draft), "choices": walk.record(), "gu": now["sheet"].get("gu")}
+    draft = {**(draft or walk.draft), "choices": walk.record()}
     span = range(min(draft["from"] + 1, draft["level"]), draft["level"] + 1)
     sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(
-        rules, now["saved"], draft["choices"], span, walk.schools, own, climbs_from=(draft["from"], table_advance.path_levels(now["sheet"]))))
+        rules, now["saved"], draft["choices"], span, walk.schools, own, climbs_from=(draft["from"], table_advance.path_levels(now["sheet"])),
+        jars=(now["sheet"].get("gu"), draft["id"], now["sheet"].get("places", 0))))
     return table_advance.memorized(sheet), table
 
 

@@ -615,8 +615,9 @@ def worth(template):
 
 
 def build(animal='random', row=None, column=None, *, core=None, seed=None, name=None, deed=None,
-          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gu=None, mountain=None, labyrinth=None, divinity=None):
-    """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core."""
+          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gu=None, mountain=None, labyrinth=None, divinity=None, lodgers=None):
+    """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core.
+    gu: the stage of a ridden beast, its Gu drawn; lodgers: these Gu instead, rows as in a keeper's sheet["gu"]."""
     rng = random.Random(seed)
     animal = _body_key(animal)
     dragon = animal == 'dragon' or animal in DRAGONS
@@ -723,26 +724,29 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
             for key in ("imprint", "core_features", "cultivation"):
                 sheet.pop(key, None)
             sheet["creature_types"] = [t for t in tags if t not in ("Demon", "Tennin")]
-    if gu:
+    wild = body.get("gu", {})  # a beast of the Wilds is printed with the Gu it is born to
+    if nest := gu or wild.get("stage"):
         from combat.typed_numbers import AUTHORITY_PATH
         from rule_files import rule_json
         data = rule_json(AUTHORITY_PATH)
         index = PATHS[BY_SHORT_NAME["Gu"]]["index"]
-        stage = index["stages"][gu]
+        stage = index["stages"][nest]
         level = (cl or match(body)) + stage["levels"]
-        grade = max(index["grades"], key=lambda name: index["grades"][name] if index["grades"][name] <= level else 0)
-        _extra_hp(sheet["body"], stage["hp"] * (cl or sheet.get("hit_dice_available", count)))
-        sheet["infestation"] = {"stage": gu, "level": level, "free": stage["free"]}
-        arts = data["mechanics"]
-        kinds = {key: row for key, row in data["living_aspects"].items() if arts[row["base"]]["grade"] <= level and row.get("access") != "recipe"}
-        sheet["gu"] = []
-        for _ in range(stage["count"]):
-            roll = rng.randrange(6)
-            family = index["mountains"][mountain.lower()][roll >= 3] if mountain and roll < 5 else None
-            key = rng.choice([k for k in kinds if kinds[k]["family"] == family] or list(kinds))
-            lesson = rng.choice([k for k in kinds[key]["lessons"] if arts[k]["grade"] <= level])
-            sheet["gu"].append({"kind": key, "grade": grade, "awake": True, "heart": False,
-                                "temper": rng.choice(index["tempers"]), "lesson": lesson})
+        if not wild:
+            _extra_hp(sheet["body"], stage["hp"] * (cl or sheet.get("hit_dice_available", count)))
+        sheet["infestation"] = {"stage": nest, "level": level, "free": stage["free"]}
+        if lodgers:
+            sheet["gu"] = lodgers
+            return sheet
+        arts, shelf = data["mechanics"], data["gu"]
+        top = min(5, sum(at <= level for at in index["ranks"]))
+        kinds = [key for key, row in shelf.items() if max(1, top - 1) <= row["rank"] <= top and arts[key]["effects"] and not row.get("unique") and not row.get("access")]
+        born = wild.get("own", [])
+        for i in range(stage["count"]):
+            families = index["mountains"][(mountain or body["mountain"]).lower()] if (mountain or wild) and rng.randrange(6) else ()
+            key = born[i] if i < len(born) else rng.choice([k for k in kinds if shelf[k]["family"] in families] or kinds)
+            kinds = [k for k in kinds if k != key]
+            sheet.setdefault("gu", []).append({"kind": key, "rank": shelf[key]["rank"], "awake": True, "heart": False, "temper": rng.choice(index["tempers"])})
     return sheet
 
 

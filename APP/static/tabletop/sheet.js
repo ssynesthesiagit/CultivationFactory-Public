@@ -77,7 +77,7 @@ function paintLive() {
   put($("char-sub"), [s.rating || `CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
   $("level-up").href = `/static/level/level.html?project=${encodeURIComponent(projectId)}`;
   $("tab-gu").hidden = !sheet.gu;
-  $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= (sheet.gu?.top || 40);
+  $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= 40;
   $("workshop").href = `/static/tabletop/workshop.html?project=${encodeURIComponent(projectId)}`;
   $("workshop").hidden = !sheet.trades?.length || Boolean(actor);
   put($("held"), held ? `In this fight: ${held.left_hand} in the left hand, ${held.right_hand} in the right hand, wearing ${held.worn?.join(", ") || "nothing"}.` : "");

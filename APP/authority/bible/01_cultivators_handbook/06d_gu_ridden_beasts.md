@@ -13,9 +13,9 @@ Wild Gu need a warm body that will bring them food. Any beast will do: a common 
 | **Riddled** | 5 | 2 | 6 × CL | 2 CL higher |
 | **Hive** | 8 | 3 | 8 × CL | 4 CL higher |
 
-With 2, 4, 6 or 7 Gu it has the last stage it reached. "Counts as" applies to the grade of its Gu and wherever the game compares levels. A beast without a CL uses its Proficiency Bonus × 2, and its number of Hit Dice for the extra Hit Points.
+With 2, 4, 6 or 7 Gu it has the last stage it reached. "Counts as" applies to the rank of its Gu and wherever the game compares levels. A beast without a CL counts as the level of a person it is a match for, which is its Challenge Rating and at least 1, and uses its number of Hit Dice for the extra Hit Points.
 
-**Instinct.** The beast knows the base ability and one lesson of each Gu, and pays no Nectar. It uses each lesson once per scene, and each base ability once per scene, or once on each of its turns if that is an attack roll. Every cost except Nectar is paid as printed.
+**Instinct.** Each Gu does for the beast the one thing it does, and the beast pays no Nectar. A call that is an attack roll it makes once on each of its turns, every other call once per scene. Every cost except Nectar is paid as printed.
 
 **Free calls.** On each of its turns the beast makes as many calls as the table says for no action, each from a different Gu and each one that would need an Action or Bonus Action. A Bitten beast makes one such call with its Bonus Action. Calls that are Reactions keep their trigger and take its Reaction.
 
@@ -24,25 +24,25 @@ With 2, 4, 6 or 7 Gu it has the last stage it reached. "Counts as" applies to th
 **What you see.** Bitten: one thing is wrong with it. Nested: the coat moves. Riddled: it has stopped limping on the broken leg. Hive: you hear it first.
 
 ## Which Gu
-Roll by the sort of mountain the beast lives on: 1 to 3 the first family, 4 or 5 the second, 6 any family. Then choose among that family's kinds at random, passing over those of a grade too high for the beast. Roll again where a family has none. Only kinds that live in the wild do this. A beast carries no Undying Gu.
+Roll 1d6 for each Gu: on 1 to 5 it is of a family of the mountain the beast lives on, on a 6 of any family. Then choose at random among the Gu of the beast's own rank and the rank below. Only Gu that live in the wild do this. A beast carries no immortal Gu.
 
-| Mountain | First family | Second family |
-|---|---|---|
-| Bone | Bone & Sinew | Blood |
-| Brood | Silk | Jar & Venom |
-| Bloom | Smoke & Dream | Jar & Venom |
-| Vein | Stone | Lamp |
-| Breath | Wing & Wind | Voice |
-| Hollow | Stone | Hours & Luck |
-| Flood | Tide & Frost | Blood |
-| Ash | Ember | Lamp |
+| Mountain | Families |
+|---|---|
+| Bone | Bone, Strength, Undead, Blood |
+| Brood | Silk, Poison, Beasts, Food |
+| Bloom | Dreams, Wood, Feelings, Will |
+| Vein | Earth, Metal, Light, Refining |
+| Breath | Wind, Sound, Lightning, Scouting |
+| Hollow | Space, Time, Soul, Wisdom |
+| Flood | Water & Ice, Moon & Stars, Transformation, Luck |
+| Ash | Fire, War, Blades, Seals |
 
-Beasts of the Wilds are printed with the Gu they are born to. Their stage counts that Gu and adds the rest, and a ridge king's own Gu is one grade higher than its CL allows, up to Ancient.
+Beasts of the Wilds are printed with the Gu they are born to. Their stage counts that Gu and adds the rest, and a ridge king's own Gu is one rank higher than its CL allows, up to rank 5.
 
 ## How It Grows
 - **Eating.** When a Gu-ridden beast brings down a creature that carries Gu, beast or keeper, it may use an Action beside the body to take one Gu into itself. At 3, 5 and 8 Gu it reaches the next stage at once, with the extra Hit Points.
 - **Time.** A beast that lives through a year in the Wilds gains one Gu. At eight, each new Gu eats the weakest one it finds inside.
-- **Death.** Roll 1d6 for each Gu when the beast dies. On an odd number the Gu dies. On an even number it lives, and you can jar it and try to win it over. A Gu that nobody jars by nightfall crawls into the nearest strong beast.
+- **Death.** Roll 1d6 for each Gu when the beast dies. On an odd number the Gu dies. On an even number it lives, and you can jar it and try to win it over (Chapter 6B). A Gu that nobody jars by nightfall crawls into the nearest strong beast.
 
 That last line is why nobody has tamed the Wilds. Every ridge king that falls feeds the one that comes to look at the body. A clan that hunts without enough jars is raising the thing that will eat it.
 

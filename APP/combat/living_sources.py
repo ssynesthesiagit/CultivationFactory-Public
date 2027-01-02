@@ -1,4 +1,5 @@
 """Abilities bound to individual living sources. Their current state belongs to the fight."""
+from bisect import bisect_right
 from collections import Counter
 from copy import deepcopy
 import re
@@ -13,8 +14,8 @@ from .wheel_moves import fill_form, gu_values, rank_values
 
 PATH = path_keys.BY_SHORT_NAME["Gu"]
 INDEX = path_keys.PATHS[PATH]["index"]
-GRADES = INDEX["grades"]
 POOL = path_keys.CORE_IDS[path_keys.POOLS[PATH]]
+MORTAL = 5  # the highest rank a Gu can be raised to; those of rank 6 and above are immortal
 AWAKE = "condition:typed.awake."
 DEAD = "condition:typed.spent."
 OVERFLOW = "once_per_round:fact.overflow"
@@ -24,12 +25,54 @@ def band(table, level):
     return max((int(at), value) for at, value in table.items() if int(at) <= level)[1]
 
 
-def highest(cl):
-    return max((level, name) for name, level in GRADES.items() if level <= cl)[1]
+def rank_at(level):
+    """The highest rank a keeper of this level commands."""
+    return bisect_right(INDEX["ranks"], level)
+
+
+def rank_of(entry, level):
+    """A Heart Gu keeps step with its keeper, and past the gate only the one that became immortal."""
+    return min(rank_at(level), 9 if entry.get("immortal") else MORTAL) if entry["heart"] else entry["rank"]
 
 
 def depth(roll=10):
     return next(name for low, high, name, _ in INDEX["depths"] if low <= roll <= high)
+
+
+def standing(stock, learned, shelf):
+    """How many different Gu of each family a keeper has owned."""
+    return Counter(shelf[key]["family"] for key in {*(row["kind"] for row in stock), *learned} if key in shelf)
+
+
+def places(sheet, level, shelf):
+    """(Places for mortal Gu, Places for immortal ones); a Gu grown in may bring some of its own."""
+    return (band(INDEX["places"], level) + sheet.get("places", 0) + sum(shelf.get(row["kind"], {}).get("places", 0) for row in sheet["gu"]),
+            band(INDEX["immortal_places"], level))
+
+
+def awake_rows(sheet, level, shelf):
+    """{slot: awake} for every Gu this keeper can wake: each Heart and every Gu grown in, the others while there is room,
+    the strongest first. One Gu may stand a rank above its keeper, and fills two Places."""
+    top, room, awake, high = rank_at(level), list(places(sheet, level, shelf)), {}, False
+    for i, row in sorted(enumerate(sheet["gu"]), key=lambda each: -each[1]["rank"]):
+        rank = rank_of(row, level)
+        above = rank > top
+        if above and (rank > top + 1 or rank > MORTAL):
+            continue
+        if row["heart"] or shelf[row["kind"]]["manner"] == "Grown in":
+            awake[i] = True
+            continue
+        takes, pool = 1 + above, rank > MORTAL
+        awake[i] = row["awake"] and room[pool] >= takes and not (above and high)
+        if awake[i]:
+            room[pool] -= takes
+            high |= above
+    return dict(sorted(awake.items()))
+
+
+def deep(sheet, level, shelf, pool="nectar"):
+    """What the awake Gu add to their keeper's maximum Nectar, Honey or Hit Points."""
+    return sum(shelf.get(sheet["gu"][i]["kind"], {}).get(pool, 0) for i, up in awake_rows(sheet, level, shelf).items() if up)
 
 
 def active_sheet(sheet, mechanics):
@@ -54,16 +97,16 @@ def active_sheet(sheet, mechanics):
         paths[field] = [i for i in paths.get(field, ()) if i.startswith((PATH + ".", "tianxia.subpath.gu."))]
     arts = sheet["aspects_and_talents"]
     arts.update(aspect_record_ids=[], automatic_aspect_component_record_ids=[], background_talent_record_id=None,
-                learned_talent_record_ids=[i for i in arts["learned_talent_record_ids"] if mechanics.get(i, {}).get("family")])
+                learned_talent_record_ids=[i for i in arts["learned_talent_record_ids"] if mechanics.get(i, {}).get("kind") == "gu"])
     stats = sheet["ability_scores_and_statistics"]
     pool = next(row for row in stats["primary_resource"]["definitions"] if row["name"] == "Nectar")
     stats["primary_resource"] = {"name": pool["name"], "maximum": pool["max"], "definitions": [pool]}
     return sheet
 
 
-def part_rolls(first_level, grade):
-    """One roll at the kind's first grade and one more for every grade gained."""
-    return sum(first_level <= level <= GRADES[grade] for level in GRADES.values())
+def part_rolls(shelf, rank):
+    """A Part rolls once, and once more for every rank above the one its kind is first found at."""
+    return max(1, 1 + min(rank, MORTAL) - shelf["since"])
 
 
 def more_dice(value, times):
@@ -76,24 +119,41 @@ def more_dice(value, times):
     return value
 
 
-def grown_count(count, grades):
-    """Half again as many dice for each grade, rounded up."""
-    return count - (-count * grades // 2)
+def grown_count(count, ranks):
+    """Half again as many for each rank, rounded up."""
+    return count - (-count * ranks // 2)
 
 
-def grow(row, grades):
-    """A lesson in the mouth of a Gu that many grades above the lesson's own."""
+def grown_dice(text, ranks):
+    return re.sub(r"\b\d+(?=d\d+)", lambda n: str(grown_count(int(n[0]), ranks)), text)
+
+
+def grow(row, ranks):
+    """The call of a Gu raised that many ranks above the one it is printed at. Dice printed rank by rank stand already."""
     from .factory_compiler import _every_row
     row = deepcopy(row)
-    for effect in _every_row(row["effects"]) if "offered_as" not in row else ():
+    for effect in _every_row(row["effects"]):
         if isinstance((effect.get("dice") or {}).get("count"), int):
-            effect["dice"]["count"] = grown_count(effect["dice"]["count"], grades)
+            effect["dice"]["count"] = grown_count(effect["dice"]["count"], ranks)
+    if body := row["activation"].get("summon", {}).get("creature"):
+        body["hp"] = grown_count(body["hp"], ranks)
+        for blow in body["attacks"]:
+            blow["dice"] = grown_dice(blow["dice"], ranks)
     return row
 
 
-def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, kinds):
-    """Scale each base separately. Knowledge stays on the keeper, even for a lost source."""
-    from .factory_compiler import _every_row
+def told(words, printed, rank, grown=0):
+    """The printed words of a call for one Gu. Values the book lists start at the printed rank; a single value grows."""
+    def value(match):
+        values = match[0].split(" / ")
+        return values[min(max(0, rank - printed), len(values) - 1)] if len(values) > 1 else grown_dice(match[0], grown)
+    words = re.sub(r"\d+(?:d\d+)?(?: / \d+(?:d\d+)?)+|\b\d+d\d+", value, words)
+    return re.sub(r"(?<=PB, )\d+(?= Hit Points)", lambda n: str(grown_count(int(n[0]), grown)), words)
+
+
+def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves):
+    """Scale each Gu separately. What was owned once stays known to the keeper, even for a lost source."""
+    from .factory_compiler import _DAMAGE_TYPES, _every_row
     from .table_advance import path_levels
     from .spiritual_bodies import BODIES
     kin = BODIES.get(sheet.get("being", {}).get("spiritual_body"), {}).get("kin")
@@ -102,8 +162,8 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, kinds):
     key = sheet["identity"]["key_ability"] if nest else path_keys.sheet_key(sheet, PATH)
     attack = numbers["pb"] + mods[key]
     stats = {**numbers, "key_mod": mods[key], "cl": level, "attack_bonus": attack, "save_dc": 8 + attack}
-    learned = set(ids)
-    ids[:] = [i for i in ids if mechanics.get(i, {}).get("aspect_id") not in kinds]
+    ties = standing(sheet["gu"], ids, shelf)
+    ids[:] = [i for i in ids if i not in shelf]
     rules, stock = {"pb": numbers["pb"], "level": level, "overflow": bool(kin)}, {}
     from character_creation.feature_choices import picked
     for source in ids:
@@ -128,19 +188,15 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, kinds):
                     effect["spreads"] = True
                     effect["triggers"].append({"on": ["leave"], "who": "enemy", "effects": [{"type": "cloud_exit", "applies_to": "target"}]})
     if rules.get("both_burn"):
-        rules["proxy_rank"] = sorted(GRADES.values()).index(GRADES[highest(level)])
+        rules["proxy_rank"] = min(rank_at(level), MORTAL)
     if rules.get("unarmored"):
         rules["ac"] = 10 + attack
-    ties = Counter(mechanics[k]["family"] for k in learned if mechanics.get(k, {}).get("family"))
     from . import inner_land
     land = inner_land.opened(sheet)
     grain = {}
     if land:
         rules["land"] = land
         grain = land["grain"]
-        kinds = {**kinds, **inner_land.UNDYING}
-        for name in land["undying"]:
-            mechanics[name] = inner_land.call(name, level, grain)
         for gift in inner_land.gifts(land, level, numbers["pb"]):
             source = gift["mechanic_id"]
             mechanics[source] = gift
@@ -149,64 +205,55 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, kinds):
         for source in ids:
             if any(e["type"] == "exchange_stock" for e in mechanics.get(source, {}).get("effects", [])):
                 mechanics[source] = {**mechanics[source], "cost": []}
-    left = band(INDEX["places"], level) + sheet.get("places", 0)
+    awake = awake_rows(sheet, level, shelf) if not nest else dict.fromkeys(range(len(sheet["gu"])), True)
     from .status_text import plain, printed_rules
     words = printed_rules()
-    for i, entry in enumerate(inner_land.stock(sheet["gu"], land)):
+    for i, up in awake.items():
+        entry, slot = sheet["gu"][i], str(i)
+        rank = rank_of(entry, level)
         if entry.get("aspect"):
             from .borrowed_abilities import talent_level
             aspect = entry["aspect"]
             base = entry.get("base") or next(k for k, r in mechanics.items()
                     if r.get("aspect_id") == aspect and r.get("kind") == "base_ability")
-            carried = [t for t in entry.get("talents", ())[:5] if talent_level(mechanics[t]) <= level]
-            kind = {"base": base, "lessons": carried, "name": mechanics[base]["name"], "manner": "Called", "family": aspect}
+            sources = [base, *(t for t in entry.get("talents", ())[:5] if talent_level(mechanics[t]) <= level)]
+            kind = {"name": mechanics[base]["name"], "manner": "Called", "family": aspect}
             entry = {**entry, "kind": aspect}
         else:
-            kind = kinds[entry["kind"]]
-        grade = highest(level) if entry["heart"] else entry["grade"]
-        if GRADES[grade] > level:
-            continue
-        slot = str(i)
-        exempt = entry["heart"] or entry.get("unique") or kind["manner"] == "Grown in"
-        awake = bool(nest) or exempt or entry["awake"] and left > 0
-        left -= int(awake and not exempt)
-        rank = sorted(GRADES.values()).index(GRADES[grade]) + 1
-        item = stock[slot] = {**entry, "grade": grade, "rank": rank, "awake": awake, "exempt": exempt,
-                              "placed": kind["manner"] == "Set out", "spent": kind["manner"] == "Spent", "label": f"{kind['name']} ({grade}, {entry['temper']})", "family": kind["family"], "base": kind["base"]}
-        if item.get("undying"):
-            item.update(rank=5, spent=False)
-        if item.get("unique"):
-            item["label"] = kind["name"]
+            kind, sources = shelf[entry["kind"]], [entry["kind"]]
+        item = stock[slot] = {**entry, "rank": rank, "awake": up, "exempt": entry["heart"] or kind["manner"] == "Grown in",
+                              "placed": kind["manner"] == "Set out", "spent": kind["manner"] == "Spent", "unique": bool(kind.get("unique")),
+                              "label": f"{kind['name']} ({', '.join(filter(None, (f'rank {rank}', entry['temper'])))})",
+                              "family": kind["family"], "base": sources[0]}
         strength = grain.get(kind["family"], 0)
         benefits = sum(ties[kind["family"]] >= n for n in rules.get("family", ()))
         if benefits:
             item["cheaper"] = True
-        lessons = [entry["lesson"]] if nest else [k for k in kind["lessons"] if k in learned]
-        if entry.get("aspect"):
-            lessons = carried
         times = rules.get("heart_dice_percent", 100) / 100 if entry["heart"] else 1
-        for source in [kind["base"], *lessons]:
-            row = mechanics[source]
+        for source in sources:
+            row, grown, strong = mechanics[source], 0, min(rank, MORTAL)
             if entry.get("aspect"):
                 row = fill_form(row, {"cp": "nectar", "qi": "nectar"})
-            elif row["grade"] > GRADES[grade]:
-                continue
-            grown = 0 if nest or source == kind["base"] or item.get("undying") or entry.get("aspect") else rank + (kin == kind["family"]) - part_rolls(1, next(g for g, n in GRADES.items() if n == row["grade"]))
-            if grown:  # dice printed per grade, or taken from the base call, have grown already
+            elif row["rank"] <= MORTAL and not nest:
+                grown = max(0, strong - row["rank"]) + (kin == kind["family"])
+                strong = min(strong + (kin == kind["family"]), MORTAL)  # values listed rank by rank end at the highest
                 row = grow(row, grown)
-            record = fill_form(row, {**rank_values(rank), "$key": key, "$pb": numbers["pb"]})
+            record = fill_form(row, {**rank_values(strong), "$key": key, "$pb": numbers["pb"]})
             record["effects"] = more_dice(record["effects"], times)
-            if "worn" in record:
-                item.setdefault("worn", {}).update(record["worn"])
-                continue
-            if record["activation"]["economy"] == "passive" and not entry.get("aspect"):
-                continue
+            item.setdefault("worn", {}).update(record.pop("worn", {}))
+            if not record["effects"] and record["activation"]["economy"] == "passive" and not entry.get("aspect"):
+                continue  # worn, or for outside fights
             if nest:
-                record["cost"] = []
-                if source != kind["base"] or not any(e["type"] == "attack" for e in record["effects"]):
+                if record["cost"] or not any(e["type"] == "attack" for e in record["effects"]):
                     record["use_limit"] = "once per scene"
+                record["cost"] = []
                 if not nest["free"] and record["activation"]["economy"] == "action":
                     record["activation"]["economy"] = "bonus_action"
+            if rank > MORTAL:
+                extra = 0 if entry["heart"] else int(not strength)
+                record["cost"] = [] if entry["heart"] else [[{**part, "amount": part["amount"] + extra} for part in way] for way in record["cost"]]
+            elif rank > rank_at(level) and not nest:  # a Gu above its keeper asks twice the price
+                record["cost"] = [[{**part, "amount": 2 * part["amount"]} for part in way] for way in record["cost"]]
             if rules.get("long_fence") and item["placed"]:
                 for field, size in (("range", "feet"), ("area", "size_ft")):
                     if size in record.get(field, {}):
@@ -226,64 +273,100 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, kinds):
                 for effect in record["effects"]:
                     if effect["type"] == "save":
                         effect["on_fail"].append({"type":"reaction_denied","applies_to":"target","duration":"until_end_of_its_next_turn"})
-            if item.get("undying") and item["heart"]:
-                record["cost"] = []
             if strength >= 36:
-                from .factory_compiler import _DAMAGE_TYPES
                 record["effects"].append({"type": "ignore_resistance", "damage_types": list(_DAMAGE_TYPES), "immunity_as_resistance": True, "immunity_only": True})
+            if benefits >= 2:
+                record["effects"].append({"type": "ignore_resistance", "damage_types": list(_DAMAGE_TYPES)})
             mid = f"{source}@{slot}"
-            if source in words and not entry.get("aspect"):  # the button tells this call alone, with the dice this Gu rolls
-                told = at_grade(words[source].partition("\n")[2], row["grade"], grade, grown)
-                record["text"] = re.sub(r"\b\d+(?=d\d+)", lambda n: str(int(times * int(n[0]))), plain(told))
+            if any(twin["kind"] == entry["kind"] for twin in stock.values() if twin is not item):
+                own_bodies(record, slot)
+            if source in shelf:  # the button tells this call alone, with the dice this Gu rolls
+                text = told(words[source].partition("\n")[2], row["rank"], strong, grown)
+                record["text"] = re.sub(r"\b\d+(?=d\d+)", lambda n: str(int(times * int(n[0]))), plain(text))
+                record["name"] = kind["name"] if record["name"] in kind["name"] else f"{kind['name']} · {record['name']}"
             mechanics[mid] = {**record, "mechanic_id": mid, "path_id": PATH, "stock": slot}
             ids.append(mid)
-            if benefits >= 2:
-                from .factory_compiler import _DAMAGE_TYPES
-                record["effects"].append({"type": "ignore_resistance", "damage_types": list(_DAMAGE_TYPES)})
             by_source[mid] = {**stats, "save_dc": stats["save_dc"] + int(benefits == 3) + int(strength >= 20)}
     if nest:
         return {"block": "living_sources", "feature_id": PATH, "stock": stock, "instinct": nest["free"]}
     from .immortal import art_slots
     _, extra = art_slots(sheet)
     for n, move in enumerate(sheet["path_and_subpath"].get("joined_moves", ())[:numbers["pb"] + extra + sheet.get("joined_moves", 0)]):
-        supporters = [str(i) for i in move["supporters"]]
-        slots = [str(move["lead"]), *supporters]
-        lead = f"{move['call']}@{slots[0]}"
-        if lead not in ids or not all(i in stock for i in slots) or not rules.get("supporters"):
-            continue
-        if not 1 <= len(supporters) <= band(rules["supporters"], level) or len({stock[i]["kind"] for i in slots}) != len(slots):
-            continue
-        record = deepcopy(mechanics[lead])
-        record.pop("text", None)  # a joined move is told by what it does
-        if record["activation"]["economy"] != "action":
-            continue
-        price = sum(part["amount"] for way in record["cost"] for part in way) + sum(1 + (stock[i]["rank"] > 2) for i in supporters)
-        rare = [i for i in supporters if stock[i].get("undying")]
-        if rare or stock[slots[0]].get("undying"):
-            from .mythic import realm
-            if not stock[slots[0]].get("undying") or len(rare) >= realm(level):
-                continue
-            price = sum(part["amount"] for way in record["cost"] for part in way) + len(rare)
-        else:
-            record["effects"] = more_dice(record["effects"], 1 + len(supporters) / 2)
-        save = next((e for e in record["effects"] if e["type"] == "save"), None)
-        parts = []
-        for i in supporters:
-            kind = kinds[stock[i]["kind"]]
-            rolls = 1 if stock[i].get("unique") else part_rolls(mechanics[kind["base"]]["grade"], stock[i]["grade"])
-            effects = more_dice(kind["part"], rolls * (rules.get("heart_dice_percent", 100) / 100 if stock[slots[0]]["heart"] else 1))
-            for part in effects:
-                if save and part["type"] == "save":
-                    for outcome in ("on_fail", "on_success"):
-                        save[outcome].extend(part[outcome])
-                else:
-                    parts.append(part)
-        mid = f"{lead}.join{n}"
-        mechanics[mid] = {**record, "name": move["name"], "mechanic_id": mid, "joined": slots, "parts": parts, "use_limit": "once per scene",
-                          "extra_dice": len(rare) * 6, "cost": [[{"resource": "honey" if stock[slots[0]].get("undying") else "nectar", "amount": price}]] if price else []}
-        ids.append(mid)
-        by_source[mid] = by_source[lead]
+        made = (written_move(moves, move, stock) if "written" in move else
+                joined_move(move, stock, shelf, mechanics, rules, level))
+        if made:
+            mid = f"{made['leads']}.join{n}"
+            own_bodies(made, f"join{n}")
+            mechanics[mid] = {**made, "mechanic_id": mid, "path_id": PATH, "stock": made["joined"][0], "use_limit": "once per scene"}
+            ids.append(mid)
+            by_source[mid] = by_source.get(made["leads"], stats)
     return {"block": "living_sources", "feature_id": PATH, "stock": stock, **rules}
+
+
+def own_bodies(record, mark):
+    """Two calls for the same bodies each bring their own, and one order reaches them all."""
+    if call := record["activation"].get("summon"):
+        call.update(command_group=call.get("command_group", call["group"]), group=f"{call['group']}.{mark}")
+
+
+def joined_move(move, stock, shelf, mechanics, rules, level):
+    """One lead Gu whose call is carried by others, each adding its Part."""
+    supporters = [str(i) for i in move["supporters"]]
+    slots = [str(move["lead"]), *supporters]
+    if not rules.get("supporters") or not all(i in stock for i in slots):
+        return None
+    lead, source = stock[slots[0]], f"{stock[slots[0]]['base']}@{slots[0]}"
+    if not 1 <= len(supporters) <= band(rules["supporters"], level) or len({stock[i]["kind"] for i in slots}) != len(slots):
+        return None
+    if mechanics.get(source, {}).get("activation", {}).get("economy") != "action":
+        return None
+    record = deepcopy(mechanics[source])
+    record.pop("text", None)  # a joined move is told by what it does
+    price = sum(part["amount"] for way in record["cost"] for part in way)
+    immortal = lead["rank"] > MORTAL
+    rare = [i for i in supporters if stock[i]["rank"] > MORTAL]
+    if rare or immortal:
+        from .mythic import realm
+        if not immortal or len(rare) >= realm(level):
+            return None
+        price += len(rare)
+    else:
+        price += sum(1 + (stock[i]["rank"] > 2) for i in supporters)
+        record["effects"] = more_dice(record["effects"], 1 + len(supporters) / 2)
+    save = next((e for e in record["effects"] if e["type"] == "save"), None)
+    parts = []
+    times = rules.get("heart_dice_percent", 100) / 100 if lead["heart"] else 1
+    for i in supporters:
+        kind = shelf[stock[i]["kind"]]
+        for part in more_dice(kind["part"], part_rolls(kind, stock[i]["rank"]) * times):
+            if save and part["type"] == "save":
+                for outcome in ("on_fail", "on_success"):
+                    save[outcome].extend(part[outcome])
+            else:
+                parts.append(part)
+    return {**record, "name": move["name"], "leads": source, "joined": slots, "parts": parts, "extra_dice": len(rare) * 6,
+            "cost": [[{"resource": "honey" if immortal else "nectar", "amount": price}]] if price else []}
+
+
+def makers(move, stock):
+    """The slots that make a written move: each Gu or number of Gu it asks for, the highest first. None when something is missing."""
+    slots = []
+    for need in move["needs"]:
+        fits = [slot for slot, item in stock.items() if slot not in slots and item["kind"] in need["of"]]
+        if len({stock[slot]["kind"] for slot in fits}) < need["count"]:
+            return None
+        best = {stock[slot]["kind"]: slot for slot in sorted(fits, key=lambda slot: (stock[slot].get("awake"), stock[slot]["rank"]))}
+        slots += sorted(best.values(), key=lambda slot: (stock[slot].get("awake"), stock[slot]["rank"]), reverse=True)[:need["count"]]
+    return slots
+
+
+def written_move(moves, move, stock):
+    """A move of the Book of Jars: these Gu together do what none of them does alone."""
+    from .status_text import plain
+    line = moves[move["written"]]
+    slots = makers(line, stock)
+    return slots and {**deepcopy(line["record"]), "leads": move["written"], "text": plain(line["text"].partition(". ")[2]),
+                      "name": line["name"], "joined": slots, "parts": [], "extra_dice": 0}
 
 
 def buttons(actions, mechanics, roster, info, resources):
@@ -294,7 +377,7 @@ def buttons(actions, mechanics, roster, info, resources):
         row = mechanics.get(typed.get("source"), {})
         if "stock" in row:
             action.parameters["stock"] = row["stock"]
-            typed["own_card_text"] = True  # the record's card would show every grade at once
+            typed["own_card_text"] = True  # the record's card would show every rank at once
             if any(e["type"] == "bind_pair" for e in row["effects"]):
                 action.parameters["pair"] = True
             if row.get("drain_fraction"):
@@ -315,8 +398,9 @@ def buttons(actions, mechanics, roster, info, resources):
             action.parameters["transfer_pool"] = True
         elif any(e.get("type") == "exchange_stock" for e in typed.get("effects", ())):
             action.parameters["exchange_stock"] = True
+    called = {row["stock"] for row in mechanics.values() if "stock" in row and row.get("cost") and row["activation"]["economy"] != "passive"}
     for slot, item in roster["stock"].items():
-        if item.get("undying"):
+        if item["rank"] > MORTAL or slot not in called:
             continue
         if item["heart"] and roster.get("free"):
             resources.append(_use_counter("resource:uses.free_heart_call@" + slot, 1))
@@ -339,13 +423,6 @@ def rules_for(engine, actor):
     return next((row for row in engine.typed_passive_rows.get(actor.entity_id, ()) if row["block"] == "living_sources"), {})
 
 
-def at_grade(words, own, grade, grown=0):
-    """The book lists dice and distances in grade order, starting at the call's own grade; dice it gives once grow."""
-    index = max(0, part_rolls(own, grade) - 1)
-    return re.sub(r"\d+(?:d\d+)?(?: / \d+(?:d\d+)?)+|\b\d+(?=d\d+)", lambda match: match[0].split(" / ")[index] if "/" in match[0]
-                  else str(grown_count(int(match[0]), grown)), words)
-
-
 def shells(engine, actor):
     rules = rules_for(engine, actor)
     return rules["pb"] * (1 + bool(rules.get("perfected"))) if rules.get("shells") else 0
@@ -356,7 +433,7 @@ def price(engine, actor, rules, slot, costs, *, follow=False, joined=False, hone
     item = rules["stock"][slot]
     free = tuple(cost for cost in costs if cost[0] != POOL)
     if joined:
-        if rules["level"] == 40 and item.get("undying") and not actor.turn_flags.get("land_round_joined"):
+        if rules["level"] == 40 and item["rank"] > MORTAL and not actor.turn_flags.get("land_round_joined"):
             from .inner_land import HONEY
             costs = tuple(pair for pair in costs if pair[0] != HONEY)
         return costs, False, 0
@@ -392,7 +469,7 @@ def offer(engine, actor, action):
           and not p.get("expected_damage") and p["typed"]["duration"]["kind"] != "instant" and not p.get("joined")):
         economy, label = EconomyKind.NONE, "First Light · " + label
         p = {**p, "first_light": True}
-    elif lead and slot not in lead and not p.get("joined") and not stock[slot].get("undying"):
+    elif lead and slot not in lead and not p.get("joined") and stock[slot]["rank"] <= MORTAL:
         gap = (rules["proxy_rank"] if lead[0] is None else stock[lead[0]]["rank"]) - stock[slot]["rank"]
         if len(lead) == 1 and gap >= rules.get("second", 9) and economy == EconomyKind.ACTION:
             economy, label, step = EconomyKind.BONUS_ACTION, "Second Call · " + label, 2
@@ -406,13 +483,13 @@ def offer(engine, actor, action):
     from .needle import ai_controlled
     damage = p.get("expected_damage") or 0
     floor = grain_floor(engine, actor, rules, stock[slot]) * 11 // 2 if damage and "land" in rules else 0
-    honey = (floor > damage and not stock[slot].get("undying") and actor.resources.get(HONEY)
+    honey = (floor > damage and stock[slot]["rank"] <= MORTAL and actor.resources.get(HONEY)
              and ai_controlled(engine, actor))
     # The computer gives up a source for good only when its own life is at stake.
-    last = (damage and rules.get("sacrifice") and not (stock[slot]["heart"] or p.get("joined") or flags.get("once_per_turn:sacrifice"))
+    last = (damage and rules.get("sacrifice") and "menu" in stock[slot] and not (stock[slot]["heart"] or p.get("joined") or flags.get("once_per_turn:sacrifice"))
             and 2 * actor.current_hp <= actor.maximum_hp and ai_controlled(engine, actor))
     costs, burn, blood = price(engine, actor, rules, slot, action.costs, follow=step > 1, joined=p.get("joined"), honey=honey, burn=last)
-    honeyed = stock[slot].get("undying") or any(k == HONEY for k, _ in costs)
+    honeyed = stock[slot]["rank"] > MORTAL or any(k == HONEY for k, _ in costs)
     if honeyed and floor > damage:
         p = {**p, "expected_damage": floor}
     elif burn:
@@ -430,7 +507,7 @@ def offer(engine, actor, action):
     typed = more_dice(p["typed"], 2 if burn else 1.5) if burn or spill else p["typed"]
     if honeyed:
         typed = {**typed, "honeyed": True}
-        if not stock[slot].get("undying"):
+        if stock[slot]["rank"] <= MORTAL:
             label += " · Honey"
     if spill:
         label += " · Overflow"
@@ -463,7 +540,7 @@ def followups(engine, actor, actions, offered):
             continue
         item = rules["stock"][params["stock"]]
         ranks[aid] = item["rank"]
-        if actions[aid]["attack"] and not item.get("undying") and not params.get("joined"):
+        if actions[aid]["attack"] and item["rank"] <= MORTAL and not params.get("joined"):
             strikes[aid] = item["rank"]
     for aid, rank in ranks.items():
         if moves := [key for key, other in strikes.items() if other < rank]:
@@ -506,8 +583,10 @@ def origins(engine, actor):
                    "remote_call": True, "willing": True}
 
 
-def awake_data(item):
-    return {"label": item["label"], "record": item["base"], "temper": item["temper"], **item.get("worn", {})}
+def awake_data(engine, actor, item):
+    from .movement_speeds import as_fast_as_it_walks
+    worn = item.get("worn", {})
+    return {"label": item["label"], "record": item["base"], "temper": item["temper"], **worn, **as_fast_as_it_walks(engine, actor, worn)}
 
 
 def temper_description(engine, holder, row, data):
@@ -519,7 +598,7 @@ def temper_description(engine, holder, row, data):
 
 def wake(engine, actor, slot, item):
     engine._apply_condition(actor, AWAKE + slot, PATH, actor.entity_id, expires_on=None,
-                            data=awake_data(item))
+                            data=awake_data(engine, actor, item))
 
 
 def awaken(engine, actor):
@@ -530,7 +609,7 @@ def awaken(engine, actor):
             key = f"condition-instance:{AWAKE}{slot}:{actor.entity_id}:0"
             actor.conditions[key] = ConditionInstance(instance_id=key, condition_id=AWAKE + slot, source_definition_id=PATH,
                 source_actor_id=actor.entity_id, target_id=actor.entity_id, applied_sequence=0, expires_on=None,
-                data=awake_data(item))
+                data=awake_data(engine, actor, item))
     rules = rules_for(engine, actor)
     if "land" in rules:
         from .inner_land import HONEY
@@ -616,6 +695,24 @@ def allowed(engine, actor, action):
         return False
     return p.get("blood", 0) < actor.current_hp and not (
         p["typed"].get("sacrifice") and flags.get("once_per_turn:sacrifice"))
+
+
+def call_together(ctx, row):
+    """Several Gu whose calls bring bodies of one kind answer at once, each for its own price."""
+    from .borrowed_abilities import _start, go_off
+    from .save_context import pick
+    from .summons import owned_by
+    actor, engine = ctx.actor, ctx.engine
+    waiting = {body.summon["group"] for body in owned_by(engine, actor.entity_id, row.get("summon")) if not body.active}
+    ready = {key: action for key in actor.action_ids if "stock" in (action := engine.action_catalog[key]).parameters
+             and any(e["type"] == "summon" and e["group"] in waiting for e in action.parameters["typed"]["effects"]) and allowed(engine, actor, action)}
+    chosen = pick(engine, actor, "together", ctx.action.display_name, list(ready), subject=actor, maximum=row["count"], preferred=list(ready),
+                  labels={key: action.display_name for key, action in ready.items()}) if ready else ()
+    for key in chosen:
+        action = ready[key]
+        if all(actor.resources.get(pool, 0) >= n for pool, n in action.costs):
+            engine._spend_costs(actor, list(action.costs), action.source_definition_id)
+            go_off(ctx, action, _start(actor.position), [actor], None)
 
 
 def restore_use(ctx, row):
@@ -835,10 +932,11 @@ def exchange(ctx, row):
 
 
 def sleep(engine, actor, name, source):
-    """One awake source of the character's choice falls asleep; the computer gives up its lowest."""
+    """One awake source of the character's choice falls asleep; the computer gives up the one that carries the fewest moves, of those its lowest."""
     from .save_context import pick
     stock = roster(engine, actor)
-    options = sorted((slot for slot, awake in swaps(engine, actor) if awake), key=lambda slot: stock[slot]["rank"])
+    carried = Counter(slot for aid in actor.action_ids for slot in engine.action_catalog[aid].parameters.get("joined", ()))
+    options = sorted((slot for slot, awake in swaps(engine, actor) if awake), key=lambda slot: (carried[slot], stock[slot]["rank"]))
     slot, = pick(engine, actor, "sleep", name, options, subject=actor, optional=False, prompt="Put to sleep",
                  labels={key: stock[key]["label"] for key in options})
     engine._remove_condition(actor, AWAKE + slot, source)
@@ -895,11 +993,11 @@ def heard(engine, reader, creature):
         return "an insect"
     told = []
     for awake in (True, False):
-        grades = {}
+        ranks = {}
         for slot, item in roster(engine, creature).items():
             if not engine._has_condition(creature, DEAD + slot) and engine._has_condition(creature, AWAKE + slot) == awake:
-                grades.setdefault(item["grade"], []).append(item["family"])
-        told += [("" if awake else "asleep: ") + f"{grade} {', '.join(dict.fromkeys(grades[grade]))}" for grade in reversed(GRADES) if grade in grades]
+                ranks.setdefault(item["rank"], []).append(item["family"])
+        told += [("" if awake else "asleep: ") + f"rank {rank} {', '.join(dict.fromkeys(ranks[rank]))}" for rank in sorted(ranks, reverse=True)]
     return "; ".join(told)
 
 

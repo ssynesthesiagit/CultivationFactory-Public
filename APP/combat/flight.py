@@ -1157,6 +1157,13 @@ def return_to_body(engine: Any, actor: Any, spot: dict[str, int]) -> None:
 
 
 def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
+    from .typed_executor import effect_subjects
+
+    for subject in effect_subjects(ctx, row, harmful=False):
+        _lift(ctx, row, subject)
+
+
+def _lift(ctx: Any, row: dict[str, Any], subject: Any) -> None:
     """Explicit flight for the user or whoever the ability is used on, evented and bounded by the owning ability.
 
     ``speed_ft`` is feet or "walk" (Fly Speed equal to live walking Speed).
@@ -1167,7 +1174,6 @@ def grant_flight(ctx: Any, row: dict[str, Any]) -> None:
     from .condition_requirements import remove_instance
     from .typed_executor import CONDITION_PREFIX, effect_expiry
 
-    subject = ctx.target if row.get("applies_to") == "target" else ctx.actor
     speed = row.get("speed_ft")
     if speed == "walk":
         from .movement_speeds import land_speed_grant

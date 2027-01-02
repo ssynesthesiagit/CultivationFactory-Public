@@ -26,28 +26,14 @@ def mechanic(talent_id: str) -> dict[str, Any] | None:
     return _mechanics().get(talent_id)
 
 
-def lessons_only(paths):
-    return bool(paths) and all(PATHS[p]["index"]["path_profile"].get("lessons_only") for p in paths)
-
-
-def first_gu(choices, seed):
-    """Deal three Wild Gu of the clan's two families and a fourth from any family. The first is the Heart."""
-    from random import Random
-    rng = Random(seed)
-    data = rule_json(TYPED)
-    wild = {k: v["family"] for k, v in data["living_aspects"].items()
-            if data["mechanics"][v["base"]]["grade"] == 1 and not v.get("access")}
-    clan = choices.get("clan_families") or rng.sample(sorted(set(wild.values())), 2)
-    bred = [k for k in wild if wild[k] in clan]
-    tempers = PATHS[choices["path"][0]]["index"]["tempers"]
-    return [{"kind": key, "grade": "Wild", "heart": i == 0, "awake": True, "temper": rng.choice(tempers)}
-            for i, key in enumerate([*rng.choices(bred, k=3), rng.choice(list(wild))])]
+def gu_only(paths):
+    return bool(paths) and all(PATHS[p]["index"]["path_profile"].get("gu_only") for p in paths)
 
 
 def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = (), *, taught: bool = False) -> bool:
     paths = set(paths)
-    if lessons_only(paths):
-        return aspect_id in rule_json(TYPED)["living_aspects"]
+    if gu_only(paths):
+        return False
     if aspect_id not in ASPECTS or not paths:
         return True
     owned = set(owned_ids)

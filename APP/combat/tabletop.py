@@ -1742,21 +1742,24 @@ def _pools(resource: dict[str, Any]) -> list[dict[str, Any]]:
 def compiled_resource_pools(resource: dict[str, Any], bundle: dict[str, Any] | None) -> list[dict[str, Any]]:
     """Sheet cultivation pools plus compiled named Path/Subpath pools.
 
-    TabletopService supplies its sealed compilation. Named pools use the shared
-    player label and true compiled capacity, so spending abilities have a visible
-    resource even when the authored sheet has no separate resource definition.
+    TabletopService supplies its sealed compilation. Every pool shows its true
+    compiled capacity, the one a fight starts with. Named pools use the shared
+    player label, so spending abilities have a visible resource even when the
+    authored sheet has no separate resource definition.
     Missing bundle preserves the ordinary primary/secondary cultivation display.
     Uses counters remain on their ability buttons rather than becoming pools.
     """
     from .resource_labels import resource_name
     pools = _pools(resource)
-    seen = {row['name'].casefold() for row in pools}
+    seen = {row['name'].casefold(): row for row in pools}
     for row in ((bundle or {}).get('actor_template') or {}).get('resources') or []:
         ident = str(row.get('resource_id') or '')
         name = resource_name(ident)
-        if ident.startswith('resource:named.') and name.casefold() not in seen:
+        if name.casefold() in seen:
+            seen[name.casefold()]['maximum'] = int(row['maximum'])
+        elif ident.startswith('resource:named.'):
             pools.append({'name': name, 'maximum': int(row['maximum']), 'resource_id': ident})
-            seen.add(name.casefold())
+            seen[name.casefold()] = pools[-1]
     return pools
 
 
@@ -2509,14 +2512,12 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         if gu := stock.get(params.get("stock")):
             group = _economy_group(row.get("economy"))
             if params.get("joined"):
-                order["gu_rank"] = -10
+                order["gu_rank"] = -11
             else:
-                head = gu["label"].split(" (")[0]
                 if sum(g["kind"] == gu["kind"] for g in stock.values()) > 1:
-                    head += f" · {int(params['stock']) + 1}"
-                label = f"{head}: {label}"
-                detail["grade"] = gu["grade"]
-                order["gu_rank"] = -6 if gu.get("heart") else -gu["rank"]
+                    label += f" · {int(params['stock']) + 1}"
+                detail["rank"] = f"rank {gu['rank']}"
+                order["gu_rank"] = -10 if gu.get("heart") else -gu["rank"] + 10 * (not gu["awake"])  # those asleep come last
         buttons.append({
             "id": f"act:{row['source_definition_id']}", "label": label, "group": group, "kind": "combat", **order,
             "economy": row.get("economy"), "combat": {"source_definition_id": row["source_definition_id"], "target_kind": row.get("target_kind")},
