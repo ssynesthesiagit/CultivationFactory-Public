@@ -17,7 +17,8 @@ def catch(run, engine, dice):
     """Every second Gu in the fallen lives. A keeper has as many jars along as their PB, and the strongest Gu go in first."""
     have = run["bag"].get("jars", [])
     alive = [row["kind"] for actor in engine.state.actors.values() if actor.team_id != arena.TEAMS[0] and actor.current_hp <= 0
-             for row in rules_for(engine, actor).get("stock", {}).values() if not (row["unique"] or row.get("aspect") or dice.randrange(2))]
+             for row in rules_for(engine, actor).get("stock", {}).values()
+             if (kind := gu.KINDS.get(row["kind"])) and not (kind.get("unique") or dice.randrange(2))]
     room = sum(hero["body"]["pb"] for hero in _keepers(run))
     run["bag"]["jars"] = sorted(have + alive, key=lambda kind: -gu.KINDS[kind]["rank"])[:room]
     return list((Counter(run["bag"]["jars"]) - Counter(have)).elements())
