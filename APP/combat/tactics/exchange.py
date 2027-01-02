@@ -374,7 +374,7 @@ def technique(turn, c):
         points = turn.actions.get(info["plain"], {}).get("control", 0)
     if info.get("pierces") and any((info["plain"], t) in log.resisted for t in targets):
         parts["pierce"] = .42 * parts.get("harm", 0.)
-    if targets and points and not info.get("too_late") and not info.get("this_turn"):
+    if targets and points and not any(info.get(key) for key in ("too_late", "this_turn", "for_willing")):
         denial = any(str(name).split(".")[-1] in {"stunned", "paralyzed", "incapacitated", "unconscious"}
                      for name in info.get("conditions", ()))
         parts["control"] = sum((15 if denial else 5) * min(10, points) * accuracy(info, turn.life[t][2])

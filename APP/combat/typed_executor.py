@@ -641,8 +641,9 @@ class Context:
             return last_dealt(self.engine, self.actor)
         if name == "redirected_damage":
             return self.damage_cache["redirected_damage"]
-        if name == "rounds_standing":  # how long ago the area at work was made
-            return self.engine.state.round_number - self.damage_cache["_delayed_zone"].created_round
+        if name == "rounds_standing":  # how long ago the area at work was made, or a trap that stays armed last went off
+            zone = self.damage_cache["_delayed_zone"]
+            return self.engine.state.round_number - zone.trigger_profile.get("went_off_round", zone.created_round)
         if name == "mount_str":  # "+ mount STR"
             from .mounts import mount_of
             mount = mount_of(self.engine, self.actor)
@@ -745,9 +746,17 @@ class FlatAmount:
     sides: int = 0
 
 
+def _more_dice(ctx: Context, effect: dict[str, Any]) -> int:
+    """{"more_dice": {"formula": "rounds_standing", "most": "pb"}}: so many more of the row's own dice."""
+    more = effect.get("more_dice")
+    return min(ctx.formula(more["most"]) if isinstance(more["most"], str) else more["most"], ctx.formula(more["formula"])) if more else 0
+
+
 def _effect_dice(ctx: Context, effect: dict[str, Any]) -> dict[str, Any] | None:
     from .typed_amounts import effect_dice
     dice = effect_dice(effect, ctx.numbers)
+    if more := _more_dice(ctx, effect):
+        dice = {**dice, "count": dice["count"] + more}
     if dice and dice.get("count") and (rule := effect.get("dice_for_kind")):
         from .creature_types import matches
         fits = (not ctx.target or matches(ctx.target, rule["kinds"])) and not matches(ctx.target, rule.get("except", []))
@@ -1595,7 +1604,7 @@ def effect_expiry(ctx: Context, effect: dict[str, Any], subject: ActorState | No
 
     * the words state one lifetime of this effect and nothing else (``_own_words_state_one_lifetime``), so they are read;
     * the ability is a Concentration and the words do not plainly say "this turn". A counted effect under a Concentrating
-      ability shares that ability's end, which is a deliberate policy and not widened here; a printed "for the rest of the
+      ability shares that ability's end unless its duration says "concentration": false (``_own_clock``); a printed "for the rest of the
       turn" that describes this effect alone is shorter than any Concentration, so it is still the words that decide.
 
     Everything else reads prose for turn semantics, then the turn/scene/unknown kinds and the ability fallback. Missing and
@@ -1613,6 +1622,8 @@ def effect_expiry(ctx: Context, effect: dict[str, Any], subject: ActorState | No
         return "CONCENTRATION_END"
     amount = _clock_amount(ctx, duration, kind)
     if duration_round_count(kind, amount, ctx.numbers) is not None:
+        if _own_clock(effect):
+            return clock_expiry(ctx.engine, kind, amount, ctx.numbers)
         own_words = _own_words_state_one_lifetime(effect)
         ability = ctx.expires_on()
         if ability == "CONCENTRATION_END" and not (own_words and _bounded_to_this_turn(effect)):
@@ -1648,6 +1659,12 @@ def effect_expiry(ctx: Context, effect: dict[str, Any], subject: ActorState | No
         ability = ctx.expires_on()
         return ability if ability == "CONCENTRATION_END" else counted
     return ctx.expires_on() if fallback is _ACTION else fallback
+
+
+def _own_clock(effect: dict[str, Any]) -> bool:
+    """"Poisoned for 1 minute, also outside the cloud": what the effect does outlasts the Concentration its ability is held with."""
+    duration = effect.get("duration")
+    return isinstance(duration, dict) and duration.get("concentration") is False
 
 
 def _clock_amount(ctx: Context, duration: Any, kind: str) -> Any:
@@ -1946,8 +1963,8 @@ def damage_roll(ctx: Context, effect: dict[str, Any]) -> tuple[int, str]:
             dice = DiceSpec(**{**weapon["damage"], **({"modifier": 0} if effect.get("dice_only") else {})}) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
             if effect.get("attack_kind"):  # the damage such a strike would deal, without one: {"attack_kind": "unarmed"}
                 dice = resolve_attack_damage(ctx, {**effect, "on_hit": [{"type": "damage", "weapon_damage": True}]})[0]
-            if more := effect.get("more_dice"):  # {"formula": "rounds_standing", "most": 2}: so many more of those dice
-                dice = dice.model_copy(update={"count": dice.count + min(more["most"], ctx.formula(more["formula"]))})
+            if more := _more_dice(ctx, effect):
+                dice = dice.model_copy(update={"count": dice.count + more})
             damage_type = resolved_type or choose_damage_type(ctx, damage_choices(effect, weapon), targets)
         else:
             spec = _effect_dice(ctx, effect)
@@ -2361,6 +2378,14 @@ def block_damage(ctx: Context, effect: dict[str, Any]) -> None:
         ctx = replace(ctx, target=other, targets=[other], attack_damage_context=None)
     if effect.get("type") == "extra_damage":
         require_on_hit(effect, ctx.source)
+    if name := effect.get("per_mark"):  # so much for each of the user's marks on it, or ("borne_by": "self") on the user itself
+        from .mark_limits import count
+        number = count(ctx.engine, ctx.actor, ctx.actor if effect.get("borne_by") else ctx.target, name)
+        if not number:
+            return
+        dice, formula = effect.get("dice") and _effect_dice(ctx, effect), effect.get("formula")
+        effect = {**effect, "flat": number * int(effect.get("flat") or 0), **({"dice": {**dice, "count": number * dice["count"]}, "dice_by_cl": None} if dice else {}),
+                  **({"formula": f"{number}*{formula}"} if formula else {})}
     per_fight = effect.get("once_per_fight")
     if per_fight:  # a turn flag with "_round_" in its key survives turn resets: once per fight (Hidden Method)
         flag = f"typed_round_once:{per_fight}"
@@ -3296,7 +3321,9 @@ def resolve_attack_damage(ctx: Context, effect: dict[str, Any]) -> tuple[Any, li
     else:
         spec = _effect_dice(ctx, damage)
         dice = ctx.dice(spec, flat=effect_flat(damage, ctx.numbers), formula=damage.get("formula"))
-        if isinstance(dice, FlatAmount):  # an attack always rolls: weapon dice plus the fixed bonus
+        if isinstance(dice, FlatAmount) and damage.get("more_dice"):  # none have gathered yet
+            dice = None
+        elif isinstance(dice, FlatAmount):  # an attack always rolls: weapon dice plus the fixed bonus
             base = DiceSpec(**weapon["damage"]) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
             dice = DiceSpec(count=base.count, sides=base.sides, modifier=base.modifier + dice.modifier)
             ctx.weapon_damage_dice = True
@@ -4587,6 +4614,11 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
             # Escape: an Action, Athletics or Acrobatics against the grapple's DC; it ends past the grappler's reach.
             # A pin is a deeper hold on a grappled creature: the first escape breaks the pin, a second the grapple.
             data = {"escape_dc": published_total(ctx.numbers.get("save_dc"), default=10), "reach_ft": int(ctx.action.range_ft or 5)}
+            from .action_geometry import record_for
+
+            holder = ctx.engine.state.actors.get((record_for(ctx.engine, ctx.actor, ctx.source) or {}).get("id"))
+            if holder is not None and holder.summon:  # the puppet whose hands these are, not its owner
+                giver = holder.entity_id
             # General typed hold seam for effects whose printed escape is a repeated save.
             # Source-specific producers may continue writing the same retained condition data directly.
             if str(effect.get("escape_save") or "").upper() in {"STR", "DEX", "CON", "INT", "WIS", "CHA"}:
@@ -4634,7 +4666,9 @@ def block_condition(ctx: Context, effect: dict[str, Any]) -> None:
             data['label'] = effect['condition_label']
         if effect.get('parent_condition'):  # one clause of that condition's effect: it ends with it
             data['ends_with_instance'] = parent_instance_id(subject, effect['parent_condition'], ctx.source, ctx.actor.entity_id)
-        steps, effects = rules()["conditions"].get(name, {}).get("deepens"), ()
+        known, effects = rules()["conditions"].get(name, {}), ()
+        of = typed_reactions._aspect(str(((ctx.action.parameters or {}).get("typed") or {}).get("source")))
+        steps = known.get("deepens") if known.get("deepens_in") in (None, of) else None  # one Aspect's own way with a shared condition
         if steps:
             from .mark_limits import grown
 
@@ -4826,16 +4860,16 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
         # Concentration ends with it, same as a condition (gate2_engine._end_concentration).
         # Made without Concentration, it lasts as long as the ability.
         expires = "CONCENTRATION_END" if (ctx.typed.get("duration") or {}).get("concentration") is not False else ctx.expires_on()
-    elif duration_kind == "until_start_of_its_next_turn":
-        expires = _turn_expiry(ctx, "start", ctx.target or ctx.actor, condition=True)
+    elif duration_kind in ("until_start_of_its_next_turn", "until_end_of_its_next_turn"):
+        expires = _turn_expiry(ctx, duration_turn(duration_kind)[0], ctx.target or ctx.actor, condition=True)
     else:
         expires = rules()["durations"].get(duration_kind)
         if not expires:
             # "for 1 minute": ten rounds (combat/effect_endings.py), or as long as the ability's Concentration when it has one
             counted = clock_expiry(ctx.engine, duration_kind, _clock_amount(ctx, effect.get("duration"), duration_kind), ctx.numbers)
-            expires = ("CONCENTRATION_END" if counted and ctx.expires_on() == "CONCENTRATION_END" else counted) or "UNTIL_REMOVED"
+            expires = ("CONCENTRATION_END" if counted and ctx.expires_on() == "CONCENTRATION_END" and not _own_clock(effect) else counted) or "UNTIL_REMOVED"
     if effect.get("turns"):
-        expires, data = _later_turn(ctx, effect, None), None
+        expires, data = _later_turn(ctx, effect, ctx.target), None
     if effect.get("stages"):
         data = {**(data or {}), "placement": effect, "opened": [],
                 "gap": ctx.engine._distance_actor_to_actor(ctx.actor, ctx.target)}
@@ -4885,6 +4919,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
                        if condition.condition_id == condition_id), None)
         if moving is None or not may_change(ctx, holder, moving):
             return
+        if "count" in (moving.data or {}):  # a pile of them goes over whole, on top of what the new bearer has
+            effect = {**effect, "count": moving.data["count"]}
     # Marks that count as one kind (Yang: Kindled and Overkindled are both Rising Marks; rules/typed_conditions.json "mark_families"): a
     # subject carries one of them from the same marker, and the limit counts them together.
     family = next((names for key, names in (rules().get("mark_families") or {}).items() if not key.startswith("_") and name.lower() in names), [name.lower()])
@@ -4901,7 +4937,7 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             if (pair := rule.get("pair")) and ctx.typed.get("aspect") in pair and not ctx.actor.turn_flags.get("paired_marks"):
                 ctx.actor.turn_flags["paired_marks"] = True
                 names = next(names for aspect, names in pair.items() if aspect != ctx.typed["aspect"])
-                state(ctx.on_hit_context(subject), {"name": "touched", "applies_to": "target", "duration": "until_start_of_your_next_turn",
+                state(ctx.on_hit_context(subject), {"name": "touched", "applies_to": "target", "duration": "one_minute",
                                                     "rule": {"touched": names}})
         sync_inside(ctx.engine, ctx.source)  # an area's "is": "marked" row
         on_event(ctx.engine, {"kind": "mark_applied", "actor": ctx.actor, "subject": subject,
@@ -4937,6 +4973,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
                 applied(subject)
             continue
         if stacked(ctx, effect, subject, expires, data):
+            if moving is not None:
+                ctx.engine._remove_condition_instance(holder, moving.instance_id, ctx.source, expected=moving)
             applied(subject)
             continue
         if expires != "UNTIL_REMOVED" and moving is None and any(
@@ -4944,7 +4982,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             applied(subject)  # a re-mark never shortens a standing one (a Soul Vessel imprint outlasts a later Mind Spike)
             continue
         if not effect.get("separate"):
-            ctx.engine._remove_condition(subject, condition_id, ctx.source)
+            for old in [held for held in subject.conditions.values() if held.condition_id == condition_id]:
+                ctx.engine._remove_condition_instance(subject, old.instance_id, ctx.source, expected=old, payload={"reason": "REFRESHED"})
         for other_id in family_ids - {condition_id}:
             ctx.engine._remove_condition(subject, other_id, ctx.source)  # "only one Rising Mark from you at a time"
         if cap and moving is None and not effect.get("outside_limit"):
@@ -5082,15 +5121,16 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
                 saved = next(e for e in reversed(ctx.engine.events) if e.sequence == entry.data["entry"])
                 ability = saved.payload["reason"].rsplit(":", 1)[-1]
                 ctx.engine._roll_save(subject, ability, saved.payload["dc"], saved.source_definition_id, extra_mode="ADVANTAGE")
-        elif result is not True:
-            ctx.engine._remove_condition(subject, condition_id, ctx.source)
-        consumed(ctx, name, subject)
-        # The one event a spent mark emits, after it is gone. An on_event rider reads it
-        # ("when you spend a Burden Mark"); with no such row this changes nothing.
-        from .typed_reactions import on_event
+        with areas.settling_after(ctx.engine, ctx.source):  # what hangs on the mark still counts while it is spent
+            if result is not True and not effect.get("separate"):
+                ctx.engine._remove_condition(subject, condition_id, ctx.source)
+            consumed(ctx, name, subject)
+            # The one event a spent mark emits, after it is gone. An on_event rider reads it
+            # ("when you spend a Burden Mark"); with no such row this changes nothing.
+            from .typed_reactions import on_event
 
-        on_event(ctx.engine, {"kind": "spend_mark", "actor": ctx.actor, "subject": subject,
-                              "mark": name, "amount": every or effect.get("count", 1), "source_id": ctx.source})
+            on_event(ctx.engine, {"kind": "spend_mark", "actor": ctx.actor, "subject": subject,
+                                  "mark": name, "amount": every or effect.get("count", 1), "source_id": ctx.source})
         total += every
         if total == budget:
             break
@@ -6097,8 +6137,8 @@ NO_OPPORTUNITY = CONDITION_PREFIX + "no_opportunity_attacks"
 
 
 def open_guard(ctx: Context, target: ActorState, *, damaged: bool) -> None:
-    """Iron Fist's Opening: the target is Opened by the striker until the end
-    of the striker's next turn (a mark, so Form talents' "if the target was already Opened" can read it), and once a turn
+    """Iron Fist's Opening: the target is Opened by the striker for a minute
+    (a mark, so Form talents' "if the target was already Opened" can read it), and once a turn
     Open the Gate: Centerline Impact (+PB damage, when the strike dealt damage), Hooking Step (5 feet of movement that does
     not provoke from it, or the creature shifted 5 feet if it is up to one size larger) or Breath-Checking Strike (it cannot make opportunity attacks until the start of its next turn).
     A talent's ``opening`` row with ``instead`` is one more pick: its effects run in place of all of this, Opened included.
@@ -6120,7 +6160,7 @@ def open_guard(ctx: Context, target: ActorState, *, damaged: bool) -> None:
         return
     ctx.engine._typed_opened_before = (ctx.actor.entity_id, target.entity_id, bears_mark(target, ctx.actor.entity_id, "Opened"), len(ctx.engine.events))
     block_mark(ctx.on_hit_context(target),
-               {"mark": "Opened", "applies_to": "target", "duration": {"kind": "until_end_of_your_next_turn"}})
+               {"mark": "Opened", "applies_to": "target", "duration": {"kind": "one_minute"}})
     if ctx.actor.turn_flags.get("open_the_gate"):
         return
     ctx.actor.turn_flags["open_the_gate"] = True
@@ -6229,6 +6269,37 @@ def parent_instance_id(subject: ActorState, parent_condition: Any, source: str, 
     wanted = mark_condition_id(parent_condition[5:], source_actor_id) if parent_condition.startswith("mark:") else CONDITION_PREFIX + parent_condition.lower()
     own = [iid for iid, held in subject.conditions.items() if held.condition_id.lower() == wanted and held.source_actor_id == source_actor_id]
     return next((iid for iid in own if subject.conditions[iid].source_definition_id == source), next(iter(own), None))
+
+
+def _laid(ctx: Context) -> dict[str, Any]:
+    return {key: item for who in ctx.engine.state.actors.values() for held in (who.conditions, who.modifiers) for key, item in held.items()}
+
+
+def _ends_together(ctx: Context, effect: dict[str, Any], before: dict[str, Any]) -> None:
+    """What a row has just laid on a creature ends with its ``parent_condition``, or with the save at the end of the bearer's turns
+    (``repeat_save``): one save for everything this use of the ability laid on it. Rows that see to it themselves are left alone."""
+    for who in ctx.engine.state.actors.values():
+        new = [item for held in (who.conditions, who.modifiers) for key, item in held.items() if before.get(key) is not item and item.source_definition_id == ctx.source]
+        use = ("one save", ctx.source, who.entity_id, (effect.get("repeat_save") or {}).get("ability"))
+        if own := next((item for item in new if (getattr(item, "data", None) or {}).get("repeat_save")), None):
+            ctx.damage_cache.setdefault(use, own.instance_id)  # the rows after it end with this save
+            continue
+        if not new or any("ends_with_instance" in (getattr(item, "data", None) or ()) for item in new):
+            continue
+        if effect.get("parent_condition"):
+            anchor = parent_instance_id(who, effect["parent_condition"], ctx.source, ctx.actor.entity_id)
+        else:
+            if ctx.damage_cache.get(use) not in who.conditions:
+                block_condition(replace(ctx, target=who, targets=[who]), {
+                    "type": "condition", "condition": "clings", "applies_to": "target", "condition_data": {"label": ctx.action.display_name},
+                    **{key: effect[key] for key in ("duration", "expires_on", "repeat_save") if key in effect}})
+                ctx.damage_cache[use] = parent_instance_id(who, "clings", ctx.source, ctx.actor.entity_id)
+            anchor = ctx.damage_cache[use]
+        for item in new:
+            if hasattr(item, "data"):
+                item.data["ends_with_instance"] = anchor
+            else:
+                item.ends_with_instance = anchor
 
 
 def block_deny_invisible(ctx: Context, effect: dict[str, Any]) -> None:
@@ -6913,6 +6984,14 @@ def block_speed(ctx: Context, effect: dict[str, Any]) -> None:
 
 def _apply_speed(ctx: Context, effect: dict[str, Any]) -> None:
     from .movement_speeds import MODES
+    if save := effect.get("repeat_save"):  # it ends with a condition that carries the save
+        from .save_context import group
+        own = {key: value for key, value in effect.items() if key != "repeat_save"}
+        name = ctx.action.display_name
+        group(ctx, {"name": name, "duration": effect["duration"], "effects": [own, {
+            "type": "condition", "condition": "slowed", "applies_to": effect.get("applies_to"), "duration": effect["duration"],
+            "condition_data": {"label": f"{name}: lower Speed"}, "repeat_save": save}]})
+        return
     mode = effect.get("movement_mode")
     if mode == "choose":
         selected = effect.get("selected_options")
@@ -7492,7 +7571,7 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
     or ``only`` those named; ``any_weapon``: whether or not its tags allow it; ``paid``: it is the turn's own method, and a major
     one expends Martial Focus; ``landed``: one more result of a save already failed; ``of_last``: what the weapon it struck with before this
     one allows, without damage of its own, a major one for Martial Focus; ``remember`` on an exchange keeps a matching Method
-    of the weapon put away until the next turn. With of_last set to "exchange", offer either weapon’s methods this turn.
+    of the weapon put away for a minute. With of_last set to "exchange", offer either weapon’s methods this turn.
     ``remembered`` offers that pick on a hit with the new weapon."""
     from .effect_choose_from import choose_from
     from .factory_compiler import _method_rider, _weapon_rules, weapon_item
@@ -7510,7 +7589,7 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
         matches = [name for name in _typed(ctx.engine, old).get("weapon_methods") or () if rules[name]["kind"] in effect["kinds"]]
         if matches and (chosen := pick(ctx.engine, ctx.actor, "method", effect["name"], matches, subject=ctx.actor, optional=True)):
             state(ctx, {"name": keep, "applies_to": "self", "label": chosen[0], "menu": new, "option": chosen[0],
-                        "duration": "until_start_of_your_next_turn"})
+                        "duration": "one_minute"})
             ctx.actor.turn_flags[flag] = ctx.engine.state.round_number
         return
     # The strike's own weapon: this attack's, or the one of the hit an on_event row answers.
@@ -7548,13 +7627,6 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
             {"label": name, **({"costs": [["resource:core.martial_focus", 1]]} if effect.get("of_last") and rules[name]["kind"] == "major" else {}),
              "effects": [*consume, _method_rider(name, rules[name], damage_type=weapon["damage_type"], key=ctx.typed.get("weapon_source_id") or source, free=free,
                                                         landed=bool(effect.get("landed")))]} for name in names]})
-
-
-def block_guard_against(ctx: Context, effect: dict[str, Any]) -> None:
-    """Guarding Method: the target's next attack against you before the start of your next turn has Disadvantage."""
-    if ctx.target is not None:
-        ctx.engine._add_modifier(ctx.target, ctx.source, "attack_mode_vs", "SET", f"DISADVANTAGE:{ctx.actor.entity_id}", "NEXT_ATTACK",
-                                 expires_on="START_OF_SOURCE_NEXT_TURN")
 
 
 def block_ignore_oa_from_target(ctx: Context, effect: dict[str, Any]) -> None:
@@ -8702,7 +8774,6 @@ BLOCKS: dict[str, Callable[[Context, dict[str, Any]], None]] = {
     "method_landed": method_landed,
     "choose_method": block_choose_method,
     "forgo_attacks": block_forgo_attacks,
-    "guard_against": block_guard_against,
     "ignore_oa_from_target": block_ignore_oa_from_target,
     "sweep": block_sweep,
     "take_weapon": block_take_weapon,
@@ -8862,10 +8933,13 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
                 previous_scope = getattr(packet, "area_harmful_scope", None)
                 packet.area_harmful_scope = harmful_effect_scope(
                     packet.typed.get("area") or {}, effect, inherited=previous_scope)
+                before = _laid(packet) if effect.get("repeat_save") or effect.get("parent_condition") else None
                 try:
                     dispatch(block, packet, effect)  # an interrupted Reaction's block contributes nothing
                 finally:
                     packet.area_harmful_scope = previous_scope
+                if before is not None:
+                    _ends_together(packet, effect, before)
             if effect.get("source_feature") and ctx.target is not None:
                 from .typed_numbers import authority_mechanics
                 feature = authority_mechanics().get(effect["source_feature"]) or {}
@@ -9702,12 +9776,24 @@ def reconcile(engine):
     Unlinked conditions (including legacy holds) are never changed. A stop
     condition stamped ``ends_with_instance`` by parent_instance_id ends with
     its parent instance the same way a linked hold ends with its parent hold.
+    A benefit held down with a condition comes back when that ends.
     """
+    from . import effect_endings
+
     while True:
         live = {iid for actor in engine.state.actors.values() for iid in actor.conditions}
         children = [(actor, iid, c) for actor in engine.state.actors.values()
                     for iid, c in actor.conditions.items()
                     if c.data.get("ends_with_instance") and c.data["ends_with_instance"] not in live]
+        for actor in engine.state.actors.values():
+            for mid, modifier in list(actor.modifiers.items()):
+                # a nested reconcile (the removal event's own hook) may have released it already
+                if modifier.ends_with_instance and modifier.ends_with_instance not in live and actor.modifiers.pop(mid, None):
+                    engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=modifier.source_actor_id, target_ids=(actor.entity_id,),
+                                         payload={"modifier_id": mid, "reason": "PARENT_CONDITION_ENDED"})
+            for row in actor.turn_flags.get(effect_endings.SUPPRESSED_FLAG) or []:
+                if row.get("ends_with_instance") and row["ends_with_instance"] not in live:
+                    effect_endings.restore_suppressed(engine, actor, row)
         if not children:
             break
         for actor, iid, condition in children:
@@ -11140,9 +11226,6 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
         old, new = ctx.formula("held_in_" + slug(name)), ctx.formula(eff["holds"])
         stored = min({"new": new, "best": max(old, new)}.get(eff.get("keeps"), old + new), ctx.formula(eff["most"]) if "most" in eff else 999)
         eff = {**eff, "holds": stored, "label": f"{eff.get('label') or name}: {stored}" if eff["holds"] != "newest_concentration" else eff["label"]}
-    longer = next((duration for held, duration in eff.get("lasts_while") or () if active(engine, actor, held)), None)
-    if longer:  # "your Standard persists while your Domain stands"
-        eff = {**eff, "duration": longer}
     if eff.get("maximum_hp"):  # {dice, formula, flat}: that many Hit Points more, or with "lose" its maximum is that much lower
         from . import maximum_hp  # "dealt": by what this use just dealt it (a list: only of these damage types)
         from .gate2_engine import dealt_since
@@ -11174,7 +11257,7 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                 continue
             eff = {**eff, "rule": {"flight_suspended": 1, "ends_on_move": support.entity_id}}
         # Replace the state whichever of the ability's options started it: a choose-one has one action per option.
-        remove_conditions(engine, subject, None, actor.entity_id, condition_id)
+        remove_conditions(engine, subject, None, actor.entity_id, condition_id, reason="REFRESHED")
         if eff.get("holds") == 0:
             continue  # nothing came in: nothing is stored
         if eff.get("kept"):  # only so many states of this family (the name before its last "_"): the oldest gives way
@@ -11188,7 +11271,7 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                                       **({"ends_with_instance": parent} if parent else {}),
                                       **({"attacker": ctx.typed.get("triggering_source_id")} if eff.get("keep_attacker") else {}),
                                       **({"lasts_inside": eff["lasts_inside"], "voice": eff.get("voice")} if eff.get("lasts_inside") else {}),
-                                      **({"place": eff["keep_place"]} if eff.get("keep_place") else {}),
+                                      **({"place": subject.position.model_dump(mode="json") if eff["keep_place"] == "bearer" else eff["keep_place"]} if eff.get("keep_place") else {}),
                                       **({"absorbs": reserve} if eff.get("absorbs") else {}),
                                       **({"other_end": ctx.target.entity_id} if eff.get("other_end") == "target" else {}),
                                       **({"other_end": ctx.typed["protects"]} if eff.get("other_end") == "protected" else {}),
@@ -11231,18 +11314,6 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                             current_delta=0 if spec.get("lose") else points)
     from .zones import sync_inside
     sync_inside(engine, ctx.source)  # what an area does only to creatures in this state, or while its owner is in it
-
-
-def prolong(ctx: Any, eff: dict[str, Any]) -> None:
-    """The user's states of these ``names`` that hold now last for ``duration`` from here."""
-    for name in eff["names"]:
-        held = active(ctx.engine, ctx.actor, name)
-        if held is not None:
-            remove_conditions(ctx.engine, ctx.actor, None, ctx.actor.entity_id, held.condition_id)
-            ctx.engine._apply_condition(ctx.actor, held.condition_id, held.source_definition_id, ctx.actor.entity_id,
-                                        expires_on=effect_expiry(ctx, eff, ctx.actor, condition=True) or "UNTIL_REMOVED", data=held.data)
-    from .zones import sync_inside
-    sync_inside(ctx.engine, ctx.source)
 
 
 def expired(engine: Any, holder: Any, condition: Any) -> None:

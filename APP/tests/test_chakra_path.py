@@ -332,3 +332,19 @@ def _move_between(attack, put_away):
         f.me_hits(attack)
     assert not f.me.bonus_action_available and f.me.position != start
     assert (0 in f.me.equipment_readiness.values()) is put_away
+
+
+def test_every_stolen_pulse_leaves_its_source_short_of_breath_and_the_same_theft_renews():
+    f = Fight(["tianxia.talent.drain." + name for name in ("draw_breath", "hollow_the_step")])
+    f.me.resource_maximums["resource:core.chakra"] = f.me.resources["resource:core.chakra"] = 40
+    feet = [f.e._effective_speed(who) for who in (f.me, f.foe)]
+    for _ in range(2):
+        h.ready(f.e)
+        h.script(f.e, [1] * 20)
+        with picking("Hollow the Step"):
+            h.use(f.e, "Draw Breath", h.FOE)
+        assert [f.e._effective_speed(who) for who in (f.me, f.foe)] == [feet[0] + 20, feet[1] - 20]
+        hp, f.me.reaction_available = f.foe.current_hp, False
+        f.heal(h.FOE, 20)  # twenty lost, half of it healed
+        assert f.foe.current_hp == hp - 10
+        f.next_round()

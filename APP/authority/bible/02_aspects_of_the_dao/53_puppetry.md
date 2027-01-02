@@ -24,10 +24,11 @@
   - **Nascent Soul (CL 17+):** AC 16 · HP `25 + 5×CL` · Speed 35 ft
   - Uses your Str/Dex save bonus and is immune to Poison, Psychic, Charmed, Frightened, and Exhaustion.
 - **Control Threads:** Default range **60 feet** (Body Refiners begin with touch, physical wires, or *Self-Marionette* until unlocking Projected Puppetry).
-- **Tension Marks & Responses:** Marking a creature/object with a **Tension Mark** (max 1 per target, lasts until end of your next turn) lets you spend the mark (no Action, 1/turn) for a **Tension Response**:
+- **Tension Marks & Responses:** Marking a creature/object with a **Tension Mark** (max 1 per target, lasts 1 minute) lets you spend the mark (no Action, 1/turn) for a **Tension Response**:
   - **Tug the Joint:** Str save or pull/push the marked creature **5 feet** horizontally (no Opportunity Attacks).
-  - **Cross the Limb:** Target has **Disadvantage** on its next attack roll before the end of its turn.
+  - **Cross the Limb:** Target has **Disadvantage** on its next attack roll within 1 minute.
   - **False Hand:** Puppet uses the **Help** action to grant an adjacent ally Advantage on its next attack or check.
+- **One Last Bow:** When a creature with your Tension Mark drops to 0 Hit Points, the strings take one more step. Once a round, make a *Puppet Strike* from its space, without an action, against an enemy within 5 feet of it.
 
 ---
 
@@ -48,7 +49,7 @@ Drive your vessel to slash, slam, or skewer a foe (**Cultivation Attack** from t
 - **Foundation (CL 5–9):** `2d8 + key mod`
 - **Core Formation (CL 10–14):** `3d8 + key mod`
 - **Nascent Soul (CL 15–19):** `4d8 + key mod`
-- **Thread Snag:** On a hit, the target gains **1 Tension Mark** until the end of your next turn.
+- **Thread Snag:** On a hit, the target gains **1 Tension Mark**.
 
 ---
 
@@ -80,7 +81,7 @@ Drive your vessel to slash, slam, or skewer a foe (**Cultivation Attack** from t
 **Prerequisite:** CL 5+
 - **Thread the Weapon *(Reaction, spend Tension Mark)*:** When a marked foe makes a melee attack, Str save or reduce attack roll by `PB`, grant target `+2 AC`, or shift attacker 5 ft on a miss.
 - **Threaded Step Formation *(Thread)*:** Moving your vessel lets 1 willing ally within 5 feet of it shift **5 feet** without Opportunity Attacks from marked foes (1/turn).
-- **Grasping Marionette *(Vessel, Tension, Action)*:** Vessel Grapples a foe within 5 feet (Str/Dex save or **Grappled** until end of your next turn; Tension Mark on save).
+- **Grasping Marionette *(Vessel, Tension, Action)*:** Vessel Grapples a foe within 5 feet (Str/Dex save or **Grappled** for up to 1 minute, the save again at the end of each of its turns ends it; Tension Mark on save).
 - **Paper Soldier Battalion *(Vessel, CL 7+)*:** Designate a **10×10-ft swarm** of paper/wooden/bone dolls as one vessel—squeezes through 1-inch gaps, attacks any foe in or adjacent to its space, and automatically applies a **Tension Mark** to enemies starting their turn inside it.
 - **Voice Through the Doll *(Thread, CL 7+)*:** Speak and make Influence checks (using your Puppetry ability) through your active vessel.
 - **Knot the Knee *(Tension, CL 7+, Reaction)*:** Spend a Tension Mark when a marked foe moves 10+ feet: Dex save or it falls **Prone** after 5 feet (`-10 ft` Speed on save).
@@ -103,7 +104,7 @@ Glowing red silk lines descend from the sky, turning the battlefield into your s
 ### Core Stagecraft & Substitutions
 **Prerequisite:** CL 10+
 - **Marionette Substitution Body *(Substitute; Prereq: Substitute Harm Body, Reaction, 3 CP)*:** When targeted by an attack or harmful effect, **swap places** instantly with an active vessel within 60 feet—the vessel eats the attack instead.
-- **Enemy String Hook *(Tension, Projected, 2 CP)*:** Hit a Tension-marked foe with *Puppet Strike* or *Needle Rain* to tether it through your next turn. It can save (Str) at turn start or tear free as an Action.
+- **Enemy String Hook *(Tension, Projected, 2 CP)*:** Hit a Tension-marked foe with *Puppet Strike* or *Needle Rain* to tether it for 1 minute. It can save (Str) at turn start or tear free as an Action.
 - **Ten Thousand Fingers Scripture *(Thread)*:** *Thread the Object* moves `PB` Tiny objects anywhere within 30 ft.
 - **Iron-Coffin Puppet Shell *(Vessel)*:** Your vessel carries 1 willing Medium/Small ally inside with **Three-Quarters Cover** (Bonus Action to open/close; no Restraint if custom-fitted on a Long Rest).
 - **Puppet Drinks the Blow *(Substitute, Reaction)*:** Spend a Tension Mark when any creature within 5 feet of your vessel takes damage—reduce the damage by **`3d8 + key mod`** (vessel takes half the reduced amount).
@@ -141,7 +142,7 @@ Your fingertips trail golden-crimson threads and discarded frames snap to attent
 **Trigger:** You or an active Puppet Vessel within 120 feet is targeted by an attack, harmful effect, Domain, or Secret Inheritance.
 You reveal that the thread was never merely tied to wood—it was tied to motion itself:
 - Negate the triggering harm against yourself or your vessel completely by swapping it onto a decoy thread-echo (or redirect a single-target attack back at an enemy within 60 feet using your Cultivation Attack roll for **`14d10` Force + weapon damage**).
-- Immediately animate **3 Sovereign Spirit-Puppets** (`AC 15 + PB`, `HP 8 × CL`, Speed 40 ft) in unoccupied spaces within 60 feet for **1 minute (no Concentration)**—each immediately strikes an adjacent foe for **`5d12 + key mod` Force** and imposes **Restrained** (Str save), then fights under your command for the entire scene.
+- Immediately animate **3 Sovereign Spirit-Puppets** (`AC 15 + PB`, `HP 8 × CL`, Speed 40 ft) in unoccupied spaces within 60 feet for **1 minute (no Concentration)**—each immediately strikes an adjacent foe for **`5d12 + key mod` Force** and imposes **Restrained** for up to 1 minute (Str save, again at the end of each of its turns), then fights under your command for the entire scene.
 
 ---
 

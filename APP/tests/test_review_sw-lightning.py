@@ -214,16 +214,16 @@ def test_lava_spit_separates_impact_from_burning(cl,impact,burn):
     ground=[] if cl<5 else [{5:'2d6',11:'3d6',17:'4d6'}[cl]]  # Molten Terrain's own tick; Proficiency Bonus below CL 5
     assert _damage(engine)==[impact,burn,*ground]
     engine.end_turn()
-    assert not _conditions(foe,'burning')
+    assert _conditions(foe,'burning')  # until it is put out
 
 
-def test_molten_splash_deals_the_terrain_tick_and_cools_after_the_next_turn():
+def test_molten_splash_deals_the_terrain_tick_and_stays_for_a_minute():
     _,engine,_,foe=_fight('TAL_MAGMA_MAGMA_GLOB',cl=10)
     _cast(engine,'Magma Glob')
     engine.end_turn()
     assert _damage(engine)==['3d10+2','3d6'] and not _rolls(engine,'SAVE:')
     engine.end_turn();engine.end_turn()
-    assert _damage(engine)==['3d10+2','3d6'] and not zones.typed_zones(engine)
+    assert _damage(engine)==['3d10+2','3d6','3d6'] and zones.typed_zones(engine)
 
 
 @pytest.mark.parametrize('slug,prefix,dice',[

@@ -1,4 +1,105 @@
 {
+ "TAL_VERDANT_GROWTH_IT_GROWS_BY_ITSELF": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "subject": [
+     "marked growth mark",
+     "near sow living claim"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "mark": "Growth Mark",
+    "answers_own": true,
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       [
+        "marked pb growth mark",
+        "not marked closed roots"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Closed Roots",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "lasts_while": "marked pb growth mark"
+       },
+       {
+        "type": "ongoing",
+        "condition": "roots_closed",
+        "condition_label": "The roots have closed: Restrained",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "base_condition": "restrained",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "any",
+    "types": [
+     "fire"
+    ],
+    "least": 10,
+    "subject": "marked growth mark",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "all": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "roots_closed"
+     }
+    ]
+   }
+  ]
+ },
  "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
   "activation": {
    "economy": "no_action",
@@ -64,7 +165,11 @@
       "condition": "grappled",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "until_removed"
+      },
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
       }
      }
     ],
@@ -74,7 +179,7 @@
       "harmful": true,
       "applies_to": "target",
       "flat": -10,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -132,7 +237,7 @@
       "type": "deny_invisible",
       "harmful": true,
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -165,7 +270,7 @@
       "type": "advantage",
       "applies_to": "target",
       "on": "Perception, Survival, Nature and Medicine checks",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "check",
        "checks": [
@@ -227,9 +332,7 @@
      "climb_without_check": true
     },
     "stance": "helpful",
-    "duration": {
-     "kind": "until_end_of_your_next_turn"
-    }
+    "duration": "one_minute"
    }
   ],
   "target": {
@@ -314,7 +417,7 @@
     "harmful": true,
     "applies_to": "target",
     "flat": -10,
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "if_target_state",
@@ -329,7 +432,7 @@
       "harmful": true,
       "applies_to": "target",
       "flat": -5,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -389,7 +492,7 @@
         "condition": "sheltered",
         "condition_label": "Shelter: Half Cover",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "cover": 2
         }
@@ -403,7 +506,7 @@
         "type": "temp_hp",
         "applies_to": "target",
         "formula": "pb",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
@@ -420,7 +523,8 @@
          "center": "impact",
          "placed": true,
          "duration": {
-          "kind": "until_start_of_your_next_turn"
+          "kind": "minutes",
+          "amount": 1
          },
          "obscured": "light",
          "visual": {
@@ -599,7 +703,8 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB"
      }
@@ -1071,7 +1176,11 @@
         "type": "condition",
         "condition": "restrained",
         "applies_to": "target",
-        "expires_on": "END_OF_TARGET_NEXT_TURN"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
        },
        {
         "type": "stop_movement"
@@ -1321,7 +1430,7 @@
        "damage_types": [
         "poison"
        ],
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1600,7 +1709,7 @@
       "type": "advantage",
       "applies_to": "target",
       "on": "Athletics and Acrobatics checks",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "check",
        "checks": [
@@ -1684,7 +1793,8 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB"
      },
@@ -1784,7 +1894,7 @@
       "type": "advantage",
       "applies_to": "target",
       "on": "its next Constitution save against Poisoned, disease or Exhaustion",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "save",
        "next": true,
@@ -1828,7 +1938,7 @@
     },
     "duration": {
      "kind": "minutes",
-     "amount": 1
+     "amount": 10
     },
     "target": {
      "kind": "ally"
@@ -1862,7 +1972,7 @@
        "color": "#7fb3d5",
        "duration": {
         "kind": "minutes",
-        "amount": 1
+        "amount": 10
        }
       }
      }
@@ -2080,7 +2190,9 @@
         "mark": "Growth Mark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         },
         "stacking": "PB"
        }
@@ -2254,7 +2366,8 @@
             "applies_to": "target",
             "stacking": "PB",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ],
@@ -2369,7 +2482,7 @@
            "condition": "sheltered",
            "condition_label": "Shelter: Half Cover",
            "applies_to": "target",
-           "duration": "until_start_of_your_next_turn",
+           "duration": "one_minute",
            "rule": {
             "cover": 2
            }
@@ -2383,7 +2496,7 @@
            "type": "temp_hp",
            "applies_to": "target",
            "formula": "pb",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         },
@@ -2400,7 +2513,8 @@
             "center": "impact",
             "placed": true,
             "duration": {
-             "kind": "until_start_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             },
             "obscured": "light",
             "visual": {
@@ -2539,7 +2653,8 @@
       "mark": "Growth Mark",
       "applies_to": "attacker",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB"
      }
@@ -3140,7 +3255,8 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB"
      }
@@ -3178,7 +3294,8 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB",
       "count": 1
@@ -3188,7 +3305,8 @@
       "mark": "Thorned Warning",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -3209,7 +3327,8 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB",
       "count": 1
@@ -3219,7 +3338,8 @@
       "mark": "Thorned Warning",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -3391,7 +3511,8 @@
        "mark": "Growth Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_your_next_turn"
+        "kind": "minutes",
+        "amount": 1
        },
        "stacking": "PB"
       },
@@ -3834,10 +3955,11 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "concentration"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
-      "stacking": "PB",
-      "lasts_while": "ripening"
+      "stacking": "PB"
      }
     ]
    },
@@ -3884,10 +4006,11 @@
       "mark": "Growth Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "concentration"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
-      "stacking": "PB",
-      "lasts_while": "ripening"
+      "stacking": "PB"
      }
     ]
    }
@@ -4068,7 +4191,7 @@
     "count": "any",
     "choose": false,
     "sight": false,
-    "range_ft": 100,
+    "range_from_user": false,
     "requires_state": [
      [
       "near 10 sow living claim",

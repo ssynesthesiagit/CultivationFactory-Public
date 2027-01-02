@@ -190,8 +190,8 @@ def test_what_the_strike_breaks_is_lost(foe_knows, save, broken):
     f = fight(CT + "haymaker")
     attack(f, HIT, 3, LOW, LOW)
     attack(f, save, 3, 3, 3, button="Fierce Shout", target=None)
-    assert [c.expires_on for c in f.foe.conditions.values() if c.condition_id.endswith("speech_damaged")] == [
-        "UNTIL_REMOVED" if broken else f"END_OF_TURN_AT:{FOE}:1"]
+    hurt, = [c.expires_on for c in f.foe.conditions.values() if c.condition_id.endswith("speech_damaged")]
+    assert hurt == "UNTIL_REMOVED" if broken else hurt.startswith("START_OF_SLOT_AT")
 
 
 @pytest.mark.parametrize("healed,cured", [(FOE, True), (ALLY, False)])

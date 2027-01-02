@@ -85,6 +85,75 @@
       ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "attack": true,
+    "while": "digestive_mantle",
+    "limit": "none",
+    "effects": [
+     {
+      "type": "max_hp",
+      "applies_to": "target",
+      "formula": "-1*trigger_damage",
+      "adds_up": true,
+      "already_lost": true,
+      "label": "Eaten: lower Hit Point maximum",
+      "duration": "one_minute"
+     },
+     {
+      "type": "mark",
+      "mark": "Bitten",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.hunger.the_long_table_banquet",
+     "tianxia.talent.hunger.a_mouthful_of_the_living"
+    ],
+    "answers_own": true,
+    "limit": "none",
+    "effects": [
+     {
+      "type": "max_hp",
+      "applies_to": "target",
+      "formula": "-1*trigger_damage",
+      "adds_up": true,
+      "already_lost": true,
+      "label": "Eaten: lower Hit Point maximum",
+      "duration": "one_minute"
+     },
+     {
+      "type": "mark",
+      "mark": "Bitten",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "enemy",
+    "mark": "Bitten",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.satiety",
+      "flat": 1
+     }
+    ]
    }
   ],
   "options": [
@@ -3413,7 +3482,7 @@
      "poison",
      "necrotic"
     ],
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    }
   ],
   "upgrades": [
@@ -3812,10 +3881,7 @@
         "type": "general_flight",
         "applies_to": "self",
         "speed_ft": "walk",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6112,10 +6178,7 @@
         "type": "advantage",
         "applies_to": "self",
         "on": "Athletics and Strength checks",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "roll_target": {
          "kind": "check",
          "checks": [
@@ -6131,7 +6194,7 @@
        {
         "type": "stance",
         "name": "Beast Strength",
-        "rounds": 2,
+        "rounds": 10,
         "hit_riders": [
          {
           "attack_kinds": [
@@ -6202,10 +6265,7 @@
            "piercing",
            "slashing"
           ],
-          "duration": {
-           "kind": "rounds",
-           "amount": 2
-          },
+          "duration": "one_minute",
           "once_per_round": true,
           "min_cl": 5
          },
@@ -6218,10 +6278,7 @@
            "piercing",
            "slashing"
           ],
-          "duration": {
-           "kind": "rounds",
-           "amount": 2
-          },
+          "duration": "one_minute",
           "once_per_round": true,
           "max_cl": 4
          }
@@ -6236,10 +6293,7 @@
            "piercing",
            "slashing"
           ],
-          "duration": {
-           "kind": "rounds",
-           "amount": 2
-          },
+          "duration": "one_minute",
           "once_per_round": true
          }
         ]
@@ -6258,34 +6312,25 @@
         "type": "state",
         "name": "predator_step",
         "applies_to": "self",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "label": "Predator Step"
        },
        {
         "type": "speed",
         "applies_to": "self",
         "flat": 10,
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "condition",
         "applies_to": "self",
         "condition": "ignore_difficult",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "stance",
         "name": "Predator Step",
-        "rounds": 2,
+        "rounds": 10,
         "hit_riders": [
          {
           "attack_kinds": [
@@ -6325,10 +6370,7 @@
         "type": "advantage",
         "applies_to": "self",
         "on": "saving throws against poison and disease",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "against": [
@@ -6345,7 +6387,7 @@
        {
         "type": "stance",
         "name": "Venom Belly",
-        "rounds": 2,
+        "rounds": 10,
         "hit_riders": [
          {
           "attack_kinds": [
@@ -6400,16 +6442,13 @@
         "type": "state",
         "name": "furnace_belly",
         "applies_to": "self",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "label": "Furnace Belly"
        },
        {
         "type": "stance",
         "name": "Furnace Belly",
-        "rounds": 2,
+        "rounds": 10,
         "hit_riders": [
          {
           "attack_kinds": [
@@ -6449,20 +6488,14 @@
         "type": "state",
         "name": "iron_stomach",
         "applies_to": "self",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "label": "Iron Stomach"
        },
        {
         "type": "advantage",
         "applies_to": "self",
         "on": "saving throws against poison and disease",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "against": [
@@ -6492,10 +6525,7 @@
         "damage_types": [
          "acid"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6513,10 +6543,7 @@
         "damage_types": [
          "cold"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6534,10 +6561,7 @@
         "damage_types": [
          "fire"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6555,10 +6579,7 @@
         "damage_types": [
          "lightning"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6576,10 +6597,7 @@
         "damage_types": [
          "necrotic"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6597,10 +6615,7 @@
         "damage_types": [
          "poison"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6618,10 +6633,7 @@
         "damage_types": [
          "thunder"
         ],
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        }
+        "duration": "one_minute"
        },
        {
         "type": "remove_condition",
@@ -6637,10 +6649,7 @@
         "type": "advantage",
         "applies_to": "self",
         "on": "Constitution saving throws against exhaustion",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "against": [
@@ -10640,7 +10649,7 @@
           "type": "condition",
           "condition": "timed_trait",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "rule": {
             "speed_halved": true
@@ -10655,7 +10664,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -10666,7 +10679,7 @@
           "type": "condition",
           "condition": "timed_trait",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "rule": {
             "attacks_have": "DISADVANTAGE"

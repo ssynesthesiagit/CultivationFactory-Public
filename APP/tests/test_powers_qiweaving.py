@@ -158,3 +158,36 @@ def test_modulations_one_a_use_and_on_forged_techniques():
     costs = {a.display_name: dict(a.costs).get("resource:core.qi") for a in e.action_catalog.values()}
     assert (costs["Gale + Distant Modulation + Gentle Modulation"], costs["Gale + Shared Cost Scripture"]) == (4, 1)
     assert "Conflagration + Gentle Modulation" in costs and "Conflagration + Distant Modulation + Gentle Modulation" not in costs
+
+
+def test_a_loose_end_undoes_only_patterns_up_to_its_rank():
+    """One pattern unravelled leaves a thread out: a turn's start pulls the next one loose, the strongest holds, an Action ties it off."""
+    patterns = {"execution_platform": "sabers.battleline_arcs_execution_presence#execution_platform_presence",
+                "diamond_rime": "ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#diamond_rime_body",
+                "ninefold": "metal.ninefold_adamant_body_grounded_juggernaut_apex"}
+    f = Fight(["TAL_QIWEAVING_UNWEAVE_PATTERN"], allies=[T + name for name in patterns.values()], cl=10, qi=20)
+    f.ally.team_id = "team:b"
+
+    def worn():
+        return [name for name in patterns if any(name in str(c.condition_id) for c in f.ally.conditions.values())]
+
+    def turn_of(who):
+        while True:
+            use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)
+            if f.e.deciding_actor().entity_id == who:
+                return
+
+    turn_of(ALLY)
+    for word in ("Execution Platform", "Diamond Rime", "Ninefold"):
+        f.ally.resources.update(f.ally.resource_maximums)
+        f.ally.action_available = f.ally.bonus_action_available = True
+        use(f.e, next(c.display_name for c in f.e.legal_candidates() if word in c.display_name), None, actor_id=ALLY)
+    assert worn() == list(patterns)
+    turn_of(ME)
+    act(f, "Unweave Pattern: A pattern on a creature", ALLY, 19, 19)
+    assert worn() == ["diamond_rime", "ninefold"]
+    for _ in range(2):
+        turn_of(ALLY)
+        assert worn() == ["ninefold"]
+    use(f.e, "Break free", None, actor_id=ALLY)
+    assert not [c for c in f.ally.conditions.values() if "loose_end" in c.condition_id]

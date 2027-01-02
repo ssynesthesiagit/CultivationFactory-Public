@@ -21,7 +21,7 @@ A quartermaster on the south bank can tell how the crossing went by feeling the 
 
 - **Vessel.** Charge any item named in a Release that you carry, a willing ally carries or someone left unattended. You can keep up to **PB** vessels charged at once, emptying any you choose to make room. New charges from *Saturate Vessel* replace the old ones, and a vessel empties when destroyed or when its duration ends.
 - **Bearer.** Whoever wields the weapon or shield, wears the gear or holds the small item can spend its charges, even an enemy or someone without a Path. In a Release, “you” means the bearer, who supplies the action and chooses any Release the item allows. Each bearer gets **one Release per turn** across all vessels.
-- **Brimming.** At the end of your turn in combat, if you made no Release that turn, you may make one charged vessel you bear Brimming. It stays Brimming until it empties or someone spends a charge from it. On that spend, if you make a Release, add 1d10 to one roll of Saturation Dice or move up to 10 feet without provoking Opportunity Attacks after the Release.
+- **Brimming.** At the end of your turn in combat, if you made no Release that turn, you may make one charged vessel you bear Brimming. Choose a vessel that is already Brimming and it climbs: it gains another `1d10`, up to `3d10`. It stays Brimming until it empties or someone spends a charge from it. On that spend, if you make a Release, add all of its `d10`s (`1d10` if it never climbed) to one roll of Saturation Dice or move up to 10 feet without provoking Opportunity Attacks after the Release.
 - **Saturation Dice.** Use the maker's Chakra CL, key modifier, PB, Chakra Save DC, attack modifier and talents at the time of charging. Roll the dice below each time a rule calls for them. CP means Chakra Points.
 
 | Chakra CL | 1–4 | 5–9 | 10–14 | 15–19 | 20+ |
@@ -77,7 +77,7 @@ Snap your fingers to let the grip kick in its new owner's hand. The enemy makes 
 ### Stone Pot Burner
 **Release** | **Bonus Action** | **Range:** Touch | **Cost:** 1 charge
 
-Tip a charged cooking pot or medicine bowl to your lips or those of a living ally. The drinker gains the Saturation Dice + key modifier in Temporary HP and has Advantage on Constitution saves until the start of their next turn. You may pass the vessel to the drinker as part of the Release.
+Tip a charged cooking pot or medicine bowl to your lips or those of a living ally. The drinker gains the Saturation Dice + key modifier in Temporary HP and has Advantage on Constitution saves for 1 minute. You may pass the vessel to the drinker as part of the Release.
 
 ### Breath-Set Vessel
 **Augment on Saturate Vessel** | **Range:** 30 ft | **Cost:** +1 CP
@@ -148,7 +148,7 @@ By touch, set a single charge in a weapon, drum or charm. This charge powers onl
 
 **Release** | **Action** | **Range:** 60 ft | **Cost:** 1 charge
 
-Swing the vessel toward one creature you can see and make a ranged Cultivation Attack. On a hit, deal 9d8 Thunder damage and leave the target Dazed until the end of its next turn. Hit or miss, you can *Pass the Beat* to an ally within 5 feet of the target instead of yourself.
+Swing the vessel toward one creature you can see and make a ranged Cultivation Attack. On a hit, deal 9d8 Thunder damage and leave the target Dazed for up to 1 minute. It makes a Constitution save at the end of each of its turns, ending this on a success. Hit or miss, you can *Pass the Beat* to an ally within 5 feet of the target instead of yourself.
 
 ### Vessel Remembers the Hand
 **Passive** | **Range:** Your Tool-Surge vessels
@@ -186,7 +186,7 @@ Close your fist and empty one of your charged vessels the ally bears. A willing 
 ### Great Clan Battery Standard
 **Action** | **Area:** 120-ft Emanation | **Cost:** 15 Chakra Points | **Duration:** 1 minute | **Use Limit:** Once per week
 
-Strike the butt of an uncharged standard or spear you hold against the ground. Each enemy in the area makes a **Constitution save**, taking `16d10` Thunder damage and becoming **Stunned** until the end of its next turn on a failure, or taking half damage only on a success.
+Strike the butt of an uncharged standard or spear you hold against the ground. Each enemy in the area makes a **Constitution save**, taking `16d10` Thunder damage and becoming **Stunned** for up to 1 minute on a failure (another Constitution save at the end of each of its turns ends it), or taking half damage only on a success.
 
 **Shared charges.** The raised item serves as a standard and holds **twice your PB** in charges outside your vessel limit for the duration. You and allies within 120 feet who can see the raised standard can spend its charges on Strike-Surge with any weapon or unarmed strike, or Guard-Surge when hit, using the usual actions and Release limit. The shared charges vanish when you cease holding the standard, it is destroyed or you raise another standard.
 
@@ -206,7 +206,7 @@ When an ally you can see in range spends a weapon's last charge on your Strike-S
 ### Living Stone Rampart
 **Action** | **Range:** Touch | **Cost:** 10 Chakra Points and 1 charge
 
-Strike a shield or suit of armor bearing your charge with an open palm while you or a willing ally is using it. Enemies within 30 feet of you make a **Strength save**, taking `30d10` Force damage and becoming **Restrained** until the end of your next turn on a failure, or taking half damage only on a success. The bearer gains Temporary HP equal to half the damage rolled, rounded down.
+Strike a shield or suit of armor bearing your charge with an open palm while you or a willing ally is using it. Enemies within 30 feet of you make a **Strength save**, taking `30d10` Force damage and becoming **Restrained** for up to 1 minute on a failure (another Strength save at the end of each of its turns ends it), or taking half damage only on a success. The bearer gains Temporary HP equal to half the damage rolled, rounded down.
 
 ---
 

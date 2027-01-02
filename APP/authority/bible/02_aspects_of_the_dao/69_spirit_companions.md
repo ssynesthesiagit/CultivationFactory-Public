@@ -26,6 +26,7 @@
 - **Major Spirit Bond Limit:** Maintain **1 Major Spirit Bond** (Mortal–Foundation), **2** (Core Formation), or **3** (Nascent Soul) + **Minor Spirit Agreements** (`PB` small shrine/local spirits).
 - **Bond Strain (0–3):** Tracks tension, overuse, coercion, or Taboo breaches (`0` = stable; `1` = restless; `2` = demands Offering or loses 1 expression for the scene; `3` = crisis—refusal, backlash, broken seal, or possession pressure). Reduce Strain via Offerings, Oaths, and rest.
 - **Manifestation Limits:** A bonded spirit cannot manifest, act externally, or channel Nature Expressions while it is suppressed, sealed by a stronger hostile effect, banished, or recovering at 0 Hit Points inside its vessel, nor while its required Spirit Vessel or Hosting anchor is broken, destroyed, or outside your bond's operating range until repaired, restored, or recalled.
+- **Nobody Leaves Without a Word:** When your spirit's manifestation ends, by its time, by your call or at 0 Hit Points, its Nature stays in a **10-foot radius** around that spot for **1 minute**. You and your allies have **+1 AC** inside. An enemy that starts its turn there takes **`2 × PB`** Nature damage.
 
 ---
 
@@ -84,7 +85,7 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 ### It Steps Out in Person *(Covenant, Hosting)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 
-A Major Spirit bonded to you takes a body in range, beside any body it already wears: AC equal to your Save DC, `6 × CL` HP, Speed 30 feet. At once, and on each of your later turns without an action, it moves and strikes with your **Cultivation Attack** for **`3d8` + key mod** damage of its Nature (`4d8` CL 10, `6d8` CL 15). Once per turn, when it has struck, you may ask for a second strike, which adds 1 **Bond Strain**. At 3 Strain or 0 HP it goes home and the art ends.
+A Major Spirit bonded to you takes a body in range, beside any body it already wears: AC equal to your Save DC, `6 × CL` HP, Speed 30 feet. At once, and on each of your later turns without an action, it moves and strikes with your **Cultivation Attack** for **`3d8` + key mod** damage of its Nature (`4d8` CL 10, `6d8` CL 15). Once per turn, when it has struck within 60 feet of you, you may ask for a second strike, which adds 1 **Bond Strain**. At 3 Strain or 0 HP it goes home and the art ends.
 
 ---
 
@@ -96,7 +97,7 @@ A Major Spirit bonded to you takes a body in range, beside any body it already w
 - **Great Nature Expression *(Repeatable)*:** Teach a bonded spirit **1 Foundation talent** from its active Nature Aspects.
 - **Deep Hosting:** House a spirit in your dantian, spine, heart-blood, or weapon soul—granting **+2 AC**, **Resistance to 1 Nature damage type**, or **`+2d6` Nature damage** once per turn.
 - **Manifest Spirit Domain *(Action, 60 ft or spirit's space, 20-ft radius, Conc 1 min, 3 CP)*:** Project a miniature field of your spirit's Nature (e.g., grasping blood-petals, ghostly command banners, mist-lanterns)—granting allies `+1 AC`/Advantage on 1 theme save and forcing enemies entering/starting inside to make a **Constitution or Dexterity save** (matching the spirit's Nature when cast) or take **`5d8` Nature damage** (`7d8` CL 15) and `-10 ft` Speed (half damage and no Speed reduction on success).
-- **Pact-Brother Battle Rhythm:** 1/round when you and a Covenant spirit both damage the same foe, choose: **-1 Bond Strain**, grant **Advantage** on the next attack vs that foe, or shift you/the spirit **10 feet** freely.
+- **Pact-Brother Battle Rhythm:** 1/round when you and a Covenant spirit both damage the same foe, choose: **-1 Bond Strain**, grant **Advantage** on the next attack vs that foe within 1 minute, or shift you/the spirit **10 feet** freely.
 - **Spirit Body:** Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**, **1 Nature Damage Resistance**, a Fly/Swim/Burrow/Incorporeal speed, or full object manipulation.
 - **Court of Small Spirits & Spirit Court Command:** Coordinate Minor Spirit Agreements to scout districts, watch camps, or lend `+1`/bonus range to your Major Spirit's actions.
 - **Exorcist's Mercy, Possession Contest, Unjust Chain Reversal & Name-Binding *(Restricted)*:** Suppress hostile hosting/possession without killing the spirit; Reaction to tip possession contests; turn a broken *Binding Seal* back onto its cruel binder (`PB + key mod` Psychic + blocks commands); bind via partial True Name.
@@ -133,7 +134,7 @@ Send your bonded spirit into one enemy, which makes a Charisma save. On a failur
 **Prerequisite:** CL 17+, a willing Major Spirit Bond, GM approval
 Choose one willing Major Spirit Bond—your bond transcends mastery, hosting, or servitude into true dual sovereignty:
 - You and the spirit each swear an Oath; while both hold, **Bond Strain drops by 1 every Long Rest** and **cannot reach Crisis (3)** from ordinary combat overuse.
-- **Dual Dao Convergence (1/Short Rest, No Action):** When you or your spirit takes an Action, the other immediately acts **simultaneously** (unleashing a full Nature Expression or attack at **-3 CP**, min 0) and both of you gain **Immunity to banishment, possession, and forced separation** until the end of your next turn.
+- **Dual Dao Convergence (1/Short Rest, No Action):** When you or your spirit takes an Action, the other immediately acts **simultaneously** (unleashing a full Nature Expression or attack at **-3 CP**, min 0) and both of you gain **Immunity to banishment, possession, and forced separation** for 1 minute.
 - Once per week, when you or your spirit would fall to 0 HP, the fallen partner keeps **50 HP** and the other heals **50 HP**. Foes within 30 ft of the fallen take **`12d10` Nature** (Constitution save for half).
 
 ---

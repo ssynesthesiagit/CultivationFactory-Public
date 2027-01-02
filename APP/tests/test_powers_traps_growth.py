@@ -78,6 +78,28 @@ def test_traps_spring_when_a_foe_walks_in():
         assert any(c.condition_id.endswith("prone") for c in f.foe.conditions.values()) is prone, (ids, dice)
 
 
+def test_a_trap_gathers_one_of_its_dice_every_round_it_waits():
+    from combat import prefight
+    from combat.traps import owned
+    lost_after = []
+    for waits in (0, 2, 6, "set before the fight"):
+        f = fight(["TRAP_BASE_SET_TRAP", "TRAP_BASE_DART_MECHANISM"], cl=5)
+        if waits == "set before the fight":
+            options = prefight.options(f.e.action_catalog.values(), ME)
+            with picking("Dart Mechanism"):
+                prefight.cast(f.e, f.me, {"prefight": {"picks": [options[0]["action_id"]], "options": options}})
+            at = next(zone.center for zone in owned(f.e, f.me) if zone.trigger_profile["name"] == "Dart Mechanism")
+        else:
+            f.me_uses("Dart Mechanism: Dart at 4,5")
+            for _ in range(waits):
+                turns(f)
+            at = f.me.position.model_copy(update={"x": 4, "y": 5})
+        f.foe.position, hp = at.model_copy(update={"x": at.x + 1}), f.foe.current_hp
+        foe_walks(f, (at.x, at.y), [18] + [1] * 9)
+        lost_after.append(lost(f, hp))
+    assert [amount - lost_after[0] for amount in lost_after] == [0, 2, 4, 4]  # at most the Proficiency Bonus
+
+
 def test_a_trap_leaves_its_makers_side_alone():
     f = fight(["TRAP_BASE_SET_TRAP", "TRAP_BASE_TRIPWIRE"], cl=5)
     f.ally.position = f.ally.position.model_copy(update={"x": 4, "y": 7})

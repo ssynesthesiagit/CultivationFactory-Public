@@ -14,7 +14,41 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "new_family": true,
+    "on_it": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Wrong Guard",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "new_family": false,
+    "on_it": true,
+    "subject": "marked Wrong Guard",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wrong Guard",
+      "applies_to": "target",
+      "all": true
+     }
+    ]
+   }
+  ]
  },
  "WEAPONS_BASE_READY_THE_IMPLEMENT": {
   "activation": {
@@ -491,7 +525,7 @@
       "type": "held_at_distance",
       "applies_to": "target",
       "mode": "farther",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "escape_option",
@@ -752,8 +786,7 @@
          "attack_penalty": -2
         },
         "turn_start_effects": [],
-        "duration": "instant",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -1410,7 +1443,7 @@
       "amount": 2,
       "vs": true,
       "consume": "next",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "facing": "within 5"
      }
     ]
@@ -1548,7 +1581,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -1557,7 +1590,7 @@
       "roll": "attacked",
       "amount": -1,
       "consume": "next",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1650,7 +1683,7 @@
        "kind": "opportunity_attack",
        "next": true
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1742,7 +1775,7 @@
       "name": "gun_ready",
       "label": "Gun: ready after the Dodge",
       "applies_to": "self",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1869,7 +1902,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "duan_cha_pinned",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "condition_data": {
        "label": "Duan Cha: pinned",
        "rule": {
@@ -2022,7 +2055,7 @@
       "roll": "attack",
       "amount": 2,
       "consume": "next",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "melee": true,
@@ -2134,14 +2167,13 @@
       ],
       "name": "Dao",
       "walked_ft": 10,
-      "limit": "once_per_turn",
       "effects": [
        {
         "type": "mark",
         "mark": "Guard Pressured",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ]

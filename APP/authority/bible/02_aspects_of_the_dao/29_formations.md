@@ -360,20 +360,21 @@ There is now a standing array with a radius of 60 feet where you were working. I
 
 ### Pulse Array & Collapse Array
 - **Pulse Array (Bonus Action, Range 120 ft, 0 CP):** If the gates of the array are open, turn its ring by up to one step (two at CL 10, three at CL 15). Then trigger the active **Pulse** of one installed Pattern Layer inside an active array you control. Either half may be left out.
+- **The House Keeps What It Has:** What a Pulse does to an enemy holds for 1 minute while that enemy stays in the array. It ends when the enemy leaves or when a kind gate touches it, so mind which way you turn the ring. Against Locking Gate, Binding Array and Long Corridor it also saves again at the end of each of its turns.
 - **Collapse Array (No Action, 120 ft):** Dismiss your arrays harmlessly on your turn.
 
 ### Basic Patterns *(Choose 1 Free; Learn More via Additional Pattern)*
-1. **Locking Gate:** *Passive:* Enemy difficult terrain. *Pulse:* One enemy inside saves (Strength) or Speed drops to **0** until your next turn (`−10 ft` on success).
-2. **Sensing Eye:** *Passive:* Know entry/exit and creature count within 1 mile. *Pulse:* Pinpoint one creature inside (ignores Invisibility/Hidden) until your next turn.
+1. **Locking Gate:** *Passive:* Enemy difficult terrain. *Pulse:* One enemy inside saves (Strength) or its Speed is **0** (on a success `−10 ft` until your next turn).
+2. **Sensing Eye:** *Passive:* Know entry/exit and creature count within 1 mile. *Pulse:* Pinpoint one creature inside (ignores Invisibility/Hidden).
 3. **Veiled Road:** *Passive:* Outsiders have Disadvantage on visual Perception into the array. *Pulse:* One ally inside shifts **10 feet** freely or takes the **Hide** action.
 4. **Nourishing Cycle:** *Passive:* Bloodied allies starting turn inside gain **`PB` Temp HP**. *Pulse:* Heal one ally inside **`1d8 + key mod` HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15; 1/SR per ally).
 5. **Suppressing Vein:** *Passive:* Enemies have Disadvantage on Concentration saves from ally damage. *Pulse:* One enemy saves (Charisma) or cannot spend CP on Reactions/Counters (`+1 CP` on next spend on pass).
 6. **Killing Line:** *Passive:* Enemies entering or starting turn inside take **`PB` damage** (1/turn; chosen type). *Pulse:* Formation Attack vs one enemy inside dealing **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 7. **Crooked Floor:** *Passive:* An enemy that ends its turn inside slides 5 feet in the direction you chose when you set the array. *Pulse:* One enemy inside saves (Strength) or you move it **10 feet** inside the array (`5 ft` on success). The gate it enters touches it.
-8. **Paper Wall:** *Passive:* Allies inside have Half Cover against attacks from outside. *Pulse:* Until your next turn a wall 10 feet high stands on the line between two neighbouring gates, from the Eye to the edge. It blocks movement and sight (AC 13, HP `2 × CL`).
+8. **Paper Wall:** *Passive:* Allies inside have Half Cover against attacks from outside. *Pulse:* A wall 10 feet high stands for 1 minute, or until you Pulse it again, on the line between two neighbouring gates, from the Eye to the edge. It blocks movement and sight (AC 13, HP `2 × CL`).
 9. **Counting Frame:** *Passive:* When a gate touches an enemy, or an ally hits an enemy inside, one bead slides across, once on each turn, up to `PB` beads. *Pulse:* Empty the frame. One enemy inside saves (Dexterity) or takes **`1d6` per bead** (`1d8` CL 5, `1d10` CL 10, `1d12` CL 15), half on success.
 10. **Drum Under the Floor:** *Passive:* Allies who start their turn inside have `+10 ft` Speed until its end. *Pulse (1 CP):* One ally inside may use its Reaction to make one weapon attack or one 0-CP Aspect attack.
-11. **Double in the Pond:** *Passive:* The first attack from outside against an ally inside in each round has Disadvantage. *Pulse:* You or one ally inside leaves a reflection. The next attack roll against that creature before your next turn has Disadvantage, and if it misses, the creature may move 10 feet without provoking.
+11. **Double in the Pond:** *Passive:* The first attack from outside against an ally inside in each round has Disadvantage. *Pulse:* You or one ally inside leaves a reflection. The next attack roll against that creature within 1 minute has Disadvantage, and if it misses, the creature may move 10 feet without provoking.
 
 **Three masters of CL 7.** One has *Crooked Floor*, Carries under Block, and never does any damage herself; people just keep walking into things. One has *Paper Wall* and *Double in the Pond*, and his side has not lost anybody since spring. One has *Counting Frame*, a hot array and no friends within 20 feet, by agreement.
 
@@ -418,11 +419,11 @@ Set Combat Arrays at **60-ft range** with up to **3 spiritual Nodes** (no physic
 ### New Pattern Layers & Layering
 **Prerequisite:** CL 5+
 - **Layered Pattern (+2 CP):** Install **two Pattern Layers** into one array (choose which one to Pulse each turn).
-- **Harmonized Pulse (*Layered Pattern*, +1 CP on Pulse):** Overcharge one installed Pattern's Passive until the start of your next turn: **Locking Gate Pattern** (hostile creatures spend an extra 5 feet of movement for each 5 feet moved inside), **Sensing Eye Pattern** (Invisible creatures inside gain no unseen-attacker Advantage against you or keyed allies), **Veiled Road Pattern** (one keyed ally inside gains Half Cover), **Nourishing Cycle Pattern** (`+PB` healing/Temp HP), **Suppressing Vein Pattern** (the first hostile creature to spend CP inside before your next turn must pass a Charisma save or lose 1 additional CP), or **Killing Line Pattern** (add `+PB` to the array's first damage roll before your next turn).
-- **Binding Array *(Pattern)*:** *Passive:* Disadvantage escaping ally Grapples/Restraints. *Pulse:* Strength save or **Restrained** until end of its next turn (`−10 ft` Speed on pass).
-- **Sealing Gate Pattern *(Pattern)*:** *Passive:* Teleporting into/out of/through the array requires a Charisma save (failure wastes action/CP). *Pulse:* Charisma save or **cannot teleport, plane-shift, or phase** until your next turn.
-- **Elemental Killing Array (*Killing Line*):** Pair *Killing Line* with another Aspect you know to use its damage type and apply one matching once-per-turn secondary effect until the start of your next turn: **Fire or Ash** (target cannot regain HP), **Water or Ice** (target's Speed drops by 10 feet), **Sand or Earth** (target cannot take the Dash action), **Lightning or Thunder** (target cannot take Reactions), **Radiance** (target cannot benefit from Invisible), **Shadow or Dark** (Disadvantage on its next Wisdom [Perception] check), **Blood or Poison** (Disadvantage on its next Constitution save), or **Force/Air** (push a Large or smaller target 5 feet along a Flow Line).
-- **Long Corridor *(Pattern)*:** *Passive:* For enemies the array is longer than it looks: their attacks and techniques that cross more than 15 feet of it have Disadvantage on attack rolls, and your side has Advantage on saves against them. *Pulse:* Wisdom save, or the enemy can't come closer to one creature or Node of your choice until the end of its next turn.
+- **Harmonized Pulse (*Layered Pattern*, +1 CP on Pulse):** Overcharge one installed Pattern's Passive for 1 minute or until you overcharge another: **Locking Gate Pattern** (hostile creatures spend an extra 5 feet of movement for each 5 feet moved inside), **Sensing Eye Pattern** (Invisible creatures inside gain no unseen-attacker Advantage against you or keyed allies), **Veiled Road Pattern** (one keyed ally inside gains Half Cover), **Nourishing Cycle Pattern** (`+PB` healing/Temp HP), **Suppressing Vein Pattern** (the next hostile creature to spend CP inside must pass a Charisma save or lose 1 additional CP), or **Killing Line Pattern** (add `+PB` to the array's next damage roll).
+- **Binding Array *(Pattern)*:** *Passive:* Disadvantage escaping ally Grapples/Restraints. *Pulse:* Strength save or **Restrained** (on a success `−10 ft` Speed until the end of its next turn).
+- **Sealing Gate Pattern *(Pattern)*:** *Passive:* Teleporting into/out of/through the array requires a Charisma save (failure wastes action/CP). *Pulse:* Charisma save or **cannot teleport, plane-shift, or phase**.
+- **Elemental Killing Array (*Killing Line*):** Pair *Killing Line* with another Aspect you know to use its damage type and apply one matching once-per-turn secondary effect, which holds like a Pulse: **Fire or Ash** (target cannot regain HP), **Water or Ice** (target's Speed drops by 10 feet), **Sand or Earth** (target cannot take the Dash action), **Lightning or Thunder** (target cannot take Reactions), **Radiance** (target cannot benefit from Invisible), **Shadow or Dark** (Disadvantage on its next Wisdom [Perception] check within 1 minute), **Blood or Poison** (Disadvantage on its next Constitution save within 1 minute), or **Force/Air** (push a Large or smaller target 5 feet along a Flow Line).
+- **Long Corridor *(Pattern)*:** *Passive:* For enemies the array is longer than it looks: their attacks and techniques that cross more than 15 feet of it have Disadvantage on attack rolls, and your side has Advantage on saves against them. *Pulse:* Wisdom save, or the enemy can't come closer to one creature or Node of your choice.
 - **Second Bell *(Pattern)*:** *Passive:* Enemies have Disadvantage on the second save they make against your gates in the same round. *Pulse:* The last gate that touched an enemy inside since your previous turn touches it again. Death can't be rung twice.
 
 ### Gate, Pulse & Prepared Mastery
@@ -478,12 +479,12 @@ Manifest a complete 9-Node battlefield Domain with **two Pattern Layers** (allie
 When you open the gates of an array, you may let any two of them change places. They stay so until the array closes. Most masters choose Open and Death. The good ones choose Life and Harm.
 
 ### Wear This Door *(Gate)*
-**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
+**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** 6 CP
 One enemy makes a Charisma save. On a failure you hang Harm, Block, Fright or Death on it, with the Lot that you have buried under that gate, if any. It needs no array. At the start of each of its turns, wherever it is, the gate touches it, and Death stays Death. It repeats the Charisma save at the end of each of its turns, and throws the door off on a success.
 
 ### Crack the Vein *(Pulse)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 60-foot line, 10 feet wide, from the Eye or a Node of yours within 120 ft | **Cost:** 7 CP
-The ground opens along the line. Enemies in it make a Dexterity save and take `9d8` damage on a failure or half on a success (`11d8` on a vein that you have tapped). Its type is that of any Phase you have buried, or Force. Until your next turn the line is Difficult Terrain for enemies.
+The ground opens along the line. Enemies in it make a Dexterity save and take `9d8` damage on a failure or half on a success (`11d8` on a vein that you have tapped). Its type is that of any Phase you have buried, or Force. For 1 minute the line is Difficult Terrain for enemies.
 
 ---
 
@@ -501,7 +502,7 @@ Become the living Array Eye of an unfolding earth-and-heaven diagram (grounded a
 
 ### Nine Palaces Killing Array, Mountain-Sealing Great Array & Battlefield Reversal
 **Prerequisite:** CL 15+
-- **Nine Palaces Killing Array (*Killing Line*):** Pulse *Killing Line* against **three enemies** at once for **`5d10 + key mod`** each; hitting 2+ snaps a persistent Flow Line between them until the start of your next turn, dealing **`6d8`** to every enemy along the line immediately (Dexterity save for half) and dealing automatic **`CL` Force damage (no save)** whenever a hostile creature crosses the line.
+- **Nine Palaces Killing Array (*Killing Line*):** Pulse *Killing Line* against **three enemies** at once for **`5d10 + key mod`** each; hitting 2+ snaps a persistent Flow Line between them for 1 minute or until you snap a new one, dealing **`6d8`** to every enemy along the line immediately (Dexterity save for half) and dealing automatic **`CL` Force damage (no save)** whenever a hostile creature crosses the line.
 - **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`10d8` Force** on failed escape attempts.
 - **Turn the Battlefield Inside Out (Action, 120 ft, 7 CP, 1/LR):** Force any number of enemies inside your array to save (Wisdom) or **swap positions** with equal keyed allies inside the array.
 - **Array That Swallows the Attack (*Formation Devours Technique*, +3 CP):** Each devoured attack banks **`7d8` Force** for 1 minute (up to **`12d8`**). Discharge it on a Pulse as a Formation Attack.
@@ -527,7 +528,7 @@ Set a Prepared Array at home with everything you want in it, pay for it, and rol
 **Prerequisite:** CL 17+, *Sovereign of the World-Diagram*, *Heavenly Grand Formation*, world-array scripture | **Action (combat) or 1-Minute Rite** | **Area:** 300-ft-radius sphere | **Duration:** 1 minute (combat) or 24 hours (prepared) | **Cost:** 15 CP | **Use Limit:** Once per week
 Impose a complete heaven-and-earth diagram over the entire battlefield:
 - Activate up to **four Pattern Layers** simultaneously with indestructible spiritual Anchors during combat; enemies inside cannot teleport or leave without passing a Charisma save; allies gain `+2 AC` and free 30-ft *Formation Step* each turn.
-- Once during the duration, unleash a **Grand Convergence Pulse** (Action) targeting every enemy inside (Dexterity save): **Fail** = **`15d10` Force/elemental damage**, **Restrained** until end of its next turn, and stripped of one active non-Secret buff; **Success** = half damage only.
+- Once during the duration, unleash a **Grand Convergence Pulse** (Action) targeting every enemy inside (Dexterity save): **Fail** = **`15d10` Force/elemental damage**, **Restrained** for up to 1 minute (Dexterity save at the end of each of its turns ends it), and stripped of one active non-Secret buff; **Success** = half damage only.
 - **World Laws:** When unfolding the diagram, you may also select up to five of the following World Laws to govern the area (pulsing one Pattern Layer or World Law free once on each of your turns):
   - **Law of the Eye:** Know the exact position of every creature inside unless shielded by a Secret technique or stronger authority (does not reveal thoughts, stats, or secrets).
   - **Law of the Gate:** Keyed allies may teleport up to 60 feet within the area as a Bonus Action; enemies attempting to teleport into, out of, or through the area must pass a Charisma save or the teleport fails.

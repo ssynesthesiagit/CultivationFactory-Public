@@ -81,7 +81,7 @@ RULE_HARM = {
     "no_concentration": 3, "no_cp_regain": 2, "healing_halved": 2, "speed_halved": 2, "cost_plus": 2, "bars_techniques": 2, "bars_features": 2,
     "flight_disabled": 2, "no_approach": 2, "held_to_nearest_foe": 2, "immunity_as_resistance": 2, "shield_useless": 2, "ranged_attacks_have": 2,
     "healing_minus_source_pb": 1, "temp_hp_denied": 1, "no_ally_help": 1, "no_benefit_from": 1, "no_invisible": 1, "no_teleport": 1, "no_dash": 1,
-    "no_opportunity_attacks": 1, "cant_hear": 1}
+    "no_opportunity_attacks": 1, "cant_hear": 1, "resistance_lost": 1}
 WEAKENS = {"ability_lockout": 4, "suppress_system": 4, "healing_reduction": 2, "suppress_resistance": 2, "held_at_distance": 2, "mark": 2}
 STAYS = 2  # a weakness that lasts a minute, against one that is gone with the next turn; halfway between with a save each turn
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")
@@ -296,6 +296,22 @@ def damage_against(action: Any, owner_id: str, target: Any) -> int:
 
     parts = action.parameters.get("gated_damage") or ()
     return int(action.parameters.get("expected_damage") or 0) - sum(amount for gate, amount in parts if not meets(gate))
+
+
+# What any enemy may do; other kinds of harm are worth a shelter once an enemy has shown them.
+EXPECTED_HARM = frozenset({"bludgeoning", "piercing", "slashing", "forced_movement", "prone", "grappled"})
+FULL_SHELTER = 8  # points for a shelter from every kind of harm its side has met so far
+
+
+def sheltered(row: dict[str, Any]) -> set[str]:
+    """The kinds of harm a row shelters from: damage types, conditions and what a save is made against."""
+    if row["type"] in ("resistance", "immunity"):
+        kinds = (*(row.get("damage_types") or ()), *(row.get("conditions") or ()))
+    elif row["type"] == "advantage":
+        kinds = (row.get("roll_target") or {}).get("against") or ()
+    else:
+        kinds = ()
+    return {kind.lower().removeprefix("damage:") for kind in kinds}
 
 
 def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy: str = "action", target_kind: str = "") -> int:

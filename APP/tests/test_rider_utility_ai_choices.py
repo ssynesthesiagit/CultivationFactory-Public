@@ -181,8 +181,8 @@ def test_the_reliable_replacement_floor_survives_its_own_execution():
         assert marked == (not success)
 
 
-def test_an_edge_for_the_rest_of_the_turn_comes_before_the_strike_or_not_at_all():
-    """A Feint's Advantage ends with the turn: taken first it helps the strike, after the last one it is wasted."""
+def test_an_edge_for_the_next_roll_comes_before_the_strike():
+    """A Feint's Advantage waits for the next roll: taken first it helps this turn's strike, after the last one the next turn's."""
     engine, taken = _duel(_bundle(["TAL_FENCING_FEINT"], cl=8)), []
     engine.state.actors[FOE].current_hp = 12  # near its end: a fist counts for more than holding it
     while "End turn" not in taken:
@@ -192,7 +192,7 @@ def test_an_edge_for_the_rest_of_the_turn_comes_before_the_strike_or_not_at_all(
     assert taken == ["Feint", "Unarmed Strike", "End turn"]
     engine = _duel(_bundle(["TAL_FENCING_FEINT"], cl=8))
     engine.state.actors[ME].action_available = False
-    assert _decide(engine)[2].display_name == "End turn"
+    assert _decide(engine)[2].display_name == "Feint"
 
 
 def test_a_form_that_only_helps_later_is_worth_its_price_before_the_strike():

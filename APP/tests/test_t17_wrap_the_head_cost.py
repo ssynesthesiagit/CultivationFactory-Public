@@ -89,12 +89,12 @@ def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
     assert me.reaction_available is False, "a costed reaction still spends the Reaction"
     assert [e for e in event if e.event_type == "REACTION_RESOLVED"]
 
-    # (d) The hit is unchanged: normal damage, and Guard Pressured until the start of your next turn.
+    # (d) The hit is unchanged: normal damage, and Guard Pressured.
     attack = next(effect for effect in row["effects"] if effect["type"] == "attack")
     assert [effect["type"] for effect in attack["on_hit"]] == ["damage", "mark"]
     assert attack["on_hit"][0]["weapon_damage"] is True
     assert attack["on_hit"][1]["mark"] == "Guard Pressured"
-    assert attack["on_hit"][1]["duration"] == {"kind": "until_start_of_your_next_turn"}
+    assert attack["on_hit"][1]["duration"] == {"kind": "one_minute"}
 
     engine = W._engine(bundle)
     me, foe = engine.state.actors[W.ME], engine.state.actors[W.FOE]
@@ -113,5 +113,4 @@ def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
                            if c.condition_id == f"condition:typed.mark.guard_pressured.{W.ME}"), None)
             break
     assert marked is not None, "a landed counterattack leaves the target Guard Pressured"
-    assert marked.expires_on == "START_OF_MARKER_NEXT_TURN", "until the start of your next turn"
     assert bears_mark(foe, W.ME, "Guard Pressured")

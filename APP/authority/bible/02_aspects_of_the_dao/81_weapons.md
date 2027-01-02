@@ -21,14 +21,15 @@
 - **Martial Focus:** Way of Weapons uses **Martial Focus** for Major Weapon Methods and reversals (regain via *Adaptive Arsenal* or Short Rest).
 - **Weapon Methods *(1/turn on a weapon hit)*:** Match your weapon's tags to apply **1 Minor Method (0 Focus)** or **1 Major Method (expend Martial Focus)** (`Save DC = 8 + PB + attack mod`):
   - **Minor Methods:**
-    - *Guarding Method (Guard / Balanced Edge / Staff / Nonlethal):* Target's next attack against you within reach before your next turn has **Disadvantage**.
+    - *Guarding Method (Guard / Balanced Edge / Staff / Nonlethal):* Target's next attack against you within 1 minute has **Disadvantage**.
     - *Pressing Method (Cut / Smash / Thrust / Sweep):* Shift **5 feet** freely without provoking Opportunity Attacks from the target.
-    - *Measuring Method (Reach / Long / Projectile / Cast):* Gain **`+1` to hit** on your next attack against that target before the end of your next turn (or cut target's Speed by 5 ft).
+    - *Measuring Method (Reach / Long / Projectile / Cast):* Gain **`+1` to hit** on your next attack against that target within 1 minute (or cut target's Speed by 5 ft).
     - *Hidden Method (Concealed / Hidden):* Target cannot take **Reactions** against you until the start of your next turn (plus **`+PB` damage** if it hadn't seen the weapon yet).
   - **Major Methods *(Expend Focus)*:**
-    - *Hooking Method (Hooking / Pulling / Disarming / Flexible):* Str/Dex save or pull **10 ft**, deny **Reactions**, or impose **Disadvantage** on its next weapon attack.
-    - *Pinning Method (Pinning / Reach / Thrust):* Str/Dex save or target's **Speed becomes 0** until the start of your next turn.
-    - *Breaking Method (Armor-Breaking / Smash / Sword-Breaker / Break):* Str save or **`-2 AC`** on target's Shield/armor until the start of your next turn, or **`+2d6` bonus damage** to objects/Barriers.
+    - *Hooking Method (Hooking / Pulling / Disarming / Flexible):* Str/Dex save or pull **10 ft**, deny **Reactions** for up to 1 minute (with a new save at the end of each of its turns), or impose **Disadvantage** on its next weapon attack within 1 minute.
+    - *Pinning Method (Pinning / Reach / Thrust):* Str/Dex save or target's **Speed becomes 0** for up to 1 minute, with a new save at the end of each of its turns.
+    - *Breaking Method (Armor-Breaking / Smash / Sword-Breaker / Break):* Str save or **`-2 AC`** on target's Shield/armor for 1 minute, or **`+2d6` bonus damage** to objects/Barriers.
+- **The wrong guard:** A creature guards against the weapon you hit it with last. Each time you land a Method on it with a weapon of another family (axe, spear, staff, chain), its guard fits worse: **−1 AC** against you for 1 minute, up to **−3**. A Method with the same family sets it right again.
 
 ---
 
@@ -46,7 +47,7 @@
 - **Arsenal Student *(Repeatable)*:** Gain proficiency with **2 more weapons** or **1 whole Weapon Family**.
 - **Concealed Carry Method:** Advantage hiding Concealed weapons. Once per combat, hitting with a Hidden or Concealed weapon you drew this turn triggers *Hidden Method* for free.
 - **Hook, Catch, and Turn:** *Hooking Method* applies **2 results** on a failed save when using Hooking+Disarming or Flexible+Returning weapons.
-- **Iron Against Iron:** *Breaking Method* against a held weapon/shield forces a Str save or inflicts **`-2` to attacks** with that weapon until your next turn.
+- **Iron Against Iron:** *Breaking Method* against a held weapon/shield forces a Str save or inflicts **`-2` to attacks** with that weapon for 1 minute.
 - **Long Weapon Measure:** Reach weapons provoke **Opportunity Attacks when enemies ENTER your reach** (1/round).
 - **Soft Weapon Discipline:** No close-quarters Disadvantage with Flexible weapons; missing pulls the weapon safely back so the next Opportunity Attack against you has Disadvantage.
 - **Weapon Guard *(Reaction when hit in melee)*:** Add **`+2 AC`** (`+3` CL 10) against the triggering blow; if it misses, shift 5 ft or change grip.
@@ -60,15 +61,15 @@
 **Prerequisite:** CL 5+
 - **Body Armament Method:** Designate 1 proficient weapon as **body-bound** for Body Refining legality; 1/turn hitting with a Profile Specialty grants **`PB / 2` (rounded up) Temp HP**.
 - **Qi Conduit Method → Armament Conduit Initiate → Casting-Hand Weapon Method:** Prepare 1 proficient weapon as your **Conduit Weapon** and swing it using your **Path Cultivation Key Ability** (**STR, DEX, or CON** for Body Refining, **Intelligence/Charisma** for Qi, **Wisdom** for Spirit) for **both attack AND damage rolls**. *(Qi Cultivators spending CP on a Conduit strike also extend weapon/thrown range by +10 ft.)*
-- **Spirit Heirloom Method:** Bind a named/ancestral weapon as a Spirit Awakening resonance focus; hitting with it grants Advantage on your next Insight/Intimidation/History check vs the target.
+- **Spirit Heirloom Method:** Bind a named/ancestral weapon as a Spirit Awakening resonance focus; hitting with it grants Advantage on your next Insight/Intimidation/History check vs the target within 1 minute.
 - **Profile Specialist:** Learn **1 Weapon Profile Specialty** from the 32-Weapon Catalogue below (repeatable for additional profiles).
 
 ### Foundation Arsenal Mastery
 **Prerequisite:** CL 5+
 - **Adaptive Arsenal:** 1/turn switching to a different weapon family and hitting with its Method **regains Martial Focus**.
 - **Armory of the Road:** Attune up to **`PB` weapons** on a Short Rest—1/SR immediately draw a backup free if disarmed/broken.
-- **Binding Line:** *Hooking* or *Pinning Method* holds the foe tethered—cannot move farther from you without beating your Weapon Method DC (Str check).
-- **Break the Guard:** Use *Breaking Method* with any weapon against any foe (Str save or **−2 AC** until your next turn).
+- **Binding Line:** *Hooking* or *Pinning Method* holds the foe tethered for 1 minute: it cannot move farther from you until it beats your Weapon Method DC with an Action (Str check).
+- **Break the Guard:** Use *Breaking Method* with any weapon against any foe (Str save or **−2 AC** for 1 minute).
 - **Formation Weapon Drill:** While holding a Reach/Polearm/Staff weapon, adjacent allies gain Advantage vs forced movement.
 - **Returning Dart Line & Shifting Grip Scripture:** Retrieve corded/Returning Line weapons free (or leave attached 1 round); shift Versatile/Polearm/Flexible grips at turn start (**Close Grip**: no adjacent penalty; **Long Grip**: `+5 ft` reach; **Guard Grip**: `+1 AC`).
 
@@ -106,33 +107,33 @@ When taking a Foundation Weapon Specialty talent from the Weapon Catalogue below
 
 | Weapon | Class / Die / Type | Properties & Tags | Mastery / Maneuvers | Foundation Profile Specialty *(Requires Profile Specialist)* |
 |---|---|---|---|---|
-| **Jian (Straight Sword)** | Martial · `1d8` P/S | Finesse, Vers `1d10`, Balanced · *Cut, Thrust, Guard* | Sap · — | 1/turn after hitting without moving away, **`+2`** to next attack vs same foe |
+| **Jian (Straight Sword)** | Martial · `1d8` P/S | Finesse, Vers `1d10`, Balanced · *Cut, Thrust, Guard* | Sap · — | 1/turn after hitting without moving away, **`+2`** to next attack vs same foe within 1 minute |
 | **Duan Jian (Short Sword)** | Martial · `1d6` P/S | Finesse, Light, Concealed · *Cut, Thrust, Hidden* | Vex · — | 1/turn shift **5 ft** around an adjacent struck foe freely |
 | **Dao (Saber)** | Martial · `1d8` S | Vers `1d10`, Chopping · *Cut, Smash, Sweep* | Sap · — | Moving 10+ ft adds **`+PB` Slashing** (and *Guard Pressured* with Way of the Saber) |
 | **Duan Dao (Short Saber)** | Martial · `1d6` S | Light, Thrown 20/60, Paired · *Cut, Cast, Hidden* | Vex · — | Ignore close-quarters/cramped-space Disadvantage |
 | **Hu Die Dao (Butterfly Sabers)** | Martial · `1d6` S | Finesse, Light, Paired, Guarding · *Cut, Guard, Bind* | Nick · Disarm | 1/turn gain **`+1 AC`** vs struck foe while both hands are armed |
 | **Gou (Hook Swords)** | Exotic · `1d6` S | Finesse, Hooking, Paired · *Hook, Bind, Disarm* | Nick · Trip, Disarm | Hit forces Str save or target **cannot make Opportunity Attacks** vs you |
 | **Fu (Short Axe)** | Martial · `1d6` S | Light, Thrown 20/60, Armor-Break · *Smash, Cut, Cast* | Vex · — | 1/turn add **`+PB` damage** vs objects, shields, doors, or guard stances |
-| **Tie Jian (Iron Sword-Breaker)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed · *Smash, Bind, Break* | Push · Disarm | 1/SR missing by 1–2 still leaves target *Guard Pressured* / `-1 AC` next hit |
+| **Tie Jian (Iron Sword-Breaker)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed · *Smash, Bind, Break* | Push · Disarm | 1/SR missing by 1–2 still leaves target *Guard Pressured* for 1 minute / `-1 AC` against its next attacker |
 | **Tie Bian (Sectioned Iron Mace)** | Martial · `1d8` B | Sword-Breaker, Heavy-Headed, Ribbed · *Smash, Bind, Break* | Sap · Disarm | Add **`+PB` Bludgeoning** vs armored foes & read armor vs flesh defense |
 | **Chui (War Hammer)** | Martial · `1d8` B | Heavy-Headed, Str 13 · *Smash, Break, Guard* | Push · — | 1/turn hit forces Str save or push Large/smaller target **5 feet** |
-| **Tie Chi (Iron Ruler)** | Simple/Mart · `1d6` B | Finesse, Nonlethal, Disarming · *Guard, Bind, Disarm* | Sap · Disarm | Hit on casting/drawing foe gives Disadvantage on its next OA/counter |
+| **Tie Chi (Iron Ruler)** | Simple/Mart · `1d6` B | Finesse, Nonlethal, Disarming · *Guard, Bind, Disarm* | Sap · Disarm | Hit on casting/drawing foe gives Disadvantage on its next OA/counter within 1 minute |
 | **Bi Shou (Dagger)** | Simple · `1d4` P/S | Finesse, Light, Thrown 20/60, Concealed · *Thrust, Hidden* | Nick · — | 1/turn hitting with Advantage adds **`+PB` damage** |
 | **Zi-Wu (Deer Horn Knives)** | Exotic · `1d4` S | Finesse, Light, Paired, Disarming, Hooking · *Hook, Bind, Disarm* | Nick · Trip, Disarm | Reaction when missed in melee: free Disarm, Bind, or Shove attempt |
 | **Emei Ci (Emei Piercers)** | Exotic · `1d4` P | Finesse, Light, Concealed, Paired, Spinning · *Thrust, Hidden, Bind* | Nick · Disarm | Struck target cannot benefit from Hidden against you until your next turn |
 | **Qiang (Spear)** | Martial · `1d8` P | Reach, Two-Handed, Tassel · *Thrust, Guard, Pin* | Push · Trip, Pin | Reaction 1/round: strike an enemy entering your reach |
 | **Mao (Long Lance)** | Martial · `1d10` P | Reach, Heavy, Two-Handed, Mounted · *Thrust, Pin, Break* | Topple · Pin | Moving 20+ ft before a hit adds **`+1d6` Piercing** (1/turn) |
-| **Gun (Staff)** | Simple · `1d8` B | Two-Handed, Reach, Nonlethal · *Guard, Sweep, Smash* | Topple · — | Dodging adds **`+PB` damage** to your first hit before end of next turn |
+| **Gun (Staff)** | Simple · `1d8` B | Two-Handed, Reach, Nonlethal · *Guard, Sweep, Smash* | Topple · — | Dodging adds **`+PB` damage** to your first hit within 1 minute |
 | **Guandao (Moon Blade)** | Martial · `1d10` S | Reach, Heavy, Two-Handed, Sweeping · *Cut, Sweep, Smash* | Graze · Trip | Hit vs Large+ foe forces Str save or **`-10 ft` Speed** until next turn |
 | **Yue Ya Chan (Monk Spade)** | Exotic · `1d8` S/B | Reach, Two-Handed, Hooking, Sweeping · *Hook, Sweep, Guard* | Graze · Trip | Add **`+PB` damage** vs undead/spirits/corpses & sense spiritual unrest |
 | **Cha / Hu Cha (Tiger Fork)** | Martial · `1d8` P | Reach, Two-Handed, Pinning · *Pin, Thrust, Bind* | Push · Trip, Pin | Str save or target's weapon/natural attack has Disadvantage vs you 1 round |
-| **Duan Cha (Short Trident)** | Martial · `1d6` P | Light, Thrown 20/60, Pinning · *Pin, Thrust, Cast* | Topple · Pin | Adjacent/grapple hit gives foe Disadvantage on next Grapple/Shove |
+| **Duan Cha (Short Trident)** | Martial · `1d6` P | Light, Thrown 20/60, Pinning · *Pin, Thrust, Cast* | Topple · Pin | Adjacent/grapple hit gives foe Disadvantage on Grapples and Shoves for 1 minute |
 | **Ji (Halberd)** | Martial · `1d10` P/S | Reach, Heavy, Two-Handed, Hooking · *Thrust, Hook, Cut* | Cleave · Trip | Hit vs mounted/flying/charging foe cuts its Speed by **10 feet** |
 | **Ge (Dagger-Axe)** | Martial · `1d8` S | Reach, Two-Handed, Hooking, Pulling · *Hook, Cut, Sweep* | Graze · Trip, Pull | Hit vs moving foe forces Str save or pulls it **5–10 feet** |
 | **Sheng Biao (Rope Dart)** | Exotic · `1d4` P | Reach 15, Finesse, Two-Handed, Returning · *Cast, Bind* | Slow · Trip, Grapple | Hit within 15 ft reels dart back & tugs 1 Tiny object 5 ft toward you |
 | **Liu Xing Chui (Meteor Hammer)** | Exotic · `1d6` B | Reach 15, Two-Handed, Heavy-Headed, Flexible · *Smash, Flow, Sweep* | Sap · Trip | Missing bounces **`PB` Bludgeoning** to another foe within 5 ft (Dex save) |
 | **Jie Bian (Chain Whip)** | Exotic · `1d6` B/S | Reach 10, Finesse, Flexible · *Flow, Bind, Disarm* | Slow · Trip, Grapple | 1/turn hit denies Reactions against your movement this turn |
-| **San Jie Gun (3-Section Staff)** | Exotic · `1d8` B | Two-Handed, Reach, Flexible · *Guard, Sweep, Flow* | Sap · Trip | When missed in melee, gain **`+2`** on your next attack with it |
+| **San Jie Gun (3-Section Staff)** | Exotic · `1d8` B | Two-Handed, Reach, Flexible · *Guard, Sweep, Flow* | Sap · Trip | When missed in melee, gain **`+2`** on your next attack with it within 1 minute |
 | **Gong Jian (Recurve Bow)** | Martial · `1d8` P | Ammo 150/600, Two-Handed · *Cast, Pin* | Slow · — | Hit on stationary foe adds **`+PB` Piercing** & reveals its square |
 | **Nu Gong (Crossbow)** | Simple/Mart · `1d10` P | Ammo 100/400, Loading, Two-Handed · *Cast, Break* | Push · — | First shot from cover or after aiming ignores **Half Cover** |
 | **Dan Gong (Pellet Bow)** | Simple · `1d4` B | Ammo 30/120, Quiet · *Cast, Hidden* | Slow · — | 1/turn add **`+PB`** damage vs fragile vials, talismans, or exposed triggers |
@@ -144,7 +145,7 @@ When taking a Foundation Weapon Specialty talent from the Weapon Catalogue below
 ## Void Realm Talents (CL 21+)
 
 ### The Tool You Put Away *(Void Realm, CL 21+)*
-Once per round, when you use *Ready the Implement* to change weapon families, remember one Major Method matching the weapon you put away. Before the start of your next turn, you may apply it for free to a hit with the new weapon in addition to that weapon’s own Method.
+Once per round, when you use *Ready the Implement* to change weapon families, remember one Major Method matching the weapon you put away. Within 1 minute, you may apply it for free to a hit with the new weapon in addition to that weapon’s own Method.
 
 ---
 

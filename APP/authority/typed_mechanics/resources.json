@@ -1162,7 +1162,7 @@
   "max": "pb",
   "start": 0,
   "per_creature": 1,
-  "duration": "until_end_of_your_next_turn",
+  "duration": "one_minute",
   "owners": [
    "Aspect: Way of Yang"
   ]
@@ -1473,7 +1473,7 @@
   "max": "pb",
   "start": 0,
   "per_creature": 1,
-  "duration": "until_end_of_your_next_turn",
+  "duration": "one_minute",
   "owners": [
    "Aspect: Way of Yang"
   ]

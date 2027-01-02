@@ -19,7 +19,8 @@
 
 - **Special Attack:** Replaces one attack during the Attack action unless noted otherwise.
 - **Adrenaline:** At the start of your turn (no Action), you may enter **Adrenaline** until the start of your next turn: take **`−2 AC`** to gain the benefit of **one Adrenaline talent** you know.
-- **Batter:** A Special Attack made with a melee weapon, unarmed strike, natural weapon, or thrown weapon. On a hit, the target becomes **Battered** until the end of your next turn.
+- **Blood up:** For each turn in a row on which you are in Adrenaline and hit something, your next Batter deals PB more damage, up to three times your PB. A turn without a hit lets the blood cool and the count starts again.
+- **Batter:** A Special Attack made with a melee weapon, unarmed strike, natural weapon, or thrown weapon. On a hit, the target becomes **Battered** for 1 minute.
 - **Exertion Tag:** Apply **one Exertion talent** to a *Batter* attack (choose before rolling; takes effect on a hit; 1-round Exertions last until the start of your next turn).
 
 ---
@@ -52,7 +53,7 @@ Gain the **Batter** Special Attack automatically.
 - **Brutal Strike:** Take **`−5` to hit** on a *Batter* attack to deal **`+10` damage** (`+15` at CL 10).
 - **Deathless:** Advantage on death saves; treat max HP as `3×` for massive damage; regain 1 HP after `1d4` minutes when stable.
 - **Great Destroyer *(Ruin)*:** While holding Martial Focus, deal **double damage** to objects and Barriers and gain Advantage on checks to break them.
-- **Savage *(Focus)* & Sanguine Invigoration:** Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP lets you **regain Martial Focus** (Bonus Action, *Savage*) and/or gain **`CL` Temporary HP** until your next turn (*Sanguine Invigoration*).
+- **Savage *(Focus)* & Sanguine Invigoration:** Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP lets you **regain Martial Focus** (Bonus Action, *Savage*) and/or gain **`CL` Temporary HP** for 1 minute (*Sanguine Invigoration*).
 
 ---
 
@@ -72,13 +73,13 @@ Allow the attack to hit automatically (roll only to check for a crit), then imme
 
 ### Cultivation Sunder *(Exertion, Ruin)*
 **Prerequisite:** CL 5+
-When *Batter* hits a creature, Barrier, or ongoing technique, attempt to smash one active supernatural effect on it: if your Batter damage meets or exceeds **`10 + effect rank`** (spell level or Realm tier × 2), the effect is **suppressed** until the end of your next turn (exceeding by 10+ **dispels** it).
+When *Batter* hits a creature, Barrier, or ongoing technique, attempt to smash one active supernatural effect on it: if your Batter damage meets or exceeds **`10 + effect rank`** (spell level or Realm tier × 2), the effect is **suppressed** for 1 minute (exceeding by 10+ **dispels** it).
 
 ### Extended Exertion, Executioner & Beat Down
 **Prerequisite:** CL 5+
 - **Extended Exertion *(Focus)*:** Spend a Bonus Action or expend Martial Focus to apply **two Exertion talents** to one *Batter*.
 - **Executioner *(Adrenaline, Focus)*:** While Adrenaline is active, expend Martial Focus to **reroll a missed weapon attack**.
-- **Beat Down:** *Battered* and 1-round Exertion effects last **two full rounds** instead of one.
+- **Beat Down:** What *Bell-Ringer*, *Bone-Breaker* and *Leg-Smasher* do to the target lasts up to **1 minute** instead, with a new Constitution save at the end of each of its turns.
 - **Advancing Carnage:** Scoring a critical hit or dropping an enemy to 0 HP in melee grants **1 free melee attack** as a Bonus Action.
 
 ### Ruinous Tread, Alter Terrain & Atavism
@@ -135,7 +136,7 @@ Tear straight through the battlefield and end in any unoccupied space at the lin
 
 ### Heaven-Crushing Exertion
 **Prerequisite:** CL 15+ | **Action** | **Cost:** Expend Martial Focus | **Use Limit:** Once per Long Rest
-Make one *Batter* attack applying **three different Exertion talents** at once (cannot combine with *Extended Exertion*). If the target was **already Battered**, add **`+8d10` Force damage** on a hit.
+Make one *Batter* attack applying **three different Exertion talents** at once (cannot combine with *Extended Exertion*). What they do to the target lasts up to 1 minute, with a new Constitution save at the end of each of its turns. If the target was **already Battered**, add **`+8d10` Force damage** on a hit.
 
 ---
 
@@ -144,7 +145,7 @@ Make one *Batter* attack applying **three different Exertion talents** at once (
 ### The Blow Heaven Refused to Receive
 **Prerequisite:** CL 17+, *Heaven-Crushing Exertion*, war-god scripture | **Action** | **Range:** Reach or thrown range | **Cost:** Expend Martial Focus | **Use Limit:** Once per week
 Make one *Batter* attack with **Advantage** (ignoring Disadvantage and non-artifact defensive reactions):
-- **Hit:** Deal **`19d10 + weapon damage` Force/weapon damage** (ignores Resistance; Barriers and structures take double damage), apply **up to three Exertions**, and force a Constitution save or **Stun** the target until the end of your next turn.
+- **Hit:** Deal **`19d10 + weapon damage` Force/weapon damage** (ignores Resistance; Barriers and structures take double damage), apply **up to three Exertions**, and force a Constitution save or **Stun** the target for up to 1 minute, with a new save at the end of each of its turns.
 - **Miss:** Still deals half the `19d10` shockwave damage and pushes the target 20 feet.
 
 ---

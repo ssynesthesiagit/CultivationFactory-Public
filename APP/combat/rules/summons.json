@@ -223,7 +223,7 @@
                 "type": "speed",
                 "applies_to": "target",
                 "flat": -10,
-                "duration": "until_start_of_your_next_turn"
+                "duration": "one_minute"
               }
             ]
           },
@@ -416,7 +416,7 @@
               "save_dc": "dc"
             }
           ],
-          "summary": "Nearby enemies lose Opportunity Attacks until your next turn.",
+          "summary": "Nearby enemies lose Opportunity Attacks for 1 minute.",
           "arrival": {
             "radius": 5,
             "effects": [
@@ -424,7 +424,7 @@
                 "type": "condition",
                 "applies_to": "target",
                 "condition": "no_opportunity_attacks",
-                "duration": "until_start_of_your_next_turn"
+                "duration": "one_minute"
               }
             ]
           },
@@ -511,6 +511,7 @@
         "20": "16d10"
       },
       "burst_radius": 20,
+      "burst_leaves": [{"type": "if_target_state", "states": ["not soft_clay"], "effects": [{"type": "condition", "condition": "soft_clay", "applies_to": "target", "duration": "one_minute", "repeat_save": {"ability": "CON", "when": "end"}}]}],
       "fear": 30,
       "attacks": 2
     }
@@ -2210,7 +2211,7 @@
                   "type": "condition",
                   "condition": "bound",
                   "applies_to": "target",
-                  "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+                  "duration": "one_minute",
                   "condition_data": {
                     "tether_ft": 30
                   }
@@ -3491,10 +3492,11 @@
                   "type": "condition",
                   "condition": "drowsy",
                   "applies_to": "target",
-                  "condition_data": {
-                    "speed_delta": -10
-                  },
-                  "expires_on": "END_OF_SOURCE_NEXT_TURN"
+                  "duration": "one_minute",
+                  "repeat_save": {
+                    "ability": "WIS",
+                    "when": "end"
+                  }
                 }
               ],
               "on_success": []
@@ -3526,7 +3528,7 @@
               "type": "condition",
               "condition": "burning",
               "applies_to": "target",
-              "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+              "duration": "one_minute",
               "evidence": "applies Burn"
             }
           ]
@@ -3730,7 +3732,7 @@
               "mark": "Sword Intent",
               "applies_to": "target",
               "duration": {
-                "kind": "until_start_of_your_next_turn"
+                "kind": "one_minute"
               }
             }
           ]
@@ -3775,7 +3777,7 @@
               "mark": "Sword Intent",
               "applies_to": "target",
               "duration": {
-                "kind": "until_start_of_your_next_turn"
+                "kind": "one_minute"
               }
             }
           ]
@@ -3895,7 +3897,7 @@
               "mark": "Sword Intent",
               "applies_to": "target",
               "duration": {
-                "kind": "until_start_of_your_next_turn"
+                "kind": "one_minute"
               }
             }
           ]
@@ -6155,7 +6157,11 @@
               "type": "condition",
               "condition": "poisoned",
               "applies_to": "target",
-              "expires_on": "START_OF_SUMMON_OWNER_NEXT_TURN",
+              "duration": "one_minute",
+              "repeat_save": {
+                "ability": "CON",
+                "when": "end"
+              },
               "evidence": "Poisoned on hit"
             }
           ]

@@ -233,7 +233,7 @@ def wear(ctx, row):
                     preferred=["Death"], automatic_options=["Death"])
     r = gates.fresh(ctx, {g: lots[g]} if g in lots else {})
     r.update(one=g, anchor=ctx.target.entity_id, inner=0, spare=[], swap=[])
-    hang_on(ctx, ctx.target, r, name=f"The {g} Gate", size_ft=0, held=True)
+    hang_on(ctx, ctx.target, r, name=f"The {g} Gate", size_ft=0, held=False)
 
 
 # ---- events

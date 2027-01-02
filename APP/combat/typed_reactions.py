@@ -1589,7 +1589,7 @@ def _next_attack_damage_reduction(engine: Any, target: Any, amount: int, damage_
 
 def _spend_reductions(engine: Any, target: Any, found: dict[str, Any]) -> None:
     """A reduction that applied: "once per round" is stamped, "the first instance" grant is gone."""
-    from .roll_modifiers import remove_instance
+    from .roll_modifiers import harden, remove_instance
 
     for feature in found["per_round"]:  # "once per round, when you take bludgeoning damage" (Padded Layers)
         target.turn_flags[f"defense_round_used:{feature}"] = engine.state.round_number
@@ -1599,6 +1599,8 @@ def _spend_reductions(engine: Any, target: Any, found: dict[str, Any]) -> None:
         if data.get("ablative") and data["amount"] > data["ablative"]:
             amount = data["amount"] - data["ablative"]
             engine._update_condition_data(target, held, {**data, "amount": amount, "label": f"Damage reduced by {amount}"}, held.source_definition_id)
+        elif data.get("hardens"):
+            harden(engine, target, held)
         else:
             remove_instance(engine, target, instance_id, "system:damage_reduction.spent")
 
@@ -2605,8 +2607,9 @@ _ANSWERS_WITHOUT_ATTACK = {"ac_bonus", "hold_at_1hp", "temp_hp", "movement", "te
 
 def attack_reaches(engine: Any, reactor: Any, other: Any | None, effect: dict[str, Any], range_ft: Any = None, *, action=None) -> bool:
     """A reaction's attack needs its target in reach (melee: the reactor's reach) or in range (ranged: the row's range,
-    else 60 feet) -- Intercepting Thrust and Counter Palm answered attacks from across the map."""
-    if other is None:
+    else 60 feet) -- Intercepting Thrust and Counter Palm answered attacks from across the map. ``"reach_ft": None``: whatever
+    picked the target has measured it (a strike from another creature's space)."""
+    if other is None or effect.get("reach_ft", 0) is None:
         return True
     if action is None:
         action = generic_reaction_context(engine, reactor, other, {
@@ -6691,11 +6694,11 @@ def _of_event(effects: Any, event: dict[str, Any], key: str = "") -> Any:
     the system of cultivation it was done with), also inside a save, and
     "$triggering_type" with its damage type or condition, also inside a name ("adapted_$triggering_type"); "$event:aspect": the Aspect
     of the technique, "$event:brings": the list of what it can do (event_filters.brings).
-    ``same_effects`` with ``from: "mark"`` applies the mark chosen in the event. A follow-up waiting for its own event keeps its words."""
+    ``same_effects`` with ``from: "mark"`` applies the mark chosen in the event, with what else the row says (its own duration). A follow-up waiting for its own event keeps its words."""
     if isinstance(effects, list):
         return [_of_event(effect, event) for effect in effects]
     if isinstance(effects, dict) and effects.get("type") == "same_effects" and effects.get("from"):
-        return event[effects["from"]]
+        return {**event[effects["from"]], **{name: value for name, value in effects.items() if name not in ("type", "from")}}
     if isinstance(effects, dict) and effects.get("type") != "on_event":
         return {name: _of_event(value, event, name) for name, value in effects.items()}
     if effects == "$event":

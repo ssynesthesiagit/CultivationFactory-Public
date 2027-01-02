@@ -120,7 +120,7 @@ def worth(engine, actor, row, foe, friend, blow):
     from .typed_reactions import _listed_costs, _takes_the_attack, generic_reaction_context
     costs = [(row["resource_id"], _points(row, blow) if "max_spend" in row else row["cost"])] if row.get("resource_id") else [
         (pool, amount) for pool, amount in _listed_costs(row) if pool != "movement"]
-    ctx = generic_reaction_context(engine, actor, friend, row, engine._active_intent)
+    ctx = generic_reaction_context(engine, actor, foe, row, engine._active_intent)
     value = -Worth._cost(actor, costs, actor.resource_maximums, renewing(engine, actor)) if costs else 0
     if _kind(row).endswith("condition_gained"):
         blow = min(blow, _life(friend) - 1)  # a state fells nobody

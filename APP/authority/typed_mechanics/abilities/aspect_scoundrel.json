@@ -138,74 +138,215 @@
       ]
      },
      {
-      "type": "choose_effects",
-      "applies_to": "target",
-      "name": "Dirty Trick",
-      "options": [
+      "type": "if_state",
+      "states": [
+       "paid resource:core.martial_focus"
+      ],
+      "applies_to": "self",
+      "effects": [
        {
-        "label": "Blinded",
-        "effects": [
+        "type": "choose_effects",
+        "applies_to": "target",
+        "name": "Dirty Trick",
+        "options": [
          {
-          "type": "condition",
-          "condition": "blinded",
-          "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ]
-       },
-       {
-        "label": "Deafened",
-        "effects": [
-         {
-          "type": "condition",
-          "condition": "deafened",
-          "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ]
-       },
-       {
-        "label": "Speed halved and no Reactions",
-        "effects": [
-         {
-          "type": "speed",
-          "halved": true,
-          "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "label": "Blinded",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "blinded",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "DEX",
+             "when": "end"
+            }
+           },
+           {
+            "type": "escape_option",
+            "guards": [
+             "blinded"
+            ],
+            "kind": "certain",
+            "help": true,
+            "name": "Clear the trick away"
+           }
+          ]
          },
          {
-          "type": "condition",
-          "condition": "reaction_denied",
-          "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ]
-       },
-       {
-        "label": "Prone",
-        "effects": [
-         {
-          "type": "condition",
-          "condition": "prone",
-          "applies_to": "target"
-         }
-        ]
-       },
-       {
-        "label": "Exploited Opening",
-        "effects": [
-         {
-          "type": "advantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "incoming_attack"
-          },
-          "shared_next_attack": true,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "label": "Deafened",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "deafened",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "DEX",
+             "when": "end"
+            }
+           },
+           {
+            "type": "escape_option",
+            "guards": [
+             "deafened"
+            ],
+            "kind": "certain",
+            "help": true,
+            "name": "Clear the trick away"
+           }
+          ]
          },
          {
-          "type": "ignore_oa_from_target",
-          "applies_to": "target"
+          "label": "Speed halved and no Reactions",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "fouled",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "DEX",
+             "when": "end"
+            },
+            "condition_data": {
+             "label": "Fouled: Speed halved and no Reactions",
+             "rule": {
+              "speed_halved": true,
+              "no_reactions": true
+             }
+            }
+           },
+           {
+            "type": "escape_option",
+            "guards": [
+             "fouled"
+            ],
+            "kind": "certain",
+            "help": true,
+            "name": "Clear the trick away"
+           }
+          ]
+         },
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Exploited Opening",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Exploited Opening",
+            "applies_to": "target",
+            "duration": {
+             "kind": "one_minute"
+            }
+           },
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "incoming_attack"
+            },
+            "shared_next_attack": true,
+            "duration": "one_minute"
+           },
+           {
+            "type": "ignore_oa_from_target",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "choose_effects",
+        "applies_to": "target",
+        "name": "Dirty Trick",
+        "options": [
+         {
+          "label": "Blinded",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "blinded",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Deafened",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "deafened",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Speed halved and no Reactions",
+          "effects": [
+           {
+            "type": "speed",
+            "halved": true,
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           },
+           {
+            "type": "condition",
+            "condition": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Exploited Opening",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Exploited Opening",
+            "applies_to": "target",
+            "duration": {
+             "kind": "one_minute"
+            }
+           },
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "incoming_attack"
+            },
+            "shared_next_attack": true,
+            "duration": "one_minute"
+           },
+           {
+            "type": "ignore_oa_from_target",
+            "applies_to": "target"
+           }
+          ]
          }
         ]
        }
@@ -218,6 +359,24 @@
      "basis": "passive_perception",
      "label": "Passive Perception"
     }
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "creature_hit",
+     "missed"
+    ],
+    "by": "any",
+    "on": "enemy",
+    "subject": "marked Exploited Opening",
+    "name": "Exploited Opening",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Exploited Opening",
+      "applies_to": "target"
+     }
+    ]
    }
   ],
   "upgrades": [
@@ -271,74 +430,215 @@
          ]
         },
         {
-         "type": "choose_effects",
-         "applies_to": "target",
-         "name": "Dirty Trick",
-         "options": [
+         "type": "if_state",
+         "states": [
+          "paid resource:core.martial_focus"
+         ],
+         "applies_to": "self",
+         "effects": [
           {
-           "label": "Blinded",
-           "effects": [
+           "type": "choose_effects",
+           "applies_to": "target",
+           "name": "Dirty Trick",
+           "options": [
             {
-             "type": "condition",
-             "condition": "blinded",
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            }
-           ]
-          },
-          {
-           "label": "Deafened",
-           "effects": [
-            {
-             "type": "condition",
-             "condition": "deafened",
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            }
-           ]
-          },
-          {
-           "label": "Speed halved and no Reactions",
-           "effects": [
-            {
-             "type": "speed",
-             "halved": true,
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "label": "Blinded",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "blinded",
+               "applies_to": "target",
+               "duration": "one_minute",
+               "repeat_save": {
+                "ability": "DEX",
+                "when": "end"
+               }
+              },
+              {
+               "type": "escape_option",
+               "guards": [
+                "blinded"
+               ],
+               "kind": "certain",
+               "help": true,
+               "name": "Clear the trick away"
+              }
+             ]
             },
             {
-             "type": "condition",
-             "condition": "reaction_denied",
-             "applies_to": "target",
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
-            }
-           ]
-          },
-          {
-           "label": "Prone",
-           "effects": [
-            {
-             "type": "condition",
-             "condition": "prone",
-             "applies_to": "target"
-            }
-           ]
-          },
-          {
-           "label": "Exploited Opening",
-           "effects": [
-            {
-             "type": "advantage",
-             "applies_to": "target",
-             "roll_target": {
-              "kind": "incoming_attack"
-             },
-             "shared_next_attack": true,
-             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             "label": "Deafened",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "deafened",
+               "applies_to": "target",
+               "duration": "one_minute",
+               "repeat_save": {
+                "ability": "DEX",
+                "when": "end"
+               }
+              },
+              {
+               "type": "escape_option",
+               "guards": [
+                "deafened"
+               ],
+               "kind": "certain",
+               "help": true,
+               "name": "Clear the trick away"
+              }
+             ]
             },
             {
-             "type": "ignore_oa_from_target",
-             "applies_to": "target"
+             "label": "Speed halved and no Reactions",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "fouled",
+               "applies_to": "target",
+               "duration": "one_minute",
+               "repeat_save": {
+                "ability": "DEX",
+                "when": "end"
+               },
+               "condition_data": {
+                "label": "Fouled: Speed halved and no Reactions",
+                "rule": {
+                 "speed_halved": true,
+                 "no_reactions": true
+                }
+               }
+              },
+              {
+               "type": "escape_option",
+               "guards": [
+                "fouled"
+               ],
+               "kind": "certain",
+               "help": true,
+               "name": "Clear the trick away"
+              }
+             ]
+            },
+            {
+             "label": "Prone",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Exploited Opening",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Exploited Opening",
+               "applies_to": "target",
+               "duration": {
+                "kind": "one_minute"
+               }
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "incoming_attack"
+               },
+               "shared_next_attack": true,
+               "duration": "one_minute"
+              },
+              {
+               "type": "ignore_oa_from_target",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "choose_effects",
+           "applies_to": "target",
+           "name": "Dirty Trick",
+           "options": [
+            {
+             "label": "Blinded",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "blinded",
+               "applies_to": "target",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Deafened",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "deafened",
+               "applies_to": "target",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Speed halved and no Reactions",
+             "effects": [
+              {
+               "type": "speed",
+               "halved": true,
+               "applies_to": "target",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              },
+              {
+               "type": "condition",
+               "condition": "reaction_denied",
+               "applies_to": "target",
+               "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              }
+             ]
+            },
+            {
+             "label": "Prone",
+             "effects": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ]
+            },
+            {
+             "label": "Exploited Opening",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Exploited Opening",
+               "applies_to": "target",
+               "duration": {
+                "kind": "one_minute"
+               }
+              },
+              {
+               "type": "advantage",
+               "applies_to": "target",
+               "roll_target": {
+                "kind": "incoming_attack"
+               },
+               "shared_next_attack": true,
+               "duration": "one_minute"
+              },
+              {
+               "type": "ignore_oa_from_target",
+               "applies_to": "target"
+              }
+             ]
             }
            ]
           }
@@ -351,6 +651,24 @@
         "basis": "passive_perception",
         "label": "Passive Perception"
        }
+      },
+      {
+       "type": "on_event",
+       "event": [
+        "creature_hit",
+        "missed"
+       ],
+       "by": "any",
+       "on": "enemy",
+       "subject": "marked Exploited Opening",
+       "name": "Exploited Opening",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Exploited Opening",
+         "applies_to": "target"
+        }
+       ]
       }
      ]
     }
@@ -592,6 +910,59 @@
      "basis": "passive_perception",
      "label": "Passive Perception"
     }
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "actor": "marked Robbed",
+    "to": "actor",
+    "name": "Mine Now",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Robbed",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "mark.robbed",
+    "on": "enemy",
+    "answers_own": true,
+    "name": "Mine Now",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "passive:tianxia.talent.scoundrel.reliances_reversals#steal_voice",
+       "passive:tianxia.talent.scoundrel.reliances_reversals#steal_charm_steal_identity",
+       "tianxia.talent.scoundrel.reliances_reversals#steal_skill",
+       "tianxia.talent.scoundrel.heaven_s_treasury_was_never_locked"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "maker": "self",
+      "of": [
+       "passive:tianxia.talent.scoundrel.reliances_reversals#steal_voice",
+       "passive:tianxia.talent.scoundrel.reliances_reversals#steal_charm_steal_identity",
+       "tianxia.talent.scoundrel.reliances_reversals#steal_skill",
+       "tianxia.talent.scoundrel.heaven_s_treasury_was_never_locked"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ]
    }
   ]
  },
@@ -840,7 +1211,7 @@
           "mark": "Exploited Opening",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -850,7 +1221,7 @@
            "kind": "incoming_attack"
           },
           "shared_next_attack": true,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          },
          {
           "type": "ignore_oa_from_target",
@@ -1473,13 +1844,21 @@
         "label": "Exploited Opening",
         "effects": [
          {
+          "type": "mark",
+          "mark": "Exploited Opening",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         },
+         {
           "type": "advantage",
           "applies_to": "target",
           "roll_target": {
            "kind": "incoming_attack"
           },
           "shared_next_attack": true,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          },
          {
           "type": "ignore_oa_from_target",
@@ -1576,13 +1955,21 @@
          "label": "Exploited Opening",
          "effects": [
           {
+           "type": "mark",
+           "mark": "Exploited Opening",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
            "type": "advantage",
            "applies_to": "target",
            "roll_target": {
             "kind": "incoming_attack"
            },
            "shared_next_attack": true,
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute"
           },
           {
            "type": "ignore_oa_from_target",
@@ -1604,16 +1991,30 @@
          "label": "Speed halved and no Reactions",
          "effects": [
           {
-           "type": "speed",
-           "halved": true,
+           "type": "condition",
+           "condition": "fouled",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           },
+           "condition_data": {
+            "label": "Fouled: Speed halved and no Reactions",
+            "rule": {
+             "speed_halved": true,
+             "no_reactions": true
+            }
+           }
           },
           {
-           "type": "condition",
-           "condition": "reaction_denied",
-           "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "type": "escape_option",
+           "guards": [
+            "fouled"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
           }
          ]
         },
@@ -1624,7 +2025,20 @@
            "type": "condition",
            "condition": "deafened",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "deafened"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
           }
          ]
         },
@@ -1635,7 +2049,20 @@
            "type": "condition",
            "condition": "blinded",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "blinded"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
           }
          ]
         }
@@ -1872,7 +2299,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ]
        },
@@ -1889,7 +2320,11 @@
             "speed_zero": true
            }
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ]
        },
@@ -1900,7 +2335,7 @@
           "type": "steal_trait",
           "trait": "resistances",
           "one": true,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -1911,7 +2346,7 @@
           "type": "steal_trait",
           "trait": "senses",
           "one": true,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -1933,13 +2368,35 @@
           "mark": "Stolen Answer",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]
        }
       ],
       "harmful": true
+     },
+     {
+      "type": "mark",
+      "mark": "Robbed",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Robbed"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Sleight of Hand"
+      },
+      "name": "Take back what was stolen"
      }
     ],
     "on_fail": [
@@ -1966,7 +2423,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ]
        },
@@ -1983,7 +2444,11 @@
             "speed_zero": true
            }
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ]
        },
@@ -1994,7 +2459,7 @@
           "type": "steal_trait",
           "trait": "resistances",
           "one": true,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2005,7 +2470,7 @@
           "type": "steal_trait",
           "trait": "senses",
           "one": true,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2028,6 +2493,28 @@
       "distance_ft": "half_speed",
       "no_oa": true,
       "label": "Heaven's Treasury Was Never Locked"
+     },
+     {
+      "type": "mark",
+      "mark": "Robbed",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Robbed"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Sleight of Hand"
+      },
+      "name": "Take back what was stolen"
      }
     ]
    }
@@ -2291,6 +2778,27 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "mark",
+          "mark": "Exploited Opening",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack"
+          },
+          "shared_next_attack": true,
+          "duration": "one_minute"
+         },
+         {
+          "type": "ignore_oa_from_target",
+          "applies_to": "target"
+         },
+         {
           "type": "spend_resource",
           "resource_id": "cp",
           "applies_to": "target",
@@ -2315,14 +2823,6 @@
             ]
            }
           ]
-         },
-         {
-          "type": "mark",
-          "applies_to": "target",
-          "mark": "Exploited Opening",
-          "duration": {
-           "kind": "until_end_of_your_next_turn"
-          }
          }
         ],
         "on_success": [
@@ -2492,71 +2992,107 @@
      "count": 1,
      "options": [
       {
-       "label": "Blinded for 1 minute",
+       "label": "Blinded as well",
        "effects": [
         {
-         "type": "condition",
-         "condition": "blinded",
-         "applies_to": "target",
-         "duration": "one_minute"
-        },
-        {
-         "type": "escape_option",
-         "guards": [
-          "blinded"
-         ],
-         "kind": "certain",
-         "help": true,
-         "name": "Impossible Fastening"
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "within_ft_of_first": 10,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "blinded"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
+          }
+         ]
         }
        ],
        "while_target": "blinded"
       },
       {
-       "label": "Deafened for 1 minute",
+       "label": "Deafened as well",
        "effects": [
         {
-         "type": "condition",
-         "condition": "deafened",
-         "applies_to": "target",
-         "duration": "one_minute"
-        },
-        {
-         "type": "escape_option",
-         "guards": [
-          "deafened"
-         ],
-         "kind": "certain",
-         "help": true,
-         "name": "Impossible Fastening"
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "within_ft_of_first": 10,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "deafened",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "deafened"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
+          }
+         ]
         }
        ],
        "while_target": "deafened"
       },
       {
-       "label": "Speed halved and no Reactions for 1 minute",
+       "label": "Speed halved and no Reactions as well",
        "effects": [
         {
-         "type": "condition",
-         "condition": "fouled",
-         "applies_to": "target",
-         "condition_data": {
-          "label": "Fouled: Speed halved and no Reactions",
-          "rule": {
-           "speed_halved": true,
-           "no_reactions": true
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "within_ft_of_first": 10,
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "fouled",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           },
+           "condition_data": {
+            "label": "Fouled: Speed halved and no Reactions",
+            "rule": {
+             "speed_halved": true,
+             "no_reactions": true
+            }
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "fouled"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
           }
-         },
-         "duration": "one_minute"
-        },
-        {
-         "type": "escape_option",
-         "guards": [
-          "fouled"
-         ],
-         "kind": "certain",
-         "help": true,
-         "name": "Impossible Fastening"
+         ]
         }
        ],
        "while_target": "reaction_denied"
@@ -2746,6 +3282,31 @@
           "kind": "minutes",
           "amount": 10
          }
+        },
+        {
+         "type": "mark",
+         "mark": "Robbed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "mark:Robbed"
+         ],
+         "kind": "check",
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "skills": {
+          "STR": "Athletics",
+          "DEX": "Sleight of Hand"
+         },
+         "name": "Take back what was stolen"
         }
        ]
       },
@@ -2805,49 +3366,141 @@
    "precondition": "One Trick talent on each success",
    "effects": [
     {
-     "type": "choose_effects",
-     "applies_to": "target",
-     "name": "Steal Footing",
-     "options": [
+     "type": "if_state",
+     "states": [
+      "paid resource:core.martial_focus"
+     ],
+     "applies_to": "self",
+     "effects": [
       {
-       "label": "Slide 10 feet",
-       "effects": [
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Steal Footing",
+       "options": [
         {
-         "type": "forced_movement",
-         "applies_to": "target",
-         "distance_ft": 10
+         "label": "Slide 10 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10
+          }
+         ]
+        },
+        {
+         "label": "Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Speed 0",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "stolen_footing",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           },
+           "condition_data": {
+            "label": "Its footing is stolen: Speed 0",
+            "rule": {
+             "speed_zero": true
+            }
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "stolen_footing"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "reaction_denied"
+           ],
+           "kind": "certain",
+           "help": true,
+           "name": "Clear the trick away"
+          }
+         ]
         }
        ]
-      },
+      }
+     ],
+     "otherwise": [
       {
-       "label": "Prone",
-       "effects": [
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Steal Footing",
+       "options": [
         {
-         "type": "condition",
-         "condition": "prone",
-         "applies_to": "target"
-        }
-       ]
-      },
-      {
-       "label": "Speed 0",
-       "effects": [
+         "label": "Slide 10 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 10
+          }
+         ]
+        },
         {
-         "type": "speed",
-         "becomes": 0,
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "No Reactions",
-       "effects": [
+         "label": "Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
         {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "applies_to": "target",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "label": "Speed 0",
+         "effects": [
+          {
+           "type": "speed",
+           "becomes": 0,
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "No Reactions",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
         }
        ]
       }
@@ -2935,6 +3588,28 @@
       "type": "steal_trait",
       "trait": "skill",
       "duration": "one_minute"
+     },
+     {
+      "type": "mark",
+      "mark": "Robbed",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Robbed"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Sleight of Hand"
+      },
+      "name": "Take back what was stolen"
      }
     ],
     "on_fail": [],
@@ -2992,7 +3667,29 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "silenced",
-       "duration": "until_end_of_next_turn"
+       "duration": "one_minute"
+      },
+      {
+       "type": "mark",
+       "mark": "Robbed",
+       "applies_to": "target",
+       "duration": "one_minute"
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "mark:Robbed"
+       ],
+       "kind": "check",
+       "abilities": [
+        "STR",
+        "DEX"
+       ],
+       "skills": {
+        "STR": "Athletics",
+        "DEX": "Sleight of Hand"
+       },
+       "name": "Take back what was stolen"
       }
      ],
      "on_success": []
@@ -3282,13 +3979,13 @@
     "options": [
      "Lose one held item",
      "Fall Prone",
-     "Speed 0 until the end of your next turn",
-     "No Reactions until the end of your next turn",
+     "Speed 0 (Dexterity save ends)",
+     "No Reactions (Dexterity save ends)",
      "6d10 Slashing or Bludgeoning damage"
     ],
     "default": [
      "Fall Prone",
-     "Speed 0 until the end of your next turn"
+     "Speed 0 (Dexterity save ends)"
     ],
     "applies_to": "area"
    },
@@ -3316,16 +4013,24 @@
       "type": "speed",
       "applies_to": "target",
       "becomes": 0,
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "menu": "strip_the_battlefield_bare",
-      "option": "Speed 0 until the end of your next turn"
+      "option": "Speed 0 (Dexterity save ends)",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "menu": "strip_the_battlefield_bare",
-      "option": "No Reactions until the end of your next turn"
+      "option": "No Reactions (Dexterity save ends)",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      },
      {
       "type": "damage",

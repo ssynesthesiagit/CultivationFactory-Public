@@ -1,6 +1,8 @@
 import json
 import re
 
+import pytest
+
 from combat.trades import formations as f
 
 
@@ -451,3 +453,22 @@ def test_whole_fight_level_12(tmp_path):
 
 def test_whole_fight_level_20(tmp_path):
     whole_fight(tmp_path, 20)
+
+
+@pytest.mark.parametrize("gate, held", [("Harm", True), ("Life", False)])
+def test_what_a_pulse_does_holds_until_a_kind_gate_touches_it(gate, held):
+    from combat import formation_gates
+    from tests.h1_support import FOE, ME, held as conditions, ready, script, use
+
+    r = start()
+    r["formations"]["arrangement"] = {"Life": dict(f.lot(2, "Wood", "Kills"), temper=0), "Harm": dict(f.lot(2, "Fire", "Kills"), temper=1)}
+    e, foe = table(["tianxia.talent.formations.new_pattern_layers_layering#binding_array"], r, at={ME: (3, 2)})
+    use(e, "Set Array: Binding Array at 4,6")
+    ready(e)
+    script(e, [2] * 9)
+    use(e, "Binding Array", FOE)
+    until(e, FOE)
+    until(e, ME)
+    assert conditions(foe, "condition:typed.restrained")
+    formation_gates.resolve(e, the_ring(e)[0], foe, gate)
+    assert bool(conditions(foe, "condition:typed.restrained")) == held

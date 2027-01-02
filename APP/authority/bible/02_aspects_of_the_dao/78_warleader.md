@@ -19,11 +19,12 @@
 
 - **Key Ability & Command Range:** Default **Charisma** (Spirit Awakening may use **Wisdom**, Qi may use **Intelligence**, Body Refining may use **your Body Refining key ability** on the frontline, Chakra uses **Constitution or Wisdom**). **Command Range** is **30 feet** (`60 ft` in *Court of Moving Banners*, `120 ft` with *Ten Thousand Banners Doctrine*). Conscious allies in range who can see or hear you are **Commanded** (including yourself).
 - **Martial Focus:** Way of the Warleader uses **Martial Focus** for heavy Shouts and Domains (regain via *Focusing Tactics* or Short Rest).
-- **Standards:** Raise 1 **Standard** as a **Bonus Action** (lasts until start of your next turn; maintain 2 with *Layered Orders*, 3 with *Ten Thousand Banners*).
+- **Standards:** Raise 1 **Standard** as a **Bonus Action** (lasts 1 minute, or until you raise another in its place; maintain 2 with *Layered Orders*, 3 with *Ten Thousand Banners*).
 - **Momentum Marks:** Hold up to **`PB` Momentum Marks**. Gain 1 per turn when your side uses Help, strikes your called objective or hits a foe hemmed in under your Standard. Spend Momentum (No Action, 1/round) on **Command Responses**:
   - **Step on My Count (1 Mark):** When an ally starts/ends turn or is missed, they shift **5 feet** (`10 ft` at Nascent) with no Opportunity Attacks.
   - **Brace the Line (1 Mark):** When an ally is hit or fails a damage Dex/Con save, reduce damage by **`PB + key mod`** (or turn the hit into a **miss** if `+2 AC` would miss).
   - **Strike on My Count (1 Mark):** When an ally hits, add **`+PB`** (`+2×PB` at Nascent) to their damage roll.
+- **The line gives way:** Once a round, when an enemy falls within your Command Range, the nearest enemy within 60 feet of it makes a Wisdom save or is **Frightened** of you for up to 1 minute, with a new save at the end of each of its turns. If one Frightened this way falls, the nearest two must save.
 - **War Shouts:** Action, **15-ft Emanation** (`20-ft` cone / `30-ft` line with *Breath Support*); affects chosen allies or enemies.
 
 ---
@@ -31,8 +32,8 @@
 ## Base Abilities
 
 ### Set the Standard & Press the Opening
-- **Set the Standard (Bonus Action, 0 CP):** Activate 1 known Standard until the start of your next turn. You start knowing **Press the Opening**: when two Commanded allies threaten the same enemy, each gets **`+2` to its first attack roll** against that foe each turn.
-- **Fierce Shout (Action, 15-ft Emanation, 0 CP):** Affected allies add **`+PB` damage** to their first hit before the start of your next turn.
+- **Set the Standard (Bonus Action, 0 CP):** Activate 1 known Standard for 1 minute, or until you raise another in its place. You start knowing **Press the Opening**: when two Commanded allies threaten the same enemy, each gets **`+2` to its first attack roll** against that foe each turn.
+- **Fierce Shout (Action, 15-ft Emanation, 0 CP):** Affected allies add **`+PB` damage** to their first hit within 1 minute.
 
 ---
 
@@ -49,12 +50,12 @@
 - **Battlefield Coordination *(1 Mark)*:** Ignore 1 source of Disadvantage on an ally's attack, check, or save.
 - **Coordinated Aid:** Ally using **Help** grants a bonus Momentum Mark; spend 1 Mark so an ally can **Help as a Reaction**.
 - **Reactive Position *(1 Mark)*:** Swap an attacked ally with an adjacent ally. That attack has **Disadvantage**.
-- **Call Attention *(Shout)*:** Allies gain Stealth Advantage and the first foe attacking an ally instead of you has **Disadvantage**.
+- **Call Attention *(Shout)*:** Allies gain Stealth Advantage and the first foe attacking an ally instead of you has **Disadvantage**, both for up to 1 minute.
 - **Focusing Cry *(Shout, expend Focus)*:** Up to **`PB/2` (rounded up) allies** immediately **regain Martial Focus**.
 - **Rallying Speech / Harangue / Rousing Claxon *(Shouts, expend Focus, 1/SR per ally)*:** 1-min Advantage vs Charmed/Frightened (*Rallying*); immediate repeat save vs an ongoing effect (*Harangue*); **`PB` Temp HP** + treat Exhaustion 1 level lower for 1 hour (*Rousing*).
-- **Frightful Roar *(Shout, expend Focus)*:** Enemies make a Wis save or are **Frightened** until end of next turn and must flee (`1 min` at CL 10 if already Frightened).
+- **Frightful Roar *(Shout, expend Focus)*:** Enemies make a Wis save (with Disadvantage if already Frightened) or are **Frightened** for up to 1 minute, with a new save at the end of each of their turns, and must flee on their next turn.
 - **Breath Support:** Shape Shouts as a 20-ft cone or 30-ft line (`30/60 ft` CL 10).
-- **Quick Commands *(Expend Focus)*:** Expend Focus to **Bonus-Action Shout** OR lock your active Standard for **1 minute** with 0 Bonus Actions.
+- **Quick Commands *(Expend Focus)*:** Expend Focus to **Bonus-Action Shout** OR raise or change your Standard with **no action**.
 - **Focusing Tactics *(1/SR per ally)*:** A Commanded ally can use its Action to restore your Martial Focus if absent.
 
 ---
@@ -70,8 +71,8 @@ When two Commanded allies have the same hostile creature within reach, each gain
 - **Deadly Herdsman *(Standard)*:** 1/turn hitting an enemy lets a Commanded ally **Bonus Action Shove**—pushing a foe out of another ally's reach provokes a **free Opportunity Attack**.
 - **Preparation *(Standard, out of combat)*:** Commanded allies add **`+PB` to Initiative**.
 - **Ordered Retreat:** Disengaging ally earns **1 Momentum**; spend 1 Mark to shift an adjacent ally **10 feet** freely.
-- **Marked Objective *(Standard)*:** Name an enemy/door/point—first ally advancing 10+ ft or hitting it gets **`+2` to hit, `+10 ft` Speed, or `PB` Temp HP**.
-- **War Drum Cadence *(Prereq: Breath Support, expend Focus)*:** Echo a Shout automatically at the start of your next turn (`PB` Temp HP, `+10 ft` Speed, or Advantage vs Charmed/Frightened).
+- **Marked Objective *(Standard)*:** Name an enemy/door/point—first ally advancing 10+ ft or hitting it gets **`+2` to its next attack roll within 1 minute, `+10 ft` Speed for 1 minute, or `PB` Temp HP**.
+- **War Drum Cadence *(Prereq: Breath Support, expend Focus)*:** Echo a Shout automatically at the start of your next turn (`PB` Temp HP, or for 1 minute `+10 ft` Speed or Advantage vs Charmed/Frightened).
 - **Banner-Signal Doctrine:** Broadcast Standards silently via flags, lanterns, or weapon signals (works through Silence).
 - **Roaring Reservoir *(CL 7+)*:** Fire a Focus-cost Shout **without Martial Focus** by taking 1 temporary Exhaustion until end of next turn.
 - **Command the Gap *(CL 7+, 1 Mark)*:** When a foe crosses between 2 Commanded allies, 1 ally takes an **Opportunity Attack without spending its Reaction**.
@@ -82,7 +83,7 @@ When two Commanded allies have the same hostile creature within reach, each gain
 
 ### Warleader Domain: Court of Moving Banners *(Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **60-ft Emanation** | **Duration:** 1 minute | **Cost:** Expend Focus *(or 4 CP/Stamina)* | **1/Short Rest**
-- Command Range expands to the full **60-ft Domain** and your active Standard persists with **0 Bonus Actions**.
+- Command Range expands to the full **60-ft Domain** and once on each of your turns you may change your Standard with **no action**.
 - Gain **+1 bonus Momentum Mark** whenever you earn Momentum (max `PB`), and trigger **2 Command Responses per round**.
 
 ### Core Shouts & Morale Miracles
@@ -95,7 +96,7 @@ When two Commanded allies have the same hostile creature within reach, each gain
 - **Master's Presence *(Prereq: Rallying Speech)*:** Allies starting within 5 ft gain **`PB` Temp HP**, Advantage vs Charmed/Frightened, or immediately clear Frightened from lower-CL foes.
 
 ### Borrow the Scout's Eyes
-**Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Duration:** Until the start of your next turn | **Cost:** Expend Martial Focus
+**Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** Expend Martial Focus
 You call for a bearing from one willing ally in range who can hear you. Choose one enemy that ally can see. You and each ally within range who hears the reply know that enemy's exact space while the scout sees it. The scout and you both lose the benefits of hiding when you speak.
 
 ---
@@ -119,7 +120,7 @@ You call for a bearing from one willing ally in range who can hear you. Choose o
 Before Heaven even finishes tallying the threat, your entire line has already arrived at victory:
 - Immediately raise **Court of Moving Banners** (1 min, No Concentration) with **3 active Standards** and refill to **maximum Momentum Marks**.
 - Up to **`PB` Commanded allies** within 120 feet immediately gain **`40` Temp HP**, end **Charmed, Frightened, Prone, and Stunned**, and take an **immediate free half-Speed reposition (no Opportunity Attacks) plus 1 full Attack, Dodge, or Help action** *before* the triggering blow or Domain resolves.
-- Every enemy within 60 feet makes a Wisdom save or is **Frightened** until the end of your next turn and suffers **Disadvantage** on its triggering action.
+- Every enemy within 60 feet makes a Wisdom save or is **Frightened** for up to 1 minute, with a new save at the end of each of its turns, and suffers **Disadvantage** on its triggering action.
 
 ---
 
@@ -134,7 +135,7 @@ When you spend Momentum on *Brace the Line*, each Commanded ally within 15 feet 
 
 ### Drive the Wedge *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** Command Range | **Cost:** 10 CP
-Choose an enemy threatened by two allies under *Press the Opening*. Spend up to four Momentum Marks. The enemy makes a **Wisdom save**, taking `30d10` Thunder damage on a failure or half on a success. For each Mark, choose a different Commanded ally. Its first hit against that enemy before the start of your next turn deals `5d10` extra Force damage.
+Choose an enemy threatened by two allies under *Press the Opening*. Spend up to four Momentum Marks. The enemy makes a **Wisdom save**, taking `30d10` Thunder damage on a failure or half on a success. For each Mark, choose a different Commanded ally. Its first hit against that enemy within 1 minute deals `5d10` extra Force damage.
 
 ---
 

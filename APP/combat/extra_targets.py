@@ -630,8 +630,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
         others.sort(key=lambda other: -other.current_hp)
         options = [other.entity_id for other in others]
         preferred = options[:count]
-    elif prefer == "wounded":
-        preferred = [min(others, key=lambda a: a.current_hp - a.maximum_hp).entity_id]
+    elif prefer == "wounded":  # whoever has lost the most Hit Points
+        others.sort(key=lambda other: other.current_hp - other.maximum_hp)
+        options = [other.entity_id for other in others]
+        preferred = options[:1]
     elif prefer in ("ally", "ready"):
         preferred = [a.entity_id for a in others if a.action_available and (prefer == "ready" or a is not actor)][:count]
     elif prefer == "hostile_or_decline":

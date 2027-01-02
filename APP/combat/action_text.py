@@ -619,6 +619,9 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         only = f", if it is {type_choice(types)} damage" if types else ""
         less = _amount(effect, typed)
         return "" if less.startswith("equal to ") else f"the blow deals {less} less damage{only}"
+    if kind in ("damage", "extra_damage") and (name := effect.get("per_mark")):
+        bearer = "you" if effect.get("borne_by") else "it"
+        return f"{_outcome({**effect, 'per_mark': None}, typed, who=who)} for each {_words(name)} on {bearer}"
     if kind in ("damage", "extra_damage"):
         amount = _amount(effect, typed)
         formula = str(effect.get("formula") or "")
@@ -1543,6 +1546,7 @@ this module turns such a line into data:
 
   {"type": "escape_option", "guards": ["restrained"],      put right after the hold's condition rows (same save branch); the
                                                             newest instance of each named condition from this user and ability
+                                                            ("mark:Ink Mark": the user's mark, whichever ability placed it)
    "kind": "check" | "save" | "certain",                   an ability check, a repeat of the saving throw, or no roll at all
    "abilities": ["STR", "CHA"], "skill": "Athletics",       the player chooses; AI prefers the better success chance
    "skills": {"STR": "Athletics", "DEX": "Acrobatics"},     a skill per ability ("a Strength (Athletics) or Dexterity
@@ -1641,7 +1645,8 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
         for name in names:
             wanted = mark_condition_id(name[5:], ctx.actor.entity_id) if name.startswith("mark:") else _condition_id(name)
             found = [(int(c.applied_sequence or 0), iid) for iid, c in subject.conditions.items()
-                     if c.condition_id == wanted and c.source_definition_id == ctx.source and c.source_actor_id == ctx.actor.entity_id]
+                     if c.condition_id == wanted and c.source_actor_id == ctx.actor.entity_id
+                     and (name.startswith("mark:") or c.source_definition_id == ctx.source)]  # a mark is the same whichever art laid it
             if found:
                 guards.append(max(found)[1])
         if not guards:
@@ -1785,17 +1790,36 @@ def _odds(engine: Any, roller: Any, held: Any, data: dict[str, Any], ability: st
     return chance
 
 
-def way_out(engine: Any, actor: Any, action: Any) -> float:
-    """How likely its user gets out of a hold with this action (0: that is not what it does)."""
+def _hold(engine: Any, actor: Any, record: Any) -> tuple[float, int]:
+    """What the conditions that end with this way out cost their bearer, against a hold that stops it where it stands (1); the
+    damage getting out deals it."""
+    from .rider_value import RULE_HARM, WEAKENS, _rule_points
+    from .source_expressions import numbers_of
+    from .typed_amounts import average_amount
+    from .typed_executor import condition_rule_instances
+
+    guards, then = record.data["guards"], record.data.get("on_success") or ()
+    wipes = any(row["type"] == "end_effect" for row in then)  # all its maker laid on it goes
+    ends = {id(c): WEAKENS.get(c.condition_id.removeprefix("condition:typed."), 1) for iid, c in actor.conditions.items()
+            if iid in guards or c.data.get("ends_with_instance") in guards or wipes and c.source_actor_id == record.source_actor_id}
+    harm = max(*ends.values(), *(_rule_points(row)[0] for c, row in condition_rule_instances(actor) if id(c) in ends), 1)
+    numbers = numbers_of(engine, engine.state.actors[record.source_actor_id])
+    return min(1, harm / RULE_HARM["speed_zero"]), sum(average_amount(row, numbers) for row in then if row["type"] == "damage")
+
+
+def way_out(engine: Any, actor: Any, action: Any) -> tuple[float, int]:
+    """How likely its user gets out of a hold with this action, by what that hold costs it (0: that is not what it does); the
+    damage it takes for it."""
     if action.parameters.get("escape_option") == "self":
-        return max((_odds(engine, actor, actor, c.data, ability) for _k, c in tries(actor, action) for ability in _abilities(c.data)), default=0)
+        return max(((max(_odds(engine, actor, actor, c.data, ability) for ability in _abilities(c.data)) * share, pain)
+                    for _k, c in tries(actor, action) for share, pain in [_hold(engine, actor, c)]), default=(0, 0))
     typed = action.parameters.get("typed") or {}
     if escape := next((e for e in typed.get("effects") or () if e.get("type") == "escape_grapple"), None):
         from .posture import HOLDS
         dcs = [int(c.data["escape_dc"]) for c in actor.conditions.values()
                if c.data.get("escape_dc") and c.condition_id.removeprefix("condition:typed.") in HOLDS]
-        return min(20, max(0, 21 + int(escape.get("bonus", typed["numbers"].get("escape_bonus"))) - max(dcs))) / 20 if dcs else 0
-    return 0
+        return (min(20, max(0, 21 + int(escape.get("bonus", typed["numbers"].get("escape_bonus"))) - max(dcs))) / 20 if dcs else 0), 0
+    return 0, 0
 
 
 def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:

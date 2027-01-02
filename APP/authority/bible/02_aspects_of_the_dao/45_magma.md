@@ -21,7 +21,8 @@
 - **Lava Lake *(Deep Molten Terrain)*:** A 10-foot-deep caldera of liquid stone created by Nascent Soul or Secret eruptions. It counts as **Difficult Terrain** that sheds Bright Light (30 ft) and requires wading or swimming at half Speed. An enemy entering a Lava Lake for the first time on a turn or starting its turn in it makes a Constitution save, taking **`6d6` Fire damage** on a failed save (half on a success). An enemy that ends its turn in the Lava Lake without a Fly or Swim Speed must also succeed on a Strength save or sink and become **Restrained** until it escapes (Action, Strength save vs your Save DC). You walk across your own Lava Lakes normally (and allies with *Lava-Walking Immortal* or Fire Immunity ignore the sinking and damage).
 - **Obsidian Terrain:** Cooled volcanic glass—creates **Half Cover** jagged ridges or **Difficult Terrain** razor-crust (dealing **`PB` Slashing** to enemies forced onto it). You can switch your Molten Terrain to Obsidian (and back) using *Shape the Crust*.
 - **Siege Power:** Magma attacks and eruptions deal **double damage** to structures, walls, stone fortifications, and unattended non-artifact objects. Damage multipliers on structures, objects, and Barriers do not multiply each other—apply only the highest applicable multiplier (`×2` or `×3`).
-- **Heat Pressure:** Each time you create or ignite Molten Terrain, you build **Heat Pressure** (lasts until the end of your next turn), empowering eruption talents with wider radii or extra Burning damage.
+- **The Crust Sets:** Your Magma burns for 1 minute, or until an Action or water puts it out. However the burning ends, the slag hardens on the skin: the creature's Speed is halved for up to 1 minute, until it breaks the crust with an Action and a Strength save.
+- **Heat Pressure:** Each time you create or ignite Molten Terrain, you build **Heat Pressure** (lasts 1 minute), empowering eruption talents with wider radii or extra Burning damage.
 
 ---
 
@@ -39,19 +40,19 @@ Hurl a dense sphere of incandescent stone at one creature or object (ranged **Cu
 - **Core Formation (CL 10–14):** `3d10 + key mod` Fire or Bludgeoning
 - **Nascent Soul (CL 15–19):** `4d10 + key mod` Fire or Bludgeoning
 - **Immortal (CL 20):** `4d10 + key mod` Fire or Bludgeoning
-- **Molten Splash:** On a hit, the target's 5-foot square becomes **Molten Terrain** until the end of your next turn (and you may spend **1 CP** to splatter a second adjacent enemy for `PB` Fire damage).
+- **Molten Splash:** On a hit, the target's 5-foot square becomes **Molten Terrain** for 1 minute (and you may spend **1 CP** to splatter a second adjacent enemy for `PB` Fire damage).
 
 ---
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Lava Spit (Action, 15-ft cone, 1 CP):** Dex save or **`2d8` Fire or Bludgeoning** (`5d8` CL 5, `6d8` CL 10, `8d8` CL 15), **Burning (`1d6` Fire until the end of their next turn; `2d6` CL 10, `3d6` CL 15)**, and ground becomes **Molten Terrain** until the end of your next turn (half damage and no Burning on save).
+- **Lava Spit (Action, 15-ft cone, 1 CP):** Dex save or **`2d8` Fire or Bludgeoning** (`5d8` CL 5, `6d8` CL 10, `8d8` CL 15), **Burning (`1d6` Fire; `2d6` CL 10, `3d6` CL 15)**, and ground becomes **Molten Terrain** for 1 minute (half damage and no Burning on save).
 - **Molten Ground (Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP):** Turn ground into persistent **Molten Terrain** (enemies entering/starting turn make a Dex save or take **`2d6` Fire** [`4d6` CL 5, `6d6` CL 10, `7d6` CL 15; half on save]).
 - **Obsidian Skin (Bonus Action, 1 min, 1 CP):** Gain **`+2 AC`** (minimum AC `13 + key mod`), and once per turn a creature that hits you with a melee attack or starts its turn Grappling you takes **`PB` Slashing or Fire damage**.
-- **Furnace Step (Bonus Action, 1 CP):** Step through heat up to **15 feet** (ignoring Difficult Terrain) and leave a 5-ft trail of **Molten Terrain** behind you for 1 round.
+- **Furnace Step (Bonus Action, 1 CP):** Step through heat up to **15 feet** (ignoring Difficult Terrain) and leave a 5-ft trail of **Molten Terrain** behind you for 1 minute.
 - **Volcanic Smoke (Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP):** Heavily obscure the area with hot ash-smoke; you see through it cleanly, and enemies starting their turn inside make a Con save or lose Reactions.
 - **Cinderglass Shards (Bonus Action, 1 CP):** Detonate one of your Obsidian Terrain squares: enemies within 10 feet make a Dex save or take **`3d6` Slashing + Fire** (`6d6` CL 5, `8d6` CL 10, `10d6` CL 15; half on save).
-- **Slag Grasp (1 CP on Magma hit, or Action 60 ft for 1 CP against a grounded foe):** Thick lava clings to the target—Str save or take **`2d8 + key mod` Fire damage** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and have its **Speed reduced by 15 feet** (Restrained if target is already on Molten Terrain or targeted via the standalone Action) until the end of your next turn.
+- **Slag Grasp (1 CP on Magma hit, or Action 60 ft for 1 CP against a grounded foe):** Thick lava clings to the target—Str save or take **`2d8 + key mod` Fire damage** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and have its **Speed reduced by 15 feet** for 1 minute (and Restrained for up to 1 minute if target is already on Molten Terrain or targeted via the standalone Action; repeats the save at the end of each of its turns).
 - **Cooling Crust (Reaction when hit, 1 CP):** Harden a slag plate to reduce damage by **`1d10 + key mod`** (`2d10` CL 10, `3d10` CL 15) and create a 5-ft square of Obsidian Terrain in your space.
 
 ---
@@ -67,7 +68,7 @@ Hurl a dense sphere of incandescent stone at one creature or object (ranged **Cu
 **Prerequisite:** CL 5+
 - **Lava Wall (Action, 90 ft, 40 ft long × 10 ft high × 5 ft thick, Conc 1 min, 3 CP):** Raise an opaque glowing wall of magma that blocks sight; a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save or takes **`4d8` Fire (`5d8` CL 10, `6d8` CL 15) + `2d8` Bludgeoning damage** (half on save). Cool it with *Shape the Crust* into solid stone/obsidian (AC 16, `15 × CL` HP).
 - **Obsidian Cage (Action, 60 ft, Conc 1 min, 3 CP):** Surround one grounded creature in erupting volcanic glass spires: Dex save or **Restrained** inside a cage (AC 16, `10 × CL` HP; Action Strength check vs your Save DC to break free), taking **`4d8` Slashing damage** (`6d8` CL 10, `9d8` CL 15) at the start of each of its turns while Restrained inside.
-- **Eruption Strike (1/turn when you hit with *Magma Glob*, a melee attack, or a Magma attack roll; 2 CP):** Add **`+3d8` Fire or Bludgeoning** (`+4d8` CL 10), knock the target **10 feet** away, and leave Molten Terrain under its feet; objects, structures, and Barriers take **double damage**.
+- **Eruption Strike (1/turn when you hit with *Magma Glob*, a melee attack, or a Magma attack roll; 2 CP):** Add **`+3d8` Fire or Bludgeoning** (`+4d8` CL 10), knock the target **10 feet** away, and leave Molten Terrain under its feet for 1 minute; objects, structures, and Barriers take **double damage**.
 - **Lava Flow (Action, 60-ft line, 10 ft wide, Conc 1 min, 3 CP):** Surge a persistent river of Molten Terrain; enemies entering for the first time on a turn or starting their turn inside make a Dexterity save or take **`9d6` Fire damage** (`10d6` CL 10; half on save), are pushed **15 feet** on initial surge, and lose **10 feet of Speed** until the start of their next turn. As a **Bonus Action** on your turn, shift the flow up to **10 feet**.
 - **Furnace Mantle (Passive):** Permanent **Resistance to Fire damage** and Immunity to nonmagical heat exhaustion; once per turn, add **`+key mod`** to one Magma damage roll against a creature standing on Molten or Obsidian Terrain; and the first hostile creature that starts its turn within 5 feet of you each round takes **`PB` Fire damage** and suffers Heat Pressure until the start of its next turn.
 - **Blackglass Rampart (Action, 60 ft, 2 CP):** Raise a 20-ft-long × 10-ft-high × 1-ft-thick curved obsidian fortress wall granting Three-Quarters Cover (`AC 16`, `12 × CL` HP, Immune to Poison and Psychic damage) and slashing melee attackers for `PB` damage.
@@ -79,7 +80,7 @@ Hurl a dense sphere of incandescent stone at one creature or object (ranged **Cu
 ### Court of the Living Volcano *(Domain)*
 **Action** | **30-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
 The earth fractures into glowing magma seams and smoking obsidian plates:
-- Enemies treat the entire Domain as **Molten Terrain** (making a Constitution save on entry or turn start or taking **`4d8` Fire or Bludgeoning damage**, `5d8` CL 15, and becoming **Burning [`1d8` Fire until end of next turn]**; half damage and no Burning on success, no save against Difficult Terrain).
+- Enemies treat the entire Domain as **Molten Terrain** (making a Constitution save on entry or turn start or taking **`4d8` Fire or Bludgeoning damage**, `5d8` CL 15, and becoming **Burning [`1d8` Fire]**; half damage and no Burning on success, no save against Difficult Terrain).
 - As a **Bonus Action** each turn, erupt a 10-ft pillar inside the Domain (Dex save or **`6d8` Fire + Bludgeoning** (`8d8` CL 15) + Prone).
 - You and chosen allies gain **Fire Resistance** and **+2 AC** from floating blackglass plates while inside.
 
@@ -90,7 +91,7 @@ The earth fractures into glowing magma seams and smoking obsidian plates:
 - **Lava Beast (Action, 60 ft, Conc 1 min, 5 CP):** Sculpt a Large **Magma Elemental** (`AC 16`, `10 × CL` HP, Speed 40 ft, Slam reach 5 ft, `4d8 + key mod` (`5d8` CL 15) Fire/Bludgeoning, moves and may Slam, Grapple, Shove, or Help within 5 ft on your Bonus Action, leaves Molten Terrain); a creature that starts its turn Grappling the Lava Beast takes **`PB` Fire damage**.
 - **Obsidian Rain (Action, 120 ft, 20-ft radius, 5 CP):** Rain razor volcanic glass from overhead: Dex save (`10d8` Slashing or Piercing, `13d8` CL 15, half on save) + area becomes **Obsidian Terrain** for 1 minute.
 - **Mantle Breach (Action, 90 ft, 5 CP):** Tear a 40-ft-long, 10-ft-wide glowing fissure or rupture an object, structure, vehicle, temporary Barrier, exposed Formation Anchor, or 20-ft cube of ordinary terrain: targets take **`10d10` Fire or Bludgeoning damage** (`13d10` CL 15) (enemies along a fissure get a Dex save to avoid falling 20 feet onto bubbling magma, climb DC = your Save DC). This damage **ignores ordinary hardness and Resistance from mundane materials**.
-- **Blackglass River (Action, 60-ft line × 15 ft wide, Conc 1 min, 5 CP):** Flood the ground with obsidian-crusted lava. Foes entering for the first time on a turn or starting their turn inside save Dex or take **`7d6` Fire (`9d6` CL 15) + `2d6` Slashing** (`3d6` CL 15), lose **15 ft Speed** and become **Restrained** until their next turn (half damage only on success). Shift the river up to **10 feet** as a **Bonus Action**.
+- **Blackglass River (Action, 60-ft line × 15 ft wide, Conc 1 min, 5 CP):** Flood the ground with obsidian-crusted lava. Foes entering for the first time on a turn or starting their turn inside save Dex or take **`7d6` Fire (`9d6` CL 15) + `2d6` Slashing** (`3d6` CL 15), lose **15 ft Speed** until their next turn and become **Restrained** for up to 1 minute, also outside the river (Strength save at the end of each of their turns; half damage only on success). Shift the river up to **10 feet** as a **Bonus Action**.
 - **Boiling Ash Sky (Action, 90 ft, 40-ft radius, Conc 1 min, 5 CP):** Choke the area with scalding ash; hostile creatures starting their turn inside make a Constitution save or take **`6d8` Fire** (`8d8` at CL 15; half on save), and flying foes are knocked down 30 feet on a fail.
 
 ---
@@ -102,7 +103,7 @@ The earth fractures into glowing magma seams and smoking obsidian plates:
 Grow to **Large** size (if smaller) as a living titan of cracked obsidian and white-hot mantle fire:
 - **+3 AC**, **Immunity to Fire**, **Resistance to B/P/S damage**, and **Burrow Speed 40 ft** through earth and stone.
 - **Magma Glob** deals **`6d10 + key mod` Fire or Bludgeoning** and splashes a **10-ft radius** of Molten Terrain.
-- Every space you walk through becomes **Molten Terrain** for 1 minute (you may choose not to melt friendly floors), and enemies starting their turn within **20 feet** make a Constitution save or take **`6d8` Fire or Bludgeoning damage** and become **Burning (`3d8` Fire until the end of their next turn)** (half damage on success).
+- Every space you walk through becomes **Molten Terrain** for 1 minute (you may choose not to melt friendly floors), and enemies starting their turn within **20 feet** make a Constitution save or take **`6d8` Fire or Bludgeoning damage** and become **Burning (`3d8` Fire)** (half damage on success).
 
 ### Sovereign Mantle Techniques
 **Prerequisite:** CL 15+
@@ -119,7 +120,7 @@ Grow to **Large** size (if smaller) as a living titan of cracked obsidian and wh
 **Prerequisite:** CL 17+, *Volcano-Sovereign Incarnation*, GM approval | **Action** | **Range:** 300 ft | **Area:** 120-ft radius | **Cost:** 15 CP | **1/Week**
 Split the crust of the earth and flood the valley with primordial mantle fire:
 - All enemies in the **120-ft radius** make a Dexterity saving throw on eruption: **`19d10` Fire + Bludgeoning damage** (ignoring Fire Resistance), knocked Prone, and **Restrained** by rising slag until they escape (Action, Str/Dex save vs your DC); half damage and not Restrained on a success.
-- For **1 minute (Concentration)**, the erupting mantle surge continues to roil: enemies entering for the first time on a turn or starting their turn inside make a Dexterity save: **Fail** = **`8d10` Fire + `8d10` Bludgeoning damage**, knocked **Prone**, **Burning (`3d10` Fire until the end of their next turn)**, and **no Reactions**; **Success** = half damage and no Reactions.
+- For **1 minute (Concentration)**, the erupting mantle surge continues to roil: enemies entering for the first time on a turn or starting their turn inside make a Dexterity save: **Fail** = **`8d10` Fire + `8d10` Bludgeoning damage**, knocked **Prone**, **Burning (`3d10` Fire)**, and **no Reactions**; **Success** = half damage and no Reactions.
 - When the eruption ends, a **Lava Lake** fills the 120-ft radius for 1 hour. Allies find safe footing throughout. The lake deals triple damage to structures, vehicles, objects, Barriers and exposed Formation Anchors, shattering ordinary walls, siege engines and non-Secret Formations. Enemies face Difficult Terrain, `6d6` Fire on entry or turn start (Con save for half) and a Str save at turn end on foot or sink and become **Restrained**.
 
 ---

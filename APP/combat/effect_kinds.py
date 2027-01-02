@@ -1654,6 +1654,8 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
         areas = [area for area in areas if ctx.engine._distance_actor_to_cell(ctx.target, area.center) <= zones.spec_size_ft(area.trigger_profile)]
     side = eff.get("occupants")
 
+    mine = {area.zone_id: area for area in areas}  # your own body may count as one, and is no area on the map
+
     def caught(zone):
         return [a for a in ctx.engine.state.actors.values() if a.active and (side == "any" or (a.team_id == ctx.actor.team_id) == (side == "ally"))
                 and touches(ctx.engine, a, [zone], eff.get("beside_ft", 0))]
@@ -1663,7 +1665,7 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
         chosen = save_context.pick(ctx.engine, ctx.actor, AREA_QUESTION + eff["area"], ctx.action.display_name, list(labels), subject=ctx.actor,
                       labels=labels, maximum=most, preferred=list(labels)[:most],
                       automatic_options=[area.zone_id for area in areas if caught(area)] if side else None)
-        areas = [ctx.engine.state.zones[key] for key in chosen]
+        areas = [mine[key] for key in chosen]
     if gap := eff.get("sequence_ft"):
         first = record_for(ctx.engine, ctx.actor)
         key = first["id"] if first else ctx.actor.entity_id
@@ -1674,7 +1676,7 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
         if gap:
             if index:
                 near = [k for k, cell in left.items() if ctx.engine.grid.distance_ft(previous, cell) <= gap]
-                labels = {k: ctx.actor.display_name if k == ctx.actor.entity_id else _area_label(ctx.engine.state.zones[k], ctx.actor) for k in near}
+                labels = {k: ctx.actor.display_name if k == ctx.actor.entity_id else _area_label(mine[k], ctx.actor) for k in near}
                 choice = save_context.pick(ctx.engine, ctx.actor, AREA_QUESTION + f"sequence:{index}", ctx.action.display_name, near,
                               subject=ctx.actor, preferred=near[:1], labels=labels)
                 if not choice:
@@ -1736,7 +1738,7 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
             if eff.get("keep_on_miss") and origin and origin["id"] in ctx.engine.state.zones and len(ctx.damage_cache.get("missed_foes", ())) > missed:
                 typed_executor.run_effects(ctx.on_hit_context(ctx.damage_cache["missed_foes"][-1]), eff["keep_on_miss"])
                 continue
-        if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:
+        if eff.get("uses_up") and origin and origin["id"] in ctx.engine.state.zones:
             zones.remove(ctx.engine, ctx.engine.state.zones[origin["id"]], "USED")
         if until := eff.get("suppresses"):
             area_safety.suppress(ctx.engine, ctx.actor, zone, area_safety._until(ctx.engine, ctx.actor, until)[0], ctx.source)
@@ -2338,7 +2340,7 @@ def _spaces(ctx: Any, eff: dict[str, Any]) -> list[Any]:
 
 def end_space(ctx: Any, eff: dict[str, Any]) -> None:
     """The user's own area of this name nearest to the target, in or beside its space, ends. Rule ``spaces_linger`` on the
-    user: once per turn it lasts until the end of the user's next turn instead, unless it would end before."""
+    user: once per turn it stays instead, and its minute starts anew."""
     from . import zones
     from .effect_eligibility import once_gate
     from .typed_executor import condition_rules
@@ -2351,10 +2353,9 @@ def end_space(ctx: Any, eff: dict[str, Any]) -> None:
         return
     ended, now = min(near, key=lambda zone: ctx.engine.grid.distance_ft(zone.center, who.position)), ctx.engine.state.round_number
     if any(rule.get("spaces_linger") for rule in condition_rules(ctx.actor)) \
-            and (ended.duration_rounds is None or ended.created_round + ended.duration_rounds > now + 1) \
             and not once_gate(ctx.engine, ctx.actor, "spaces_linger", "turn"):
         once_gate(ctx.engine, ctx.actor, "spaces_linger", "turn", spend=True)
-        ended.duration_rounds = max(1, now + 1 - ended.created_round)
+        ended.duration_rounds = now + 10 - ended.created_round
     else:
         if material := eff.get("adjacent_material"):
             from .save_context import pick
@@ -2991,7 +2992,6 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "lose_concentration": speech.lose_concentration,
     "concentration_save": speech.concentration_save,
     "state": typed_executor.state,
-    "prolong": typed_executor.prolong,
     "if_state": typed_executor.if_state,
     "if_moved": typed_executor.if_moved,
     "if_aspect": typed_executor.if_aspect,

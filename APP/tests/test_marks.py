@@ -311,3 +311,69 @@ def test_marked_subject_phrasings_read_as_mark_requirements():
     assert _requires_mark("Your Marked Star hits you with an attack, or your Marked Star forces you to make a saving throw.") == "Star Mark"
     # A mark on some other creature nearby is not a requirement on the attacker.
     assert _requires_mark("An attack hits you while a creature bearing one of your Choreography Strings is within 30 feet") is None
+
+
+def test_what_hangs_on_a_mark_still_counts_while_the_mark_is_spent():
+    """The Load Settles: 1d8 for each turn the Burden Mark was carried when it is spent, and the load goes with it."""
+    from tests.foundation_fight import FOE as FIGHT_FOE, Fight, turns
+    from tests.h1_support import script, use
+    f = Fight(["EARTH_BASE_WEIGHT_SEEKING_CLOD", "EARTH_BASE_CORE_EARTH_RESPONSES#anchor_step"], cl=10)
+    f.foe.position = f.foe.position.model_copy(update={"x": 8})
+    script(f.e, [18] + [1] * 6); f.me_uses("Weight-Seeking Clod", FIGHT_FOE)
+    for _ in range(3):
+        turns(f)
+    while f.e.deciding_actor().entity_id != FIGHT_FOE:
+        use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)
+    step = next(c for c in f.e.legal_candidates() if c.display_name.startswith("Move"))
+    script(f.e, [5, 6, 7])
+    use(f.e, step.display_name, None, actor_id=FIGHT_FOE, candidates=[step])  # its step opens the response that spends the mark
+    lost = [x.payload["hp_damage"] for x in f.e.events if x.event_type == "DAMAGE_COMMITTED" and "LOAD_SETTLES" in x.source_definition_id]
+    assert lost == [18]
+    assert not [key for key in f.foe.conditions if "load" in key or "burden" in key]
+
+
+def test_what_has_a_clock_of_its_own_outlasts_the_concentration():
+    """Conflagration: the Burn stays for its minute when the fire itself is let go."""
+    from tests.foundation_fight import Fight
+    from tests.h1_support import script, use
+    f = Fight(["FIRE_BASE_CONFLAGRATION"], cl=10, qi=20)
+    spot = f"Conflagration at {f.foe.position.x},{f.foe.position.y}"
+    at = next(c for c in f.e.legal_candidates() if c.display_name.startswith(spot))
+    script(f.e, [1] * 30)
+    use(f.e, at.display_name, None, candidates=[at])
+    f.e._end_concentration(f.me, "TEST")
+    assert "condition:typed.burning" in {c.condition_id for c in f.foe.conditions.values()}
+
+
+def test_a_mark_an_art_starts_from_and_uses_up_counts_as_spent():
+    """What Blooms, Seeds: Delayed Bloom spends the Blossom on the foe, and a fresh one takes root beside it."""
+    from tests.foundation_fight import FOE as FIGHT_FOE, Fight, turns
+    from tests.h1_support import ready, script, use
+    f = Fight(["TAL_FLOWERS_CULTIVATE_BLOSSOM", "TAL_FLOWERS_DELAYED_BLOOM", "tianxia.talent.flowers.exploding_seed_blossom"], cl=10, qi=20)
+    script(f.e, [18, 18] + [1] * 9); f.me_uses("Cultivate Blossom: On an unwilling foe", FIGHT_FOE)
+    turns(f); ready(f.e)
+    bloom = next(c for c in f.e.legal_candidates() if c.display_name.startswith("Delayed Bloom"))
+    script(f.e, [1] * 30); use(f.e, bloom.display_name, None, candidates=[bloom])
+    bearers = [who.entity_id for who in f.e.state.actors.values() if any("mark.blossom" in c.condition_id for c in who.conditions.values())]
+    assert len(bearers) == 1 and FIGHT_FOE not in bearers
+
+
+def test_what_hangs_on_a_mark_stays_when_the_mark_only_starts_again_and_a_finished_cast_is_reached_through_walls():
+    """The Cast Is Whole: three turns Impressed, then hit again; Press Seal reaches 30 feet, the figure any distance."""
+    from tests.foundation_fight import FOE as FIGHT_FOE, Fight, turns
+    from tests.h1_support import ready, script
+    f = Fight(["WAX_BASE_SCALDING_WAX", "TAL_WAX_PRESS_SEAL"], cl=10, qi=30)
+    f.foe.position = f.foe.position.model_copy(update={"x": 11, "y": 11})
+    wall = {(x, 9) for x in range(9, 12)} | {(9, y) for y in range(9, 12)}
+
+    def sealable():
+        ready(f.e)
+        return any(c.display_name.startswith("Press Seal") and FIGHT_FOE in c.target_ids for c in f.e.legal_candidates())
+
+    script(f.e, [18] + [5] * 12); f.me_uses("Scalding Wax", FIGHT_FOE)
+    assert not sealable()
+    for _ in range(3):
+        turns(f)
+    ready(f.e); script(f.e, [18] + [5] * 12); f.me_uses("Scalding Wax", FIGHT_FOE)
+    f.e.grid.blocked, f.e.grid.opaque = set(f.e.grid.blocked) | wall, set(f.e.grid.opaque) | wall
+    assert sealable()

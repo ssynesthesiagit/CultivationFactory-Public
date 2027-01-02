@@ -11,7 +11,30 @@
    "amount": null,
    "concentration": false
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "any",
+    "on": "enemy",
+    "subject": [
+     "bleeding"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "bleeding"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Open Wound",
+      "all": true,
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
   "while_active": [
    {
     "name": "Crimson Sacrifice",
@@ -274,7 +297,7 @@
      {
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       },
       "mark": "Blood Thread",
       "type": "mark"
@@ -923,7 +946,7 @@
           "mark": "Blood Thread",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -1085,7 +1108,7 @@
         {
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          },
          "mark": "Blood Thread",
          "type": "mark"
@@ -1469,12 +1492,91 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "rolled_burn",
+      "type": "ongoing",
+      "condition": "bleeding",
+      "condition_label": "Bleeding",
       "applies_to": "target",
-      "damage_type": "necrotic",
-      "formula": "pb",
-      "name": "Bloodletting",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute",
+      "rule": {},
+      "turn_start_effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 2 open wound"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic"
+          ],
+          "formula": "3*pb",
+          "flat": 0,
+          "duration": "instant"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "marked open wound"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "formula": "2*pb",
+            "flat": 0,
+            "duration": "instant"
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "formula": "pb",
+            "flat": 0,
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Open Wound",
+        "stacking": 2,
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "bleeding"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Press the wound shut",
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Open Wound",
+        "all": true,
+        "applies_to": "target"
+       }
+      ]
      }
     ],
     "on_success": []
@@ -1629,10 +1731,7 @@
          {
           "type": "steal_trait",
           "trait": "resistances",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        },
@@ -1642,10 +1741,7 @@
          {
           "type": "steal_trait",
           "trait": "speeds",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        },
@@ -1655,10 +1751,7 @@
          {
           "type": "steal_trait",
           "trait": "senses",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        },
@@ -1668,10 +1761,7 @@
          {
           "type": "steal_trait",
           "trait": "regeneration",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -1735,7 +1825,9 @@
         "mark": "Blood Thread",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -1750,7 +1842,9 @@
         "mark": "Blood Thread",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        },
        {
@@ -1818,8 +1912,11 @@
           "type": "healing_reduction",
           "applies_to": "target",
           "amount": "none",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "on_success": [
@@ -1856,7 +1953,9 @@
     "mark": "Blood Thread",
     "applies_to": "enemies_in_area",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
     }
    },
    {
@@ -2169,8 +2268,95 @@
       "mark": "Blood Thread",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
+     },
+     {
+      "type": "ongoing",
+      "condition": "bleeding",
+      "condition_label": "Bleeding",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {},
+      "turn_start_effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 2 open wound"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic"
+          ],
+          "formula": "3*pb",
+          "flat": 0,
+          "duration": "instant"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "marked open wound"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "formula": "2*pb",
+            "flat": 0,
+            "duration": "instant"
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "formula": "pb",
+            "flat": 0,
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Open Wound",
+        "stacking": 2,
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        },
+        "turns": 1
+       }
+      ]
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "bleeding"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Press the wound shut",
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Open Wound",
+        "all": true,
+        "applies_to": "target"
+       }
+      ]
      }
     ],
     "on_success": [
@@ -3012,8 +3198,8 @@
    "kind": "self"
   },
   "duration": {
-   "kind": "until_end_of_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -3021,7 +3207,7 @@
     "type": "condition",
     "condition": "open_the_veins_price",
     "applies_to": "self",
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "condition_data": {
      "label": "Open the Veins: Blood techniques are paid at 3 HP for each CP",
      "rule": {
@@ -3037,9 +3223,9 @@
    {
     "type": "state",
     "name": "open_the_veins",
-    "label": "Open the Veins: a Constitution save at the end of the turn",
+    "label": "Open the Veins: a Constitution save when it ends",
     "applies_to": "self",
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "on_expire": [
      {
       "type": "save",
@@ -3146,8 +3332,15 @@
           "condition": "poisoned",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "mark",
@@ -3157,6 +3350,97 @@
            "kind": "minutes",
            "amount": 1
           }
+         },
+         {
+          "type": "ongoing",
+          "condition": "bleeding",
+          "condition_label": "Bleeding",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "rule": {},
+          "turn_start_effects": [
+           {
+            "type": "if_target_state",
+            "states": [
+             "marked 2 open wound"
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "formula": "3*pb",
+              "flat": 0,
+              "duration": "instant"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "if_target_state",
+              "states": [
+               "marked open wound"
+              ],
+              "effects": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "necrotic"
+                ],
+                "formula": "2*pb",
+                "flat": 0,
+                "duration": "instant"
+               }
+              ],
+              "otherwise": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "necrotic"
+                ],
+                "formula": "pb",
+                "flat": 0,
+                "duration": "instant"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Open Wound",
+            "stacking": 2,
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_next_turn"
+            },
+            "turns": 1
+           }
+          ]
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "bleeding"
+          ],
+          "kind": "certain",
+          "help": true,
+          "name": "Press the wound shut",
+          "on_success": [
+           {
+            "type": "spend_mark",
+            "mark": "Open Wound",
+            "all": true,
+            "applies_to": "target"
+           }
+          ]
          }
         ],
         "on_success": [
@@ -3506,7 +3790,7 @@
             "name": "price_in_red",
             "label": "The Price in Red: counts as Bloodied",
             "applies_to": "target",
-            "duration": "until_end_of_your_next_turn",
+            "duration": "one_minute",
             "rule": {
              "counts_bloodied": true
             }
@@ -3515,7 +3799,7 @@
             "type": "state",
             "name": "price_due",
             "applies_to": "target",
-            "duration": "until_end_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3556,7 +3840,7 @@
       "mark": "Blood Thread",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]

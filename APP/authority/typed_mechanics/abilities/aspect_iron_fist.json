@@ -14,7 +14,122 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "unless": "tremor_laid",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Opened",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Tremor",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "stacking": 5
+       },
+       {
+        "type": "state",
+        "name": "tremor_laid",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "subject": "marked Tremor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Still Ringing",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 0,
+      "sight": false,
+      "choose": false,
+      "bearing_mark": "Tremor",
+      "requires_state": [
+       "not marked Still Ringing"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          1,
+          10
+         ],
+         [
+          15,
+          40,
+          1,
+          12
+         ]
+        ],
+        "formula": "pb",
+        "per_mark": "Tremor",
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Tremor",
+        "all": true,
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "IRON_FIST_BASE_UNARMED_FLURRY": {
   "activation": {
@@ -359,15 +474,16 @@
         ]
        },
        {
-        "label": "Keep it Opened",
+        "label": "A second tremor",
         "effects": [
          {
           "type": "mark",
-          "mark": "Opened",
+          "mark": "Tremor",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
-          }
+           "kind": "one_minute"
+          },
+          "stacking": 5
          }
         ]
        }
@@ -470,7 +586,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -675,7 +791,7 @@
        "roll": "attack",
        "amount": "-1d4",
        "consume": "next",
-       "duration": "until_start_of_your_next_turn",
+       "duration": "one_minute",
        "menu": "bell_ringing_body_shot",
        "option": "Softened blows"
       }
@@ -822,7 +938,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1040,7 +1156,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1126,7 +1242,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1190,9 +1306,9 @@
           "roll": "damage",
           "consume": "next",
           "harmful": true,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
           "amount": "-1d6",
-          "max_cl": 4
+          "max_cl": 4,
+          "duration": "one_minute"
          },
          {
           "type": "roll_modifier",
@@ -1200,10 +1316,10 @@
           "roll": "damage",
           "consume": "next",
           "harmful": true,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
           "amount": "-1d8",
           "min_cl": 5,
-          "max_cl": 9
+          "max_cl": 9,
+          "duration": "one_minute"
          },
          {
           "type": "roll_modifier",
@@ -1211,10 +1327,10 @@
           "roll": "damage",
           "consume": "next",
           "harmful": true,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
           "amount": "-1d10",
           "min_cl": 10,
-          "max_cl": 14
+          "max_cl": 14,
+          "duration": "one_minute"
          },
          {
           "type": "roll_modifier",
@@ -1222,9 +1338,9 @@
           "roll": "damage",
           "consume": "next",
           "harmful": true,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
           "amount": "-1d12",
-          "min_cl": 15
+          "min_cl": 15,
+          "duration": "one_minute"
          },
          {
           "type": "roll_modifier",
@@ -1232,8 +1348,8 @@
           "roll": "damage",
           "consume": "next",
           "harmful": true,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
-          "formula": "0-key"
+          "formula": "0-key",
+          "duration": "one_minute"
          }
         ]
        },
@@ -1245,7 +1361,7 @@
           "mark": "Opened",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -1383,7 +1499,11 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -1488,7 +1608,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "disadvantage",
@@ -1512,7 +1636,7 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1653,7 +1777,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "ability": "con",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "roll_target": {
         "kind": "concentration",
         "next": true,
@@ -1954,8 +2078,8 @@
       {
        "type": "advantage",
        "applies_to": "self",
-       "duration": "end_of_current_turn",
-       "on": "your next Unarmed Strike against it this turn",
+       "duration": "one_minute",
+       "on": "your next Unarmed Strike against it",
        "roll_target": {
         "kind": "attack",
         "vs": true,
@@ -2502,7 +2626,7 @@
     "applies_to": "target",
     "only_if_zero": true,
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "one_minute"
     }
    }
   ]
@@ -2926,15 +3050,20 @@
             "condition": "qi_sealed",
             "condition_label": "Cannot spend Cultivation Points",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "duration": "one_minute",
             "rule": {
              "no_cp_spend": true
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
             }
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "parent_condition": "qi_sealed"
            },
            {
             "type": "choose_effects",
@@ -2954,17 +3083,16 @@
                   "label": "Arm Seal",
                   "effects": [
                    {
-                    "type": "disadvantage",
+                    "type": "condition",
+                    "condition": "arm_sealed",
                     "applies_to": "target",
-                    "on": "its next attack roll",
-                    "duration": "until_end_of_next_turn",
-                    "roll_target": {
-                     "kind": "attack",
-                     "preview": {
-                      "kind": "attack",
-                      "group": "attack"
-                     },
-                     "next": true
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed",
+                    "condition_data": {
+                     "label": "Arm Seal: Disadvantage on attacks",
+                     "rule": {
+                      "attacks_have": "DISADVANTAGE"
+                     }
                     }
                    }
                   ]
@@ -2976,8 +3104,9 @@
                     "type": "speed",
                     "applies_to": "target",
                     "halved": true,
-                    "duration": "until_end_of_next_turn",
-                    "at_least": 15
+                    "duration": "one_minute",
+                    "at_least": 15,
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  },
@@ -2985,23 +3114,18 @@
                   "label": "Breath Seal",
                   "effects": [
                    {
-                    "type": "reaction_denied",
-                    "applies_to": "target",
-                    "duration": "until_end_of_next_turn"
-                   },
-                   {
                     "roll_target": {
                      "kind": "concentration",
-                     "next": true,
                      "preview": {
                       "kind": "save",
-                      "group": "its next concentration saving throw"
+                      "group": "Concentration saves"
                      }
                     },
                     "type": "disadvantage",
                     "applies_to": "target",
-                    "on": "its next Concentration saving throw",
-                    "duration": "until_end_of_next_turn"
+                    "on": "Concentration saves",
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  },
@@ -3012,7 +3136,8 @@
                     "type": "condition",
                     "applies_to": "target",
                     "condition": "silenced",
-                    "duration": "until_end_of_next_turn"
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  }
@@ -3033,17 +3158,16 @@
                   "label": "Arm Seal",
                   "effects": [
                    {
-                    "type": "disadvantage",
+                    "type": "condition",
+                    "condition": "arm_sealed",
                     "applies_to": "target",
-                    "on": "its next attack roll",
-                    "duration": "until_end_of_next_turn",
-                    "roll_target": {
-                     "kind": "attack",
-                     "preview": {
-                      "kind": "attack",
-                      "group": "attack"
-                     },
-                     "next": true
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed",
+                    "condition_data": {
+                     "label": "Arm Seal: Disadvantage on attacks",
+                     "rule": {
+                      "attacks_have": "DISADVANTAGE"
+                     }
                     }
                    }
                   ]
@@ -3055,8 +3179,9 @@
                     "type": "speed",
                     "applies_to": "target",
                     "halved": true,
-                    "duration": "until_end_of_next_turn",
-                    "at_least": 15
+                    "duration": "one_minute",
+                    "at_least": 15,
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  },
@@ -3064,23 +3189,18 @@
                   "label": "Breath Seal",
                   "effects": [
                    {
-                    "type": "reaction_denied",
-                    "applies_to": "target",
-                    "duration": "until_end_of_next_turn"
-                   },
-                   {
                     "roll_target": {
                      "kind": "concentration",
-                     "next": true,
                      "preview": {
                       "kind": "save",
-                      "group": "its next concentration saving throw"
+                      "group": "Concentration saves"
                      }
                     },
                     "type": "disadvantage",
                     "applies_to": "target",
-                    "on": "its next Concentration saving throw",
-                    "duration": "until_end_of_next_turn"
+                    "on": "Concentration saves",
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  },
@@ -3091,7 +3211,8 @@
                     "type": "condition",
                     "applies_to": "target",
                     "condition": "silenced",
-                    "duration": "until_end_of_next_turn"
+                    "duration": "one_minute",
+                    "parent_condition": "qi_sealed"
                    }
                   ]
                  }
@@ -3101,7 +3222,8 @@
                 "type": "speed",
                 "applies_to": "target",
                 "becomes": 0,
-                "duration": "until_start_of_your_next_turn"
+                "duration": "one_minute",
+                "parent_condition": "qi_sealed"
                }
               ]
              }
@@ -3202,15 +3324,20 @@
          "condition": "qi_sealed",
          "condition_label": "Cannot spend Cultivation Points",
          "applies_to": "target",
-         "duration": "until_start_of_your_next_turn",
+         "duration": "one_minute",
          "rule": {
           "no_cp_spend": true
+         },
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
          }
         },
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute",
+         "parent_condition": "qi_sealed"
         },
         {
          "type": "choose_effects",
@@ -3222,17 +3349,16 @@
            "label": "Arm Seal",
            "effects": [
             {
-             "type": "disadvantage",
+             "type": "condition",
+             "condition": "arm_sealed",
              "applies_to": "target",
-             "on": "its next attack roll",
-             "duration": "until_end_of_next_turn",
-             "roll_target": {
-              "kind": "attack",
-              "preview": {
-               "kind": "attack",
-               "group": "attack"
-              },
-              "next": true
+             "duration": "one_minute",
+             "parent_condition": "qi_sealed",
+             "condition_data": {
+              "label": "Arm Seal: Disadvantage on attacks",
+              "rule": {
+               "attacks_have": "DISADVANTAGE"
+              }
              }
             }
            ]
@@ -3244,8 +3370,9 @@
              "type": "speed",
              "applies_to": "target",
              "halved": true,
-             "duration": "until_end_of_next_turn",
-             "at_least": 15
+             "duration": "one_minute",
+             "at_least": 15,
+             "parent_condition": "qi_sealed"
             }
            ]
           },
@@ -3253,23 +3380,18 @@
            "label": "Breath Seal",
            "effects": [
             {
-             "type": "reaction_denied",
-             "applies_to": "target",
-             "duration": "until_end_of_next_turn"
-            },
-            {
              "roll_target": {
               "kind": "concentration",
-              "next": true,
               "preview": {
                "kind": "save",
-               "group": "its next concentration saving throw"
+               "group": "Concentration saves"
               }
              },
              "type": "disadvantage",
              "applies_to": "target",
-             "on": "its next Concentration saving throw",
-             "duration": "until_end_of_next_turn"
+             "on": "Concentration saves",
+             "duration": "one_minute",
+             "parent_condition": "qi_sealed"
             }
            ]
           },
@@ -3280,7 +3402,8 @@
              "type": "condition",
              "applies_to": "target",
              "condition": "silenced",
-             "duration": "until_end_of_next_turn"
+             "duration": "one_minute",
+             "parent_condition": "qi_sealed"
             }
            ]
           }
@@ -3633,7 +3756,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Opened",
         "type": "mark"
@@ -3656,7 +3779,7 @@
         "mark": "Opened",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ]
@@ -3875,38 +3998,44 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
+        "type": "ongoing",
+        "condition": "nine_bell_seal",
+        "condition_label": "Nine-Bell Seal",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {
+         "no_cp_spend": true
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "parent_condition": "nine_bell_seal"
        },
        {
         "type": "speed",
         "applies_to": "target",
         "becomes": 0,
-        "duration": "until_end_of_your_next_turn",
-        "speed_ft": 0
+        "duration": "one_minute",
+        "speed_ft": 0,
+        "parent_condition": "nine_bell_seal"
        },
        {
-        "type": "disadvantage",
+        "type": "condition",
+        "condition": "nine_bells_ring",
         "applies_to": "target",
-        "on": "attack rolls",
-        "duration": "until_end_of_your_next_turn",
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
+        "duration": "one_minute",
+        "parent_condition": "nine_bell_seal",
+        "condition_data": {
+         "label": "Nine-Bell Seal: Disadvantage on attacks",
+         "rule": {
+          "attacks_have": "DISADVANTAGE"
          }
-        }
-       },
-       {
-        "type": "ongoing",
-        "condition": "nine_bell_seal",
-        "condition_label": "Nine-Bell Seal",
-        "applies_to": "target",
-        "duration": "until_end_of_your_next_turn",
-        "rule": {
-         "no_cp_spend": true
         }
        }
       ],
@@ -4107,7 +4236,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -4195,7 +4328,11 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -4491,7 +4628,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -4752,10 +4889,7 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": {
-         "kind": "rounds",
-         "amount": 2
-        },
+        "duration": "one_minute",
         "repeat_save": {
          "ability": "CON",
          "when": "end"
@@ -4874,7 +5008,7 @@
       "mark": "Opened",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -4919,7 +5053,7 @@
         "mark": "Opened",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],

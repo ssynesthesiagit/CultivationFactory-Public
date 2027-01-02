@@ -224,7 +224,7 @@ def ring_crack(ctx, row):
         e._commit_damage(a, amount.total // (1 + (held is not None and held.total >= ctx.numbers["save_dc"])), kind, ctx.source, owner.entity_id, None,
                          reaction_depth=0)
     if lines[way]:
-        zones.place(e, owner, source=ctx.source, tag="crack", cells=lines[way], name="Cracked Vein", difficult="hostile", duration_rounds=1,
+        zones.place(e, owner, source=ctx.source, tag="crack", cells=lines[way], name="Cracked Vein", difficult="hostile", duration_rounds=10,
                     numbers=ctx.numbers)
 
 

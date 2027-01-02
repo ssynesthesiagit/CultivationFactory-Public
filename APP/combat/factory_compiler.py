@@ -1350,6 +1350,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
     "change" replaces fields ("set") or one effect with a list of effects ("replace") wherever "match" fits, including inside modifiers and choices.
     "instead" offers an "option" in place of an effect whose fields match "match"; "set" appends that effect with the given changes.
+    "lasts" ({"ability": "CON", "when": "end"}): what ends at somebody's next turn lasts up to 1 minute, with this save unless it has its own.
     A modifier with "ignores_half_cover" grants that property to the modified button.
     "grown" offers every button a second time, farther or wider (_grown).
     ``set.per_arrival`` adds a step and reduction per arriving ally when a Reaction commits.
@@ -1487,12 +1488,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
             for effect in _walk(rows):
                 if (effect.get("roll_target") or {}).get("next"):
                     effect["uses"] = effect.get("uses", 1) + upgrade["plus_uses"]
-        if upgrade.get("turns"):  # "last two full rounds instead of one": what lasts until somebody's next turn
-            from .typed_executor import _turn_edge
-
-            for row in _walk([*record["effects"], *((record.get("modifier") or {}).get("effects") or [])]):
-                if row.get("type") and _turn_edge(row):
-                    row["turns"] = upgrade["turns"]
+        if upgrade.get("lasts"):
+            _last_a_minute([*record["effects"], *((record.get("modifier") or {}).get("effects") or [])], upgrade["lasts"])
         if upgrade.get("modifier_options"):
             record["modifier"] = {**record["modifier"], "options": [*record["modifier"]["options"], *upgrade["modifier_options"]]}
         if upgrade.get("plus_picks"):  # "two of them at once": more of the talents its menu offers, or of the choices of the "menu" with this name
@@ -1869,6 +1866,16 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
     return {**mechanics, **changed}
 
 
+def _last_a_minute(rows: Any, save: dict[str, str]) -> None:
+    """"Last up to 1 minute": what lasted until somebody's next turn, with this save unless a row has its own."""
+    from .typed_executor import _turn_edge
+
+    for row in _walk(rows):
+        if row.get("type") and _turn_edge(row):
+            row.pop("expires_on", None)
+            row.update({"duration": "one_minute", "repeat_save": row.get("repeat_save") or save})
+
+
 def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools: Any, foundation_resource: Any) -> tuple[dict[str, Any], set[str]]:
     """The records with every "apply one of these talents" choice filled in, and the talents offered there.
 
@@ -1879,7 +1886,8 @@ def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools:
 
     One that names a tag of modifiers (``group``: "Exertion") offers each owned talent of its Aspect with that tag that acts once the
     blow has landed, each choice of a talent's own menu apart; those talents go on changing their ability as well, unless it
-    is that ability which opens the choice ("apply 1 Response talent"). ``without`` leaves out talents that do not suit it."""
+    is that ability which opens the choice ("apply 1 Response talent"). ``without`` leaves out talents that do not suit it, and ``lasts``
+    ({"ability": "CON", "when": "end"}) makes what they do last up to 1 minute, with this save."""
     offered: set[str] = set()
 
     def grouped(aspect: str, choice: dict[str, Any], skip: set[str]) -> list[dict[str, Any]]:
@@ -1897,6 +1905,8 @@ def offer_riders(ids: list[str], mechanics: dict[str, Any], primary: str, pools:
                                     "display_label": talent["name"] + (f": {entry['label']}" if entry else ""),
                                     "effects": fill(aspect, [*(way.get("effects") or []), *(entry.get("effects") or [])], skip | {key}),
                                     **({"while": way["user_requires_state"]} if way.get("user_requires_state") else {})})
+        if choice.get("lasts"):
+            _last_a_minute(options, choice["lasts"])
         return sorted(options, key=lambda option: bool(option["costs"]))
 
     def fill(aspect: str, effects: Any, skip: set[str]) -> Any:
@@ -4821,7 +4831,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # effect it makes and _zone_spec copies each once into the compiled spec. They are the record's
 # own vocabulary -- who the area rides, how long it lasts, where it is centred, who sees through
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
-_ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
+_ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "lasts_while", "modes", "mode", "modes_while",
                      "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "deals", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
                      "centre_object", "shots", "shot_cover", "overlap", "lift", "ask_place", "count", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "along_ft", "around", "facets", "replaces", "keeps_objects", "divides", "line", "sections", "under")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"

@@ -153,7 +153,7 @@ def test_ai_takes_the_first_menu_option(tmp_path):
     _walk(engine, 10)
     speed = engine._effective_speed(engine.state.actors[FOE])
     assert _play(service, engine, _miss(engine), {}) is None
-    assert engine._effective_speed(engine.state.actors[FOE]) == speed - 10  # Turn the Foot's first: Speed -10
+    assert engine._effective_speed(engine.state.actors[FOE]) == speed - 15  # Turn the Foot's first, Speed -10, and the Bank gives way under the mark it leaves, -5
 
 
 # ------------------------------------------------------ printed choices that used to be one-off effect types

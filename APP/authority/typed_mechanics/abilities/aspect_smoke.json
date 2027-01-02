@@ -160,7 +160,8 @@
    "feet": 60
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1
   },
   "effects": [
    {
@@ -187,7 +188,7 @@
       "suppress_hide_invisibility_against_source": true
      }
     },
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    }
   ],
   "target": {
@@ -307,7 +308,53 @@
     "distance_ft": 10,
     "duration": "concentration",
     "obscured": "light",
-    "owner_sees": true
+    "owner_sees": true,
+    "triggers": [
+     {
+      "on": [
+       "leave"
+      ],
+      "name": "Carried Out in the Clothes",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked smoke trace"
+        ],
+        "effects": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "not inside smoke in the clothes"
+          ],
+          "effects": [
+           {
+            "type": "zone",
+            "zone_spec": {
+             "name": "Smoke in the Clothes",
+             "center": "target",
+             "anchor_id": "target",
+             "shape": "cube",
+             "size_ft": 15,
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             },
+             "serves_as": "smoke in the clothes",
+             "profile": {
+              "counts_as": "smoke veil"
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ]
    },
    {
     "type": "state",
@@ -368,7 +415,9 @@
       "mark": "Smoke Trace",
       "applies_to": "other_creatures_in_area",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ]
@@ -423,8 +472,46 @@
          "mark": "Smoke Trace",
          "applies_to": "creatures_in_area",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "minutes",
+          "amount": 1,
+          "concentration": false
          }
+        },
+        {
+         "type": "if_target_state",
+         "states": [
+          "marked smoke trace"
+         ],
+         "effects": [
+          {
+           "type": "if_target_state",
+           "states": [
+            "not inside smoke in the clothes"
+           ],
+           "effects": [
+            {
+             "type": "zone",
+             "zone_spec": {
+              "name": "Smoke in the Clothes",
+              "center": "target",
+              "anchor_id": "target",
+              "shape": "cube",
+              "size_ft": 15,
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              },
+              "serves_as": "smoke in the clothes",
+              "profile": {
+               "counts_as": "smoke veil"
+              }
+             }
+            }
+           ]
+          }
+         ],
+         "applies_to": "creatures_in_area"
         }
        ]
       }
@@ -511,7 +598,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -519,7 +606,7 @@
       "mark": "Smoke Trace",
       "applies_to": "object",
       "count": 0,
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "on_miss": [],
@@ -689,20 +776,33 @@
      "SMOKE_BASE_SMOKE_RESPONSES#follow_the_soot"
     ],
     "set": {
-     "duration": {
-      "kind": "minutes",
-      "amount": 1
-     }
-    },
-    "rows": {
-     "condition": {
-      "duration": "one_minute",
-      "repeat_save": {
-       "ability": "DEX",
-       "skill": "Stealth",
-       "when": "end"
+     "range": {
+      "kind": "feet",
+      "feet": 5280
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "smoke",
+       "name": "Smoke Response",
+       "second_while": {
+        "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+        "smoke_domain": 1
+       }
+      },
+      {
+       "type": "condition",
+       "condition": "tracked_by_soot",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
+        "rule": {
+         "suppress_hide_invisibility_against_source": true
+        }
+       },
+       "duration": "one_minute"
       }
-     }
+     ]
     }
    }
   ]
@@ -727,7 +827,7 @@
     "effects": [
      {
       "type": "zone",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "zone_spec": {
        "name": "Smoke Veil",
        "center": "impact",
@@ -894,15 +994,35 @@
      "ability": "wis",
      "on_fail": [
       {
-       "type": "zone_view_restriction",
+       "type": "rider_repeat_group",
        "name": "Ashen Blindfold",
-       "zone_name": "Smoke Veil",
-       "zone_source": "SMOKE_BASE_SMOKE_VEIL",
-       "preserve_senses": [
-        "blindsight",
-        "truesight"
-       ],
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "ashen_blindfold",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Ashen Blindfold: blind to everything past the smoke"
+         },
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "WIS",
+          "when": "end"
+         }
+        },
+        {
+         "type": "zone_view_restriction",
+         "name": "Ashen Blindfold",
+         "zone_name": "Smoke Veil",
+         "zone_source": "SMOKE_BASE_SMOKE_VEIL",
+         "preserve_senses": [
+          "blindsight",
+          "truesight"
+         ],
+         "duration": "one_minute"
+        }
+       ]
       }
      ],
      "on_success": [],
@@ -941,7 +1061,8 @@
      "type": "state",
      "name": "black_lung_cloud",
      "applies_to": "self",
-     "duration": "until_start_of_your_next_turn"
+     "duration": "one_minute",
+     "ends_with": "smoke_veil"
     }
    ]
   },
@@ -1003,7 +1124,15 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "poisoned",
-              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              },
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              }
             ],
             "on_success": [
@@ -1011,8 +1140,11 @@
               "type": "speed",
               "applies_to": "target",
               "flat": -10,
-              "expires_on": "START_OF_SOURCE_NEXT_TURN",
-              "duration": "until_start_of_your_next_turn"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ],
             "save_categories": [
@@ -1194,7 +1326,7 @@
             "mark": "Smoke Trace",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            }
           ]
@@ -1319,7 +1451,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1335,7 +1467,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1353,7 +1485,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1467,7 +1599,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1490,7 +1622,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1509,7 +1641,7 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1719,7 +1851,7 @@
          "mark": "Smoke Trace",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         },
         {
@@ -1744,7 +1876,7 @@
              "type": "healing_reduction",
              "applies_to": "target",
              "amount": "none",
-             "duration": "until_start_of_your_next_turn"
+             "duration": "one_minute"
             }
            ],
            "on_success": []
@@ -1808,7 +1940,7 @@
      "result": "failed its saving throw",
      "options": [
       {
-       "label": "Disadvantage on its next Constitution saving throw before the end of its next turn",
+       "label": "Disadvantage on its next Constitution saving throw within 1 minute",
        "effects": [
         {
          "roll_target": {
@@ -1837,30 +1969,54 @@
          "condition": "none",
          "distance_ft": 0,
          "on": "the next Constitution saving throw",
-         "duration": "until_end_of_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
       {
-       "label": "It cannot speak above a whisper until the end of its next turn",
+       "label": "It cannot speak above a whisper (Constitution save ends)",
        "effects": [
         {
          "type": "condition",
          "condition": "silenced",
          "applies_to": "target",
-         "duration": "until_end_of_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ]
       },
       {
-       "label": "It cannot use this breath or voice technique again until the end of its next turn",
+       "label": "It cannot use this breath or voice technique again (Constitution save ends)",
        "effects": [
         {
-         "type": "ability_lockout",
-         "applies_to": "target",
-         "pick": "triggering",
-         "mode": "barred",
-         "duration": "until_end_of_next_turn"
+         "type": "rider_repeat_group",
+         "name": "Smothering Mandate",
+         "duration": "one_minute",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "smothered_voice",
+           "applies_to": "target",
+           "condition_data": {
+            "label": "Smothering Mandate: that breath or voice stays in its throat"
+           },
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "CON",
+            "when": "end"
+           }
+          },
+          {
+           "type": "ability_lockout",
+           "applies_to": "target",
+           "pick": "triggering",
+           "mode": "barred",
+           "duration": "one_minute"
+          }
+         ]
         }
        ]
       }
@@ -2269,7 +2425,7 @@
         "mark": "Smoke Trace",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ]
@@ -2698,6 +2854,50 @@
         ]
        }
       ]
+     },
+     {
+      "on": [
+       "leave"
+      ],
+      "name": "Carried Out in the Clothes",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked smoke trace"
+        ],
+        "effects": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "not inside smoke in the clothes"
+          ],
+          "effects": [
+           {
+            "type": "zone",
+            "zone_spec": {
+             "name": "Smoke in the Clothes",
+             "center": "target",
+             "anchor_id": "target",
+             "shape": "cube",
+             "size_ft": 15,
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             },
+             "serves_as": "smoke in the clothes",
+             "profile": {
+              "counts_as": "smoke veil"
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
      }
     ],
     "inside": [
@@ -2733,7 +2933,9 @@
       "mark": "Smoke Trace",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ],
@@ -2758,7 +2960,9 @@
         "mark": "Smoke Trace",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ],
@@ -2880,7 +3084,11 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": []
@@ -2903,7 +3111,8 @@
   },
   "area": null,
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1
   },
   "target": {
    "text": "A creature bearing your Smoke Trace",
@@ -2934,13 +3143,13 @@
       "suppress_hide_invisibility_against_source": true
      }
     },
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "advantage",
     "applies_to": "self",
     "on": "your next attack roll against it",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "roll_target": {
      "kind": "attack",
      "next": true,
@@ -3306,7 +3515,11 @@
     "type": "condition",
     "condition": "silenced",
     "applies_to": "target",
-    "expires_on": "END_OF_TARGET_NEXT_TURN"
+    "duration": "one_minute",
+    "repeat_save": {
+     "ability": "CON",
+     "when": "end"
+    }
    },
    {
     "type": "condition",
@@ -3589,7 +3802,8 @@
    "kind": "self"
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1
   },
   "effects": [
    {
@@ -3599,7 +3813,8 @@
     "terrain": "dense smoke veil",
     "obscured": "light",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ]

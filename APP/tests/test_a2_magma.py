@@ -52,8 +52,9 @@ def test_slag_str_save_outcomes_and_printed_expiry(tmp_path,success):
         assert any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
     turn(t,m,RIGHT)
     c,t,e=cold(c,m)
-    assert not any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values())
-    assert e._effective_speed(e.state.actors[RIGHT])==30
+    # Every save fails, so the lava still holds after two turns of its own: up to a minute, not one round.
+    assert any(x.condition_id=='condition:typed.restrained' for x in e.state.actors[RIGHT].conditions.values()) != success
+    assert (e._effective_speed(e.state.actors[RIGHT])==30)==success
 
 
 @pytest.mark.parametrize('cl,count,success',[(1,2,False),(5,4,True),(10,6,False),(15,7,True)])

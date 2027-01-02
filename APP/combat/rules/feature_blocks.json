@@ -1046,6 +1046,9 @@
    ]
   },
   "ATHLETICS_BASE_COORDINATED_MOVEMENT": {
+   "also": [{"block": "mark_caps", "keeps_compiling": true, "deepens": {"Winded": 6},
+             "grows": {"Winded": [[1, {"speed_delta": -10, "rule": {"no_opportunity_attacks": true}}], [2, {"speed_delta": -10}], [3, {"speed_delta": -10}],
+                                  [4, {"speed_delta": -10}], [5, {"speed_delta": -10}], [6, {"speed_delta": -10}]]}}],
    "block": "motion",
    "rules": [
     {

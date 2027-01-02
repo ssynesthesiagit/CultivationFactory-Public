@@ -1,4 +1,42 @@
 {
+ "PHASING_BASE_IT_NEVER_CLOSES_AGAIN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "passed_through",
+    "by": "self",
+    "on": "enemy",
+    "self": "half_there",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Loosened",
+      "applies_to": "target",
+      "harmful": true,
+      "stacking": 3,
+      "duration": "one_minute",
+      "once_per_turn_per_target": true
+     }
+    ]
+   },
+   {
+    "type": "path_passive",
+    "kind": "passage",
+    "open_to": "marked loosened"
+   }
+  ]
+ },
  "tianxia.talent.phasing.slip_the_body": {
   "activation": {
    "economy": "bonus_action"
@@ -250,7 +288,7 @@
               "type": "temp_hp",
               "applies_to": "target",
               "formula": "2*pb+key_mod",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            }
@@ -345,7 +383,7 @@
       "type": "temp_hp",
       "applies_to": "target",
       "formula": "2*pb+key_mod",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "range": {
@@ -887,7 +925,7 @@
             "type": "temp_hp",
             "applies_to": "target",
             "formula": "2*pb+key_mod",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -1361,7 +1399,7 @@
            "poison",
            "thunder"
           ],
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ],
         "exclude_self": true
@@ -1450,7 +1488,7 @@
           "type": "state",
           "applies_to": "self",
           "name": "reserve",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "rule": {}
          }
         ],
@@ -1547,7 +1585,11 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "stunned",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -1558,7 +1600,7 @@
             "type": "state",
             "applies_to": "target",
             "name": "insubstantial",
-            "duration": "until_end_of_your_next_turn",
+            "duration": "one_minute",
             "rule": {
              "armor_useless": true,
              "shield_useless": true
@@ -2422,7 +2464,11 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "dazed",
-         "duration": "until_end_of_its_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [
@@ -2572,7 +2618,11 @@
          "type": "condition",
          "applies_to": "target",
          "condition": "stunned",
-         "duration": "until_end_of_its_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [
@@ -3302,7 +3352,8 @@
       "effects": [
        {
         "type": "help_advantage",
-        "seen_by_ft": 30
+        "seen_by_ft": 30,
+        "duration": "one_minute"
        }
       ],
       "needs_target": [

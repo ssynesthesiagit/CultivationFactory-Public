@@ -21,6 +21,7 @@ Students practice with a hanging curtain of brass bells until they can get throu
 
 - **Half-There.** You and your gear slip through creatures at normal movement cost without provoking Opportunity Attacks. Reduce Bludgeoning, Piercing or Slashing damage from each hit by your PB, to a minimum of 0. Your shield gives no AC, you release anyone you hold and you must come back to attack, grab or handle anything.
 - **Come back.** End Half-There in an open space at any time without an action, including as you make an attack. A melee attack that brings you back has Advantage and ignores the target's shield bonus to AC if you passed through it on this turn without coming back since. You come back automatically when Incapacitated or at the end of your next turn, unless a technique gives another end time.
+- **It Never Closes Again:** An enemy whose space you cross while Half-There is Loosened for 1 minute. Each crossing, once a turn, costs it 1 AC, up to 3. While it is Loosened, a melee attack that brings you back against it has Advantage and ignores its shield, even if you crossed it on an earlier turn.
 - **Passage.** Count every step to an unoccupied space where you can stand, with Speed above 0 and enough movement for the whole crossing. Only a technique that names an obstacle lets you walk through it. If stopped inside a creature or obstacle, slide back to the last open space on your path at no movement cost, come back, fall Prone and take 2d8 Force damage.
 - **Your step.** Use your Chakra CL, Chakra key ability modifier (key mod), Chakra Save DC and Chakra Points (CP). A friend you make Half-There uses their own movement, PB and attacks.
 
@@ -53,7 +54,7 @@ Choose one way to spend the breath you have left.
 
 - **Pierce.** Move up to your Speed, passing through one closed, nonmagical wooden door or shutter along the way. Leave it shut and stay Half-There, or use *Recenter* on the far side as part of this Action.
 - **Overphase.** Come back with a hand or held weapon inside one creature's guard and make a melee Cultivation Attack against it within 5 feet. On a hit, deal 1d8 + key mod Force damage, adding 1d8 at each of CL 5, 10, 15 and 20. Hit or miss, you may move 10 feet without provoking Opportunity Attacks from that creature.
-- **Recenter.** Come back and choose yourself or one willing ally within 5 feet. If you chose an ally and passed through an enemy while Half-There this turn, you may trade places with that ally without provoking Opportunity Attacks. The chosen creature gains Temporary HP equal to twice your PB + key mod until the start of your next turn.
+- **Recenter.** Come back and choose yourself or one willing ally within 5 feet. If you chose an ally and passed through an enemy while Half-There this turn, you may trade places with that ally without provoking Opportunity Attacks. The chosen creature gains Temporary HP equal to twice your PB + key mod for 1 minute.
 
 *One guard stands between you and the next flagstone. Slip the Body takes you 5 feet into his space and 5 feet out. Come back with Overphase now for Advantage, or stay Half-There to get past the second guard.*
 
@@ -118,7 +119,7 @@ Take a willing ally Half-There with you before you move. After your step they ma
 ### Smoke-Breath Passage
 **When you use Slip the Body** | **Range:** Self | **Duration:** While Half-There | **Prerequisite:** Throat open
 
-Draw smoke through your ribs to see through Dense Smoke and Wax Smoke out to 30 feet and gain Resistance to Poison and Thunder damage. When you come back, exhale over one ally within 5 feet to give them both Resistances until the start of your next turn.
+Draw smoke through your ribs to see through Dense Smoke and Wax Smoke out to 30 feet and gain Resistance to Poison and Thunder damage. When you come back, exhale over one ally within 5 feet to give them both Resistances for 1 minute.
 
 ---
 
@@ -127,12 +128,12 @@ Draw smoke through your ribs to see through Dense Smoke and Wax Smoke out to 30 
 ### Living Circuit Phase
 **When you come back with a melee attack** | **Range:** Self | **Use Limit:** Once per round
 
-Leave your striking hand solid just long enough to land the blow. Hit or miss, you may immediately become Half-There again and move up to 10 feet, or stay solid and add 2d10 to your next *Half-Phase Guard* before the start of your next turn.
+Leave your striking hand solid just long enough to land the blow. Hit or miss, you may immediately become Half-There again and move up to 10 feet, or stay solid and add 2d10 to your next *Half-Phase Guard* within 1 minute.
 
 ### Phase-Shear Strike
 **Action** | **Range:** 5 ft | **Cost:** 6 CP | **Prerequisite:** Half-There
 
-Come back with your palm already over a creature's heart and make a melee Cultivation Attack against it. On a hit, deal 10d8 Force damage and force a Constitution save. On a failure, choose to leave it Stunned until the start of your next turn or make its armor and shield insubstantial until the end of your next turn, forcing it to use its unarmored AC without a shield.
+Come back with your palm already over a creature's heart and make a melee Cultivation Attack against it. On a hit, deal 10d8 Force damage and force a Constitution save. On a failure, choose to leave it Stunned for up to 1 minute, until it makes that save at the end of one of its turns, or make its armor and shield insubstantial for 1 minute, forcing it to use its unarmored AC without a shield.
 
 ### Pass the Killing Edge
 **Augment on Half-Phase Guard against a melee weapon hit** | **Range:** 5 ft | **Cost:** +2 CP
@@ -175,7 +176,7 @@ In place of the door, choose one magical Barrier up to 5 feet thick whose Source
 ### The Body Everyone Missed
 **Action** | **Range:** Self (30-ft line, 5 ft wide) | **Cost:** 11 CP | **Prerequisite:** Half-There, Speed of at least 30 ft
 
-Run 30 feet straight ahead through creatures to an open space and come back, striking every enemy you passed through along the way. Each makes a Dexterity save, taking 12d10 Force damage and becoming Dazed until the end of its next turn on a failure or taking half damage on a success. Each willing ally you passed through may become Half-There and move up to half their Speed immediately.
+Run 30 feet straight ahead through creatures to an open space and come back, striking every enemy you passed through along the way. Each makes a Dexterity save, taking 12d10 Force damage and becoming Dazed for up to 1 minute on a failure, until it makes a Constitution save at the end of one of its turns, or taking half damage on a success. Each willing ally you passed through may become Half-There and move up to half their Speed immediately.
 
 ---
 
@@ -184,7 +185,7 @@ Run 30 feet straight ahead through creatures to an open space and come back, str
 ### Thunderbird Half-Blink
 **Action** | **Range:** Self | **Cost:** 14 CP | **Use Limit:** Once per week | **Prerequisite:** Furnace, Throat or Eye open, Thunderbird Half-Blink scripture
 
-Become Half-There and run up to twice your Speed, trailing thunder from your heels. When you come back at the end of the run, each enemy you passed within 5 feet of makes one Dexterity save, taking 16d10 Thunder damage and becoming Stunned until the end of its next turn on a failure or taking half damage on a success. Each willing ally whose space you crossed may immediately become Half-There and move up to their Speed.
+Become Half-There and run up to twice your Speed, trailing thunder from your heels. When you come back at the end of the run, each enemy you passed within 5 feet of makes one Dexterity save, taking 16d10 Thunder damage and becoming Stunned for up to 1 minute on a failure, until it makes a Constitution save at the end of one of its turns, or taking half damage on a success. Each willing ally whose space you crossed may immediately become Half-There and move up to their Speed.
 
 ### Seven-Wheel No-Place Body
 **Reaction** | **Range:** Self | **Cost:** 15 CP | **Trigger:** An attack hits you or you fail a Dexterity save | **Use Limit:** Once per week | **Prerequisite:** CL 20+, all seven Wheels open, Seven-Wheel No-Place Body scripture
@@ -221,7 +222,7 @@ Clap your hands and make your ally Half-There. The attack misses instead and the
 ## Path Synergies
 
 - **Chakra — Constitution:** Once per turn when you become Half-There while Bloodied, gain PB Temporary HP for 1 minute. Instead, you may let one creature’s grip pass through you, ending its grapple on you.
-- **Chakra — Wisdom:** While Half-There, you have Advantage on Wisdom (Perception) checks and Wisdom saves against Frightened. Once per round when you come back, you can point out one enemy you crossed this turn to an ally within 30 feet who can see you, giving them Advantage on their next attack against it before your next turn.
+- **Chakra — Wisdom:** While Half-There, you have Advantage on Wisdom (Perception) checks and Wisdom saves against Frightened. Once per round when you come back, you can point out one enemy you crossed this turn to an ally within 30 feet who can see you, giving them Advantage on their next attack against it within 1 minute.
 - **Root as Primary or Foundation Wheel:** When you use *Half-Phase Guard*, you may ignore a push or pull from the triggering effect even if you take damage.
 
 ---

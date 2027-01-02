@@ -449,7 +449,10 @@
    ],
    "effects": [
     {
-     "type": "guard_against"
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {"kind": "attack", "next": true, "vs": true},
+     "duration": "one_minute"
     }
    ]
   },
@@ -492,9 +495,10 @@
      "type": "roll_modifier",
      "roll": "attack",
      "amount": 1,
+     "vs": true,
      "consume": "next",
      "applies_to": "self",
-     "duration": "until_end_of_your_next_turn"
+     "duration": "one_minute"
     }
    ]
   },
@@ -569,7 +573,8 @@
      "type": "condition",
      "condition": "reaction_denied",
      "applies_to": "target",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     "duration": "one_minute",
+     "repeat_save": {"ability": "STR_OR_DEX", "when": "end"}
     }
    ]
   },
@@ -587,7 +592,7 @@
      "type": "disadvantage",
      "on": "its next attack roll",
      "applies_to": "target",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     "duration": "one_minute"
     }
    ]
   },
@@ -605,7 +610,8 @@
      "type": "condition",
      "condition": "held_fast",
      "applies_to": "target",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     "duration": "one_minute",
+     "repeat_save": {"ability": "STR_OR_DEX", "when": "end"}
     }
    ]
   },
@@ -622,10 +628,11 @@
    "save": "STR",
    "on_fail": [
     {
-     "type": "ac_bonus",
+     "type": "mark",
+     "mark": "Guard Broken",
      "applies_to": "target",
-     "amount": -2,
-     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     "rule": {"ac": -2},
+     "duration": {"kind": "one_minute"}
     }
    ]
   }

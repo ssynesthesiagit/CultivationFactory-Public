@@ -131,7 +131,7 @@ def test_an_area_answers_what_happens_in_it():
     turn_starts(f, ME)
     before = len(f.e.events)
     f._give(FOE, {"type": "damage", "flat": 5, "damage_types": ["lightning"], "applies_to": "target"})
-    assert damage(f.e.events[before:], FOE) == [5] and len(damage(f.e.events[before:], ALLY)) == 1
+    assert damage(f.e.events[before:], FOE) == [5, 4] and len(damage(f.e.events[before:], ALLY)) == 1  # the blow, and what the net it now hangs in costs it
 
     f = fight(T + "jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#ten_thousand_masks_procession")
     place(f, FOE, 2), place(f, ALLY, 1, 1)

@@ -8,8 +8,8 @@
    "trigger_reading": null
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -39,7 +39,7 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "next weapon/unarmed attack",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
@@ -56,13 +56,13 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "condition",
         "condition": "no_opportunity_attacks",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
@@ -78,7 +78,7 @@
         ],
         "amount": "-1d4",
         "consume": "next",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
@@ -104,7 +104,7 @@
          ]
         },
         "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
@@ -130,7 +130,7 @@
          ]
         },
         "on": "the next Dexterity save or Dexterity [Acrobatics] check",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -351,7 +351,7 @@
           "applies_to": "self",
           "amount": "1d4",
           "consume": "next",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "rolls": [
            "attack",
            "save_dc"
@@ -362,6 +362,42 @@
           }
          }
         ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 0,
+      "sight": false,
+      "choose": false,
+      "bearing_mark": "Point",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Sunk",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stacking": 3,
+        "rule": {
+         "save_bonus": {
+          "bonus": -1,
+          "against": [
+           "category:seal"
+          ],
+          "per_mark": "Sunk"
+         }
+        },
+        "parent_condition": "mark:Point"
        }
       ]
      }
@@ -408,7 +444,7 @@
     "ability": "con",
     "condition": "none",
     "distance_ft": 0,
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "on": "its next Constitution save"
    }
   ],
@@ -950,7 +986,7 @@
               "condition": "none",
               "distance_ft": 0,
               "on": "next weapon/unarmed attack",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            },
@@ -967,13 +1003,13 @@
               "condition": "none",
               "distance_ft": 0,
               "on": "",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              },
              {
               "type": "condition",
               "condition": "no_opportunity_attacks",
               "applies_to": "target",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            },
@@ -989,7 +1025,7 @@
               ],
               "amount": "-1d4",
               "consume": "next",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            },
@@ -1015,7 +1051,7 @@
                ]
               },
               "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            },
@@ -1041,7 +1077,7 @@
                ]
               },
               "on": "the next Dexterity save or Dexterity [Acrobatics] check",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            }
@@ -1123,7 +1159,7 @@
           "type": "condition",
           "condition": "the ended one",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute"
          }
         ],
         "on_success": []
@@ -1175,6 +1211,13 @@
         "includes_temp_hp": true,
         "pending_gain": true,
         "duration": "instant"
+       },
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "amount": "half",
+        "includes_temp_hp": true,
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -1192,17 +1235,11 @@
    "trigger_reading": null
   },
   "duration": {
-   "kind": "special",
-   "amount": null,
-   "concentration": false,
-   "text": "Until the end of the target's next turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
-   {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
    {
     "type": "ability_lockout",
     "applies_to": "target",
@@ -1218,7 +1255,7 @@
     "ability": "con_or_wis",
     "target_choice": true,
     "name": "Technique-Closing Point",
-    "choice_text": "On a failed save, {subject} cannot use the chosen ability until the end of its next turn.",
+    "choice_text": "On a failed save, {subject} cannot use the chosen ability for 1 minute.",
     "dc": "technique_save_dc",
     "applies_to": "target",
     "on_fail": [
@@ -1227,7 +1264,7 @@
       "applies_to": "target",
       "pick": "chosen",
       "mode": "barred",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -1237,7 +1274,7 @@
       "pick": "chosen",
       "mode": "watch",
       "when": "after",
-      "duration": "until_end_of_next_turn",
+      "duration": "one_minute",
       "reuse_text": "it takes 3d8 Force damage",
       "on_reuse": [
        {
@@ -1258,6 +1295,11 @@
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -1434,7 +1476,7 @@
          "vs": true
         },
         "on": "your next attack against it",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1468,7 +1510,7 @@
          "vs": true
         },
         "on": "your next attack against it",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1609,6 +1651,22 @@
   },
   "effects": [
    {
+    "type": "condition",
+    "condition": "watering_eyes",
+    "condition_label": "Watering eyes: Disadvantage on ranged attacks",
+    "applies_to": "target",
+    "condition_data": {
+     "rule": {
+      "ranged_attacks_have": "DISADVANTAGE"
+     }
+    },
+    "duration": "one_minute",
+    "repeat_save": {
+     "ability": "CON",
+     "when": "end"
+    }
+   },
+   {
     "type": "disadvantage",
     "applies_to": "target",
     "roll_target": {
@@ -1618,18 +1676,10 @@
      ]
     },
     "on": "Wisdom (Perception) checks",
-    "duration": "until_start_of_your_next_turn"
-   },
-   {
-    "type": "condition",
-    "condition": "watering_eyes",
-    "condition_label": "Watering eyes: Disadvantage on ranged attacks",
-    "applies_to": "target",
-    "expires_on": "START_OF_SOURCE_NEXT_TURN",
-    "condition_data": {
-     "rule": {
-      "ranged_attacks_have": "DISADVANTAGE"
-     }
+    "duration": "one_minute",
+    "repeat_save": {
+     "ability": "CON",
+     "when": "end"
     }
    }
   ],
@@ -1806,17 +1856,11 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "special",
-   "text": "Until the end of the target's next turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
-   {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
    {
     "type": "save",
     "ability": "con",
@@ -1826,7 +1870,11 @@
       "type": "condition",
       "condition": "silenced",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "concentration_save",
@@ -1837,6 +1885,11 @@
     "save_categories": [
      "seal"
     ],
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
     "applies_to": "target"
    }
   ],
@@ -1966,8 +2019,7 @@
       "bodily_only": true,
       "choose_instance": true,
       "on_success": "suppress",
-      "success_rounds": 1,
-      "until": "actor_start"
+      "success_rounds": 10
      }
     ],
     "on_success": []
@@ -1992,11 +2044,6 @@
   },
   "effects": [
    {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
-   {
     "type": "save",
     "ability": "str",
     "dc": "technique_save_dc",
@@ -2012,13 +2059,18 @@
       "type": "ac_bonus",
       "flat": -2,
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "on_success": [],
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -2045,11 +2097,6 @@
   },
   "effects": [
    {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
-   {
     "type": "save",
     "ability": "con",
     "dc": "technique_save_dc",
@@ -2059,7 +2106,11 @@
       "type": "condition",
       "condition": "restrained",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2073,6 +2124,11 @@
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -2165,7 +2221,7 @@
        "next": true
       },
       "on": "the next attack roll with that object",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -2177,7 +2233,7 @@
        "next": true
       },
       "on": "the next attack roll with that object",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "advantage_if_two_handed": true
@@ -2217,7 +2273,7 @@
    {
     "type": "state",
     "name": "meridian_flick",
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "applies_to": "self",
     "range_for": {
      "PRESSURE_POINTS_BASE_PRECISION_CONTACT": 15,
@@ -2375,7 +2431,7 @@
           "applies_to": "self",
           "amount": "1d4",
           "consume": "next",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "rolls": [
            "attack",
            "save_dc"
@@ -2492,17 +2548,11 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "special",
-   "text": "Until the end of the target's next turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
-   {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
    {
     "type": "save",
     "ability": "con",
@@ -2512,7 +2562,11 @@
       "type": "condition",
       "condition": "silenced",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "roll_target": {
@@ -2526,7 +2580,11 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "Concentration saving throws",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2540,6 +2598,11 @@
     "save_categories": [
      "seal"
     ],
+    "applies_to": "target"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
     "applies_to": "target"
    }
   ],
@@ -2562,11 +2625,6 @@
   },
   "effects": [
    {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
-   {
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -2578,9 +2636,18 @@
       "applies_to": "target"
      },
      {
-      "type": "cannot_stand",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "label": "Falling Gate Seal: cannot stand until the attacker’s next turn"
+      "type": "condition",
+      "condition": "cannot_stand",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      },
+      "condition_data": {
+       "label": "Falling Gate Seal: cannot stand",
+       "cannot_stand": true
+      }
      }
     ],
     "on_success": [
@@ -2593,6 +2660,11 @@
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -2613,17 +2685,11 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "special",
-   "text": "Until the end of the target's next turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
-   {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
    {
     "type": "save",
     "ability": "str",
@@ -2643,7 +2709,11 @@
        "no_reactions": true
       },
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2655,12 +2725,17 @@
        "next": true
       },
       "on": "the next attack roll with that object",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -2676,17 +2751,11 @@
    "trigger_reading": null
   },
   "duration": {
-   "kind": "special",
-   "amount": null,
-   "concentration": false,
-   "text": "Until the end of the target's next turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
-   {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
    {
     "type": "save",
     "ability": "str",
@@ -2701,19 +2770,23 @@
       "options": [
        {
         "id": "leg",
-        "label": "A leg: its Speed is halved until the end of its next turn",
+        "label": "A leg: its Speed is halved",
         "effects": [
          {
           "type": "speed",
           "applies_to": "target",
           "halved": true,
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ]
        },
        {
         "id": "arm",
-        "label": "Arm: disarm and prevent Reactions through next turn",
+        "label": "An arm: it drops what it holds and has no Reactions",
         "effects": [
          {
           "type": "condition",
@@ -2728,7 +2801,11 @@
            "no_reactions": true
           },
           "applies_to": "target",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ]
        },
@@ -2741,11 +2818,15 @@
           "condition": "bound_wing",
           "condition_label": "Bound wing: cannot fly",
           "applies_to": "target",
-          "expires_on": "END_OF_HOLDER_NEXT_TURN",
           "condition_data": {
            "rule": {
             "flight_disabled": true
            }
+          },
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
           }
          }
         ]
@@ -2757,6 +2838,11 @@
     "save_categories": [
      "seal"
     ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -2997,11 +3083,6 @@
   },
   "effects": [
    {
-    "type": "spend_mark",
-    "mark": "Point",
-    "applies_to": "target"
-   },
-   {
     "type": "save",
     "ability": "con",
     "applies_to": "target",
@@ -3010,7 +3091,11 @@
       "type": "condition",
       "condition": "stunned",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "extra_damage",
@@ -3037,6 +3122,11 @@
      "seal"
     ],
     "dc": "technique_save_dc"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
    }
   ],
   "offered_as": [
@@ -3093,19 +3183,24 @@
       "type": "condition",
       "condition": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "condition",
       "condition": "no_bonus_actions",
       "condition_label": "No Bonus Actions",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "condition_data": {
        "rule": {
         "no_bonus_actions": true
        }
-      }
+      },
+      "duration": "one_minute",
+      "parent_condition": "reaction_denied"
      }
     ]
    }
@@ -3260,7 +3355,7 @@
     "mark": "Speech-Knot",
     "applies_to": "target",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "one_minute"
     }
    }
   ],
@@ -3370,25 +3465,33 @@
        },
        {
         "id": "reactions",
-        "label": "It cannot take Reactions until the start of your next turn",
+        "label": "It cannot take Reactions for up to 1 minute",
         "effects": [
          {
           "type": "condition",
           "condition": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ]
        },
        {
         "id": "stop",
-        "label": "Its Speed becomes 0 until the start of your next turn",
+        "label": "Its Speed becomes 0 for up to 1 minute",
         "effects": [
          {
           "type": "speed",
           "applies_to": "target",
           "becomes": 0,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ]
        }
@@ -3478,19 +3581,25 @@
       "type": "condition",
       "condition": "paralyzed",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "condition",
       "condition": "silenced",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "parent_condition": "paralyzed"
      },
      {
       "type": "condition",
       "condition": "no_cp_regain",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute",
+      "parent_condition": "paralyzed"
      },
      {
       "type": "end_effect",
@@ -3498,20 +3607,21 @@
       "select": "beneficial",
       "count": "all",
       "on_success": "suppress",
-      "until": "holder",
-      "spares_secret": true
+      "spares_secret": true,
+      "success_rounds": 10
      },
      {
       "type": "mark",
       "mark": "Heart-Stilled",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_next_turn"
+       "kind": "one_minute"
       },
       "rule": {
        "critical_hit_within_ft": 500,
        "no_bonus_actions": true
-      }
+      },
+      "parent_condition": "paralyzed"
      }
     ],
     "on_success": [
@@ -3530,13 +3640,21 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "disadvantage",
@@ -3545,7 +3663,11 @@
        "kind": "concentration"
       },
       "on": "Concentration saving throws",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "advantage",
@@ -3555,7 +3677,7 @@
       },
       "shared_next_attack": true,
       "on": "the next attack against it",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -3625,7 +3747,7 @@
     "next": true,
     "includes_temp_hp": true,
     "applies_to": "target",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "formula": "pb+key"
    }
   ],

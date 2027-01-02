@@ -27,11 +27,39 @@
       "mark": "False Premise",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "condition": "mark.false premise",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "doubt_after",
+      "condition_label": "Doubt: Disadvantage on Intelligence and Wisdom saves against Illusions",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.illusion",
+        "abilities": [
+         "INT",
+         "WIS"
+        ]
+       }
+      }
+     }
+    ]
    }
   ]
  },
@@ -332,9 +360,7 @@
          "next": true
         },
         "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
-        }
+        "duration": "one_minute"
        }
       ]
      }
@@ -411,9 +437,7 @@
            "next": true
           },
           "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_your_next_turn"
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -494,9 +518,7 @@
            "next": true
           },
           "applies_to": "target",
-          "duration": {
-           "kind": "until_start_of_your_next_turn"
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -579,7 +601,9 @@
         "mark": "False Premise",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ],
@@ -1173,7 +1197,9 @@
           "mark": "False Premise",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          },
          {
@@ -1333,22 +1359,33 @@
       }
      },
      {
-      "type": "condition",
-      "applies_to": "target",
-      "condition": "stunned",
-      "duration": "until_end_of_next_turn"
-     },
-     {
-      "type": "ongoing",
-      "condition": "impossible_premise",
-      "condition_label": "Impossible Premise: one ally or hazard is an illusion to it",
-      "applies_to": "target",
+      "type": "rider_repeat_group",
+      "name": "Impossible Premise",
       "duration": "one_minute",
-      "rule": {},
-      "repeat_save": {
-       "ability": "INT",
-       "when": "end"
-      }
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "INT",
+         "when": "end"
+        }
+       },
+       {
+        "type": "ongoing",
+        "condition": "impossible_premise",
+        "condition_label": "Impossible Premise: one ally or hazard is an illusion to it",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {},
+        "repeat_save": {
+         "ability": "INT",
+         "when": "end"
+        }
+       }
+      ]
      }
     ],
     "on_success": [
@@ -1544,7 +1581,9 @@
           "applies_to": "target",
           "mark": "False Premise",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -1888,7 +1927,9 @@
       "mark": "False Premise",
       "applies_to": "target",
       "duration": {
-       "kind": "concentration"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ],
@@ -1976,11 +2017,16 @@
           "type": "ongoing",
           "condition": "illusory_army",
           "applies_to": "target",
-          "duration": "concentration",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
           "rule": {
            "attacks_have": "DISADVANTAGE"
           },
-          "turn_start_effects": []
+          "turn_start_effects": [],
+          "condition_label": "Illusory Army: phantom soldiers in every line of sight"
          }
         ],
         "on_success": [
@@ -1988,18 +2034,6 @@
           "type": "half_damage"
          }
         ]
-       }
-      ]
-     },
-     {
-      "on": [
-       "leave"
-      ],
-      "effects": [
-       {
-        "type": "remove_condition",
-        "condition": "illusory_army",
-        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -2209,7 +2243,9 @@
            "mark": "False Premise",
            "applies_to": "target",
            "duration": {
-            "kind": "until_start_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
            }
           }
          ],
@@ -2281,7 +2317,9 @@
            "mark": "False Premise",
            "applies_to": "target",
            "duration": {
-            "kind": "until_start_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
            }
           }
          ],
@@ -2446,7 +2484,9 @@
       "mark": "False Premise",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ]
@@ -2493,7 +2533,9 @@
         "mark": "False Premise",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -2642,7 +2684,9 @@
        "mark": "False Premise",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_your_next_turn"
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
        }
       },
       {
@@ -2761,8 +2805,12 @@
         "condition": "false_premise",
         "condition_label": "False Premise",
         "applies_to": "target",
-        "duration": "until_end_of_next_turn",
-        "rule": {}
+        "duration": "one_minute",
+        "rule": {},
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
        }
       ]
      }

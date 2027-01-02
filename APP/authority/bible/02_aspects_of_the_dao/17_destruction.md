@@ -19,6 +19,8 @@
 
 - **Destruction Dice:** Default die is **`d8`** (Blast Types may adjust to `d6` for stronger secondary effects). Base count scales by Realm: **Mortal `1`** · **Foundation `2`** · **Core Formation `3`** · **Nascent Soul `4`**.
 - **Blast Types & Shapes:** Apply at most **1 Blast Type** and **1 Blast Shape** to each *Destructive Blast* (you know **Unadorned Ruin** automatically).
+- **Secondary Effects:** The secondary effect of a blast lasts until your next turn, or **1 minute** if you spent CP on that blast.
+- **Cracks:** Each time a creature fails a save against the secondary effect of a blast you spent CP on, a crack stays in it for 1 minute: **−1 AC**. The third crack breaks it open: it falls **Prone**, takes **3 more Destruction Dice**, and the cracks are gone.
 - **Area Save Rule:** On a save-based Blast Shape, a **0-CP** blast deals no damage on a passed save; a **1+ CP** blast deals **half damage** on a passed save (no secondary effect).
 - **Friendly Fire:** Area Destruction blasts affect **all creatures in the area** (use *Controlled Ruin* to exclude yourself and *Calamity Control* to shield allies). Persistent zones apply a Blast Type's secondary effect to each target at most once per turn.
 - **Body Refining Expression:** Expressed via shattering palms, impact steps, ruin-imbued weapons, or thrown pressure pearls (contact, weapon, or thrown range unless using a projected technique).
@@ -50,9 +52,9 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 ### Blast Types
 - **Crushing Break (`d8` Bludgeoning):** Strength save or pushed **10 feet** away from origin.
 - **Fracturing Break (`d8` Force):** Constitution save or the next attack against the target has **Advantage**; objects/Barriers crack (next Bludgeoning/Thunder/Force hit adds `+1` Destruction Die).
-- **Scouring Break (`d6` Slashing):** Dexterity save or **cannot take Reactions** until your next turn; area shapes leave sharp rubble (difficult terrain until your next turn).
-- **Staggering Break (`d6` Thunder):** Constitution save or **Disadvantage** on its next Concentration save (works through deafness via vibration).
-- **Withering Break (`d6` Necrotic):** Target **cannot regain HP** until the start of your next turn.
+- **Scouring Break (`d6` Slashing):** Dexterity save or **cannot take Reactions** until your next turn (1 minute if you spent CP, repeat at turn end); area shapes leave sharp rubble (difficult terrain) for as long.
+- **Staggering Break (`d6` Thunder):** Constitution save or **Disadvantage** on its next Concentration save before your next turn (within 1 minute if you spent CP; works through deafness via vibration).
+- **Withering Break (`d6` Necrotic):** Target **cannot regain HP** until the start of your next turn (1 minute if you spent CP).
 
 ### Blast Shapes
 - **Heaven-Piercing Ray:** Melee or ranged Cultivation Attack. **Augment (+1 CP):** Fire `2` rays (`3` Foundation, `4` Core, `5` Nascent). Roll each separately for full blast damage; divide them freely. *Deepen* adds its dice to the first hit.
@@ -73,10 +75,10 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 ### Blast Type Refinements
 **Prerequisite:** CL 5+
 - **Breaching Proof (*Unadorned Ruin*):** Deal **`+2` Destruction Dice** against objects, walls, structures, Barriers, and Formation anchors.
-- **Break the Guard (*Fracturing* or *Scouring Break*):** On failed save, also apply **`−2 AC`**, grant Advantage on next attack, or strip Half Cover until your next turn.
+- **Break the Guard (*Fracturing* or *Scouring Break*):** On failed save, also apply **`−2 AC`**, grant Advantage on next attack, or strip Half Cover until your next turn (1 minute if you spent CP).
 - **Hammer Through the Line (*Crushing Break*):** Pushing a foe into a wall or creature adds **`+2` Destruction Dice** Bludgeoning and knocks it **Prone** (collided foe saves Dexterity or falls Prone).
-- **Ruinous Interruption (*Staggering Break*):** Failed save strips **Reactions** and imposes **Disadvantage** on the triggering Concentration save.
-- **Ashen Denial (*Withering Break*):** Strip all **Temporary HP** before applying damage and block new Temp HP until your next turn.
+- **Ruinous Interruption (*Staggering Break*):** Failed save strips **Reactions** until your next turn (1 minute if you spent CP, repeat at turn end) and imposes **Disadvantage** on the triggering Concentration save.
+- **Ashen Denial (*Withering Break*):** Strip all **Temporary HP** before applying damage and block new Temp HP until your next turn (1 minute if you spent CP).
 
 ### Persistent Blast Shapes
 **Prerequisite:** CL 5+
@@ -92,18 +94,18 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 ### Destructive Domain: Field of Falling Forms *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - *Destructive Blast* range increases by **`+30 feet`**; objects, Barriers, and Constructs inside **lose Resistance** to your Blast Type.
-- Enemies starting their turn inside take **`6` Destruction Dice** of your Blast Type (`8` CL 15; Constitution save for half) and suffer **`−1 AC`** until leaving.
+- Enemies starting their turn inside take **`6` Destruction Dice** of your Blast Type (`8` CL 15; Constitution save for half) and suffer **`−1 AC`** for 1 minute.
 
 ### Unmaking Pressure *(Blast Type)*
 **Prerequisite:** CL 10+ | **Die:** `d6` · **Type:** Force
-Constitution save: **Fail** = strip **one temporary defensive buff** (AC bonus, damage Resistance, Barrier layer, or ward) until the end of your next turn.
+Constitution save: **Fail** = strip **one temporary defensive buff** (AC bonus, damage Resistance, Barrier layer, or ward) until the end of your next turn (1 minute if you spent CP).
 
 ### Catastrophe Engine, Ruin That Remembers & Tactical Ruin
 **Prerequisite:** CL 10+
 - **Catastrophe Engine:** Once per turn when using *Deepen the Calamity*, reduce a Blast Shape augment cost by **1 CP** (min 0).
 - **Ruin That Remembers (+2 CP):** Leave a 1-minute *Ruin Trace* on a damaged foe; your next *Destructive Blast* consumes it for **`+3` Destruction Dice**.
-- **Calamity Without Mercy:** Even when a foe passes a save against a 1+ CP blast, still inflict a minor breakage (crack shield, drop cover, scatter footing, or chip Barrier).
-- **Break the Formation Anchor (*Breaching Proof*, +1 CP):** Win a Cultivation Check vs a Formation/Barrier DC to **suppress** its anchor until your next turn.
+- **Calamity Without Mercy:** Even when a foe passes a save against a 1+ CP blast, still inflict a minor breakage for 1 minute (crack shield, drop cover, scatter footing, or chip Barrier).
+- **Break the Formation Anchor (*Breaching Proof*, +1 CP):** Win a Cultivation Check vs a Formation/Barrier DC to **suppress** its anchor for 1 minute.
 - **Calamity Chain Reaction (+1 CP) & Collapsing Aftermath:** Drop a foe with Destruction to leave hazardous rubble in its space (*Collapsing Aftermath*). *Chain Reaction* also blasts a foe within 10 ft for **`5` Destruction Dice**.
 
 ---
@@ -124,7 +126,7 @@ Become an unstoppable storm of collapse:
 
 ### Destructive Domain: Court of the Last Impact & The Mountain Admits It Can Break
 **Prerequisite:** CL 15+
-- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents and take **`9` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
+- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents for 1 minute and take **`9` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
 - **The Mountain Admits It Can Break *(Siege Rite, 10 minutes)*:** Bombard a fortress wall, ship hull, mountain face, or sect Barrier to win a Cultivation Check and open a permanent structural breach.
 - **Calamity Without Ornament *(Blast Type Refinement, Prereq: Breaching Proof)*:** Increase the maximum permitted number of additional Destruction Dice on *Unadorned Ruin* by **`+1`**, and once per turn when *Unadorned Ruin* damages an object, structure, barrier, formation anchor, or constructed defense, ignore Resistance to Force damage from non-artifact sources.
 
@@ -143,7 +145,7 @@ Become an unstoppable storm of collapse:
 
 ### Hollow Calamity *(Void Realm, CL 21+)*
 **When you shape an area blast** | **Cost:** 5 CP
-Choose a point inside the blast. Everything within 15 feet of that point is untouched by this blast. Each ally sheltered there gains a shield with HP equal to four times the number of Destruction Dice in the blast, lasting until your next turn.
+Choose a point inside the blast. Everything within 15 feet of that point is untouched by this blast. Each ally sheltered there gains a shield with HP equal to four times the number of Destruction Dice in the blast, lasting 1 minute.
 
 ---
 

@@ -24,7 +24,7 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
     and with ``aspect`` only those of that Aspect ("against your Yang"), with ``of`` only those of abilities with one of
     these words in their id, with ``while_source`` only while the source is in this state; ``kinds``: only saves these creature kinds force;
     ``and``: the save must also be one of these ("Frightened by darkness": against the Aspect, and frightened);
-    ``first_each_round``: true limits the mode to the first matching save each round.
+    ``first_each_round``/``first_each_turn``: true limits the mode to the first matching save each round, or each turn of anybody.
     ``source_area`` {"area", "within_ft"}: only while one of the forcer's areas of that name is this near.
     """
     code = str(ability or "").upper()[:3]
@@ -60,11 +60,12 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
             continue
         if not rule or (abilities and code not in abilities) or (against and not against & wanted) or rule.get("and") and not wanted & set(rule["and"]):
             continue
-        if rule.get("first_each_round"):
+        if rule.get("first_each_round") or rule.get("first_each_turn"):
             key = f"once_per_round:save:{instance_id}"
-            if subject.turn_flags.get(key) == engine.state.round_number:
+            now = [engine.state.round_number, engine.state.current_actor_id] if rule.get("first_each_turn") else engine.state.round_number
+            if subject.turn_flags.get(key) == now:
                 continue
-            subject.turn_flags[key] = engine.state.round_number
+            subject.turn_flags[key] = now
         mode = str(rule.get("mode") or "ADVANTAGE")
         modes.append(mode)
         if mode == 'ADVANTAGE' and condition.source_actor_id and condition.source_definition_id:

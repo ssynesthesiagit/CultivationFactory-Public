@@ -49,9 +49,9 @@ def _reserve(effect: dict[str, Any], numbers: dict[str, Any]) -> int:
 
 
 def reserve(ctx: Any, effect: dict[str, Any]) -> None:
-    """Set aside part of the user's empty store until the end of its next turn."""
+    """Set aside part of the user's empty store for the row's ``duration`` (else until the end of its next turn)."""
     amount = _reserve(effect, ctx.numbers)
-    ctx.engine._apply_condition(ctx.actor, RESERVED, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, {"duration": "until_end_of_your_next_turn"}, ctx.actor, condition=True),
+    ctx.engine._apply_condition(ctx.actor, RESERVED, ctx.source, ctx.actor.entity_id, expires_on=effect_expiry(ctx, {"duration": effect.get("duration", "until_end_of_your_next_turn")}, ctx.actor, condition=True),
                                 data={"amount": amount, "label": f"{amount} of its Held Harm set aside"}, unavoidable=True)
 
 

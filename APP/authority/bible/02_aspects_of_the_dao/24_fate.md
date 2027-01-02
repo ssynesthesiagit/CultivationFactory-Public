@@ -24,7 +24,8 @@
 - **Three Fate Methods:** When learning Way of Fate, pick **1 Method** (**Edict**, **Auspice**, or **Word**) and gain **1 Mortal talent** of that Method free. Unlock additional Methods via **Threefold Ledger**.
   - **Edicts:** 1-minute Concentration auras.
   - **Auspices:** 1-hour Concentration blessings on 1 willing target (1 Auspice from you per creature; willing target may end it as a Reaction for its **Release** effect).
-  - **Words:** Instantaneous or 1-round decrees (1 active Curse Word from you per foe).
+  - **Words:** Decrees that last 1 minute or until they have come true (1 active Curse Word from you per foe).
+- **The Written Hour:** Your first **Curse** to take hold of a creature writes an hour above it that everyone can read: the start of its third turn from now. The first d20 it rolls after that hour shows a 1. Your next Curse on it writes the next hour. This draws no Heaven's Notice.
 - **Heaven's Notice:** Changing a natural 1 or 20, preventing 0 HP, flipping a visible d20 outcome, tampering with names/breakthroughs/tribulations, or using Nascent Soul/Secret Fate talents adds **1 Heaven's Notice**—drawing imperial astrology, karmic debt, or harsher tribulations.
 
 ---
@@ -55,7 +56,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 - **Undo Harm Edict:** First time each round any creature inside takes damage, it gains **`PB` Temporary HP** before damage (`PB + key mod` at CL 5).
 
 ### Auspices *(Action in combat or 10-min Rite, Touch, Conc 1 hour, 1 CP)*
-- **Moving Star Auspice:** Advantage vs Incapacitated, Paralyzed, Stunned, and Unconscious. **Release:** Instantly end or ignore one of those conditions until the end of your next turn (usable even while Incapacitated).
+- **Moving Star Auspice:** Advantage vs Incapacitated, Paralyzed, Stunned, and Unconscious. **Release:** Instantly end one of those conditions and ignore it for 1 minute (usable even while Incapacitated).
 - **Jade Seal Auspice:** Reduce numeric penalties to attacks, damage, saves, or checks by `1` (`2` at CL 5, `3` at CL 10, `4` at CL 15). **Release:** Turn one penalty on a roll into an equal bonus instead.
 - **Empress of Hidden Growth Auspice:** Grants 1 Inspiration token (spend for Advantage). **Release:** Turn a missed attack/check into a reroll with `+Fate Die`.
 - **Empty Road Auspice:** Target has Disadvantage on saves, **but `+5` to all saves**. **Release:** Reroll a failed save without Disadvantage.
@@ -63,13 +64,13 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 - **Red Thread Auspice:** Bonus to saves equal to conscious allies within 5 feet (max `PB`). **Release:** Swap places with a willing ally within 30 feet (or spend 1 Hit Die to grant `roll + key mod` Temp HP to an ally within 30 feet).
 
 ### Words *(Action, 30 ft)* & Unique
-- **Blessing Word (1 CP):** Target's next d20 roll before end of its next turn has **Advantage**.
-- **Curse Word *(Curse, 1 CP)*:** Charisma save or next d20 roll has **Disadvantage**.
-- **Binding Word *(Curse, 2 CP)*:** Charisma save: **Fail** = **Restrained** until your next turn; **Success** = `−10 ft` Speed.
-- **Freedom Word (2 CP):** Advantage escaping Grapple/Restrained until your next turn + immediate free escape check.
-- **Soothe Word (1 CP):** Next healing before your next turn adds **`+PB` HP**.
-- **Harm Word *(Curse, 1 CP)*:** Charisma save: **Fail** = next damage taken before your next turn adds **`+PB` Psychic**.
-- **Open-Close Word *(Curse, 2 CP)*:** Force eyes/mouth/door/chest open or shut for 1 round (Strength save; closed eyes = Blinded, closed mouth = no speech).
+- **Blessing Word (1 CP):** Target's next d20 roll within 1 minute has **Advantage**.
+- **Curse Word *(Curse, 1 CP)*:** Charisma save or its next d20 roll within 1 minute has **Disadvantage**.
+- **Binding Word *(Curse, 2 CP)*:** Charisma save: **Fail** = **Restrained** for 1 minute (repeats save end of turn); **Success** = `−10 ft` Speed for 1 minute.
+- **Freedom Word (2 CP):** Advantage escaping Grapple/Restrained for 1 minute + immediate free escape check.
+- **Soothe Word (1 CP):** Next healing within 1 minute adds **`+PB` HP**.
+- **Harm Word *(Curse, 1 CP)*:** Charisma save: **Fail** = next damage taken within 1 minute adds **`+PB` Psychic**.
+- **Open-Close Word *(Curse, 2 CP)*:** Force eyes/mouth/door/chest open or shut for 1 minute (Strength save, repeated end of turn; closed eyes = Blinded, closed mouth = no speech).
 - **Three Coins in the Sleeve *(Unique, Reaction, 60 ft, 1 CP)*:** When you roll your Fate Die for yourself or for a creature within 60 feet, roll it twice and choose either result (cannot alter a nat 1 or 20).
 
 ---
@@ -85,15 +86,15 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ### Words
 **Prerequisite:** CL 5+ | **Range:** 60 ft | **Cost:** 4 CP
-- **Jinxed Name *(Curse, Action, Conc 1 min)*:** Charisma save: **Fail** = subtract **`1d4`** (`1d6` CL 10) from one roll per round (repeats save end of turn); **Success** = `−1d4` on next roll.
-- **Marked by the Ledger *(Curse, Action, Conc 1 min)*:** Charisma save: **Fail** = take **`+1d6` Psychic/Necrotic** (`+2d6` CL 10) once per turn when you damage it, plus Disadvantage on one chosen ability's checks.
+- **Jinxed Name *(Curse, Action, 1 min)*:** Charisma save: **Fail** = subtract **`1d4`** (`1d6` CL 10) from one roll per round (repeats save end of turn); **Success** = `−1d4` on next roll.
+- **Marked by the Ledger *(Curse, Action, 1 min)*:** Charisma save: **Fail** = take **`+1d6` Psychic/Necrotic** (`+2d6` CL 10) once per turn when you damage it, plus Disadvantage on one chosen ability's checks.
 - **Subvert Harm *(Curse, Reaction, Trigger: Single-target damage)*:** Charisma save: **Fail** = attacker deals that damage to **itself** instead.
 - **Violence Word *(Curse, Action)*:** Charisma save: **Fail** = on its next turn must make 1 melee/basic attack against the nearest creature other than itself.
 - **Exorcising Name (Action):** Grant a possessed/dominated target an immediate save to expel the controller (dealing `4d8` Radiant, Psychic, or Necrotic damage to an ejected possessor).
 
 ### Auspices & Unique
 **Prerequisite:** CL 5+
-- **Clear Mirror Judge Auspice *(2 CP)*:** Cannot be Surprised; unseen foes gain no Advantage. **Release:** Truesight 60 ft until end of next turn.
+- **Clear Mirror Judge Auspice *(2 CP)*:** Cannot be Surprised; unseen foes gain no Advantage. **Release:** Truesight 60 ft for 1 minute.
 - **Guiding Star Auspice *(2 CP)*:** Attacks against target during its turn have Disadvantage. **Release:** No Opportunity Attacks for 1 minute.
 - **Harmonizing Cup Auspice *(2 CP)*:** Reroll natural 1s (1/round). **Release:** Force any creature within 30 feet to reroll an attack, check, or save (must use new result).
 - **Turning Wheel Auspice *(2 CP)*:** Roll `1d6` (`1–2`: `+1` hit/damage; `3–4`: `+1` saves; `5–6`: `+1` checks; scales `+2` CL 10, `+3` CL 15). **Release:** Double the current bonus for one roll.
@@ -116,8 +117,8 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ### Chain of Misfortune, Execration Word, Name in Red Ink & Auspices
 **Prerequisite:** CL 10+
-- **Chain of Misfortune *(Curse, Action, 60 ft, Conc 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`8d8` Psychic** (`10d8` CL 15), strip Reactions, or knock Prone.
-- **Execration Word *(Action, 60 ft, 6 CP)*:** Extend an active 1-round Curse Word into **1 minute** (Concentration; repeats save end of turn).
+- **Chain of Misfortune *(Curse, Action, 60 ft, 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`8d8` Psychic** (`10d8` CL 15), strip Reactions, or knock Prone.
+- **Execration Word *(Action, 60 ft, 6 CP)*:** Choose a creature you laid a **Curse Word** on within the last minute, also one on which it has come true. The word stays and bites again and again: **Disadvantage** on every attack, check and save (Concentration, up to 1 minute; repeats save end of turn).
 - **Registrar Star Auspice (4 CP):** Let a willing ally maintain **two** Auspices at once without dropping the first.
 - **Complete Mandala Auspice (4 CP):** Treat d20 rolls of 9 or lower on proficient skill/tool checks as **10**. **Release:** Treat one attack or save roll as **15**.
 - **Name Written in Red Ink *(Curse Rite, 1 mile or with true name/blood, 24 hours, 8 CP, +1 Heaven's Notice)*:** Charisma save: **Fail** = next critical moment/save/attack suffers Disadvantage and `8d8` Psychic backlash (`10d8` CL 15).
@@ -135,7 +136,7 @@ Step into the heavenly ledger as its living arbiter (grounded in uncanny certain
 
 ### Calamity Finds a Path & Rewrite the Disaster
 **Prerequisite:** CL 15+ | **Use Limit:** Once per Long Rest *(+1 Heaven's Notice)*
-- **Calamity Finds a Path (Action, 120 ft, 10 CP):** Trigger a plausible chain of fatal mishaps (Charisma save): **Fail** = **`25d10` scene-appropriate damage** (choose Psychic, Force, Bludgeoning, Piercing, Slashing, Fire, Cold, Lightning, or Thunder) plus three secondary effects (Prone, Disarmed, Restrained, Blinded, or no Reactions until next turn); **Success** = half damage only.
+- **Calamity Finds a Path (Action, 120 ft, 10 CP):** Trigger a plausible chain of fatal mishaps (Charisma save): **Fail** = **`25d10` scene-appropriate damage** (choose Psychic, Force, Bludgeoning, Piercing, Slashing, Fire, Cold, Lightning, or Thunder) plus three secondary effects (Prone, Disarmed, or for 1 minute Restrained, Blinded or no Reactions, repeats save end of turn); **Success** = half damage only.
 - **Rewrite the Disaster (Reaction, 60 ft, 12 CP):** Replace a rolled d20 (before outcome) with a **natural 1 or natural 20** (unwilling target gets a Charisma save).
 
 ### Borrowed Lifespan Talisman, Sever the Red Thread & Golden Road of Fortune
@@ -159,7 +160,7 @@ Step into the heavenly ledger as its living arbiter (grounded in uncanny certain
 
 ### The Other Face of the Coin *(Void Realm, CL 21+)*
 **When you use Twist of Fate** | **Cost:** 4 CP
-Keep the Fate Die result until the start of your next turn. If you added it, you may subtract it from one enemy's attack roll within 60 feet. If you subtracted it, you may add it to one ally's save within 60 feet. Spend the result before the outcome is announced.
+Keep the Fate Die result for up to 1 minute. If you added it, you may subtract it from one enemy's attack roll within 60 feet. If you subtracted it, you may add it to one ally's save within 60 feet. Spend the result before the outcome is announced.
 
 ---
 
@@ -175,7 +176,7 @@ Choose an enemy inside one of your Edicts or bearing one of your Curse Words. It
 
 - **Fortune-Tempered Body *(Body Refining, requires Insight)*:** Use your Body Refining key ability and Stamina; express Fate strictly as impossible body reflexes, lucky glancing wounds, and survival twists.
 - **Mandate-Bound Astrologer:** Reserve Curse, Harm, Binding and Open/Close Words for lawful targets. **Benefit:** *Sense the Ledger*, *Bound Edict*, *Consecrated Ground* and *Golden Road* cost **1 CP** less (min 1).
-- **Severed Ledger Heretic:** Cannot learn ally Auspices, *Purity Edict*, *Undo Harm*, *Soothe Word*, or *Golden Road*. **Benefit:** Foes failing saves vs your Curse talents lose 5 ft Speed and **cannot take Reactions** until your next turn.
+- **Severed Ledger Heretic:** Cannot learn ally Auspices, *Purity Edict*, *Undo Harm*, *Soothe Word*, or *Golden Road*. **Benefit:** Foes failing saves vs your Curse talents lose 5 ft Speed for 1 minute and **cannot take Reactions** for 1 minute (repeats save end of turn).
 
 ---
 

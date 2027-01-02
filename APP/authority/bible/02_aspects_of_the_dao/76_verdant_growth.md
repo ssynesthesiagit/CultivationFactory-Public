@@ -19,13 +19,14 @@
 
 - **Living Medium:** Living plants, fertile soil, moss, grass, bark, wooden weapons/shields, carried seeds/herbs (*Seed Pouch Method*), or your own body via *Grafted Body*. Supernatural cultivation growth withers harmlessly when its duration ends (permanent orchards require downtime projects).
 - **Living Claims:** Temporary sprout/root/vine points occupying one 5-foot square or Medium object (lasts 1 minute; maintain up to **`PB` Living Claims**). Body Refiners plant Claims on themselves, wooden weapons, or within reach until unlocking *External Grove Breakthrough*.
-- **Growth Marks & Root Feed:** A creature, object or space holds up to **`PB` Growth Marks** from you until your next turn ends. Placing one near a Living Claim grants you **1 Root Feed** (1/turn, max `PB`), spent like a Growth Mark.
+- **Growth Marks & Root Feed:** A creature, object or space holds up to **`PB` Growth Marks** from you for 1 minute. Placing one near a Living Claim grants you **1 Root Feed** (1/turn, max `PB`), spent like a Growth Mark.
+- **It Grows by Itself:** A creature with Growth Marks that starts its turn on or beside a Living Claim gains one more. When it comes to bear as many as your `PB`, the roots close: it is **Restrained** for up to 1 minute, with a Strength save at the end of each of its turns. 10 Fire damage at once burns marks and roots away.
 - **Verdant Responses *(No Action, 1/turn unless stated)*:** Spend Growth Marks within 60 feet:
-  - **Root (1 Mark):** Cut target Speed by **10 ft** (`15 ft` if touching plants/soil/wood/Claim) until your next turn.
-  - **Bind (2 Marks):** Str save or **Grappled** by roots until end of next turn (`-10 ft` Speed on save).
-  - **Shelter (1 Mark):** Grant an ally touching a Living Medium **Half Cover**, **`PB` Temp HP**, or **Lightly Obscured** foliage until your next turn.
-  - **Climb (1 Mark):** Sprout a natural vine-ladder along a surface/wall until end of next turn.
-  - **Bloom (1 Mark):** Grant an ally Advantage on Perception/Survival/Nature/Medicine OR puff luminous pollen revealing 1 Invisible creature in that square.
+  - **Root (1 Mark):** Cut target Speed by **10 ft** (`15 ft` if touching plants/soil/wood/Claim) for 1 minute.
+  - **Bind (2 Marks):** Str save or **Grappled** by roots until it breaks free, with a Str save at the end of each of its turns (`-10 ft` Speed for 1 minute on save).
+  - **Shelter (1 Mark):** Grant an ally touching a Living Medium **Half Cover**, **`PB` Temp HP**, or **Lightly Obscured** foliage for 1 minute.
+  - **Climb (1 Mark):** Sprout a natural vine-ladder along a surface/wall for 1 minute.
+  - **Bloom (1 Mark):** For 1 minute, grant an ally Advantage on Perception/Survival/Nature/Medicine OR puff luminous pollen that keeps 1 creature in that square from being Invisible.
   - **Thorn (1 Mark):** Deal **`PB` Piercing** (`1d6 + PB` CL 5, `2d6 + PB` CL 10, `3d6 + PB` CL 15) to a foe touching plants/soil/wood/Claim.
 
 ---
@@ -53,8 +54,8 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 - **Bark-Back Guard *(Canopy, Graft, 1/round)*:** Creating a Living Claim on yourself/armor/shield grants **`PB` Temp HP**; while active, the first melee attacker takes **`PB` Piercing** thorns.
 - **Green Ladder *(Vine)*:** *Climb* grants Advantage on Athletics/Acrobatics (plus 5 ft free movement at CL 5+).
 - **Thorned Warning *(Thorn)*:** Damaging/destroying your Living Claim marks the attacker within 60 ft—spending that mark on *Thorn* adds **`+key mod`**.
-- **Medicinal Sprout *(Bloom)*:** *Shelter* also grants Advantage on the ally's next Con save vs Poisoned, Disease, or environmental Exhaustion.
-- **Reed Screen *(Canopy)*:** Make *Shelter*'s Lightly Obscured brush persist for **1 minute**.
+- **Medicinal Sprout *(Bloom)*:** *Shelter* also grants Advantage on the ally's next Con save within 1 minute vs Poisoned, Disease, or environmental Exhaustion.
+- **Reed Screen *(Canopy)*:** Make *Shelter*'s Lightly Obscured brush persist for **10 minutes**.
 - **Seed Pouch Method *(Graft)*:** Always count as carrying a legal Living Medium and can *Sow Living Claim* in your space even on sterile stone.
 - **Staff Becomes Branch *(Graft)*:** Wooden staffs, spears, bows, shields, and fans count as Living Mediums; 1/turn hitting with a wooden weapon applies **1 Growth Mark**.
 - **Soft Step Under Leaves & Farmer's Patient Hand:** Hide cleanly when Lightly Obscured by your Living Claims; gain proficiency (or Expertise) in Survival, Nature, Medicine, or Herbalism/Woodcarver's tools.
@@ -76,7 +77,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 
 ### Let It Ripen *(Thorn, Bloom)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
-One creature makes a **Constitution save** or a seed roots in it, bringing one **Growth Mark**. At the start of each of its turns the plant deals **`2d8` Piercing damage** (`3d8` CL 10, `4d8` CL 15) and adds another mark; none fade while it lives. A save at the end of each of its turns tears it out. As a later **Bonus Action**, harvest and end the art: **`3d8` Piercing damage** (`4d8` CL 15) for each Growth Mark on it, and you or an ally within 30 feet of it regains half the damage dealt.
+One creature makes a **Constitution save** or a seed roots in it, bringing one **Growth Mark**. At the start of each of its turns the plant deals **`2d8` Piercing damage** (`3d8` CL 10, `4d8` CL 15) and adds another mark. A save at the end of each of its turns tears it out. As a later **Bonus Action**, harvest and end the art: **`3d8` Piercing damage** (`4d8` CL 15) for each Growth Mark on it, and you or an ally within 30 feet of it regains half the damage dealt.
 
 ---
 
@@ -90,8 +91,8 @@ Roots burst across stone and blossoms open overhead:
 
 ### Core Botanical Mastery
 **Prerequisite:** CL 10+
-- **Deep Root Holds the Gate *(2 Marks when marked foe leaves adjacent to a Living Claim)*:** Str save or **Restrained** until end of next turn (**Grappled** until end of turn even on save).
-- **Orchard of Bitter Medicine *(Prereq: Graft the Wound Shut)*:** *Graft the Wound Shut* also ends **Poisoned**, grants a repeat disease/poison save, cuts incoming poison damage by `2d8 + key mod`, **or** grants `2 × PB` Temp HP.
+- **Deep Root Holds the Gate *(2 Marks when marked foe leaves adjacent to a Living Claim)*:** Str save or **Restrained** for up to 1 minute, with the same save at the end of each of its turns (**Grappled** until end of turn even on save).
+- **Orchard of Bitter Medicine *(Prereq: Graft the Wound Shut)*:** *Graft the Wound Shut* also ends **Poisoned**, grants a repeat disease/poison save, for 1 minute cuts incoming poison damage by `2d8 + key mod`, **or** grants `2 × PB` Temp HP.
 - **Thorn Crown Reversal *(Reaction within 60 ft, spend up to 3 Marks on attacker)*:** Reduce incoming damage to an ally by **`PB` per Mark** and reflect **`PB` Piercing per Mark** straight back.
 - **Canopy of Ten Thousand Leaves *(Action, 60 ft, 20-ft radius, Conc 1 min, 3 CP)*:** Allies inside gain **Half Cover**; ranged attacks through it suffer Disadvantage and enemies treat it as Lightly Obscured.
 - **Forest Remembers the Path *(1 Mark)*:** When a marked foe moves, flies, or teleports, sprout a Living Claim at its departure or arrival space.

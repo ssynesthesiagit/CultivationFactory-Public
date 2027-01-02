@@ -197,7 +197,9 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
                          payload={"trigger": f"Cast before the fight: {', '.join(by_id[pick]['name'] for pick in picks)}"})
     from .alternative_payments import legacy_option_start
+    from .state_events import record_zone_update
     from .turn_uses import spend_nick_extra_attack
+    there = set(engine.state.zones)
     for pick in picks:
         option, action = by_id[pick], engine.action_catalog[pick]
         for resource, amount in option["costs"]:
@@ -228,6 +230,10 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
                                "profile": {}, "inside": [], "triggers": [trigger]})
         else:
             typed_executor.run_effects(ctx, effects)
+    for zone in engine.state.zones.values():
+        if zone.zone_id not in there:  # laid well before the first blow: it has stood for a minute
+            zone.created_round -= 10
+            record_zone_update(engine, zone)
 
 
 # Shared Spirit tradition helpers

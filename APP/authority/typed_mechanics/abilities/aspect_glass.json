@@ -1,4 +1,99 @@
 {
+ "GLASS_BASE_SPLINTERS_STAY_IN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Faultline Mark",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Glass Splinter",
+      "applies_to": "target",
+      "stacking": 3,
+      "duration": "one_minute"
+     },
+     {
+      "type": "escape_option",
+      "applies_to": "target",
+      "guards": [
+       "mark:Glass Splinter"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Pull the splinters out"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "enemy",
+    "actor": "marked glass splinter",
+    "to": "actor",
+    "limit": "once_per_turn",
+    "each_creature": "actor",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 3 glass splinter"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "3*pb",
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 2 glass splinter"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "2*pb",
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
   "activation": {
    "economy": "passive",
@@ -136,7 +231,8 @@
          ],
          "formula": "pb"
         }
-       ]
+       ],
+       "duration": "one_minute"
       }
      ]
     }
@@ -311,7 +407,8 @@
         "terrain": "shattered glass terrain",
         "radius_ft": 0,
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ]
@@ -530,7 +627,8 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "cap_replacement": "owner"
      }
@@ -611,7 +709,8 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       },
       "cap_replacement": "owner"
      }
@@ -724,7 +823,7 @@
       "type": "advantage",
       "applies_to": "self",
       "on": "your next Acrobatics check or Dexterity saving throw against a visible foe",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "check",
        "checks": [
@@ -794,7 +893,8 @@
             "mark": "Faultline Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ]
@@ -822,7 +922,8 @@
           "terrain": "shattered glass terrain",
           "radius_ft": 0,
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ]
@@ -871,7 +972,8 @@
             "mark": "Faultline Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ]
@@ -910,7 +1012,8 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -1003,7 +1106,8 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -1251,7 +1355,9 @@
         "mark": "Faultline Mark",
         "applies_to": "creatures_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -1274,7 +1380,9 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ],
@@ -1449,7 +1557,9 @@
           "mark": "Faultline Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          },
          {
@@ -1584,7 +1694,7 @@
         "laid_open": true
        }
       },
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -1615,7 +1725,8 @@
      {
       "type": "remove_condition",
       "condition": "sovereign_fault",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": "one_minute"
      }
     ]
    }
@@ -1904,7 +2015,8 @@
       "mark": "Faultline Mark",
       "applies_to": "attacker",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -1933,7 +2045,8 @@
       "mark": "Faultline Mark",
       "applies_to": "attacker",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -1979,9 +2092,7 @@
     "type": "mark",
     "mark": "Glass Lens",
     "applies_to": "target",
-    "duration": {
-     "kind": "until_start_of_your_next_turn"
-    }
+    "duration": "one_minute"
    },
    {
     "type": "on_event",
@@ -2047,7 +2158,8 @@
     "stacking": 2,
     "applies_to": "attacker",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    },
    {
@@ -2056,7 +2168,8 @@
     "stacking": 2,
     "applies_to": "attacker",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ],
@@ -2388,7 +2501,7 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "its next attack",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "attack",
        "next": true,
@@ -2596,7 +2709,8 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -2701,7 +2815,8 @@
     "mark": "Faultline Mark",
     "applies_to": "attacker",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     },
     "only_if_miss": true
    }
@@ -2797,29 +2912,14 @@
           "type": "mark",
           "mark": "Faultline Mark",
           "applies_to": "target",
+          "move_from": "first",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
-         },
-         {
-          "type": "extra_targets",
-          "who": "hostile",
-          "count": 1,
-          "range_from_user": false,
-          "sight": false,
-          "within_ft_of_first": 5,
-          "requires_mark": "Faultline Mark",
-          "choose": false,
-          "effects": [
-           {
-            "type": "spend_mark",
-            "mark": "Faultline Mark",
-            "anyone": true,
-            "applies_to": "target"
-           }
-          ]
          }
-        ]
+        ],
+        "exclude_first": true
        }
       ]
      }
@@ -2836,11 +2936,11 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "the next Opportunity Attack it makes",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "roll_target": {
        "kind": "opportunity_attack",
        "next": true
-      }
+      },
+      "duration": "one_minute"
      }
     ]
    }
@@ -2973,7 +3073,8 @@
     "mark": "Faultline Mark",
     "applies_to": "target",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ],
@@ -3009,13 +3110,15 @@
       "effects": []
      },
      {
-      "label": "Floating pane beside you, until the end of your next turn",
+      "label": "Floating pane beside you, for 1 minute",
       "range": {
        "kind": "feet",
        "feet": 10
       },
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
       "effects": []
      }
@@ -3233,7 +3336,8 @@
         "mark": "Faultline Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -3250,7 +3354,7 @@
       "terrain": [
        "shattered glass terrain"
       ],
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -3312,7 +3416,8 @@
         "mark": "Faultline Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -3329,7 +3434,7 @@
       "terrain": [
        "shattered glass terrain"
       ],
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -3598,7 +3703,9 @@
         "mark": "Faultline Mark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -3657,7 +3764,15 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -3772,7 +3887,7 @@
       "name": "stored_pressure",
       "label": "Stored pressure: your next Glass Shard or Faultline Strike hits harder",
       "applies_to": "self",
-      "duration": "until_removed"
+      "duration": "one_minute"
      }
     ]
    }
@@ -3875,7 +3990,8 @@
           "terrain": "shattered glass terrain",
           "radius_ft": 0,
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ]
@@ -3938,16 +4054,15 @@
       "mark": "Faultline Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
       "type": "mark",
       "mark": "Walking Pane",
       "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+      "duration": "one_minute"
      }
     ],
     "limit": "once_per_round"
@@ -3966,6 +4081,11 @@
         "type": "temp_hp",
         "applies_to": "self",
         "formula": "pb"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Walking Pane",
+        "applies_to": "target"
        }
       ]
      }
@@ -4237,7 +4357,9 @@
    "kind": "self"
   },
   "duration": {
-   "kind": "until_end_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -4281,7 +4403,7 @@
       "type": "state",
       "name": "silver_splinters",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "no_benefit_from": [
         "hidden",
@@ -4297,7 +4419,7 @@
        "dim_ft": 0,
        "magical": true
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [

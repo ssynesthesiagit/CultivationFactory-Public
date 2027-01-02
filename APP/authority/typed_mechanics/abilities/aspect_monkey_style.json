@@ -67,14 +67,15 @@
         "label": "Laugh: Disadvantage on its next attack",
         "effects": [
          {
-          "type": "disadvantage",
+          "type": "mark",
+          "mark": "Laughing",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "attack",
-           "next": true
+          "duration": {
+           "kind": "one_minute"
           },
-          "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
+          }
          }
         ]
        },
@@ -140,6 +141,62 @@
       "riders": "Finish",
       "allow_decline": true,
       "result": "was hit"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "any",
+    "to": "actor",
+    "actor": "marked Laughing",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Laughing",
+      "all": true,
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 30,
+      "range_from_user": false,
+      "sight": false,
+      "choose": false,
+      "prefer": "nearest",
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Laughing",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "rule": {
+         "attacks_have": "DISADVANTAGE"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "any",
+    "to": "actor",
+    "actor": "marked Laughing",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Laughing",
+      "all": true,
+      "applies_to": "target"
      }
     ]
    }
@@ -486,10 +543,9 @@
    ]
   ],
   "duration": {
-   "kind": "special",
-   "amount": null,
-   "concentration": false,
-   "text": "Until the end of your current turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -497,11 +553,7 @@
     "applies_to": "self",
     "speed_ft": "walk",
     "hover": false,
-    "duration": {
-     "kind": "rounds",
-     "amount": 1
-    },
-    "expires_on": "END_OF_CURRENT_TURN"
+    "duration": "one_minute"
    }
   ],
   "upgrades": [
@@ -517,11 +569,7 @@
        "applies_to": "self",
        "speed_ft": "walk",
        "hover": true,
-       "duration": {
-        "kind": "rounds",
-        "amount": 1
-       },
-       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     }
@@ -944,21 +992,13 @@
     "type": "state",
     "name": "bridge_swung",
     "applies_to": "self",
-    "duration": "until_end_of_turn",
-    "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+    "duration": "one_minute",
+    "label": "Heaven-Bridge Swing: your next melee hit deals more damage"
    },
    {
     "type": "on_event",
     "event": "own_hit",
     "effects": [
-     {
-      "type": "response_use",
-      "group": "bridge_strike",
-      "name": "Heaven-Bridge Swing",
-      "per": "turn",
-      "after": "monkey_link",
-      "while": "bridge_swung"
-     },
      {
       "type": "extra_damage",
       "applies_to": "target",
@@ -980,7 +1020,6 @@
     ],
     "by": "self",
     "melee": true,
-    "own_turn": true,
     "while": "bridge_swung",
     "applies_to": "enemies_in_area"
    }
@@ -1080,8 +1119,8 @@
       "type": "state",
       "name": "bridge_swung",
       "applies_to": "self",
-      "duration": "until_end_of_turn",
-      "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+      "duration": "one_minute",
+      "label": "Heaven-Bridge Swing: your next melee hit deals more damage"
      },
      {
       "type": "on_event",
@@ -1532,14 +1571,15 @@
         "label": "Laugh: Disadvantage on its next attack",
         "effects": [
          {
-          "type": "disadvantage",
+          "type": "mark",
+          "mark": "Laughing",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "attack",
-           "next": true
+          "duration": {
+           "kind": "one_minute"
           },
-          "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
+          }
          }
         ]
        },
@@ -1879,7 +1919,7 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "your next attack",
-      "duration": "until_end_of_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "attack",
        "preview": {
@@ -3248,7 +3288,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [

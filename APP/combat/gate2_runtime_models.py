@@ -167,6 +167,7 @@ class ModifierInstance(RuntimeModel):
     expires_actor_id: str | None = None
     expires_turn_count: int | None = Field(default=None, ge=0)
     consumed: bool = False
+    ends_with_instance: str | None = Field(default=None, exclude_if=lambda value: value is None)  # the condition it is a part of
 
 
 class ConcentrationState(RuntimeModel):

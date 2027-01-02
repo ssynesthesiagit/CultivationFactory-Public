@@ -1,4 +1,49 @@
 {
+ "FLOWING_RIVER_BASE_THE_BANK_GIVES_WAY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Worn Footing",
+    "subject": "marked 3 worn footing",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "state",
+      "name": "bank_gave_way",
+      "label": "The bank gives way: Speed 0",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn",
+      "rule": {
+       "speed_zero": true
+      }
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Worn Footing",
+      "applies_to": "target",
+      "all": true
+     }
+    ]
+   }
+  ]
+ },
  "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS": {
   "activation": {
    "economy": "passive",
@@ -145,6 +190,14 @@
       "label": "Flowing Response"
      },
      {
+      "type": "mark",
+      "mark": "Worn Footing",
+      "applies_to": "target",
+      "stacking": 3,
+      "duration": "one_minute",
+      "once_per_turn_per_target": true
+     },
+     {
       "type": "choose_effects",
       "name": "Response",
       "group": "Response",
@@ -174,6 +227,14 @@
         "distance_ft": 5,
         "no_oa": true,
         "label": "Flowing Response"
+       },
+       {
+        "type": "mark",
+        "mark": "Worn Footing",
+        "applies_to": "target",
+        "stacking": 3,
+        "duration": "one_minute",
+        "once_per_turn_per_target": true
        },
        {
         "type": "choose_effects",
@@ -330,13 +391,14 @@
      "duration": "instant",
      "target_choice": true,
      "name": "Soft Capture",
-     "choice_text": "Choose Strength or Dexterity against {actor}'s Cultivation Save DC. A failed save leaves {subject} Grappled until the start of {actor}'s next turn.",
+     "choice_text": "Choose Strength or Dexterity against {actor}'s Cultivation Save DC. A failed save leaves {subject} Grappled until it breaks free.",
      "on_fail": [
       {
        "type": "condition",
        "applies_to": "target",
        "condition": "grappled",
-       "duration": "until_start_of_next_turn"
+       "until_escape": true,
+       "grappling_part": true
       }
      ],
      "on_success": []
@@ -548,7 +610,7 @@
            "type": "disadvantage",
            "on": "the next Opportunity Attack it makes",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": "one_minute"
           }
          ]
         },
@@ -1680,13 +1742,18 @@
       "applies_to": "target",
       "on_fail": [
        {
-        "type": "creature_bar",
+        "type": "mark",
+        "mark": "Drowned Intent",
         "applies_to": "target",
+        "duration": "one_minute",
         "bar": {
-         "attack": "source"
+         "attack": "source",
+         "fragile": "source"
         },
-        "label": "Drown the Killing Intent: cannot attack its marker",
-        "expires_on": "START_OF_TARGET_NEXT_TURN"
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -1969,9 +2036,7 @@
           "type": "mark",
           "mark": "Borrowed Momentum",
           "applies_to": "target",
-          "duration": {
-           "kind": "until_end_of_your_next_turn"
-          }
+          "duration": "one_minute"
          }
         ]
        },
@@ -1982,7 +2047,7 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -15,
-          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        }
@@ -2412,7 +2477,7 @@
        "scope": {
         "weapon": "triggering"
        },
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "duration": "one_minute"
       }
      ],
      "on_success": [

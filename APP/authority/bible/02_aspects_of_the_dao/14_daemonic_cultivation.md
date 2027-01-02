@@ -53,13 +53,13 @@ Twist the technique with hunger (1/turn). Choose one: add **`+PB` damage**, impo
 ### Hunger-Refining Breath *(Hunger)*
 **Action** | **Area:** 30-ft cone | **Cost:** 2 CP *(or 2 Stamina)*
 Exhale black smoke or blood mist (Constitution save):
-- **Fail:** **`2d6` Necrotic or Poison** (`3d6` CL 5, `5d6` CL 10, `7d6` CL 15) and **Disadvantage** on its next save before the end of your next turn.
+- **Fail:** **`2d6` Necrotic or Poison** (`3d6` CL 5, `5d6` CL 10, `7d6` CL 15) and **Disadvantage** on its next save within 1 minute.
 - **Success:** Half damage only.
 
 ### Parasite Meridian Needle *(Parasite)*
 **Action** | **Range:** Melee reach or 30 ft | **Cost:** 1 CP / Stamina / Essence
 Make a weapon attack, Unarmed Strike, or Cultivation Attack. On a hit, deal normal damage (`1d8 + key mod` if Cultivation Attack, scaling by Realm) and force a Constitution save:
-- **Fail:** Target cannot regain HP, has Disadvantage on its next Concentration save, or loses 10 ft Speed until the start of your next turn.
+- **Fail:** For 1 minute, the target cannot regain HP, has Disadvantage on its next Concentration save, or loses 10 ft Speed.
 
 ### Demon-Skin Reinforcement *(Mutant, Seed)*
 **Reaction** | **Trigger:** You take damage while Demon Seed is active | **Cost:** 1 CP / Stamina / Essence
@@ -67,8 +67,8 @@ Reduce triggering damage by **`1d10 + key mod`** (`2d10` Foundation, `3d10` Core
 
 ### Black-Claw Manifestation, Dread Appetite & Demon Mark
 - **Black-Claw Manifestation (Bonus Action, while Demon Seed active, 1 CP):** Unarmed Strikes deal Slashing, Piercing, Necrotic, or Force; once per turn on a hit, gain **`PB` Temp HP** or shift **5 feet** freely.
-- **Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence):** Wisdom save: **Fail** = **Frightened** until end of your next turn (already Frightened = `−10 ft` Speed); **Success** = immune until Short Rest.
-- **Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence):** Charisma save: **Fail** = once per turn add **`+PB` damage** to hits against it, Disadvantage to Hide within 60 ft, and gain **1 Devoured Essence** when it drops to 0 HP.
+- **Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence):** Wisdom save: **Fail** = **Frightened** for 1 minute, with the same save at the end of each of its turns (already Frightened = `−10 ft` Speed for 1 minute); **Success** = immune until Short Rest.
+- **Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence):** Charisma save: **Fail** = once per turn add **`+PB` damage** to hits against it, Disadvantage to Hide within 60 ft, and gain **1 Devoured Essence** when it drops to 0 HP. Then **the Mark walks on**: it moves to the nearest enemy within 30 feet without a save, and its minute begins again.
 
 ### Bloodless Devouring, Borrow the Monster's Shape & Black Merit Smile
 - **Bloodless Devouring (1/turn, 1 Essence when damaging a Bloodied foe):** Heal **`PB + key mod` HP**, regain **1 CP/Stamina**, gain **`2 × PB` Temp HP**, or **reduce Corruption by 1** (if target was demonic, fiend, undead, or possessing spirit).
@@ -89,16 +89,16 @@ Drop to **1 HP** instead, gain **`2 × PB` Temp HP**, stand freely, and gain **1
 
 ### Demonic Technique Theft *(Parasite)*
 **Prerequisite:** CL 5+ | **Reaction** | **Range:** 60 ft | **Trigger:** A creature uses a visible supernatural talent/spell | **Cost:** 3 CP or 3 Essence
-Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable before the end of your next turn (gain Resistance to its damage type, add `+1d8`, `2d8` CL 10, `3d8` CL 15, of its element to your next hit, or step 15 ft).
+Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable within 1 minute (gain Resistance to its damage type for 1 minute, add `+1d8`, `2d8` CL 10, `3d8` CL 15, of its element to your next hit, or step 15 ft).
 
 ### Demon-Shadow Step & Thousand-Hunger Adaptation *(Mutant)*
 **Prerequisite:** CL 5+
-- **Demon-Shadow Step (Bonus Action, 30 ft, 2 CP/Essence):** Teleport adjacent to a Marked, Frightened, or Bloodied foe; next melee hit this turn adds **`+PB` Necrotic/Psychic**.
-- **Thousand-Hunger Adaptation (1 Essence when taking elemental/Necrotic/Psychic/Radiant/Force damage):** Gain **Resistance** to that damage type until the start of your next turn (end of next turn at CL 10; at CL 15 add `+2d6` of that type to your next Daemonic hit).
+- **Demon-Shadow Step (Bonus Action, 30 ft, 2 CP/Essence):** Teleport adjacent to a Marked, Frightened, or Bloodied foe; your next melee hit within 1 minute adds **`+PB` Necrotic/Psychic**.
+- **Thousand-Hunger Adaptation (1 Essence when taking elemental/Necrotic/Psychic/Radiant/Force damage):** Gain **Resistance** to that damage type until the start of your next turn (for 1 minute at CL 10; at CL 15 add `+2d6` of that type to your next Daemonic hit).
 
 ### Consume Fear, Profane Breakthrough Pressure & Demon Court Retainer
 **Prerequisite:** CL 5+
-- **Consume Fear, Refine Command (*Dread Appetite*):** Failed *Dread Appetite* grants **1 Essence** (already Frightened = strip Reactions, force item drop on Strength save, block approach to an ally, or let you move 10 ft freely).
+- **Consume Fear, Refine Command (*Dread Appetite*):** Failed *Dread Appetite* grants **1 Essence** (already Frightened = strip Reactions for 1 minute, with a Wisdom save at the end of each of its turns, force item drop on Strength save, block approach to an ally, or let you move 10 ft freely).
 - **Profane Breakthrough Pressure:** Add **`+PB`** to a Breakthrough or cultivation meditation check, then gain **1 Corruption** (**2** if it still fails).
 - **Demon Court Retainer (2 Essence on 0-HP kill):** Manifest a 1-minute demonic echo that can once use your Bonus Action to Help, menace, or deal `2d6` Necrotic (`3d6` CL 10, `4d6` CL 15).
 
@@ -117,7 +117,7 @@ As a Bonus Action on a later turn, swallow and end the art: the creature takes *
 ### Demon Sovereign Aura *(Domain, Tyrant)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP or 7 Essence
 - **Allies:** **`PB` Temp HP** at start of turn and Advantage vs Frightened.
-- **Enemies:** Starting turn inside makes a Wisdom save or takes **`3d8` Necrotic/Psychic** and suffers **Disadvantage** on saves vs your Daemonic talents until next turn (half damage on success).
+- **Enemies:** Starting turn inside makes a Wisdom save or takes **`3d8` Necrotic/Psychic** and suffers **Disadvantage** on saves vs your Daemonic talents for 1 minute (half damage on success).
 
 ### Thousand-Mouth Devouring Art *(Hunger)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Targets:** Up to `PB` enemies | **Cost:** 7 CP or 7 Essence
@@ -129,12 +129,12 @@ Partially incarnate the seed: Demon Seed activates free, **Fly Speed equal to wa
 
 ### Black Sun Over the Dantian & Corrupt the Righteous Law
 **Prerequisite:** CL 10+
-- **Black Sun Over the Dantian (Action, CL 12+, 90 ft, 8 CP/Essence):** Wisdom save: **Fail** = until end of your next turn, target cannot regain CP/Stamina, cannot use Temp CP, and takes **`4d8` Psychic/Necrotic** the first time it spends CP/Stamina; **Success** = takes **`PB` Psychic/Necrotic** the first time it spends CP/Stamina before the start of your next turn.
+- **Black Sun Over the Dantian (Action, CL 12+, 90 ft, 8 CP/Essence):** Wisdom save: **Fail** = for 1 minute, target cannot regain CP/Stamina, cannot use Temp CP, and takes **`4d8` Psychic/Necrotic** the first time it spends CP/Stamina; **Success** = takes **`PB` Psychic/Necrotic** the first time it spends CP/Stamina within 1 minute.
 - **Corrupt the Righteous Law (Reaction, 60 ft, 5 CP/Essence):** Trigger: A foe heals, gains Temp HP, ends a condition, or raises a Barrier/ward. Charisma save: **Fail** = cut healing/Temp HP by **`2d8 + PB`**, block one condition removal, or weaken the Barrier by `3d8`.
 
 ### Devour the Scripture Fragment & Demon Bone Regeneration
 **Prerequisite:** CL 10+
-- **Devour the Scripture Fragment (*Demonic Technique Theft*, +3 Essence + 1 Corruption):** Reproduce one non-Secret, non-Domain effect you witnessed using your own Save DC before the end of your next turn.
+- **Devour the Scripture Fragment (*Demonic Technique Theft*, +3 Essence + 1 Corruption):** Reproduce one non-Secret, non-Domain effect you witnessed using your own Save DC within 1 minute.
 - **Demon Bone Regeneration (Start of turn, 1 Essence):** Regain **`1d8 + key mod` HP** (regrow minor missing parts on rest; regrow a limb at CL 15 for 2 Corruption).
 
 ### It Has to Eat Something *(Seed, Hunger)*
@@ -155,7 +155,7 @@ Manifest the full sovereign demon court:
 ### World-Devouring Maw & Hell Opens Beneath the Sect Gate
 **Prerequisite:** CL 15+ | **Action** | **Use Limit:** Once per Long Rest
 - **World-Devouring Maw (*Thousand-Mouth Devouring Art*, 120 ft, 40-ft sphere, 12 CP/Essence):** Enemies save (Constitution): **Fail** = **`12d10` Necrotic, Psychic, or Force**, pulled **30 feet** to center, and **Demon Marked** (1 min); **Success** = half damage and pulled **10 feet** toward the center.
-- **Hell Opens Beneath the Sect Gate (*Demon Sovereign Aura*, 120-ft sphere, Conc 1 min, 15 CP/Essence):** Enemy difficult terrain; enemies entering/starting turn save (Wisdom): **Fail** = **`8d8` Necrotic, Psychic, Fire, or Force**, **Frightened**, and choose whether the target also **loses Resistance to one damage type of your choice** until the start of your next turn; **Success** = **`PB` damage**; fallen foes automatically feed you 1 Essence.
+- **Hell Opens Beneath the Sect Gate (*Demon Sovereign Aura*, 120-ft sphere, Conc 1 min, 15 CP/Essence):** Enemy difficult terrain; enemies entering/starting turn save (Wisdom): **Fail** = **`8d8` Necrotic, Psychic, Fire, or Force**, **Frightened** for 1 minute, with the same save at the end of each of its turns, and choose whether the target also **loses Resistance to one damage type of your choice** for 1 minute; **Success** = **`PB` damage**; fallen foes automatically feed you 1 Essence.
 
 ### Steal the Enemy's Heaven & Ten-Thousand Demon Sutra
 **Prerequisite:** CL 15+

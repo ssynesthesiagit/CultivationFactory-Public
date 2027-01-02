@@ -75,6 +75,21 @@ def test_name_chain_answers_the_first_hit_back(owned):
     assert bites == [owned, False]
 
 
+def test_world_devouring_maw_leaves_a_whole_demon_mark():
+    """Maw alone: its mark hurts and feeds like the one Demon Mark leaves."""
+    f = Fight([T + "daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw"], qi=20)
+    press(f, "Demon Seed", ME)
+    spot = f.foe.position
+    press(f, f"World-Devouring Maw at {spot.x},{spot.y}", None, dice=[1] * 20)
+    assert has(f.foe, "mark.demon_mark")
+    assert any(row.target_field == "typed_watch" for row in f.me.modifiers.values())  # the Essence at its death
+    f.me.action_available = True
+    script(f.e, [19] + [3] * 9)
+    start = len(f.e.events)
+    use(f.e, "Unarmed Strike", FOE)
+    assert ("UNTYPED", f.me.proficiency_bonus) in hurt(f, start)
+
+
 @pytest.mark.parametrize("owned", [True, False])
 def test_epidemic_master_slows_a_newly_infected_creature(owned):
     f = Fight(["DISEASE_BASE_SOW_THE_FEVER_SEED"] + [I + "epidemic-master"] * owned, qi=20)

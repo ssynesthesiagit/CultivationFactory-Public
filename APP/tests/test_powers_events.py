@@ -478,7 +478,7 @@ def test_thrown_reach_and_free_blast_without_break():
 
 def test_blood_quench_charges_only_the_first_extended_temper_or_sequence():
     forge = T + "blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_armor"
-    armor, sequence = "Fit Armor: Forge-Fitted Armor (1 minute)", "Tempering Sequence: Soften the workpiece"
+    armor, sequence = "Fit Armor: Forge-Fitted Armor", "Tempering Sequence: Soften the workpiece"
     for first, second in ((armor, sequence), (sequence, armor)):
         f = Fight(["version.blacksmith.blood_quench_scripture", "BLACKSMITH_BASE_FIT_ARMOR",
                    "BLACKSMITH_BASE_TEMPER_THE_TOOL", T + "blacksmith.tempering_sequence_forge", forge], qi=30, kit=SWORD_KIT)

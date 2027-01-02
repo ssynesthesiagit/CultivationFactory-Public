@@ -11,7 +11,71 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "of": [
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Learned: $triggering_type",
+      "applies_to": "self",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "stacking": 3,
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "damage_types": [
+          "$triggering_type"
+         ],
+         "kind": "reduction",
+         "amount": "pb",
+         "per_mark": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "self",
+    "while": "Circuit Armor",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Learned: $triggering_type",
+      "applies_to": "self",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "stacking": 3,
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "damage_types": [
+          "$triggering_type"
+         ],
+         "kind": "reduction",
+         "amount": "pb",
+         "per_mark": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
  },
  "tianxia.talent.equipment.ancestral_battle_dress_scripture": {
   "activation": {
@@ -927,23 +991,21 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
-        "type": "creature_bar",
+        "type": "mark",
+        "mark": "Mirror-Bright",
         "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        },
         "bar": {
          "penalty": {
           "mode": "DISADVANTAGE",
           "vs": "others"
          }
-        },
-        "duration": "until_start_of_your_next_turn",
-        "label": "Disadvantage on attacks against anyone other than the challenger"
-       },
-       {
-        "type": "mark",
-        "mark": "Mirror-Bright",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
         }
        }
       ]
@@ -1441,7 +1503,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "blinded",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": [

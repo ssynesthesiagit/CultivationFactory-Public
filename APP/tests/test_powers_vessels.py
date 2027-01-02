@@ -41,7 +41,7 @@ def test_return_through_shield(monkeypatch, cl, count):
     h.use(f.e, "Drive the Phase: Overphase", ALLY)
     attack = next(x.payload for x in f.e.events if x.event_type == "ATTACK_ROLLED")
     damage = next(x.payload for x in f.e.events if x.event_type == "DAMAGE_ROLLED")
-    assert (attack["mode"], attack["target_ac"], len(damage["dice"])) == ("ADVANTAGE", ac - 2, count)
+    assert (attack["mode"], attack["target_ac"], len(damage["dice"])) == ("ADVANTAGE", ac - 3, count)  # its shield, and the seam it was crossed at
     assert f.pool("chakra") == 29
 
 

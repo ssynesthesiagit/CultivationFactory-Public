@@ -21,6 +21,7 @@
 - **Soft Wax:** Yielding, adhesive terrain. Counts as **Difficult Terrain for enemies**; allies you choose ignore it.
 - **Set Wax:** Hardened wax barriers, ramps, cages, and shells. Each 5-foot section has **AC `12 + PB`** and **HP `10 + (3 × CL)`**, is immune to Poison and Psychic damage, and has **Vulnerability to Fire** unless **Tempered**.
 - **Impressed:** A creature becomes **Impressed** for **1 minute** whenever it is hit by your Wax attack, fails a save against your Wax talent, enters or starts its turn in your Soft Wax, or touches your wax willingly. An Impressed creature leaves a physical and spiritual mold you can track, replicate, or ignite with Wax talents.
+- **The Cast Is Whole:** A mold needs time to set. At the end of an Impressed enemy's third turn in a row under your print, you hold its finished figure. While it stays Impressed it can't hide from you, your Wax arts reach it at any distance and around any cover, and it has Disadvantage on the first save it makes each turn.
 - **Wax Seal:** A glowing stamp pressed onto a creature, object, door, or wound. Attaches automatically to willing targets, surfaces, and unattended objects; unwilling creatures make a **Dexterity save** to avoid it. A sealed creature (or adjacent ally) can spend an **Action** and pass a Strength (Athletics) or Dexterity check against your Cultivation Save DC to tear one seal off.
 - **Wick (Kindle):** Burning your own wax consumes that wax form, seal, or candle to trigger a fiery release.
 
@@ -74,7 +75,7 @@ Ignite and consume **one** of your Wax forms, Wax Seals, or candles within range
 ## Mortal Realm Talents (CL 1+)
 
 ### Adhesive Pool *(Mold Talent)*
-Enemies entering or starting their turn in your **Soft Spread** make a Strength save or have their **Speed reduced to 0** until the start of their next turn (and become **Impressed**).
+Enemies entering or starting their turn in your **Soft Spread** make a Strength save or have their **Speed reduced to 0** for 1 minute (and become **Impressed**). The wax holds their feet even when the pool is gone; they repeat the save at the end of each of their turns.
 
 ### Wax Rampart *(Mold Talent)*
 Your **Set Shape** walls gain extra HP equal to **`2 × CL`**, provide **Half Cover** (or **Three-Quarters Cover** at Foundation Realm+), and crossing a rampart costs **1 extra foot of movement per foot** (Difficult Terrain).
@@ -96,7 +97,7 @@ Sheathe yourself or a willing ally in flexible cultivated wax:
 - While those Temporary HP last, gain **+1 AC** and **Advantage** on saves against forced movement, Grappled, and Prone.
 
 ### Medicinal Wax *(Augment)*
-When you use *Seal Wound* or *Waxen Shell*, add one free medicinal effect lasting until the end of your next turn:
+When you use *Seal Wound* or *Waxen Shell*, add one free medicinal effect lasting 1 minute:
 - **Cooling:** Advantage on saves against Fire, Poison, and Disease.
 - **Stimulating:** **+10 feet Speed**.
 - **Numbing:** Reduce the next incoming damage instance by **your PB**.
@@ -115,7 +116,7 @@ When a creature fails its save against *Press Seal*, it **cannot Dash or Disenga
 - **Smoke Wick *(Wick Talent)*:** *Smoke Puff* fills a **10-foot radius** (Heavily Obscured until the start of your next turn, then Lightly Obscured until the end of your next turn, blocking sight even for creatures that don't breathe).
 
 ### Guiding Candle *(Wick Talent)*
-As part of *Mold Wax* or *Press Seal*, spawn a floating candle (lasts 1 hour, 10 ft Bright Light). As a **Bonus Action**, flare it: until the start of your next turn, allies within 15 feet ignore difficult terrain and add **+1d4** to one attack roll or saving throw.
+As part of *Mold Wax* or *Press Seal*, spawn a floating candle (lasts 1 hour, 10 ft Bright Light). As a **Bonus Action**, flare it: allies within 15 feet ignore difficult terrain until the start of your next turn, and each adds **+1d4** to one attack roll or saving throw within 1 minute.
 
 ### Wax Mask *(Effigy Rite)*
 **10 Minutes** *(or 1 Action at CL 10+)* | **Range:** Touch | **Cost:** 1 CP
@@ -134,12 +135,12 @@ Snap scalding bars of Set Wax around one Huge or smaller creature. The target ma
 ### Searing Seal *(Wick Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +1 CP *(paid when using Kindle Wax on a sealed enemy)*
 Detonate a Wax Seal on an enemy with focused heat. The target makes a Constitution save:
-- **Fail:** Take **`5d8` Fire damage** (`7d8` at CL 10, `9d8` at CL 15), **cannot take Reactions**, and has **Disadvantage on its next attack roll or save** before the start of your next turn.
+- **Fail:** Take **`5d8` Fire damage** (`7d8` at CL 10, `9d8` at CL 15), **cannot take Reactions** for 1 minute (Constitution save at the end of each of its turns ends it), and has **Disadvantage on its next attack roll or save** within 1 minute.
 - **Success:** Half damage only.
 
 ### Molten Snare *(Mold Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +1 CP *(paid when casting Mold Wax — Soft Spread)*
-Heat your Soft Spread (or a failed *Adhesive Pool* / *Wax Cage* snare) to a rolling boil. Once per turn when an enemy enters, moves inside, or starts its turn in the area, it makes a Dexterity save: **Fail** = **`4d8` Fire damage** (`6d8` at CL 10, `8d8` at CL 15) and Speed halved until the start of its next turn; **Success** = half damage. In addition, until the start of your next turn, any affected creature takes **`PB` Fire damage** every time it moves willingly or is moved through the wax.
+Heat your Soft Spread (or a failed *Adhesive Pool* / *Wax Cage* snare) to a rolling boil. Once per turn when an enemy enters, moves inside, or starts its turn in the area, it makes a Dexterity save: **Fail** = **`4d8` Fire damage** (`6d8` at CL 10, `8d8` at CL 15) and Speed halved for 1 minute; **Success** = half damage. In addition, for 1 minute any affected creature takes **`PB` Fire damage** every time it moves willingly or is moved through the wax.
 
 ### Tempered Sealant *(Temper Talent)*
 **Prerequisite:** CL 5+ | **Passive**
@@ -148,12 +149,12 @@ Your Set Wax, Wax Seals, and Wax shells lose their **Vulnerability to Fire**, ga
 ### Wax Effigy *(Effigy Talent)*
 **Prerequisite:** CL 5+ | **Action** *(combat)* or **10 Minutes** *(ritual)* | **Cost:** 2 CP | **Duration:** 1 minute *(combat)* or 24 hours *(ritual)*
 Sculpt a palm-sized likeness that fits any **Impression** you hold (or a place or object in a rite):
-- **Combat Sympathy (Bonus Action on your turns):** Pierce, squeeze, or heat the effigy while the Impressed target is within 60 feet. Target makes a Constitution save or takes **`4d8` Fire or Psychic damage** (`6d8` at CL 10, `8d8` at CL 15) and suffers **Disadvantage on its next saving throw** against a Wax talent before the end of your turn.
+- **Combat Sympathy (Bonus Action on your turns):** Pierce, squeeze, or heat the effigy while the Impressed target is within 60 feet. Target makes a Constitution save or takes **`4d8` Fire or Psychic damage** (`6d8` at CL 10, `8d8` at CL 15) and suffers **Disadvantage on its next saving throw** within 1 minute.
 - **Ritual Vessel:** Functions as a Memory Vessel (Advantage on recall/investigation), Message Vessel (stores a spoken/sensory message), or sympathetic Ritual Focus for Spirit, Fate, Blood, or Formation rites.
 
 ### Flowing Wax Step
 **Prerequisite:** CL 5+ | **Bonus Action** | **Cost:** 1 CP
-Liquefy the ground under your feet. Move up to **your Speed** without provoking Opportunity Attacks from Impressed creatures or creatures in your Soft Wax, ignoring difficult terrain, and leave a trail of **Soft Wax** behind you until the start of your next turn.
+Liquefy the ground under your feet. Move up to **your Speed** without provoking Opportunity Attacks from Impressed creatures or creatures in your Soft Wax, ignoring difficult terrain, and leave a trail of **Soft Wax** behind you for 1 minute.
 
 ### Greater Mold, Waxen Bulwark, Returning Wax & Borrowed Countenance
 **Prerequisite:** CL 5+
@@ -225,20 +226,20 @@ Shape **3 Small combat-capable wax attendants** (act immediately after your turn
 **Prerequisite:** CL 15+ | **Action or Bonus Action** | **Duration:** 10 minutes *(or 1 hour out of combat, no Concentration)* | **Cost:** 4 CP
 Surround yourself with orbiting wax masks, legal name-plaques, and living sealing molds (grounded master of form and evidence—no flight):
 - **Immunity to Fire, Grappled, Restrained, and Prone**; **Resistance to Bludgeoning, Piercing, and Slashing**; all your wax is automatically **Unmelting**.
-- **False-Face Counter *(Reaction when hit)*:** Shatter one orbiting wax mask to reduce the incoming damage by **`5d10 + key mod`** and render the attacker **Impressed** until the end of your next turn.
+- **False-Face Counter *(Reaction when hit)*:** Shatter one orbiting wax mask to reduce the incoming damage by **`5d10 + key mod`** and render the attacker **Impressed**.
 - **Instant Seal & Mask:** Create a *Wax Mask* as an **Action**; once per turn use **Press Seal** (no Action) or **Kindle Wax** (Bonus Action) for **0 CP**, and gain Advantage on all disguise, seal-analysis, and identity checks (reroll 1 failed social/ceremonial Charisma check during the duration).
 
 ### Waxen City of One Breath *(Sovereign Mold)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 10 minutes | **Cost:** 5 CP
 Exhale a tidal wave of living wax that sculpts the battlefield into a sealed district. Choose up to **four architectural features** (ramparts with Three-Quarters Cover, elevated bridges, sealed gates, healing alcoves granting `3 × PB` Temp HP on entry, or Witness-sealed walls).
 - **Allies** move freely across candle roads and gain **+2 AC** while adjacent to your wax structures.
-- **Enemies** treat the district as difficult terrain and are automatically **Impressed**. Once per turn on entry or turn start, enemies make a Dexterity save: **Fail** = **`8d8` Fire or Bludgeoning damage** and **Restrained** until the start of their next turn; **Success** = half damage.
+- **Enemies** treat the district as difficult terrain and are automatically **Impressed**. Once per turn on entry or turn start, enemies make a Dexterity save: **Fail** = **`8d8` Fire or Bludgeoning damage** and **Restrained** for 1 minute (Strength save at the end of each of their turns ends it); **Success** = half damage.
 
 ### Sovereign Seal of the Chosen Shape *(Seal Talent)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Stamp a sovereign law-seal onto one creature, object, or threshold (Charisma save for unwilling creatures; repeat save at end of each turn):
 - **Shape of Stillness:** Target takes **`11d10` Fire or Force damage** (half on success), its **Speed becomes 0**, and it **cannot teleport or shift planes** while sealed.
-- **Shape of Truth:** Strips mundane disguise, Invisibility, and shapeshifting; attacks against the target have **Advantage** while sealed.
+- **Shape of Truth:** Strips mundane disguise, Invisibility, and shapeshifting; attacks against the target have **Advantage** while sealed. This shape lasts its minute without Concentration.
 - **Shape of Preservation *(willing ally)*:** The next time the target would drop to 0 HP during the duration, it instead drops to **`4 × PB` HP**, sheds one condition, and ends the seal (no Exhaustion penalty).
 - **Shape of Closure:** Locks a portal, gate, or rift shut; forcing or bypassing it requires beating your Cultivation Save DC by 5 or winning a Source CL contest.
 
@@ -259,7 +260,7 @@ Coat every surface and threshold in white legal wax. Enemies treat the area as d
 ### The Last Candle Refuses to Forget the Departed *(Domain & Preservation Miracle)*
 **Prerequisite:** CL 17+, GM/story permission | **Action** *(combat)* or **1 Minute** *(miracle)* | **Cost:** 8 CP | **Use Limit:** Once per week *(or renewed by completing a major act of remembrance/justice)*
 Light a candle forged from memory and refusal. Choose one effect:
-- **Law of the Final Impression *(Action, Range 120 ft)*:** Seal one target's true form into burning wax (Charisma save): **Fail** = permanently **Impressed** for the scene, stripped of Invisibility, shapeshifting, all Damage Resistances, and **Restrained** inside an Unmelting Tomb for 1 minute (repeat save end of turn; takes `16d10` Fire on initial fail and `5d10` Fire per turn while entombed); **Success** = `8d10` Fire and stripped of disguise/Invisibility until next turn.
+- **Law of the Final Impression *(Action, Range 120 ft)*:** Seal one target's true form into burning wax (Charisma save): **Fail** = permanently **Impressed** for the scene, stripped of Invisibility, shapeshifting, all Damage Resistances, and **Restrained** inside an Unmelting Tomb for 1 minute (repeat save end of turn; takes `16d10` Fire on initial fail and `5d10` Fire per turn while entombed); **Success** = `8d10` Fire and stripped of disguise/Invisibility for 1 minute.
 - **Name Preserved:** Restore a name that was magically erased, cursed, or suppressed, opening a foothold for resurrection or restoration.
 - **Trace Sheltered:** Hold a departing soul-trace or oath-echo safe from scattering for 24 hours even against hostile suppression.
 - **Evidence Refuses Fire:** Recreate a physical record, body, seal, or hidden doorway destroyed within the last 24 hours as a clear, inspectable wax cast for 10 minutes.

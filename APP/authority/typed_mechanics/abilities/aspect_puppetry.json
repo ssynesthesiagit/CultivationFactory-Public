@@ -92,7 +92,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -102,6 +102,95 @@
     "type": "origin_choice",
     "summon": "puppet_vessel",
     "only": true
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "by": "any",
+    "on": "any",
+    "subject": "marked Tension Mark",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "prefer": "nearest",
+      "choose": false,
+      "count": 1,
+      "exclude_first": true,
+      "range_ft": null,
+      "within_ft_of_first": 5,
+      "sight": false,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Tension Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on_miss": [],
+        "reach_ft": null
+       }
+      ]
+     }
+    ]
    }
   ],
   "while_active": [
@@ -234,7 +323,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -540,7 +629,11 @@
       "condition": "grappled",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "original",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -549,7 +642,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -655,7 +748,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1005,7 +1098,7 @@
       "type": "condition",
       "condition": "string_hook",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "condition_data": {
        "label": "String Hook: it cannot move farther from the vessel (Strength save at the start of its turn, or an Action to rip it out)",
        "tether_ft": "no_farther",
@@ -1311,7 +1404,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1619,7 +1712,7 @@
         "mark": "Tension Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -1868,7 +1961,7 @@
     "mark": "Tension Mark",
     "applies_to": "target",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "one_minute"
     }
    }
   ],
@@ -2007,7 +2100,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -2165,7 +2258,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -2184,7 +2277,7 @@
       "mark": "Tension Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -2266,7 +2359,7 @@
         "mark": "Tension Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -2517,7 +2610,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ],
@@ -2552,7 +2645,11 @@
          "condition": "grappled",
          "distance_ft": 0,
          "on": "",
-         "duration": "until_end_of_your_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "original",
+          "when": "end"
+         }
         }
        ],
        "on_success": [
@@ -2561,7 +2658,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ]
@@ -2936,7 +3033,7 @@
         "escape_checks": "DISADVANTAGE"
        }
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "condition": "grappled",
@@ -3015,7 +3112,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ],
@@ -3176,7 +3273,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ],
@@ -3195,7 +3292,7 @@
          "mark": "Tension Mark",
          "applies_to": "target",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ],
@@ -3246,7 +3343,7 @@
     "mark": "Tension Mark",
     "applies_to": "target",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "one_minute"
     }
    }
   ],
@@ -3387,7 +3484,11 @@
         "type": "condition",
         "condition": "restrained",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
        }
       ],
       "on_success": []
@@ -3582,7 +3683,7 @@
         "mark": "Tension Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -3671,7 +3772,7 @@
           "mark": "Tension Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ],
@@ -3993,7 +4094,7 @@
           "mark": "Tension Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -4049,7 +4150,7 @@
         "mark": "Tension Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],

@@ -441,7 +441,7 @@ An Odd Order is a hunt for one thing that fits one sentence, such as the ingredi
 **Action (combat / 60 ft) or 10 Minutes (wilderness / 1 mile)**
 Roll a **Gathering Check** to inspect plants, tracks, spirit veins, beast nests, or a living monster:
 - **Out of Combat:** Identify species, ripeness, value, hazards, and safe extraction methods.
-- **In Combat (Action or Bonus Action at CL 5+):** Against a Beast, Plant, Monstrosity, Dragon, Elemental, or Ooze (`DC = 10 + ½ CR`), pinpoint its anatomical/material weak point: until the end of your next turn, your attacks against it deal **`+1d6` bonus damage** (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15) and ignore nonmagical Resistance.
+- **In Combat (Action or Bonus Action at CL 5+):** Against a Beast, Plant, Monstrosity, Dragon, Elemental, or Ooze (`DC = 10 + ½ CR`), pinpoint its anatomical/material weak point for 1 minute: your attacks against it ignore nonmagical Resistance, and the first that hits each turn deals **`+1d6` bonus damage** (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15).
 
 ### Clean Harvest
 **Procedure (10 minutes, or Action/1 min with Quick Field Harvest)** | **Requirement:** Proper tools
@@ -492,7 +492,7 @@ Each of these talents also does the following.
 
 ### Warm Off the Bone
 **When you hit a creature you have Read** | **Cost:** 1 CP | **Use Limit:** Once per turn
-Take a **piece** and use it before it cools. Choose one. You have the gain until the end of your next turn. The creature makes a Constitution save, and on a failure has the loss for as long. Each piece can be taken from a creature once in a fight. Where dice are needed, roll `1d8` (`2d8` at CL 5, `3d8` at CL 10, `4d8` at CL 15, `6d8` at CL 21).
+Take a **piece** and use it before it cools. Choose one. You have the gain until the end of your next turn, and what waits for your next hit or attack for 1 minute. The creature makes a Constitution save, and on a failure has the loss for 1 minute. Each piece can be taken from a creature once in a fight. Where dice are needed, roll `1d8` (`2d8` at CL 5, `3d8` at CL 10, `4d8` at CL 15, `6d8` at CL 21).
 
 | Piece | You gain | It loses |
 |---|---|---|
@@ -500,14 +500,14 @@ Take a **piece** and use it before it cools. Choose one. You have the gain until
 | **Tendon** | 15 feet of Speed | 15 feet of Speed |
 | **Fang** | the dice as extra damage on your next hit | the same dice from its next damage roll |
 | **Eye** | Advantage on your next attack roll | Disadvantage on its next attack roll |
-| **Blood** | the dice as Hit Points | it can't regain Hit Points |
+| **Blood** | the dice as Hit Points | it can't regain Hit Points (a Constitution save at the end of each of its turns ends this) |
 
 ### Three Things Grow Here
 **Passive** | **Range:** 30 ft
 Something grows in every place where people fight, and you have seen it. When you roll Initiative, three **sprigs** stand in empty ground squares within range, at random. Roll a d5 for the Phase of each. Whenever a creature drops to 0 Hit Points within range of you, one more comes up where it fell. Your allies know them when you point. You or an ally who enters the square picks the sprig without an action, one per turn, and it works at once. Dice are as for *Warm Off the Bone*.
 
 - **Wood:** regain the dice + your key mod in Hit Points.
-- **Fire:** your next hit before the end of your next turn deals the dice as extra Fire damage.
+- **Fire:** your next hit within 1 minute deals the dice as extra Fire damage.
 - **Earth:** gain the dice + your key mod as Temporary Hit Points.
 - **Metal:** your attacks ignore Resistance until the end of your next turn.
 - **Water:** end Bleeding, Burning, Poisoned or Blinded on yourself, and gain 10 feet of Speed this turn.
@@ -559,7 +559,9 @@ Waiting for an Hour takes you half as long, and *Patience* only one day. While y
 
 ### Let It Hang
 **Bonus Action** | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** 2 CP | **Prerequisite:** CL 5+
-Choose one creature you have Read. It **hangs**. You keep it Read for the duration, and can have one creature hanging. At the end of each of your turns, beginning with this one, it ripens by 1, up to 3. When you hit it with a *Reaping Stroke* or a Harvest talent you may cut: add the dice below, and it no longer hangs. If it still stands at 3 when your next turn ends, it is overripe, and this talent ends with nothing.
+Choose one creature you have Read. It **hangs**. You keep it Read for the duration, and can have one creature hanging. At the end of each of your turns, beginning with this one, it ripens by 1, up to 3. When you hit it with a *Reaping Stroke* or a Harvest talent you may cut: add the dice below. If it still stands at 3 when your next turn ends, it is overripe.
+
+**It Bears Again.** Cut or overripe, the creature goes on hanging and begins anew at 0, until the minute is over. If it drops to 0 Hit Points while it hangs, the nearest creature you have Read within 30 feet hangs in its place, as ripe as it was.
 
 | Ripe | CL 5 | CL 10 | CL 15 | CL 21 |
 |---:|---:|---:|---:|---:|
@@ -571,7 +573,7 @@ Choose one creature you have Read. It **hangs**. You keep it Read for the durati
 
 ### Everything Here Bites
 **Action** | **Range:** 60 ft | **Area:** 15-ft radius | **Cost:** 4 CP | **Prerequisite:** CL 5+, *Three Things Grow Here*
-One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `8d8` Phase damage (`9d8` at CL 10, `12d8` at CL 15), half on a success. Those who fail also suffer, until the start of your next turn: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. The sprig is used up.
+One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `8d8` Phase damage (`9d8` at CL 10, `12d8` at CL 15), half on a success. Those who fail also suffer for 1 minute: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. A Dexterity save at the end of each of its turns frees a creature from Wood or Water. The sprig is used up.
 
 ### Lie to It About the Time
 **Procedure (10 minutes)** | **Prerequisite:** CL 5+
@@ -597,7 +599,7 @@ Living beasts give to you twice a year. Call in a promise, and the beast steps o
 - **Source-Sparing Harvest (*Root-Left-Alive*):** Add `+5` to Harvest DC to take a Lot without reducing the site's future yield (beat-by-5 yields a **Pure Lot**).
 - **Cleansing at the Source (3 CP):** Purge poison, rot, blood-taint, or Bruised damage during extraction (Pure Lot on beat-by-5).
 - **Battlefield Recovery Method (10 min):** Salvage Common/Uncommon/Rare Lots from supernatural battlefields, slain constructs, or shattered Formations.
-- **Harvester's Anatomical Cut:** When you hit a creature you analyzed with *Read the Sign*, spend **3 CP** (1/turn) to deal **`+5d8` Slashing/Piercing** (`7d8` CL 15) and sever a venom gland, armor plate, or regeneration organ (Constitution save or suppress one trait/resistance until your next turn).
+- **Harvester's Anatomical Cut:** When you hit a creature you analyzed with *Read the Sign*, spend **3 CP** (1/turn) to deal **`+5d8` Slashing/Piercing** (`7d8` CL 15) and sever a venom gland, armor plate, or regeneration organ (Constitution save or suppress one trait/resistance for 1 minute).
 
 ### Vaults, Catalogues & Sect Supply
 **Prerequisite:** CL 10+
@@ -633,7 +635,7 @@ It sowed and you bring in. It makes a Constitution save. On a failure it gains n
 
 ### What the Hill Was Holding
 **Action** | **Area:** 60-ft line, 10 ft wide | **Duration:** 1 minute | **Cost:** 7 CP | **Prerequisite:** CL 10+
-You strike the ground where it is thinnest, and stone that has been growing upward for ages arrives. Enemies in the line make a Dexterity save and take `12d8` Piercing damage (`15d8` at CL 15), half on a success. A creature that fails can't leave its square until the end of its next turn. For the duration the line is a hedge of crystal: Difficult Terrain for enemies, and Half Cover for anybody standing in it or behind it.
+You strike the ground where it is thinnest, and stone that has been growing upward for ages arrives. Enemies in the line make a Dexterity save and take `12d8` Piercing damage (`15d8` at CL 15), half on a success. A creature that fails can't leave its square for 1 minute, and repeats the save at the end of each of its turns. For the duration the line is a hedge of crystal: Difficult Terrain for enemies, and Half Cover for anybody standing in it or behind it.
 
 ### The Garden Folds
 **Procedure (1 hour)** | **Prerequisite:** CL 10+, a Ground of Depth 3 or deeper
@@ -696,7 +698,7 @@ Harvest a **Secret-grade** material *without* destroying its living source (even
 
 ### Even the Weather Has a Stem *(Immortal Realm, CL 20+)*
 **Reaction** | **Trigger:** You would take Cold, Fire, Lightning or Thunder damage | **Cost:** 5 CP
-You find where it is attached. Reduce the damage by `12d10`. What you cut off stays on your blade, and your next hit before the end of your next turn deals that much more damage of the same type.
+You find where it is attached. Reduce the damage by `12d10`. What you cut off stays on your blade, and your next hit within 1 minute deals that much more damage of the same type.
 In a Taking, weather is always at its Hour for you.
 
 ---
@@ -758,7 +760,7 @@ From that spring on the first pull of every Taking you make succeeds without a r
 
 ### The Land Stands Up *(Transcendence, CL 40)*
 **Action** | **Range:** 300 ft | **Cost:** 15 CP | **Use Limit:** Once per Long Rest
-Everything you ever planted has been waiting to be asked. Choose any number of enemies in range. Each makes a Dexterity save and takes `44d10` Piercing or Bludgeoning damage, plus `1d10` for every strain you have named, up to `10d10` more. A success halves it. Every ally in range regains `20d10` Hit Points and ends all conditions. Until the start of your next turn no enemy in range can teleport, fly or find Cover.
+Everything you ever planted has been waiting to be asked. Choose any number of enemies in range. Each makes a Dexterity save and takes `44d10` Piercing or Bludgeoning damage, plus `1d10` for every strain you have named, up to `10d10` more. A success halves it. Every ally in range regains `20d10` Hit Points and ends all conditions. For 1 minute no enemy in range can teleport, fly or find Cover.
 
 ---
 
@@ -823,7 +825,7 @@ Each of these also gives +1 to Wisdom, Intelligence or Constitution.
 
 ## Mythic Realms
 
-- **Mark:** `Damage Types:` Slashing, Piercing, Poison, Acid, or Force | `Effect:` clean-cut mark (target drops 1 active material buff/shield and takes `+2 × PB` bonus damage on your next hit).
+- **Mark:** `Damage Types:` Slashing, Piercing, Poison, Acid, or Force | `Effect:` clean-cut mark (target drops 1 active material buff/shield and takes `+2 × PB` bonus damage on your next hit within 1 minute).
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Slashing, Piercing, Poison, Acid, or Force (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` move at full Speed through dense wilds, hazards, thorns, and spirit-veins at +30 ft Speed without disturbing or triggering environmental traps | `Aura:` 30-ft ripeness sense reveals every hidden herb, core, trap, weak seam, and venom sac while shielding allies from natural poisons.
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of the Ripe Harvest* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Slashing, Piercing, Poison, Acid, or Force | `Effect:` 120 ft reveals every essence seam in living and mineral forms; allies recover `3 × PB` HP from ambient spirit-vitality, while enemies three or more levels below you entering or starting inside make a Constitution save or take `15d10` Slashing, Piercing, Poison, Acid, or Force severance damage as their stray qi is harvested (half damage on a success).
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` The land gives freely only to the hand that knows when to take. | `Trigger:` When an enemy inside your Dao Territory holds 2+ active buffs, drains HP or resources from a creature, or ends its turn at full HP | `Punishment:` `34d10` Slashing, Piercing, Poison, Acid, or Force damage; you strip 1 active non-Mythic buff or Temp HP pool and feeding it to yourself or an ally.

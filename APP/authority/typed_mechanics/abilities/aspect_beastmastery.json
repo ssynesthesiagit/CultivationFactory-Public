@@ -1,4 +1,81 @@
 {
+ "BEASTMASTERY_BASE_BLOOD_ON_THE_WIND": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "beast_ally",
+    "on": "enemy",
+    "subject": "marked Scent",
+    "limit": "once_per_turn",
+    "each_creature": "actor",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "beast_ally",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Scent",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {
+       "no_hide": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "by": "any",
+    "on": "any",
+    "subject": "marked Scent",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "prefer": "nearest",
+      "count": 1,
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Scent",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "move_from": "first",
+        "rule": {
+         "no_hide": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE": {
   "activation": {
    "economy": "action",
@@ -468,7 +545,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -483,7 +560,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -794,7 +871,7 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "broken_in",
-          "duration": "until_removed",
+          "duration": "one_minute",
           "condition_data": {
            "bar": {
             "joins_side": true
@@ -803,7 +880,7 @@
           },
           "repeat_save": {
            "ability": "CHA",
-           "when": "start"
+           "when": "end"
           }
          }
         ]
@@ -843,7 +920,7 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "broken_in",
-          "duration": "until_removed",
+          "duration": "one_minute",
           "condition_data": {
            "bar": {
             "joins_side": true
@@ -852,7 +929,7 @@
           },
           "repeat_save": {
            "ability": "CHA",
-           "when": "start"
+           "when": "end"
           }
          }
         ]
@@ -2425,7 +2502,7 @@
     "name": "first_pact",
     "label": "The First Pact Beneath Heaven",
     "applies_to": "self",
-    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+    "duration": "one_minute"
    },
    {
     "type": "on_event",

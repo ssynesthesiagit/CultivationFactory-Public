@@ -1,4 +1,296 @@
 {
+ "RADIANCE_BASE_THE_LIGHT_JUDGES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "any",
+    "actor": "marked dawnmark",
+    "to": "actor",
+    "limit": "once_per_turn",
+    "each_creature": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dawn Still Lit",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "lasts_while": "marked dawnmark"
+     },
+     {
+      "type": "mark",
+      "mark": "Judged by Dawn",
+      "applies_to": "target",
+      "stacking": 10,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "lasts_while": "marked dawnmark"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 10 judged by dawn"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "10*pb",
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 9 judged by dawn"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "9*pb",
+          "damage_types": [
+           "radiant"
+          ]
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "marked 8 judged by dawn"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "8*pb",
+            "damage_types": [
+             "radiant"
+            ]
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "if_target_state",
+            "states": [
+             "marked 7 judged by dawn"
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "7*pb",
+              "damage_types": [
+               "radiant"
+              ]
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "if_target_state",
+              "states": [
+               "marked 6 judged by dawn"
+              ],
+              "effects": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "formula": "6*pb",
+                "damage_types": [
+                 "radiant"
+                ]
+               }
+              ],
+              "otherwise": [
+               {
+                "type": "if_target_state",
+                "states": [
+                 "marked 5 judged by dawn"
+                ],
+                "effects": [
+                 {
+                  "type": "damage",
+                  "applies_to": "target",
+                  "formula": "5*pb",
+                  "damage_types": [
+                   "radiant"
+                  ]
+                 }
+                ],
+                "otherwise": [
+                 {
+                  "type": "if_target_state",
+                  "states": [
+                   "marked 4 judged by dawn"
+                  ],
+                  "effects": [
+                   {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "formula": "4*pb",
+                    "damage_types": [
+                     "radiant"
+                    ]
+                   }
+                  ],
+                  "otherwise": [
+                   {
+                    "type": "if_target_state",
+                    "states": [
+                     "marked 3 judged by dawn"
+                    ],
+                    "effects": [
+                     {
+                      "type": "damage",
+                      "applies_to": "target",
+                      "formula": "3*pb",
+                      "damage_types": [
+                       "radiant"
+                      ]
+                     }
+                    ],
+                    "otherwise": [
+                     {
+                      "type": "if_target_state",
+                      "states": [
+                       "marked 2 judged by dawn"
+                      ],
+                      "effects": [
+                       {
+                        "type": "damage",
+                        "applies_to": "target",
+                        "formula": "2*pb",
+                        "damage_types": [
+                         "radiant"
+                        ]
+                       }
+                      ],
+                      "otherwise": [
+                       {
+                        "type": "damage",
+                        "applies_to": "target",
+                        "formula": "pb",
+                        "damage_types": [
+                         "radiant"
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "mark": "Dawnmark",
+    "own_turn": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dawn Still Lit",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "lasts_while": "marked dawnmark"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "on": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 5280,
+      "requires_mark": "Dawnmark",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked dawn still lit"
+        ],
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Dawn Still Lit",
+          "applies_to": "target"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "marked second light"
+          ],
+          "effects": [
+           {
+            "type": "spend_mark",
+            "mark": "Second Light",
+            "applies_to": "target"
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "spend_mark",
+            "mark": "Dawnmark",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "RADIANCE_BASE_GLOW": {
   "activation": {
    "economy": "bonus_action",
@@ -151,7 +443,8 @@
       "mark": "Dawnmark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -201,7 +494,11 @@
       "condition": "blinded",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -236,8 +533,12 @@
        {
         "applies_to": "creatures_in_area",
         "condition": "blinded",
-        "duration": "until_end_of_your_next_turn",
-        "type": "condition"
+        "duration": "one_minute",
+        "type": "condition",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -267,8 +568,12 @@
        {
         "applies_to": "creatures_in_area",
         "condition": "blinded",
-        "duration": "until_end_of_your_next_turn",
-        "type": "condition"
+        "duration": "one_minute",
+        "type": "condition",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -839,9 +1144,10 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "blinded",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
         }
        }
       ],
@@ -1282,7 +1588,9 @@
         "mark": "Dawnmark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        },
        {
@@ -1482,7 +1790,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "applies_to": "attacker"
@@ -1636,15 +1944,37 @@
      },
      {
       "type": "mark",
-      "mark": "Dawnmark",
+      "mark": "Second Light",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+       "kind": "minutes",
+       "amount": 1
+      },
+      "lasts_while": "marked dawnmark"
      }
     ],
     "mark": "Dawnmark",
     "by": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "any",
+    "actor": "marked dawnmark",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Second Light",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "lasts_while": "marked dawnmark"
+     }
+    ]
    }
   ],
   "modifier": {
@@ -1895,9 +2225,13 @@
         "type": "ongoing",
         "condition": "purifying_radiance_glare",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "attacks_have": "DISADVANTAGE"
+        },
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
         }
        }
       ],
@@ -1947,7 +2281,7 @@
         "applies_to": "target",
         "benefits": "hidden_or_invisible",
         "against": "anyone",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "end_effect",
@@ -2206,7 +2540,8 @@
       "mark": "Dawnmark",
       "applies_to": "enemies_in_area",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -2223,7 +2558,8 @@
       "mark": "Dawnmark",
       "applies_to": "enemies_in_area",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -2374,7 +2710,7 @@
     "type": "next_attack_ac",
     "applies_to": "self",
     "amount": 2,
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    }
   ]
  },
@@ -2420,12 +2756,12 @@
        {
         "type": "deny_teleport",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "deny_invisible",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -2513,7 +2849,8 @@
     "applies_to": "enemies_in_area",
     "mark": "Dawnmark",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ]
@@ -2965,7 +3302,8 @@
         "mark": "Dawnmark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
@@ -3008,7 +3346,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "blinded",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -3106,7 +3448,8 @@
            "mark": "Dawnmark",
            "applies_to": "target",
            "duration": {
-            "kind": "until_start_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1
            }
           }
          ],
@@ -3172,7 +3515,8 @@
            "mark": "Dawnmark",
            "applies_to": "target",
            "duration": {
-            "kind": "until_end_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1
            }
           }
          ],
@@ -3246,7 +3590,8 @@
            "mark": "Dawnmark",
            "applies_to": "target",
            "duration": {
-            "kind": "until_end_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1
            }
           }
          ],
@@ -3420,7 +3765,7 @@
     "type": "condition",
     "condition": "mercy_of_morning",
     "applies_to": "target",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "condition_data": {
      "label": "Mercy of Morning: +2 AC against Unclean foes, Resistance to Necrotic",
      "rule": {
@@ -3459,7 +3804,7 @@
    "centered_on_self": true
   },
   "duration": {
-   "kind": "rounds",
+   "kind": "minutes",
    "amount": 1,
    "concentration": false
   },
@@ -3469,7 +3814,7 @@
     "applies_to": "enemies_in_area",
     "benefits": "hidden",
     "against": "anyone",
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "if_condition",
@@ -3494,7 +3839,7 @@
         "applies_to": "target",
         "benefits": "invisible",
         "against": "anyone",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_fail": []
@@ -3817,7 +4162,8 @@
       "mark": "Dawnmark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -3907,21 +4253,32 @@
       ]
      },
      {
+      "type": "state",
+      "name": "noon_judgment",
+      "label": "Heaven-Opening Judgment: Blinded and Stunned",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     },
+     {
       "type": "condition",
       "condition": "blinded",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "condition_data": {
+       "lasts_while": "noon_judgment"
       }
      },
      {
       "type": "condition",
       "condition": "stunned",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "condition_data": {
+       "lasts_while": "noon_judgment"
       }
      },
      {
@@ -3929,14 +4286,15 @@
       "mark": "Dawnmark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -4018,21 +4376,32 @@
         ]
        },
        {
+        "type": "state",
+        "name": "noon_judgment",
+        "label": "Heaven-Opening Judgment: Blinded and Stunned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
         "type": "condition",
         "condition": "blinded",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
         "type": "condition",
         "condition": "stunned",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
@@ -4040,14 +4409,15 @@
         "mark": "Dawnmark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
         "type": "healing_reduction",
         "amount": "none",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -4129,21 +4499,32 @@
         ]
        },
        {
+        "type": "state",
+        "name": "noon_judgment",
+        "label": "Heaven-Opening Judgment: Blinded and Stunned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
         "type": "condition",
         "condition": "blinded",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
         "type": "condition",
         "condition": "stunned",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
@@ -4151,14 +4532,15 @@
         "mark": "Dawnmark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
         "type": "healing_reduction",
         "amount": "none",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -4302,21 +4684,32 @@
         ]
        },
        {
+        "type": "state",
+        "name": "noon_judgment",
+        "label": "Heaven-Opening Judgment: Blinded and Stunned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
         "type": "condition",
         "applies_to": "target",
         "condition": "blinded",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
@@ -4324,14 +4717,15 @@
         "applies_to": "target",
         "mark": "Dawnmark",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "no_healing",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "healing_denied": true
         },
@@ -4419,21 +4813,32 @@
         ]
        },
        {
+        "type": "state",
+        "name": "noon_judgment",
+        "label": "Heaven-Opening Judgment: Blinded and Stunned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
         "type": "condition",
         "applies_to": "target",
         "condition": "blinded",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": {
-         "kind": "rounds",
-         "amount": 1
+        "duration": "one_minute",
+        "condition_data": {
+         "lasts_while": "noon_judgment"
         }
        },
        {
@@ -4441,14 +4846,15 @@
         "applies_to": "target",
         "mark": "Dawnmark",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "no_healing",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "healing_denied": true
         },
@@ -4882,7 +5288,8 @@
         "mark": "Dawnmark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -4934,9 +5341,18 @@
      },
      "replace": [
       {
-       "type": "reaction_denied",
+       "type": "state",
+       "name": "spared_glare",
+       "label": "Merciful glare: no Reactions",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
+       "duration": "one_minute",
+       "rule": {
+        "no_reactions": true
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       },
       {
        "type": "disadvantage",
@@ -4945,7 +5361,7 @@
         "next": true
        },
        "applies_to": "target",
-       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     }

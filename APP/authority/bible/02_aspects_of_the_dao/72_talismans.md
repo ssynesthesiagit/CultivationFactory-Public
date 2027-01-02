@@ -47,6 +47,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 ## Mortal Realm Talents (CL 1+)
 
 ### Common Formulae *(Each Talent Teaches 1 Formula)*
+- **The Paper Still Sticks:** An attack talisman that damages a creature goes on sticking to it for **1 minute**. At the start of each of its turns the ink burns for one die of that talisman's damage. It, or a creature beside it, can use an Action to peel the paper off. One paper of each kind sticks to a creature at a time.
 - **Healing Talisman *(Bonus Action, Touch)*:** Restore **`1d8 + key mod` HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Ember Talisman *(Action, 60 ft)*:** Talisman Attack dealing **`1d10 + key mod` Fire** (`2d10` CL 5, `3d10` CL 10, `4d10` CL 15).
 - **Shield Talisman *(Reaction when hit)*:** Grant **`+3 AC`** against the triggering attack (`+4` CL 10).

@@ -19,7 +19,8 @@
 
 - **Patients:** Patients are living creatures on your side, including you and Unconscious or dying allies. Undead, Constructs and the dead are ineligible. Healing works at 0 HP and ends Bleeding.
 - **Overgiving:** Once per turn before rolling dice to restore HP to another patient with Vitality, you may spend one of your Hit Dice or pay PB HP. Add the die roll + key mod or the HP paid to that patient's healing alone. Blood comes directly from your current HP, leaving at least 1 HP.
-- **Next beat:** After Overgiving restores HP, the recipient chooses one benefit without spending an action. They may move up to 10 feet without provoking Opportunity Attacks, or take Advantage on their next attack roll against an enemy within 5 feet of you before the end of their next turn.
+- **Next beat:** After Overgiving restores HP, the recipient chooses one benefit without spending an action. They may move up to 10 feet without provoking Opportunity Attacks, or take Advantage on their next attack roll against an enemy within 5 feet of you within 1 minute.
+- **The borrowed breath:** Temporary HP you gave another patient ends with a push. When damage uses up the last of it, the patient gets a **Next beat** at once, without an action. Once per round for each patient.
 - **Your pulse:** Use your Chakra CL, your Chakra key ability modifier (key mod) and your Chakra Points (CP) for this Way. PB is your Proficiency Bonus. A patient is Bloodied at half their maximum HP or less.
 
 A river porter learns to take a pulse with two fingers so the other three can keep hold of the boat.
@@ -95,12 +96,12 @@ Gain proficiency in Medicine, or Expertise if proficient, and you may use your C
 ### Fever Warns the Healer
 **Reaction** | **Range:** 30 ft | **Trigger:** A living ally you can see becomes Bloodied or Poisoned or drops to 0 HP
 
-Use *Read the Pulse* on the ally and move up to half your Speed toward them without provoking Opportunity Attacks. Your next *Lend Breath* on them before the end of your next turn costs 1 CP less, to a minimum of 0.
+Use *Read the Pulse* on the ally and move up to half your Speed toward them without provoking Opportunity Attacks. Your next *Lend Breath* on them within 1 minute costs 1 CP less, to a minimum of 0.
 
 ### Bitter Medicine Breath
 **Action** | **Range:** 5 ft | **Cost:** 2 CP
 
-Exhale bitter heat at one creature with a melee Cultivation Attack. On a hit, deal 3d8 Fire damage (`5d8` CL 5, `6d8` CL 10, `8d8` CL 15) and give it Disadvantage on its next attack roll before the end of its next turn. If you treat a patient as part of this hit, you may push the target 10 feet away from that patient after treatment.
+Exhale bitter heat at one creature with a melee Cultivation Attack. On a hit, deal 3d8 Fire damage (`5d8` CL 5, `6d8` CL 10, `8d8` CL 15) and give it Disadvantage on its next attack roll within 1 minute. If you treat a patient as part of this hit, you may push the target 10 feet away from that patient after treatment.
 
 ---
 
@@ -114,7 +115,7 @@ When you give blood, choose how much to pay, from 1 HP to twice your PB. Add twi
 ### Fever Burns the Rot
 **Augment on Lend Breath** | **Range:** Same as Lend Breath | **Cost:** +2 CP
 
-End Poisoned on the patient before treatment. If you have Furnace open, they gain Resistance to Poison damage until the end of your next turn. If you removed Poisoned, the patient may spit the poison into one enemy’s eyes within 5 feet of them, Blinding it until the start of its next turn on a failed Constitution save against your Chakra Save DC.
+End Poisoned on the patient before treatment. If you have Furnace open, they gain Resistance to Poison damage for 1 minute. If you removed Poisoned, the patient may spit the poison into one enemy’s eyes within 5 feet of them, Blinding it for up to 1 minute on a failed Constitution save against your Chakra Save DC, with a new save at the end of each of its turns.
 
 ### Group Pulse Rhythm
 **Augment on Stir the Living Wheel** | **Range:** 15 ft | **Cost:** +2 CP

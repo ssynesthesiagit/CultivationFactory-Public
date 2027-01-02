@@ -186,3 +186,36 @@ def test_an_area_carries_its_bonus_to_allies_only(tempo, speed, fear):
     use(f.e, f"Keep the Measure: {tempo}")
     assert (f.e._effective_speed(f.ally), _bonus(f.e, f.ally, "WIS", ["frightened"])) == (speed, fear)
     assert (f.e._effective_speed(f.foe), _bonus(f.e, f.foe, "WIS", ["frightened"])) == (30, 0)
+
+
+def test_a_broken_wall_takes_the_technique_that_raised_it_along():
+    """The Ruin that breaks what a foe made locks what it was made with ("pick": "made_it"); the wall knows the blow by its Aspect."""
+    from combat.gate4_engine import Gate4ControllerEngine
+    from tests.h1_support import ROOT, bundle, finish_direct_setup
+    from tests.turn_support import end_turn
+
+    e = Gate4ControllerEngine(ROOT, match_seed="A", typed_bundles=(bundle(["UNMAKING_BASE_UNMAKING_INITIATION", "TAL_UNMAKING_BLACK_TRACE"]),
+                                                                   bundle(["ICE_BASE_CRYSTALLIZE_PATH"], actor_id=FOE)),
+                              roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
+                                            "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 6, "y": 6}}})
+    finish_direct_setup(e)
+
+    def turn_of(who):
+        while e.deciding_actor().entity_id != who:
+            end_turn(e)
+
+    def offered(word):
+        return [c.display_name for c in e.legal_candidates() if word in c.display_name]
+
+    turn_of(FOE)
+    use(e, next(n for n in offered("Crystallize Path") if " 5,6" in n), None, actor_id=FOE)
+    wall = next(z for z in e.state.zones.values() if z.active)
+    turn_of(ME)
+    script(e, [19] + [9] * 9)
+    use(e, next(n for n in offered("Black Trace: Crack") if f"{wall.center.x},{wall.center.y}" in n), None, actor_id=ME)
+    turn_of(FOE)
+    assert not offered("Crystallize Path")
+    e.state.round_number += 10
+    end_turn(e)
+    turn_of(FOE)
+    assert offered("Crystallize Path")

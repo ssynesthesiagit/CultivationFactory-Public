@@ -18,8 +18,9 @@
 ## Core Drunken Master Rules
 
 - **Key Ability & Attack Forms:** Default key ability is **Dexterity** (STR, DEX, or CON for Body Refining; WIS for Spirit Awakening, CON/WIS for Chakra). Works with Unarmed Strikes, improvised melee weapons, melee weapons, and body checks—alcohol is pure flavor, never required.
-- **Off-Rhythm:** Aspect-specific state lasting until the start of your next turn (1 instance per foe). Represents a foe misreading your stance, distance, and beat; powers Way of the Drunken Master defenses and counters.
-- **False Opening:** Baiting an enemy with a deliberate stumble: the foe gains **Advantage** on its next attack roll against you before your next turn, and making that attack immediately renders it **Off-Rhythm** (and vulnerable to your redirection counters).
+- **Off-Rhythm:** Aspect-specific state lasting 1 minute (1 instance per foe). Represents a foe misreading your stance, distance, and beat; powers Way of the Drunken Master defenses and counters.
+- **False Opening:** Baiting an enemy with a deliberate stumble: the foe gains **Advantage** on its next attack roll against you within 1 minute, and making that attack immediately renders it **Off-Rhythm** (and vulnerable to your redirection counters).
+- **The beat that isn't there:** When an Off-Rhythm creature hits you, it has thrown its whole weight after a beat that isn't there. Dexterity save, or it falls **Prone** and Off-Rhythm ends. On a success it keeps its feet and stays Off-Rhythm.
 - **One Style Talent per Trigger:** Apply at most **1** Way of the Drunken Master talent per attack, miss, or *Swaying Guard* trigger unless upgraded.
 
 ---
@@ -31,7 +32,7 @@ Gain proficiency in **Acrobatics** or **Performance** (if proficient in both, ga
 
 ### Reeling Step
 **Bonus Action**
-Sway up to **10 feet** (`20 ft` at CL 5+) without provoking Opportunity Attacks from one visible creature. Before or after moving, force one creature within 10 feet to make a Wisdom save: **Fail** = **Off-Rhythm** until the start of your next turn.
+Sway up to **10 feet** (`20 ft` at CL 5+) without provoking Opportunity Attacks from one visible creature. Before or after moving, force one creature within 10 feet to make a Wisdom save: **Fail** = **Off-Rhythm**.
 
 ### Swaying Guard
 **Reaction** | **Trigger:** A visible creature makes an attack roll against you
@@ -40,7 +41,7 @@ Slip the line: if the attacker is **Off-Rhythm**, impose **Disadvantage** on the
 ### Broken-Rhythm Strike
 **Special Attack** *(replaces 1 melee attack during Attack action)*
 Attack with an unarmed strike, improvised weapon, or melee weapon:
-- **Hit:** Deal normal damage (**`+1d4`** vs an Off-Rhythm foe, scaling to `+1d6` CL 5, `+1d8` CL 10, `+1d10` CL 15) and render the target **Off-Rhythm** until the start of your next turn.
+- **Hit:** Deal normal damage (**`+1d4`** vs an Off-Rhythm foe, scaling to `+1d6` CL 5, `+1d8` CL 10, `+1d10` CL 15) and render the target **Off-Rhythm**.
 - **Miss by 5 or Less:** Optionally grant the target a **False Opening** to bait a counter.
 
 ---
@@ -50,7 +51,7 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 ### Rhythm Talents
 - **Wrong-Hand Strike:** Use **Dexterity** for attack and damage with Unarmed Strikes, improvised weapons, and non-Heavy melee weapons during *Broken-Rhythm Strike*.
 - **Loose-Cup Footwork:** `+5 ft` *Reeling Step*, ignore nonmagical difficult terrain during it, and ending adjacent to a creature that failed its *Reeling Step* save grants **Advantage** on your next *Broken-Rhythm Strike* against it.
-- **Laughing Feint:** Applying *Off-Rhythm* also strips Opportunity Attacks against you, grants the next ally attack against it **Advantage**, or imposes Disadvantage on its next Perception/Insight check.
+- **Laughing Feint:** Applying *Off-Rhythm* also strips Opportunity Attacks against you for as long as it is Off-Rhythm, grants the next ally attack against it within 1 minute **Advantage**, or imposes Disadvantage on its next Perception/Insight check.
 - **Slipping Palm:** Hitting an Off-Rhythm foe forces a Dexterity save: **Fail** = push 5 ft, knock **Prone**, or shift yourself 5 ft freely (still shift 5 ft freely on success).
 - **Staggering Shove & Borrowed Momentum:** Off-Rhythm foes have Disadvantage vs your Shove (*Staggering Shove*); hitting an Off-Rhythm foe shifts it (or yourself) 5 feet freely (*Borrowed Momentum*).
 - **Open Palm, Closed Door:** Forgo damage on *Broken-Rhythm Strike* (Wisdom save): **Fail** = target **cannot take Reactions** until your next turn and is **Off-Rhythm**.
@@ -81,7 +82,7 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 ### Crooked Orbit Step, Palm of the Missing Beat & Stumble Through Blades
 **Prerequisite:** CL 5+
 - **Crooked Orbit Step *(Rhythm)*:** Hitting an Off-Rhythm foe forces a Dexterity save: **Fail** = swap spaces with it (up to 1 size larger) without Opportunity Attacks; **Success** = orbit 10 feet around it freely.
-- **Palm of the Missing Beat *(Rhythm, Expend Focus)*:** Hitting an Off-Rhythm foe adds **`+2d8` damage** (`3d8` CL 10) and forces a Wisdom save: **Fail** = strip its Reaction, Bonus Action, Advantage, or Opportunity Attacks until your next turn.
+- **Palm of the Missing Beat *(Rhythm, Expend Focus)*:** Hitting an Off-Rhythm foe adds **`+2d8` damage** (`3d8` CL 10) and forces a Wisdom save: **Fail** = strip its Reaction, Bonus Action, Advantage, or Opportunity Attacks for up to 1 minute, with a new save at the end of each of its turns.
 - **Stumble Through Blades:** Move through one hostile creature's space (up to 1 size larger) during *Reeling Step* (Wisdom save or it becomes **Off-Rhythm** and cannot make Opportunity Attacks).
 
 ### False Fall, Empty Cup, Drunken Monkey & Broken Gourd
@@ -103,7 +104,7 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 ### Crooked-Cup Procession & Thousand-Mistake Parade *(Domain Upgrades)*
 **Prerequisite:** CL 10+, *Court of Broken Rhythm*
 - **Crooked-Cup Procession:** Pass through any number of enemy spaces during *Reeling Step*, forcing Wisdom saves vs Off-Rhythm + no Reactions.
-- **Thousand-Mistake Parade:** Hitting an Off-Rhythm foe forces a second visible enemy in the aura to make a **Wisdom save** or become Off-Rhythm with Disadvantage on its next attack.
+- **Thousand-Mistake Parade:** Hitting an Off-Rhythm foe forces a second visible enemy in the aura to make a **Wisdom save** or become Off-Rhythm with Disadvantage on its next attack within 1 minute.
 
 ### Impossible Angle Counter & Collapse Into Victory *(Counter)*
 **Prerequisite:** CL 10+ | **Reaction**
@@ -112,10 +113,10 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 
 ### The Floor Betrays You, Unreliable Center, Borrowed Misfortune & No Beat Repeats
 **Prerequisite:** CL 10+
-- **The Floor Betrays You (Expend Focus on Off-Rhythm hit):** Add **`+3d8` damage** and force a Dexterity save: **Fail** = **Prone** and **Dazed** (no Reactions; Action *or* Bonus Action only) until your next turn; **Success** = Prone *or* Dazed.
+- **The Floor Betrays You (Expend Focus on Off-Rhythm hit):** Add **`+3d8` damage** and force a Dexterity save: **Fail** = **Prone** and **Dazed** (no Reactions; Action *or* Bonus Action only) for up to 1 minute, with a new save at the end of each of its turns; **Success** = Prone *or* Dazed until your next turn.
 - **Unreliable Center Stance:** While Focused, enemies gain no Advantage from you being Prone, Grappled, nonmagically Restrained, or squeezing; expend Focus to impose **Disadvantage** instead.
-- **Borrowed Misfortune (Reaction, 60 ft):** When a foe rolls a natural 1, render another enemy within 30 ft **Off-Rhythm** with Disadvantage on its next d20 roll (regain Focus if trigger was Off-Rhythm).
-- **No Beat Repeats (1/turn):** Re-applying *Off-Rhythm* extends it 1 extra round, shifts you 10 ft freely, grants Advantage on your next attack, or strips the foe's next Advantage.
+- **Borrowed Misfortune (Reaction, 60 ft):** When a foe rolls a natural 1, render another enemy within 30 ft **Off-Rhythm** with Disadvantage on its next d20 roll within 1 minute (regain Focus if trigger was Off-Rhythm).
+- **No Beat Repeats (1/turn):** Re-applying *Off-Rhythm* makes the foe save against *The beat that isn't there* at once, shifts you 10 ft freely, grants Advantage on your next attack, or strips the foe's next Advantage.
 
 ---
 
@@ -130,7 +131,7 @@ Sway half a heartbeat outside the world's predictability (impossible footwork an
 
 ### Heaven Trips Over You & Strike From the Missing Step
 **Prerequisite:** CL 15+
-- **Heaven Trips Over You (Action, 60-ft aura, Expend Focus, 1/LR):** Up to `PB` enemies save (Wisdom): **Fail** = **`11d10` Force/Bludgeoning**, **Off-Rhythm** (2 rounds), and three secondary effects (**Prone**, no Reactions, Speed halved, or Disadvantage on next turn's attacks); **Success** = half damage and Off-Rhythm.
+- **Heaven Trips Over You (Action, 60-ft aura, Expend Focus, 1/LR):** Up to `PB` enemies save (Wisdom): **Fail** = **`11d10` Force/Bludgeoning**, **Off-Rhythm**, and three secondary effects (**Prone**, no Reactions, Speed halved, or Disadvantage on attacks; they last up to 1 minute, and one new Wisdom save at the end of each of its turns ends them all); **Success** = half damage and Off-Rhythm.
 - **Strike From the Missing Step (Reaction, 60 ft, expend Focus):** On an Off-Rhythm foe's miss or failed save, rush up to your Speed freely and make a *Broken-Rhythm Strike* for **`+4d10`** and **Prone**.
 
 ### Laughing at Certain Death, No Pattern, The World Swings Wide & Falling Upward
@@ -146,7 +147,7 @@ Sway half a heartbeat outside the world's predictability (impossible footwork an
 
 ### The Step Heaven Could Not Predict
 **Prerequisite:** CL 17+, *Sovereign Chaos-Step Grandmaster*, chaos-step scripture | **Reaction or Action** | **Range:** 120 ft | **Cost:** Expend Martial Focus | **Use Limit:** Once per week
-- **As a Reaction (Trigger: Any attack, targeted technique, movement, or save forced within 120 ft):** Choose **Wrong Target** (redirect a single-target attack or technique at full power into another legal target in range), **Wrong Place** (tumble yourself and up to `PB` willing allies 30 feet freely clear of any area/line with 0 damage), **Wrong Beat** (interrupt with a 4-hit drunken flurry dealing **`16d10` Force/weapon damage** total and **Stunning** the actor until end of its next turn on a failed Wisdom save), or **Wrong Certainty** (if the triggering effect would hit you or make you fail a saving throw, turn that hit into a miss or that failed save into a success).
+- **As a Reaction (Trigger: Any attack, targeted technique, movement, or save forced within 120 ft):** Choose **Wrong Target** (redirect a single-target attack or technique at full power into another legal target in range), **Wrong Place** (tumble yourself and up to `PB` willing allies 30 feet freely clear of any area/line with 0 damage), **Wrong Beat** (interrupt with a 4-hit drunken flurry dealing **`16d10` Force/weapon damage** total and **Stunning** the actor on a failed Wisdom save for up to 1 minute, with a new save at the end of each of its turns), or **Wrong Certainty** (if the triggering effect would hit you or make you fail a saving throw, turn that hit into a miss or that failed save into a success).
 - **As an Action:** Up to `PB` foes save (Wisdom): **Fail** = **`12d10` Psychic/Force** and **Off-Rhythm for 1 minute** (no Opportunity Attacks, no Advantage against you, and first miss each round knocks them Prone or stumbles them 15 feet).
 
 ---

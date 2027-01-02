@@ -139,10 +139,9 @@ def test_a_once_per_long_rest_per_target_edict_is_refused_on_the_same_creature_a
 def test_a_saved_against_still_spends_the_per_creature_use_on_that_creature(printed):
     """The printed limit is spent when the use is made, hit or miss. Empty-Lung Edict is a **Constitution
     saving throw**, not an attack, so raising the target's armor class proves nothing about it: this scripts the
-    die, forces the save to *succeed*, and asserts the successful-save outcome actually landed, including the
-    round of Silenced -- only then is the use accounting below saying something about a creature that got past the save."""
-    assert ("Constitution save: **Fail** = **`10d10` Force damage**, **Incapacitated and Silenced** until "
-            "the end of its next turn (half damage and Silenced for 1 round on success).") in printed[EDICT], \
+    die, forces the save to *succeed*, and asserts the successful-save outcome actually landed, including
+    Winded -- only then is the use accounting below saying something about a creature that got past the save."""
+    assert "(half damage and Winded on success)" in printed[EDICT], \
         "the printed text changed; re-check this row"
     label = _label(EDICT)
     engine = _fight(EDICT, foes=(FOE_A, FOE_B), seed="H76-EDICT-SAVE")
@@ -150,8 +149,8 @@ def test_a_saved_against_still_spends_the_per_creature_use_on_that_creature(prin
     _use(engine, label, FOE_A)
 
     target_conditions = {c.condition_id for c in engine.state.actors[FOE_A].conditions.values()}
-    assert "condition:typed.silenced" in target_conditions, \
-        f"the successful-save outcome never landed Silenced; conditions are {sorted(target_conditions)}"
+    assert f"condition:typed.mark.winded.{OWNER}" in target_conditions, \
+        f"the successful-save outcome never landed Winded; conditions are {sorted(target_conditions)}"
 
     _next_turn(engine)
     offered = _offered(engine, label)

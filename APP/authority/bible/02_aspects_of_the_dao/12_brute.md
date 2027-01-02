@@ -20,6 +20,7 @@
 - **Special Attack:** Replaces one attack during the Attack action unless noted otherwise.
 - **Impact Collision:** Occurs when forced movement slams a creature into a wall, solid object, Barrier, or another creature. The moving creature stops in the nearest open space (max 1 collision per shove unless a talent says otherwise).
 - **Manhandle Tag:** Apply **one Manhandle talent** to a *Brutal Shove* (declare before rolling; triggers on success).
+- **Passed on:** A creature that suffers from one of your Manhandles hands it on. Each creature it is slammed into while it lasts, by your hand or a friend's, makes the same save or suffers the same, on the same terms.
 
 ---
 
@@ -50,13 +51,13 @@ Make a **Strength (Athletics)** check contested by the target's Athletics or Acr
 ### Collision, Focus & Utility Talents
 - **Hammer *(Collision)*:** While holding Martial Focus, slamming a shoved creature into a wall, Barrier, or creature deals **`1d6` Bludgeoning** to both **`+ 1d6` per 5 feet** of remaining uncompleted movement (`+1d8` per 5 ft at CL 10).
 - **Dominoes:** Shoving a creature into another creature immediately triggers a free shove to knock the second creature **Prone**.
-- **Brutal Manhandle *(Focus)*:** Expend Martial Focus to apply **two different Manhandle talents** to one *Brutal Shove*.
+- **Brutal Manhandle *(Focus)*:** Expend Martial Focus to apply **two different Manhandle talents** to one *Brutal Shove*. *Dizzy Spin* and *Humiliate* then last up to 1 minute, each with a new save at the end of each of its turns.
 - **Focused Might *(Focus)*:** Regain Martial Focus as a **Bonus Action** after any successful shove.
 - **Follow-Through:** After damaging a creature with a melee attack, make a **Brutal Shove** as a **Bonus Action**.
 - **Shift Weight *(Focus, Reaction)*:** When a creature misses you in melee or fails a Strength contest against you, expend Martial Focus to immediately **Brutal Shove** it.
-- **Break Defenses:** The next attack against a creature you shove before its next turn has **Advantage**.
+- **Break Defenses:** The next attack within 1 minute against a creature you shove has **Advantage**.
 - **Alternative Maneuvers:** Remove Disadvantage on *Shove Aside*; apply *Brutal Shove* damage and a Manhandle talent to *Overrun*.
-- **Dropkick:** Jump after moving 10+ ft for Advantage on your next Athletics check this turn.
+- **Dropkick:** Jump after moving 10+ ft for Advantage on your next Athletics check within 1 minute.
 - **Get Over Here:** Use *Brutal Shove* through any held tether (chain, whip, rope, lasso, hook) to pull the target toward you instead of pushing away.
 - **Greater Brute:** Gain **Expertise** in Strength (Athletics).
 - **Muscular Surge (Bonus Action, 1 min, not Exhausted):** Add `PB` to Strength for carry capacity and jump distance, and count as **one size larger** for Shove and Grapple.
@@ -133,7 +134,7 @@ Unleash a palm shockwave of physical force (Strength save):
 
 ### Soul Sunder *(Manhandle)*
 **Prerequisite:** CL 15+ | **Use Limit:** Once per creature per Long Rest
-On a successful *Brutal Shove*, knock the target's spirit loose (Charisma save): **Fail** = takes **`6d10` Force damage** and is hurled into the **Ethereal Plane** for `PB` rounds (repeats save end of turn).
+On a successful *Brutal Shove*, knock the target's spirit loose (Charisma save): **Fail** = takes **`6d10` Force damage** and is hurled into the **Ethereal Plane** for up to 1 minute, with a new save at the end of each of its turns.
 
 ---
 
@@ -142,7 +143,7 @@ On a successful *Brutal Shove*, knock the target's spirit loose (Charisma save):
 ### The Hand That Repositioned Heaven
 **Prerequisite:** CL 17+, *Court of the Moving Mountain*, mountain-moving scripture | **Action** | **Range:** Reach *(or 30 ft tethered)* | **Cost:** Expend Martial Focus | **Use Limit:** Once per week
 Lay one palm on a creature (any size), Barrier, siege engine, or colossal terrain feature:
-- **Against a Creature:** Target makes a Strength save (or contested Athletics): **Fail** = **`19d10` Force/Bludgeoning damage**, hurled **100 feet** in any direction (smashing through non-artifact walls and Barriers along the way; colliding with a solid surface, Barrier, or creature adds **`+6d10` bonus Hammer collision damage**), and **Stunned** until end of its next turn; **Success** = half damage and pushed 30 feet.
+- **Against a Creature:** Target makes a Strength save (or contested Athletics): **Fail** = **`19d10` Force/Bludgeoning damage**, hurled **100 feet** in any direction (smashing through non-artifact walls and Barriers along the way; colliding with a solid surface, Barrier, or creature adds **`+6d10` bonus Hammer collision damage**), and **Stunned** for up to 1 minute, with a new Constitution save at the end of each of its turns; **Success** = half damage and pushed 30 feet.
 - **Against Terrain/Structures:** Shift, split, or topple a 40-foot cube of stone, cliff face, tower, or fortress gate outright.
 
 ---

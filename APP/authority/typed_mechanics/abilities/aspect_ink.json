@@ -83,10 +83,141 @@
       "duration": {
        "kind": "hours",
        "amount": 1
+      },
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.ink",
+        "while_held": true,
+        "against": [
+         "restrained",
+         "incapacitated",
+         "silenced",
+         "ink_edict",
+         "affliction",
+         "true_name_calligraphy"
+        ]
+       }
       }
      }
     ],
     "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Ink Mark",
+    "by": "self",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Ink Mark"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Scrape the Ink Mark off",
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "slashing"
+        ]
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "any",
+        "count": "all",
+        "maker": "self",
+        "of": [
+         "INK_BASE_INK_LASH",
+         "INK_BASE_LIVING_INK",
+         "INK_BASE_PRESS_MARK",
+         "INK_BASE_READ_THE_TRACE",
+         "tianxia.talent.ink.a_scroll_cut_down_the_middle",
+         "tianxia.talent.ink.brush_sovereign_incarnation_living_scroll_apex_ink_step",
+         "tianxia.talent.ink.combat_strokes_mobility",
+         "tianxia.talent.ink.combat_strokes_mobility#binding_script",
+         "tianxia.talent.ink.combat_strokes_mobility#brushstroke_shield",
+         "tianxia.talent.ink.combat_strokes_mobility#hooked_character",
+         "tianxia.talent.ink.combat_strokes_mobility#ink_cloud",
+         "tianxia.talent.ink.combat_strokes_mobility#ink_step",
+         "tianxia.talent.ink.draw_the_beast_back_in",
+         "tianxia.talent.ink.ink_domain",
+         "tianxia.talent.ink.ink_domain#ink_domain",
+         "tianxia.talent.ink.ink_domain#painted_law_of_the_scene",
+         "tianxia.talent.ink.marks_corrections",
+         "tianxia.talent.ink.marks_corrections#concealing_script",
+         "tianxia.talent.ink.marks_corrections#revealing_script",
+         "tianxia.talent.ink.marks_corrections#vermilion_correction",
+         "tianxia.talent.ink.marks_corrections#wet_ink_warning",
+         "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall",
+         "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger",
+         "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast",
+         "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall",
+         "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush",
+         "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#ink_river_passage",
+         "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush",
+         "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#scripted_technique",
+         "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration",
+         "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict",
+         "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration",
+         "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison",
+         "tianxia.talent.ink.seals_scripts",
+         "tianxia.talent.ink.seals_scripts#living_seal_script",
+         "tianxia.talent.ink.seals_scripts#perfect_copy_scripture",
+         "tianxia.talent.ink.seals_scripts#seal_the_passage",
+         "tianxia.talent.ink.seals_scripts#soul_staining_ink",
+         "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes",
+         "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#marked_origin",
+         "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes",
+         "tianxia.talent.ink.true_name_calligraphy",
+         "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures",
+         "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ",
+         "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#immortal_scripture",
+         "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers",
+         "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas",
+         "version.ink.blood_ink_heresy",
+         "version.ink.brush_bound_calligrapher"
+        ]
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -151,6 +282,22 @@
         "duration": {
          "kind": "hours",
          "amount": 1
+        },
+        "rule": {
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "of_source": true,
+          "aspect": "tianxia.aspect.ink",
+          "while_held": true,
+          "against": [
+           "restrained",
+           "incapacitated",
+           "silenced",
+           "ink_edict",
+           "affliction",
+           "true_name_calligraphy"
+          ]
+         }
         }
        }
       ]
@@ -421,6 +568,22 @@
        "applies_to": "target",
        "duration": {
         "kind": "one_minute"
+       },
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "of_source": true,
+         "aspect": "tianxia.aspect.ink",
+         "while_held": true,
+         "against": [
+          "restrained",
+          "incapacitated",
+          "silenced",
+          "ink_edict",
+          "affliction",
+          "true_name_calligraphy"
+         ]
+        }
        }
       }
      ]
@@ -516,8 +679,8 @@
    "feet": 60
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -570,7 +733,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "restrained",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -582,7 +749,7 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -10,
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "disadvantage_if_marked": "ink_mark"
@@ -845,8 +1012,8 @@
    "centered_on_self": false
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [],
@@ -862,30 +1029,20 @@
       "type": "zone",
       "deferred": true,
       "obscured": "light",
-      "applies_to": "area"
-     },
-     {
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Perception"
-       ],
-       "preview": {
-        "kind": "check",
-        "group": "wisdom (perception) checks relying on sight"
+      "applies_to": "area",
+      "inside": [
+       {
+        "id": "ink_cloud",
+        "who": "any",
+        "name": "Ink Cloud",
+        "rule": {
+         "check_mode": {
+          "Perception": "DISADVANTAGE"
+         }
+        },
+        "reading": "Disadvantage on Perception here."
        }
-      },
-      "type": "disadvantage",
-      "applies_to": "creatures_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "Wisdom (Perception) checks relying on sight",
-      "duration": "until_start_of_next_turn",
-      "all_creatures": true
+      ]
      }
     ]
    },
@@ -908,30 +1065,20 @@
       "type": "zone",
       "deferred": true,
       "obscured": "heavy",
-      "applies_to": "area"
-     },
-     {
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Perception"
-       ],
-       "preview": {
-        "kind": "check",
-        "group": "wisdom (perception) checks relying on sight"
+      "applies_to": "area",
+      "inside": [
+       {
+        "id": "ink_cloud",
+        "who": "any",
+        "name": "Ink Cloud",
+        "rule": {
+         "check_mode": {
+          "Perception": "DISADVANTAGE"
+         }
+        },
+        "reading": "Disadvantage on Perception here."
        }
-      },
-      "type": "disadvantage",
-      "applies_to": "creatures_in_area",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "Wisdom (Perception) checks relying on sight",
-      "duration": "until_start_of_next_turn",
-      "all_creatures": true
+      ]
      }
     ]
    }
@@ -1140,6 +1287,22 @@
           "duration": {
            "kind": "hours",
            "amount": 1
+          },
+          "rule": {
+           "save_against": {
+            "mode": "DISADVANTAGE",
+            "of_source": true,
+            "aspect": "tianxia.aspect.ink",
+            "while_held": true,
+            "against": [
+             "restrained",
+             "incapacitated",
+             "silenced",
+             "ink_edict",
+             "affliction",
+             "true_name_calligraphy"
+            ]
+           }
           }
          }
         ],
@@ -1538,6 +1701,22 @@
       "duration": {
        "kind": "hours",
        "amount": 1
+      },
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.ink",
+        "while_held": true,
+        "against": [
+         "restrained",
+         "incapacitated",
+         "silenced",
+         "ink_edict",
+         "affliction",
+         "true_name_calligraphy"
+        ]
+       }
       }
      },
      {
@@ -1967,7 +2146,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {
@@ -2024,7 +2203,7 @@
       "applies_to": "target",
       "condition": "ink_edict",
       "condition_label": "Black-Seal Edict",
-      "duration": "concentration",
+      "duration": "one_minute",
       "repeat_save": {
        "ability": "CHA",
        "when": "end"
@@ -2033,18 +2212,18 @@
      {
       "type": "deny_teleport",
       "applies_to": "target",
-      "expires_on": "CONCENTRATION_END",
       "parent_condition": "ink_edict",
       "menu": "ink_edict",
-      "option": "Teleport"
+      "option": "Teleport",
+      "duration": "one_minute"
      },
      {
       "type": "deny_invisible",
       "applies_to": "target",
-      "expires_on": "CONCENTRATION_END",
       "parent_condition": "ink_edict",
       "menu": "ink_edict",
-      "option": "Turn Invisible"
+      "option": "Turn Invisible",
+      "duration": "one_minute"
      },
      {
       "type": "deny_effects",
@@ -2053,7 +2232,7 @@
       ],
       "applies_to": "target",
       "evidence": "Cannot change shape",
-      "duration": "concentration",
+      "duration": "one_minute",
       "parent_condition": "ink_edict",
       "menu": "ink_edict",
       "option": "Shapeshift"
@@ -2063,7 +2242,7 @@
       "condition": "commands_sealed",
       "condition_label": "Black-Seal Edict: no commands",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "parent_condition": "ink_edict",
       "menu": "ink_edict",
       "option": "Speak commands",
@@ -2086,7 +2265,7 @@
         "condition": "weapon_sealed",
         "condition_label": "Black-Seal Edict: it cannot draw this weapon",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "parent_condition": "ink_edict",
         "condition_data": {
          "rule": {
@@ -2101,7 +2280,7 @@
       "condition": "place_sealed",
       "condition_label": "Black-Seal Edict: bound within 30 feet of its spot",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "parent_condition": "ink_edict",
       "menu": "ink_edict",
       "option": "Move more than 30 feet from a point",
@@ -2310,8 +2489,8 @@
       "ability": "none",
       "condition": "none",
       "on": "",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
-      "halved": true
+      "halved": true,
+      "duration": "one_minute"
      }
     ]
    }
@@ -2702,6 +2881,22 @@
         "duration": {
          "kind": "hours",
          "amount": 1
+        },
+        "rule": {
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "of_source": true,
+          "aspect": "tianxia.aspect.ink",
+          "while_held": true,
+          "against": [
+           "restrained",
+           "incapacitated",
+           "silenced",
+           "ink_edict",
+           "affliction",
+           "true_name_calligraphy"
+          ]
+         }
         }
        }
       ],
@@ -2812,6 +3007,22 @@
         "duration": {
          "kind": "hours",
          "amount": 1
+        },
+        "rule": {
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "of_source": true,
+          "aspect": "tianxia.aspect.ink",
+          "while_held": true,
+          "against": [
+           "restrained",
+           "incapacitated",
+           "silenced",
+           "ink_edict",
+           "affliction",
+           "true_name_calligraphy"
+          ]
+         }
         }
        }
       ],
@@ -3069,16 +3280,27 @@
       "applies_to": "target"
      },
      {
-      "type": "condition",
-      "applies_to": "target",
-      "condition": "silenced",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
-     },
-     {
-      "type": "condition",
-      "applies_to": "target",
-      "condition": "restrained",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "type": "rider_repeat_group",
+      "name": "True Name Calligraphy",
+      "duration": "one_minute",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "silenced",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "one_minute"
+       }
+      ]
      }
     ]
    },
@@ -3172,7 +3394,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "incapacitated",
-      "duration": "until_end_of_next_turn",
+      "duration": "one_minute",
       "repeat_save": {
        "ability": "CHA",
        "when": "end"
@@ -3332,7 +3554,7 @@
     "type": "menu",
     "id": "world_as_canvas",
     "words": {
-     "Cover the ground in difficult terrain for enemies that cuts them": "Enemies find the ground difficult, and take 7d8 Slashing or Psychic damage on a failed Dexterity save.",
+     "Cover the ground in difficult terrain for enemies that cuts them": "Enemies find the ground difficult, and take 10d8 Slashing or Psychic damage on a failed Dexterity save.",
      "Put your Ink Mark on every foe inside": "Every foe inside the area gains your Ink Mark.",
      "Summon two Living Illustrations": "Two Living Illustrations join the fight on your side."
     },
@@ -3371,6 +3593,22 @@
       "duration": {
        "kind": "hours",
        "amount": 1
+      },
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.ink",
+        "while_held": true,
+        "against": [
+         "restrained",
+         "incapacitated",
+         "silenced",
+         "ink_edict",
+         "affliction",
+         "true_name_calligraphy"
+        ]
+       }
       }
      }
     ],

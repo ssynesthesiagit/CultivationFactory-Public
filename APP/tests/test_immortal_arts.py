@@ -190,5 +190,5 @@ def test_concentration_of_a_second_ability_does_not_extend_ignites_burn():
         script(f.e, [19, 19, *[1] * 90])
         f.me_uses(name, FOE)
         lasts = {c.condition_id: c.expires_on for c in f.foe.conditions.values()}
-        assert lasts['condition:typed.burning'] == 'START_OF_SOURCE_NEXT_TURN'
+        assert lasts['condition:typed.burning'] not in (None, 'CONCENTRATION_END')
         assert lasts['condition:typed.restrained'] == 'CONCENTRATION_END'

@@ -20,13 +20,14 @@
 - **Vessel:** Any creature, weapon, armor, shield, tool, door, construct, or prepared medium able to carry a Mandate. Unattended mundane objects get no save; creatures resisting a hostile Mandate on themselves or worn gear roll a **Wisdom save** (unless another save is listed).
 - **Mandates (Imbue vs. Fray):** Paired commands—**Imbue** enhances a property; **Fray** degrades or suppresses it. Identical-property Mandates don't stack; opposing Mandates require an **Imbuement Check** (`d20 + PB + key mod`) against the existing DC to overwrite.
 - **Mandate Load:** Sustain **1 active Mandate** by default (`+1` at CL 5 via *Qi-Written Mandate*, `+1` with *Layered Mandate*, `+PB` at CL 15 via *Sovereign of the True Name*). Placing a new Mandate over your Load ends the oldest. **Set Mandates** (no Concentration) still count against Load unless noted.
+- **The Thing Believes It:** A Fray Mandate on a foe needs neither Concentration nor Mandate Load in a fight: what you named goes on believing it for **1 minute**. Its bearer, or a creature beside them, can use an **Action** to remind it what it is.
 
 ---
 
 ## Base Abilities
 
 ### Place Mandate & Fray Mandate
-**Action** | **Range:** 30 ft *(60 ft Qi; 120 ft CL 15)* | **Duration:** Concentration, up to 10 minutes
+**Action** | **Range:** 30 ft *(60 ft Qi; 120 ft CL 15)* | **Duration:** Concentration, up to 10 minutes *(Fray on a foe in a fight: 1 minute, no Concentration)*
 - **Place Mandate:** Apply **1 known Imbue option** to a willing Vessel or unattended object (cost `0 CP` unless the talent states otherwise).
 - **Fray Mandate:** Apply **1 known Fray option** to a hostile creature, construct, or worn item (Wisdom save negates). You may simultaneously drive **command-shock** into the vessel, dealing **Force damage** on a failed save (half on success):
   - **Mortal (CL 1–4):** `1d8 + key mod`
@@ -35,7 +36,7 @@
   - **Nascent Soul (CL 15–19):** `4d8 + key mod`
 
 ### Counter-Mandate & Read the Vessel
-- **Counter-Mandate (Action, 30 ft, 1 CP):** Roll an **Imbuement Check** vs an active buff, curse, enhancement, or Mandate's DC: on success, **end or suppress** it until the end of your next turn (and deal `2d8` Force backlash to the caster at CL 5+).
+- **Counter-Mandate (Action, 30 ft, 1 CP):** Roll an **Imbuement Check** vs an active buff, curse, enhancement, or Mandate's DC: on success, **end or suppress** it for **1 minute** (and deal `2d8` Force backlash to the caster at CL 5+).
 - **Read the Vessel (Action or 1 Minute, 30 ft / Touch):** Read a Vessel's surface properties, magical enchantments, active Mandates, or structural vulnerabilities.
 
 ---
@@ -46,7 +47,7 @@
 - **Tempered Equipment:** *Imbue (Temper):* Weapon/unarmed counts as magical with **`+½ PB`** to hit and damage; armor/shield gains **`+½ PB` AC**. *Fray (Untemper):* Reduce non-artifact weapon/armor bonuses by `½ PB` (min `−1`).
 - **Sharpen and Dull:** *Imbue (Sharpen):* Weapon crits on **19–20**, adds **`+PB` damage** (1/turn), or counts as silvered/jade/cold iron. *Fray (Dull):* Target weapon deals **`−PB` damage** (1/turn) and cannot score critical hits.
 - **Harden and Brittle:** *Imbue (Harden):* Object/armor/shield gains physical Resistance; wearer gains **`PB` Temp HP** at start of each turn. *Fray (Brittle):* Object/construct/armor loses physical Resistance, gains **Vulnerability to physical damage** against the next hit (or takes **`+1d8` Force**, `+2d8` CL 10).
-- **Elemental Mantle:** *Imbue:* Weapon/unarmed adds **`+1d6`** Acid, Cold, Fire, Lightning, Necrotic, Radiant, or Thunder once per turn (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15). *Fray (Elemental Fray):* Suppress one non-artifact elemental Resistance for 1 round.
+- **Elemental Mantle:** *Imbue:* Weapon/unarmed adds **`+1d6`** Acid, Cold, Fire, Lightning, Necrotic, Radiant, or Thunder once per turn (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15). *Fray (Elemental Fray):* Suppress one non-artifact elemental Resistance while the Mandate lasts.
 - **Quiet and Resound:** *Imbue (Quiet):* Muffle sound (Advantage Stealth; Disadvantage to hear). *Fray (Resound):* Amplify sound (Disadvantage Stealth; **`+1d8` Thunder** on next sonic/impact hit).
 - **Lighten and Burden:** *Imbue (Lighten):* Halve weight, double carry capacity, Advantage jumping/climbing (weightless Tiny CL 5 / Small CL 10). *Fray (Burden):* Double weight, `−10 ft` Speed, Disadvantage Athletics/Acrobatics.
 - **Quicken and Slow:** *Imbue (Quicken):* **`+10 ft` Speed** (`+15` CL 5, `+20` CL 10, `+25` CL 15). *Fray (Slow):* Halve one Speed (**+1 CP** blocks Dash and Reactions).
@@ -96,7 +97,7 @@ Choose one Mandate family when activating:
 - **Mass Mandate (+2 CP):** Apply one Imbue or Fray to up to **`PB` targets** at once (uses half Load, rounded up).
 - **True Tempering Command (*Tempered Equipment*):** Add a signature upgrade to *Temper*: **Hungry Edge** (`+key mod` damage 1/turn), **Guardian Shell** (`−PB` damage 1/round), **Steady Tool** (floor 10 on checks), **Hidden Quality** (concealed Mandate), or **Sect Mark** (the Vessel displays your sect, clan, personal, or scripture mark and grants Advantage on checks to be recognized as legitimate by allies who know it).
 - **Heavy-Light Field (*Lighten and Burden*, Action, 60 ft, 20-ft sphere, Conc 1 min, 3 CP):** **Light Field** (half weight, Advantage jumping, safe slow fall) or **Heavy Field** (enemy difficult terrain, `5d8` Force, `7d8` CL 15, and **Prone** on failed Strength save).
-- **Suppress Item Spirit (*Counter-Mandate*, +1 CP) & Awaken Vessel Spirit (3 CP, 24 hours):** Suppress a magic item property, construct action, or item bonus for 2 rounds (*Suppress*); awaken a 24-hour autonomous vessel spirit (*Awaken*).
+- **Suppress Item Spirit (*Counter-Mandate*, +1 CP) & Awaken Vessel Spirit (3 CP, 24 hours):** Suppress a magic item property, construct action, or item bonus for **1 minute** (*Suppress*); awaken a 24-hour autonomous vessel spirit (*Awaken*).
 
 ### Wake the Whole Rack
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
@@ -127,14 +128,14 @@ The weapons of up to `PB` willing creatures wake. Once per turn, a hit with a wo
 **Prerequisite:** CL 17+, *Sovereign of the True Name of Things*, naming scripture | **Action** | **Range:** 300 ft | **Area:** 120-ft sphere or 1 colossal Vessel | **Duration:** 1 minute | **Cost:** 10 CP | **Use Limit:** Once per week
 Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) or suffer **`15d10` Force shock** (half on success) as reality obeys **two** declared laws simultaneously for 1 minute:
 - **All Steel Forgets Its Edge** (enemy weapons deal half damage and cannot crit); **All Walls Forget Their Hardness** (enemy Barriers/structures lose Resistance and Immunity); **All Footsteps Become Lead** (enemies cannot fly/Dash and Speed is halved); **All Allied Gear Becomes Sovereign** (every ally's weapon and armor gains `+3` hit/damage/AC, ignores non-Secret Resistance, and deals **`+CL` bonus damage** once before the duration ends).
-- You may instead declare one of the following **Renaming Edicts** across the area until the end of your next turn:
+- You may instead declare one of the following **Renaming Edicts** across the area for **1 minute**:
   - **All Blades Remember Hunger:** Willing allies' weapons count as magical, bypass Resistance to Bludgeoning, Piercing, and Slashing damage, and add **`+CL` bonus damage** once before the edict ends; hostile weapons must save or become **Dull**.
-  - **All Armor Forgets Mercy:** Willing allies' armor and shields reduce incoming damage by **`PB + key mod`**; hostile armor and shields must save or lose magical AC bonuses until the end of your next turn.
+  - **All Armor Forgets Mercy:** Willing allies' armor and shields reduce incoming damage by **`PB + key mod`**; hostile armor and shields must save or lose magical AC bonuses as long.
   - **All Weight Obeys My Palm:** Pick a compass bearing, up, down, inward or outward. Each creature failing a Strength save falls or slides up to **60 feet** that way, suffering collisions.
-  - **All Voices Are Mine to Permit:** Willing allies speak, issue commands, and use verbal techniques across noise, silence, or distance inside the area; hostile creatures must save or be unable to speak clearly, supply Verbal components, or speak command words until the end of your next turn.
-  - **All Vessels Wake and Bow:** Call every enemy's gear to heel. Each foe saves (Wisdom) or drops a held item and loses Reactions through your next turn. Outside a fight, unattended objects up to Large obey one simple order until the end of your next turn.
-  - **All Weakness Becomes Obvious:** Until the end of your next turn, you and allies inside know each perceivable enemy's lowest ability score, and its first saving throw with that ability before the edict ends suffers **Disadvantage**.
-  - **All False Nature Is Denied:** Pick one ongoing enhancement, degradation, polymorph, item buff, weight change, speed alteration, false vigor, or animated-object effect on each enemy in the area and roll one Imbuement Check against the highest relevant DC to suppress all chosen effects until the end of your next turn.
+  - **All Voices Are Mine to Permit:** Willing allies speak, issue commands, and use verbal techniques across noise, silence, or distance inside the area; hostile creatures must save or be unable to speak clearly, supply Verbal components, or speak command words for up to 1 minute (the save again at the end of each of its turns ends it).
+  - **All Vessels Wake and Bow:** Call every enemy's gear to heel. Each foe saves (Wisdom) or drops a held item and loses Reactions for up to 1 minute (the save again at the end of each of its turns ends it). Outside a fight, unattended objects up to Large obey one simple order as long.
+  - **All Weakness Becomes Obvious:** You and allies inside know each perceivable enemy's lowest ability score, and its first saving throw with that ability before the edict ends suffers **Disadvantage**.
+  - **All False Nature Is Denied:** Pick one ongoing enhancement, degradation, polymorph, item buff, weight change, speed alteration, false vigor, or animated-object effect on each enemy in the area and roll one Imbuement Check against the highest relevant DC to suppress all chosen effects while the edict lasts.
 
 ---
 
@@ -142,7 +143,7 @@ Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) 
 
 ### The Reverse Inscription *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy within 60 feet passes its save against your Fray Mandate | **Cost:** 4 CP
-Turn the rejected command into an Imbue on a willing ally within 60 feet, free of Concentration and Load through your next turn. Its next weapon hit deals **`8d10` extra Force**.
+Turn the rejected command into an Imbue on a willing ally within 60 feet, free of Concentration and Load for **1 minute**. Its next weapon hit in that time deals **`8d10` extra Force**.
 
 ---
 

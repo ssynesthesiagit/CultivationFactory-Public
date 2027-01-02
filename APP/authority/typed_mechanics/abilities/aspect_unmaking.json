@@ -129,7 +129,7 @@
         "mark": "Black Trace Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -272,7 +272,7 @@
         "mark": "Black Trace Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -579,7 +579,68 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "limit": "none",
+    "name": "What Is Unmade Stays Unmade",
+    "event": "effect_ended",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.unmaking"
+    ],
+    "effects": [
+     {
+      "type": "ability_lockout",
+      "mode": "barred",
+      "pick": "made_it",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "limit": "none",
+    "name": "What Is Unmade Stays Unmade",
+    "event": "structure_destroyed",
+    "by": "self",
+    "on": "enemy",
+    "with": [
+     "tianxia.aspect.unmaking"
+    ],
+    "effects": [
+     {
+      "type": "ability_lockout",
+      "mode": "barred",
+      "pick": "made_it",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "limit": "none",
+    "name": "What Is Unmade Stays Unmade",
+    "event": "any_drop_to_zero",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.unmaking"
+    ],
+    "effects": [
+     {
+      "type": "ability_lockout",
+      "mode": "barred",
+      "pick": "made_it",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
  },
  "tianxia.talent.unmaking.bitter_release_overdraw": {
   "activation": {
@@ -645,18 +706,18 @@
       "type": "choose_effects",
       "options": [
        {
-        "label": "No Hit Point recovery",
+        "label": "It cannot regain Hit Points for 1 minute",
         "effects": [
          {
           "type": "healing_reduction",
           "applies_to": "target",
           "amount": "none",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
        {
-        "label": "Disadvantage on the next Constitution save",
+        "label": "Disadvantage on its next Constitution save within 1 minute",
         "effects": [
          {
           "type": "disadvantage",
@@ -669,17 +730,21 @@
            ],
            "against": []
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
        {
-        "label": "No Reactions",
+        "label": "No Reactions (Constitution save ends)",
         "effects": [
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }
@@ -750,26 +815,46 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "attack"
-        },
-        "duration": "until_end_of_next_turn"
-       },
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "Concentration saves",
-        "roll_target": {
-         "kind": "concentration",
-         "next": false,
-         "preview": {
-          "kind": "save",
-          "group": "Concentration saves"
+        "type": "rider_repeat_group",
+        "name": "Crack the Name of the Tool",
+        "duration": "one_minute",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "cracked_name",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Crack the Name of the Tool: it answers to its name only haltingly"
+          },
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack"
+          },
+          "duration": "one_minute"
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "Concentration saves",
+          "roll_target": {
+           "kind": "concentration",
+           "next": false,
+           "preview": {
+            "kind": "save",
+            "group": "Concentration saves"
+           }
+          },
+          "duration": "one_minute"
          }
-        },
-        "duration": "until_end_of_next_turn"
+        ]
        }
       ]
      }
@@ -798,26 +883,46 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "attack"
-        },
-        "duration": "until_end_of_next_turn"
-       },
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "Concentration saves",
-        "roll_target": {
-         "kind": "concentration",
-         "next": false,
-         "preview": {
-          "kind": "save",
-          "group": "Concentration saves"
+        "type": "rider_repeat_group",
+        "name": "Crack the Name of the Tool",
+        "duration": "one_minute",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "cracked_name",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Crack the Name of the Tool: it answers to its name only haltingly"
+          },
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack"
+          },
+          "duration": "one_minute"
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "Concentration saves",
+          "roll_target": {
+           "kind": "concentration",
+           "next": false,
+           "preview": {
+            "kind": "save",
+            "group": "Concentration saves"
+           }
+          },
+          "duration": "one_minute"
          }
-        },
-        "duration": "until_end_of_next_turn"
+        ]
        }
       ]
      }
@@ -918,7 +1023,11 @@
           "type": "healing_reduction",
           "amount": "none",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "on_success": [
@@ -1025,7 +1134,9 @@
        "name": "Unmaking Check"
       },
       "section": "all",
-      "until": "start_of_your_next_turn",
+      "until": {
+       "rounds": 10
+      },
       "on_failure": [
        {
         "type": "gain_resource",
@@ -1088,7 +1199,7 @@
         "group": "its next check"
        }
       },
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1171,7 +1282,7 @@
       "count": 1,
       "options": [
        {
-        "label": "5d10 to its creator",
+        "label": "7d10 to its creator (9d10 from Cultivation Level 15)",
         "effects": [
          {
           "type": "damage",
@@ -1201,7 +1312,7 @@
         ]
        },
        {
-        "label": "5d10 to the defense: it shatters",
+        "label": "7d10 to the defense (9d10 from Cultivation Level 15): it shatters",
         "effects": [
          {
           "type": "pending_technique_result",
@@ -1219,6 +1330,13 @@
             "broken": true
            }
           ]
+         },
+         {
+          "type": "ability_lockout",
+          "mode": "barred",
+          "pick": "triggering",
+          "applies_to": "target",
+          "duration": "one_minute"
          }
         ]
        }
@@ -1271,7 +1389,7 @@
         "type": "break_guard",
         "applies_to": "target",
         "shield": true,
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1580,13 +1698,13 @@
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "condition": "no_cp_regain",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "if_creature_kind",
@@ -2079,18 +2197,18 @@
     "ability": "con",
     "on_fail": [
      {
-      "type": "next_attack_ac",
+      "type": "ac_bonus",
       "applies_to": "target",
-      "amount": -2,
-      "duration": "until_start_of_your_next_turn"
+      "flat": -2,
+      "duration": "one_minute"
      }
     ],
     "on_success": [
      {
-      "type": "next_attack_ac",
+      "type": "ac_bonus",
       "applies_to": "target",
-      "amount": -1,
-      "duration": "until_start_of_your_next_turn"
+      "flat": -1,
+      "duration": "one_minute"
      }
     ]
    }
@@ -2110,18 +2228,18 @@
      "ability": "con",
      "on_fail": [
       {
-       "type": "next_attack_ac",
+       "type": "ac_bonus",
        "applies_to": "target",
-       "amount": -2,
-       "duration": "until_start_of_your_next_turn"
+       "flat": -2,
+       "duration": "one_minute"
       }
      ],
      "on_success": [
       {
-       "type": "next_attack_ac",
+       "type": "ac_bonus",
        "applies_to": "target",
-       "amount": -1,
-       "duration": "until_start_of_your_next_turn"
+       "flat": -1,
+       "duration": "one_minute"
       }
      ]
     }
@@ -2164,7 +2282,7 @@
        "type": "condition",
        "condition": "no_cp_regain",
        "applies_to": "target",
-       "duration": "until_end_of_next_turn"
+       "duration": "one_minute"
       },
       {
        "roll_target": {
@@ -2189,7 +2307,7 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "Constitution saving throws to maintain Concentration",
-       "duration": "until_end_of_next_turn"
+       "duration": "one_minute"
       },
       {
        "type": "reaction_denied",
@@ -2201,7 +2319,11 @@
        "condition": "none",
        "distance_ft": 0,
        "on": "",
-       "duration": "until_end_of_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
@@ -2296,7 +2418,11 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2539,7 +2665,12 @@
          },
          {
           "type": "same_effects",
-          "from": "mark"
+          "from": "mark",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -2655,7 +2786,7 @@
       "type": "speed",
       "applies_to": "target",
       "amount": -5,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -2673,7 +2804,7 @@
       "type": "speed",
       "applies_to": "target",
       "amount": -10,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -2710,28 +2841,32 @@
       "type": "choose_effects",
       "options": [
        {
-        "label": "No Reactions",
+        "label": "No Reactions (Constitution save ends)",
         "effects": [
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
        {
-        "label": "No CP recovery",
+        "label": "No CP recovery for 1 minute",
         "effects": [
          {
           "type": "condition",
           "applies_to": "target",
           "condition": "no_cp_regain",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
        {
-        "label": "Disadvantage maintaining a stance or form",
+        "label": "Disadvantage maintaining a stance or form for 1 minute",
         "effects": [
          {
           "type": "disadvantage",
@@ -2745,7 +2880,7 @@
             "group": "Concentration saves"
            }
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -3340,18 +3475,18 @@
     "type": "healing_reduction",
     "amount": "none",
     "applies_to": "target",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "condition",
     "applies_to": "target",
     "condition": "no_cp_regain",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "deny_temp_hp",
     "applies_to": "target",
-    "expires_on": "END_OF_SOURCE_NEXT_TURN"
+    "duration": "one_minute"
    },
    {
     "type": "object_damage",
@@ -3590,13 +3725,13 @@
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "condition": "no_cp_regain",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -3637,7 +3772,7 @@
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -3709,7 +3844,33 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "limit": "none",
+    "name": "Wound That Refuses",
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL",
+     "TAL_UNMAKING_BLACK_TRACE"
+    ],
+    "effects": [
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "duration": "one_minute"
+     },
+     {
+      "type": "deny_temp_hp",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
  },
  "version.unmaking.ashless_mercy_doctrine": {
   "activation": {

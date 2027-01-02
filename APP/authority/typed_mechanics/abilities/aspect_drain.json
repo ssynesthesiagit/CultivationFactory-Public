@@ -279,7 +279,7 @@
         "type": "state",
         "applies_to": "self",
         "name": "rooted_feet",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "forced_movement"
@@ -287,9 +287,18 @@
         }
        },
        {
-        "type": "cannot_stand",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "label": "Cannot stand"
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "cannot_stand",
+        "condition_data": {
+         "label": "Cannot stand from Prone",
+         "cannot_stand": true
+        },
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "wheel": "root"
@@ -342,7 +351,7 @@
         "type": "state",
         "applies_to": "self",
         "name": "fed_fire",
-        "duration": "until_end_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {},
         "other_end": "target"
        }
@@ -406,7 +415,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }
@@ -423,7 +436,7 @@
          "kind": "attack",
          "next": true
         },
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "advantage",
@@ -433,7 +446,7 @@
          "next": true,
          "vs": "target"
         },
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "wheel": "eye"
@@ -458,10 +471,30 @@
          "kind": "save",
          "next": true
         },
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "wheel": "crown"
+     }
+    ],
+    "taken": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "short_of_breath",
+      "duration": "one_minute",
+      "label": "Short of Breath",
+      "rule": {
+       "healing_halved": true,
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.drain",
+        "abilities": [
+         "CON"
+        ]
+       }
+      }
      }
     ]
    },
@@ -523,6 +556,25 @@
     ],
     "weapon": true,
     "while": "fed_fire"
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "to": "actor",
+    "actor": [
+     "short_of_breath",
+     "not acted"
+    ],
+    "limit": "none",
+    "name": "Short of Breath",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.short_of_breath"
+     }
+    ]
    }
   ],
   "wheel_power": true
@@ -703,7 +755,7 @@
       "type": "state",
       "applies_to": "target",
       "name": "sealed_wound",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "healing_denied": true
       }
@@ -806,7 +858,7 @@
      {
       "type": "transfer_speed",
       "feet": 20,
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "spread": true
@@ -835,17 +887,17 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "silenced",
-      "duration": "until_end_of_next_turn"
-     },
-     {
-      "type": "state",
-      "applies_to": "target",
-      "name": "held_breath",
-      "duration": "until_end_of_next_turn",
-      "rule": {
-       "bars_named": [
-        "breath weapon"
-       ]
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      },
+      "condition_data": {
+       "rule": {
+        "bars_named": [
+         "breath weapon"
+        ]
+       }
       }
      },
      {
@@ -1098,7 +1150,19 @@
       "condition": "state.carry_poisoned"
      }
     ],
-    "transfer": "poisoned"
+    "transfer": "poisoned",
+    "passes": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "poisoned",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ]
    }
   ],
   "wheel_power": true,
@@ -1174,7 +1238,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "frightened",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "choose_effects",
@@ -1269,15 +1337,20 @@
       "type": "state",
       "applies_to": "target",
       "name": "bruised",
-      "duration": "until_end_of_next_turn",
+      "duration": "one_minute",
       "rule": {
        "attacks_have": "DISADVANTAGE",
        "concentration_mode": "DISADVANTAGE",
        "no_wheel_moves": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      },
      {
-      "type": "borrow_die"
+      "type": "borrow_die",
+      "duration": "one_minute"
      }
     ],
     "cp": 3
@@ -1459,7 +1532,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "extra_targets",
@@ -1738,7 +1815,7 @@
       "type": "state",
       "applies_to": "target",
       "name": "emptied",
-      "duration": "until_end_of_next_turn",
+      "duration": "one_minute",
       "rule": {
        "no_concentration": true
       }
@@ -1758,7 +1835,7 @@
       "type": "state",
       "applies_to": "self",
       "name": "steady",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {}
      }
     ]
@@ -1843,7 +1920,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "silenced",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -1874,7 +1955,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "silenced",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
        },
        {
         "type": "if_state",
@@ -1885,7 +1970,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          }
         ]
        }
@@ -2011,7 +2100,19 @@
       "condition": "state.carry_dazed"
      }
     ],
-    "transfer": "dazed"
+    "transfer": "dazed",
+    "passes": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "dazed",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ]
    },
    {
     "type": "granted_weapon_attack",
@@ -2078,7 +2179,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "restrained",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2250,7 +2355,11 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ]
      }
@@ -2324,7 +2433,7 @@
       "type": "state",
       "name": "stolen_heartbeat",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "traced": 30
       }
@@ -2356,7 +2465,7 @@
       "type": "state",
       "applies_to": "target",
       "name": "tight_grip",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "escape_disadvantage": true
       }

@@ -1,4 +1,102 @@
 {
+ "FLOWERS_BASE_WHAT_BLOOMS_SEEDS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_removed",
+    "by": "any",
+    "on": "any",
+    "conditions": [
+     "blossom"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": 1,
+      "within_ft_of_first": 10,
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "choice_name": "What Blooms, Seeds",
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Blossom",
+        "duration": {
+         "kind": "one_hour"
+        }
+       },
+       {
+        "type": "escape_option",
+        "applies_to": "target",
+        "guards": [
+         "mark:Blossom"
+        ],
+        "kind": "certain",
+        "name": "Pluck Blossom"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "spend_mark",
+     "any_drop_to_zero"
+    ],
+    "by": "any",
+    "on": "any",
+    "mark": "Blossom",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": 1,
+      "within_ft_of_first": 10,
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "choice_name": "What Blooms, Seeds",
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Blossom",
+        "duration": {
+         "kind": "one_hour"
+        }
+       },
+       {
+        "type": "escape_option",
+        "applies_to": "target",
+        "guards": [
+         "mark:Blossom"
+        ],
+        "kind": "certain",
+        "name": "Pluck Blossom"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "FLOWERS_BASE_FRAGRANCE": {
   "activation": {
    "economy": "action",
@@ -640,8 +738,15 @@
       "condition": "blinded",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -936,7 +1041,7 @@
         "type": "healing_reduction",
         "amount": "half",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1188,7 +1293,15 @@
         "type": "condition",
         "condition": "poisoned",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -1292,7 +1405,15 @@
           "type": "condition",
           "condition": "poisoned",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -1377,7 +1498,15 @@
         "type": "condition",
         "condition": "poisoned",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2103,8 +2232,15 @@
             "condition": "poisoned",
             "distance_ft": 0,
             "on": "",
-            "duration": "until_start_of_next_turn",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
+            "duration": {
+             "kind": "minutes",
+             "amount": 1,
+             "concentration": false
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -2438,9 +2574,17 @@
           "type": "condition",
           "condition": "drowsy",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "condition_data": {
            "speed_delta": -10
+          },
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
           }
          }
         ],
@@ -2693,7 +2837,7 @@
     "condition": "ignore_difficult",
     "distance_ft": 0,
     "on": "",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "movement",
@@ -2873,11 +3017,19 @@
       "type": "condition",
       "condition": "charmed",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "condition_data": {
        "rule": {
         "attacks_have": "DISADVANTAGE"
        }
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
       }
      }
     ],
@@ -2900,8 +3052,11 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "its next attack roll",
-      "duration": "until_end_of_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ],
     "applies_to": "enemies_in_area"
@@ -2991,8 +3146,15 @@
       "condition": "poisoned",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -3078,13 +3240,21 @@
       "type": "condition",
       "condition": "drowsy",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "condition_data": {
        "speed_delta": -10,
        "label": "Drowsy: Speed -10 feet, no Reactions, Disadvantage on Wisdom (Perception) checks",
        "rule": {
         "concentration_mode": null
        }
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      }
     ],

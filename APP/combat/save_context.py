@@ -517,7 +517,7 @@ def pick(engine: Any, owner: Any, key: str, name: str, options: list[str], *,
 
 def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     """Ordinary Help: the actor distracts its target, and its chooser picks one ally that gains
-    Advantage on its next attack against that target before the start of the actor's next turn.
+    Advantage on its next attack against that target before the start of the actor's next turn (or for the row's ``duration``).
 
     General seam for any typed Help action (an ordinary creature's Help, a commanded
     summon's Help): the row names only the kind; the prompt, the ally list and the expiry
@@ -553,14 +553,15 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
         subject=ctx.target, intent=ctx.intent, automatic=bool(row.get("seen_by_ft")) or ai_controlled(ctx.engine, ctx.actor),
         optional=False, labels={a.entity_id: a.display_name for a in allies},
         preferred=ids[:1], trigger=f'{ctx.actor.display_name} distracts {ctx.target.display_name}',
-        choose=f'Choose an ally to gain Advantage on its next attack against {ctx.target.display_name} before the start of {ctx.actor.display_name}\'s next turn.',
+        choose=f'Choose an ally to gain Advantage on its next attack against {ctx.target.display_name} '
+               + ('within 1 minute.' if row.get("duration") else f'before the start of {ctx.actor.display_name}\'s next turn.'),
         prompt_context={'cost': 'No action.' if row.get("seen_by_ft") or row.get("free") else 'Using Help costs the helper its Action; no cultivation points.'})
     if not chosen:
         return
     ally = ctx.engine.state.actors[chosen[0]]
     ctx.engine._add_modifier(ally, ctx.source, 'attack_mode_vs', 'SET',
         f'ADVANTAGE:{ctx.target.entity_id}', 'NEXT_ATTACK',
-        expires_on=holder_next_turn(ctx.actor))
+        expires_on=effect_expiry(ctx, row, ally) if row.get("duration") else holder_next_turn(ctx.actor))
     if row.get("effects"):  # what else the helped ally gets
         from dataclasses import replace
         from .typed_executor import run_effects

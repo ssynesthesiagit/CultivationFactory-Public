@@ -62,7 +62,8 @@
      {
       "type": "condition",
       "condition": "burning",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": "one_minute"
      }
     ],
     "on_success": [

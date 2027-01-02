@@ -193,18 +193,21 @@ def test_the_first_anchor_is_enough_to_lay_the_road_and_travel_it():
     assert {(z.center.x, z.center.y) for z in zones.owned(f.e, f.me, "read the dragon vein")} == {(3, 5), (9, 5)}
 
 
-def test_ending_the_fray_in_a_burst_releases_its_concentration():
+def test_a_burst_ends_the_fray_it_feeds_on():
     f = Fight(_aspect("imbuement", "tianxia.talent.imbuement.a_vessel_can_hold_only_so_much"), cl=33, qi=20)
     foundation_fight.script(f.e, [1] * 60)
+    def frayed():
+        return any("frayed" in c.condition_id for c in f.foe.conditions.values())
+
     f.me_uses("Fray Mandate", FOE)
-    assert f.me.concentration
+    assert frayed() and not f.me.concentration  # in a fight it holds by itself
     from combat.event_filters import needs_met
     burst = next(a for a in f.e.action_catalog.values() if a.display_name == "A Vessel Can Hold Only So Much")
     f.e.state.current_actor_id = FOE
     assert needs_met(f.e, f.me, None, burst) is False
     before = f.foe.current_hp
     f.me_uses(burst.display_name, FOE)
-    assert before - f.foe.current_hp == 30 and not f.me.concentration
+    assert before - f.foe.current_hp == 30 and not frayed()
 
 
 def test_a_lost_concentration_entry_gives_the_ally_a_free_cast(monkeypatch):

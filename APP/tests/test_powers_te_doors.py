@@ -57,6 +57,15 @@ def test_a_sealed_door_is_forced_open(monkeypatch, ability, button, force):
         assert bool(f.e.state.objects[DOOR].component["door_open"]) == bool(opened)
 
 
+# A seal for a door stays one when another talent gives its user something on the same button.
+def test_a_door_seal_is_not_offered_at_a_creature(monkeypatch):
+    pick(monkeypatch)
+    f = fight(["TAL_WAX_PRESS_SEAL", T + "wax.guiding_candle_wick_talent"], door=(2, 6))
+    ready(f.e)
+    aims = {t for c in f.e.legal_candidates() if "Closing Seal" in c.display_name for t in c.target_ids}
+    assert aims == {DOOR}
+
+
 # A technique that breaks structures breaks doors and walls raised by powers alike.
 @pytest.mark.parametrize("button", ["Falling Star", "Heaven-Uprooting Staff"])
 def test_a_blast_breaks_a_door_and_a_raised_wall(monkeypatch, button):
@@ -154,14 +163,16 @@ def test_a_chosen_result(monkeypatch, ability, button, dice, target, word, read)
     assert read(f)
 
 
-# Frightful Roar: one minute only for a creature that was already Frightened.
+# Frightful Roar: up to one minute, and harder to resist for a creature that was already Frightened.
 @pytest.mark.parametrize("already", [False, True])
 def test_frightful_roar(already):
     f = fight([T + "warleader.frightful_roar_shout_expend_focus"], focus=1, frightened=already)
     before = set(f.foe.conditions)
     press(f, "Frightful Roar", dice=ONES, target=None)
     ends = {held.expires_on for key, held in f.foe.conditions.items() if key not in before and "frightened" in held.condition_id}
-    assert ends == {"END_OF_SOURCE_TURN_AT:3"} | ({"START_OF_SLOT_AT:11:0"} if already else set())  # my next turn; ten rounds
+    assert ends == {"START_OF_SLOT_AT:11:0"}
+    save = next(e.payload for e in f.e.events if e.event_type == "SAVE_ROLLED" and e.actor_id == FOE)
+    assert (save["mode"] == "DISADVANTAGE") == already
 
 
 # World-Circuit Severance ends an enemy's helpful effect, or silences it for a round when the check fails.

@@ -1,4 +1,126 @@
 {
+ "WATER_BASE_THE_BREATH_RUNS_OUT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "on": "enemy",
+    "conditions": [
+     "restrained"
+    ],
+    "aspects": [
+     "tianxia.aspect.water"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Held Under",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "lasts_while": "restrained"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "marked held under|marked under the tide",
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "undead",
+       "construct",
+       "elemental",
+       "plant",
+       "ooze"
+      ],
+      "effects": [],
+      "else": [
+       {
+        "type": "mark",
+        "mark": "Breath Spent",
+        "applies_to": "target",
+        "stacking": 3,
+        "duration": {
+         "kind": "until_removed"
+        },
+        "lasts_while": "marked held under|marked under the tide"
+       },
+       {
+        "type": "if_marked",
+        "mark": "Breath Spent",
+        "least": 2,
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "No Voice",
+          "applies_to": "target",
+          "harmful": true,
+          "duration": {
+           "kind": "until_removed"
+          },
+          "rule": {
+           "silenced": true
+          },
+          "lasts_while": "marked 2 breath spent"
+         }
+        ]
+       },
+       {
+        "type": "if_marked",
+        "mark": "Breath Spent",
+        "least": 3,
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Drowning",
+          "applies_to": "target",
+          "harmful": true,
+          "duration": {
+           "kind": "until_removed"
+          },
+          "rule": {
+           "save_against": {
+            "mode": "DISADVANTAGE",
+            "against": [
+             "restrained"
+            ]
+           }
+          },
+          "lasts_while": "marked 3 breath spent"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "2*pb",
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
   "activation": {
    "economy": "action",
@@ -249,6 +371,28 @@
           "type": "reaction_denied",
           "applies_to": "enemies_in_area",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Under the Tide",
+          "applies_to": "enemies_in_area",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "lasts_while": "inside when the sea forgets the shore"
+         },
+         {
+          "type": "mark",
+          "mark": "Breath Spent",
+          "applies_to": "enemies_in_area",
+          "stacking": 3,
+          "duration": {
+           "kind": "until_removed"
+          },
+          "lasts_while": "marked held under|marked under the tide",
+          "count": 3
          }
         ],
         "id": "drowning_pressure",
@@ -606,7 +750,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -701,7 +847,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -806,7 +954,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -872,7 +1022,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -911,7 +1063,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -1005,7 +1159,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -1109,7 +1265,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -1174,7 +1332,9 @@
           "mark": "Soaked",
           "applies_to": "enemies_in_area",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ]
@@ -1317,7 +1477,8 @@
       "mark": "Soaked",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -1453,7 +1614,9 @@
          "mark": "Soaked",
          "applies_to": "enemies_in_area",
          "duration": {
-          "kind": "until_end_of_your_next_turn"
+          "kind": "minutes",
+          "amount": 1,
+          "concentration": false
          }
         }
        ]
@@ -1616,7 +1779,7 @@
       "type": "advantage",
       "applies_to": "ally",
       "on": "its next Constitution saving throw",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "save",
        "next": true,
@@ -1701,7 +1864,8 @@
       "type": "object_mark",
       "applies_to": "object",
       "mark": "Scouring Erosion",
-      "doubles": "water"
+      "doubles": "water",
+      "duration": "one_minute"
      }
     ]
    },
@@ -1714,7 +1878,7 @@
       "type": "ac_bonus",
       "applies_to": "target",
       "amount": -2,
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -1868,7 +2032,8 @@
         "applies_to": "target",
         "mark": "Soaked",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -1936,7 +2101,8 @@
         "applies_to": "target",
         "mark": "Soaked",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -2239,7 +2405,9 @@
         "mark": "Soaked",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -2254,7 +2422,9 @@
         "mark": "Soaked",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        },
        {
@@ -2346,7 +2516,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2441,7 +2613,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2546,7 +2720,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2612,7 +2788,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2651,7 +2829,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2745,7 +2925,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2849,7 +3031,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -2914,7 +3098,9 @@
              "mark": "Soaked",
              "applies_to": "enemies_in_area",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
              }
             }
            ]
@@ -3353,7 +3539,8 @@
         "mark": "Soaked",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
@@ -3364,9 +3551,7 @@
          "kind": "incoming_attack",
          "next": true
         },
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        }
+        "duration": "one_minute"
        }
       ]
      }
@@ -4849,7 +5034,8 @@
         "mark": "Soaked",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -4935,7 +5121,8 @@
         "mark": "Soaked",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -5514,7 +5701,8 @@
       "applies_to": "target",
       "mark": "Soaked",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -5545,7 +5733,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside the wave comes home",
       "effects": [
        {
@@ -5590,7 +5778,8 @@
           "applies_to": "target",
           "mark": "Soaked",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          },
          {

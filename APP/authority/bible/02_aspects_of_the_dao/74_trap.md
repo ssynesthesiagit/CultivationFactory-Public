@@ -29,6 +29,7 @@
 ### Traps Training & Set Trap
 - **Traps Training:** Gain proficiency with **Thieves' Tools** (or a bonus Mortal Way of Traps talent if already proficient), plus **Set Trap** and all three **Base Trap Patterns**.
 - **Set Trap *(1-min Ritual for 1-hour duration, 0 Focus; OR Action + expend Martial Focus for 1-min combat duration)*:** Anchor a temporary trap in an unoccupied legal space within reach using Thieves' Tools.
+- **The Longer It Waits:** At the start of every round of a fight, each armed trap of yours gains one damage die, up to **`PB`**: the trap's own die, or **`1d6` Piercing** if it has none. Whoever sets it off takes them all when the trap hits it, when it fails its save, or at once if the trap asks for neither. A trap that stays armed then begins anew. A trap you set before the fight has all of them from the start.
 
 ### The Three Base Trap Patterns
 1. **Dart Mechanism *(Dart)*:** Fires a dart/blade/bolt up to **90 feet** in a set line when triggered (ranged **Cultivation Attack**): **`1d6 + key mod` Piercing** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15; carries coated poisons like a weapon).
@@ -47,7 +48,7 @@
 
 ### Snare, Trigger & Deployment Talents
 - **Alarm Trap *(Snare)*:** Loud bell/whistle audible across **300 feet**.
-- **Flash Trap *(Snare)*:** Creatures within 5 feet make a Dex save or are **Blinded** until the end of their next turn.
+- **Flash Trap *(Snare)*:** Creatures within 5 feet make a Dex save or are **Blinded** for 1 minute (Dex save at the end of each of its turns ends it).
 - **Noose *(Snare)*:** Dex save or **Restrained** and **cannot speak, breathe, or use Verbal components** until escaping.
 - **Terrain Trap *(Snare)*:** Bursts into a **10-ft-radius Difficult Terrain** field of wire/caltrops for 1 minute (may trigger immediately on placement).
 - **Razor Wire *(Snare)*:** Adds **`1d6` Slashing** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) to *Tripwire* failures.
@@ -91,7 +92,7 @@ Every shadow, crack, and floorboard inside 30 feet hides a gleaming wire:
 **Prerequisite:** CL 10+
 - **Interlocking Lattice:** Permanently increase active trap limit by **`+PB`**; disarming one trap leaves adjacent traps concealed until searched.
 - **Pursuit Lattice *(Prereq: Stop, Drop, and Control)*:** Set **2 traps** instead.
-- **Falling-Sky Mechanism *(Prereq: Aerial Rigging)*:** Angle *Dart Mechanism* vertically/diagonally—hitting a flying foe forces a Str save or drops its **Fly Speed to 0**.
+- **Falling-Sky Mechanism *(Prereq: Aerial Rigging)*:** Angle *Dart Mechanism* vertically/diagonally—hitting a flying foe forces a Str save or drops its **Fly Speed to 0** for 1 minute (Str save at the end of each of its turns ends it).
 - **Prepared Escape Route *(Reaction)*:** Whenever any trap triggers within 30 feet, move **half your Speed** without Opportunity Attacks from the victim.
 
 ### The Floor Tilts *(Deployment)*
@@ -149,7 +150,7 @@ Fit up to five of your Dart Mechanisms with retrieval cords. A dart that misses 
 - **Script-Sealed Mechanist *(Restricted Power Variant)*:** Replace Martial Focus with **CP** (spend 1 CP wherever Focus is required) and unlock **Script Talents**:
   - **Magic Trigger *(CL 5+)*:** Rig activated magic items/talismans into *Activation Trap*.
   - **Scripted Release *(Prereq: Magic Trigger, CL 10+)*:** Store any Action/Bonus-Action technique you know (paying its CP) directly inside an *Activation Trap*.
-  - **Thaumic Sink *(Secret Script, CL 17+, 8 CP, 1/LR)*:** Create an **Antimagic Trap**—either a Dart locking 1 struck foe inside personal Antimagic until end of next turn (Action to pull out) OR a 10-ft-radius **Antimagic Field** sphere until end of next turn.
+  - **Thaumic Sink *(Secret Script, CL 17+, 8 CP, 1/LR)*:** Create an **Antimagic Trap**—either a Dart locking 1 struck foe inside personal Antimagic for 1 minute (it, or a creature beside it, can use an Action to pull the dart out) OR a 10-ft-radius **Antimagic Field** sphere for 1 minute.
 
 ---
 

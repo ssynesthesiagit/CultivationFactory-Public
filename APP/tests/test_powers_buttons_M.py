@@ -208,3 +208,19 @@ def test_battering_ram_and_living_weapon_use_strength_for_damage(monkeypatch):
     before = f.ally.current_hp
     assert lost(f, "Living Weapon: Establish the Hold", FOE) == 3 + 5
     assert before - f.ally.current_hp == 3 + 5
+
+
+def test_a_set_edge_hardens_as_often_as_the_smiths_proficiency():
+    f = Fight(SMITH, cl=10, qi=20, kit=SWORD_KIT)
+    f.me_uses("Set the Workpiece", ME)
+    f.me_uses("Set Edge", ME)
+
+    def edge():
+        return [c.data["amount"] for c in f.me.conditions.values() if c.data.get("hardens")]
+
+    f.me_hits(JAB)
+    once = edge()
+    for _ in range(f.me.proficiency_bonus + 1):  # it counts on the first hit of each turn
+        f.next_round()
+        f.me_hits(JAB)
+    assert once == [f.me.proficiency_bonus + 2] and edge() == [f.me.proficiency_bonus * 3]

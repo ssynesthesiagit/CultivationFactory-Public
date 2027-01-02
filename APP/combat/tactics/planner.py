@@ -274,6 +274,9 @@ class Turn:
                             and (offer.slot == "FREE" or s.slot != offer.slot)), default=0)
                 parts["setup"] = best * info["benefit"]
                 parts["follow_up"] = best
+            if offer.slot == "FREE" and not offer.costs and parts.get("control", 0) > 0:
+                # It weakens an enemy for nothing, and may be open only until the turn's first act (a hold worked at its start).
+                parts["follow_up"] = shot
             if info.get("draw"):
                 parts["arm"] = weapons.draw(info["draw"], main)
             if lookout and info.get("defense"):

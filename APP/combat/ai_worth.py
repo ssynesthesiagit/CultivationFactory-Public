@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from .ai_tactics import damage_factor
+from .ai_tactics import _bears, _leaves, damage_factor
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import LegalCandidate
 from .gate4_models import ComponentScore
@@ -398,7 +398,7 @@ class Worth:
         if info.get("lets_go"):
             return {"setup": CONTROL}
         if "frees" in info:
-            return {"setup": info["frees"] * self.loose(info)}
+            return {"setup": info["frees"] * self.loose(info), "own_harm": parts.get("own_harm", 0)}
         if info.get("passenger"):
             return {"help": CONTROL if any(friend.current_hp <= 0 and _feet(self.actor.position, friend.position) <= 5
                                        for friend in self.friends.values()) else 0}
@@ -806,6 +806,13 @@ class Worth:
                     part = ComponentScore(component="setup", value=round(best * (1 + info["benefit"])),
                                           explanation="it strengthens a strike still available this turn")
                     scores[i] = score.model_copy(update={"total": score.total + part.value, "components": (*score.components, part)})
+        # What weakens an enemy for nothing comes first: it may be open only until the turn's first act (a hold worked at its start).
+        best = max((s.total for s in scores), default=0)
+        for i, score in enumerate(scores):
+            info = self.actions.get(candidates[score.candidate_id].source_definition_id, {})
+            if score.total > 0 and info.get("control") and info["economy"] == "NONE" and not info["costs"]:
+                part = ComponentScore(component="followup", value=best, explanation="it costs nothing and weakens an enemy for what follows")
+                scores[i] = score.model_copy(update={"total": score.total + best, "components": (*score.components, part)})
         return weigh_search(scores, self.context.search_move_candidate_id)
 
 
@@ -824,10 +831,11 @@ def effect_worth(ctx, chooser, subject, option):
     from .rider_value import estimate_rider_utility
     from .target_knowledge import located
     from .typed_amounts import average_amount
-    from .typed_executor import pool_of
+    from .typed_executor import bears_mark, pool_of
 
     engine, actor = ctx.engine, ctx.actor
-    effects = option.get("effects", [])
+    effects = [row for effect in option.get("effects", ()) for row in  # whether it bears the mark is known here
+               (effect["effects"] if effect["type"] == "if_marked" and bears_mark(subject, actor.entity_id, effect["mark"]) else (effect,))]
     costs = [(pool_of(chooser, pool), _price(chooser, n)) for pool, n in option.get("costs", ())]
     value = -Worth._cost(chooser, costs, chooser.resource_maximums)
     side = 1 if relation(engine, chooser, actor) == ALLY else -1
@@ -836,7 +844,8 @@ def effect_worth(ctx, chooser, subject, option):
     numbers = ctx.numbers if actor is chooser else {}
     typed = {"source": ctx.source, "numbers": numbers, "effects": effects}
     chance = 0.5 if any(e["type"] == "save" for e in effects) else CALLED_HIT if any(e["type"] == "attack" for e in effects) else 1
-    value += side * chance * CONTROL * estimate_rider_utility(typed, target_kind=target_kind, economy="none")
+    if not _bears(engine, actor, subject, _leaves(actor, effects), ctx.numbers):  # what stands on it already adds nothing
+        value += side * chance * CONTROL * estimate_rider_utility(typed, target_kind=target_kind, economy="none")
     damage = _expected_damage(effects, numbers, source=ctx.source)
     if damage and (subject is chooser or located(engine, chooser, subject)):
         loss = Worth._share(damage, subject.current_hp + subject.temporary_hp, subject.maximum_hp)
@@ -850,11 +859,13 @@ def effect_worth(ctx, chooser, subject, option):
         elif kind == "swap_places" and hostile and engine._distance_actor_to_actor(actor, subject) <= 5:
             value += side * CONTROL * 3
         elif kind == "shield_face" and effect.get("edge"):  # the side most of its enemies stand on
-            from .effect_cover import EDGES
-            dx, dy = EDGES[effect["edge"]]
-            ahead = ((foe.position.x - actor.position.x) * dx + (foe.position.y - actor.position.y) * dy
-                     for foe in engine.state.actors.values() if foe.active and relation(engine, chooser, foe) == ENEMY)
-            value += side * CONTROL * sum(feet > 0 for feet in ahead)
+            from .effect_cover import EDGES, FACE
+            foes = [foe.position for foe in engine.state.actors.values() if foe.active and relation(engine, chooser, foe) == ENEMY]
+            def ahead(edge):
+                dx, dy = EDGES[edge]
+                return sum((at.x - actor.position.x) * dx + (at.y - actor.position.y) * dy > 0 for at in foes)
+            raised = [ahead(held.data["edge"]) for held in actor.conditions.values() if held.condition_id == FACE]
+            value += side * CONTROL * (ahead(effect["edge"]) - sum(raised))  # more than the one that stands already covers
         elif kind == "end_effect" and effect.get("applies_to") == "self" and "grappled" in effect.get("conditions", ()):
             value += side * CONTROL * 4
         elif kind in ("healing", "temp_hp"):

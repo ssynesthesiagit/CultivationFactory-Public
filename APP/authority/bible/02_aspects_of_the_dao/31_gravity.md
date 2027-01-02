@@ -19,13 +19,14 @@
 
 - **Weight Arts vs. Field Arts:** *Weight Arts* alter your own body, gear, or melee impact (common Body Refining practice, spending Stamina). *Field Arts* warp gravity at range across areas and enemies (common Qi Cultivation practice, spending Qi). Learning Way of Gravity grants **Weight Shift**, **Weighted Strike**, **External Weight Shift**, plus **1 Mortal Gravity talent** free.
 - **Effective Weight:** Way of Gravity alters effective weight (carry capacity, knockback resistance, falling, flight) without changing creature Size.
+- **Mass Draws Mass:** A creature that fails a save against one of your *Field Arts* is Weighed for 1 minute. At the end of each of its turns it is dragged 10 feet toward the nearest other Weighed creature. If they meet, both fall **Prone**.
 
 ---
 
 ## Base Abilities
 
 ### Weight Shift
-**Bonus Action** | **Duration:** Until start of your next turn | **Cost:** 0 CP
+**Bonus Action** | **Duration:** 1 minute | **Cost:** 0 CP
 Toggle between three modes (reverts to Neutral if Incapacitated):
 - **Body Lightening:** **`+10 ft` Speed**, **`+(5 + PB)` ft jump distance**, reduce falling damage by **`5 × PB`**, and Advantage on Acrobatics to escape Grapple or cross narrow footing.
 - **Body Heavying:** `−5 ft` Speed (min 5 ft), count as **one size larger** vs Shove/Grapple/forced movement/Prone, **Advantage** on Strength checks/saves vs forced movement and Prone, and **double** carry/lift/push capacity.
@@ -34,12 +35,12 @@ Toggle between three modes (reverts to Neutral if Incapacitated):
 ### Weighted Strike *(Weight Art)*
 **Trigger:** Hit with a melee weapon or Unarmed Strike while *Body Lightening* or *Body Heavying* is active (1/turn) | **Cost:** 1 CP or Stamina
 - **Heavying Blow:** Add **`+1d6` Force** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15); Strength save: **Fail** = push 5 ft, pull 5 ft, or knock **Prone**; **Success** = no Reactions until your next turn.
-- **Lightening Blow:** Add **`+1d6` Force** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15), shift **10 feet** freely without Opportunity Attacks from the target, and impose Disadvantage on its next Opportunity Attack.
+- **Lightening Blow:** Add **`+1d6` Force** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15), shift **10 feet** freely without Opportunity Attacks from the target, and impose Disadvantage on its next Opportunity Attack within 1 minute.
 
 ### External Weight Shift *(Field Art)*
-**Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP or Stamina
+**Action** | **Range:** 60 ft | **Duration:** 1 minute (no Concentration) | **Cost:** 1 CP or Stamina
 Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing targets gain *Body Lightening* or *Body Heavying*. Unwilling targets save (Strength):
-- **Burden:** `−10 ft` Speed, jump halved, Disadvantage on Acrobatics/jump checks, and Fly Speed halved (repeats save end of turn).
+- **Burden:** `−10 ft` Speed, jump halved, Disadvantage on Acrobatics/jump checks, and Fly Speed halved for the whole minute.
 - **Uplift:** Floats 5–10 ft off the ground, Disadvantage on STR checks/melee leverage, pushed +5 ft further by forced movement (repeats save end of turn).
 
 ---
@@ -69,15 +70,15 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing 
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
 - **Crushing Field (15-ft sphere, Conc 1 min, 4 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` CL 10, `8d8` CL 15) and fall **Prone** (half damage on success).
 - **Gravity Well (20-ft sphere, enemies only, 3 CP):** Strength save: **Fail** = pulled **20 feet** to center, take **`7d8` Force** (`8d8` CL 10, `10d8` CL 15), and Dexterity save or fall **Prone**; **Success** = pulled 5 ft and half damage.
-- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed for 1 minute, whatever becomes of your hold.
 - **Flight Suppression (120 ft, 30-ft sphere, Conc 1 min, 5 CP):** Flying foes starting turn inside save (Strength): **Fail** = **Fly Speed 0** (falls immediately); **Success** = Fly Speed halved.
 
 ### Weight Arts & Counters
 **Prerequisite:** CL 5+
-- **Reverse Gravity Step (Bonus Action, 2 CP):** Pick any direction as your personal "down" until end of turn—sprint up walls, across ceilings, or sideways over chasms with zero fall damage.
+- **Reverse Gravity Step (Bonus Action, 2 CP):** Pick any direction as your personal "down" for 1 minute—sprint up walls, across ceilings, or sideways over chasms with zero fall damage.
 - **Light Body Rush (*Feather Body*, Bonus Action, 1 CP):** Dash or Disengage while *Body Lightening*; moving 20+ ft before a melee hit grants free *Lightening Blow*.
-- **Mountain-Crushing Step (*Mountain Body*, 1 CP):** Ignore rubble/ground difficult terrain during *Body Heavying*; first melee hit after moving 10+ ft forces Strength save or **Prone**/pushed 10 ft.
-- **Anchor-Breaking Palm:** *Heavying Blow* forces Strength save to strip non-Secret forced-movement immunity/resistance until your next turn.
+- **Mountain-Crushing Step (*Mountain Body*, 1 CP):** Ignore rubble/ground difficult terrain for as long as *Body Heavying* lasts; first melee hit after moving 10+ ft forces Strength save or **Prone**/pushed 10 ft.
+- **Anchor-Breaking Palm:** *Heavying Blow* forces Strength save to strip non-Secret forced-movement immunity/resistance for 1 minute.
 - **Moon-Falling Counter (Reaction, 1 CP when missed in melee during *Body Lightening*):** Shift 10 ft freely and counterattack with a free *Lightening Blow*.
 - **Shared Weight (+1 CP):** Share your *Weight Shift* with 1 willing touched ally (`2` at CL 10).
 
@@ -92,7 +93,7 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing 
 
 ### Singularity Seed, Local Down & Black-Star Grip *(Field Arts)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60–90 ft | **Cost:** 6 CP
-- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`11d8` Force** (`13d8` CL 15), and **Restrained** until your next turn; **Success** = half damage and pulled 10 ft.
+- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`11d8` Force** (`13d8` CL 15), and **Restrained** for up to 1 minute (repeats save end of turn); **Success** = half damage and pulled 10 ft.
 - **Local Down (90 ft, 20-ft sphere, Conc 1 min):** Redefine "down" inside the sphere; chosen targets entering/starting turn save (Strength) or fall in that direction (taking collision/fall damage).
 - **Black-Star Grip (60 ft, Conc 1 min):** Strength save: **Fail** = Grappled by crushing gravity (`8d8 + PB` Force (`10d8` CL 15) at start of each turn, cannot move away; Athletics/Acrobatics vs Save DC to escape).
 
@@ -121,7 +122,7 @@ Embody moon-lightness and mountain-mass simultaneously:
 **Prerequisite:** CL 15+
 - **World-Crushing Pressure (Action, 120 ft, 30-ft sphere, Conc 1 min, 12 CP, 1/LR):** Enemies entering or starting turn inside save (Strength) or take **`10d8` Force**, fall **Prone**, and have Speed reduced to **0** (half damage on success); objects, structures, and Barriers inside take **double damage** from Gravity and crushing/falling effects.
 - **Event Horizon Prison (Action, 90 ft, 20-ft sphere, Conc 1 min, 12 CP/Stamina, 1/LR):** Enemies must pass a Strength save to cross out of the boundary (teleporting out requires a Charisma save) and at the start of each turn inside must make a **Constitution save** or take **`6d10` Force damage** (half on success).
-- **Ten-Thousand-Weight Body (*Mountain Body*, Start of turn, 5 CP):** Until your next turn, immovable by non-Secret Core-or-lower effects, melee attackers take **`2d8 + PB` Force**, and your melee hits add **`+2d10` Force** and deal **double damage** to objects, structures, and Barriers.
+- **Ten-Thousand-Weight Body (*Mountain Body*, Start of turn, 5 CP):** For 1 minute you are immovable by non-Secret Core-or-lower effects, melee attackers take **`2d8 + PB` Force**, and your melee hits add **`+2d10` Force** and deal **double damage** to objects, structures, and Barriers.
 - **Falling Star Calamity *(Siege Ritual, 1 minute, Range 1 mile, 60-ft sphere, 15 CP, 1/Week)*:** Call down a compressed meteor (Dexterity save): **Fail** = **`24d10` Bludgeoning + Fire** (split evenly; double vs structures and Barriers) and knocked **Prone**; **Success** = half damage.
 
 ---
@@ -132,7 +133,7 @@ Embody moon-lightness and mountain-mass simultaneously:
 **Prerequisite:** CL 17+, *Gravity Domain*, mountain-star scripture | **Action** | **Range:** 120 ft | **Cost:** 15 CP | **Use Limit:** Once per week
 Bring the sky's full weight down onto one creature or colossal object (Strength save):
 - **Fail:** **`19d10` Force damage** (ignores Resistance), slammed straight to the ground (cancelling all flight/hover), **Restrained** and **Prone** with Speed **0** for 1 minute, and takes **`4d10` Force** at the start of each turn until it breaks free (Strength save at end of each turn).
-- **Success:** Half damage, loses flight, and falls Prone until end of its next turn.
+- **Success:** Half damage, falls Prone, and can't fly for 1 minute.
 
 ---
 
@@ -156,15 +157,15 @@ Choose two enemies affected by your Weight Arts or Field Arts. Each makes a **St
 
 - **Mountain-Bearing Body Scripture:** Field Art range halved unless target is adjacent/grounded with you; large Field Arts cost `+1 CP` first use per fight. **Benefit:** Gain **Mountain Body** or **Heavy Weapon Body** free and `+1 AC` during *Body Heavying*.
 - **Feather-Step Moon Scripture:** Cannot learn *Ten-Thousand-Weight Body*; *Body Heavying* size cap stays +1 without spending 1 CP. **Benefit:** Gain **Feather Body** or **Light-Body Flurry** free and shift 5 ft freely when missed during *Body Lightening*.
-- **Black-Well Scripture:** Maintaining *Weight Shift* consecutive turns costs 1 CP; first *Weighted Strike* per fight costs `+1 CP`. **Benefit:** Gain **Gravitic Pull**, **Push**, or **Gravity Well** free and `+5 ft` forced movement on Field Arts.
-- **Fallen-Star Scripture:** No *Flight Suppression* before CL 10; no sustained Gravity flight. **Benefit:** Gain **Falling Hammer** or **Reverse Gravity Step** free and `+PB` damage after descending 20+ ft.
+- **Black-Well Scripture:** Each change of weight after the first in a fight costs 1 CP; first *Weighted Strike* per fight costs `+1 CP`. **Benefit:** Gain **Gravitic Pull**, **Push**, or **Gravity Well** free and `+5 ft` forced movement on Field Arts.
+- **Fallen-Star Scripture:** No *Flight Suppression* before CL 10; no sustained Gravity flight but *Reverse Gravity Step*. **Benefit:** Gain **Falling Hammer** or **Reverse Gravity Step** free and `+PB` damage after descending 20+ ft.
 
 ---
 
 ## Path Synergies
 
 - **Body Refining — Mountain-Bearing Frame:** Use your Body Refining key ability and Stamina; reduce one *Weight Art* cost per turn by **1 Stamina** (min 0); Advantage on Constitution Concentration saves in *Body Heavying*.
-- **Qi Cultivation — Refined Gravitic Control:** Use INT or CHA; reduce one basic Field Art cost per turn by **1 Qi** (min 0); `+30 ft` Field Art range; enemies failing Field Art saves lose 5 ft Speed.
+- **Qi Cultivation — Refined Gravitic Control:** Use INT or CHA; reduce one basic Field Art cost per turn by **1 Qi** (min 0); `+30 ft` Field Art range; enemies failing Field Art saves lose 5 ft Speed for 1 minute.
 - **Spirit Awakening — Gravitic Soul** *(Requires Insight):* Use WIS and Resonance; substitute WIS for STR resisting forced movement/Prone; enemies failing saves vs your Gravity lose concentration poise (`−1d4` on next mental save).
 
 ---

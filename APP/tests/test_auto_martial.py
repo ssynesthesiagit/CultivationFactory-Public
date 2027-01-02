@@ -160,7 +160,7 @@ def _prone(actor):
     return any("prone" in condition.condition_id for condition in actor.conditions.values())
 
 
-def test_dragon_spear_charge_failed_save_knocks_prone_pushes_10ft_and_scales_at_cl11():
+def test_dragon_spear_charge_failed_save_knocks_prone_and_pushes_10ft():
     """Bible 68_spear.md Dragon-Spear Charge: a failed Strength save is knocked Prone AND pushed 10 ft
     (both, not a choice), and the strike's extra damage has grown at CL 11."""
     engine = _engine(_spear_bundle(["tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge"], cl=11, dc=50))
@@ -181,39 +181,26 @@ def test_dragon_spear_charge_successful_save_is_not_prone_or_pushed():
     assert (foe.position.x, foe.position.y) == start
 
 
-PINNING_INTENT = "Spear Thrust: Push Target + Pinning Strike: Apply Spear Intent"
+PINNING_BLOW = "Spear Thrust: Push Target + Pinning Strike: Turn Its Next Blow Aside"
 PINNING_TALENTS = ["SPEAR_BASE_SPEAR_THRUST", "tianxia.talent.spear.pinning_strike_1_turn_on_spear_hit_1_resource_or_focus"]
 
 
 def test_pinning_strike_successful_save_leaves_only_the_thrusts_own_spear_intent():
-    """Bible 68_spear.md: the Spear Thrust hit itself marks until the start of your next turn; a successful Dexterity
-    save against Pinning Strike does not extend it."""
+    """Bible 68_spear.md: the Spear Thrust hit itself marks for 1 minute; a successful Dexterity save against Pinning Strike leaves nothing more."""
     engine = _engine(_spear_bundle(PINNING_TALENTS, dc=-50))
     foe = _stock_foe(engine)
-    _use(engine, PINNING_INTENT)
+    _use(engine, PINNING_BLOW)
     assert bears_mark(foe, ME, "Spear Intent")
-    assert [c.expires_on for c in foe.conditions.values()] == ["START_OF_MARKER_NEXT_TURN"]
+    assert len(foe.conditions) == 1 and not foe.modifiers
 
 
-def test_pinning_strike_failed_save_applies_intent_through_end_of_next_turn():
-    """Bible 68_spear.md Pinning Strike, fourth choice: a failed save extends Spear Intent through the
-    end of next turn (the compiled duration kind, not the base Intent's start-of-next-turn)."""
-    bundle = _spear_bundle(PINNING_TALENTS, dc=50)
-    row = next(r for r in bundle["action_catalog"] if r["display_name"] == PINNING_INTENT)
-    stack, mark = [row["parameters"]["typed"]], None
-    while stack and mark is None:
-        node = stack.pop()
-        if isinstance(node, dict):
-            if node.get("type") == "mark" and node.get("mark") == "Spear Intent":
-                mark = node
-            stack.extend(node.values())
-        elif isinstance(node, list):
-            stack.extend(node)
-    assert mark is not None and mark["duration"] == {"kind": "until_end_of_next_turn"}
-    engine = _engine(bundle)
+def test_pinning_strike_failed_save_spoils_its_next_attack():
+    """Bible 68_spear.md Pinning Strike, fourth choice: Disadvantage on its next attack within 1 minute."""
+    engine = _engine(_spear_bundle(PINNING_TALENTS, dc=50))
     foe = _stock_foe(engine)
-    _use(engine, PINNING_INTENT)
+    _use(engine, PINNING_BLOW)
     assert bears_mark(foe, ME, "Spear Intent")
+    assert [(m.target_field, m.value, m.applies_to) for m in foe.modifiers.values()] == [("attack_mode", "DISADVANTAGE", "NEXT_ATTACK")]
 
 
 # ------------------------------------------------------------------------------------------------- Dual Wielding

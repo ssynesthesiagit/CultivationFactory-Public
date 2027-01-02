@@ -18,9 +18,9 @@
 ## Core Ash Rules
 
 - **Ash Terrain:** Ground and air choked with cultivated cinders and soot. It is **Lightly Obscured**, counts as **Difficult Terrain for enemies**, and **allies you choose ignore it**. Once per turn, when an enemy enters or starts its turn in your Ash Terrain, it makes a Constitution save or **loses its Reactions** until the start of its next turn.
-- **Ashen Brand:** A clinging soot mark lasting until the start of your next turn (max one of your brands per creature). A branded creature **cannot gain Temporary HP** and **cannot Hide unless behind Total Cover**.
+- **Ashen Brand:** A clinging soot mark that lasts **1 minute** (max one of your brands per creature). A branded creature **cannot gain Temporary HP** and **cannot Hide unless behind Total Cover**.
 - **Remnant:** A 5-foot square of concentrated ash left by destruction. Each Remnant counts as **Ash Terrain** and lasts **1 minute** (no Concentration). You can hold up to **your PB** Remnants at once; creating another removes the oldest.
-- **Smothered:** A Smothered creature **cannot take Reactions**, has **Disadvantage on Concentration saves**, **cannot gain Temporary HP**, and **reduces all healing received by twice your PB**. Lasts until the start of your next turn unless stated otherwise.
+- **Smothered:** For 1 minute a Smothered creature **cannot take Reactions**, has **Disadvantage on Concentration saves**, **cannot gain Temporary HP**, and **reduces all healing received by twice your PB**. The soot only comes up in clean air: at the end of each of its turns the creature makes a Constitution save to end it, but it gets no save while it stands in Ash Terrain.
 
 ---
 
@@ -40,7 +40,7 @@ Hurl a streak of clinging cinders at one creature. Make a ranged Cultivation Att
 | Immortal (20) | `5d8 + key mod` |
 
 Once per turn when *Cinder Brand* hits, choose one bonus effect:
-- Reduce the target's healing received by **twice your PB** until the start of your next turn.
+- Reduce the target's healing received by **twice your PB** for 1 minute.
 - Create **1 Remnant** in an unoccupied space adjacent to the target.
 - Move **1 Remnant** within 60 feet up to **15 feet**.
 - Strip **Temporary HP** equal to `2 × PB` from the target.
@@ -63,7 +63,7 @@ If you start in ash or smoke or beside fire, or land in or beside any of them, r
 ### Cinder Burst
 **Action** | **Area:** 15-ft cone | **Cost:** 1 CP
 Blast a choking wave of hot soot. Creatures in the cone make a Constitution save.
-- **Fail:** Take **Fire or Necrotic** damage and become **Smothered** until the start of your next turn.
+- **Fail:** Take **Fire or Necrotic** damage and become **Smothered**.
 - **Success:** Half damage only.
 
 | Realm (CL) | Damage |
@@ -91,7 +91,7 @@ Move one of your active *Ashfall* areas up to **30 feet**. Enemies caught in the
 ### Soot in the Lungs *(Ashfall Talent)*
 **Cost:** +1 CP *(paid when casting Ashfall)*
 Your *Ashfall* chokes anyone caught inside. Once per turn when an enemy enters or starts its turn in the area, it makes a Constitution save:
-- **Fail:** Take **`1d8` Fire or Necrotic damage** (scales to `2d8` at CL 5, `3d8` at CL 10, `4d8` at CL 15) and become **Smothered** until the start of its next turn.
+- **Fail:** Take **`1d8` Fire or Necrotic damage** (scales to `2d8` at CL 5, `3d8` at CL 10, `4d8` at CL 15) and become **Smothered**.
 - **Success:** Half damage and cannot take Reactions until the start of its next turn.
 
 ### Ashen Trail *(Brand Augment)*
@@ -118,7 +118,7 @@ Consecrate a handful of incense or cremation ash for one of these effects:
 ### Smothering Cloud *(Ashfall Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +4 CP *(paid when casting Ashfall)*
 Turn your *Ashfall* into a scorching killing cloud. Once per turn when an enemy enters or starts its turn inside, it makes a Constitution save:
-- **Fail:** Take **Fire, Necrotic, or Psychic** damage and become **Smothered** until the start of its next turn.
+- **Fail:** Take **Fire, Necrotic, or Psychic** damage and become **Smothered**.
 - **Success:** Half damage.
 
 | Realm (CL) | Damage |
@@ -129,7 +129,7 @@ Turn your *Ashfall* into a scorching killing cloud. Once per turn when an enemy 
 
 ### Deep Cinder Brand *(Brand Augment)*
 **Prerequisite:** CL 5+ | **Cost:** +2 CP
-When *Cinder Brand* or any Ash talent damages a creature, deal extra **Fire, Necrotic, or Psychic** damage (once per turn per target) and apply one pressure until the start of your next turn:
+When *Cinder Brand* or any Ash talent damages a creature, deal extra **Fire, Necrotic, or Psychic** damage (once per turn per target) and apply one pressure for 1 minute:
 - **Speed reduced by 15 feet**; or
 - **Disadvantage on its next Concentration save and attack roll**; or
 - **Healing received is halved**.
@@ -159,12 +159,12 @@ Unravel one object, Barrier, structure section, Formation Anchor, or Construct (
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Swarm a creature in crushing funeral ash. The target makes a Strength save:
 - **Fail:** **Restrained** and **Smothered**, taking **Fire, Necrotic, or Psychic** damage immediately and at the start of each of its turns (`5d8` Foundation, `8d8` Core Formation, `11d8` Nascent Soul). It repeats the save at the end of each of its turns to break free.
-- **Success:** Half initial damage and Speed reduced by 15 feet until the start of its next turn.
+- **Success:** Half initial damage and Speed reduced by 15 feet for 1 minute.
 
 ### Remnant Harvest
 **Prerequisite:** CL 5+ | **Bonus Action** | **Range:** 60 ft | **Cost:** 0 CP *(consumes 1 of your Remnants)*
 Pull power from a Remnant you created, destroying it for one effect:
-- **Reclaim Qi:** Reduce the CP cost of your next Ash talent this turn by **2 CP** (minimum 0).
+- **Reclaim Qi:** Reduce the CP cost of your next Ash talent within 1 minute by **2 CP** (minimum 0).
 - **Ash Detonation:** Enemies within 10 feet of the Remnant make a Dexterity save or take `3d8` Fire or Necrotic damage (`5d8` at CL 10, `7d8` at CL 15), half on success.
 - **Cinder Shell:** Gain **Temporary HP** equal to `2 × PB + key mod`.
 - **Ash Drift:** Move up to **20 feet** without provoking Opportunity Attacks.
@@ -186,8 +186,8 @@ When you cast *Ashfall*, consume up to **your PB** Remnants inside or within 15 
 Declare an Ash Domain around yourself. The entire aura is **Ash Terrain** and moves with you.
 - **You and Allies:** Ignore Ash Terrain, gain **Resistance to Fire and Necrotic damage**, have Advantage on Stealth checks in ash or smoke, and may glide **10 feet** without provoking Opportunity Attacks whenever an enemy misses them.
 - **Enemies:** Cannot gain Temporary HP and cannot Hide unless behind Total Cover. When an enemy starts its turn inside, it makes a Constitution save:
-  - **Fail:** Take **`7d8` Fire, Necrotic, or Psychic damage** (`9d8` CL 15), become **Smothered** until the start of its next turn, and choose one: **Speed halved** or **healing received is 0** until the start of its next turn.
-  - **Success:** Half damage and healing reduced by `2 × PB` until the start of its next turn.
+  - **Fail:** Take **`7d8` Fire, Necrotic, or Psychic damage** (`9d8` CL 15), become **Smothered**, and choose one for 1 minute: **Speed halved** or **healing received is 0**.
+  - **Success:** Half damage and healing reduced by `2 × PB` for 1 minute.
 
 ### Ash Clone
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
@@ -199,7 +199,7 @@ Shape a burning humanoid double of ash. It acts immediately after your turn; use
 ### Ashen Wasteland *(Ashfall Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 25-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Drop a massive storm of ruinous ash that creates **Ash Terrain**. Once per turn when an enemy enters or starts its turn inside, it makes a Constitution save:
-- **Fail:** Take **`9d6` Fire, Necrotic, or Psychic damage** (`10d6` at CL 15) and become **Smothered** until the start of its next turn.
+- **Fail:** Take **`9d6` Fire, Necrotic, or Psychic damage** (`10d6` at CL 15) and become **Smothered**.
 - **Success:** Half damage.
 
 ### Ashes of the Fallen
@@ -208,13 +208,13 @@ Create **1 Remnant** in the triggering space, then choose one:
 - Erupt a **15-foot-radius Ashfall** there until the end of your next turn, dealing **`5d8` Fire or Necrotic damage** (`7d8` CL 15) to enemies inside (Con save half).
 - Gain **Temporary HP** equal to `3 × PB + key mod`.
 - Move up to **20 feet** without provoking Opportunity Attacks.
-- Reduce the CP cost of your next Ash talent before the end of your next turn by **3 CP** (minimum 1).
+- Reduce the CP cost of your next Ash talent within 1 minute by **3 CP** (minimum 1).
 
 ### Cremation Prison
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Lock one creature inside a blazing kiln of ash. The target makes a Constitution save:
 - **Fail:** **Restrained** and **Smothered**, healing received is **0**, and it takes **`5d8` Fire (`6d8` CL 15) + `5d8` Necrotic damage** (`6d8` CL 15) immediately and at the start of each of its turns. Repeats the save at the end of each turn to escape.
-- **Success:** Takes `5d8` Fire or Necrotic damage (`6d8` CL 15) and becomes **Smothered** until the start of its next turn.
+- **Success:** Takes `5d8` Fire or Necrotic damage (`6d8` CL 15) and becomes **Smothered**.
 
 ---
 
@@ -238,7 +238,7 @@ Turn the battlefield into a dead ash plain (**Ash Terrain**).
 ### Heaven-Cremating Ashstorm
 **Prerequisite:** CL 15+ | **Action** | **Area:** 120-ft cone | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Unleash a sky-blackening wave of cinders. Creatures in the cone make a Constitution save:
-- **Fail:** Take **`20d10` Fire, Necrotic, or Psychic damage**, become **Smothered** until the end of your next turn, and cannot regain Hit Points until the start of your next turn.
+- **Fail:** Take **`20d10` Fire, Necrotic, or Psychic damage**, become **Smothered**, and cannot regain Hit Points for 1 minute.
 - **Success:** Half damage and cannot take Reactions until the start of your next turn.
 - The entire cone becomes **Ash Terrain** for 1 minute and spawns up to **3 Remnants** in spaces you choose.
 
@@ -250,8 +250,8 @@ Unleash a sky-blackening wave of cinders. Creatures in the cone make a Constitut
 **Prerequisite:** CL 17+, *Court of the Last Ember*, hidden ash scripture | **Action** | **Range:** 120 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 15 CP | **Use Limit:** Once per week
 Call down the ruin of a vanished age.
 - Once per turn when an enemy enters or starts its turn inside, it makes a Constitution save:
-  - **Fail:** Take **`7d10` Fire + `7d10` Necrotic damage**, become **Smothered**, and **cannot regain HP** until the start of its next turn.
-  - **Success:** Half damage, healing halved, and no Reactions until the start of its next turn.
+  - **Fail:** Take **`7d10` Fire + `7d10` Necrotic damage**, become **Smothered**, and **cannot regain HP** for 1 minute.
+  - **Success:** Half damage, healing halved for 1 minute, and no Reactions until the start of its next turn.
 - **Inside the Area:** Ordinary flames die out; temporary Barriers take double damage; Constructs cannot regenerate; corpses cannot be animated; ordinary tracking fails.
 
 ---
@@ -260,7 +260,7 @@ Call down the ruin of a vanished age.
 
 ### An Empty Shape in the Soot *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an attack hits you in Ash Terrain | **Cost:** 5 CP
-Consume a Remnant within 60 feet and reform in its unoccupied space. The attack misses. Leave your outline in the ash as a new Remnant. If the attacker bears your Ashen Brand, it becomes Smothered until the end of its next turn.
+Consume a Remnant within 60 feet and reform in its unoccupied space. The attack misses. Leave your outline in the ash as a new Remnant. If the attacker bears your Ashen Brand, it becomes **Smothered**.
 
 ---
 
@@ -268,7 +268,7 @@ Consume a Remnant within 60 feet and reform in its unoccupied space. The attack 
 
 ### Every Grave Calls Its Own *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 120 ft | **Cost:** 11 CP
-Pair any number of your Remnants in range with different enemies in range bearing your Ashen Brand. Each enemy makes a **Strength save**. On a failure, pull it up to 120 feet toward its Remnant and deal `30d10` Necrotic damage. If it reaches the Remnant, it is Restrained until the end of your next turn. On a success it takes half damage only. Consume the paired Remnants.
+Pair any number of your Remnants in range with different enemies in range bearing your Ashen Brand. Each enemy makes a **Strength save**. On a failure, pull it up to 120 feet toward its Remnant and deal `30d10` Necrotic damage. If it reaches the Remnant, it is **Restrained** for 1 minute and repeats the Strength save at the end of each of its turns to end it. On a success it takes half damage only. Consume the paired Remnants.
 
 ---
 
@@ -295,7 +295,7 @@ Pair any number of your Remnants in range with different enemies in range bearin
 ## Cultivation Insights
 
 - **Ashen Body** *(Body Refining, CL 4+):* Learn Way of Ash as a Body Refining discipline using your Body Refining key ability and Stamina, and gain the *Ashen Body* synergy.
-- **Cinder-Trace Adept** *(Ash, Ashen Trail, CL 8+):* Your base *Ashen Brand* lasts **1 minute** (target repeats a Con save at the end of each turn to end it). *Ashen Trail* range extends to **25 miles**.
+- **Cinder-Trace Adept** *(Ash, Ashen Trail, CL 8+):* Your *Ashen Brand* lasts **1 hour**, and you know in which direction and roughly how far away its bearer is. *Ashen Trail* range extends to **25 miles**.
 - **Funeral-Ash Adept** *(Ash, Funeral Ash, CL 8+):* *Funeral Ash* lasts **7 days** and clears one lingering nightmare, fear residue, or possession aftereffect from resting allies.
 - **Smothering Adept** *(Ash, CL 8+):* Gain **Resistance to Fire damage**, Advantage on saves against smoke, gas, and inhaled poison, and add **your PB** once per turn to any Ash talent's damage roll.
 - **Ruin-Script Custodian** *(Ash, Formations, CL 8+):* Use any Ashfall, Remnant, or funerary talent you know as a legal seed effect when building a Formation project.

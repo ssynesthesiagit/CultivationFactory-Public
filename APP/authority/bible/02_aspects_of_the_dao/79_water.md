@@ -18,7 +18,8 @@
 ## Core Water Rules
 
 - **Water Sources & Basins:** Draw from rivers, rain, ponds, mist, or gourds for **0 CP**, or conjure a **Created Water Basin** (`10-ft square` or `10-ft radius`) for **1 CP** (dissolves cleanly after duration). Maintain up to **`PB` active Basins/Currents** (`+1` with *Living Current*). Drawing from a **Real Water Source** grants `+10 ft` range or `+PB` bonus damage/push.
-- **Soaked:** Drenched targets (lasts until end of next turn) extinguish nonmagical flames, take **`+PB` Lightning/Cold** vulnerability-spark from allied combos if allowed, and unlock Water's crushing, sliding, and cleansing secondary effects.
+- **Soaked:** Drenched targets (lasts 1 minute) extinguish nonmagical flames, take **`+PB` Lightning/Cold** vulnerability-spark from allied combos if allowed, and unlock Water's crushing, sliding, and cleansing secondary effects.
+- **The Breath Runs Out:** Whoever your water holds **Restrained** holds its breath. From the end of its second turn held it can't speak. From the third it drowns: `2 × PB` Bludgeoning damage at the end of each of its turns, and Disadvantage on saves to break free. Getting out ends it. Undead, Constructs, Elementals, Plants and Oozes need no air and are spared.
 - **Water Control Cycle:** **Source → Current → Pressure / Cleansing → Return the Flow**.
 
 ---
@@ -37,7 +38,7 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 - **Foundation (CL 5–9):** `2d8 + key mod` Bludgeoning, Cold, or Slashing
 - **Core Formation (CL 10–14):** `3d8 + key mod` Bludgeoning, Cold, or Slashing
 - **Nascent Soul (CL 15–19):** `4d8 + key mod` Bludgeoning, Cold, or Slashing
-- **Drenching Pull:** On a hit, make the target **Soaked** until the end of your next turn and push or pull it **5 feet**.
+- **Drenching Pull:** On a hit, make the target **Soaked** and push or pull it **5 feet**.
 
 ---
 
@@ -45,7 +46,7 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 
 - **Flowing Step *(Current)*:** Target **yourself** with *Return the Flow* to glide **10 feet** freely (no Opportunity Attacks from Soaked foes); stand from Prone for 0 movement in rain/mist/Basins.
 - **Wave Burst *(Action, 15-ft cone or 10-ft radius around a Basin, 0 CP)*:** Str save (`2d6` Bludgeoning, `3d6` CL 5, `5d6` CL 10; half on save) + pushed **10 feet** + **Soaked**.
-- **Cleansing Water *(Action, 30 ft, 0 CP)*:** Wash 1 ally—extinguish fire/acid, end **Poisoned** (ordinary) or **Blinded** (grit/smoke), or grant Advantage on its next Con save.
+- **Cleansing Water *(Action, 30 ft, 0 CP)*:** Wash 1 ally—extinguish fire/acid, end **Poisoned** (ordinary) or **Blinded** (grit/smoke), or grant Advantage on its next Con save within 1 minute.
 - **Mist Veil *(Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP)*:** Evaporate a Basin/Source into **Lightly Obscured** (Heavily Obscured at center) cool mist—you see clearly through your own mist.
 - **Water Breathing & Drinking the Rain *(0 CP)*:** Grant up to `PB` allies **Water Breathing** and Swim Speed equal to Walking Speed for 1 hour; purify tainted water and survive effortlessly on rain/dew.
 - **Pull of the River *(Current)*:** Double *Water Lash* push/pull distance to **10 feet** (`15 ft` vs Soaked targets).
@@ -65,7 +66,7 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 - **Water Whip *(Bonus Action, 30 ft, 1 CP)*:** Lash a foe for **`4d6 + key mod` Slashing/Bludgeoning** (`6d6` CL 10, `8d6` CL 15) + Str save or knocked **Prone** or pulled **15 feet**.
 - **River Passage *(Action, 10 min, 0 CP)*:** Part shallow water or surf a rapid current—allies travel at **+20 ft Speed** along rivers/coastlines and ignore water Difficult Terrain.
 - **Pressure Lance *(Action, 90-ft line × 5 ft wide, 1 CP)*:** High-pressure hydro-beam: Dex save (`5d8` Piercing/Bludgeoning, `7d8` CL 10, `9d8` CL 15; half on save) + **double damage to Barriers and structures**.
-- **Mirror-Water Reply *(Reaction, 1 CP)*:** Turn a ranged attack or lone technique back at its source (opposed Cultivation Check). On a miss, shift either party 10 ft or Soak the attacker for Advantage on the next attack.
+- **Mirror-Water Reply *(Reaction, 1 CP)*:** Turn a ranged attack or lone technique back at its source (opposed Cultivation Check). On a miss, shift either party 10 ft or Soak the attacker for Advantage on the next attack against it within 1 minute.
 - **Drown the Flame *(0 CP on Basin/Current create or move, or Reaction)*:** Extinguish ordinary flames automatically and contest magical flames or a non-Secret Fire spell/hazard in a **20-ft radius** (`4d8` steam scalding to Fire elementals/casters).
 - **The Pool Counts Feet *(Action, Range: 60 ft, Area: 20-ft radius, Duration: Concentration, up to 1 minute, Cost: 3 CP)*:** You spread a sheet of water over the ground around a point in range. While touching the sheet, you and your allies pinpoint every creature touching the same sheet, even in darkness or while it is Hidden or Invisible. A creature that leaves the water stops making ripples immediately.
 
@@ -90,7 +91,7 @@ A translucent knee-deep spiritual sea washes over 60 feet:
 - **Whirlpool Prison *(Action, 90 ft, 15-ft radius, Conc 1 min, 2 CP)*:** Drag enemies **15 feet** inward (Str save or **Restrained** + **`5d8` Bludgeoning**, `6d8` CL 15, at start of each turn; cannot use Verbal components while dragged under).
 - **Water Clone *(Action, 30 ft, Conc 1 min, 2 CP)*:** Sculpt a liquid double (`AC 15`, `5 × CL` HP, Speed 40 ft; Bonus Action *Water Lash* `3d8 + key mod` (`4d8` CL 15) or absorb 1 hit aimed at you by splashing into a Basin).
 - **Ten Thousand Returning Streams *(Action, 60 ft, 0 CP)*:** Heal up to **`PB` allies** touching your water/Domain for **`4d8 + key mod` HP** and glide every healed ally **15 feet** freely.
-- **River Cuts the Gate *(Action, 90 ft, 1 CP)*:** Pressurized erosion jet dealing **`8d10` Slashing/Bludgeoning** to a structure, wall, shield, or Barrier (ignoring non-Secret hardness/Resistance, reducing a target's armor AC by `-2` on failed Con save, and inflicting **Scouring Erosion** until the end of your next turn so subsequent Water damage against that structure, shield, or Barrier is **doubled**).
+- **River Cuts the Gate *(Action, 90 ft, 1 CP)*:** Pressurized erosion jet dealing **`8d10` Slashing/Bludgeoning** to a structure, wall, shield, or Barrier (ignoring non-Secret hardness/Resistance, reducing a target's armor AC by `-2` for 1 minute on failed Con save, and inflicting **Scouring Erosion** for 1 minute so subsequent Water damage against that structure, shield, or Barrier is **doubled**).
 - **Sacred Spring *(Downtime Project / Ritual)*:** Bless a natural spring or sect pool—providing clean healing water, boosting Alchemy/Life projects, and acting as a permanent Water Source anchor.
 
 ---
@@ -125,7 +126,7 @@ Call the primordial sea across valley, fortress, or mountain pass (`300-ft radiu
   - **No Shore:** Hostile creatures treat the whole area as Difficult Terrain; chosen allies ignore it and gain Swim Speed equal to their Speed.
   - **Every Path Returns:** Once per round when a hostile creature moves, teleports, flies, or is forced to move inside the area, shift it up to **30 feet** into an open space after that movement resolves.
   - **All Fire Drowns:** Ordinary flames are quenched; Fire effects starting in or entering the area must win an opposed Cultivation Check or be suppressed until the start of the creator's next turn.
-  - **Pressure Has No Surface:** Up to three chosen enemies each round suffer **Drowning Pressure** until the start of your next turn.
+  - **Pressure Has No Surface:** Up to three chosen enemies each round suffer **Drowning Pressure**: until the start of your next turn they lose 10 feet of Speed and can't take Reactions, and as long as they stay in the tide your water holds their breath as if for the third turn.
   - **The River Takes the Weapon:** Once per round when an enemy hits with a weapon attack inside the area, reduce the damage by **`4d10`** and move either the attacker or the target **30 feet** into an open space.
   - **The Sea Gives Back:** Once per round, one chosen ally inside starting its turn Soaked or inside a Water effect regains **`4d8 + key mod` HP**.
   - **Mountains Become Silt:** Objects, walls, gates, and unattended structures inside suffer **Scouring Erosion**, taking double damage from Water if mundane and erodible.
@@ -170,7 +171,7 @@ Wrap a moving **Pressure Basin** around one Soaked enemy. Immediately and at the
 - **Water-Walking Immortal (Water, CL 6+):** Run, stand, and fight cleanly across rivers, waves, and storms as solid ground.
 - **Eroding Current (Water, CL 6+):** Your Water damage ignores nonmagical object hardness and adds **`+2d8`** vs Barriers, stone, and Constructs.
 - **Cleansing Adept (*Cleansing Water*, CL 6+):** *Cleansing Water* can be used as a **Bonus Action** and grants allies `+PB` Temp HP.
-- **Tide-Court Footwork (Water, CL 8+):** Sliding on *Return the Flow* or *Flowing Step* adds **`+10 ft`** and grants Advantage on your next melee/Water attack.
+- **Tide-Court Footwork (Water, CL 8+):** Sliding on *Return the Flow* or *Flowing Step* adds **`+10 ft`** and grants Advantage on your next melee/Water attack within 1 minute.
 - **Spring-Founding Adept (Water, CL 10+):** Halve *Sacred Spring* setup time/cost and always sense the nearest pure water within 10 miles.
 
 ---

@@ -77,9 +77,7 @@
       ],
       "amount": "-1d4",
       "consume": "next",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
+      "duration": "one_minute",
       "kind": "debt",
       "harmful": true,
       "max_cl": 9
@@ -94,9 +92,7 @@
       ],
       "amount": "-1d8",
       "consume": "next",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
+      "duration": "one_minute",
       "kind": "debt",
       "harmful": true,
       "min_cl": 10
@@ -122,9 +118,7 @@
       ],
       "amount": "1d4",
       "consume": "next",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
+      "duration": "one_minute",
       "kind": "grace",
       "harmful": false,
       "max_cl": 9
@@ -139,9 +133,7 @@
       ],
       "amount": "1d6",
       "consume": "next",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      },
+      "duration": "one_minute",
       "kind": "grace",
       "harmful": false,
       "min_cl": 10
@@ -193,6 +185,98 @@
      "cap": "PB",
      "shared": "Karmic Imprint"
     }
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "actor": "marked debt imprint",
+    "to": "actor",
+    "name": "Interest",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked amends"
+      ],
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Amends",
+        "applies_to": "target"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_state",
+        "state": "karma_sovereign_form",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Debt Imprint",
+          "applies_to": "target",
+          "harmful": true,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "stacking": {
+           "cap": "pb+2",
+           "shared": "Karmic Imprint"
+          }
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "mark",
+          "mark": "Debt Imprint",
+          "applies_to": "target",
+          "harmful": true,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "stacking": {
+           "cap": "PB",
+           "shared": "Karmic Imprint"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "healed",
+     "temp_hp_gained"
+    ],
+    "by": "enemy",
+    "actor": "marked debt imprint",
+    "to": "actor",
+    "to_another": true,
+    "limit": "once_per_turn",
+    "name": "It makes amends",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "mark",
+      "mark": "Amends",
+      "applies_to": "target",
+      "harmful": false,
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
    }
   ],
   "answers": [
@@ -340,7 +424,11 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -1121,7 +1209,7 @@
       "mark": "Chain of Consequence",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -1289,7 +1377,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {
@@ -1302,7 +1390,7 @@
       "type": "ongoing",
       "condition": "on_trial",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "rule": {},
       "repeat_save": {
        "ability": "CHA",
@@ -1315,7 +1403,7 @@
       "type": "ongoing",
       "condition": "brief_trial",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {}
      }
     ]
@@ -2218,7 +2306,7 @@
   "area": null,
   "duration": {
    "amount": 1,
-   "concentration": true,
+   "concentration": false,
    "kind": "minutes"
   },
   "effects": [
@@ -2264,7 +2352,7 @@
       "condition": "burden_of_deeds",
       "condition_label": "Burden of Deeds",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "rule": {
        "attack_penalty": -1,
        "save_penalty": -1,
@@ -2392,7 +2480,11 @@
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CHA",
+           "when": "end"
+          }
          }
         ]
        },
@@ -2625,7 +2717,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "$event",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2764,7 +2860,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_start_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2835,7 +2935,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_start_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2913,7 +3017,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_start_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2998,7 +3106,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_start_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -3063,7 +3175,11 @@
       "mark": "Return to Source",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
+      },
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
       }
      },
      {
@@ -3094,7 +3210,11 @@
         "type": "condition",
         "condition": "$event",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
        }
       ]
      }
@@ -3242,7 +3362,11 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "until_start_of_next_turn"
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "CHA",
+            "when": "end"
+           }
           }
          ],
          "on_success": [

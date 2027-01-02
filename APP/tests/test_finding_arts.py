@@ -70,7 +70,7 @@ def test_shield_answers_a_miss_and_clap_gives_away_only_its_origin():
     me.position = old.model_copy(update={"x": 2})
     assert personal_target(e, foe, me).position == old
     e.end_turn()
-    assert not can_see(e, me, foe)
+    assert can_see(e, me, foe)  # the echo stays a minute
 
 
 def test_heartbeat_lends_sight_and_exposes_the_lender_until_concentration_ends():

@@ -415,6 +415,8 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         return False  # Ending the held condition is itself the effect.
     if kind in {"with_reaction", "release"}:
         return not getattr(actor, effect.get("economy", "reaction") + "_available") or all(idle(engine, actor, subject, row) for row in effect["effects"])
+    if effect.get("duration") == "until_removed" and effect.get("condition") and effect.get("applies_to") == "target":  # laid already, and it stays
+        return any(row.condition_id == f"condition:typed.{effect['condition']}" and row.source_actor_id == actor.entity_id for row in subject.conditions.values())
     if kind == "gain_resource" and effect.get("applies_to") == "self":
         pool = pool_of(actor, effect["resource_id"], gain=not effect.get("refund"))
         if effect.get("refund") and paid(engine, actor).get(pool, 0) < 2:

@@ -1,4 +1,104 @@
 {
+ "GRAVITY_BASE_MASS_DRAWS_MASS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
+     "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field",
+     "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression",
+     "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well",
+     "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain",
+     "tianxia.talent.gravity.field_arts#falling_line",
+     "tianxia.talent.gravity.field_arts#gravitic_pull",
+     "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push",
+     "tianxia.talent.gravity.field_arts#gravitic_push",
+     "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip",
+     "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down",
+     "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#singularity_seed",
+     "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#event_horizon_prison",
+     "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#world_crushing_pressure"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Weighed",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "marked weighed",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "partner 5 Weighed"
+      ],
+      "effects": [],
+      "otherwise": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_mark",
+        "mark": "Weighed",
+        "distance_ft": 10
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "partner 5 Weighed"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         },
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "choose": false,
+          "sight": false,
+          "exclude_first": true,
+          "range_from_user": false,
+          "within_ft_of_first": 5,
+          "requires_mark": "Weighed",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "GRAVITY_BASE_WEIGHTED_STRIKE": {
   "activation": {
    "economy": "no_action",
@@ -219,8 +319,8 @@
       },
       "type": "disadvantage",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "on": "the next Opportunity Attack it makes"
+      "on": "the next Opportunity Attack it makes",
+      "duration": "one_minute"
      }
     ]
    }
@@ -254,7 +354,7 @@
   "area": null,
   "duration": {
    "amount": 1,
-   "concentration": true,
+   "concentration": false,
    "kind": "minutes"
   },
   "target": null,
@@ -273,16 +373,10 @@
       "max_cl": 4,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": 10,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "check",
          "checks": [
@@ -302,12 +396,16 @@
         "name": "body_lightening",
         "label": "Body Lightening",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "rule": {
          "jump_ft": "5+pb",
          "fall_damage_less": "5*pb"
-        }
+        },
+        "speed_delta": 10,
+        "ends": [
+         "body_heavying"
+        ]
        }
       ]
      },
@@ -318,16 +416,10 @@
       "max_cl": 9,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": 10,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "check",
          "checks": [
@@ -347,12 +439,16 @@
         "name": "body_lightening",
         "label": "Body Lightening",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "rule": {
          "jump_ft": "5+pb",
          "fall_damage_less": "5*pb"
-        }
+        },
+        "speed_delta": 10,
+        "ends": [
+         "body_heavying"
+        ]
        }
       ]
      },
@@ -362,16 +458,10 @@
       "min_cl": 10,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": 10,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "check",
          "checks": [
@@ -391,12 +481,16 @@
         "name": "body_lightening",
         "label": "Body Lightening",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "rule": {
          "jump_ft": "5+pb",
          "fall_damage_less": "5*pb"
-        }
+        },
+        "speed_delta": 10,
+        "ends": [
+         "body_heavying"
+        ]
        }
       ]
      }
@@ -415,16 +509,10 @@
       "max_cl": 4,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -5,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Strength checks/saves vs forced movement and Prone",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "abilities": [
@@ -446,7 +534,7 @@
         "name": "body_heavying",
         "label": "Body Heavying",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "passive_traits": [
          {
@@ -472,6 +560,10 @@
            "carrying"
           ]
          }
+        ],
+        "speed_delta": -5,
+        "ends": [
+         "body_lightening"
         ]
        }
       ]
@@ -483,16 +575,10 @@
       "max_cl": 9,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -5,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Strength checks/saves vs forced movement and Prone",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "abilities": [
@@ -514,7 +600,7 @@
         "name": "body_heavying",
         "label": "Body Heavying",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "passive_traits": [
          {
@@ -540,6 +626,10 @@
            "carrying"
           ]
          }
+        ],
+        "speed_delta": -5,
+        "ends": [
+         "body_lightening"
         ]
        }
       ]
@@ -550,16 +640,10 @@
       "min_cl": 10,
       "effects": [
        {
-        "type": "speed",
-        "applies_to": "target",
-        "flat": -5,
-        "duration": "concentration"
-       },
-       {
         "type": "advantage",
         "applies_to": "target",
         "on": "Strength checks/saves vs forced movement and Prone",
-        "duration": "concentration",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "abilities": [
@@ -581,7 +665,7 @@
         "name": "body_heavying",
         "label": "Body Heavying",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "passive_traits": [
          {
@@ -607,6 +691,10 @@
            "carrying"
           ]
          }
+        ],
+        "speed_delta": -5,
+        "ends": [
+         "body_lightening"
         ]
        }
       ]
@@ -632,38 +720,42 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "uplifted"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Burden",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "burdened",
             "applies_to": "target",
-            "duration": "concentration",
-            "repeat_save": {
-             "ability": "STR",
-             "when": "end"
+            "duration": "one_minute",
+            "condition_data": {
+             "anchor": 1
             }
            },
            {
             "type": "speed",
             "applies_to": "target",
             "flat": -10,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "speed",
             "applies_to": "target",
             "movement_mode": "fly",
             "halved": true,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Acrobatics and jump checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -677,7 +769,7 @@
             "name": "weighed_down",
             "label": "Burden: jumps half as far",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "jump_halved": true
             }
@@ -702,38 +794,42 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "uplifted"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Burden",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "burdened",
             "applies_to": "target",
-            "duration": "concentration",
-            "repeat_save": {
-             "ability": "STR",
-             "when": "end"
+            "duration": "one_minute",
+            "condition_data": {
+             "anchor": 1
             }
            },
            {
             "type": "speed",
             "applies_to": "target",
             "flat": -10,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "speed",
             "applies_to": "target",
             "movement_mode": "fly",
             "halved": true,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Acrobatics and jump checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -747,7 +843,7 @@
             "name": "weighed_down",
             "label": "Burden: jumps half as far",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "jump_halved": true
             }
@@ -771,38 +867,42 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "uplifted"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Burden",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "burdened",
             "applies_to": "target",
-            "duration": "concentration",
-            "repeat_save": {
-             "ability": "STR",
-             "when": "end"
+            "duration": "one_minute",
+            "condition_data": {
+             "anchor": 1
             }
            },
            {
             "type": "speed",
             "applies_to": "target",
             "flat": -10,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "speed",
             "applies_to": "target",
             "movement_mode": "fly",
             "halved": true,
-            "duration": "concentration"
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Acrobatics and jump checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -816,7 +916,7 @@
             "name": "weighed_down",
             "label": "Burden: jumps half as far",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "jump_halved": true
             }
@@ -849,15 +949,20 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burdened"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Uplift",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "uplifted",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "repeat_save": {
              "ability": "STR",
              "when": "end"
@@ -867,7 +972,7 @@
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Strength checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -880,7 +985,7 @@
             "name": "afloat",
             "label": "Uplift: afloat off the ground, and moved farther",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "flight_suspended": 1,
              "forced_movement_ft": 5
@@ -906,15 +1011,20 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burdened"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Uplift",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "uplifted",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "repeat_save": {
              "ability": "STR",
              "when": "end"
@@ -924,7 +1034,7 @@
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Strength checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -937,7 +1047,7 @@
             "name": "afloat",
             "label": "Uplift: afloat off the ground, and moved farther",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "flight_suspended": 1,
              "forced_movement_ft": 5
@@ -962,15 +1072,20 @@
         "applies_to": "target",
         "on_fail": [
          {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burdened"
+         },
+         {
           "type": "rider_repeat_group",
           "name": "Uplift",
-          "duration": "concentration",
+          "duration": "one_minute",
           "effects": [
            {
             "type": "condition",
             "condition": "uplifted",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "repeat_save": {
              "ability": "STR",
              "when": "end"
@@ -980,7 +1095,7 @@
             "type": "disadvantage",
             "applies_to": "target",
             "on": "Strength checks",
-            "duration": "concentration",
+            "duration": "one_minute",
             "roll_target": {
              "kind": "check",
              "checks": [
@@ -993,7 +1108,7 @@
             "name": "afloat",
             "label": "Uplift: afloat off the ground, and moved farther",
             "applies_to": "target",
-            "duration": "concentration",
+            "duration": "one_minute",
             "rule": {
              "flight_suspended": 1,
              "forced_movement_ft": 5
@@ -1024,9 +1139,9 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": null,
   "effects": [],
@@ -1037,19 +1152,19 @@
      {
       "type": "singleton_benefit",
       "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "effects": [
        {
         "type": "speed",
         "applies_to": "self",
         "flat": 10,
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "advantage",
         "applies_to": "self",
         "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "check",
          "checks": [
@@ -1069,7 +1184,7 @@
         "name": "body_lightening",
         "label": "Body Lightening",
         "applies_to": "self",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "rule": {
          "jump_ft": "5+pb",
@@ -1086,19 +1201,19 @@
      {
       "type": "singleton_benefit",
       "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "effects": [
        {
         "type": "speed",
         "applies_to": "self",
         "flat": -5,
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "advantage",
         "applies_to": "self",
         "on": "Strength checks/saves vs forced movement and Prone",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "roll_target": {
          "kind": "save",
          "abilities": [
@@ -1120,7 +1235,7 @@
         "name": "body_heavying",
         "label": "Body Heavying",
         "applies_to": "self",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "ends_if_incapacitated": true,
         "passive_traits": [
          {
@@ -1159,7 +1274,7 @@
      {
       "type": "singleton_benefit",
       "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "effects": []
      }
     ]
@@ -1684,7 +1799,11 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_next_turn"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ]
      }
@@ -2620,16 +2739,14 @@
      {
       "type": "speed",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "duration": "one_minute",
       "movement_mode": "fly",
       "flat": -999
      },
      {
       "type": "condition",
       "applies_to": "target",
-      "condition": "prone",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "condition": "prone"
      }
     ]
    },
@@ -3166,8 +3283,8 @@
        },
        "type": "disadvantage",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
-       "on": "the next Opportunity Attack it makes"
+       "on": "the next Opportunity Attack it makes",
+       "duration": "one_minute"
       }
      ],
      "answers": []
@@ -3901,8 +4018,8 @@
    "centered_on_self": false
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -3963,7 +4080,11 @@
       "condition": "restrained",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -4161,7 +4282,7 @@
           "type": "condition",
           "condition": "anchor_stance",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "label": "Anchor Stance",
            "passive_traits": [
@@ -4169,7 +4290,8 @@
              "kind": "forced_movement_reduction",
              "distance_ft": 10
             }
-           ]
+           ],
+           "lasts_while": "body_heavying"
           }
          }
         ]
@@ -4205,7 +4327,7 @@
          "type": "condition",
          "condition": "anchor_stance",
          "applies_to": "ally",
-         "duration": "until_start_of_next_turn",
+         "duration": "one_minute",
          "condition_data": {
           "label": "Anchor Stance",
           "passive_traits": [
@@ -4213,7 +4335,8 @@
             "kind": "forced_movement_reduction",
             "distance_ft": 10
            }
-          ]
+          ],
+          "lasts_while": "owner body_heavying"
          }
         }
        ]
@@ -4448,8 +4571,8 @@
       },
       "type": "disadvantage",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "on": "the next Opportunity Attack it makes"
+      "on": "the next Opportunity Attack it makes",
+      "duration": "one_minute"
      }
     ]
    }
@@ -4492,16 +4615,10 @@
         ],
         "effects": [
          {
-          "type": "speed",
-          "applies_to": "self",
-          "flat": 5,
-          "duration": "until_start_of_next_turn"
-         },
-         {
           "type": "condition",
           "condition": "feather_body",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "label": "Feather Body",
            "rule": {
@@ -4512,7 +4629,9 @@
              "kind": "standing_cost",
              "cost_ft": 5
             }
-           ]
+           ],
+           "lasts_while": "body_lightening",
+           "speed_delta": 5
           }
          }
         ]
@@ -4885,8 +5004,8 @@
     },
     "type": "disadvantage",
     "applies_to": "target",
-    "expires_on": "START_OF_SOURCE_NEXT_TURN",
-    "on": "the next Opportunity Attack it makes"
+    "on": "the next Opportunity Attack it makes",
+    "duration": "one_minute"
    }
   ],
   "free": true,
@@ -4929,7 +5048,7 @@
           "type": "condition",
           "condition": "mountain_body",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "label": "Mountain Body",
            "passive_traits": [
@@ -4943,7 +5062,8 @@
               "carrying"
              ]
             }
-           ]
+           ],
+           "lasts_while": "body_heavying"
           }
          }
         ]
@@ -5224,7 +5344,7 @@
       "name": "unmoored",
       "label": "Anchor broken: nothing keeps it from being moved",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "unmoored": true
       }
@@ -5353,8 +5473,8 @@
       },
       "type": "disadvantage",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "on": "the next Opportunity Attack it makes"
+      "on": "the next Opportunity Attack it makes",
+      "duration": "one_minute"
      }
     ],
     "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE"
@@ -5447,8 +5567,8 @@
       },
       "type": "disadvantage",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "on": "the next Opportunity Attack it makes"
+      "on": "the next Opportunity Attack it makes",
+      "duration": "one_minute"
      }
     ],
     "on_miss": []
@@ -5552,12 +5672,13 @@
           "type": "condition",
           "condition": "mountain_crushing_step",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "label": "Mountain-Crushing Step: rough ground does not slow you",
            "rule": {
             "ignore_difficult": true
-           }
+           },
+           "lasts_while": "body_heavying"
           }
          }
         ]
@@ -5590,9 +5711,9 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "until_end_of_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -5601,17 +5722,17 @@
     "speed_ft": "walk",
     "hover": true,
     "duration": {
-     "kind": "rounds",
-     "amount": 1
-    },
-    "expires_on": "END_OF_CURRENT_TURN"
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    }
    },
    {
     "type": "state",
     "name": "reverse_gravity",
     "label": "Reverse Gravity: falling does no harm",
     "applies_to": "self",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "rule": {
      "fall_damage_immune": true
     }
@@ -5662,19 +5783,19 @@
        {
         "type": "singleton_benefit",
         "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "effects": [
          {
           "type": "speed",
           "applies_to": "self",
           "flat": 10,
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "advantage",
           "applies_to": "self",
           "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "check",
            "checks": [
@@ -5694,7 +5815,7 @@
           "name": "body_lightening",
           "label": "Body Lightening",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "ends_if_incapacitated": true,
           "rule": {
            "jump_ft": "5+pb",
@@ -5725,13 +5846,13 @@
           "type": "speed",
           "applies_to": "target",
           "flat": 10,
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "advantage",
           "applies_to": "target",
           "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "check",
            "checks": [
@@ -5751,7 +5872,7 @@
           "name": "body_lightening",
           "label": "Body Lightening",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "ends_if_incapacitated": true,
           "rule": {
            "jump_ft": "5+pb",
@@ -5787,19 +5908,19 @@
        {
         "type": "singleton_benefit",
         "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "effects": [
          {
           "type": "speed",
           "applies_to": "self",
           "flat": -5,
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "advantage",
           "applies_to": "self",
           "on": "Strength checks/saves vs forced movement and Prone",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "save",
            "abilities": [
@@ -5821,7 +5942,7 @@
           "name": "body_heavying",
           "label": "Body Heavying",
           "applies_to": "self",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "ends_if_incapacitated": true,
           "passive_traits": [
            {
@@ -5873,13 +5994,13 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -5,
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "advantage",
           "applies_to": "target",
           "on": "Strength checks/saves vs forced movement and Prone",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "save",
            "abilities": [
@@ -5901,7 +6022,7 @@
           "name": "body_heavying",
           "label": "Body Heavying",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "ends_if_incapacitated": true,
           "passive_traits": [
            {
@@ -6208,8 +6329,8 @@
    ]
   ],
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -6218,7 +6339,7 @@
     "name": "ten_thousand_weight",
     "label": "Ten-Thousand-Weight Body",
     "applies_to": "self",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "anchored": true
    },
    {

@@ -157,7 +157,8 @@ def sight_bypassed(engine: Any, viewer: Any, target: Any, action: Any, *, includ
     """
     if action is None:
         return False
-    return _unseen_clause_allows(engine, viewer, target, action)
+    from .targeting import grasped
+    return _unseen_clause_allows(engine, viewer, target, action) or grasped(viewer, target, action)
 
 
 @pure

@@ -1,4 +1,173 @@
 {
+ "STARS_BASE_THE_STAR_ARRIVES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "on": "enemy",
+    "subject": "marked stellar mark",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Star on the Way",
+      "applies_to": "target",
+      "stacking": 4,
+      "duration": {
+       "kind": "until_removed"
+      },
+      "lasts_while": "marked stellar mark"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       [
+        "marked 4 star on the way",
+        "not marked fallen star"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Fallen Star",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "lasts_while": "marked stellar mark"
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "radiant",
+           "force"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            3,
+            8
+           ],
+           [
+            5,
+            9,
+            6,
+            8
+           ],
+           [
+            10,
+            14,
+            7,
+            8
+           ],
+           [
+            15,
+            40,
+            9,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": "any",
+        "range_ft": 5280,
+        "within_ft_of_first": 10,
+        "range_from_user": false,
+        "sight": false,
+        "choose": false,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "radiant",
+             "force"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              3,
+              8
+             ],
+             [
+              5,
+              9,
+              6,
+              8
+             ],
+             [
+              10,
+              14,
+              7,
+              8
+             ],
+             [
+              15,
+              40,
+              9,
+              8
+             ]
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "STARS_BASE_CELESTIAL_ORIENTATION": {
   "activation": {
    "economy": "passive",
@@ -93,10 +262,10 @@
       "condition": "marked_by_the_distant_star",
       "mark": "Stellar Mark",
       "applies_to": "target",
-      "duration": "one_minute",
-      "repeat_save": {
-       "ability": "CHA",
-       "when": "end"
+      "duration": {
+       "kind": "minutes",
+       "amount": 10,
+       "concentration": false
       }
      }
     ],
@@ -106,7 +275,8 @@
       "mark": "Stellar Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -221,7 +391,8 @@
       "mark": "Stellar Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -475,12 +646,12 @@
         ]
        },
        {
-        "label": "Extend a Stellar Mark each turn",
+        "label": "Starbolt brings a star one turn nearer",
         "effects": [
          {
           "type": "state",
           "name": "meridian_mark",
-          "label": "Celestial Meridian: Stellar Marks last",
+          "label": "Celestial Meridian: your stars fall sooner",
           "applies_to": "self",
           "duration": "until_long_rest"
          }
@@ -490,30 +661,27 @@
       "allow_decline": true
      }
     ]
-   }
-  ],
-  "while_active": [
+   },
    {
-    "state": "meridian_mark",
-    "name": "Celestial Meridian: extend a Stellar Mark",
-    "economy": "no_action",
-    "use_limit": "once_per_turn",
-    "range": {
-     "kind": "feet",
-     "feet": 300
-    },
-    "target": {
-     "kind": "enemy",
-     "requires_mark": "Stellar Mark"
-    },
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "STARS_BASE_STARBOLT"
+    ],
+    "subject": "marked stellar mark",
+    "limit": "once_per_turn",
+    "while": "meridian_mark",
     "effects": [
      {
       "type": "mark",
-      "mark": "Stellar Mark",
+      "mark": "Star on the Way",
       "applies_to": "target",
+      "stacking": 4,
       "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+       "kind": "until_removed"
+      },
+      "lasts_while": "marked stellar mark"
      }
     ]
    }
@@ -1049,16 +1217,18 @@
       ]
      },
      {
-      "type": "reaction_denied",
+      "type": "state",
+      "name": "struck_by_starfall",
+      "label": "Struck by a falling star: no Reactions",
       "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "rule": {
+       "no_reactions": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -1229,11 +1399,15 @@
     "on_fail": [
      {
       "type": "ongoing",
-      "condition": "stable_stellar_mark",
+      "condition": "marked_by_the_distant_star",
       "applies_to": "target",
       "rule": {},
       "turn_start_effects": [],
-      "duration": "one_minute",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10,
+       "concentration": false
+      },
       "mark": "Stellar Mark"
      },
      {
@@ -1246,18 +1420,18 @@
     "on_success": [
      {
       "type": "ongoing",
-      "condition": "stable_stellar_mark",
+      "condition": "marked_by_the_distant_star",
       "applies_to": "target",
       "rule": {},
       "turn_start_effects": [],
       "mark": "Stellar Mark",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "condition": "stable_stellar_mark",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1546,7 +1720,7 @@
     "type": "state",
     "name": "star_drawn",
     "label": "Star-Drawn Projectile",
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "rule": {
      "half_cover_ignored": true,
      "ranged_plus_ft": 60
@@ -1581,6 +1755,9 @@
       "condition": "state.star_drawn",
       "applies_to": "self"
      }
+    ],
+    "of": [
+     "ranged"
     ]
    },
    {
@@ -1595,6 +1772,9 @@
       "condition": "state.star_drawn",
       "applies_to": "self"
      }
+    ],
+    "of": [
+     "ranged"
     ]
    }
   ]
@@ -2126,7 +2306,7 @@
         "type": "condition",
         "condition": "cannot_teleport",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -2266,9 +2446,18 @@
       ]
      },
      {
-      "type": "reaction_denied",
+      "type": "state",
+      "name": "struck_by_starfall",
+      "label": "Struck by a falling star: no Reactions",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "rule": {
+       "no_reactions": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2316,17 +2505,18 @@
       "mark": "Stellar Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
       "type": "condition",
       "condition": "guiding_star",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "condition_data": {
        "label": "Guiding Star: +2 to hit it for each of its foes' next attack"
-      }
+      },
+      "duration": "one_minute"
      },
      {
       "type": "extra_targets",
@@ -2341,10 +2531,10 @@
         "type": "condition",
         "condition": "led_by_the_star",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "condition_data": {
          "label": "Guiding Star: +2 to hit on its next attack against the starlit creature"
-        }
+        },
+        "duration": "one_minute"
        }
       ]
      }
@@ -2894,7 +3084,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {
@@ -2916,7 +3106,7 @@
        },
        "label": "Star Name Seal: bound within 30 feet of its spot"
       },
-      "duration": "concentration",
+      "duration": "one_minute",
       "repeat_save": {
        "ability": "CHA",
        "when": "end"
@@ -2983,7 +3173,9 @@
         "mark": "Stellar Mark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        },
        {
@@ -3059,7 +3251,9 @@
     "mark": "Stellar Mark",
     "applies_to": "enemies_in_area",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
     }
    },
    {
@@ -3131,8 +3325,8 @@
    ]
   ],
   "duration": {
-   "kind": "until_end_of_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -3141,7 +3335,7 @@
     "name": "star_needle",
     "label": "Star-Needle Aim",
     "applies_to": "self",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "roll_modifier",
@@ -3150,7 +3344,7 @@
     "amount": 2,
     "consume": "next",
     "facing": "not marked stellar mark",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "on_event",

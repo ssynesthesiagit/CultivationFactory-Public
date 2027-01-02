@@ -154,7 +154,15 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "sickened",
-              "duration": "until_start_of_next_turn"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              },
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              }
             ],
             "on_success": [
@@ -276,6 +284,80 @@
      }
     ],
     "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "to": "actor",
+    "actor": "by 5 contagion token",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Contagion Token",
+      "stacking": "PB",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "once_per_turn_per_target": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "enemy",
+    "on": "enemy",
+    "to": "actor",
+    "to_another": true,
+    "actor": "by 5 contagion token",
+    "subject": "marked Contagion Token",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Contagion Token",
+      "stacking": "PB",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "once_per_turn_per_target": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "enemy",
+    "mark": "Contagion Token",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "within_ft_of_first": 30,
+      "exclude_first": true,
+      "prefer": "nearest",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Contagion Token",
+        "stacking": "PB",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "move_from": "first"
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -433,7 +515,7 @@
       "type": "healing_reduction",
       "applies_to": "target",
       "formula": "pb",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -559,23 +641,34 @@
      "ability": "con",
      "on_fail": [
       {
-       "type": "reaction_denied",
-       "applies_to": "target",
-       "duration": "until_start_of_your_next_turn"
-      },
-      {
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "concentration saving throws"
+       "type": "rider_repeat_group",
+       "name": "Coughing Breath",
+       "duration": "one_minute",
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
+        },
+        {
+         "roll_target": {
+          "kind": "concentration",
+          "next": false,
+          "preview": {
+           "kind": "save",
+           "group": "concentration saving throws"
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "on": "concentration saving throws",
+         "duration": "one_minute"
         }
-       },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "on": "concentration saving throws",
-       "duration": "until_start_of_your_next_turn"
+       ]
       }
      ],
      "on_success": [
@@ -683,7 +776,15 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "sickened",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -752,7 +853,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "target": null,
   "effects": [
@@ -798,7 +899,7 @@
       "type": "ongoing",
       "condition": "dao_disease",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "rule": {
        "healing_denied": true,
        "no_cp_regain": true,
@@ -854,13 +955,17 @@
       "type": "condition",
       "condition": "sickened",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "condition",
       "condition": "dao_attrition",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "condition_data": {
        "label": "Techniques cost 2 more Cultivation Points",
        "rule": {
@@ -1106,7 +1211,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "sickened",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -1201,7 +1310,15 @@
           "type": "condition",
           "condition": "sickened",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "if_marked",
@@ -1292,9 +1409,9 @@
   },
   "area": null,
   "duration": {
+   "kind": "minutes",
    "amount": 1,
-   "concentration": true,
-   "kind": "minutes"
+   "concentration": false
   },
   "effects": [
    {
@@ -1354,7 +1471,7 @@
       "applies_to": "target",
       "menu": "symptom_cascade",
       "name": "Symptom Cascade",
-      "duration": "concentration",
+      "duration": "one_minute",
       "parts": {
        "Fever": {
         "periodic": {
@@ -1502,7 +1619,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "sickened",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "extra_damage",
@@ -1545,7 +1666,11 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "sickened",
-       "duration": "until_start_of_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       },
       {
        "type": "extra_damage",
@@ -1641,7 +1766,7 @@
       "condition": "infected_breath",
       "condition_label": "Infected Breath",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "no_cost_reduction": true,
        "no_cp_regain": true,
@@ -1666,7 +1791,7 @@
       "condition": "infected_breath",
       "condition_label": "Infected Breath",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "no_cp_regain": true
       }
@@ -1897,30 +2022,41 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "speed",
-       "amount": -10,
-       "halved": false,
-       "duration": "until_start_of_your_next_turn"
-      },
-      {
-       "type": "condition",
-       "condition": "reaction_denied",
-       "duration": "until_start_of_your_next_turn"
-      },
-      {
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "STR"
-        ],
-        "preview": {
-         "kind": "check",
-         "group": "strength checks"
+       "type": "rider_repeat_group",
+       "name": "Malaise",
+       "duration": "one_minute",
+       "effects": [
+        {
+         "type": "speed",
+         "amount": -10,
+         "halved": false,
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
+        },
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "duration": "one_minute"
+        },
+        {
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "STR"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "strength checks"
+          }
+         },
+         "type": "disadvantage",
+         "on": "Strength checks",
+         "duration": "one_minute"
         }
-       },
-       "type": "disadvantage",
-       "on": "Strength checks",
-       "duration": "until_start_of_your_next_turn"
+       ]
       }
      ],
      "on_success": [
@@ -2406,7 +2542,8 @@
    "area_size_ft": 5,
    "effects": [],
    "duration": {
-    "kind": "until_end_of_your_next_turn",
+    "kind": "minutes",
+    "amount": 1,
     "concentration": false
    }
   }
@@ -2581,8 +2718,8 @@
       "type": "healing_reduction",
       "amount": "half",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
-      "min_cl": 10
+      "min_cl": 10,
+      "duration": "one_minute"
      }
     ]
    }
@@ -2774,7 +2911,7 @@
           "type": "healing_reduction",
           "amount": "half",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute"
          }
         ],
         "on_success": [
@@ -2872,8 +3009,7 @@
         "kind": "minutes",
         "amount": 1
        },
-       "stacking": "PB",
-       "once_per_turn_per_target": true
+       "stacking": "PB"
       },
       {
        "type": "extra_targets",
@@ -3208,7 +3344,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "silenced",
-      "duration": "until_end_of_its_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -3230,8 +3370,7 @@
       "applies_to": "target",
       "mark": "Contagion Token",
       "move_from": "first",
-      "stacking": "PB",
-      "once_per_turn_per_target": true
+      "stacking": "PB"
      }
     ]
    }
@@ -3346,25 +3485,15 @@
        "kind": "minutes",
        "amount": 1
       },
-      "once_per_turn_per_target": true
-     },
-     {
-      "type": "mark",
-      "mark": "Contagion Token",
-      "stacking": "PB",
-      "applies_to": "target",
-      "duration": {
-       "kind": "minutes",
-       "amount": 1
-      },
-      "once_per_turn_per_target": true
+      "once_per_turn_per_target": true,
+      "count": 2
      },
      {
       "type": "affliction",
       "applies_to": "target",
       "menu": "thousand_symptoms",
       "name": "Thousand-Symptom Plague",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "parts": {
        "Sickened": {
         "rule": {
@@ -3395,6 +3524,10 @@
          }
         }
        }
+      },
+      "repeat_save": {
+       "ability": "con",
+       "ends": "all"
       }
      }
     ],
@@ -3508,7 +3641,15 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "sickened",
-          "duration": "until_start_of_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -3542,7 +3683,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": []
  },
@@ -3568,7 +3709,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {
@@ -3581,7 +3722,7 @@
       "type": "ongoing",
       "condition": "disease_parasite",
       "applies_to": "target",
-      "duration": "concentration",
+      "duration": "one_minute",
       "rule": {},
       "repeat_save": {
        "ability": "CON"
@@ -3694,7 +3835,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {

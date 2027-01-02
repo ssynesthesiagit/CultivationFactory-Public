@@ -616,6 +616,10 @@ def resolve(e, z, a, g, *, outer=False, mode=None, save_ability=None):
     zones.note(e, source, owner, f"{g} touches {a.display_name}.")
     if enemy:
         count_deeds(e, z, a, g)
+        if g in rules.KIND:  # a kind gate lets go of what a Pulse holds
+            for iid, held in list(a.conditions.items()):
+                if held.data.get("lasts_inside") == "array":
+                    e._remove_condition_instance(a, iid, source)
     formation_laws.happen(e, z, "touched", a, gate=g)
     if hit["damage"]:
         dealt = harm(e, z, a, hit["damage"], hit["kind"])

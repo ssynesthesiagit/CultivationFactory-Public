@@ -19,6 +19,7 @@
 
 - **Martial Focus:** Way of the Sniper uses **Martial Focus** (hold 1 at a time; expend without an Action for ricochets, *Perfect Shot*, and counters; regain via *Shift Position*, *Still-Scope Posture*, or Short Rest).
 - **Aimed Line:** You hold an **Aimed Line** whenever you have **Advantage**, used *Perfect Shot*, moved **≤ 5 feet** this turn with sight on the target, or use a spotter/mark.
+- **The line tightens:** Each turn you end with an Aimed Line, having moved no more than 5 feet, the line tightens. Your next Snipe Shot that hits deals extra weapon dice: one after one such turn, three after two, six after three. The hit spends them; moving farther loosens the line.
 - **Snipe Shot:** Replace **1 ranged or thrown weapon attack** of your Attack action to apply **1 Snipe talent** you know (0 CP unless augmented).
 - **Deadly Aim:** Whenever you have **Advantage** on a ranged attack (including ranged spell/Cultivation attacks), **reroll 1 of the two d20s once** and take the new result.
 - **Scoot Shot:** Make a ranged attack vs **AC 10** to flick an unattended Tiny object **10 feet** away (knock keys, flip levers, kick lanterns).
@@ -47,13 +48,13 @@ Gain proficiency with **1 ranged or thrown weapon** (or a bonus Mortal Sniper ta
 
 ### Line, Focus & Counter-Shot Talents
 - **Far Shot:** Attacking at **long range imposes no Disadvantage**.
-- **Perfect Shot *(Bonus Action, expend Focus)*:** Gain **Advantage** and an **Aimed Line** on your next ranged attack this turn.
+- **Perfect Shot *(Bonus Action, expend Focus)*:** Gain **Advantage** and an **Aimed Line** on your next ranged attack within 1 minute.
 - **Shift Position *(Bonus Action)*:** If you moved **≤ 5 feet** this turn, **regain Martial Focus** (works while Prone).
 - **Intercepting Shot *(Reaction via Ready)*:** Roll a ranged attack against an incoming ranged attack—if higher, **shoot it cleanly out of the sky.**
 - **Trap Technician *(expend Focus)*:** Disable visible traps, locks, tripwires, or runes at range using your ranged attack roll in place of Thieves' Tools.
-- **Rangefinding Breath *(Bonus Action)*:** Gain an **Aimed Line** for your next shot by the end of your next turn.
+- **Rangefinding Breath *(Bonus Action)*:** Gain an **Aimed Line** for your next shot within 1 minute.
 - **Still-Scope Posture:** Beginning your turn Prone/in Cover without moving lets you **regain Focus if your Snipe Shot misses**, or shift 5 ft freely if it hits.
-- **Signal Shot *(Action vs AC 10)*:** Mark a foe. Give Advantage on the next attack against it before your turn or one ally's next Perception, Investigation or Survival check.
+- **Signal Shot *(Action vs AC 10)*:** Mark a foe. Give Advantage on the next attack against it within 1 minute or one ally's next Perception, Investigation or Survival check.
 
 ---
 
@@ -62,14 +63,14 @@ Gain proficiency with **1 ranged or thrown weapon** (or a bonus Mortal Sniper ta
 ### Qi-Line Sight & Supernatural Trajectories
 **Prerequisite:** CL 5+
 - **Qi-Line Sight *(Realm Evolution)*:** Extend Snipe Shot ranges (**+30 ft thrown / +60 ft ranged**), let *Bouncing Shot* **turn twice**, and allow *Perfect Shot* on ranged Cultivation/spell attacks.
-- **Spirit-Weighted Projectile *(Snipe, expend Focus)*:** Counts as magical; choose: lodged cleanly, `-10 ft` Speed, or **no Reactions** until end of next turn.
+- **Spirit-Weighted Projectile *(Snipe, expend Focus)*:** Counts as magical; choose: lodged cleanly, `-10 ft` Speed for 1 minute, or **no Reactions** for up to 1 minute, with a new Strength save at the end of each of its turns.
 - **Breath-Held Shot *(0 movement this turn, 1 CP or expend Focus)*:** Add **`+PB` damage** to your Snipe Shot (`+2×PB` at Core Formation).
 - **Through the Wrong Door *(Prereq: Bouncing Shot)*:** Bouncing ignores **Half and Three-Quarters Cover** (expend Focus to also ignore Disadvantage vs unseen targets whose exact location you know).
 - **Pin the Shadow *(Prereq: Pinning Shot)*:** Pin a target's shadow or footprint directly to open ground—blocking **teleportation and shadow-steps** while pinned.
-- **Meridian-Grazing Shot *(Snipe)*:** On a hit, choose: **no Reactions**, **Disadvantage on next Concentration save**, or **Disadvantage on next Str/Dex save** until your next turn.
+- **Meridian-Grazing Shot *(Snipe)*:** On a hit, choose: **no Reactions** until your next turn, or **Disadvantage on its next Concentration save** or **on its next Str/Dex save** within 1 minute.
 - **Counter-Archer's Breath *(Prereq: Intercepting Shot)*:** Shooting down a projectile lets you **regain Focus**, *Scoot Shot* the enemy's weapon/quiver, shift 5 ft, or give them Disadvantage on their next ranged attack.
 - **Sniper's Nest Scripture *(1-min prep)*:** Establish a firing nest—use *Shift Position* while moving up to 10 ft, gain Advantage on Perception, and count Half Cover as Three-Quarters Cover.
-- **Formation Anchor Shot *(Prereq: Trap Technician, expend Focus)*:** Snipe an exposed Formation anchor/talisman/ward node to suppress 1 minor function or impose Disadvantage on maintaining it.
+- **Formation Anchor Shot *(Prereq: Trap Technician, expend Focus)*:** Snipe an exposed Formation anchor/talisman/ward node to suppress 1 minor function or impose Disadvantage on maintaining it, for 1 minute.
 
 ---
 
@@ -88,8 +89,8 @@ Glowing sight-lines map every exposed angle across 120 feet:
 - **Killing Aperture *(Prereq: Head Shot)*:** *Head Shot* bonus dice upgrade to **`d10`s** (`+1d10` per forgone attack, plus **`+2d10`** vs Bloodied targets).
 - **Disable the Command Hand *(Prereq: Weapon Shot)*:** Target a wand, fan, seal, bell, banner, or spell focus—on failed save, the foe drops it and loses implement-reliant abilities until retrieved.
 - **Severing the Flight Line *(Prereq: Intercepting Shot, Reaction, expend Focus)*:** Shoot a foe after 10 ft of movement or a teleport. On hit stop it; Dex save or fall **Prone** and take `3d6` Bludgeoning.
-- **Suppress the Formation Line *(Prereq: Formation Anchor Shot, 1 CP or expend Focus)*:** Roll your attack/Cultivation Check vs a Formation/Ward DC to **suppress an entire Formation sector** until the end of your next turn.
-- **Hundred-Breath Wait:** Spend 1 full round studying a foe without attacking to bank an **Aimed Line**, ignore long range, add **`+PB` damage** (`+2d10` at CL 15), and refund Focus on a miss.
+- **Suppress the Formation Line *(Prereq: Formation Anchor Shot, 1 CP or expend Focus)*:** Roll your attack/Cultivation Check vs a Formation/Ward DC to **suppress an entire Formation sector** for 1 minute.
+- **Hundred-Breath Wait:** Spend 1 full round studying a foe without attacking to bank an **Aimed Line** that counts as two turns of the tightening line, ignore long range, add **`+PB` damage** (`+2d10` at CL 15), and refund Focus on a miss.
 
 ---
 
@@ -104,7 +105,7 @@ Glowing sight-lines map every exposed angle across 120 feet:
 **Prerequisite:** CL 15+
 - **Phasic Shot *(Prereq: Perfect Shot, expend Focus + 2 CP/Stamina on Aimed Line)*:** Your shot phases cleanly through **Total Cover** (walls, doors, shields, arrow-deflecting winds, missile wards) straight to a target whose exact location you know.
 - **Shot That Silences the Bell *(Prereq: Disable the Command Hand, Reaction, within your weapon's normal range, expend Focus)*:** Interrupt a visible enemy casting a spell, chanting, or activating a technique—make one ranged weapon attack against it; on a hit, the target takes normal weapon damage and makes a **Constitution save** or **the activation fails and is wasted**.
-- **Falling Star Execution *(Prereq: Head Shot, Killing Aperture, expend Focus + 2 CP/Stamina at 60+ ft)*:** Add **`+6d10` Piercing/Force** (`+8d10` total with Sovereign Surge); dropping a non-legendary foe to 0 HP kills cleanly or Frightens nearby enemies.
+- **Falling Star Execution *(Prereq: Head Shot, Killing Aperture, expend Focus + 2 CP/Stamina at 60+ ft)*:** Add **`+6d10` Piercing/Force** (`+9d10` total with Sovereign Surge); dropping a non-legendary foe to 0 HP kills cleanly or Frightens nearby enemies.
 - **Thread the Closed Gate *(Prereq: Star-Scraper Line)*:** Fire *Star-Scraper Line* through twisting sequences of windows, arrow slits, and courtyards across **1 mile**.
 - **Sever the Name from the Distance *(1 CP/Stamina on Snipe hit)*:** Place a **Nascent Mark** (1 min)—track direction within 1 mile, auto-Aimed Line, defeats Invisibility, and Reaction-snipe if the target teleports.
 - **Shoot the Returning Blade *(Prereq: Intercepting Shot, Reaction)*:** Snipe a flying sword, projectile, or weapon-technique mid-air—knocking it down, deflecting it into another enemy, or shattering a temporary Qi blade.
@@ -117,17 +118,17 @@ Glowing sight-lines map every exposed angle across 120 feet:
 **Prerequisite:** CL 17+, *Heaven-Hunting Eye*, *Phasic Shot*, GM approval | **Action** | **Range:** 1 mile | **Cost:** Expend Focus + 3 Stamina/CP | **1/Week**
 You release one impossible causal line across a mile of sky toward a target whose exact location you know:
 - Ignores **all Cover (including Total Cover)**, wind wards, non-Secret Barriers, and Resistance to Piercing/Force; rolls with **Advantage** (plus *Deadly Aim* reroll).
-- **Hit:** Deal **`19d10 + weapon damage`** Piercing/Force and force a Constitution saving throw: on a fail, the target is **Stunned** until the end of your next turn, loses Concentration, and cannot heal or teleport until the end of your next turn (on a save, half of any non-weapon extra secondary effect: loses Reactions and Concentration saves at Disadvantage). Against a siege engine, exposed Formation core, or gate-mechanism, shatters or disables it cleanly.
+- **Hit:** Deal **`19d10 + weapon damage`** Piercing/Force and force a Constitution saving throw: on a fail, the target is **Stunned** for up to 1 minute, with a new save at the end of each of its turns, loses Concentration, and cannot heal or teleport for 1 minute (on a save, half of any non-weapon extra secondary effect: loses Reactions and Concentration saves at Disadvantage). Against a siege engine, exposed Formation core, or gate-mechanism, shatters or disables it cleanly.
 - **Decisive Lines:** On a hit, also apply **three different Decisive Lines** (on a miss, pick one Decisive Line other than *Line Through the Heart* and apply it if the target fails the relevant save or opposed check; subject to artifact and major-villain limits):
   - **Line Through the Heart:** Target makes a Constitution save; on a fail, it drops to **0 HP** if its remaining HP is half its maximum HP or less.
   - **Line Through the Hand:** Target drops one held item, weapon, command implement, talisman, seal, or focus (protected items require winning an opposed Cultivation Check).
-  - **Line Through the Foot:** Target's Speed drops to **0** and it cannot teleport until the end of its next turn.
-  - **Line Through the Breath:** Target cannot speak, chant, roar, supply Verbal components, or use breath-keyed techniques until the end of its next turn.
-  - **Line Through the Eye:** Target is **Blinded** until the end of its next turn, and invisibility or ordinary concealment offers it no protection against you for **1 minute**.
-  - **Line Through the Formation:** Suppress one exposed formation anchor, ward node, barrier segment, domain focus, siege engine part, or command device until the end of your next turn.
+  - **Line Through the Foot:** Target's Speed drops to **0** for up to 1 minute, with a Strength save at the end of each of its turns, and it cannot teleport for 1 minute.
+  - **Line Through the Breath:** Target cannot speak, chant, roar, supply Verbal components, or use breath-keyed techniques for up to 1 minute, with a Constitution save at the end of each of its turns.
+  - **Line Through the Eye:** Target is **Blinded** for up to 1 minute, with a Constitution save at the end of each of its turns, and invisibility or ordinary concealment offers it no protection against you for **1 minute**.
+  - **Line Through the Formation:** Suppress one exposed formation anchor, ward node, barrier segment, domain focus, siege engine part, or command device for 1 minute.
   - **Line Through the Technique:** End one non-Secret ongoing effect on the target whose rank is no higher than your PB (otherwise win an opposed Cultivation Check).
-  - **Line Through the Command:** No orders or Reactions through the target's next turn.
-  - **Line Through the Escape:** No teleport through its next turn. When it moves, spend a Reaction to stop it (Charisma save negates the stop).
+  - **Line Through the Command:** No orders or Reactions for up to 1 minute, with a Wisdom save at the end of each of the target's turns.
+  - **Line Through the Escape:** No teleport for 1 minute. When it moves within that time, spend a Reaction to stop it (Charisma save negates the stop).
 
 ---
 
@@ -135,7 +136,7 @@ You release one impossible causal line across a mile of sky toward a target whos
 
 ### Shoot the Clasp *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an ally within your weapon’s normal range becomes Grappled or Restrained | **Cost:** 4 CP
-Use *Scoot Shot* against the binding or gripping hand (AC 10). You deal no damage. On a hit, end the triggering condition and let the ally move 15 feet without provoking Opportunity Attacks. Hit or miss, gain an **Aimed Line** on the creature that imposed the condition until the end of your next turn.
+Use *Scoot Shot* against the binding or gripping hand (AC 10). You deal no damage. On a hit, end the triggering condition and let the ally move 15 feet without provoking Opportunity Attacks. Hit or miss, gain an **Aimed Line** on the creature that imposed the condition for 1 minute.
 
 ---
 

@@ -21,6 +21,7 @@
 - **Workpiece:** Any weapon, shield, armor, tool, construct, Barrier, or crafted object you touch or hold (or see within range with *Projected* talents). You track **1 current workpiece** by default (more in higher Realms).
 - **Forge Marks:** Stack up to **`PB` Forge Marks** on a workpiece (or on a foe/foe's gear via *Forge-Strike*). Marks last 1 minute in combat or until a crafting scene ends.
 - **Temporary Temper:** Short-term combat upgrade lasting 1 minute (1 active Temporary Temper from you per workpiece). Permanent item upgrades require downtime, materials, and GM adjudication (see Book 6: *Treasury & Armory*).
+- **Hardened in Use:** A Temporary Temper hardens with use. Each time its bonus damage or its damage reduction counts, it grows by `1` (`2` from CL 10), up to `PB` times, until the Temper ends.
 - **Item Spirit Seeds:** High-Realm forging awakens an incipient spiritual resonance inside a named item—a bell tone, warmth in the grip, or stubborn loyalty that can grow into a true Item Spirit through story projects.
 
 ---
@@ -46,10 +47,10 @@ Drive furnace heat and hammer-truth into a foe, construct, Barrier, or crafted o
 Make an Intelligence (Smith's Tools) check (`DC = target's AC` or GM DC). On a success, learn the item's material quality, structural weak points, damage state, and whether it bears enchantments or curses—and place **1 Forge Mark** on it.
 
 ### Core Forge Responses *(Spend 1 Forge Mark)*
-- **Set Edge (Bonus Action):** Temper a weapon or tool: next hit before your next turn adds **`+PB` damage** (or `+PB` to a tool check).
-- **Fit Armor (Bonus Action):** Temper armor or a shield until your next turn: grant **`+1 AC`**, reduce the next physical hit by **`PB`**, or ignore 5 ft forced movement.
+- **Set Edge (Bonus Action):** Temper a weapon or tool for 1 minute: its first hit each turn adds **`+PB` damage** (or `+PB` to the next tool check).
+- **Fit Armor (Bonus Action):** Temper armor or a shield for 1 minute: grant **`+1 AC`**, reduce one physical hit each round by **`PB`**, or ignore 5 ft forced movement.
 - **Close the Crack (Action or 1 Minute):** Restore **`2d8 + key mod + PB` HP** to a damaged object or Construct (`4d8` at CL 10).
-- **Expose the Flaw (Bonus Action, Touch — or 30 ft if you can already project your craft at that range):** Hostile gear/Construct makes a Constitution save (or holder's save): on a failure, the next attack against it before the start of your next turn has **Advantage** and deals **`+1d8` bonus damage** (`+2d8` CL 10).
+- **Expose the Flaw (Bonus Action, Touch — or 30 ft if you can already project your craft at that range):** Hostile gear/Construct makes a Constitution save (or holder's save): on a failure, the next attack against it within 1 minute has **Advantage** and deals **`+1d8` bonus damage** (`+2d8` CL 10).
 - **Temper the Tool (Bonus Action):** Next tool check with the workpiece has **Advantage**.
 - **Name the Purpose (Procedure, 1 min):** Declare a specific task for the item; once before the next scene ends, its wielder gains **Advantage** on one attack or check fulfilling that purpose.
 
@@ -62,10 +63,10 @@ Make an Intelligence (Smith's Tools) check (`DC = target's AC` or GM DC). On a s
 
 ### Hammer Rebuke *(Flaw, Quench)*
 **Reaction** | **Trigger:** A creature within reach misses you with a melee attack | **Cost:** Spend 1 Forge Mark
-Strike its weapon or guard (Strength save): **Fail** = takes **`1d8 + key mod` Bludgeoning/Fire** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15), cannot make Opportunity Attacks, and loses **10 ft Speed** until your next turn.
+Strike its weapon or guard (Strength save): **Fail** = takes **`1d8 + key mod` Bludgeoning/Fire** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15), cannot make Opportunity Attacks, and loses **10 ft Speed** for 1 minute.
 
 ### Quench in Breath *(Quench)*
-When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid damage you (or the item's wearer at CL 5+) take before your next turn by **`PB`** (`2 × PB` at CL 10).
+When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid damage you (or the item's wearer at CL 5+) take within 1 minute by **`PB`** (`2 × PB` at CL 10).
 
 ### Edge Before Blood & Armor Knows Its Owner *(Temper)*
 - **Edge Before Blood:** *Set Edge* also steps down non-artifact Resistance to the weapon's damage type to normal damage on the first hit.
@@ -89,12 +90,12 @@ When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid dama
 ### Anvil-Quench Detonation *(Quench)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch *(30 ft if Projected)* | **Cost:** 3 CP + Spend all Forge Marks on target (min 1)
 Detonate built-up forge tension inside a marked foe, Construct, or Barrier. Target (and enemies within 10 feet) makes a Constitution save:
-- **Fail:** Takes **`7d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`9d8 + 1d8/mark` at CL 10, `12d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** until the end of your next turn as armor buckles.
+- **Fail:** Takes **`7d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`9d8 + 1d8/mark` at CL 10, `12d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** for 1 minute as armor buckles (not twice on one foe).
 - **Success:** Half damage only.
 
 ### Forge-Fitted Weapon & Forge-Fitted Armor *(Temper)*
 **Prerequisite:** CL 5+ | **Cost:** +1 CP on *Set Edge* or *Fit Armor*
-Extend the Temporary Temper to **1 minute**:
+The Temporary Temper also gives this for its minute:
 - **Forge-Fitted Weapon:** Weapon counts as magical/cultivated and gains **`+1` to hit and damage** (`+2` at CL 10) plus one free damage-die reroll during the minute.
 - **Forge-Fitted Armor:** Grants **`+1 AC`** (`+2` at CL 10), reduces physical damage by **`PB`** once per round, and grants Advantage vs Prone.
 
@@ -143,7 +144,7 @@ When you or an ally rolls damage with a marked weapon, reroll up to `PB` damage 
 
 ### Unmake by Knowing & Ring-Test the Artifact
 **Prerequisite:** CL 10+
-- **Unmake by Knowing (Action, touch, 2 CP + 1 Forge Mark):** Deal **`8d8` Force** (`10d8` CL 15) to an object or Barrier. Against a foe, beat its Save DC with Smith's Tools to suppress an item until your next turn ends and deal that damage if it's a Construct.
+- **Unmake by Knowing (Action, touch, 2 CP + 1 Forge Mark):** Deal **`8d8` Force** (`10d8` CL 15) to an object or Barrier. Against a foe, beat its Save DC with Smith's Tools to suppress an item for 1 minute and deal that damage if it's a Construct.
 - **Ring-Test the Artifact (2 CP):** *Read the Flaw* on an artifact or spirit weapon reveals three deep properties (strongest role, what angers/pleases it, curses, or dormant spirit state).
 - **Dragon-Bellows Method (*Furnace Discipline*, CL 12+):** Shift controlled forge heat between **Clean Flame** (Advantage on checks to clear impurity, rust, poison residue, or corruption from a workpiece), **Hungry Flame** (halve mundane forging time, though a failed check adds a flaw), **Quiet Flame** (forge without noticeable smoke, sparks, or noise past 10 feet), or **Roaring Flame** (`+2d8` Fire damage on your next *Forge-Strike* or *Set Edge* hit).
 - **Anvil Remembers the Disciple (*Apprentice's Anvil*):** Training 1 hour with an ally grants them one free `+PB` bonus to an attack, check, or damage reduction that day.

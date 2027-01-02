@@ -173,7 +173,9 @@ def test_each_way_to_pay_deep_bite_spends_that_way_only(name, spent):
 @pytest.mark.parametrize("dc,halved", [(FAIL, True), (PASS, False)], ids=["failed-save", "successful-save"])
 def test_hook_the_giants_knee_takes_the_same_payment_whatever_the_save(dc, halved):
     """The Failed Save halves the target's movement mode."""
-    lost, _, foe_modifiers = _pay(_engine(_hook_bundle(dc=dc), foe_large=True), HOOK)
+    engine = _engine(_hook_bundle(dc=dc), foe_large=True)
+    engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = 200  # it outlives the blow
+    lost, _, foe_modifiers = _pay(engine, HOOK)
     assert lost == {"qi": 2} and (("speed_halved", 1) in foe_modifiers) == halved
 
 

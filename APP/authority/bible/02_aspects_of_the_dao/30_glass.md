@@ -19,8 +19,9 @@
 
 - **Real Transparent Glass:** Cultivated glass is physical, breakable, and transparent—it can grant **Cover** while leaving ordinary line of sight unobstructed.
 - **Glass Surfaces:** Your body, worn armor, held weapon/shield/focus, or touched solid surfaces (plus floating panes via *Projected* talents for Qi/Spirit or Body Refiners with *External Pane Breakthrough*). Maintain **1 active tempered surface** (`+2` with Nascent Soul).
-- **Faultline Marks:** Stack up to **`PB` Faultline Marks** on foes, objects, or panes (1 per target; lasts until end of your next turn). Spend a mark (**No Action**, once per round) for a **Refraction Response**.
-- **Shattered Glass Terrain:** Difficult terrain lasting until end of your next turn; foes moving through a square take **`PB` Slashing** (1/turn; halved-speed step avoids damage).
+- **Faultline Marks:** Stack up to **`PB` Faultline Marks** on foes, objects, or panes (1 per target; lasts 1 minute). Spend a mark (**No Action**, once per round) for a **Refraction Response**.
+- **Splinters Stay In:** A Faultline Mark you spend leaves a splinter in the creature for 1 minute, up to three. The first time it moves on a turn, each splinter deals **Slashing damage** equal to your PB. An Action, its own or a neighbor's, pulls them all out.
+- **Shattered Glass Terrain:** Difficult terrain lasting 1 minute; foes moving through a square take **`PB` Slashing** (1/turn; halved-speed step avoids damage).
 
 ---
 
@@ -59,9 +60,9 @@ Crystallize your body, gear, or a touched 5-ft surface into a **Glass Surface**�
 - **Mirror-Bright Witness (Reaction):** Flare a foe's Faultline Mark when it hits an ally, granting the ally **`+2 AC`** (if it misses, the attacker loses Reactions).
 
 ### Precision & Utility Talents
-- **Lens of the Honest Crack (Bonus Action, 60 ft):** Watch one creature. Its first act before your next turn gives it a **Faultline Mark**.
+- **Lens of the Honest Crack (Bonus Action, 60 ft):** Watch one creature. Its first act within 1 minute gives it a **Faultline Mark**.
 - **Shard Needle:** Double *Glass Shard* range to **60 feet** (Body Refiners may keep 30 ft and add **+ your Body Refining key ability modifier** extra damage 1/turn).
-- **Careful Feet on Broken Light:** Ignore your own *Shattered Glass Terrain* and gain Advantage on your next Acrobatics check or Dexterity save against a visible foe.
+- **Careful Feet on Broken Light:** Ignore your own *Shattered Glass Terrain* and gain Advantage on your next Acrobatics check or Dexterity save against a visible foe within 1 minute.
 - **Clean Break:** Shattering any Glass Surface/mirror/crystal drops *Shattered Glass Terrain*, marks an adjacent foe, or lets you shift 5 ft freely.
 - **Transparent Defense:** Draw line of sight through Cover-granting Glass Surfaces cleanly.
 
@@ -78,18 +79,18 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 ### Walking Pane Body, Lens of Stored Pressure & Refraction of the Obvious Blow
 **Prerequisite:** CL 5+
 - **Walking Pane Body (*Glass-Bone Guard*):** Hold **two** *Glass-Bone Guard* benefits at once; auto-mark melee attackers (1/round, no Reaction) and gain **`PB` Temp HP** when spending that mark.
-- **Lens of Stored Pressure:** Damage reduced by *Turn the Angle* charges your next *Glass Shard* or *Faultline Strike* with **`+1d8 + PB`** (`+2d8 + PB` CL 10) Slashing damage.
+- **Lens of Stored Pressure:** Damage reduced by *Turn the Angle* charges your next *Glass Shard* or *Faultline Strike* within 1 minute with **`+1d8 + PB`** (`+2d8 + PB` CL 10) Slashing damage.
 - **Refraction of the Obvious Blow (CL 7+):** Once per round when a marked foe misses you, trigger **one more Refraction Response**, beyond your usual one per round.
 
 ### Projected Panes, Mobility & Study
 **Prerequisite:** CL 5+
-- **Pane-Step Projection *(Projected, Raised Pane)*:** Float an unanchored pane within 10 feet (lasts until end of next turn unless anchored).
+- **Pane-Step Projection *(Projected, Raised Pane)*:** Float an unanchored pane within 10 feet (lasts 1 minute unless anchored).
 - **Glass Road *(Projected, CL 7+, Action, 30 ft, Conc 1 min, 2 CP)*:** Lay a **30×5-ft** road of glass. Crossing enemies save (Dexterity) or take `4d8` Slashing (`5d8` CL 10, `7d8` CL 15) and fall Prone.
-- **Faultline Transfer & Prism Step:** Bounce another Faultline Mark 5 ft when spending a mark (*Faultline Transfer*); move through allies/panes during *Refracted Step* imposing Disadvantage on the foe's next Opportunity Attack (*Prism Step*).
+- **Faultline Transfer & Prism Step:** Bounce another Faultline Mark 5 ft when spending a mark (*Faultline Transfer*); move through allies/panes during *Refracted Step* imposing Disadvantage on the foe's next Opportunity Attack within 1 minute (*Prism Step*).
 - **Wall-Touch Scripture (*Contact Pane*) & Hidden Crack Study (CL 7+):** Expand *Contact Pane* to 2/3/4 squares by Realm; Study through glass adds `+PB` and marks the target.
 
 ### Silver in the Cut
-**Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Duration:** Until the end of your next turn | **Cost:** 4 CP
+**Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Duration:** 1 minute | **Cost:** 4 CP
 You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, taking **8d8 Slashing damage** (`9d8` CL 10, `12d8` CL 15) on a failure or half as much on a success. On a failure, splinters shine through its skin. It sheds Bright Light for 5 feet and gains no benefit from being Hidden or Invisible for the duration. Magical darkness can smother the light.
 
 ---
@@ -109,7 +110,7 @@ You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, t
 ### Palace Lens Array, Break the Proud Weapon, Ten-Angle Refraction & Testimony
 **Prerequisite:** CL 10+
 - **Palace Lens Array *(Projected, Raised Pane)*:** Arrange panes as lenses: allies ignore Half Cover, foes take `−2` on first attack through lenses, or foes teleporting adjacent to a lens gain a **Faultline Mark** + **`3d8` Slashing**.
-- **Break the Proud Weapon (CL 12+, Reaction, Spend Mark on enemy weapon hit):** Strength save: **Fail** = fracture the weapon/limb (Disadvantage on its next attack and **`3d8` Slashing** backlash).
+- **Break the Proud Weapon (CL 12+, Reaction, Spend Mark on enemy weapon hit):** Strength save: **Fail** = fracture the weapon/limb (Disadvantage on its next attack within 1 minute and **`3d8` Slashing** backlash).
 - **Ten-Angle Refraction:** Spending a mark lets an ally within 30 ft shift 5 ft freely (`+PB` Temp HP if ending by Cover/glass).
 - **Mirror-Clear Testimony (CL 12+):** Glass Surfaces record a 1-hour visual echo of lies, ambushes, or hidden attacks reflected in them.
 
@@ -126,7 +127,7 @@ Become a prism of pure cutting clarity (step through reflections rather than fly
 
 ### Thousand-Pane Palace, Flaw Within the Golden Technique & Glass Coffin
 **Prerequisite:** CL 15+
-- **Thousand-Pane Palace *(Projected, Palace Lens Array, Action, 120 ft, Conc 1 min, 6 CP, 1/LR)*:** Manifest **ten** 5-ft suspended crystal panes/lenses; foes crossing near panes get Marked, and as an **Action** (or when ending early) detonate the entire palace for **`12d10` Slashing/Force** and **Blind** foes on a failed save until your next turn to enemies within 15 feet of any pane (Dexterity save for half).
+- **Thousand-Pane Palace *(Projected, Palace Lens Array, Action, 120 ft, Conc 1 min, 6 CP, 1/LR)*:** Manifest **ten** 5-ft suspended crystal panes/lenses; foes crossing near panes get Marked, and as an **Action** (or when ending early) detonate the entire palace for **`12d10` Slashing/Force** to enemies within 15 feet of any pane (Dexterity save for half). A failed save also **Blinds** a foe for up to 1 minute; a Constitution save at the end of each of its turns ends it.
 - **Flaw Within the Golden Technique (*Spell-Line Crack*, Reaction, 60 ft, Spend Mark, 0 CP):** When a marked foe activates a Domain, Realm Evolution, or Nascent Soul talent, Wisdom save: **Fail** = cut its damage against **all targets by `6d8`**, auto-pass one ally's save, or deal **`6d10` Slashing/Force** feedback.
 - **Glass Coffin Without Death (Action, Touch, 24 hours, 5 CP):** Seal a dying, cursed, or unstable ally in crystal stasis (`AC 16 + PB`, `HP 10 × CL`, Total Cover, halts poison/disease/bleeding/decay).
 
@@ -137,7 +138,7 @@ Become a prism of pure cutting clarity (step through reflections rather than fly
 ### Heaven Reveals the Single Faultline *(Shattering Counter Miracle)*
 **Prerequisite:** CL 17+, *Court of Visible Faults*, glass inheritance scripture | **Reaction** | **Range:** 120 ft | **Trigger:** A visible foe declares any attack, spell, Domain, Realm Evolution, or Secret technique | **Cost:** 8 CP | **Use Limit:** Once per week
 Tap the single invisible crack inside the enemy's masterpiece:
-- Target makes a Wisdom save: **Fail** = **shatter the triggering technique completely** (it fails and its resources are spent), deal **`15d10` Slashing/Force** feedback, and brand the target with a **Sovereign Fault** until the end of your next turn (the next attack that hits it is an **automatic Critical Hit** ignoring all Resistance, Cover, and non-artifact Barriers); **Success** = cut the triggering technique's damage in half and deal `5d10` Slashing/Force backlash.
+- Target makes a Wisdom save: **Fail** = **shatter the triggering technique completely** (it fails and its resources are spent), deal **`15d10` Slashing/Force** feedback, and brand the target with a **Sovereign Fault** for 1 minute (the next attack that hits it is an **automatic Critical Hit** ignoring all Resistance, Cover, and non-artifact Barriers); **Success** = cut the triggering technique's damage in half and deal `5d10` Slashing/Force backlash.
 
 ---
 

@@ -19,7 +19,117 @@
    "text": "See text"
   },
   "target": null,
-  "effects": [],
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "by": "any",
+    "mark": "Shadow Mark",
+    "name": "The Shadow Stays Standing",
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Shadow Anchor",
+       "center": "target",
+       "shape": "cube",
+       "size_ft": 5,
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Standing Shadow",
+       "center": "target",
+       "shape": "cube",
+       "size_ft": 15,
+       "duration": {
+        "kind": "one_minute"
+       },
+       "triggers": [
+        {
+         "name": "Standing Shadow",
+         "on": [
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "save",
+           "applies_to": "enemies_in_area",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "count_formula": null,
+              "sides": 8,
+              "bonus": null,
+              "bonus_formula": null
+             },
+             "flat": 0,
+             "formula": "key_ability_modifier",
+             "damage_types": [
+              "psychic",
+              "necrotic",
+              "slashing"
+             ],
+             "ability": "none",
+             "condition": "none",
+             "distance_ft": 0,
+             "on": "",
+             "duration": "instant",
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               9,
+               2,
+               8
+              ],
+              [
+               10,
+               14,
+               3,
+               8
+              ],
+              [
+               15,
+               40,
+               4,
+               8
+              ]
+             ]
+            },
+            {
+             "type": "mark",
+             "mark": "Shadow Mark",
+             "applies_to": "target",
+             "duration": {
+              "kind": "one_minute"
+             }
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
   "options": [
    {
     "effects": [
@@ -51,7 +161,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Shadow Mark",
         "type": "mark"
@@ -143,7 +253,7 @@
          {
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "mark": "Shadow Mark",
           "type": "mark"
@@ -518,7 +628,7 @@
       "mark": "Shadow Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -652,7 +762,7 @@
       "mark": "Shadow Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -737,7 +847,7 @@
         "mark": "Shadow Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ]
@@ -1001,7 +1111,11 @@
         "type": "speed",
         "applies_to": "target",
         "becomes": 0,
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        },
        {
         "type": "reaction_denied",
@@ -1013,7 +1127,11 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_success": []
@@ -1021,7 +1139,7 @@
     ]
    },
    {
-    "label": "Prone and 5d8 Damage",
+    "label": "Prone and damage",
     "effects": [
      {
       "type": "save",
@@ -1157,14 +1275,13 @@
     "distance_ft": 5,
     "only_if_attack_misses": true,
     "placed_at": "departure",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "triggers": [
      {
       "on": [
        "enter",
        "start"
       ],
-      "first_each_round": true,
       "effects": [
        {
         "type": "save",
@@ -1221,7 +1338,8 @@
          }
         ]
        }
-      ]
+      ],
+      "first_entrant": true
      }
     ]
    }
@@ -1279,12 +1397,20 @@
           "options": [
            {
             "id": "reactions",
-            "label": "Prevent Reactions until its next turn starts",
+            "label": "No Reactions (Dexterity save ends)",
             "effects": [
              {
               "type": "reaction_denied",
               "applies_to": "target",
-              "duration": "until_start_of_next_turn"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              },
+              "repeat_save": {
+               "ability": "DEX",
+               "when": "end"
+              }
              }
             ]
            },
@@ -1297,14 +1423,16 @@
               "mark": "Shadow Mark",
               "applies_to": "target",
               "duration": {
-               "kind": "until_end_of_your_next_turn"
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
               }
              }
             ]
            },
            {
             "id": "damage",
-            "label": "Deal 3d8 Psychic, Necrotic, or Slashing damage",
+            "label": "Deal Psychic, Necrotic, or Slashing damage",
             "effects": [
              {
               "type": "damage",
@@ -1337,13 +1465,17 @@
            },
            {
             "id": "speed",
-            "label": "Reduce Speed by 10 feet until its next turn starts",
+            "label": "Reduce Speed by 10 feet for 1 minute",
             "effects": [
              {
               "type": "speed",
               "applies_to": "target",
               "flat": -10,
-              "duration": "until_start_of_next_turn"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ]
            }
@@ -1439,7 +1571,11 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "restrained",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "DEX",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
@@ -1447,7 +1583,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     }
@@ -1509,14 +1645,14 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "invisible",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "mark",
       "mark": "Shared Silhouette",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1629,11 +1765,11 @@
           "type": "state",
           "name": "shadow_anchor",
           "applies_to": "self",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "zone",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "zone_spec": {
            "name": "Shadow Anchor",
            "center": "departure",
@@ -1886,7 +2022,11 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2005,7 +2145,11 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    }
@@ -2225,7 +2369,7 @@
     {
      "type": "state",
      "name": "step_behind_the_body",
-     "duration": "until_end_of_turn"
+     "duration": "one_minute"
     }
    ]
   }
@@ -2357,7 +2501,7 @@
       "mark": "Shadow Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -2527,7 +2671,7 @@
        "mark": "Shadow Mark",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_your_next_turn"
+        "kind": "one_minute"
        }
       }
      ],
@@ -2787,22 +2931,24 @@
       "type": "condition",
       "condition": "severed_silhouette",
       "applies_to": "target",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN",
       "condition_data": {
        "rule": {
         "speed_zero": true,
         "no_reactions": true
        },
        "label": "Severed silhouette: Speed 0, no Reactions"
+      },
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
       }
      },
      {
       "type": "summon",
       "group": "severed_silhouette",
       "within_ft_of_target": 5,
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -2914,7 +3060,15 @@
           "condition": "restrained",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ],
         "on_success": [

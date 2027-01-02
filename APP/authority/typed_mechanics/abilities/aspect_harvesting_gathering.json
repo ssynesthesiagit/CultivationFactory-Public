@@ -22,7 +22,9 @@
    "feet": 60
   },
   "duration": {
-   "kind": "until_end_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -49,7 +51,7 @@
         "applies_to": "target",
         "count": "max",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -57,7 +59,7 @@
         "mark": "Weak Point",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -69,7 +71,7 @@
          "slashing"
         ],
         "attacker_scope": "chooser",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ]
      }
@@ -117,7 +119,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "limit": "once_per_turn"
    },
    {
     "type": "on_event",
@@ -164,7 +167,9 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "limit": "once_per_turn",
+    "once_group": "ripened"
    }
   ],
   "upgrades": [
@@ -202,7 +207,7 @@
              "applies_to": "target",
              "count": "max",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "one_minute"
              }
             },
             {
@@ -210,7 +215,7 @@
              "mark": "Weak Point",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "one_minute"
              }
             },
             {
@@ -222,7 +227,7 @@
               "slashing"
              ],
              "attacker_scope": "chooser",
-             "expires_on": "END_OF_SOURCE_NEXT_TURN"
+             "duration": "one_minute"
             }
            ]
           }
@@ -258,7 +263,7 @@
              "applies_to": "target",
              "count": "max",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "one_minute"
              }
             },
             {
@@ -266,7 +271,7 @@
              "mark": "Weak Point",
              "applies_to": "target",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "one_minute"
              }
             },
             {
@@ -278,7 +283,7 @@
               "slashing"
              ],
              "attacker_scope": "chooser",
-             "expires_on": "END_OF_SOURCE_NEXT_TURN"
+             "duration": "one_minute"
             }
            ]
           }
@@ -1291,7 +1296,7 @@
              "piercing",
              "slashing"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -1302,7 +1307,7 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "severed_organ",
-            "duration": "until_start_of_your_next_turn",
+            "duration": "one_minute",
             "condition_data": {
              "rule": {
               "healing_denied": true
@@ -1325,7 +1330,7 @@
              "lightning",
              "poison"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -1404,7 +1409,7 @@
              "piercing",
              "slashing"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -1415,7 +1420,7 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "severed_organ",
-            "duration": "until_start_of_your_next_turn",
+            "duration": "one_minute",
             "condition_data": {
              "rule": {
               "healing_denied": true
@@ -1438,7 +1443,7 @@
              "lightning",
              "poison"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -1959,7 +1964,7 @@
       "applies_to": "target",
       "count": "max",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -1967,7 +1972,7 @@
       "mark": "Weak Point",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -1979,7 +1984,7 @@
        "slashing"
       ],
       "attacker_scope": "chooser",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -2044,7 +2049,7 @@
           -2
          ]
         ],
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -2067,7 +2072,7 @@
         "type": "speed",
         "applies_to": "target",
         "flat": -15,
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -2165,7 +2170,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "save",
@@ -2180,7 +2185,7 @@
          "kind": "attack",
          "next": true
         },
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -2238,7 +2243,11 @@
           "healing_denied": true
          }
         },
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": []
@@ -2451,7 +2460,9 @@
    "feet": 60
   },
   "duration": {
-   "kind": "instant"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -2465,7 +2476,7 @@
       "applies_to": "target",
       "count": "max",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -2473,7 +2484,7 @@
       "mark": "Weak Point",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -2485,7 +2496,7 @@
        "slashing"
       ],
       "attacker_scope": "chooser",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "stages": [
@@ -2600,7 +2611,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "again_for": 10
    }
   ],
   "target": {
@@ -2761,13 +2773,17 @@
       "type": "speed",
       "applies_to": "target",
       "becomes": 0,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      },
      "Fire": {
       "type": "condition",
       "applies_to": "target",
       "condition": "burning",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      "Earth": {
       "type": "condition",
@@ -2778,12 +2794,16 @@
       "type": "ac_bonus",
       "applies_to": "target",
       "flat": -2,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      "Water": {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     }
    }
@@ -2841,7 +2861,7 @@
         "applies_to": "target",
         "count": "max",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -2849,7 +2869,7 @@
         "mark": "Weak Point",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -2861,7 +2881,7 @@
          "slashing"
         ],
         "attacker_scope": "chooser",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ]
      },
@@ -3038,7 +3058,11 @@
       "type": "speed",
       "applies_to": "target",
       "becomes": 0,
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -3415,7 +3439,7 @@
     "applies_to": "enemies_in_area",
     "name": "the_land_stands",
     "label": "The land stands: no flight, no teleport, no Cover",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "rule": {
      "flight_disabled": true,
      "no_teleport": true,

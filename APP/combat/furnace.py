@@ -566,39 +566,48 @@ def in_place_of(ctx, row):
 
 
 def _temper(ctx, step):
-    """Move the target's Temper; two steps from the middle it is ill until the end of its next turn."""
+    """Move the target's Temper. Two steps from the middle it is ill for a minute, or until a save at the end of its turn; each
+    further step the same way makes it worse, three times at most, and a step the other way cures it."""
+    from .reaction_spent import take
+    from .typed_executor import clock_expiry
+
     e, target = ctx.engine, ctx.target
     old = next((c for c in target.conditions.values() if c.condition_id == TEMPER), None)
     before = old.data["value"] if old else 0
-    if abs(before) == 2 or not step:
-        return []
+    if not step:
+        return
     if old:
         e._remove_condition_instance(target, old.instance_id, ctx.source)
-    value = max(-2, min(2, before + step))
+    way = 1 if step > 0 else -1
+    if abs(before) < 2 or before * way < 0 and abs(step) > 2:
+        value = max(-2, min(2, before + step))
+    else:
+        value = way * min(5, abs(before) + min(2, abs(step))) if before * way > 0 else 0
     if not value:
-        return []
-    rule = {"concentration_mode": "DISADVANTAGE", "no_reactions": True} if value == 2 else {}
-    e._apply_condition(
-        target, TEMPER, ctx.source, ctx.actor.entity_id,
-        expires_on="END_OF_HOLDER_NEXT_TURN" if abs(value) == 2 else "UNTIL_REMOVED",
-        data=dict(value=value, label={-2: "Chill", -1: "Cool", 1: "Warm", 2: "Fever"}[value], rule=rule),
-    )
-    ill = dict(applies_to="target", expires_on="END_OF_TARGET_NEXT_TURN")
-    return {2: [dict(ill, type="reaction_denied")],
-            -2: [dict(ill, type="condition", condition="no_bonus_actions"), dict(ill, type="speed", halved=True)]}.get(value, [])
+        return
+    data, worse = dict(value=value, label={-1: "Cool", 1: "Warm"}.get(value), rule={}), abs(value) - 2
+    if worse >= 0:
+        data.update(label=("Fever" if way > 0 else "Chill") + ("", ", worse", ", much worse", ", as bad as it gets")[worse], numbers=dict(ctx.numbers),
+                    repeat_save=dict(ability="CON", when="end", dc=int(ctx.numbers["save_dc"])),
+                    rule=dict(concentration_mode="DISADVANTAGE", no_reactions=True) if way > 0 else dict(speed_halved=True, no_bonus_actions=True))
+    if worse > 0:
+        data["ongoing_effects"] = [dict(type="damage", applies_to="target", flat=worse * ctx.numbers["pb"], damage_types=["fire" if way > 0 else "cold"])]
+    e._apply_condition(target, TEMPER, ctx.source, ctx.actor.entity_id, data=data,
+                       expires_on=clock_expiry(e, "one_minute") if worse >= 0 else "UNTIL_REMOVED")
+    if value >= 2:
+        take(e, target, ctx.source, lost=True)
 
 
 def temper(ctx, row):
     """``step`` toward hot; ``choose`` lets the user say which way (4 steps: ill at once)."""
     from .save_context import pick
-    from .typed_executor import run_effects
 
     step = row["step"]
     if row.get("choose"):
         names = {"hot": "Fever", "cold": "Chill"} if step > 1 else {"hot": "Warmer", "cold": "Colder"}
         step *= 1 if pick(ctx.engine, ctx.actor, "temper", ctx.action.display_name, list(names), labels=names, subject=ctx.target,
                           optional=False)[0] == "hot" else -1
-    run_effects(ctx, _temper(ctx, step))
+    _temper(ctx, step)
 
 
 def once_a_turn(ctx, row):

@@ -19,6 +19,7 @@
 
 - **Key Ability:** Default **Intelligence** (Qi Cultivation), **Wisdom** (Spirit Awakening), or **your Body Refining key ability** (Body Refining with *Inked Body*), or **Constitution or Wisdom** (Chakra).
 - **Ink Marks:** Maintain up to **`PB + key mod`** active Ink Marks at once (last **1 hour** by default; creating beyond cap fades oldest). Choose **obvious** or **concealed** (Perception/Investigation vs Save DC to spot) when placing.
+- **What Is Written Stays:** While a creature bears your **Ink Mark**, it has Disadvantage on the saves it repeats against your writing. As an Action the bearer, or a friend beside it, can scrape the Mark off. Then it takes your *Ink Lash* dice as damage, and everything you wrote on it is gone.
 - **Scope:** Way of Ink governs living calligraphy, marks, painted constructs, and seals—distinct from *Way of Talismans* (consumable paper writs) and *Way of Formations* (large anchored arrays).
 
 ---
@@ -44,11 +45,11 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 ## Mortal Realm Talents (CL 1+)
 
 ### Combat Strokes & Mobility
-- **Binding Script (Action, 60 ft, 2 CP):** Characters coil around a foe (Strength save; Disadvantage if Marked): **Fail** = **`4d6` Slashing/Psychic** (`6d6` CL 5, `9d6` CL 10, `11d6` CL 15) and **Restrained** until your next turn; **Success** = half damage and `−10 ft` Speed.
+- **Binding Script (Action, 60 ft, 2 CP):** Characters coil around a foe (Strength save; Disadvantage if Marked): **Fail** = **`4d6` Slashing/Psychic** (`6d6` CL 5, `9d6` CL 10, `11d6` CL 15) and **Restrained** for 1 minute (repeats save end of turn); **Success** = half damage and `−10 ft` Speed for 1 minute.
 - **Hooked Character (Trigger: *Ink Lash* hit, 1 CP):** Pull the target **15 feet** toward you or any Ink Mark within 30 ft, or slide it 5 ft sideways (Large+ gets a Strength save).
 - **Brushstroke Shield (Reaction, 30 ft, 1 CP):** Trigger: You or an ally takes damage. Reduce damage by **`1d10 + key mod`** (`3d10` Foundation, `4d10` Core, `5d10` Nascent; **`+PB`** if target bears your Ink Mark).
 - **Ink Step (Bonus Action, 30 ft, 1 CP):** Teleport from your space to a visible Ink Mark, between two Ink Marks, or from shadow to an Ink Mark.
-- **Ink Cloud (Action, 60 ft, 10-ft sphere, 1 CP):** Lightly Obscured black mist until your next turn (`+1 CP` = Heavily Obscured).
+- **Ink Cloud (Action, 60 ft, 10-ft sphere, 1 CP):** Lightly Obscured black mist for 1 minute (`+1 CP` = Heavily Obscured).
 
 ### Marks & Corrections
 - **Concealing Script (Action, Touch, 1 hr, 1 CP):** Disguise an object, door, page, or 5-ft wall section (Investigation/Perception vs Save DC to notice).
@@ -90,9 +91,9 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 
 ### Scripture Prison, Black-Seal Edict & Living Illustration
 **Prerequisite:** CL 10+
-- **Scripture Prison (Action, 60 ft, Conc 1 min, 6 CP):** Dexterity save: **Fail** = **`11d8` Slashing/Psychic** (`13d8` CL 15) and **Restrained** in coiling calligraphy (repeats save end of turn or Action Strength check to break); **Success** = half damage and Speed halved.
-- **Black-Seal Edict (Action, 60 ft, Conc 1 min, 6 CP):** Marked foe saves (Cha) or takes **`11d8` Psychic** (`13d8` CL 15) and cannot command, teleport, turn Invisible, shapeshift, draw one weapon or move over 30 ft from here (pick one; repeat save at turn end).
-- **Living Illustration (*Painted Beast*):** Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form: **Tiger** (`3d8 + key mod`), **Crane** (Fly 50 ft Hover), **Serpent** (Poisoned on hit), **Spider** (Climb 40 ft + Restrain web), or **Tortoise** (`+3 AC` + Cover aura).
+- **Scripture Prison (Action, 60 ft, Conc 1 min, 6 CP):** Dexterity save: **Fail** = **`11d8` Slashing/Psychic** (`13d8` CL 15) and **Restrained** in coiling calligraphy (repeats save end of turn or Action Strength check to break); **Success** = half damage and Speed halved for 1 minute.
+- **Black-Seal Edict (Action, 60 ft, 1 min, 6 CP):** Marked foe saves (Cha) or takes **`11d8` Psychic** (`13d8` CL 15) and cannot command, teleport, turn Invisible, shapeshift, draw one weapon or move over 30 ft from here (pick one; repeat save at turn end).
+- **Living Illustration (*Painted Beast*):** Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form: **Tiger** (`3d8 + key mod`), **Crane** (Fly 50 ft Hover), **Serpent** (Poisoned on hit for 1 minute, Constitution save end of turn), **Spider** (Climb 40 ft + Restrain web), or **Tortoise** (`+3 AC` + Cover aura).
 
 ### Scripted Technique, Ink River Passage & Name-Testing Brush
 **Prerequisite:** CL 10+
@@ -114,7 +115,7 @@ Step into your own living scroll (darting instantaneously between painted Marks 
 ### World as Canvas, Heaven-Sealing Writ & Grand Scriptures
 **Prerequisite:** CL 15+
 - **World as Canvas (Action, 120 ft, 60-ft sphere, Conc 1 min, 12 CP, 1/LR):** Reshape the battlefield with **three** simultaneous strokes (up to 3 *Scripture Walls*, enemy difficult terrain dealing **`10d8` Slashing/Psychic** on failed Dexterity save, summon 2 *Living Illustrations*, blanket Ink Marks on every foe inside, or raise a 20-ft-radius **Binding Zone** where enemies entering or starting their turn inside make a Strength save: **Fail** = Restrained until the start of their next turn; **Success** = Speed −10 feet until the start of their next turn).
-- **Heaven-Sealing Writ (Action, 120 ft, Conc 1 min, 12 CP, Marked target):** Stamp a colossal sealing character across a creature, portal, summoned entity, or active technique (Charisma save / Cultivation Check): **Fail** = **`25d10` Force/Psychic** and **Incapacitated / suppressed** until end of its next turn (repeats save end of turn); **Success** = half damage and no Reactions.
+- **Heaven-Sealing Writ (Action, 120 ft, Conc 1 min, 12 CP, Marked target):** Stamp a colossal sealing character across a creature, portal, summoned entity, or active technique (Charisma save / Cultivation Check): **Fail** = **`25d10` Force/Psychic** and **Incapacitated / suppressed** for up to 1 minute (repeats save end of turn); **Success** = half damage and no Reactions.
 - **Ten Thousand Illustrated Soldiers *(Rite, 1 hr, 24 hrs, 15 CP, 1/Week)*:** Paint a strategic ink army (represented in battle by up to **two Painted Formations**: Huge, `AC 15 + PB`, `HP 10 × CL`, Speed 30 ft, **`4d10 + key mod` Slashing** sweeping strokes, reach 5 ft).
 - **Immortal Scripture *(Rite, 8 hrs, 12 CP + 500 GT / 5 LSS)*:** Permanently inscribe a hidden archive, sealed vault, permanent *Ink River* anchor, or lasting ward.
 
@@ -126,7 +127,7 @@ Step into your own living scroll (darting instantaneously between painted Marks 
 **Prerequisite:** CL 17+, *Immortal Scripture*, discovery of the target's True Name | **Action** | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** 15 CP | **Use Limit:** Once per week
 Write the True Name in vermilion and gold across the sky. The target saves (Charisma) with Disadvantage:
 - **Fail:** **`16d10` Psychic/Force damage** (ignores Resistance), and for 1 minute you **edit two traits** of the target simultaneously (strip a Damage Immunity, seal one Aspect/spellcasting school, set Speed to 0, silence all Verbal/command arts, or compel 1 single-word command each turn; repeats save end of turn).
-- **Success:** Half damage and **Silenced** + **Restrained** until the end of its next turn.
+- **Success:** Half damage and **Silenced** + **Restrained** for up to 1 minute (repeats save end of turn).
 
 ---
 
@@ -168,7 +169,7 @@ Choose two of your Ink Marks in range and draw a single cut between them. Enemie
 - **Inked Body** *(Body Refining, CL 4+):* Unlock Way of Ink on Body Refining using your Body Refining key ability and Stamina and the *Inked Body* synergy.
 - **Master Calligrapher** *(Ink, CL 8+):* **`+2` max Ink Marks**; default Mark duration becomes **8 hours**.
 - **Living Illustration Adept** *(Painted Beast, CL 8+):* *Painted Beast* gains `+2 AC`, `+2 × CL` HP, and 1 extra *Living Illustration* form perk.
-- **Scripture Breaker** *(Ink, CL 8+):* Advantage disabling runes/curses/seals; 1/Short Rest Reaction Cultivation Check to suppress a written magical effect within 30 ft for 1 round.
+- **Scripture Breaker** *(Ink, CL 8+):* Advantage disabling runes/curses/seals; 1/Short Rest Reaction Cultivation Check to suppress a written magical effect within 30 ft for 1 minute.
 - **Red Seal Authority** *(Ink, CL 10+):* First foe failing a check/save vs your Seal takes **`PB + key mod` Psychic**; Advantage presenting official written authority.
 - **Brush-Armed Guard** *(Brushstroke Shield, CL 8+):* Reducing damage to 0 places an Ink Mark on the attacker within 60 ft (Dexterity save).
 - **Patient Inscription** *(Ink, CL 1+):* Spending 10 min on a Mark/Seal doubles duration tier, imposes Disadvantage to detect, weatherproofs it, or hides a secret message.

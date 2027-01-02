@@ -19,7 +19,8 @@
 
 - **Axe Key Ability:** Choose **Strength** or your **Path Key Ability** when learning Way of the Axe.
 - **Axe Weapons:** Handaxes, battleaxes, greataxes, bearded axes, crescent/yue axes, poleaxes, halberds, and bardiches (polearm hybrids qualify when using the axe head/hook/haft).
-- **Bite:** Your axe has found purchase in a target's guard, armor, shield, or structure. Lasts until the start of your next turn (1 Bite per target; hold up to **your PB** active Bites at once).
+- **Bite:** Your axe has found purchase in a target's guard, armor, shield, or structure. Lasts **1 minute** (one Bite per target; hold up to **your PB** active Bites at once).
+- **The notch:** Once a turn, when you hit a creature that already bears your **Bite** with an axe, the notch goes deeper. At the second cut it has **−2 AC**. At the third it comes down like a tree: Strength save, or it falls **Prone**, cannot stand up until the end of its next turn, and the Bite is spent.
 - **Hew / Hook / Split:** *Hew* talents replace one melee attack in your Attack action with a committed chop; *Hook* drags, trips, or opens guards; *Split* shatters shields, barriers, chains, and doors.
 - **Lodged Axe:** A thrown axe that lodges leaves your hand; retrieve it freely when adjacent to a willing/defeated target or by pulling it free on a hit/check.
 
@@ -33,7 +34,7 @@ Gain proficiency with **handaxes, battleaxes, greataxes, and poleaxes** plus one
 ### Hewing Strike *(Hew)*
 **Action (Replaces 1 Attack)** | **Range:** Weapon reach | **Requirement:** Wielding an axe
 Make a melee axe attack. On a hit, deal normal weapon damage and choose **one Hewing secondary effect**:
-- **Bite:** Apply **Bite** to the target until the start of your next turn.
+- **Bite:** Apply **Bite** to the target.
 - **Drive:** Push a target (up to 1 size larger) **10 feet** away.
 - **Hamper:** Reduce the target's Speed by **10 feet** until the start of its next turn.
 - **Hook:** Pull a target (up to 1 size larger) **5 feet** or force a Strength save to drop **Prone**.
@@ -73,7 +74,7 @@ Catch the strike on haft and beard, reducing damage by **`1d10 + PB`** (`2d10` C
 - **Bark-Splitting Cast:** Ignore long-range Disadvantage and add **`+1` weapon die** against objects, ropes, vines, barriers, or restraints; at CL 5+, slice allies free from physical restraints at range.
 
 ### Headsman's Calm & Work-Axe Eye *(Execution / Utility)*
-- **Headsman's Calm:** Dropping a creature to 0 HP or breaking a major object with an axe regains **Martial Focus** and imposes Disadvantage on one nearby enemy's next attack (30 ft).
+- **Headsman's Calm:** Dropping a creature to 0 HP or breaking a major object with an axe regains **Martial Focus** and imposes Disadvantage on one nearby enemy's next attack within 1 minute (30 ft).
 - **Work-Axe Eye:** Advantage on checks to read structural grain, chop timber/doors/barricades, and deal **double damage** to unattended wooden objects.
 
 ---
@@ -86,7 +87,7 @@ Catch the strike on haft and beard, reducing damage by **`1d10 + PB`** (`2d10` C
 
 ### Rending Hew *(Hew, Bite)*
 **Prerequisite:** CL 5+ | **Cost:** 1 CP or expend Martial Focus *(on hitting a Bitten target with Hewing Strike)*
-Consume **Bite** to tear open the wound: deal **`+3d8` Slashing damage** (`+5d8` CL 10, `+7d8` CL 15) and force a Constitution save or the target **cannot regain HP** and **loses 15 feet of Speed** until the start of your next turn.
+Consume **Bite** to tear open the wound: deal **`+3d8` Slashing damage** (`+5d8` CL 10, `+7d8` CL 15) and force a Constitution save or the target **cannot regain HP** and **loses 15 feet of Speed** for 1 minute.
 
 ### Cleaving Arc *(Hew)*
 **Prerequisite:** CL 5+ | **Cost:** 1 CP or expend Martial Focus *(wielding a two-handed axe or poleaxe)*
@@ -94,8 +95,8 @@ When *Hewing Strike* hits, sweep through up to **two additional enemies** within
 
 ### Deep Bite & Execution Mark *(Bite / Execution)*
 **Prerequisite:** CL 5+
-- **Deep Bite:** Spend 1 CP or Focus to make **Bite** last **1 minute** (target must spend an Action and beat your Save DC to clear it).
-- **Execution Mark:** Hitting a Bloodied foe places an **Execution Mark** (counts as Bite). If the marked foe heals, teleports, turns Invisible, or Disengages before your next turn, make an immediate **Reaction axe attack** against it with Advantage.
+- **Deep Bite:** Spend 1 CP or Focus when you apply **Bite**: the first time that Bite is consumed or spent, it stays in. Only an Action and a Constitution check against your Save DC clear it.
+- **Execution Mark:** Hitting a Bloodied foe places an **Execution Mark** for 1 minute (counts as Bite). When the marked foe heals, teleports, turns Invisible, or Disengages, make an immediate **Reaction axe attack** against it with Advantage.
 
 ### Lodged Axe Pull & Returning Axe Line *(Cast)*
 **Prerequisite:** CL 5+
@@ -105,18 +106,18 @@ When *Hewing Strike* hits, sweep through up to **two additional enemies** within
 ### Shield-Wall Splitter & Gate-Splitting Blow *(Split)*
 **Prerequisite:** CL 5+
 - **Shield-Wall Splitter (1 CP or Focus):** Shatter guard against shielded/covered foes: ignore Half/Three-Quarters Cover and Shield AC for the turn, deal **`+2d8` bonus damage** against Barriers or shields, and choose one follow-through: **Split the Cover** (if the cover is a breakable or carried defensive object, deal your weapon damage to that cover too, removing cover if destroyed or shifted) or **Split the Line** (one ally within 5 feet of you may shift **5 feet** without provoking Opportunity Attacks from the target).
-- **Gate-Splitting Blow (1 CP or Focus):** Against objects, doors, constructs, or Barriers, deal **`+4d8` Slashing or Bludgeoning damage** (`+6d8` CL 10) and ignore Damage Threshold. **Split the Chain:** Immediately sever mundane physical restraints; against cultivated restraints, chains, or binding seals, roll a **Way of the Axe Cultivation Check** vs the binder's Save DC (success breaks or permanently severs temporary restraints; on a permanent or Secret binding, suppresses its restraint until the end of your next turn).
+- **Gate-Splitting Blow (1 CP or Focus):** Against objects, doors, constructs, or Barriers, deal **`+4d8` Slashing or Bludgeoning damage** (`+6d8` CL 10) and ignore Damage Threshold. **Split the Chain:** Immediately sever mundane physical restraints; against cultivated restraints, chains, or binding seals, roll a **Way of the Axe Cultivation Check** vs the binder's Save DC (success breaks or permanently severs temporary restraints; on a permanent or Secret binding, suppresses its restraint for 1 minute).
 
 ### Armor Joint Hook & Dragon-Felling Chop *(Hook)*
 **Prerequisite:** CL 5+
-- **Armor Joint Hook:** *Hewing Strike* secondary effect: Strength save or the target suffers **`−2 AC`** until the start of your next turn.
+- **Armor Joint Hook:** *Hewing Strike* secondary effect: Strength save or the target suffers **`−2 AC`** until the start of your next turn, or for 1 minute if it already bore your **Bite**.
 - **Dragon-Felling Chop:** Against targets larger than you, cut Speed by **20 feet** and strip Fly/Climb/Burrow/Charge movement until the start of your next turn (Str save halves Speed loss).
 - **Poleaxe Gate:** Gain **+5 feet reach** on *Hewing Strike* with poleaxes, and *Hook* can pull 10 feet or halt approach.
 
 ---
 
 ### Headsman's Red Line *(Execution, Authority, CL 5+, Prereq: Headsman's Calm)*
-When you hit a Bloodied creature with an axe, spend 1 CP/Stamina or expend Martial Focus (Wisdom save): **Fail** = until the start of your next turn, it cannot willingly move closer to one chosen ally it can see or hear.
+When you hit a Bloodied creature with an axe, spend 1 CP/Stamina or expend Martial Focus (Wisdom save): **Fail** = for up to 1 minute it cannot willingly move closer to one chosen ally it can see or hear, with a new save at the end of each of its turns.
 
 ## Core Formation Realm Talents (CL 10+)
 
@@ -128,27 +129,27 @@ When you hit a Bloodied creature with an axe, spend 1 CP/Stamina or expend Marti
 ### Split the Shield Wall *(Split, Hew)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 20-ft cone or 30-ft line (enemies only) | **Cost:** 2 CP or Martial Focus + 1 CP
 Drive a single colossal hew through an entire defensive line. Enemies in the area make a Dexterity save:
-- **Fail:** Take **`6d8 + ability mod` Slashing damage** (`8d8` at CL 15), lose Shield AC and Half/Three-Quarters Cover until your next turn, and gain **Bite**.
+- **Fail:** Take **`6d8 + ability mod` Slashing damage** (`8d8` at CL 15), lose Shield AC and Half/Three-Quarters Cover for 1 minute, and gain **Bite**.
 - **Success:** Half damage only.
 
 ### Axe Bites the Formation *(Split)*
 **Prerequisite:** CL 10+, *Hewing Intent* | **Action** | **Range:** Reach (or 30 ft via Qi/Spirit) | **Cost:** 2 CP
 Chop directly into a Formation node, Barrier, ward, or summoned shell. Make a Way of the Axe Check vs its Save DC:
-- **Success:** Deal **`8d8` Force/Slashing damage** (`10d8` CL 15) and **suppress** that section/barrier until the end of your next turn (permanently shattering lower-Source-CL Barriers).
+- **Success:** Deal **`8d8` Force/Slashing damage** (`10d8` CL 15) and **suppress** that section/barrier for 1 minute (permanently shattering lower-Source-CL Barriers).
 
 ### Law of the Falling Tree & Biting Wheel Kata *(Hew)*
 **Prerequisite:** CL 10+
 - **Law of the Falling Tree (1 CP, when dropping a foe/object or knocking Prone):** Enemies within 15 feet of the fallen target make a Dexterity save or take **`4d8` Bludgeoning damage** and fall **Prone**.
-- **Biting Wheel Kata:** Once per turn when you hit with *Hewing Strike* or consume Bite, move **15 feet** without Opportunity Attacks; your next *Hewing Strike* against a new target applies **two Hewing secondary effects**.
+- **Biting Wheel Kata:** Once per turn when you hit with *Hewing Strike* or consume Bite, move **15 feet** without Opportunity Attacks; your next *Hewing Strike* within 1 minute against a new target applies **two Hewing secondary effects**.
 
 ### Hook the Giant's Knee & Poleaxe Armor Court *(Hook / Guard)*
 **Prerequisite:** CL 10+
-- **Hook the Giant's Knee (2 CP):** Against a larger creature, Strength save or **ground it immediately** (drops up to 40 ft, falls Prone, Speed halved until end of its next turn) plus **`+4d8` Slashing damage**.
+- **Hook the Giant's Knee (2 CP):** Against a larger creature, Strength save or **ground it immediately** (drops up to 40 ft, falls Prone, Speed halved for 1 minute) plus **`+4d8` Slashing damage**.
 - **Poleaxe Armor Court (Reaction, when a melee attack misses you):** Immediately apply **Bite** and make **1 free axe strike** against the attacker (a mounted attacker is dismounted on a failed Strength save).
 
 ### Sever the Standard & Root-Hewing Passage *(Authority / Utility)*
 **Prerequisite:** CL 10+
-- **Sever the Standard (Action, 2 CP or Expend Focus + 1 CP):** Cleave an enemy banner, command focus, or war drum; destroying it deals **`5d8` Psychic damage** (`7d8` CL 15) and imposes **Frightened** (Wis save, 1 round) on enemies within 30 feet.
+- **Sever the Standard (Action, 2 CP or Expend Focus + 1 CP):** Cleave an enemy banner, command focus, or war drum; destroying it deals **`5d8` Psychic damage** (`7d8` CL 15) and imposes **Frightened** on enemies within 30 feet (Wisdom save; up to 1 minute, with a new save at the end of each of their turns).
 - **Root-Hewing Passage (Action, 2 CP):** Cleave a clean 15-foot-wide passage through dense roots, brambles, wooden walls, bone thickets, or non-Secret restraints.
 
 ---
@@ -173,7 +174,7 @@ Deliver a sovereign execution blow to a Bloodied or Bitten enemy in reach (or 30
 ### Falling Mountain Judgment *(Hew)*
 **Prerequisite:** CL 15+ | **Action** | **Area:** 45-ft cone or 90-ft line (enemies only) | **Cost:** 4 CP
 Bring the axe down like a collapsing ridge. Enemies in the area make a Strength save:
-- **Fail:** Take **`14d10` Slashing or Bludgeoning damage**, fall **Prone**, lose **Reactions**, and gain **Bite**.
+- **Fail:** Take **`14d10` Slashing or Bludgeoning damage**, fall **Prone**, lose **Reactions** for up to 1 minute (with a new save at the end of each of its turns), and gain **Bite**.
 - **Success:** Half damage only. Structures and Barriers take **double damage**.
 
 ### Moon-Cleaver Return & One Axe Opens the Gate
@@ -192,15 +193,15 @@ Send hewing intent through up to **six** visible banners, command standards, for
 ### When Heaven Chooses the Root
 **Prerequisite:** CL 17+, *Mountain-Felling Axe Body*, *One Axe Opens the Gate*, headsman/mountain-felling scripture | **Action** | **Area:** 120-ft radius (enemies & hostile structures) | **Cost:** 5 CP | **Use Limit:** Once per week
 Raise your axe and sever the root holding an army or fortress together:
-- **Hostile Creatures:** Strength save: **Fail** = **`19d10` Slashing or Force damage**, knocked **Prone**, stripped of all Shield/Barrier/Temporary HP bonuses, and **cannot regain HP** until the end of your next turn; **Success** = half damage.
+- **Hostile Creatures:** Strength save: **Fail** = **`19d10` Slashing or Force damage**, knocked **Prone**, stripped of all Shield/Barrier/Temporary HP bonuses, and **cannot regain HP** for 1 minute; **Success** = half damage.
 - **Structures & Formations:** Every hostile Barrier, wall section, war engine, or Formation node of lower Source CL in range takes **`20d10` damage** and cracks open immediately.
 - **Root-Severing Decrees:** You may also enforce up to three of the following within the area:
-  - **The Guard Was a Branch:** Chosen enemies holding shields, defensive stances, Half or Three-Quarters Cover, or non-Secret guard effects make a Strength save (**Fail** = one such benefit is suppressed until the end of your next turn; **Success** = suppressed until the start of your next turn).
-  - **The Gate Had a Grain:** Pick one visible barrier, gate, ward panel, wall section, formation node, or conjured shell and roll a Way of the Axe Check against its DC (**Success** = cleave a 15-foot passage open until the end of your next turn; **Fail** = expose its weak seam so the next attack or check against it by you or an ally before the end of your next turn has **Advantage**).
-  - **The Oath Had a Neck:** Pick one visible command standard, oath banner, officer focus, talisman standard, summoner control mark, or spirit-binding token; its controller makes a Wisdom save (**Fail** = the item cannot issue commands, sustain morale bonuses, or direct summons until the end of your next turn; **Success** = its next such use before the end of your next turn suffers Disadvantage or grants targets Advantage on their first save).
-  - **The Giant Had a Knee:** Pick up to three creatures larger than you; each makes a Strength save (**Fail** = Speed halved, no Reactions, and non-hovering flyers within 60 feet of a surface descend and fall **Prone**; **Success** = Speed −10 feet until the end of its next turn).
-  - **The Blood Had a Door:** Pick one visible Bloodied creature; it makes a Constitution save (**Fail** = cannot regain HP, gain Temporary HP, teleport, or turn Invisible until the end of your next turn; **Success** = cannot regain HP until the start of your next turn).
-  - **The Forest Fell Away:** Along a 120-foot line or 60-foot cone inside the area, cut through mundane roots, brambles, barricades, rope fields, deadwood, bone thickets, and fragile cover to remove difficult terrain and open a 10-foot-wide lane until the end of your next turn (cultivated obstacles require a Way of the Axe Check against their DC).
+  - **The Guard Was a Branch:** Chosen enemies holding shields, defensive stances, Half or Three-Quarters Cover, or non-Secret guard effects make a Strength save (**Fail** = one such benefit is suppressed for 1 minute; **Success** = suppressed until the start of your next turn).
+  - **The Gate Had a Grain:** Pick one visible barrier, gate, ward panel, wall section, formation node, or conjured shell and roll a Way of the Axe Check against its DC (**Success** = cleave a 15-foot passage open for 1 minute; **Fail** = expose its weak seam so the next attack or check against it by you or an ally within 1 minute has **Advantage**).
+  - **The Oath Had a Neck:** Pick one visible command standard, oath banner, officer focus, talisman standard, summoner control mark, or spirit-binding token; its controller makes a Wisdom save (**Fail** = the item cannot issue commands, sustain morale bonuses, or direct summons for 1 minute; **Success** = its next such use within 1 minute suffers Disadvantage or grants targets Advantage on their first save).
+  - **The Giant Had a Knee:** Pick up to three creatures larger than you; each makes a Strength save (**Fail** = for 1 minute Speed halved and no Reactions, and non-hovering flyers within 60 feet of a surface descend and fall **Prone**; **Success** = Speed −10 feet for 1 minute).
+  - **The Blood Had a Door:** Pick one visible Bloodied creature; it makes a Constitution save (**Fail** = cannot regain HP, gain Temporary HP, teleport, or turn Invisible for 1 minute; **Success** = cannot regain HP until the start of your next turn).
+  - **The Forest Fell Away:** Along a 120-foot line or 60-foot cone inside the area, cut through mundane roots, brambles, barricades, rope fields, deadwood, bone thickets, and fragile cover to remove difficult terrain and open a 10-foot-wide lane for 1 minute (cultivated obstacles require a Way of the Axe Check against their DC).
 
 ---
 

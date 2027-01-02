@@ -116,7 +116,7 @@ def after_damage(engine: Any, event: Any) -> None:
     for target_id in event.target_ids or ():
         if target_id in engine.state.actors:
             hurt = engine.state.actors[target_id]
-            told = {"kind": "damaged", "actor": source, "subject": hurt, "amount": amount,
+            told = {"kind": "damaged", "actor": source, "subject": hurt, "amount": amount, "absorbed": int(payload.get("temporary_hp_absorbed") or 0),
                     "condition_ids_before": payload.get("condition_ids_before", ()),
                     "damage_type": payload.get("damage_type"), "source_id": event.source_definition_id}
             dispatch_creature_reactions(engine, hurt, "damage_landed", source_id=event.source_definition_id, event=told)

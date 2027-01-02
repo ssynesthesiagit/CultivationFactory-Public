@@ -19,7 +19,8 @@
 
 - **PG & Consent Boundary:** Way of Beauty governs awe, grace, poise, fascination, terror-of-perfection, and social magnetism. It **never** forces romance, sexual attraction, intimacy, or consent.
 - **Beauty Mark:** A lingering impression of awe, fascination, envy, or dread lasting **1 minute** (maintain up to `PB` marks at once; 1 per creature). Creatures immune to Charmed still take **Beauty Marks** and **Psychic damage** normally, though they gain Advantage on saves against *Captivated* and remain immune to *Charmed*.
-- **Captivated:** A Captivated creature has **Disadvantage** on Perception checks to notice anyone other than you, **cannot make Opportunity Attacks** against anyone other than you, and takes **`1d8` Psychic damage** (`2d8` CL 10, `3d8` CL 15) the first time each turn it targets anyone other than you.
+- **Captivated:** For up to 1 minute (a Wisdom save at the end of each of its turns ends it), a Captivated creature has **Disadvantage** on Perception checks to notice anyone other than you, **cannot make Opportunity Attacks** against anyone other than you, and takes **`1d8` Psychic damage** (`2d8` CL 10, `3d8` CL 15) the first time each turn it targets anyone other than you.
+- **Everything After Is Grey:** When Captivated ends on an enemy, by a save, by its time or by force, the world without you looks grey to it. For 1 minute it has **Disadvantage** on its first attack each turn and regains only half of any healing. Captivating it again ends the grey.
 - **Combat-Resilient Charms:** Beauty *Charmed* effects give you Advantage on social checks and prevent the target from willingly attacking you. Outside combat, hurting a Charmed target ends the charm; **in combat**, damaging a Charmed target allows it to **repeat its Wisdom save** rather than breaking automatically, unless an ability explicitly specifies peaceful pacification.
 
 ---
@@ -29,7 +30,7 @@
 ### Catch the Eye
 **Action** | **Range:** 60 ft | **Target:** One creature that can perceive you
 Arrange gaze, posture, voice, or Dao presence into an overwhelming moment. The target makes a Wisdom save:
-- **Fail:** Gains your **Beauty Mark** (1 minute), becomes **Captivated** until the end of your next turn, and (if you choose to press your presence as a weapon) takes **Psychic damage**:
+- **Fail:** Gains your **Beauty Mark** (1 minute), becomes **Captivated**, and (if you choose to press your presence as a weapon) takes **Psychic damage**:
   - **Mortal (CL 1–4):** `1d8 + key mod`
   - **Foundation (CL 5–9):** `2d8 + key mod`
   - **Core Formation (CL 10–14):** `3d8 + key mod`
@@ -39,7 +40,7 @@ Arrange gaze, posture, voice, or Dao presence into an overwhelming moment. The t
 ### Adorn the Moment
 **Bonus Action** | **Range:** Self or Touch | **Duration:** 1 minute
 Refine bearing, aura, or presentation on yourself, a willing ally, or an object:
-- Grant **Advantage** on the next Performance, Persuasion, Acrobatics, or Insight check before the duration ends, **or** grant **`+1 AC`** against the next attack before your next turn (`+2 AC` at CL 10).
+- Grant **Advantage** on the next Performance, Persuasion, Acrobatics, or Insight check before the duration ends, **or** grant **`+1 AC`** against the next attack within 1 minute (`+2 AC` at CL 10).
 
 ### Turn the Blade Aside
 **Reaction** | **Range:** 60 ft | **Trigger:** A creature bearing your Beauty Mark targets you or an ally within 30 ft with an attack | **Cost:** 1 CP
@@ -52,10 +53,10 @@ The attacker makes a Wisdom save:
 
 ### Fragrant Sleeve Diversion
 **Bonus Action** | **Range:** 30 ft | **Target:** One marked creature | **Cost:** 1 CP
-Wisdom save: **Fail** = target **cannot take Reactions** and loses **10 ft Speed** until the start of your next turn; **Success** = cannot make Opportunity Attacks against you.
+Wisdom save: **Fail** = target loses **10 ft Speed** for 1 minute and **cannot take Reactions** for up to 1 minute (Wisdom save at the end of each of its turns ends it); **Success** = cannot make Opportunity Attacks against you for 1 minute.
 
 ### Envious Glance
-**Action** | **Range:** 60 ft | **Target:** One marked creature | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
+**Action** | **Range:** 60 ft | **Target:** One marked creature | **Duration:** 1 minute | **Cost:** 1 CP
 Twist admiration into bitter focus (Wisdom save):
 - **Fail:** Takes **`2d8` Psychic damage** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and is **Captivated** for the duration, with **Disadvantage** on its first attack each turn against anyone other than you (repeats save at end of each turn).
 
@@ -71,7 +72,7 @@ Show tragic or devastating sincerity (Wisdom save): **Fail** = **Charmed** for 1
 ### Courtly Grace, Shared Spotlight & Beautiful Warning
 - **Courtly Grace:** Gain proficiency in Performance, Persuasion, Insight, or Deception; *Adorn the Moment* covers two checks instead of one.
 - **Shared Spotlight:** *Adorn the Moment* affects both you and one willing ally within 30 feet.
-- **Beautiful Warning:** Trigger *Adorn the Moment* freely when rolling Initiative, and place a **Beauty Mark** on one visible enemy until the end of your next turn.
+- **Beautiful Warning:** Trigger *Adorn the Moment* freely when rolling Initiative, and place a **Beauty Mark** on one visible enemy.
 
 ### Lovely Monster Bearing & Perfect Posture
 - **Lovely Monster Bearing:** Express Beauty through terrible symmetry, ghost-bride dread, scarred nobility, or inhuman awe; choose the emotional tone of every Beauty Mark.
@@ -92,13 +93,13 @@ Show tragic or devastating sincerity (Wisdom save): **Fail** = **Charmed** for 1
 ### Captive Audience
 **Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Cost:** 2 CP
 Seize the eyes of an entire line. Enemies in the cone make a Wisdom save:
-- **Fail:** Take **`6d6` Psychic damage** (`8d6` CL 10, `10d6` CL 15), become **Captivated** until the end of your next turn, and gain your **Beauty Mark** (1 minute).
+- **Fail:** Take **`6d6` Psychic damage** (`8d6` CL 10, `10d6` CL 15), become **Captivated**, and gain your **Beauty Mark** (1 minute).
 - **Success:** Half damage only.
 
 ### Grace That Shames the Cruel
 **Prerequisite:** CL 5+ | **Reaction** | **Range:** 60 ft | **Trigger:** A marked creature damages someone other than you | **Cost:** 2 CP
 Wisdom save:
-- **Fail:** Takes **`5d8 + key mod` Psychic damage** (`8d8` CL 10, `10d8` CL 15) and has **Disadvantage** on all attacks until the end of its next turn.
+- **Fail:** Takes **`5d8 + key mod` Psychic damage** (`8d8` CL 10, `10d8` CL 15) and has **Disadvantage** on all attacks for up to 1 minute (Wisdom save at the end of each of its turns ends it).
 - **Success:** Half damage only.
 
 ### Awe Before Violence & Beauty in Motion
@@ -108,7 +109,7 @@ Wisdom save:
 
 ### Court of One & Lotus Gaze Pacification
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 2 CP
-- **Court of One (Conc, 1 min):** Marked target makes a Wisdom save or takes **`5d8` Psychic** (`8d8` CL 10, `10d8` CL 15), becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
+- **Court of One (1 min):** Marked target makes a Wisdom save or takes **`5d8` Psychic** (`8d8` CL 10, `10d8` CL 15), becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
 - **Lotus Gaze Pacification (1 min):** Target makes a Wisdom save or becomes **Charmed** and **cannot attack** unless it or an ally was damaged since its last turn (repeats save end of turn).
 
 ### Beloved Voice, Perfect Entrance, Imperial Face & Unforgettable Face
@@ -141,7 +142,7 @@ Hold up a spiritual mirror to the target's cruelty (Wisdom save):
 ### Face That Halts the Army
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Targets:** Up to `PB` enemies | **Cost:** 3 CP
 Wisdom save:
-- **Fail:** Take **`9d8` Psychic damage** (`12d8` CL 15), become **Captivated**, **Speed halved**, and **cannot take Reactions** until the end of your next turn.
+- **Fail:** Take **`9d8` Psychic damage** (`12d8` CL 15), become **Captivated**, have their **Speed halved** for 1 minute, and **cannot take Reactions** for up to 1 minute (Wisdom save at the end of each of its turns ends it).
 - **Success:** Half damage only.
 
 ### Aura of Unapproachable Elegance & Jewel-Mind Reflection
@@ -163,7 +164,7 @@ Wisdom save:
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Walk with such composed spiritual perfection that every blade hesitates before touching you (pure grounded presence—no flight):
 - Gain **`+3 AC`**, **Immunity** to Charmed and Frightened, and **Resistance** to Psychic damage and non-cultivated weapon attacks.
-- *Catch the Eye* deals **`5d10 + key mod` Psychic damage**, may target **two creatures** at once, and imposes Disadvantage on their next attack against anyone other than you.
+- *Catch the Eye* deals **`5d10 + key mod` Psychic damage**, may target **two creatures** at once, and imposes Disadvantage on their next attack within 1 minute against anyone other than you.
 - Foes who perceive you on entering or starting within 30 ft gain your **Beauty Mark** (no save); *Turn the Blade Aside* costs **0 CP** once per round.
 
 ### Domain of the Perfect Moment
@@ -179,7 +180,7 @@ Arrange every breath, petal, and drop of blood around your presence:
 
 ### Unbearable Splendor & Beauty That Ends War
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft
-- **Unbearable Splendor (Marked target, 4 CP):** Wisdom save: **Fail** = **`12d10` Psychic damage**, **Charmed** (1 min), drops held weapons, and **Overwhelmed** until the end of its next turn (no Reactions; on its turn may only move, take one Action, or take one Bonus Action—not more than one). **Success** = half damage only.
+- **Unbearable Splendor (Marked target, 4 CP):** Wisdom save: **Fail** = **`12d10` Psychic damage**, **Charmed** (1 min), drops held weapons, and **Overwhelmed** for up to 1 minute, Wisdom save at the end of each of its turns (no Reactions; on its turn may only move, take one Action, or take one Bonus Action—not more than one). **Success** = half damage only.
 - **Beauty That Ends War (5 CP):** Wisdom save: **Fail** = **Charmed** for 1 minute and **cannot willingly attack or force damaging saves** (takes **`4d10` Psychic** if forced to break the peace by an outside effect; repeats save if damaged).
 
 ---
@@ -189,8 +190,8 @@ Arrange every breath, petal, and drop of blood around your presence:
 ### Beauty Beyond Form *(Court Authority Miracle)*
 **Prerequisite:** CL 17+, *Sovereign of Unbearable Grace*, perfected presence scripture | **Action** | **Range:** 120 ft | **Targets:** Up to `2 × PB` creatures that can perceive you | **Cost:** 8 CP
 Transcend mortal vanity into a living principle of awe, peace, or terrible perfection. Every chosen ally within 120 feet immediately sheds Charmed/Frightened and gains **`5 × PB` Temporary HP** and **Advantage** on attacks and saves for 1 minute. Each chosen enemy makes a Wisdom save (even Charmed-immune creatures must save):
-- **Fail:** Choose **Absolute Truce** (drops held weapons, **Charmed** for 1 minute, and incapable of hostile acts against you or allies while unharmed) **or** **Heart-Stopping Awe** (**`15d10` Psychic damage**, **Stunned** until the end of its next turn, then **Captivated** for 1 minute with Disadvantage on all attacks and saves).
-- **Success:** **Captivated** until the end of your next turn and takes `4d10` Psychic awe if it attacks you before then.
+- **Fail:** Choose **Absolute Truce** (drops held weapons, **Charmed** for 1 minute, and incapable of hostile acts against you or allies while unharmed) **or** **Heart-Stopping Awe** (**`15d10` Psychic damage**, **Stunned** for up to 1 minute (Wisdom save at the end of each of its turns ends it), and **Captivated** for the whole minute with Disadvantage on all attacks and saves).
+- **Success:** **Captivated**, and takes `4d10` Psychic awe the first time it attacks you within 1 minute.
 
 ---
 
@@ -198,7 +199,7 @@ Transcend mortal vanity into a living principle of awe, peace, or terrible perfe
 
 ### The Unnoticed Guest *(Void Realm, CL 21+)*
 **When you use Adorn the Moment** | **Cost:** 4 CP
-Choose an ally you adorn. While at least one enemy within 60 feet is Captivated by you, that ally is Invisible until the start of your next turn. Making an attack ends the invisibility after the attack resolves, unless the target bears your Beauty Mark.
+Choose an ally you adorn. While at least one enemy within 60 feet is Captivated by you, that ally is Invisible for 1 minute. Making an attack ends the invisibility after the attack resolves, unless the target bears your Beauty Mark.
 
 ---
 
@@ -213,7 +214,7 @@ Erase your Beauty Marks from up to three other creatures in range. The enemy tak
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Veiled Face Scripture:** Keep your true face or aura veiled (forcible unveiling adds `+1 CP` to Beauty talents until restored on a Short Rest). **Benefit:** Gain **1 bonus Mortal Beauty talent** and **`+1` to Beauty Save DCs** while veiled.
-- **Terrible Beauty Scripture:** Failing a Charisma check by 5+ unsettles or offends non-hostiles. **Benefit:** On a failed *Catch the Eye* save, you may inflict **Frightened** instead of *Captivated*.
+- **Terrible Beauty Scripture:** Failing a Charisma check by 5+ unsettles or offends non-hostiles. **Benefit:** On a failed *Catch the Eye* save, you may inflict **Frightened** instead of *Captivated*, for as long and with the same save.
 - **Fading Lotus Scripture:** Spending 3+ CP on Way of Beauty in a scene marks 1 Fading (`−1` to your next out-of-combat Charisma check; clears on Long Rest). **Benefit:** 1/Long Rest, force a creature that passed a Beauty save to **reroll** it.
 - **Unpainted Truth Scripture:** Beauty talents fail while maintaining a false identity or lie (outside openly theatrical performance). **Benefit:** 1/Short Rest, when speaking a hard truth or keeping a vow, add **`+1d6`** to a social check or **`+2`** to your next Beauty Save DC.
 

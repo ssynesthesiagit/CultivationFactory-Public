@@ -19,6 +19,7 @@
 
 - **Air Current:** A controlled zone of moving wind (usually a 10-ft cube or area specified by a talent). Currents don't block sight or act as solid walls; they stay visible through dust, hair, and fluttering sleeves. You may maintain up to **your PB** non-instantaneous Air effects at once (Concentration effects still obey your Realm Concentration limit).
 - **Breath-Dependent Targets:** Creatures that breathe or speak. Starting at **Foundation Realm**, Qi and Spirit Air cultivators can also target ghost-breath, elemental circulation, and animating Qi currents.
+- **Winded:** Whoever loses its breath to your Air can't speak and has Disadvantage on Concentration saves for 1 minute. It gets its breath back at the end of a turn on which it could act but neither moved nor attacked.
 - **Air Checks:** Roll a Cultivation Check (`d20 + PB + Air Key Ability Modifier`).
 
 ---
@@ -29,10 +30,10 @@
 When you learn Way of Air, gain proficiency in **Acrobatics, Athletics, Perception, Performance, or Survival** (if already proficient, gain **1 bonus Mortal Realm Air talent** instead). You also learn *Gather Current* and *Wind Lash*.
 
 ### Gather Current
-**Bonus Action** | **Range:** 30 ft *(60 ft at CL 5+)* | **Area:** 10-ft cube *(15-ft at CL 5, 20-ft at CL 10)* | **Duration:** Until start of your next turn
-Stir a controlled Air Current and pick one **Vector**:
+**Bonus Action** | **Range:** 30 ft *(60 ft at CL 5+)* | **Area:** 10-ft cube *(15-ft at CL 5, 20-ft at CL 10)* | **Duration:** 1 minute
+Stir a controlled Air Current and pick one **Vector**. You hold one such Current at a time; a new one lets the old one go:
 - **Lift:** Willing creatures entering or starting in the Current add **10 feet** to jumps and reduce falling damage by **20 feet**.
-- **Press:** First enemy entering or starting in the Current makes a Strength save or is pushed **10 feet** in a direction you choose.
+- **Press:** Each round, the first enemy entering or starting in the Current makes a Strength save or is pushed **10 feet** in a direction you choose.
 - **Scatter:** Disperses ordinary smoke, dust, pollen, or gas in the area (contested Air Check vs magical/cultivated vapors).
 - **Carry:** Moves one unattended Tiny/Small object up to 20 feet.
 - **Turn:** Ranged weapon attacks passing through the Current have **Disadvantage**.
@@ -55,7 +56,7 @@ Cut or batter one creature or object with compressed wind. Make a ranged Cultiva
 ## Mortal Realm Talents (CL 1+)
 
 ### Cutting Wind *(Cutting)*
-When *Wind Lash* deals Slashing damage, add **your PB** to the damage. At **Core Formation (CL 10+)**, the target also has **Disadvantage on its next Concentration save** before the start of your next turn.
+When *Wind Lash* deals Slashing damage, add **your PB** to the damage. At **Core Formation (CL 10+)**, the target also has **Disadvantage on its next Concentration save** within 1 minute.
 
 ### Gale Push / Drawing Breath *(Vector)*
 When *Wind Lash* hits, force a Strength save to replace its basic Vector:
@@ -96,7 +97,7 @@ When you make a ranged attack with a thrown weapon or ammunition against a targe
 
 ### Breath Beyond the Skin *(Realm Evolution)*
 **Prerequisite:** CL 5+ | **Passive**
-- *Gather Current* can last **up to 1 minute (Concentration)**, and you may run **two** active Currents simultaneously.
+- You may hold **two** Currents of *Gather Current* at a time.
 - *Wind Lash* forced movement works on creatures up to **two sizes larger** than you.
 - Your Air arts interact with magical mist, ghost-breath, and elemental vapors directly.
 
@@ -124,7 +125,7 @@ Willing creatures inside may rise **30 feet** freely. Enemies entering or starti
 ### Breath-Stealing Palm & Vacuum Needle *(Breath / Cutting)*
 **Prerequisite:** CL 5+ | **Cost:** 0 CP *(Wind Lash Augment)*
 Choose one when *Wind Lash* hits:
-- **Breath-Stealing:** Target makes a Constitution save or takes **`+2d8` Force damage** (`3d8` CL 10, `4d8` CL 15), is **Silenced** (cannot speak/chant/shout commands), and has **Disadvantage on Concentration saves** until the end of its next turn.
+- **Breath-Stealing:** Target makes a Constitution save or takes **`+2d8` Force damage** (`3d8` CL 10, `4d8` CL 15), and is **Winded**.
 - **Vacuum Needle:** Target makes a Constitution save or takes **`+3d8` Slashing damage** (`+5d8` at CL 10) and **cannot regain HP** until the start of your next turn.
 
 ### Pressure Break *(Vector)*
@@ -155,13 +156,13 @@ Summon the Four Winds around yourself. Assign four distinct Vectors (*Lift, Pres
 ### Cyclone Prison *(Storm)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius, 50-ft-high cylinder | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Spin a howling vortex. When the vortex appears, and once per turn when an enemy enters or starts its turn inside, it makes a Strength save:
-- **Fail:** Take **`6d8` Slashing damage** (`8d8` at CL 15), dragged **15 feet** toward the center, lifted **15 feet**, and **Restrained** until the start of your next turn.
+- **Fail:** Take **`6d8` Slashing damage** (`8d8` at CL 15), dragged **15 feet** toward the center, lifted **15 feet**, and **Restrained** aloft for as long as it is in the vortex, until it makes a Strength save at the end of one of its turns.
 - **Success:** Half damage only.
 
 ### Breathless Chamber *(Breath)*
 **Prerequisite:** CL 10+, *Breath-Stealing Palm* | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Strip breathable air from the sphere. Enemies entering or starting their turn inside make a Constitution save:
-- **Fail:** Take **`5d8` Force damage** (`6d8` CL 15), are **Silenced**, cannot take Reactions, and have **Disadvantage on Concentration saves and attacks** until the start of their next turn.
+- **Fail:** Take **`5d8` Force damage** (`6d8` CL 15), are **Winded**, and until the start of their next turn cannot take Reactions and have **Disadvantage on attacks**. They stay Winded when they leave the sphere.
 - **Success:** Half damage and Disadvantage on Concentration saves.
 
 ### Sky Road & Wind Gate Geometry *(Current / Sky-Step)*
@@ -197,12 +198,12 @@ Become the eye of the living heavens:
 ### Heaven-Splitting Gale *(Cutting, Storm)*
 **Prerequisite:** CL 15+ | **Action** | **Area:** 300-ft line, 15 ft wide | **Cost:** 3 CP
 Cleaves the sky in a razor-edged storm. Creatures in the line make a Dexterity save:
-- **Fail:** Take **`14d10` Slashing damage**, hurled **40 feet** perpendicular to the line, knocked **Prone**, and **cannot take Reactions** until the start of your next turn.
+- **Fail:** Take **`14d10` Slashing damage**, hurled **40 feet** perpendicular to the line, knocked **Prone**, and **cannot take Reactions** for up to 1 minute, until it makes a Strength save at the end of one of its turns.
 - **Success:** Half damage and pushed 15 feet. Temporary Barriers and structures take **double damage**.
 
 ### Storm Without Direction *(Storm)*
 **Prerequisite:** CL 15+ | **Action** | **Area:** 60-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
-Unleash chaotic crosswinds. Foes cannot gain Advantage on ranged attacks and flying foes face Difficult Terrain. Once a turn on entry or starting inside, foes save (Strength): **Fail** = **`8d8` Slashing/Bludgeoning** and hurled 20 ft; **Success** = half damage. Once on your turn choose a wind law until your next turn (No Action):
+Unleash chaotic crosswinds. Foes cannot gain Advantage on ranged attacks and flying foes face Difficult Terrain. Once a turn on entry or starting inside, foes save (Strength): **Fail** = **`8d8` Slashing/Bludgeoning** and hurled 20 ft; **Success** = half damage. Once on your turn lay one wind law on the storm (No Action). It holds as long as the storm, beside the laws already laid:
 - **No Straight Line:** Ranged attacks passing through the area suffer **Disadvantage**.
 - **No Steady Foot:** Hostile creatures moving more than half their Speed must pass a Dexterity save or fall **Prone** when that movement finishes.
 - **No Safe Breath:** Breath-dependent enemies have **Disadvantage** on Constitution saves made to keep Concentration.
@@ -210,7 +211,7 @@ Unleash chaotic crosswinds. Foes cannot gain Advantage on ranged attacks and fly
 
 ### Empty-Lung Edict & Ten-Thousand Arrow Reversal
 **Prerequisite:** CL 15+
-- **Empty-Lung Edict *(Action, 120 ft, 3 CP, 1/LR per target)*:** Command one creature's breath to cease. Constitution save: **Fail** = **`10d10` Force damage**, **Incapacitated and Silenced** until the end of its next turn (half damage and Silenced for 1 round on success).
+- **Empty-Lung Edict *(Action, 120 ft, 3 CP, 1/LR per target)*:** Command one creature's breath to cease. Constitution save: **Fail** = **`10d10` Force damage**, **Winded**, and **Incapacitated** for up to 1 minute, until it makes a Constitution save at the end of one of its turns (half damage and Winded on success).
 - **Ten-Thousand Arrow Reversal *(Reaction, 60-ft radius, 3 CP, 1/LR)*:** Roll an Air Check against an incoming volley or ranged AoE attack/DC; on success, **negate the entire volley** and fire half of it back at the attackers (`8d8` Piercing/Slashing, Dex save half).
 
 ### Breath of No Distance & World-Wind Road *(Utility)*
@@ -229,7 +230,7 @@ Command the atmosphere across an entire valley or city. Choose up to **three dec
 - **Sovereign Squall:** Enemies of your choice within 120 feet make a Strength save or take **`18d10` Slashing damage**, are hurled **60 feet**, and fall **Prone** (half damage on success).
 - **Uncontested Skies:** Ground all hostile lower-CL flyers for 1 minute while granting all chosen allies **Fly Speed 60 feet (Hover)** for 1 minute.
 - **Voice of Heaven:** Speak one decree heard clearly by every creature within the mile (enemies must make a Wisdom save or become **Frightened** for 1 minute).
-- **The Breath Returns:** Breath-dependent enemies in the area make a Constitution save: **Fail** = unable to speak, shout, chant, issue commands, or activate breath-dependent techniques until the end of your next turn; **Success** = unable to take **Reactions** until the start of your next turn.
+- **The Breath Returns:** Breath-dependent enemies in the area make a Constitution save: **Fail** = **Winded**: unable to speak, shout, chant, issue commands, or activate breath-dependent techniques; **Success** = unable to take **Reactions** for up to 1 minute, until it makes a Constitution save at the end of one of its turns.
 - **The Arrows Lose Their Road:** Until your next turn chosen creatures ignore Bludgeoning, Piercing and Slashing damage from ranged attacks, even Secret arts.
 - **The World Turns Sideways:** Drive foes **60 feet** in one horizontal direction (Strength save for **30 feet**). Loose objects tumble with the wind.
 

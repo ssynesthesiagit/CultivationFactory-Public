@@ -127,7 +127,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning",
       "name": "Beautiful Warning",
-      "text": "Courtly Grace, Shared Spotlight & Beautiful Warning\n- Beautiful Warning: Trigger Adorn the Moment freely when rolling Initiative, and place a Beauty Mark on one visible enemy until the end of your next turn."
+      "text": "Courtly Grace, Shared Spotlight & Beautiful Warning\n- Beautiful Warning: Trigger Adorn the Moment freely when rolling Initiative, and place a Beauty Mark on one visible enemy."
     }
   ],
   "Binding Seal": [
@@ -211,7 +211,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "BLOOD_BASE_BLOOD_THREAD",
       "name": "Blood Thread",
-      "text": "Blood Thread\nAction\nRange: 60 ft\n- Willing Creature: Automatically apply Blood Thread (1 minute).\n- Unwilling Creature: Make a ranged Cultivation Attack. On a hit, apply Blood Thread (until the end of your next turn) and deal Piercing or Necrotic damage (+1d8 if the target is Bloodied):\n - Mortal (CL 1–4): 1d8 + key mod\n - Foundation (CL 5–9): 2d8 + key mod\n - Core Formation (CL 10–14): 3d8 + key mod\n - Nascent Soul (CL 15–19): 4d8 + key mod"
+      "text": "Blood Thread\nAction\nRange: 60 ft\n- Willing Creature: Automatically apply Blood Thread (1 minute).\n- Unwilling Creature: Make a ranged Cultivation Attack. On a hit, apply Blood Thread (1 minute) and deal Piercing or Necrotic damage (+1d8 if the target is Bloodied):\n - Mortal (CL 1–4): 1d8 + key mod\n - Foundation (CL 5–9): 2d8 + key mod\n - Core Formation (CL 10–14): 3d8 + key mod\n - Nascent Soul (CL 15–19): 4d8 + key mod"
     }
   ],
   "Blood-Moon Mark": [
@@ -441,7 +441,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.disease.plague_cloud_2_cp_on_outbreak_mode",
       "name": "Plague Cloud",
-      "text": "Veil & Outbreak Talents\nRequires: CL 5+\n- Plague Cloud (+2 CP on Outbreak Mode): Lightly obscured spore cloud; failed saves also add 1 Contagion Token (and halve healing at CL 10+)."
+      "text": "Veil & Outbreak Talents\nRequires: CL 5+\n- Plague Cloud (+2 CP on Outbreak Mode): Lightly obscured spore cloud; failed saves also add 1 Contagion Token (and halve healing for 1 minute at CL 10+)."
     },
     {
       "source": "tianxia.talent.disease.spreading_infection_1_round_2_cp",
@@ -468,9 +468,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
     },
     {
-      "source": "tianxia.talent.hunger.hundred_flavour_mantle_three_course_battle_body_mantle",
-      "name": "Hundred-Flavour Mantle & Three-Course Battle Body",
-      "text": "- Hundred-Flavour Mantle & Three-Course Battle Body (Mantle): Spend +1 Satiety on activation to run a primary + 2-round secondary Mantle benefit (Hundred-Flavour); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain PB Temp HP (PB/LR, Three-Course)."
+      "source": "tianxia.talent.hunger.maw_of_ten_thousand_courses_nine_beast_sovereign_course_sovereign_mantles#maw_of_ten_thousand_courses",
+      "name": "Maw of Ten Thousand Courses",
+      "text": "Maw of Ten Thousand Courses & Nine-Beast Sovereign Course (Sovereign Mantles)\nRequires: CL 15+\n- Maw of Ten Thousand Courses: Spend up to 3 Satiety on one Digestive Mantle to run three Mantle benefits at once (clears 1 Impurity on end if all 3 were clean/non-corrupted)."
     }
   ],
   "Crack": [
@@ -480,9 +480,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Tactical Reactions & Lattice Manipulation\n- Ninefold Crack Calculation (+1 CP): Apply two different Fracture Responses to the same trigger."
     },
     {
-      "source": "BLACKSMITH_BASE_CLOSE_THE_CRACK",
-      "name": "Close the Crack",
-      "text": "Core Forge Responses (Spend 1 Forge Mark)\n- Close the Crack (Action or 1 Minute): Restore 2d8 + key mod + PB HP to a damaged object or Construct (4d8 at CL 10)."
+      "source": "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft",
+      "name": "Lens of the Honest Crack",
+      "text": "Precision & Utility Talents\n- Lens of the Honest Crack (Bonus Action, 60 ft): Watch one creature. Its first act within 1 minute gives it a Faultline Mark."
     }
   ],
   "Crane Breath": [
@@ -522,12 +522,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture",
       "name": "Dawnmark Scripture",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean)."
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks go out only after two of your turns without harm, shed Bright Light (5 ft) until the end of your next turn, once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean)."
     },
     {
       "source": "printed_option:Burning Purification",
       "name": "Dawnmark Scripture & Purifying Radiance",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 5d8 Radiant (8d8 CL 10, 10d8 CL 15) and imposing Disadvantage on the target's attacks until the start of your next turn."
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks go out only after two of your turns without harm, shed Bright Light (5 ft) until the end of your next turn, once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 5d8 Radiant (8d8 CL 10, 10d8 CL 15) and imposing Disadvantage on the target's attacks for up to 1 minute (Wisdom save at the end of each of its turns)."
     }
   ],
   "Debt Imprint": [
@@ -539,14 +539,14 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds",
       "name": "Burden of Deeds",
-      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 7d8 Psychic (9d8 CL 10, 12d8 CL 15) plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
+      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 7d8 Psychic (9d8 CL 10, 12d8 CL 15) plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
     }
   ],
   "Demon Mark": [
     {
       "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#demon_mark",
       "name": "Demon Mark",
-      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP."
+      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP. Then the Mark walks on: it moves to the nearest enemy within 30 feet without a save, and its minute begins again."
     }
   ],
   "Demon Spine": [
@@ -658,12 +658,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite",
       "name": "Dread Appetite",
-      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened until end of your next turn (already Frightened = −10 ft Speed); Success = immune until Short Rest."
+      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened for 1 minute, with the same save at the end of each of its turns (already Frightened = −10 ft Speed for 1 minute); Success = immune until Short Rest."
     },
     {
       "source": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark",
       "name": "Black-Claw Manifestation, Dread Appetite & Demon Mark",
-      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Black-Claw Manifestation (Bonus Action, while Demon Seed active, 1 CP): Unarmed Strikes deal Slashing, Piercing, Necrotic, or Force; once per turn on a hit, gain PB Temp HP or shift 5 feet freely.\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened until end of your next turn (already Frightened = −10 ft Speed); Success = immune until Short Rest.\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP."
+      "text": "Black-Claw Manifestation, Dread Appetite & Demon Mark\n- Black-Claw Manifestation (Bonus Action, while Demon Seed active, 1 CP): Unarmed Strikes deal Slashing, Piercing, Necrotic, or Force; once per turn on a hit, gain PB Temp HP or shift 5 feet freely.\n- Dread Appetite (Bonus Action, 60 ft, 1 CP or 1 Essence): Wisdom save: Fail = Frightened for 1 minute, with the same save at the end of each of its turns (already Frightened = −10 ft Speed for 1 minute); Success = immune until Short Rest.\n- Demon Mark (Bonus Action, 60 ft, 1 min, 1 CP or 1 Essence): Charisma save: Fail = once per turn add +PB damage to hits against it, Disadvantage to Hide within 60 ft, and gain 1 Devoured Essence when it drops to 0 HP. Then the Mark walks on: it moves to the nearest enemy within 30 feet without a save, and its minute begins again."
     }
   ],
   "Dream Morsel": [
@@ -725,7 +725,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#banner_cleaving_advance",
       "name": "Banner-Cleaving Advance",
-      "text": "Cleaves, Hewing Entries & Cruel Edges\nRequires: CL 5+\n- Banner-Cleaving Advance (Battleline, Bonus Action, 1 CP/Stamina): Ignore nonmagical Difficult Terrain (crowds, rubble, mud, debris) this turn and gain 1 Edge Momentum on a saber hit."
+      "text": "Cleaves, Hewing Entries & Cruel Edges\nRequires: CL 5+\n- Banner-Cleaving Advance (Battleline, Bonus Action, 1 CP/Stamina): Ignore nonmagical Difficult Terrain (crowds, rubble, mud, debris) for 1 minute and gain 1 Edge Momentum on a saber hit this turn."
     }
   ],
   "Edict Seal": [
@@ -766,7 +766,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#execution_mark",
       "name": "Execution Mark",
-      "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Execution Mark: Hitting a Bloodied foe places an Execution Mark (counts as Bite). If the marked foe heals, teleports, turns Invisible, or Disengages before your next turn, make an immediate Reaction axe attack against it with Advantage."
+      "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Execution Mark: Hitting a Bloodied foe places an Execution Mark for 1 minute (counts as Bite). When the marked foe heals, teleports, turns Invisible, or Disengages, make an immediate Reaction axe attack against it with Advantage."
     }
   ],
   "Extraction Needle": [
@@ -807,14 +807,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Faultline Mark": [
     {
+      "source": "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft",
+      "name": "Lens of the Honest Crack",
+      "text": "Precision & Utility Talents\n- Lens of the Honest Crack (Bonus Action, 60 ft): Watch one creature. Its first act within 1 minute gives it a Faultline Mark."
+    },
+    {
       "source": "tianxia.talent.glass.polished_warning_reaction",
       "name": "Polished Warning",
       "text": "Surface & Combat Talents\n- Polished Warning (Reaction): Angle a Glass Surface when targeted for +2 AC (if it misses, place a Faultline Mark on the attacker)."
-    },
-    {
-      "source": "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft",
-      "name": "Lens of the Honest Crack",
-      "text": "Precision & Utility Talents\n- Lens of the Honest Crack (Bonus Action, 60 ft): Watch one creature. Its first act before your next turn gives it a Faultline Mark."
     }
   ],
   "Favor": [
@@ -1022,7 +1022,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#mark_for_the_grave",
       "name": "Mark for the Grave",
-      "text": "Grave Chill & Mark for the Grave (Withering)\n- Mark for the Grave (Bonus Action, 60 ft, Conc 1 min, 2 CP): Place a Grave Mark: add +PB to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves."
+      "text": "Grave Chill & Mark for the Grave (Withering)\n- Mark for the Grave (Bonus Action, 60 ft, 1 min, 2 CP): Place a Grave Mark: add +PB to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves."
     }
   ],
   "Gravebeat": [
@@ -1487,7 +1487,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain",
       "name": "Warleader Domain: Court of Moving Banners",
-      "text": "Warleader Domain: Court of Moving Banners (Domain)\nRequires: CL 10+\nBonus Action\n60-ft Emanation\nDuration: 1 minute\nCost: Expend Focus (or 4 CP/Stamina)\n1/Short Rest\n- Command Range expands to the full 60-ft Domain and your active Standard persists with 0 Bonus Actions.\n- Gain +1 bonus Momentum Mark whenever you earn Momentum (max PB), and trigger 2 Command Responses per round."
+      "text": "Warleader Domain: Court of Moving Banners (Domain)\nRequires: CL 10+\nBonus Action\n60-ft Emanation\nDuration: 1 minute\nCost: Expend Focus (or 4 CP/Stamina)\n1/Short Rest\n- Command Range expands to the full 60-ft Domain and once on each of your turns you may change your Standard with no action.\n- Gain +1 bonus Momentum Mark whenever you earn Momentum (max PB), and trigger 2 Command Responses per round."
     }
   ],
   "Monkey Link": [
@@ -1627,7 +1627,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
       "name": "Radiant Overpressure",
-      "text": "- Radiant Overpressure (2 CP on spending Overkindled Mark): Target glows with 10-ft Bright Light—cannot benefit from Invisibility until your next turn."
+      "text": "- Radiant Overpressure (2 CP on spending Overkindled Mark): Target glows with 10-ft Bright Light—cannot benefit from Invisibility for 1 minute."
     },
     {
       "source": "YANG_BASE_FORCE_THE_RISING",
@@ -1888,7 +1888,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_YANG_SPENDING_A_RISING_MARK",
       "name": "Spending a Rising Mark",
-      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 10) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 10) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 10) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds +PB damage.\n - Overstrain Technique: When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again before the end of its next turn, it immediately gains an Overkindled Mark after the repeated ability resolves."
+      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 10) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 10) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 10) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement for 1 minute.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it within 1 minute adds +PB damage.\n - Overstrain Technique: When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again within 1 minute, it immediately gains an Overkindled Mark after the repeated ability resolves."
     },
     {
       "source": "TAL_YANG_KINDLED_RESPONSES#complete_resolve",
@@ -1951,9 +1951,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Marrow-Furnace Pulse (Mantle): Once per turn when spending CP during Mantle, gain PB Temp HP (or +PB damage with Demon-Beast Satiety for +1 Impurity at end)."
     },
     {
-      "source": "tianxia.talent.hunger.beast_bone_broth_predator_s_course",
-      "name": "Beast-Bone Broth & Predator's Course",
-      "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
+      "source": "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle",
+      "name": "Devour the Venom, Keep the Fang",
+      "text": "- Devour the Venom, Keep the Fang (Mantle): Venom Satiety grants Acid, Poison or Necrotic Resistance (Reaction + 1 CP to resist all three for 1 minute and gain PB Temp HP)."
     }
   ],
   "Scarlet Tail": [
@@ -2023,14 +2023,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Shadow Mark": [
     {
-      "source": "tianxia.talent.shadow.grasping_silhouette_imprint_1_cp_on_shadow_mark",
-      "name": "Grasping Silhouette",
-      "text": "- Grasping Silhouette (Imprint, +1 CP on Shadow Mark): Dex save or target is Restrained until the start of your next turn (-10 ft Speed even on save)."
-    },
-    {
       "source": "tianxia.talent.shadow.lingering_trace_imprint_1_cp",
       "name": "Lingering Trace",
       "text": "- Lingering Trace (Imprint, +1 CP): Extend a Shadow Mark to 8 hours—while within 1 mile, sense direction, life, consciousness, and mark status (track up to PB targets)."
+    },
+    {
+      "source": "TAL_SHADOW_WILLING_CREATURE",
+      "name": "Willing Creature",
+      "text": "Second Silhouette\nAction (or Bonus Action for 1 CP at CL 5+)\nRange: 60 ft\nCost: 0 CP\nTarget a visible creature, object, or Shadowed Space:\n- Willing Creature: Apply your Shadow Mark (1 minute)."
     }
   ],
   "Shell Plate": [
@@ -2090,7 +2090,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "SMOKE_BASE_SMOKE_TRACE",
       "name": "Smoke Trace",
-      "text": "- Smoke Trace: Catch a creature passing or attacking through your Smoke Veil (up to PB Traces, 1 free per round). Its Trace lasts through your next turn."
+      "text": "- Smoke Trace: Catch a creature passing or attacking through your Smoke Veil (up to PB Traces, 1 free per round). A Smoke Trace lasts 1 minute or until spent."
     }
   ],
   "Sorrow Burden": [
@@ -2219,12 +2219,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark",
       "name": "Stable Stellar Mark",
-      "text": "- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 1-minute Stellar Mark (Cha save, even on save lasts 1 round) granting +1d6 bonus starlight damage (3d6 CL 10, 4d6 CL 15) on your first hit each turn."
+      "text": "- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 10-minute Stellar Mark (Cha save, even on save lasts 1 minute) granting for 1 minute +1d6 bonus starlight damage (3d6 CL 10, 4d6 CL 15) on your first hit each turn."
     },
     {
       "source": "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",
       "name": "Guiding Star",
-      "text": "- Guiding Star (Bonus Action, 90 ft, 1 CP): Cha save or gain a Stellar Mark until your next turn. Each ally gains +2 on its next attack against that foe."
+      "text": "- Guiding Star (Bonus Action, 90 ft, 1 CP): Cha save or gain a Stellar Mark. Each ally gains +2 on its next attack against that foe within 1 minute."
     }
   ],
   "Stolen Radiance": [
@@ -2344,14 +2344,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Temporary CP": [
     {
+      "source": "tianxia.talent.qiweaving.draw_current_action_0_cp",
+      "name": "Draw Current",
+      "text": "Qi Bond Talents\n- Draw Current (Action, 0 CP): Unwilling bonded foe makes a Con save or loses 1 CP (2 CP CL 10) and you gain 1 Temporary CP for 1 minute (max PB drained per target per Long Rest)."
+    },
+    {
       "source": "tianxia.talent.void.cost_denying_needle_barrier_gnaw",
       "name": "Cost-Denying Needle & Barrier Gnaw",
       "text": "- Cost-Denying Needle & Barrier Gnaw: Cost Lock also blocks temporary CP/Stamina recovery; Void Needle adds +PB vs Barriers, constructs, Force objects, and Formation Anchors (stacks with Fray Barrier)."
-    },
-    {
-      "source": "tianxia.talent.qiweaving.feed_current_action_or_bonus_action",
-      "name": "Feed Current",
-      "text": "Qi Bond Talents\n- Feed Current (Action or Bonus Action): Spend up to PB CP to grant a willing bonded ally equal Temporary CP (lasts 1 min, usable on Aspect/Path techniques, cannot convert to healing or AP)."
     }
   ],
   "Tension Mark": [
@@ -2615,9 +2615,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Diminish Aim: Subtract 1d4 (1d6 CL 10) from an attack roll, OR add +1d4 (+1d6 CL 10) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 10).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Diminish Readiness: When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll."
     },
     {
-      "source": "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",
-      "name": "Stillness Has Teeth",
-      "text": "- Stillness Has Teeth (1 CP when spending Waning Mark): Deal PB + key mod Cold or Necrotic chill-snap (+1d8 at CL 10)."
+      "source": "tianxia.talent.yin.quiet_reception_reaction_when_foe_within_60_ft_misses_you_ally_0_cp",
+      "name": "Quiet Reception",
+      "text": "- Quiet Reception (Reaction when foe within 60 ft misses you/ally, 0 CP): Apply a Waning Mark."
     }
   ],
   "Warm Drop": [

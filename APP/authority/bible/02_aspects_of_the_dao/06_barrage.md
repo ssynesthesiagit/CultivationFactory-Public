@@ -30,6 +30,7 @@
 When you take the Attack action with a ranged or thrown weapon, you may make **1 additional ranged attack** with that weapon (or another thrown weapon) as a **Bonus Action**.
 - By default, the Bonus Action shot does not add a positive ability modifier to damage unless you hold **Hammering Shots** or a higher-Realm upgrade.
 - If you hold **Extra Attack**, your Action makes all your normal attacks and *Barrage* still grants the Bonus Action follow-up.
+- **Shafts stay in:** Once a turn, when two of your shots hit the same creature, one stays stuck in it, up to three. Each takes 5 feet of its Speed, and once on each of its turns when it attacks, it takes PB Piercing damage per shaft. An Action, its own or a friend's, pulls them all out.
 
 ---
 
@@ -75,12 +76,12 @@ Make **one ranged weapon attack** against every enemy of your choice in the cone
 ### Needle-Rain Burst *(Volley)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** Weapon range | **Area:** 15-ft-radius sphere (enemies only) | **Cost:** Expend Martial Focus *(or 4 CP)*
 Blanket the zone in falling steel. Enemies inside make a Dexterity save:
-- **Fail:** Take **`4` weapon damage dice + ability mod** (`6` dice at CL 10, `8` dice at CL 15) and **Speed reduced by 10 feet** until next turn.
+- **Fail:** Take **`4` weapon damage dice + ability mod** (`6` dice at CL 10, `8` dice at CL 15) and **Speed reduced by 10 feet** for 1 minute.
 - **Success:** Half damage only.
 
 ### Pinning Volley *(Blitz)*
 **Prerequisite:** CL 5+
-Hitting the same enemy **2+ times** in one Barrage forces a Dexterity save: **Fail** = **Restrained** (pinned to terrain/armor) until the start of your next turn; **Success** = Speed halved.
+Hitting the same enemy **2+ times** in one Barrage forces a Dexterity save: **Fail** = **Restrained** (pinned to terrain/armor) for up to 1 minute, with a new save at the end of each of its turns, and one shaft stays in; **Success** = Speed halved until the start of your next turn.
 
 ### Intercepting Shot *(Guard)*
 **Prerequisite:** CL 5+ | **Reaction** | **Trigger:** A ranged attack targets you or an ally within 30 ft | **Cost:** Focus or 1 CP
@@ -95,7 +96,7 @@ Shoot the incoming projectile out of the air (ranged attack vs triggering attack
 ### Ricochet Scripture, Splitting Rhythm & Stair Shot
 **Prerequisite:** CL 5+
 - **Ricochet Scripture (*Redirection*):** Bend shots up to **twice** (ignoring cover cleanly).
-- **Splitting Rhythm (*Blitz Focus*):** Regaining Martial Focus via *Blitz Focus* grants **+10 ft free movement** or **`+PB` damage** on your next shot.
+- **Splitting Rhythm (*Blitz Focus*):** Regaining Martial Focus via *Blitz Focus* grants **+10 ft free movement** or **`+PB` damage** on your next shot within 1 minute.
 - **Stair Shot (Action):** Embed ammo into a cliff or wall to create a `5 × CL`-foot walkable stair/bridge for 1 minute.
 
 ---
@@ -113,7 +114,7 @@ Establish an inescapable firing zone:
 ### Hundred-Arrow Passage *(Volley)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 120-ft line, 10 ft wide (enemies only) | **Cost:** Expend Martial Focus
 Sweep a corridor of lethal projectiles. Enemies in the line make a Dexterity save:
-- **Fail:** Take **`7` weapon damage dice + ability mod** (`9` dice at CL 15) and **cannot take Reactions** until the start of your next turn.
+- **Fail:** Take **`7` weapon damage dice + ability mod** (`9` dice at CL 15) and **cannot take Reactions** for up to 1 minute, with a new save at the end of each of its turns.
 - **Success:** Half damage only.
 
 ### Sky-Net Suppression *(Volley)*
@@ -142,7 +143,7 @@ Surround yourself with an endless storm of manifested arrows and thrown blades (
 ### Ten-Thousand Projectile Rain *(Volley)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 150 ft | **Area:** 60-ft-radius sphere (enemies only) | **Cost:** Expend Martial Focus | **Use Limit:** Once per Long Rest
 Blot out the sun with steel. Enemies in the sphere make a Dexterity save:
-- **Fail:** Take **`14` weapon damage dice + twice ability mod** and become **Restrained (Pinned)** until the end of your next turn.
+- **Fail:** Take **`14` weapon damage dice + twice ability mod** and become **Restrained (Pinned)** for up to 1 minute, with a new save at the end of each of its turns.
 - **Success:** Half damage only.
 
 ### Heaven-Splitting Line *(Volley)*
@@ -168,7 +169,7 @@ Loose a single shot that splits into an inescapable converging storm:
 
 ### A Quiver of Near Misses *(Void Realm, CL 21+)*
 **After a Barrage** | **Cost:** 4 CP
-For each shot that missed, up to three, leave a projectile circling an ally within 60 feet. You may divide them among allies. Before your next turn, each hit against a guarded ally spends one of their projectiles to reduce the damage by `8d10`.
+For each shot that missed, up to three, leave a projectile circling an ally within 60 feet. You may divide them among allies. For 1 minute, each hit against a guarded ally spends one of their projectiles to reduce the damage by `8d10`.
 
 ---
 

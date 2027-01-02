@@ -78,7 +78,7 @@ def test_presence_works_without_unfolding_and_kneeling_covers_only_until_action(
     while f.e.state.current_actor_id != ME:
         f.e.end_turn()
     use(f.e, "Unfold Dao Image")
-    before = f.foe.current_hp
+    before = len(f.e.events)
     while f.e.state.current_actor_id != FOE:
         f.e.end_turn()
-    assert f.foe.current_hp == before
+    assert not [e for e in f.e.events[before:] if e.event_type == "DAMAGE_COMMITTED" and "mythic" in e.source_definition_id]  # Earth's own reactions may hurt it

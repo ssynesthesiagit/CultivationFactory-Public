@@ -20,7 +20,8 @@
 - **Martial Focus:** Way of the Scoundrel uses **Martial Focus** (hold 1 at a time; expend without an Action for supernatural thefts and escapes; regain via *Focusing Thievery* or Short Rest).
 - **Scoundrel Check:** Roll **Dexterity (Sleight of Hand)** contested by the target's **Strength (Athletics) or Dexterity (Acrobatics)** (or vs Passive Perception if unaware; vs the target's Cultivation Save DC when stealing an intangible **Reliance**).
 - **Accessible Object & Reliances:** Any handheld, belted, pouched, sheathed, or unattended item within reach (`30 ft` via *Empty-Sleeve Hand*). At Foundation Realm+, you can also steal **Reliances**—footing, voice, charm, identity, skills, momentum, buffs, and decisive rolls.
-- **Exploited Opening:** Lasts until the start of your next turn—the target cannot make Opportunity Attacks against you, and either the **next attack roll** or **next Scoundrel Check** against it has **Advantage** (ends once used).
+- **Exploited Opening:** Your next step this turn draws no Opportunity Attack from the target, and the **next attack roll** or **next Scoundrel Check** against it within 1 minute has **Advantage**.
+- **Mine Now:** A **Reliance** you steal with Martial Focus (voice, charm, skill, footing, a sense, a defense) stays yours for 1 minute, or longer where its line says so. Its owner gets everything back at once by hitting you in melee, or with an Action and a Strength (Athletics) or Dexterity (Sleight of Hand) check against your save DC.
 - **Trick Talents:** Apply **1 Trick talent** to each successful *Dirty Trick* or *Steal*.
 
 ---
@@ -32,7 +33,7 @@ Gain proficiency in **Sleight of Hand** (or a bonus Mortal Scoundrel talent if a
 
 ### Dirty Trick
 **Action** *(or replace 1 attack of the Attack action; Bonus Action via Quick Thievery)* | **Range:** Melee Reach *(30 ft with Empty-Sleeve Hand)* | **Cost:** 0 CP
-Flick grit, yank a sash, box ears, or kick a stool—make a **Scoundrel Check** against one creature. On a success, deal **`PB` Bludgeoning/Slashing** distraction-sting (`1d6 + DEX` at CL 5) AND impose one result until the start of your next turn:
+Flick grit, yank a sash, box ears, or kick a stool—make a **Scoundrel Check** against one creature. On a success, deal **`PB` Bludgeoning/Slashing** distraction-sting (`1d6 + DEX` at CL 5) AND impose one result until the start of your next turn. Paid for with Martial Focus, as by *Quick Thievery*, the result lasts up to **1 minute**: a Dexterity save at the end of each of the target's turns ends it, or an Action by the target or a friend beside it:
 - **Blinded** (grit/cloth in eyes), **Deafened**, **Prone**, **Speed halved & no Reactions**, or **Exploited Opening**.
 
 ### Steal
@@ -45,7 +46,7 @@ Make a **Scoundrel Check** (Disadvantage if tightly secured or two-handed unless
 
 ### Trick Talents
 - **Cleaned Out:** On a successful *Steal*, take or reposition **up to 2 accessible objects** at once.
-- **Double Dip *(expend Focus)*:** On a successful *Dirty Trick*, apply **2 different Dirty Trick effects** simultaneously.
+- **Double Dip *(expend Focus)*:** On a successful *Dirty Trick*, apply **2 different Dirty Trick effects** simultaneously. The second is the one your Focus paid for, and lasts up to 1 minute.
 - **Fancy Footwork:** On a successful *Dirty Trick* or *Steal*, shift the target **5 feet** (no Opportunity Attacks).
 - **Ranged Trickery:** While holding Martial Focus, deliver *Dirty Trick* at **15 feet** using thrown grit, cords, or sleeve-weights.
 - **Switcheroo:** On a successful *Steal*, seamlessly **swap** the stolen item for a Tiny object you carry (a dud rock, lit fuse, fake scroll, or bell).
@@ -74,11 +75,11 @@ Make a **Scoundrel Check** (Disadvantage if tightly secured or two-handed unless
 **Prerequisite:** CL 5+
 - **Counter Theft *(Prereq: Master Thief, Reaction when attacked within Empty-Sleeve range, expend Focus)*:** *Steal* the attacker's weapon **mid-swing**—catching it, dropping it 30 ft away, or swapping a dud into its empty hand so the attack fails.
 - **Misdirected Attack *(Reaction when provoked for an Opportunity Attack)*:** Roll *Dirty Trick*—on success, redirect the triggering attack into **another legal enemy** within the attacker's reach.
-- **Steal Footing *(Trick)*:** On *Dirty Trick*, choose: slide target **10 feet**, knock **Prone**, set **Speed 0**, or deny **Reactions** until your next turn.
-- **Steal Voice *(expend Focus on Trick/Steal)*:** Con save or target **cannot speak or use Verbal components** until the end of its next turn.
+- **Steal Footing *(Trick)*:** On *Dirty Trick*, choose: slide target **10 feet**, knock **Prone**, set **Speed 0**, or deny **Reactions** until your next turn (up to 1 minute if Focus paid for the trick).
+- **Steal Voice *(expend Focus on Trick/Steal)*:** Con save or target **cannot speak or use Verbal components** for 1 minute, or until it has its voice back (*Mine Now*).
 - **Steal Charm & Steal Identity *(expend Focus on Steal)*:** Rob a target of social grace for 10 min (it gets Disadvantage on Charisma checks; you get Advantage on your next), **or** steal its posture/mannerisms for 1 hour (Advantage on Deception to impersonate it).
 - **Steal Skill *(expend Focus on Steal)*:** Name 1 skill proficiency—for 1 minute the target **loses it** and **you gain it** (including Expertise).
-- **Impossible Fastening *(expend Focus)*:** Extend a physical *Dirty Trick* hindrance to **1 minute** (target or ally must spend an Action to untangle/clear it).
+- **Impossible Fastening *(expend Focus)*:** Knot your *Dirty Trick* to a second enemy within 10 feet of the target. It is **Blinded**, **Deafened**, or slowed and robbed of Reactions along with the first, and your Focus has paid for both: up to 1 minute each.
 
 ---
 
@@ -114,7 +115,7 @@ Phantom sleeves drift behind you like laughing smoke—every pocket, weapon, and
 
 ### Sovereign Heists
 **Prerequisite:** CL 15+
-- **Strip the Battlefield Bare *(Action, 60-ft Emanation, Expend Focus, 1/LR)*:** Every enemy in 60 feet makes a Dex save or suffers **two** consequences: lose 1 held/worn item, fall Prone, Speed 0 until end of next turn, no Reactions, or **`6d10` Slashing/Bludgeoning** backfire from their own tangled gear.
+- **Strip the Battlefield Bare *(Action, 60-ft Emanation, Expend Focus, 1/LR)*:** Every enemy in 60 feet makes a Dex save or suffers **two** consequences: lose 1 held/worn item, fall Prone, Speed 0 or no Reactions for 1 minute (a Dexterity save at the end of each of its turns ends it), or **`6d10` Slashing/Bludgeoning** backfire from their own tangled gear.
 - **Steal Ongoing Technique *(Action, Empty-Sleeve range, Expend Focus, 1/LR per target)*:** Scoundrel Check vs Save DC—**rip an active non-Secret buff, Aegis, or transformation right off an enemy** and put it on yourself for its remaining duration.
 - **Empty-Handed Theft of Heaven *(Reaction, 60 ft, expend Focus, 1/LR)*:** Beat a foe's Save DC with a Scoundrel Check to turn its weapon technique, talisman or item activation back on it.
 - **Steal the Decisive Moment *(Reaction within 60 ft, Expend Focus, 1/LR)*:** When a creature succeeds on an attack, check, or saving throw, declare an audacious cheap trick—**turn their success into a failure** and bank Advantage on your next d20 roll.
@@ -127,8 +128,8 @@ Phantom sleeves drift behind you like laughing smoke—every pocket, weapon, and
 ### Heaven's Treasury Was Never Locked
 **Prerequisite:** CL 17+, *Sovereign of Ten Thousand Empty Sleeves*, GM approval | **Action** | **Range:** 90 ft | **Cost:** Expend Martial Focus | **1/Week**
 You reach past steel and armor and rob a sovereign of the very reasons their power works. Make a **Scoundrel Check** with **Advantage** against one target's Cultivation Save DC:
-- **Success:** Steal **3 different Reliances** until the end of your next turn (plus **`10d10` Psychic/Force** ego-shatter):
-  - *Steal Reaction* (no Reactions), *Steal Footing* (Speed 0), *Steal Defense* (rip away 1 Resistance and gain it yourself), *Steal Awareness* (take 1 special sense for yourself), *Steal Equipment* (strip any 1 held/worn non-artifact item including armor), or *Steal the Next Answer* (target's next Action/Technique fails unless it wins an opposed check).
+- **Success:** Steal **3 different Reliances** for 1 minute (*Mine Now*; plus **`10d10` Psychic/Force** ego-shatter):
+  - *Steal Reaction* (no Reactions) and *Steal Footing* (Speed 0), each also ended by a Dexterity save at the end of its turns, *Steal Defense* (rip away 1 Resistance and gain it yourself), *Steal Awareness* (take 1 special sense for yourself), *Steal Equipment* (strip any 1 held/worn non-artifact item including armor), or *Steal the Next Answer* (target's next Action/Technique fails unless it wins an opposed check).
 - **Failure:** Still steal **1 Reliance** (other than *Steal the Next Answer*), deal half damage (`5d10`), and shift half your Speed freely.
 
 ---

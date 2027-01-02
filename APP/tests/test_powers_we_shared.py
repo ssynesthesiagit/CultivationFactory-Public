@@ -38,17 +38,17 @@ def press(f, name, at=None, target=None, dice=()):
 
 
 # ------------------------------------------------------------------------------------------------ raised walls
-@pytest.mark.parametrize("ability, button, near, dealt", [
-    (T + "sound.sovereign_sound_cataclysms#mountain_cracking_bell", "Mountain-Cracking Bell", False, 20 * 3),
-    (T + "lightning.core_circuit_storm_techniques#formation_splitting_bolt", "Formation-Splitting Bolt", False, 10 * 3),
-    (T + "axes.falling_mountain_judgment_hew", "Falling Mountain Judgment: 90-foot line", False, 14 * 2),
-    (GREATBOW + "fortress_piercing_shot", "Fortress-Piercing Shot", False, 10 * 3),
+@pytest.mark.parametrize("ability, button, near, times", [
+    (T + "sound.sovereign_sound_cataclysms#mountain_cracking_bell", "Mountain-Cracking Bell", False, 3),
+    (T + "lightning.core_circuit_storm_techniques#formation_splitting_bolt", "Formation-Splitting Bolt", False, 3),
+    (T + "axes.falling_mountain_judgment_hew", "Falling Mountain Judgment: 90-foot line", False, 2),
+    (GREATBOW + "fortress_piercing_shot", "Fortress-Piercing Shot", False, 3),
     (T + "lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward", "Overload Ward: A Barrier or object (at a wall)", False, None),
     (T + "void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier", "Unmake Barrier (at a wall)", False, None),
-    (T + "magma.lava_spit_action_15_ft_cone_1_cp", "Lava Spit", False, 8 * 2),
+    (T + "magma.lava_spit_action_15_ft_cone_1_cp", "Lava Spit", False, 2),
     (B + "stone_fist.feature.breaking_fist", "Attack a wall section", True, None),
 ])
-def test_a_raised_wall_takes_the_printed_damage(ability, button, near, dealt):
+def test_a_raised_wall_takes_the_printed_damage(ability, button, near, times):
     """A wall raised by a power is a Barrier and a structure to areas, aimed techniques, piercing lines and fists alike."""
     f = fight(ability, WALL, *(["TAL_MAGMA_MAGMA_INITIATION"] if ".magma." in ability else []))
     f.foe.position = Position(x=12, y=9)
@@ -61,7 +61,7 @@ def test_a_raised_wall_takes_the_printed_damage(ability, button, near, dealt):
     events = press(f, button, at=(6, 6), dice=[10] * aimed + [1] * 40)
     lost = 999 - effect_cover.hit_points_left(wall, wall.affected_cells[0])
     rolled = [e.payload for e in events if e.event_type == "DAMAGE_ROLLED"]
-    assert lost > 0 and (lost == dealt if dealt else lost % 2 == 0), (lost, rolled)
+    assert lost > 0 and (lost == times * rolled[-1]["total"] if times else lost % 2 == 0), (lost, rolled)
 
 
 # -------------------------------------------------------------------------------------------- blessings and their Release

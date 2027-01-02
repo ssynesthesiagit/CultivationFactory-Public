@@ -33,6 +33,9 @@ While riding a willing mount, when your mount makes a Dexterity save for half da
 **Procedure (8 hours)** | **Target:** One non-sapient Beast (Intelligence 4 or lower)
 Make a **Wisdom (Animal Handling)** check (`DC = 10 + creature's CR`). On a success, the creature becomes a **Tame Creature** that obeys your commands in and out of combat (you may maintain Tame Creatures whose combined CR does not exceed your CL, up to `PB` creatures at once).
 
+### Blood on the Wind
+When a Beast Ally hits a creature, the pack has its **scent** for 1 minute. The creature can't Hide, and each Beast Ally deals `PB` more damage on its first hit against it each turn. When a scented creature drops to 0 Hit Points, the scent goes over to the nearest enemy within 30 feet of it.
+
 ### Mounted Maneuvers — Climb & Overrun
 - **Climb onto a Bigger Creature (Action):** Against a creature at least two sizes larger, win contested Athletics/Acrobatics vs its Acrobatics to cling to its body, moving with it and gaining **Advantage** on attacks against it.
 - **Overrun (Action or Bonus Action):** Win contested Athletics vs a hostile creature's Athletics (Advantage if larger, Disadvantage if smaller) to move through its space once this turn.
@@ -50,7 +53,7 @@ Make a **Wisdom (Animal Handling)** check (`DC = 10 + creature's CR`). On a succ
 - **Run Down & Skirmish Rider:** Your mount may attempt **Overrun** as an Action or Bonus Action (*Run Down*) and **Disengage** as a Bonus Action (*Skirmish Rider*).
 
 ### Tamer Talents
-- **Accomplice (Bonus Action):** You or one Beast Ally within 30 feet takes the **Help** action to grant the other **Advantage** on its next attack roll this turn.
+- **Accomplice (Bonus Action):** You or one Beast Ally within 30 feet takes the **Help** action to grant the other **Advantage** on its next attack roll within 1 minute.
 - **Defensive Teamwork (Reaction):** While within a Beast Ally's reach, when an attack targets you or that ally, the other grants **`+2 AC`** (`+3` at CL 10) against it.
 - **Double Team (Reaction):** When a Beast Ally hits or succeeds on a Grapple/Shove against a foe in your reach or range, immediately make **1 weapon attack** against that foe.
 - **Focusing Connection (Bonus Action):** Touch or signal a Beast Ally within 30 feet to immediately **regain Martial Focus**.
@@ -88,7 +91,7 @@ Increase the maximum number of Tame Creatures you may maintain by `+CL` (total T
 
 ### Bronco Buster *(Rider, Coercive)*
 **Prerequisite:** CL 5+
-When you Grapple or climb onto a larger Beast, force a Charisma save: on a failure, it acts as your willing mount under your direction until the start of its next turn (repeats save each turn).
+When you Grapple or climb onto a larger Beast, force a Charisma save: on a failure, it acts as your willing mount under your direction for up to 1 minute (it saves again at the end of each of its turns).
 
 ### Spirit-Beast Covenant *(Bond)*
 **Prerequisite:** CL 5+, Tamer Package | **Procedure (8 hours)**
@@ -163,7 +166,7 @@ Manifest a roaring stampede of spiritual beast silhouettes around you:
 ### The First Pact Beneath Heaven
 **Prerequisite:** CL 17+, *Spirit-Beast Covenant* or *One Rider, One Beast*, primordial pact scripture | **Reaction** | **Range:** 120 ft | **Cost:** Expend Martial Focus | **Use Limit:** Once per week
 **Trigger:** You, a Beast Ally, or a Bonded Companion would drop to 0 HP, fail a save against control/banishment, or be forcibly separated.
-- **Negate the trigger:** The target drops to **`5 × CL` HP** instead (or automatically succeeds on the save/resists separation), teleports adjacent to the other partner if desired, and both you and the beast immediately gain **1 free Action** to strike back with **`+8d10` Force damage** on the next hit.
+- **Negate the trigger:** The target drops to **`5 × CL` HP** instead (or automatically succeeds on the save/resists separation), teleports adjacent to the other partner if desired, and both you and the beast immediately gain **1 free Action** to strike back with **`+8d10` Force damage** on the next hit of each of you within 1 minute.
 
 ---
 

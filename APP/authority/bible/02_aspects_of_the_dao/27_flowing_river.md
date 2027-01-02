@@ -20,6 +20,7 @@
 - **Martial Timing (Not Water Magic):** Way of the Flowing River operates through body angle, leverage, breath, and momentum—not conjured water.
 - **Key Ability:** Choose **Strength or Dexterity** when learning this Aspect (your Body Refining key ability for Body Refining; WIS for Spirit Awakening; INT/CHA for Qi Cultivation, CON/WIS for Chakra).
 - **Response Tag:** Apply **1 Response talent** to each successful **Flowing Response** (triggered when the incoming attack misses or the shove/grapple/save fails to control you; target must be within natural reach and ≤ 1 size larger if moved).
+- **The Bank Gives Way:** Each time your *Flowing Response* turns an attacker aside, once a turn, its footing wears for 1 minute: 5 feet less Speed and −1 on attacks against you. The third time the bank gives way. It falls **Prone**, its Speed is **0** until the end of its next turn, and the count starts anew.
 
 ---
 
@@ -45,8 +46,8 @@ Whenever you take the **Dodge** or **Disengage** action as your Action, immediat
 - **Draw Past *(Redirection)*:** Attacker saves (Strength) or is slid **5 feet** (`10 ft` at CL 10) into an adjacent space (no Opportunity Attacks).
 - **Empty Step *(Footwork)*:** Increase your *Flowing Response* free shift to **10 feet** (provoking no Opportunity Attacks from any missed attacker if you Dodged last turn).
 - **Hand on the Wrist:** Triggering foe **cannot take Reactions** until the start of its next turn.
-- **Soft Capture:** Triggering foe saves (Strength or Dexterity) or becomes **Grappled** until your next turn (requires free hand/limb).
-- **Turn the Foot:** Triggering foe saves (Dexterity) or suffers `−10 ft` Speed, Disadvantage on its next Opportunity Attack, or falls **Prone** if it moved 10+ feet before striking.
+- **Soft Capture:** Triggering foe saves (Strength or Dexterity) or becomes **Grappled** until it breaks free (requires free hand/limb).
+- **Turn the Foot:** Triggering foe saves (Dexterity) or suffers `−10 ft` Speed, Disadvantage on its next Opportunity Attack within 1 minute, or falls **Prone** if it moved 10+ feet before striking.
 - **Water Wears Stone:** Automatically deal **`1d6 + PB` Bludgeoning damage** (`2d6 + PB` CL 5, `3d6 + PB` CL 10, `4d6 + PB` CL 15) to the triggering attacker as a joint-turn or shoulder check.
 
 ### Footwork & Focus Talents
@@ -66,12 +67,12 @@ When a melee attack misses you due to *Flowing Response*, redirect the **exact s
 ### Circular Throw & Return the Grip *(Response)*
 **Prerequisite:** CL 5+
 - **Circular Throw:** Triggering foe saves (Strength): **Fail** = hurled **15 feet** to a visible space, taking **`2d8` Bludgeoning** (`3d8` CL 10, `4d8` CL 15) and falling **Prone** if it hits a wall, Barrier, or creature; **Success** = slid 5 feet.
-- **Return the Grip (CL 7+):** On *Flowing Response* vs Grapple/Shove, attacker saves (STR/DEX) or is pushed **10 feet**, knocked **Prone**, or **Grappled** by you.
+- **Return the Grip (CL 7+):** On *Flowing Response* vs Grapple/Shove, attacker saves (STR/DEX) or is pushed **10 feet**, knocked **Prone**, or **Grappled** by you until it breaks free.
 
 ### Wave Breaker & River Takes the Spear *(Response)*
 **Prerequisite:** CL 5+
 - **Wave Breaker:** Use *Flowing Response* against **ranged weapon attacks** (`+PB` AC; on miss, shift 5 ft and apply eligible footwork/redirection Responses).
-- **River Takes the Spear:** Triggering melee weapon attacker saves (Strength): **Fail** = no Opportunity Attacks and **Disadvantage** on its next attack with that weapon; **Success** = no Opportunity Attacks with that weapon.
+- **River Takes the Spear:** Triggering melee weapon attacker saves (Strength): **Fail** = no Opportunity Attacks and **Disadvantage** on its next attack with that weapon within 1 minute; **Success** = no Opportunity Attacks with that weapon.
 
 ### Soft Body Hard Floor, Current Carries the Ally, River Crossing & Two Currents
 **Prerequisite:** CL 5+
@@ -98,7 +99,7 @@ When a melee attack misses you due to *Flowing Response*, redirect the **exact s
 ### River Breaks the Charge & Borrowed Momentum
 **Prerequisite:** CL 10+
 - **River Breaks the Charge:** Trigger *Flowing Response* when a foe charges 20+ feet straight into your reach (Dexterity save): **Fail** = knock **Prone**, drop Speed to **0**, hurl 15 ft past you, or shift yourself 10 ft freely.
-- **Borrowed Momentum (1/turn when moving a foe via Way of the Flowing River):** Shift yourself or an ally within 30 ft **5 feet** freely, add **`+2 × PB` damage** to your next hit against that foe, or cut its Speed by 15 feet.
+- **Borrowed Momentum (1/turn when moving a foe via Way of the Flowing River):** Shift yourself or an ally within 30 ft **5 feet** freely, add **`+2 × PB` damage** to your next hit against that foe within 1 minute, or cut its Speed by 15 feet for 1 minute.
 
 ---
 
@@ -114,7 +115,7 @@ Move like water that refuses any edge (weightless surface-gliding, no aerial fli
 **Prerequisite:** CL 15+
 - **Return the Mountain to the Mountain (*Bend the Blade*, Expend Focus):** Redirect a missed melee attack onto **any legal target within 30 feet** along a momentum arc, adding **`+4d10` Force/Bludgeoning** on a hit (half damage on a miss).
 - **River That Carries Armies:** Whenever a Flowing River talent shifts you freely, up to **`PB` allies** within 30 feet may Reaction-move **15 feet** without Opportunity Attacks.
-- **Drown the Killing Intent (CL 17+):** A melee foe missing you while you Dodge saves (Wisdom) or cannot willingly target you again until its next turn (Disadvantage on next attack against you on pass).
+- **Drown the Killing Intent (CL 17+):** A melee foe missing you while you Dodge saves (Wisdom) or cannot willingly target you for up to 1 minute: it repeats the save at the end of each of its turns, and the hold ends at once when you harm it. On a pass it has Disadvantage on its next attack against you.
 
 ---
 

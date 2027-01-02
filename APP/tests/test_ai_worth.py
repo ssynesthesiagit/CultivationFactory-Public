@@ -51,6 +51,18 @@ def test_held_away_from_everybody_it_breaks_free_and_then_walks_up(tmp_path, bon
     assert done == expected and not actor.conditions
 
 
+@pytest.mark.parametrize("held", [False, True])
+def test_getting_out_is_weighed_by_what_the_hold_costs(tmp_path, held):
+    combat, _, session = fight(tmp_path, melee=True, foe_at={"x": 7, "y": 5})
+    engine, actor = session.engine, session.engine.state.actors[OWNER]
+    engine._apply_condition(actor, "condition:typed.mark.toll", "action:typed.test", FOE, expires_on="UNTIL_REMOVED",
+                            data={"rule": rules()["conditions"]["restrained"]} if held else {})
+    engine._apply_condition(actor, "condition:typed.escape_option", "action:typed.test", FOE, expires_on="UNTIL_REMOVED",
+                            data={"guards": list(actor.conditions), "kind": "certain",
+                                  "on_success": [{"type": "damage", "applies_to": "target", "flat": actor.current_hp // 20}]})
+    assert (selected(context_for(combat, session))[1].source_definition_id == SELF_ACTION) is held
+
+
 def test_the_strongest_affordable_strike_is_used_paid_and_saved(tmp_path):
     combat, mid, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], foe_at=FAR)
     combat.controller = LocalDeterministicController()  # the scores alone, without the character's own taste
@@ -200,7 +212,7 @@ def test_a_way_out_is_weighed_by_the_bonus_it_names(tmp_path):
     engine._apply_condition(me, "condition:typed.grappled", "action:typed.test", FOE, expires_on="UNTIL_REMOVED",
                             data={"rule": rules()["conditions"]["grappled"], "escape_dc": 12})
     ways = [a for a in engine.action_catalog.values() if a.owner_id == OWNER and a.display_name.startswith("Escape grapple: ")]
-    assert [way_out(engine, me, a) for a in ways] == [(9 + a.parameters["typed"]["effects"][0]["bonus"]) / 20 for a in ways] and len(ways) == 2
+    assert [way_out(engine, me, a)[0] for a in ways] == [(9 + a.parameters["typed"]["effects"][0]["bonus"]) / 20 for a in ways] and len(ways) == 2
 
 
 def test_an_enemy_who_is_down_is_neither_an_aim_nor_a_danger(tmp_path):
@@ -240,12 +252,12 @@ def test_a_healing_art_is_never_used_on_a_foe(tmp_path):
     assert sum(worth.ability(strike).values()) < 0
 
 
-def test_an_aegis_goes_on_its_own_side(tmp_path):
-    combat, _, session = fight(tmp_path, ["PROTECTION_BASE_AEGIS", "PROTECTION_BASE_ARMORED_AEGIS"], foe_at=BESIDE)
+def test_an_aegis_or_a_cleansing_goes_on_its_own_side(tmp_path):
+    combat, _, session = fight(tmp_path, ["PROTECTION_BASE_AEGIS", "PROTECTION_BASE_ARMORED_AEGIS", "LIFE_BASE_PURIFY_THE_PULSE"], foe_at=BESIDE)
     context = context_for(combat, session)
-    worth = {c.target_ids: sum(Worth(context).ability(c).values()) for c in context.legal_candidates
-             if c.display_name == "Aegis: Armored Aegis"}
-    assert worth[(FOE,)] <= 0 < worth[(OWNER,)]
+    worth = {(c.display_name, c.target_ids): sum(Worth(context).ability(c).values()) for c in context.legal_candidates}
+    for name in ("Aegis: Armored Aegis", "Purify the Pulse: Remove Poisoned", "Purify the Pulse: Remove a disease"):
+        assert worth[(name, (FOE,))] <= 0 < worth[(name, (OWNER,))], name
 
 
 def test_what_harms_is_never_worth_using_on_a_friend(tmp_path):
@@ -496,6 +508,40 @@ def test_taking_note_of_a_venom_is_not_worth_a_turn_of_the_fight():
     assert planned(engine)[1].display_name == "Deliver the Dose"
 
 
+def test_shelter_is_sought_only_from_what_an_enemy_has_shown():
+    """Catches: turns and points spent on Resistance to acid against a swordsman, or on giving an enemy Advantage against poison."""
+    from combat.gate4_policy import PolicyLibrary
+    from tests.h1_support import duel, ME, FOE
+
+    def sheltering(*suffered):
+        engine = duel(["tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest",
+                       "POISON_BASE_APPRAISE_THE_VENOM", "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom"], cl=10)
+        for kind in suffered:
+            engine._commit_damage(engine.state.actors[ME], 5, kind, "test", FOE, None, reaction_depth=0)
+        context = build_decision_context(engine, PolicyLibrary(ROOT).fallback(), for_ai=True)
+        worth = Worth(context)
+        named = [(engine.action_catalog[c.source_definition_id].display_name.split(": ")[-1], c) for c in context.legal_candidates if c.source_definition_id in engine.action_catalog]
+        return {(name, c.target_ids[0]) for name, c in named if name.startswith(("Resist", "Advantage vs")) and sum(worth.ability(c).values()) > 0}
+    assert not sheltering()
+    assert sheltering("POISON") == {("Resist Poison", ME), ("Advantage vs Poison", ME)}
+
+
+def test_what_a_friend_gets_besides_is_no_gain_on_the_enemy_aimed_at():
+    """Catches: turns spent reading an enemy's blood because a friend would be made resistant to poison by it."""
+    from combat.gate4_policy import PolicyLibrary
+    from combat.tactics.exchange import technique
+    from combat.tactics.planner import Turn
+    from tests.h1_support import duel, FOE
+
+    engine = duel(["POISON_BASE_APPRAISE_THE_VENOM", "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom",
+                   "tianxia.talent.poison.mild_inoculation"], cl=10)
+    context = build_decision_context(engine, PolicyLibrary(ROOT).fallback(), for_ai=True)
+    looks = [c for c in context.legal_candidates if c.target_ids == (FOE,) and "Appraise" in engine.action_catalog[c.source_definition_id].display_name]
+    assert looks
+    for look in looks:
+        assert not Worth(context).ability(look).get("control") and not technique(Turn(context, 5), look).parts.get("control")
+
+
 def test_an_area_that_stays_is_worth_its_later_turns():
     """Catches: an area that harms only from the next turn on counted as a cost and never as harm to the enemies in it."""
     from tests.h1_support import duel, ME, FOE
@@ -506,3 +552,17 @@ def test_an_area_that_stays_is_worth_its_later_turns():
     actor.resources["resource:named.satiety"], actor.bonus_action_available = 3, False
     move = planned(engine)[1]
     assert move.display_name.startswith("The Long Table"), move.display_name
+
+
+def test_it_closes_the_seal_on_the_point_it_has_laid(monkeypatch):
+    """It laid the same Point again and again: what stands on a foe adds nothing, and the mark a row asks for is there."""
+    from combat.typed_executor import bears_mark
+    from tests.foundation_fight import ME, Fight
+    monkeypatch.setattr("combat.control_modes.ai_controlled", lambda engine, chooser: chooser.entity_id == ME)
+    fight = Fight(["PRESSURE_POINTS_BASE_TOUCH_THE_POINT", "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal"])
+    seen = []
+    for _ in range(2):
+        fight.me_hits("Precision Contact")
+        seen.append(bears_mark(fight.foe, ME, "Point"))
+        fight.next_round()
+    assert seen == [True, False]

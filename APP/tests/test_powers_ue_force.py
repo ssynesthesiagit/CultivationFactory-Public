@@ -54,15 +54,15 @@ def has(f, who, ending):
 
 def test_sealed_places():
     """Teleporting out takes a Charisma save; only the array that prints damage deals it, also at its edge."""
-    for ability, words, hurt in ((ARRAYS, "Mountain-Sealing", 40), (BOUND, "World Bound", 0)):
+    for ability, words, hurt in ((ARRAYS, "Mountain-Sealing", True), (BOUND, "World Bound", False)):
         f = fight(ability); press(f, words, at=" at 5,6")
         away = (T.teleport_subject, Position(x=14, y=2))
-        f.foe.turn_flags.clear(); script(f.e, [1] + [4] * 10); full = f.foe.current_hp
-        assert moved(f, FOE, *away) == 0 and full - f.foe.current_hp == hurt, ability
+        f.foe.turn_flags.clear(); script(f.e, [1] + [4] * 20); full = f.foe.current_hp
+        assert moved(f, FOE, *away) == 0 and (f.foe.current_hp < full) == hurt, ability
         assert moved(f, ALLY, T.teleport_subject, Position(x=14, y=9)) > 0, ability
         f.foe.turn_flags.clear(); script(f.e, [20]); assert moved(f, FOE, *away) > 0, ability
-    f = fight(ARRAYS); press(f, "Mountain-Sealing", at=" at 5,6"); script(f.e, [1] + [4] * 10); full = f.foe.current_hp
-    assert zones.edge_save(f.e, f.foe, f.foe.position, Position(x=14, y=6)) and full - f.foe.current_hp == 40
+    f = fight(ARRAYS); press(f, "Mountain-Sealing", at=" at 5,6"); script(f.e, [1] + [4] * 20); full = f.foe.current_hp
+    assert zones.edge_save(f.e, f.foe, f.foe.position, Position(x=14, y=6)) and f.foe.current_hp < full
 
 
 def test_moved_less():

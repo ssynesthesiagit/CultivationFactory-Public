@@ -17,8 +17,9 @@
 
 ## Core Disease Rules
 
-- **Sickened:** Aspect-specific state lasting until the start of your next turn unless stated otherwise: **Disadvantage** on Constitution checks and **Concentration saves**, and **all HP restored is halved** (stacks cleanly with *Poisoned*).
+- **Sickened:** Aspect-specific state lasting 1 minute, with a Constitution save at the end of each of the creature's turns to end it: **Disadvantage** on Constitution checks and **Concentration saves**, and **all HP restored is halved** (stacks cleanly with *Poisoned*).
 - **Contagion Tokens:** Stack up to **`PB` Contagion Tokens** on a target (max 1 placed per creature per turn by default; last 1 minute). Tokens are fuel spent by Disease talents to detonate damage or deepen symptoms.
+- **It Goes Around:** Once per turn, an enemy that ends its turn within 5 feet of a creature bearing your **Contagion Tokens**, or that restores HP to one from that near, catches 1 Token. When a bearer drops to 0 HP, its Tokens pass to the nearest enemy within 30 feet.
 - **Infection Effects:** Different symptoms coexist; identical ones don't stack. Effects lasting longer than 1 round allow a Constitution save at the end of each of the target's turns.
 - **Orthodox vs. Forbidden:** Quarantine, diagnosis, monster-borne plague hunting, and purging are respected medical disciplines; talents tagged *(Forbidden)* carry severe sect and legal consequences if turned on civilians.
 
@@ -39,7 +40,7 @@ Release spores, miasma, or spiritual fever. Make a ranged **Cultivation Attack**
 **Action** | **Range:** 60 ft | **Area:** 10-ft-radius sphere *(scales with Enlarged Veil)* | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Choose **Containment Mode** or **Outbreak Mode**:
 - **Containment Mode:** Chosen creatures inside gain **Advantage** on saves against Disease/Poison and cannot gain new Contagion Tokens from outside the veil.
-- **Outbreak Mode:** Enemies entering or starting their turn inside make a Constitution save or take **`1d8` Necrotic/Poison/Psychic** (`3d8` CL 5, `3d8` CL 10, `4d8` CL 15) and become **Sickened** until next turn (half damage on success).
+- **Outbreak Mode:** Enemies entering or starting their turn inside make a Constitution save or take **`1d8` Necrotic/Poison/Psychic** (`3d8` CL 5, `3d8` CL 10, `4d8` CL 15) and become **Sickened** (half damage on success).
 
 ### Diagnose the Sickness
 **Action** | **Range:** Touch or 30 ft
@@ -50,31 +51,31 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 ## Mortal Realm Talents (CL 1+)
 
 ### Seed & Symptom Talents
-- **Fever Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **Sickened** until your next turn (`+key mod` damage at CL 10+); **Success** = next healing cut by `PB`.
-- **Malaise Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = `−10 ft` Speed, **no Reactions**, and Disadvantage on Strength checks; **Success** = `−5 ft` Speed.
-- **Coughing Breath (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **no Reactions** and Disadvantage on Concentration saves; **Success** = Disadvantage on next Concentration save.
-- **Contaminated Wound (Trigger: Hit with weapon or *Fever Seed*, 1/turn, 1 CP):** Add **`+1d8` Necrotic/Poison** (`+3d8` CL 5, **`+4d8`** CL 10); Constitution save or gain **1 Contagion Token** and healing reduced by `PB` until the start of your next turn.
+- **Fever Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **Sickened** (`+key mod` damage at CL 10+); **Success** = next healing cut by `PB`.
+- **Malaise Symptom (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = `−10 ft` Speed, **no Reactions**, and Disadvantage on Strength checks for 1 minute (repeats save end of turn); **Success** = `−5 ft` Speed until your next turn.
+- **Coughing Breath (+1 CP on *Fever Seed* hit):** Constitution save: **Fail** = **no Reactions** and Disadvantage on Concentration saves for 1 minute (repeats save end of turn); **Success** = Disadvantage on next Concentration save.
+- **Contaminated Wound (Trigger: Hit with weapon or *Fever Seed*, 1/turn, 1 CP):** Add **`+1d8` Necrotic/Poison** (`+3d8` CL 5, **`+4d8`** CL 10); Constitution save or gain **1 Contagion Token** and healing reduced by `PB` for 1 minute.
 - **Plague Needle (1 CP):** Deliver *Sow the Fever Seed* through a melee/thrown needle, dagger, dart, claw, or unarmed strike hit, adding its damage directly to the weapon hit.
 
 ### Quarantine & Physician Talents
 - **Purging Breath (Action, Touch, 1 CP):** Grant an immediate repeat save vs an Infection Effect, remove 1 Contagion Token, suppress *Sickened*, or grant Advantage on the next Disease save before Short Rest.
 - **Physician of Bad Signs:** Ask an extra diagnostic question with *Diagnose the Sickness* (weakness, anchor, best cure Aspect, hidden carrier).
 - **Clean Carrier Method:** Advantage vs ordinary disease; passing a Disease save banks 1 harmless token you can shed to gain **`PB` Temp HP**.
-- **Narrow Quarantine:** Shrink *Containment Mode* to a 5-ft radius lasting until end of your next turn with **no Concentration**.
+- **Narrow Quarantine:** Shrink *Containment Mode* to a 5-ft radius lasting 1 minute with **no Concentration**.
 
 ---
 
 ## Foundation Realm Talents (CL 5+)
 
 ### Weakening Sickness & Parasite Seed *(Symptom)*
-**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** 1 minute
 - **Weakening Sickness (3 CP):** Constitution save: **Fail** = **`7d8` Necrotic/Poison/Psychic** (`9d8` CL 10, `12d8` CL 15) and apply 1 chosen symptom (*Sickened, Feverish Disadvantage on attacks, Trembling `−15 ft` Speed & no Reactions, or Exhausting Disadvantage on STR/DEX/CON checks*) for 1 minute (repeats save end of turn); **Success** = half damage and symptom for 1 round.
 - **Parasite Seed (4 CP):** Constitution save: **Fail** = takes **`5d8` Necrotic, Poison, or Psychic** (`8d8` CL 10, `11d8` CL 15) and gains **1 Contagion Token** at the start of each of its turns (repeats save end of turn); **Success** = takes **`5d8` Necrotic, Poison, or Psychic** (`8d8` CL 10, `11d8` CL 15) once and does not gain the parasite.
 
 ### Veil & Outbreak Talents
 **Prerequisite:** CL 5+
 - **Enlarged Quarantine Veil:** Radius grows to **15 ft** (Foundation), **20 ft** (Core), **30 ft** (Nascent).
-- **Plague Cloud (+2 CP on Outbreak Mode):** Lightly obscured spore cloud; failed saves also add **1 Contagion Token** (and halve healing at CL 10+).
+- **Plague Cloud (+2 CP on Outbreak Mode):** Lightly obscured spore cloud; failed saves also add **1 Contagion Token** (and halve healing for 1 minute at CL 10+).
 - **Quarantine Ward (+2 CP on Containment Mode):** Chosen creatures inside resist Poison and Necrotic and are immune to Poisoned. Infected foes need a Charisma save to teleport out.
 - **Spreading Infection (1/round, 2 CP):** When a token-bearing foe starts its turn within 120 ft, another foe within 10 ft of it saves (Constitution) or gains **1 Contagion Token**.
 
@@ -96,7 +97,7 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 ### Epidemic Surge, Symptom Cascade & Plague Eruption
 **Prerequisite:** CL 10+
 - **Epidemic Surge (Bonus Action, 90 ft, 4 CP):** Spend 1 Contagion Token from up to `PB` enemies (Constitution save): **Fail** = **`10d8` Necrotic/Poison/Psychic** (`13d8` CL 15) and **Sickened**; **Success** = half damage.
-- **Symptom Cascade (Action, 60 ft, Conc 1 min, 5 CP):** Constitution save: **Fail** = **`11d8` damage** (`14d8` CL 15) and apply **two** *Weakening Sickness* symptoms for 1 minute (choosing **Fever** deals **`2d8` Necrotic damage** at the start of each of its turns while afflicted; repeats save end of turn); **Success** = half damage and 1 symptom for 1 round.
+- **Symptom Cascade (Action, 60 ft, 1 min, 5 CP):** Constitution save: **Fail** = **`11d8` damage** (`14d8` CL 15) and apply **two** *Weakening Sickness* symptoms for 1 minute (choosing **Fever** deals **`2d8` Necrotic damage** at the start of each of its turns while afflicted; repeats save end of turn); **Success** = half damage and 1 symptom for 1 round.
 - **Plague Eruption (Action, 90 ft, 20-ft sphere, Conc 1 min, 6 CP):** Enhanced Outbreak Veil dealing **`9d6` (`10d6` CL 15) damage**; spend 1 token on a failing foe for **`+4d6` (`5d6` CL 15) bonus damage**.
 
 ### Living Plague & Soul Plague Method
@@ -111,18 +112,18 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 ### Plague-Sovereign Incarnation *(Attrition Apex — Grounded Miasma)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Radiate an inescapable 30-foot blight of fever and rot (grounded vector dominance—no flight):
-- **30-ft Contagion Aura:** Enemies starting their turn within 30 feet make a Constitution save: **Fail** = **`6d8` Necrotic, Poison, or Psychic damage**, gain **1 Contagion Token**, and have their healing halved; **Success** = half damage and gain **1 Contagion Token**. You gain **Immunity** to Poison, ordinary disease, and *Sickened*, and **Resistance** to Necrotic and Psychic.
+- **30-ft Contagion Aura:** Enemies starting their turn within 30 feet make a Constitution save: **Fail** = **`6d8` Necrotic, Poison, or Psychic damage**, gain **1 Contagion Token**, and have their healing halved for 1 minute; **Success** = half damage and gain **1 Contagion Token**. You gain **Immunity** to Poison, ordinary disease, and *Sickened*, and **Resistance** to Necrotic and Psychic.
 - *Sow the Fever Seed* deals **`6d10 + key mod` Necrotic/Poison/Psychic**, places **2 Contagion Tokens**, and spreads **1 Contagion Token** to an adjacent enemy, and ignores Poison Resistance (turns Poison Immunity into Resistance).
 - Once per turn, trigger *Epidemic Surge* for **2 CP** without spending a Bonus Action.
 
 ### Thousand-Symptom Plague & World of Pestilence
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
-- **Thousand-Symptom Plague (30-ft sphere, enemies only):** Constitution save: **Fail** = **`20d10` Necrotic, Poison, or Psychic**, **2 Contagion Tokens**, and **three** *Weakening Sickness* symptoms until your next turn; **Success** = half damage only.
+- **Thousand-Symptom Plague (30-ft sphere, enemies only):** Constitution save: **Fail** = **`20d10` Necrotic, Poison, or Psychic**, **2 Contagion Tokens**, and **three** *Weakening Sickness* symptoms for 1 minute (repeats save end of turn); **Success** = half damage only.
 - **World of Pestilence (60-ft sphere, Conc 1 min):** Allies gain Resistance to Poison/Necrotic and Advantage vs Disease; enemies entering or starting turn inside save (Constitution) or take **`10d8` Necrotic/Poison/Psychic**, gain **1 Contagion Token**, and become **Sickened** (half damage on success).
 
 ### Infection of the Cultivation Breath & Quarantine Citadel
 **Prerequisite:** CL 15+
-- **Infection of the Cultivation Breath *(Forbidden, Reaction, 60 ft, Spend 1 Token when a foe you can see within 60 feet with 2+ tokens spends CP)*:** Constitution save: **Fail** = cannot reduce CP costs, cannot regain CP, takes **`4d8` Psychic**, and Disadvantage on Concentration until your next turn; **Success** = cannot regain CP until your next turn.
+- **Infection of the Cultivation Breath *(Forbidden, Reaction, 60 ft, Spend 1 Token when a foe you can see within 60 feet with 2+ tokens spends CP)*:** Constitution save: **Fail** = cannot reduce CP costs, cannot regain CP, takes **`4d8` Psychic**, and Disadvantage on Concentration for 1 minute; **Success** = cannot regain CP for 1 minute.
 - **Quarantine Citadel *(Project, 30 days, 15 CP + 2,500 GT / 25 LSS)*:** Establish a permanent plague fortress, sanctuary hospital, or sealed containment hall with three permanent medical/quarantine benefits.
 
 ---
@@ -130,10 +131,10 @@ Radiate an inescapable 30-foot blight of fever and rot (grounded vector dominanc
 ## Secret Disease Inheritance (CL 17+)
 
 ### Disease That Infects the Dao *(Asymmetrical Dao-Attrition Curse)*
-**Prerequisite:** CL 17+, *Plague-Sovereign Incarnation*, primordial-plague scripture | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per week
+**Prerequisite:** CL 17+, *Plague-Sovereign Incarnation*, primordial-plague scripture | **Action** | **Range:** 90 ft | **Duration:** 1 minute | **Cost:** 12 CP | **Use Limit:** Once per week
 Infect the very rhythm of a foe's cultivation (Constitution save):
 - **Fail:** Gains max Contagion Tokens, takes **`14d10` Necrotic/Psychic** immediately and **`6d10` Necrotic/Psychic** at the start of each of its turns (ignores Resistance), **cannot regain HP or CP**, pays **`+2 CP`** on every technique, and loses Damage Immunities (downgraded to Resistance) until cured (Action Cultivation Check at end of turn or Nascent+ Life/Alchemy/Radiance purification).
-- **Success:** Takes `6d10` Necrotic/Psychic, becomes **Sickened**, and pays `+2 CP` on techniques until the end of your next turn.
+- **Success:** Takes `6d10` Necrotic/Psychic, becomes **Sickened**, and pays `+2 CP` on techniques for 1 minute.
 
 ---
 
@@ -149,7 +150,7 @@ Spend up to four Contagion Tokens from enemies in one of your Quarantine Veils i
 
 ### The Fever Breaks at Midnight *(Heavenly Emperor Realm, CL 31+)*
 **Reaction** | **Trigger:** an enemy within 120 feet passes a save to end one of your Infection Effects | **Cost:** 8 CP
-Spend one of its Contagion Tokens. The effect ends and the enemy makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Silenced until the end of its next turn. On a success it takes half damage only. Either way, move its remaining tokens to another enemy in range, up to the normal cap.
+Spend one of its Contagion Tokens. The effect ends and the enemy makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Silenced for 1 minute (Wisdom save at the end of each of its turns). On a success it takes half damage only. Either way, move its remaining tokens to another enemy in range, up to the normal cap.
 
 ---
 
@@ -188,5 +189,5 @@ Spend one of its Contagion Tokens. The effect ends and the enemy makes a **Wisdo
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Necrotic, Poison, or Psychic (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` stride through plagues, miasma, and blighted terrain untouched while shedding contagious spores in your wake | `Aura:` 30-ft fever haze weakens enemy stamina (Disadvantage on Constitution saves and Strength/Dexterity checks).
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of the Crawling Fever* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Necrotic, Poison, or Psychic | `Effect:` 120 ft fills with visible miasma currents; enemies three or more levels below you entering or starting inside make a Constitution save or take `15d10` Necrotic, Poison, or Psychic damage, become Poisoned, and halve their Speed (half damage on a success).
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` Weakness spreads through patterns. | `Trigger:` When an enemy inside your Dao Territory starts or ends its turn within 15 ft of another enemy or fails any saving throw | `Punishment:` `34d10` Necrotic, Poison, or Psychic damage; contagion leaps between them—inflicting Poisoned, Disadvantage on attacks, and stripping all non-Mythic healing for 1 round.
-- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Necrotic, Poison, and Psychic; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *Disease That Infects the Dao* loses its weekly limit, requires no Concentration, spreads automatically to up to `PB` enemies within 30 ft of the primary victim whenever it fails a save, blocks non-Mythic healing for 1 minute, and scales its plague surge to at least `38d10` Necrotic, Poison, or Psychic damage.
+- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Necrotic, Poison, and Psychic; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *Disease That Infects the Dao* loses its weekly limit, spreads automatically to up to `PB` enemies within 30 ft of the primary victim whenever it fails a save, blocks non-Mythic healing for 1 minute, and scales its plague surge to at least `38d10` Necrotic, Poison, or Psychic damage.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` a quarantined apothecary-marsh of glowing amber mist and quiet stone wards where every weakness is catalogued and mastered | `World Law:` Allies inside are immune to Poison, Disease, and Exhaustion and clear one debuff at turn start, while hostile creatures suffer Disadvantage on Constitution saves and spread Poisoned to adjacent enemies on turn start; your Decree also applies with no saving throw (ignoring cover and lower-Realm immunities) and deals `44d10` Necrotic, Poison, or Psychic damage.

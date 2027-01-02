@@ -19,6 +19,7 @@
 
 - **Supernatural Darkness:** Nonmagical light cannot illuminate it, though ordinary Darkvision sees through base *Darkness* until upgraded by *Pure Darkness*.
 - **Contesting Light:** A Light/Radiance talent created inside your Darkness must win a **Cultivation Check** against your Save DC to counter your Darkness; otherwise it illuminates nothing inside.
+- **The Night Gets into the Eyes:** A creature that starts a second turn in a row in your Darkness sees no farther than **10 feet** for 1 minute, even outside it. At the third it is also **Blinded**. At the end of each of its turns a Constitution save ends both, but only outside your Darkness.
 - **Darkness & Meld Tags:** Apply **1 Darkness talent** per *Darkness* zone (unless *Pitch Black* allows two). A creature may hold **1 Meld** from you at a time unless a talent says otherwise.
 
 ---
@@ -53,19 +54,19 @@ Hurl a spear of condensed Yin darkness. Make a ranged **Cultivation Attack**:
 ## Mortal Realm Talents (CL 1+)
 
 ### Darkness Talents
-- **Black Lung:** Breathing foes entering or starting turn inside save (Constitution) or become **Poisoned** until leaving; Poisoned foes must pass a Constitution save to speak verbal incantations.
+- **Black Lung:** Breathing foes entering or starting turn inside save (Constitution) or become **Poisoned** for 1 minute, with the same save at the end of each turn they end outside your Darkness; Poisoned foes must pass a Constitution save to speak verbal incantations.
 - **Fearful Darkness:** Foes entering or starting turn inside save (Charisma) or become **Frightened** until ending a turn outside.
 - **Hungry Darkness:** Foes entering or starting turn inside save (Constitution) or take **Necrotic damage equal to your Cultivation Level** (or **`1d8`**, `2d8` Foundation, `3d8` Core, `4d8` Nascent, whichever is higher; 1/round per foe).
 - **Looming Darkness:** Creatures inside suffer **Disadvantage** on INT, WIS, and CHA checks and saves.
 - **Numbing Darkness:** Creatures inside suffer **Disadvantage** on STR, DEX, and CON checks and saves.
 - **Shadow Slick:** Moving more than half Speed through the zone requires an Acrobatics check vs your Save DC or fall **Prone**; Advantage to escape Grapple inside.
-- **Snagging Darkness:** Foes entering or starting turn inside save (Dexterity) or become **Restrained** until their next turn (Bonus Action Athletics/Acrobatics escape).
+- **Snagging Darkness:** Foes entering or starting turn inside save (Dexterity) or become **Restrained** for 1 minute, with the same save at the end of each of their turns (Bonus Action Athletics/Acrobatics escape).
 - **Thick Darkness:** Difficult terrain; creatures inside cannot **Dash** or **Disengage**.
 - **Tenebrous Legerdemain (Bonus Action):** Steal or disarm an item from a foe inside your Darkness (Cultivation Attack or Sleight of Hand vs Athletics/Acrobatics) and relocate it inside the Darkness.
 - **Shadow Tag *(Darkness or Meld)*:** Tag up to `PB` creatures for 8 hours: sense approximate direction and whether alive, unconscious, or dead (same plane, within `10 × PB` miles).
 
 ### Meld Talents
-- **Blindfold (Conc, 1 min, Wisdom save):** Blind the target and shut off its Blindsight, Tremorsense, Spiritual Sense and Scent (repeats save at turn end).
+- **Blindfold (1 min, Wisdom save):** Blind the target and shut off its Blindsight, Tremorsense, Spiritual Sense and Scent (repeats save at turn end).
 - **Clearsight:** Target is immune to negative effects of your Darkness talents and (if it has Darkvision) sees through your *Pure Darkness*.
 - **Dark Slaughter:** While inside your Darkness, attacks with Advantage or against creatures that cannot see the target deal **`+1d6` bonus damage** (`+1d8` CL 5, `+1d10` CL 10, `+1d12` CL 15; doubles on crit).
 - **Feed on Darkness (Conc, 10 min):** Start of turn inside your Darkness grants **`key mod + PB` Temporary HP**.
@@ -105,7 +106,7 @@ Opaque cloak blocks all sunlight vulnerabilities, grants **Advantage** vs Light/
 ### Umbral Rupture
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (inside or creating Darkness) | **Cost:** 4 CP
 Collapse shadow inward with freezing Yin force. Enemies in the sphere make a Constitution save:
-- **Fail:** Take **`8d8` Cold or Necrotic damage** (`9d8` CL 10, `12d8` CL 15) and become **Blinded** until the start of your next turn.
+- **Fail:** Take **`8d8` Cold or Necrotic damage** (`9d8` CL 10, `12d8` CL 15) and become **Blinded** for 1 minute, with the same save at the end of each of its turns.
 - **Success:** Half damage only.
 
 ---
@@ -118,7 +119,7 @@ Once per Short Rest, activate **Meld** as a **Bonus Action** instead of an Actio
 ### Court of Endless Night *(Darkness Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura of *Pure Darkness* | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 - **Allies:** Gain *Clearsight* and *Step Through Darkness* (free 15-ft shadow step once per turn).
-- **Enemies:** Starting turn inside make a Constitution save or take **`7d8` Cold/Necrotic damage** (`8d8` CL 15) and suffer **Disadvantage** on attacks against targets more than 10 feet away (half damage on success).
+- **Enemies:** Starting turn inside make a Constitution save or take **`7d8` Cold/Necrotic damage** (`8d8` CL 15) and suffer **Disadvantage** on attacks against targets more than 10 feet away for 1 minute (half damage on success).
 
 ### One With The Night
 **Prerequisite:** CL 10+, *Step Through Darkness* | **Action** | **Duration:** Concentration, up to 10 minutes | **Cost:** 2 CP
@@ -137,12 +138,12 @@ Become living darkness: **Incorporeal**, **Fly Speed 40 feet (Hover)**, **Resist
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Become the night that answers no lantern:
 - **Fly Speed 60 feet (Hover)**; **Immunity** to Cold, Necrotic, and Blinded; **Truesight** through all Darkness; surrounded by a 30-ft aura of *Pure Darkness* that allies ignore.
-- *Shadow Bolt* deals **`5d10 + key mod` Cold/Necrotic damage** (with Advantage from Darkness) and inflicts *Blindfold* (1 round) on a hit.
+- *Shadow Bolt* deals **`5d10 + key mod` Cold/Necrotic damage** (with Advantage from Darkness) and on a hit **Blinds** the target for 1 minute, with a Wisdom save at the end of each of its turns.
 - Once per turn, use *Step Through Darkness* up to **60 feet** without spending a Bonus Action, and stack **two** Darkness talents on any zone you create.
 
 ### Eclipse of the Black Sun & Midnight
 **Prerequisite:** CL 15+
-- **Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR):** Plunge the area into *Pure Darkness* for 1 minute (no Concentration) as frozen night crushes enemies inside (Constitution save): **Fail** = **`20d10` Cold or Necrotic damage** and **Blinded** + **Restrained** until the end of your next turn; **Success** = half damage only.
+- **Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR):** Plunge the area into *Pure Darkness* for 1 minute (no Concentration) as frozen night crushes enemies inside (Constitution save): **Fail** = **`20d10` Cold or Necrotic damage** and **Blinded** + **Restrained** for 1 minute, with one Constitution save at the end of each of its turns to end both; **Success** = half damage only.
 - **Midnight *(Augment, Greater Darkness, +2 CP)*:** Expand a *Darkness* zone to a **2-mile radius** (cannot carry damaging Darkness talents).
 
 ---

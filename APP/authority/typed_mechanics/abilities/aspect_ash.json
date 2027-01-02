@@ -138,7 +138,9 @@
       "mark": "Ashen Brand",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
       "rule": {
        "temp_hp_denied": true,
@@ -171,7 +173,7 @@
           "type": "healing_reduction",
           "applies_to": "target",
           "formula": "double_pb",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -365,8 +367,11 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -15,
-      "duration": "until_start_of_next_turn",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    }
@@ -458,7 +463,16 @@
       "type": "condition",
       "condition": "smothered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end",
+       "waits_while": "inside ash terrain"
+      }
      }
     ],
     "on_success": [
@@ -678,7 +692,16 @@
       "type": "condition",
       "condition": "smothered",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end",
+       "waits_while": "inside ash terrain"
+      }
      }
     ]
    }
@@ -908,7 +931,16 @@
       "type": "condition",
       "condition": "smothered",
       "applies_to": "target",
-      "duration": "until_end_of_its_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end",
+       "waits_while": "inside ash terrain"
+      }
      }
     ]
    }
@@ -1131,7 +1163,9 @@
       "mark": "Ashen Brand",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
       "rule": {
        "temp_hp_denied": true,
@@ -1380,7 +1414,7 @@
           "name": "reclaimed_qi",
           "label": "Your next Ash talent costs 3 CP less",
           "applies_to": "self",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "rule": {
            "cost_cut": {
             "aspect": "tianxia.aspect.ash",
@@ -1417,8 +1451,16 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "smothered",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end",
+        "waits_while": "inside ash terrain"
+       }
       },
       {
        "type": "extra_targets",
@@ -1825,8 +1867,16 @@
           "condition": "smothered",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end",
+           "waits_while": "inside ash terrain"
+          }
          }
         ],
         "on_success": [
@@ -2004,7 +2054,7 @@
         "name": "reclaimed_qi",
         "label": "Your next Ash talent costs 3 CP less",
         "applies_to": "self",
-        "duration": "until_end_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "cost_cut": {
           "aspect": "tianxia.aspect.ash",
@@ -2134,12 +2184,20 @@
           "type": "condition",
           "condition": "smothered",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end",
+           "waits_while": "inside ash terrain"
+          }
          },
          {
           "type": "healing_reduction",
           "amount": "none",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "applies_to": "target",
           "flat": 0,
           "formula": "none",
@@ -2148,7 +2206,11 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "on_success": [
@@ -2180,7 +2242,6 @@
          {
           "type": "healing_reduction",
           "amount": "half",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "applies_to": "target",
           "flat": 0,
           "formula": "none",
@@ -2189,7 +2250,11 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ]
        }
@@ -2413,8 +2478,16 @@
           "condition": "smothered",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_its_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end",
+           "waits_while": "inside ash terrain"
+          }
          },
          {
           "type": "rider_menu",
@@ -2424,25 +2497,33 @@
           "options": [
            {
             "id": "speed",
-            "label": "Halve its Speed until the start of its next turn",
+            "label": "Halve its Speed for 1 minute",
             "effects": [
              {
               "type": "speed",
               "applies_to": "target",
               "halved": true,
-              "expires_on": "START_OF_TARGET_NEXT_TURN"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ]
            },
            {
             "id": "healing",
-            "label": "Healing it receives is 0 until its next turn starts",
+            "label": "It regains no Hit Points for 1 minute",
             "effects": [
              {
               "type": "healing_reduction",
               "applies_to": "target",
               "amount": "none",
-              "expires_on": "START_OF_TARGET_NEXT_TURN"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ]
            }
@@ -2464,8 +2545,11 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_its_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ]
        }
@@ -2597,7 +2681,7 @@
           "applies_to": "target",
           "flat": -15,
           "damage_types": [],
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2657,13 +2741,13 @@
           "type": "disadvantage",
           "applies_to": "target",
           "on": "its next Concentration saving throw",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
           "applies_to": "target",
           "on": "its next attack roll",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "attack",
            "preview": {
@@ -2723,7 +2807,7 @@
           "type": "healing_reduction",
           "amount": "half",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -2798,7 +2882,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "restrained",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ]
        }
@@ -2923,13 +3011,22 @@
       "condition": "smothered",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end",
+       "waits_while": "inside ash terrain"
+      }
      },
      {
       "type": "healing_reduction",
       "applies_to": "target",
       "amount": "none",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -3075,7 +3172,7 @@
       "name": "reclaimed_qi",
       "label": "Your next Ash talent costs 2 CP less",
       "applies_to": "self",
-      "duration": "until_end_of_turn",
+      "duration": "one_minute",
       "rule": {
        "cost_cut": {
         "aspect": "tianxia.aspect.ash",
@@ -3319,7 +3416,16 @@
            "type": "condition",
            "condition": "smothered",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           },
+           "repeat_save": {
+            "ability": "CON",
+            "when": "end",
+            "waits_while": "inside ash terrain"
+           }
           }
          ],
          "on_success": [
@@ -3417,7 +3523,16 @@
            "type": "condition",
            "condition": "smothered",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           },
+           "repeat_save": {
+            "ability": "CON",
+            "when": "end",
+            "waits_while": "inside ash terrain"
+           }
           }
          ],
          "on_success": [
@@ -3530,7 +3645,16 @@
           "condition": "smothered",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end",
+           "waits_while": "inside ash terrain"
+          }
          }
         ],
         "on_success": [

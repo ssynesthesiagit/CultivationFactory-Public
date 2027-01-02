@@ -1321,7 +1321,7 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         run_effects(ctx, row["on_landing"])
     if row.get("adjacent_buffer") and engine._distance_actor_to_actor(actor, ctx.target) <= 5:
         doubled = _in_state(engine, actor, ctx.target, "stage " + row["adjacent_buffer"])
-        block_temp_hp(ctx, {"applies_to": "self", "formula": "2*pb" if doubled else "pb", "duration": "until_start_of_your_next_turn"})
+        block_temp_hp(ctx, {"applies_to": "self", "formula": "2*pb" if doubled else "pb", "duration": "one_minute"})
 
 
 def _vault(ctx: Any, row: dict[str, Any], intent: Any, feet: int) -> None:

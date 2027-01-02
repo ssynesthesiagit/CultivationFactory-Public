@@ -23,6 +23,22 @@
    {
     "type": "stabilize",
     "applies_to": "target"
+   },
+   {
+    "type": "on_event",
+    "name": "The borrowed breath",
+    "event": "damaged",
+    "on": "ally",
+    "gift_gone": true,
+    "limit": "once_per_round",
+    "each_target": true,
+    "effects": [
+     {
+      "type": "next_beat",
+      "applies_to": "target",
+      "beat": "$beat"
+     }
+    ]
    }
   ],
   "scales_with": "tianxia.path.chakra",
@@ -184,7 +200,7 @@
        "rule": {
         "next_near_source": 5
        },
-       "duration": "until_end_of_its_next_turn"
+       "duration": "one_minute"
       }
      ]
     },
@@ -949,7 +965,7 @@
      {
       "type": "state",
       "name": "reduced_price",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "applies_to": "self",
       "rule": {
        "cost_cut": {
@@ -997,7 +1013,7 @@
      {
       "type": "state",
       "name": "reduced_price",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "applies_to": "self",
       "rule": {
        "cost_cut": {
@@ -1045,7 +1061,7 @@
      {
       "type": "state",
       "name": "reduced_price",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "one_minute",
       "applies_to": "self",
       "rule": {
        "cost_cut": {
@@ -1136,7 +1152,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_its_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_miss": []
@@ -1290,7 +1306,11 @@
                   "type": "condition",
                   "applies_to": "target",
                   "condition": "blinded",
-                  "duration": "until_start_of_its_next_turn"
+                  "duration": "one_minute",
+                  "repeat_save": {
+                   "ability": "CON",
+                   "when": "end"
+                  }
                  }
                 ],
                 "on_success": []
@@ -1309,7 +1329,7 @@
             "damage_types": [
              "poison"
             ],
-            "duration": "until_end_of_your_next_turn",
+            "duration": "one_minute",
             "requires_wheel": "furnace"
            }
           ],

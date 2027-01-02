@@ -539,7 +539,7 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
     if candidate.source_definition_id.endswith("#object") and not candidate.metadata.get("object_target"):
         return False
     effects = [eff for eff in ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []
-               if eff.get("type") != "menu"]
+               if eff.get("type") != "menu" and eff.get("applies_to") != "self"]  # what comes to the user aims at nothing
     if effects and all(isinstance(item, dict) and item.get("type") in ("object_attack", *OBJECT_EFFECTS) for item in effects):
         if not (getattr(candidate, "metadata", None) or {}).get("object_target"):
             return False
@@ -750,10 +750,12 @@ def mark_object(engine: Any, actor: Any, obj: Any, spec: dict[str, Any], source:
     """Put (or refresh) one expiring mark on an object, evented.
 
     "spec" is the ability's own data: "mark" names it ("cracked"), "sides"/"count" the dice the next matching damage
-    rolls, "damage_types" the kinds that consume it (empty: any damage), "expires_on" the clock (the only clock this seam
-    implements is the source actor's next turn start). Marks live in the object's own component dict, so a saved fight
+    rolls, "damage_types" the kinds that consume it (empty: any damage), "duration" the clock, counted in turn starts of the creature
+    that left it (none: its next one). Marks live in the object's own component dict, so a saved fight
     and its replay carry them without another record type. Shared by any ability that leaves an object marked; nothing
     here names one."""
+    from .typed_executor import duration_round_count
+
     current = engine.state.objects.get(obj.object_id, obj)
     if current.destroyed:
         return
@@ -768,11 +770,11 @@ def mark_object(engine: Any, actor: Any, obj: Any, spec: dict[str, Any], source:
         "sides": max(1, int(spec.get("sides") or 8)),
         "count": int(spec.get("count", 1)),  # 0: a bare name, which only ``ignores`` lets damage use up
         "damage_types": [str(kind).upper() for kind in spec.get("damage_types") or []],
-        "expires_on": str(spec.get("expires_on") or "START_OF_SOURCE_NEXT_TURN"),
+        "turns": duration_round_count(spec["duration"]) if spec.get("duration") else 2 if spec.get("formula") or spec.get("doubles") or spec.get("expires_on") == "END_OF_SOURCE_NEXT_TURN" else 1,
         # "takes double <Aspect> damage until the end of your next turn": every such hit, so nothing uses it up
         # "Break the Line": whoever left it is asked, may have it add this much, and what befalls a creature when the object breaks
-        **({"formula": spec["formula"], "group": spec["group"], "then": spec["then"], "kind": spec["damage_type"].upper(), "expires_on": "START_OF_SOURCE_TURN_AFTER_NEXT"} if spec.get("formula") else {}),
-        **({"doubles": [spec["doubles"]] if isinstance(spec["doubles"], str) else spec["doubles"], "expires_on": spec.get("expires_on") or "START_OF_SOURCE_TURN_AFTER_NEXT"} if spec.get("doubles") else {}),
+        **({"formula": spec["formula"], "group": spec["group"], "then": spec["then"], "kind": spec["damage_type"].upper()} if spec.get("formula") else {}),
+        **({"doubles": [spec["doubles"]] if isinstance(spec["doubles"], str) else spec["doubles"]} if spec.get("doubles") else {}),
         **({"kind": spec["damage_type"].upper()} if spec.get("damage_type") else {}),  # its dice are of this type, not the damage's own
         **({"ignores": [kind.upper() for kind in spec["ignores"]]} if spec.get("ignores") else {}),  # the next damage ignores Resistance to these
     }
@@ -860,7 +862,7 @@ def _doubled(engine: Any, actor: Any, obj: Any, source: str, packets: list[tuple
 
 
 def creations_vulnerable(ctx: Any, eff: dict[str, Any]) -> None:
-    """Every creature, wall and Barrier the target called or made with its latest act takes double damage until the start of the user's next turn."""
+    """Every creature, wall and Barrier the target called or made with its latest act takes double damage for the row's ``duration``."""
     from dataclasses import replace
 
     from .effect_cover import WallSection, stats
@@ -874,9 +876,9 @@ def creations_vulnerable(ctx: Any, eff: dict[str, Any]) -> None:
         if event.event_type == "SUMMON_APPEARED" and event.actor_id == ctx.target.entity_id:
             for key in event.target_ids:
                 called = engine.state.actors[key]
-                block_vulnerability(replace(ctx, target=called, targets=[called]), {"applies_to": "target", "damage_types": _DAMAGE_TYPES, "duration": "until_start_of_your_next_turn"})
+                block_vulnerability(replace(ctx, target=called, targets=[called]), {"applies_to": "target", "damage_types": _DAMAGE_TYPES, "duration": eff["duration"]})
         if event.event_type == "ZONE_CREATED" and event.actor_id == ctx.target.entity_id and (zone := engine.state.zones.get(event.payload["zone"]["zone_id"])) and stats(zone):
-            mark_object(engine, ctx.actor, WallSection(zone, zone.center), {"mark": "vulnerable", "count": 0, "doubles": "any", "expires_on": "START_OF_SOURCE_NEXT_TURN"}, ctx.source)
+            mark_object(engine, ctx.actor, WallSection(zone, zone.center), {"mark": "vulnerable", "count": 0, "doubles": "any", "duration": eff["duration"]}, ctx.source)
 
 
 def _in_ruin(engine: Any, obj: Any, source: str) -> bool:
@@ -905,7 +907,7 @@ def _unmarked(component: dict[str, Any] | None, spent: list[str]) -> dict[str, A
 def object_mark(ctx: Any, eff: dict[str, Any]) -> None:
     """Leave an expiring mark on the object this damage instance just damaged (see mark_object).
 
-    As data: "mark" names it, "damage_types" the kinds that consume it, "expires_on" its clock, and "count"/"sides" the
+    As data: "mark" names it, "damage_types" the kinds that consume it, "duration" its clock, and "count"/"sides" the
     dice the next matching damage adds -- the ability passes its own dice, so nothing here knows an Aspect. "dice" is
     descriptive only (a reviewer's note of which printed die this is); the resolver supplies concrete count/sides.
     "doubles": "water" is the other kind: every hit of that Aspect does double damage to it until the end of your next turn
@@ -917,8 +919,7 @@ def object_mark(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def expire_marks(engine: Any, actor: Any) -> None:
-    """A mark expires at the start of the turn of the actor that left it ("until the start of your next turn"); one that
-    lasts through that turn, at the start of the one after."""
+    """A mark counts the turn starts of the creature that left it and goes with the last of them."""
     from .effect_cover import WallSection
 
     walls = [WallSection(zone, zone.center) for zone in engine.state.zones.values() if zone.trigger_profile.get(MARK_KEY)]
@@ -927,9 +928,8 @@ def expire_marks(engine: Any, actor: Any) -> None:
         due = {mark_id: mark for mark_id, mark in marks.items() if mark.get("owner") == actor.entity_id}
         if not due:
             continue
-        expired = [mark_id for mark_id, mark in due.items() if mark["expires_on"] == "START_OF_SOURCE_NEXT_TURN"]
-        held = {mark_id: {**mark, "expires_on": "START_OF_SOURCE_NEXT_TURN"} for mark_id, mark in due.items() if mark_id not in expired}
-        left = {mark_id: mark for mark_id, mark in {**marks, **held}.items() if mark_id not in expired}
+        left = {mark_id: {**mark, "turns": mark["turns"] - 1} if mark_id in due else mark for mark_id, mark in marks.items()
+                if mark_id not in due or mark["turns"] > 1}
         _set_marks(engine, obj, left, str(next(iter(due.values())).get("source") or SOURCE), actor.entity_id)
 
 

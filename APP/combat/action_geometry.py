@@ -388,7 +388,11 @@ def use_up(engine, actor, source, mark, *, place=None):
     if row['id'] in engine.state.zones:
         remove(engine, engine.state.zones[row['id']], 'USED')
     else:
-        spend(engine, actor, engine.state.actors[row['id']], mark, source)
+        from .typed_reactions import on_event
+
+        bearer = engine.state.actors[row['id']]
+        if spend(engine, actor, bearer, mark, source):
+            on_event(engine, {"kind": "spend_mark", "actor": actor, "subject": bearer, "mark": mark, "amount": 1, "source_id": source})
 
 
 def gap_ft(engine, actor, other, mark=None):

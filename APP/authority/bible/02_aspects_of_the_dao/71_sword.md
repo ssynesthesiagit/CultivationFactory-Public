@@ -18,7 +18,8 @@
 ## Core Sword Rules
 
 - **Approved Sword Weapons:** Shortsword, longsword, greatsword, jian, dao, or GM-approved sword profiles (retaining all 2024 properties and Weapon Masteries if you have Mastery access).
-- **Sword Intent:** Lasts until the start of your next turn (1 per target; lasts through the **end** of your next turn in Sovereign Form). Unlocks defensive dodges, severing strikes, and execution combos.
+- **Sword Intent:** Lasts 1 minute (1 per target). Unlocks defensive dodges, severing strikes, and execution combos.
+- **What the sword has measured:** As soon as a creature bearing your Sword Intent is Bloodied, the intent cuts through: the newest non-Secret benefit an art gave it is suppressed for 1 minute. Once per creature in a fight.
 - **Two Sword Practices:** Choose **Sword in Hand** (martial melee) or **Sword Beyond Hand** (projected Sword-Qi waves) when learning Way of the Sword—or master both with **Dual Practice**. *(Body Refiners start with Sword in Hand and unlock Sword Beyond Hand via Sword-Body Adept or Swordless Sword.)*
 - **Flying Swords:** Temporary Sword-Qi or levitating blades controlled via your Bonus Action (`AC 15`, `2 × CL` HP, Fly 40 ft, attack `1d8 + key mod` Slashing/Force—upgraded by *Thousand Sword Formation* and *Sword Soul*).
 
@@ -31,7 +32,7 @@ Gain proficiency with **shortswords, longswords, and greatswords** (if already p
 
 ### Sword in Hand — Sword Intent Strike
 **Action** *(replaces 1 attack of the Attack action)* | **Range:** Sword Reach | **Cost:** 0 CP
-Make a Sword weapon attack dealing normal weapon damage **`+1d8` Slashing or Force** (`+2d8` CL 10, `+3d8` CL 15; once per turn) and applying **Sword Intent** until the start of your next turn.
+Make a Sword weapon attack dealing normal weapon damage **`+1d8` Slashing or Force** (`+2d8` CL 10, `+3d8` CL 15; once per turn) and applying **Sword Intent** for 1 minute.
 
 ### Sword Beyond Hand — Sword Qi Wave
 **Action** | **Range:** 60 ft | **Cost:** 0 CP
@@ -40,7 +41,7 @@ Launch a gleaming crescent of condensed Sword Qi (ranged **Cultivation Attack**)
 - **Foundation (CL 5–9):** `2d10 + key mod` Slashing or Force
 - **Core Formation (CL 10–14):** `3d10 + key mod` Slashing or Force
 - **Nascent Soul (CL 15–19):** `4d10 + key mod` Slashing or Force
-- **Intent Edge:** On a hit, apply **Sword Intent** until the start of your next turn.
+- **Intent Edge:** On a hit, apply **Sword Intent** for 1 minute.
 
 ---
 
@@ -48,7 +49,7 @@ Launch a gleaming crescent of condensed Sword Qi (ranged **Cultivation Attack**)
 
 - **Dual Practice:** Unlock the second Sword Practice (*Sword in Hand* or *Sword Beyond Hand*).
 - **Flowing Water Slash *(Hand, 1/turn on Sword hit)*:** Choose: shift **5 feet** without Opportunity Attacks, circle behind the target, gain **`+1 AC`** vs it, or cut a Sword-Intent foe's Speed by 5 ft.
-- **Sword Drawing Stance *(Hand, Bonus Action)*:** Sheathe or lower your blade—your next Sword draw/strike before your next turn gains **Advantage**, **`+PB` damage**, and applies **Sword Intent**.
+- **Sword Drawing Stance *(Hand, Bonus Action)*:** Sheathe or lower your blade—your next Sword draw/strike within 1 minute gains **Advantage**, **`+PB` damage**, and applies **Sword Intent**.
 - **Sword Guard *(Hand, Reaction when you/adjacent ally takes damage from a foe in reach, 1 CP/Stamina or Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) (`+PB` if attacker bears your Sword Intent).
 - **Flying Sword Technique *(Flying-Sword, Bonus Action, 30 ft, Conc 1 min, 2 CP)*:** Conjure/levitate **1 Flying Sword** (`AC 15`, `2 × CL` HP, Fly 40 ft); Bonus Action each turn to move and slash (`1d8 + key mod` (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) Slashing/Force + **Sword Intent**).
 - **Returning Sword *(Flying-Sword)*:** Snap a thrown or Flying Sword straight back to your hand (or hover it within 30 ft) at turn end for 0 actions.
@@ -68,10 +69,10 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 
 ### Severing, Flying Formations & Sword-Step
 **Prerequisite:** CL 5+
-- **Meridian-Cutting Strike *(Hand, Severing, 1/SR per target on Sword hit vs Sword-Intent foe, 3 CP/Stamina or Focus)*:** Con save or sever combat flow in 1 limb/channel until healed or rested (Arm: Disadvantage on attacks; Leg: half Speed; Throat: Disadvantage on Verbal/Concentration; Guard: `-2 AC` for 1 round).
-- **Life-Severing Sword *(Severing, 1/turn on Sword damage, 2 CP/Stamina)*:** Reduce target's healing by `PB` and block Temp HP until your next turn (against Sword-Intent foes, **halve all healing**, impose Disadvantage on Concentration, or halt regeneration).
+- **Meridian-Cutting Strike *(Hand, Severing, 1/SR per target on Sword hit vs Sword-Intent foe, 3 CP/Stamina or Focus)*:** Con save or sever combat flow in 1 limb/channel until healed or rested (Arm: Disadvantage on attacks; Leg: half Speed; Throat: Disadvantage on Verbal/Concentration; Guard: `-2 AC`).
+- **Life-Severing Sword *(Severing, 1/turn on Sword damage, 2 CP/Stamina)*:** For 1 minute, reduce target's healing by `PB` and block Temp HP (against Sword-Intent foes, **halve all healing**, impose Disadvantage on Concentration, or halt regeneration).
 - **Iron Sword Body *(Body Refining, CL 5+)*:** Use **your Body Refining key ability** for Sword attacks, damage, and DCs, spend **Stamina**, gain **`+1 AC`**, and Advantage vs Disarm.
-- **Sword-Qi Step *(Sword-Qi, Bonus Action, 30 ft, 2 CP/Stamina)*:** Flash like a flying blade across occupied spaces (no Opportunity Attacks)—ending adjacent to a Sword-Intent foe grants **Advantage** on your next Sword attack.
+- **Sword-Qi Step *(Sword-Qi, Bonus Action, 30 ft, 2 CP/Stamina)*:** Flash like a flying blade across occupied spaces (no Opportunity Attacks)—ending adjacent to a Sword-Intent foe grants **Advantage** on your next Sword attack within 1 minute.
 - **Thousand Sword Formation *(Prereq: Flying Sword Technique, CL 7+, Action, Conc 1 min, 5 CP)*:** Manifest **`1 + PB/2`** (max **4**) Flying Swords—Bonus Action commands **2 Swords** to move and attack (`2d8 + key mod` (`3d8` CL 15) each; uncommanded swords orbit you granting **`+1 AC`**).
 - **Sword-Rain Descent *(Prereq: Flying Sword Technique, CL 7+, Action, 90 ft, 15-ft radius, 4 CP)*:** Dex save (`8d8` Slashing/Force, `9d8` CL 10, `12d8` CL 15; half on save) + **Sword Intent**.
 
@@ -87,8 +88,8 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 ### Core Sword Souls & Crescents
 **Prerequisite:** CL 10+
 - **Sword Soul *(Prereq: Flying Sword Technique, Heart of the Sword, Bonus Action, Conc 10 min, 6 CP)*:** Awaken a semi-sentient **Sword Soul** (`AC 15 + PB`, `5 × CL` HP, Fly 50 ft, Bonus Action attack **`4d8 + key mod` (`5d8` CL 15) Slashing, Force, or Psychic** + Sword Intent, can guard allies for `+2 AC`).
-- **Heaven-Cutting Crescent *(Action, 120-ft line × 5 ft wide, 6 CP/Stamina)*:** Dex save (`8d8` Slashing/Force, `10d8` CL 15; half on save) + **Sword Intent**; strip 1 ordinary defensive stance or Barrier from 1 failed target, and its **ordinary Resistance to Slashing damage does not apply** to your Sword talents until the start of your next turn.
-- **Sword Prison *(Prereq: Thousand Sword Formation, Action, 90 ft, Conc 1 min, 6 CP)*:** Dex save or **Speed 0**, **no Reactions**, and **`8d8` Slashing/Force** (`10d8` CL 15) at start of each turn (repeat Dex save at end of turn; half Speed on initial save).
+- **Heaven-Cutting Crescent *(Action, 120-ft line × 5 ft wide, 6 CP/Stamina)*:** Dex save (`8d8` Slashing/Force, `10d8` CL 15; half on save) + **Sword Intent**; strip 1 ordinary defensive stance or Barrier from 1 failed target, and its **ordinary Resistance to Slashing damage does not apply** to your Sword talents for 1 minute.
+- **Sword Prison *(Prereq: Thousand Sword Formation, Action, 90 ft, Conc 1 min, 6 CP)*:** Dex save or **Speed 0**, **no Reactions**, and **`8d8` Slashing/Force** (`10d8` CL 15) at start of each turn (repeat Dex save at end of turn; half Speed for the duration on initial save).
 
 ---
 
@@ -99,14 +100,14 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 A corona of white-gold Sword Intent cuts the air around every motion:
 - **Fly 60 ft (Hover)** riding your flying sword, **+3 AC**, and **Resistance to Slashing, Force, and Psychic**.
 - **Sword Intent Strike** adds **`+4d10` Slashing or Force**; **Sword Qi Wave** deals **`6d10 + key mod` Slashing or Force** (firing 2 waves per Action).
-- Your **Sword Intent** lasts until the **end of your next turn**, and your Sword attacks crit on **19–20** and ignore Resistance to Slashing/Force.
+- Your **Sword Intent** cuts through (*What the sword has measured*) as soon as you apply it, without waiting for Bloodied, and your Sword attacks crit on **19–20** and ignore Resistance to Slashing/Force.
 - **Sovereign Riposte (Reaction, 1/turn):** When a creature bearing your Sword Intent misses you with an attack, make one Sword attack or *Sword Qi Wave* (**`6d10 + key mod`**) against it.
 
 ### Sovereign Sword Arts
 **Prerequisite:** CL 15+
-- **One Sword, Ten Thousand Cuts *(Action, Reach or 90-ft Sword Qi, 10 CP/Stamina, 1/LR)*:** Target 1 Sword-Intent foe—make 1 attack: **Hit** = **`14d10 + weapon/mod` Slashing or Force** and choose **two** until your next turn (**no Reactions**, **Speed 0**, **no HP recovery**, or **Disadvantage on attacks**); **Miss** = **half damage** and choose **one** effect.
+- **One Sword, Ten Thousand Cuts *(Action, Reach or 90-ft Sword Qi, 10 CP/Stamina, 1/LR)*:** Target 1 Sword-Intent foe—make 1 attack: **Hit** = **`14d10 + weapon/mod` Slashing or Force** and choose **two** for 1 minute (**no HP recovery**, or **no Reactions**, **Speed 0** or **Disadvantage on attacks**, each of these three ending early on a Constitution save at the end of one of its turns); **Miss** = **half damage** and choose **one** effect.
 - **Myriad Sword Procession *(Prereq: Thousand Sword Formation, Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Allies inside gain **Half Cover**, ignore debris Difficult Terrain, and shift 5 ft freely after hits; enemies entering or starting their turn inside take **`10d8` Slashing/Force** + **Sword Intent** (Dex save for half), and at the start of each of your turns choose one enemy inside bearing your Sword Intent to take **`3d8` Slashing or Force damage**.
-- **Fatal Strike *(Prereq: Life-Severing Sword, on Sword hit vs Bloodied Sword-Intent foe, 8 CP/Stamina or Focus, 1/LR)*:** Add **`+8d10` Slashing or Force** + Con save or target **cannot regain HP, loses regeneration, and loses Reactions** until the end of your next turn.
+- **Fatal Strike *(Prereq: Life-Severing Sword, on Sword hit vs Bloodied Sword-Intent foe, 8 CP/Stamina or Focus, 1/LR)*:** Add **`+8d10` Slashing or Force** + Con save or target **cannot regain HP and loses regeneration** for 1 minute, and has **no Reactions** for up to 1 minute, with a new save at the end of each of its turns.
 
 ---
 
@@ -115,7 +116,7 @@ A corona of white-gold Sword Intent cuts the air around every motion:
 ### Severing Fate
 **Prerequisite:** CL 17+, *Heart of the Sword*, *Sword Intent Manifestation*, GM approval | **Action** | **Range:** Reach or 120-ft Sword Qi | **Cost:** 15 CP/Stamina | **1/Week**
 You draw one impossible line—cutting not just flesh, but the enemy's expected survival:
-- **Against a Creature:** Make 1 Sword or Cultivation Attack with **Advantage** (ignoring shields, cover, AC-boosting reactions, and Resistance to Slashing/Force). **Hit:** Deal **`19d10` Slashing + Force damage** and force a Charisma saving throw: on a fail, **every non-Secret buff, Aegis, regeneration, and contingency on the target is severed instantly**, it cannot heal or benefit from ally buffs until the end of your next turn, and it takes **Disadvantage** on its next roll (on a save, lose 1 buff and no healing for 1 round).
+- **Against a Creature:** Make 1 Sword or Cultivation Attack with **Advantage** (ignoring shields, cover, AC-boosting reactions, and Resistance to Slashing/Force). **Hit:** Deal **`19d10` Slashing + Force damage** and force a Charisma saving throw: on a fail, **every non-Secret buff, Aegis, regeneration, and contingency on the target is severed instantly**, it cannot heal or benefit from ally buffs for 1 minute, and it takes **Disadvantage** on its next roll within 1 minute (on a save, lose 1 buff and no healing for 1 minute).
 - **Against a Barrier/Spell/Formation:** Instantly cleave through any non-Secret Barrier, Domain boundary, or curse link (opposed Cultivation Check vs Secret defenses).
 
 ---

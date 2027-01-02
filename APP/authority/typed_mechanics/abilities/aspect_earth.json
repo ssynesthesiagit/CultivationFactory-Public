@@ -1,4 +1,68 @@
 {
+ "EARTH_BASE_THE_LOAD_SETTLES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "marked burden mark",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Settled Load",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "lasts_while": "marked burden mark"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Burden Mark",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Settled Load",
+      "applies_to": "target",
+      "all": true,
+      "per_unit": {
+       "count": 1,
+       "sides": 8
+      },
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 0,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "EARTH_BASE_CORE_EARTH_RESPONSES": {
   "activation": {
    "economy": "no_action",
@@ -474,7 +538,8 @@
       "mark": "Burden Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -565,7 +630,8 @@
         "mark": "Burden Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ]
@@ -668,7 +734,8 @@
            "mark": "Burden Mark",
            "applies_to": "target",
            "duration": {
-            "kind": "until_end_of_your_next_turn"
+            "kind": "minutes",
+            "amount": 1
            }
           }
          ]
@@ -953,14 +1020,20 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "restrained",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "concentration",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          },
          {
           "type": "mark",
           "mark": "Burden Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -1064,7 +1137,7 @@
        ],
        "next": true
       },
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1388,11 +1461,20 @@
       ]
      },
      {
-      "type": "speed",
+      "type": "condition",
       "applies_to": "target",
-      "becomes": 0,
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "condition": "burden_of_ten_thousand_steps",
+      "duration": "one_minute",
+      "condition_data": {
+       "label": "Ten thousand steps: Speed 0",
+       "rule": {
+        "speed_zero": true
+       }
+      },
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      },
      {
       "type": "condition",
@@ -1413,8 +1495,7 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1536,7 +1617,8 @@
     "consume": "next",
     "scope": {
      "weapon": "triggering"
-    }
+    },
+    "duration": "one_minute"
    },
    {
     "type": "spend_mark",
@@ -1599,15 +1681,12 @@
             "mark": "Burden Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
-            }
+             "kind": "minutes",
+             "amount": 1
+            },
+            "move_from": "first"
            }
           ]
-         },
-         {
-          "type": "spend_mark",
-          "mark": "Burden Mark",
-          "applies_to": "target"
          }
         ]
        }
@@ -1652,15 +1731,12 @@
             "mark": "Burden Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
-            }
+             "kind": "minutes",
+             "amount": 1
+            },
+            "move_from": "first"
            }
           ]
-         },
-         {
-          "type": "spend_mark",
-          "mark": "Burden Mark",
-          "applies_to": "target"
          }
         ]
        }
@@ -1678,42 +1754,39 @@
   },
   "cost": [],
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
-    "type": "advantage",
+    "type": "state",
+    "name": "deep_root_stance",
+    "label": "Deep Root Stance: Advantage against being moved or knocked Prone, forced movement moves you 5 feet less",
+    "effect_kind": "stance",
     "applies_to": "self",
-    "on": "saves and checks against being moved or knocked Prone",
-    "roll_target": {
-     "kind": "save",
-     "against": [
-      "prone",
-      "forced_movement"
-     ]
+    "duration": "one_minute",
+    "rule": {
+     "save_against": {
+      "mode": "ADVANTAGE",
+      "against": [
+       "prone",
+       "forced_movement"
+      ]
+     }
     },
-    "duration": "until_start_of_your_next_turn"
-   },
-   {
-    "type": "condition",
-    "condition": "deep_root",
-    "applies_to": "self",
-    "duration": "until_start_of_your_next_turn",
-    "condition_data": {
-     "passive_traits": [
-      {
-       "kind": "forced_movement_reduction",
-       "distance_ft": 5
-      }
-     ],
-     "label": "Deep Root Stance: forced movement moves you 5 feet less"
-    }
+    "passive_traits": [
+     {
+      "kind": "forced_movement_reduction",
+      "distance_ft": 5
+     }
+    ]
    },
    {
     "type": "state",
-    "name": "deep_root_stance",
+    "name": "deep_root_taking",
     "applies_to": "self",
-    "duration": "until_start_of_your_next_turn"
+    "duration": "until_end_of_turn"
    },
    {
     "type": "zone",
@@ -1725,11 +1798,13 @@
      "follows_owner": true,
      "difficult": "hostile",
      "duration": {
-      "kind": "until_start_of_your_next_turn"
+      "kind": "minutes",
+      "amount": 1
      },
      "visual": {
       "material": "stone"
-     }
+     },
+     "lasts_while": "deep_root_stance"
     }
    },
    {
@@ -1746,8 +1821,24 @@
       "mark": "Burden Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "own_turn": true,
+    "while": "deep_root_stance",
+    "self": "not deep_root_taking",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.deep_root_stance"
      }
     ]
    }
@@ -1867,7 +1958,8 @@
           "mark": "Burden Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          },
          {
@@ -1971,7 +2063,11 @@
             "type": "condition",
             "condition": "restrained",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
            },
            {
             "type": "damage",
@@ -2019,7 +2115,8 @@
           "mark": "Burden Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ],
@@ -2125,7 +2222,8 @@
           "mark": "Burden Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ],
@@ -2262,7 +2360,8 @@
             "size_ft": 5,
             "difficult": "hostile",
             "duration": {
-             "kind": "until_start_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             },
             "visual": {
              "material": "stone"
@@ -2562,7 +2661,11 @@
        "cannot_gain_altitude": 1,
        "label": "Burden: cannot fly higher"
       },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2717,7 +2820,8 @@
       "mark": "Burden Mark",
       "applies_to": "attacker",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -2786,7 +2890,8 @@
             "mark": "Burden Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ],
@@ -2840,7 +2945,8 @@
             "mark": "Burden Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ],
@@ -3056,7 +3162,7 @@
     "type": "condition",
     "condition": "mule_shoulder",
     "applies_to": "self",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "condition_data": {
      "label": "Mule-Shoulder: ignores difficult terrain, moved half as far",
      "rule": {
@@ -3489,7 +3595,7 @@
             "DEX"
            ]
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3615,7 +3721,9 @@
   },
   "cost": [],
   "duration": {
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": {
    "text": "Self"

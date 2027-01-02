@@ -122,14 +122,15 @@ def test_death_incarnation_does_not_damage_on_cast_or_increase_walking_speed(dc)
     e.end_turn();assert len(_rolls(e))==1
     assert te._reduced_healing(e,foe,20)==(0 if dc>0 else 20)
     foe.position=foe.position.model_copy(update={'x':19,'y':1})
-    e.end_turn();assert te._reduced_healing(e,foe,20)==(0 if dc>0 else 20)
-    e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==(0 if dc>0 else 20)
 
 
 def test_grave_chill_success_still_reduces_healing():
     _,e,_,foe=_fight('tianxia.talent.death.grave_chill_mark_for_the_grave_withering#grave_chill',dc=-50);_cast(e,'Grave Chill')
     assert te._reduced_healing(e,foe,20)==16
-    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    for turns,healed in ((6,16),(14,20)):
+        for _ in range(turns):e.end_turn()
+        assert te._reduced_healing(e,foe,20)==healed
 
 
 def test_death_incarnation_aura_moves_with_its_user():
@@ -158,23 +159,27 @@ def test_grave_tax_pending_reduction_cuts_a_real_heal_without_a_partial_reward()
     assert not any('grave_mark' in c.condition_id for c in foe.conditions.values())
 
 
-@pytest.mark.parametrize('end',['repeat','concentration'])
+@pytest.mark.parametrize('end',['repeat','the minute'])
 def test_mortality_seal_restrictions_end_together(end):
     _,e,me,foe=_fight('tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal');_cast(e,'Mortality Seal')
     assert te._reduced_healing(e,foe,20)==0
     e._grant_temp_hp(foe,20,'test',ME);assert foe.temporary_hp==0
     if end=='repeat':
         e.end_turn();foe.saving_throws['CON']=1000;e.end_turn()
-    else:e._end_concentration(me,'TEST')
+    else:
+        foe.saving_throws['CON']=-1000
+        for _ in range(20):e.end_turn()
     assert te._reduced_healing(e,foe,20)==20
     e._grant_temp_hp(foe,20,'test',ME);assert foe.temporary_hp==20
 
 
-def test_mortality_seal_success_denies_healing_only_until_caster_start():
+def test_mortality_seal_success_denies_only_healing_and_for_a_minute():
     _,e,_,foe=_fight('tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal',dc=-50);_cast(e,'Mortality Seal')
     assert te._reduced_healing(e,foe,20)==0
     e._grant_temp_hp(foe,20,'test',ME);assert foe.temporary_hp==20
-    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    for turns,healed in ((6,0),(14,20)):
+        for _ in range(turns):e.end_turn()
+        assert te._reduced_healing(e,foe,20)==healed
 
 
 @pytest.mark.parametrize('dc',[-50,50])
@@ -182,8 +187,8 @@ def test_no_return_healing_and_temp_hp_follow_the_save_and_deadline(dc):
     _,e,_,foe=_fight(D+'NO_RETURN_EDICT',dc=dc);_cast(e,'No Return Edict')
     assert te._reduced_healing(e,foe,20)==0
     e._grant_temp_hp(foe,20,'test',ME);assert foe.temporary_hp==(0 if dc>0 else 20)
-    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==(0 if dc>0 else 20)
-    foe.saving_throws['CON']=1000;e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==20
+    e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==0
+    foe.saving_throws['CON']=1000;e.end_turn();e.end_turn();assert te._reduced_healing(e,foe,20)==(20 if dc>0 else 0)
 
 
 @pytest.mark.parametrize('end',['repeat','concentration'])
@@ -263,7 +268,7 @@ def test_malaise_symptom_obeys_both_save_branches(dc):
     assert e._effective_speed(foe)==foe.speed_ft-(10 if dc>0 else 5)
     assert bool(_cond(foe,'reaction_denied'))==(dc>0)
     assert te.check_mode(foe,'STR','Athletics')==('DISADVANTAGE' if dc>0 else 'NORMAL')
-    e.end_turn();e.end_turn();assert e._effective_speed(foe)==foe.speed_ft
+    e.end_turn();e.end_turn();assert e._effective_speed(foe)==foe.speed_ft-(10 if dc>0 else 0)
 
 
 def test_living_plague_creation_is_not_a_free_infected_strike():
@@ -318,13 +323,15 @@ def test_enlarged_veil_uses_printed_radius(cl,radius):
     z=zones.typed_zones(e)[0];assert max(abs(c.x-4) for c in z.affected_cells)==radius//5
 
 
-def test_narrow_veil_is_containment_only_and_ends_after_casters_next_turn():
+def test_narrow_veil_is_containment_only_and_lasts_a_minute():
     _,e,me,_=_fight(I+'narrow_quarantine');_cast(e,'Containment Mode + Narrow Quarantine',at=(4,6))
     assert me.concentration is None
     assert len(zones.typed_zones(e))==1
     assert not any('Outbreak Mode + Narrow Quarantine' in a.display_name for a in e.action_catalog.values())
-    e.end_turn();e.end_turn();assert zones.typed_zones(e)
-    e.end_turn();assert not zones.typed_zones(e)
+    for _ in range(18):e.end_turn()
+    assert zones.typed_zones(e)
+    for _ in range(3):e.end_turn()
+    assert not zones.typed_zones(e)
 
 
 @pytest.mark.parametrize('dc',[-50,50])

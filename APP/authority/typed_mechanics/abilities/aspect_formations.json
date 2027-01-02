@@ -345,13 +345,19 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "ongoing",
+      "type": "state",
+      "name": "locked_in_place",
+      "label": "Locked in place: Speed 0",
       "applies_to": "target",
-      "condition": "locked_in_place",
+      "duration": "one_minute",
+      "lasts_inside": "array",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
       "rule": {
        "speed_zero": true
-      },
-      "duration": "until_start_of_your_next_turn"
+      }
      }
     ],
     "on_success": [
@@ -696,6 +702,8 @@
      "FORMATIONS_BASE_NOURISHING_CYCLE",
      "FORMATIONS_BASE_SUPPRESSING_VEIN",
      "FORMATIONS_BASE_KILLING_LINE",
+     "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
+     "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern",
      "FORMATIONS_BASE_CROOKED_FLOOR",
      "FORMATIONS_BASE_PAPER_WALL",
      "FORMATIONS_BASE_COUNTING_FRAME",
@@ -740,17 +748,19 @@
     "prefer": "hostile_or_decline",
     "effects": [
      {
-      "type": "ongoing",
+      "type": "state",
+      "name": "pinpointed",
+      "label": "Pinpointed: neither Invisible nor Hidden helps it",
       "applies_to": "target",
-      "condition": "pinpointed",
+      "duration": "one_minute",
+      "lasts_inside": "array",
       "rule": {
        "no_invisible": true,
        "hiding_denied": [
         "visual_concealment",
         "sound_reliance"
        ]
-      },
-      "duration": "until_start_of_your_next_turn"
+      }
      },
      {
       "type": "remove_condition",
@@ -945,9 +955,15 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "condition",
-      "condition": "formation_cp_locked",
-      "duration": "until_start_of_your_next_turn"
+      "type": "state",
+      "name": "formation_cp_locked",
+      "label": "Suppressing Vein: no CP on Reactions",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "lasts_inside": "array",
+      "rule": {
+       "no_cp_reactions": true
+      }
      }
     ],
     "on_success": [
@@ -3029,7 +3045,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "restrained",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        },
        {
         "type": "end_effect",
@@ -3434,7 +3454,14 @@
      {
       "type": "condition",
       "condition": "restrained",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "condition_data": {
+       "lasts_inside": "array"
+      }
      }
     ],
     "on_success": [
@@ -3617,10 +3644,15 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "healing_reduction",
-          "amount": "none",
+          "type": "state",
+          "name": "killing_fire",
+          "label": "Killing Array: can't regain Hit Points",
           "applies_to": "enemies_in_area",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "rule": {
+           "healing_denied": true
+          }
          }
         ]
        }
@@ -3716,10 +3748,15 @@
          ]
         },
         {
-         "type": "healing_reduction",
-         "amount": "none",
+         "type": "state",
+         "name": "killing_fire",
+         "label": "Killing Array: can't regain Hit Points",
          "applies_to": "target",
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "rule": {
+          "healing_denied": true
+         }
         }
        ]
       },
@@ -3819,10 +3856,13 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "speed",
+          "type": "state",
+          "name": "killing_water",
+          "label": "Killing Array: Speed 10 feet lower",
           "applies_to": "enemies_in_area",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "speed_delta": -10
          }
         ]
        }
@@ -3918,10 +3958,13 @@
          ]
         },
         {
-         "type": "speed",
+         "type": "state",
+         "name": "killing_water",
+         "label": "Killing Array: Speed 10 feet lower",
          "applies_to": "target",
-         "flat": -10,
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "speed_delta": -10
         }
        ]
       },
@@ -4021,10 +4064,15 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "condition",
-          "condition": "no_dash",
-          "duration": "until_start_of_your_next_turn",
-          "applies_to": "enemies_in_area"
+          "type": "state",
+          "name": "killing_earth",
+          "label": "Killing Array: can't Dash",
+          "applies_to": "enemies_in_area",
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "rule": {
+           "no_dash": true
+          }
          }
         ]
        }
@@ -4120,9 +4168,15 @@
          ]
         },
         {
-         "type": "condition",
-         "condition": "no_dash",
-         "duration": "until_start_of_your_next_turn"
+         "type": "state",
+         "name": "killing_earth",
+         "label": "Killing Array: can't Dash",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "rule": {
+          "no_dash": true
+         }
         }
        ]
       },
@@ -4222,10 +4276,15 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "condition",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_your_next_turn",
-          "applies_to": "enemies_in_area"
+          "type": "state",
+          "name": "killing_lightning",
+          "label": "Killing Array: no Reactions",
+          "applies_to": "enemies_in_area",
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "rule": {
+           "no_reactions": true
+          }
          }
         ]
        }
@@ -4321,9 +4380,15 @@
          ]
         },
         {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "duration": "until_start_of_your_next_turn"
+         "type": "state",
+         "name": "killing_lightning",
+         "label": "Killing Array: no Reactions",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "rule": {
+          "no_reactions": true
+         }
         }
        ]
       },
@@ -4423,10 +4488,15 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "condition",
-          "condition": "reaction_denied",
-          "duration": "until_start_of_your_next_turn",
-          "applies_to": "enemies_in_area"
+          "type": "state",
+          "name": "killing_lightning",
+          "label": "Killing Array: no Reactions",
+          "applies_to": "enemies_in_area",
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "rule": {
+           "no_reactions": true
+          }
          }
         ]
        }
@@ -4522,9 +4592,15 @@
          ]
         },
         {
-         "type": "condition",
-         "condition": "reaction_denied",
-         "duration": "until_start_of_your_next_turn"
+         "type": "state",
+         "name": "killing_lightning",
+         "label": "Killing Array: no Reactions",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "rule": {
+          "no_reactions": true
+         }
         }
        ]
       },
@@ -4624,10 +4700,15 @@
           "applies_to": "enemies_in_area"
          },
          {
-          "type": "condition",
-          "condition": "no_invisible",
-          "duration": "until_start_of_your_next_turn",
-          "applies_to": "enemies_in_area"
+          "type": "state",
+          "name": "killing_radiance",
+          "label": "Killing Array: Invisible doesn't help it",
+          "applies_to": "enemies_in_area",
+          "duration": "one_minute",
+          "lasts_inside": "array",
+          "rule": {
+           "no_invisible": true
+          }
          }
         ]
        }
@@ -4723,9 +4804,15 @@
          ]
         },
         {
-         "type": "condition",
-         "condition": "no_invisible",
-         "duration": "until_start_of_your_next_turn"
+         "type": "state",
+         "name": "killing_radiance",
+         "label": "Killing Array: Invisible doesn't help it",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "lasts_inside": "array",
+         "rule": {
+          "no_invisible": true
+         }
         }
        ]
       },
@@ -4834,7 +4921,7 @@
            },
            "next": true
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -4939,7 +5026,7 @@
           },
           "next": true
          },
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
@@ -5048,7 +5135,7 @@
            },
            "next": true
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -5153,7 +5240,7 @@
           },
           "next": true
          },
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
@@ -5430,8 +5517,15 @@
         "type": "state",
         "name": "harmonized_locking_gate",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Locking Gate"
+        "duration": "one_minute",
+        "label": "Harmonized Locking Gate",
+        "ends": [
+         "harmonized_sensing_eye",
+         "harmonized_veiled_road",
+         "harmonized_nourishing_cycle",
+         "harmonized_suppressing_vein",
+         "harmonized_killing_line"
+        ]
        }
       ]
      },
@@ -5443,8 +5537,15 @@
         "type": "state",
         "name": "harmonized_sensing_eye",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Sensing Eye"
+        "duration": "one_minute",
+        "label": "Harmonized Sensing Eye",
+        "ends": [
+         "harmonized_locking_gate",
+         "harmonized_veiled_road",
+         "harmonized_nourishing_cycle",
+         "harmonized_suppressing_vein",
+         "harmonized_killing_line"
+        ]
        }
       ]
      },
@@ -5456,8 +5557,15 @@
         "type": "state",
         "name": "harmonized_veiled_road",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Veiled Road"
+        "duration": "one_minute",
+        "label": "Harmonized Veiled Road",
+        "ends": [
+         "harmonized_locking_gate",
+         "harmonized_sensing_eye",
+         "harmonized_nourishing_cycle",
+         "harmonized_suppressing_vein",
+         "harmonized_killing_line"
+        ]
        },
        {
         "type": "extra_targets",
@@ -5474,7 +5582,7 @@
           "rule": {
            "cover": 2
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -5488,8 +5596,15 @@
         "type": "state",
         "name": "harmonized_nourishing_cycle",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Nourishing Cycle"
+        "duration": "one_minute",
+        "label": "Harmonized Nourishing Cycle",
+        "ends": [
+         "harmonized_locking_gate",
+         "harmonized_sensing_eye",
+         "harmonized_veiled_road",
+         "harmonized_suppressing_vein",
+         "harmonized_killing_line"
+        ]
        }
       ]
      },
@@ -5501,8 +5616,15 @@
         "type": "state",
         "name": "harmonized_suppressing_vein",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Suppressing Vein"
+        "duration": "one_minute",
+        "label": "Harmonized Suppressing Vein",
+        "ends": [
+         "harmonized_locking_gate",
+         "harmonized_sensing_eye",
+         "harmonized_veiled_road",
+         "harmonized_nourishing_cycle",
+         "harmonized_killing_line"
+        ]
        }
       ]
      },
@@ -5514,8 +5636,15 @@
         "type": "state",
         "name": "harmonized_killing_line",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn",
-        "label": "Harmonized Killing Line"
+        "duration": "one_minute",
+        "label": "Harmonized Killing Line",
+        "ends": [
+         "harmonized_locking_gate",
+         "harmonized_sensing_eye",
+         "harmonized_veiled_road",
+         "harmonized_nourishing_cycle",
+         "harmonized_suppressing_vein"
+        ]
        }
       ]
      }
@@ -5630,13 +5759,15 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "ongoing",
+      "type": "state",
+      "name": "gate_sealed",
+      "label": "Sealed in: no teleporting",
       "applies_to": "target",
-      "condition": "gate_sealed",
+      "duration": "one_minute",
+      "lasts_inside": "array",
       "rule": {
        "no_teleport": true
-      },
-      "duration": "until_start_of_your_next_turn"
+      }
      }
     ]
    },
@@ -6290,7 +6421,7 @@
          },
          "name": "Flow Line",
          "duration": {
-          "kind": "until_start_of_your_next_turn"
+          "kind": "one_minute"
          },
          "triggers": [
           {
@@ -6353,7 +6484,8 @@
             }
            ]
           }
-         ]
+         ],
+         "at_once": 1
         }
        ]
       },
@@ -7562,6 +7694,8 @@
            "FORMATIONS_BASE_NOURISHING_CYCLE",
            "FORMATIONS_BASE_SUPPRESSING_VEIN",
            "FORMATIONS_BASE_KILLING_LINE",
+           "tianxia.talent.formations.new_pattern_layers_layering#binding_array",
+           "tianxia.talent.formations.new_pattern_layers_layering#sealing_gate_pattern",
            "FORMATIONS_BASE_CROOKED_FLOOR",
            "FORMATIONS_BASE_PAPER_WALL",
            "FORMATIONS_BASE_COUNTING_FRAME",
@@ -8078,7 +8212,7 @@
      "shape": "cube",
      "size_ft": 5,
      "duration": {
-      "kind": "until_start_of_your_next_turn"
+      "kind": "one_minute"
      },
      "triggers": [],
      "inside": [],
@@ -8099,7 +8233,8 @@
         "PSYCHIC"
        ]
       }
-     }
+     },
+     "at_once": 1
     }
    },
    {
@@ -8454,7 +8589,7 @@
     "mark": "Double in the Pond",
     "applies_to": "target",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "one_minute"
     }
    },
    {
@@ -8464,7 +8599,7 @@
      "kind": "incoming_attack"
     },
     "shared_next_attack": true,
-    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    "duration": "one_minute"
    },
    {
     "type": "state",
@@ -8566,7 +8701,14 @@
       "applies_to": "target",
       "avoid": "any",
       "area": "array",
-      "duration": "until_end_of_its_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "condition_data": {
+       "lasts_inside": "array"
+      }
      }
     ]
    },
@@ -8886,7 +9028,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [
    {

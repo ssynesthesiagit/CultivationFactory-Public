@@ -10,7 +10,7 @@ decoded-rules SHA256 a0a89e8d397d3e14ce7d251e82e929df8700ce910f75ea75f5050d6460d
     Replace one attack with one Sword weapon attack.
     Hit: Deal normal weapon damage plus:
     1d8 Slashing or Force damage
-    Apply Sword Intent until the start of your next turn.
+    Apply Sword Intent for 1 minute.
     Choose the damage type when making the attack.
 
 These tests are the clause matrix, driven at the level the clauses live:
@@ -124,8 +124,8 @@ def _committed(events, event_type):
     return [e for e in (events.get("events") or []) if e.get("event_type") == event_type]
 
 
-def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_until_the_start_of_your_next_turn(tmp_path, monkeypatch):
-    """"Hit: Deal normal weapon damage plus: 1d8 ... Apply Sword Intent until the start of your next turn."
+def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_for_a_minute(tmp_path, monkeypatch):
+    """"Hit: Deal normal weapon damage plus: 1d8 ... Apply Sword Intent for 1 minute."
 
     Driven through TabletopService.act and re-read from disk, so both committed events and the persisted mark are
     the table's own record rather than a plug-in's return value.
@@ -146,11 +146,10 @@ def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_u
     assert damage.index(next(e for e in damage if e.startswith("1d10"))) < \
         damage.index(next(e for e in damage if e.startswith("3d8"))), damage
 
-    # "Apply Sword Intent until the start of your next turn": present after the cold reload, and expiring on the
-    # START of the marker's next turn (combat/gate2_engine.py START_OF_MARKER_NEXT_TURN).
+    # "Apply Sword Intent for 1 minute": present after the cold reload, and expiring ten rounds on.
     intents = [c for c in engine.state.actors[FOE].conditions.values() if INTENT.lower().replace(" ", "_") in c.condition_id]
     assert len(intents) == 1, [c.condition_id for c in engine.state.actors[FOE].conditions.values()]
-    assert intents[0].expires_on == "START_OF_MARKER_NEXT_TURN", intents[0].expires_on
+    assert intents[0].expires_on.startswith("START_OF_SLOT_AT:11:"), intents[0].expires_on
 
     packets = [e for e in engine.events if e.event_type == "DAMAGE_COMMITTED" and e.target_ids == (FOE,)]
     assert len(packets) == 2
@@ -175,7 +174,7 @@ def test_sword_in_hand_hit_deals_weapon_damage_plus_1d8_and_marks_sword_intent_u
     assert act(table, mid, "end")["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     assert engine.state.current_actor_id == SERVICE_ME
-    assert not te.bears_mark(engine.state.actors[FOE], SERVICE_ME, INTENT)
+    assert te.bears_mark(engine.state.actors[FOE], SERVICE_ME, INTENT)
 
 
 def test_sword_in_hand_chooses_the_damage_type_that_lands():

@@ -383,7 +383,7 @@
           "mark": "Guard Pressured",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]
@@ -443,7 +443,7 @@
           "mark": "Guard Pressured",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]
@@ -503,7 +503,7 @@
           "mark": "Guard Pressured",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]
@@ -537,6 +537,64 @@
      "resource_id": "resource:named.edge_momentum",
      "least": 1
     }
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "enemy",
+    "actor": "marked Saber Wound",
+    "to": "actor",
+    "limit": "once_per_turn",
+    "each_creature": "actor",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "per_mark": "Saber Wound",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Saber Wound",
+    "by": "self",
+    "effects": [
+     {
+      "type": "escape_option",
+      "applies_to": "target",
+      "kind": "check",
+      "abilities": [
+       "WIS"
+      ],
+      "skills": {
+       "WIS": "Medicine"
+      },
+      "help": true,
+      "guards": [
+       "mark:Saber Wound"
+      ],
+      "name": "Saber Wound"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "any",
+    "subject": "marked Saber Wound",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Saber Wound",
+      "all": true,
+      "applies_to": "target"
+     }
+    ]
    }
   ]
  },
@@ -620,7 +678,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -666,7 +724,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -678,7 +736,7 @@
        "vs": true
       },
       "on": "your next saber attack against it",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -735,8 +793,8 @@
           "choose_instance": true,
           "count": 1,
           "on_success": "suppress",
-          "until": "actor_start",
-          "spares_secret": true
+          "spares_secret": true,
+          "success_rounds": 10
          }
         ],
         "on_success": []
@@ -979,7 +1037,7 @@
     "type": "speed",
     "applies_to": "target",
     "flat": -15,
-    "duration": "until_end_of_next_turn"
+    "duration": "one_minute"
    }
   ],
   "free": true,
@@ -1056,7 +1114,7 @@
     "type": "condition",
     "applies_to": "self",
     "condition": "ignore_difficult",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "state",
@@ -1209,7 +1267,8 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -5,
-       "duration": "until_start_of_next_turn"
+       "duration": "until_removed",
+       "parent_condition": "mark:Saber Wound"
       }
      ]
     },
@@ -1228,7 +1287,7 @@
         ]
        },
        "on": "its next Athletics or Acrobatics check",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1310,7 +1369,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1375,7 +1434,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1568,7 +1627,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -1908,7 +1967,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1945,7 +2004,7 @@
         "mark": "Guard Pressured",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -2210,8 +2269,8 @@
             "choose_instance": true,
             "count": 1,
             "on_success": "suppress",
-            "until": "actor_start",
-            "spares_secret": true
+            "spares_secret": true,
+            "success_rounds": 10
            }
           ]
          }
@@ -2432,7 +2491,7 @@
           "mark": "Guard Pressured",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ],
@@ -2608,7 +2667,8 @@
           {
            "type": "break_guard",
            "applies_to": "target",
-           "shield": true
+           "shield": true,
+           "duration": "one_minute"
           }
          ]
         },
@@ -2620,9 +2680,9 @@
            "applies_to": "target",
            "select": "beneficial",
            "on_success": "suppress",
-           "until": "actor_start",
            "choose_instance": true,
-           "defensive_only": true
+           "defensive_only": true,
+           "success_rounds": 10
           }
          ]
         }
@@ -2703,7 +2763,7 @@
          "mark": "Guard Pressured",
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_your_next_turn"
+          "kind": "one_minute"
          }
         }
        ],
@@ -2802,7 +2862,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -2810,9 +2870,9 @@
       "applies_to": "target",
       "select": "beneficial",
       "on_success": "suppress",
-      "until": "holder",
       "choose_instance": true,
-      "defensive_only": true
+      "defensive_only": true,
+      "success_rounds": 10
      }
     ],
     "on_success": [
@@ -3066,7 +3126,7 @@
       "type": "condition",
       "condition": "no_opportunity_attacks",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -3086,7 +3146,7 @@
       "type": "condition",
       "condition": "no_opportunity_attacks",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -3094,7 +3154,7 @@
     "type": "zone",
     "name": "Thousand-Saber Road",
     "applies_to": "creatures_in_area",
-    "duration": "until_end_of_your_next_turn",
+    "duration": "one_minute",
     "inside": [
      {
       "id": "saber_road",
@@ -3290,7 +3350,7 @@
       "mark": "Guard Pressured",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -3412,7 +3472,7 @@
         "mark": "Guard Pressured",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ]

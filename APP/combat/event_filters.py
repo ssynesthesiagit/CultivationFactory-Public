@@ -33,7 +33,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   ended_on_save   true: this repeat save ended its effect
   weapon_of       only the weapon one of the owner's states was given for ("signature_weapon", see chosen_weapon)
   new_weapon      true: it has not hit with this kind of weapon in this fight yet; false: it has
-  new_family      true: this weapon is of another family than the one it attacked with before
+  new_family      true: this weapon is of another family than the one it hit with before (false: of the same); on_it: than the one that hit this creature before
   other_weapon    true: another weapon, or another of its Domain Armaments, than the one its latest hit before this was made with; "delivered": than the one that delivered its latest technique this turn
   against_last_aspect  on_event: pair this hit's Aspect with the subject's last technique (e.g. {"water":"fire"}); "$event:last_aspect" is the latter.
   new_aspect      true: an Aspect technique with a CP cost, of another Aspect than its user's last one; ``also_counts`` names a qualifying zero-cost technique
@@ -197,6 +197,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   into            "creature" or "surface": what the moving creature collided with
   to_half         true: "damage_reduced" that stopped at least half of the damage
   to_bloodied     true: "damaged" that has just made the subject Bloodied
+  gift_gone       true: "damaged" that used up the last of the Temporary HP the owner gave the subject
   pool_below      {"resource_id": ... ("cp": its own CP pool), "than": 1 or "pb" or "double_pb" or "half" (of its maximum)}: the owner holds less than this of that resource
   kept            a pool of the owner whose units remember a damage type (kept_kinds.py) holds the type being dealt
   cost_most       0 or "pb": at most this printed CP cost; cost_least: at least so many CP are printed for it
@@ -610,11 +611,12 @@ def arms_used(engine: Any, actor: Any, subject: Any = None, this_turn: bool = Fa
     return used
 
 
-def _changed_family(engine: Any, actor: Any) -> bool:
-    """Whether its latest attack is with another family of weapon than the weapon attack before it."""
+def _changed_family(engine: Any, actor: Any, subject: Any = None) -> bool:
+    """Whether its latest weapon hit (on this creature) was with another family of weapon than the one before it."""
     from .typed_reactions import _typed
 
     families = (family for event in reversed(engine.events) if event.event_type == "ATTACK_ROLLED" and event.actor_id == actor.entity_id
+                and event.payload.get("provisional_hit") and (subject is None or subject.entity_id in event.target_ids)
                 for family in [(_typed(engine, event.source_definition_id).get("weapon") or {}).get("weapon_family")] if family)
     latest = next(families, None)
     return next(families, latest) != latest
@@ -739,11 +741,11 @@ def suits(typed: dict[str, Any], words: set[str], wielder: Any = None) -> bool:
 
 
 def _struck_with(engine: Any, source_id: str, words: set[str]) -> bool:
-    """Whether the blow a structure took is one of these: a weapon word of what this action swings at it, or the ability itself."""
+    """Whether the blow a structure took is one of these: a weapon word of what this action swings at it, the ability itself, or its Aspect."""
     from .typed_reactions import _typed
 
     typed = _typed(engine, source_id)
-    return bool({*_names(typed), typed.get("object_weapon_group")} & words) or suits(_typed(engine, typed.get("object_weapon_source")) or typed, words)
+    return bool({*_names(typed), typed.get("object_weapon_group"), typed.get("aspect")} & words) or suits(_typed(engine, typed.get("object_weapon_source")) or typed, words)
 
 
 def weapons_in_hand(engine: Any, who: Any) -> list[Any]:
@@ -1629,6 +1631,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return any(zone.owner_id == who.entity_id for zone in zones.typed_zones(engine))
     if state == "acting":  # it is its turn
         return engine.state.current_actor_id == who.entity_id
+    if state.startswith("strayed "):  # "strayed 30 creased": farther than that from the place this state of the owner's keeps (``keep_place``)
+        from .blessings import held
+
+        _, feet, name = state.split(" ", 2)
+        kept = held(who, name, owner.entity_id)
+        return bool(kept) and engine._distance_actor_to_cell(who, who.position.model_copy(update=kept.data["place"])) > int(feet)
     if state.startswith("neared "):  # "neared 20": the owner has ended this many feet closer to it than it began its turn
         from .movement_history import turn_start_cell
 
@@ -2336,7 +2344,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if "new_weapon" in line and line["new_weapon"] == _hit_with_before(engine, actor, event.get("source_id")):
         return False
-    if line.get("new_family") and not _changed_family(engine, actor) or line.get("new_aspect") and not _changed_aspect(engine, actor, line):
+    if "new_family" in line and line["new_family"] != _changed_family(engine, actor, subject if line.get("on_it") else None):
+        return False
+    if line.get("new_aspect") and not _changed_aspect(engine, actor, line):
         return False
     if "attack" in line or line.get("strikes"):
         from .typed_reactions import _typed
@@ -2475,6 +2485,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if line.get("to_bloodied") and not event["subject"].current_hp * 2 <= event["subject"].maximum_hp < (event["subject"].current_hp + event["amount"]) * 2:
         return False
+    if line.get("gift_gone"):
+        from .temp_hp_terms import held_grant
+        grant = event.get("absorbed") and not subject.temporary_hp and held_grant(engine.events, subject.entity_id)
+        if not grant or next(e.actor_id for e in reversed(engine.events) if e.sequence == grant[2]) != owner.entity_id:
+            return False
     if line.get("to_half") and event.get("amount", 0) < event.get("left", 0):  # "damage_reduced": at least half of it was stopped
         return False
     if line.get("margin") and _margin(engine, actor) > line["margin"]:

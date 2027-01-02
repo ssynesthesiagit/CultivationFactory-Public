@@ -192,9 +192,10 @@ def turn_start_rules(engine, actor) -> None:
 
 
 def _turn_end_event(engine, actor) -> None:
-    """Reactions and on_event rows hear "turn_end" before the turn's own cleanups run."""
+    """Reactions and on_event rows hear "turn_end" while what lasts "until the end of the turn" still stands; then it goes."""
     from .typed_reactions import on_creature_event
     on_creature_event(engine, actor, "turn_end")
+    engine._expire_named("END_OF_TURN", actor.entity_id)
 
 
 def turn_end_rules(engine, actor) -> None:
@@ -1719,7 +1720,7 @@ class Gate2Engine:
             if self.summon_records or actor.conditions:
                 from .summon_forms import finish_turn
                 finish_turn(self, actor)
-            self._expire_for_checkpoint("END_OF_TURN", actor_id)
+            self._expire_typed_for_checkpoint("END_OF_TURN", actor_id)
             self._append_event("TURN_ENDED", SYSTEM_TURN, actor_id=actor_id, payload={"round": self.state.round_number})
             if getattr(self, "_ext_event_depth", 0) > 0:
                 self._turn_end_rules(actor)
@@ -5107,7 +5108,10 @@ class Gate2Engine:
         return matches[0] if matches else None
 
     def _expire_for_checkpoint(self,checkpoint:str,actor_id:str, *, nominal: bool = False) -> None:
-        actor=self.state.actors[actor_id]
+        self._expire_named(checkpoint, actor_id)
+        self._expire_typed_for_checkpoint(checkpoint, actor_id, nominal=nominal)
+
+    def _expire_named(self,checkpoint:str,actor_id:str) -> None:
         # Which creature's turn start a "next turn" name waits for: SELF and TARGET wait for the
         # creature carrying the row (the holder), never the applier. SOURCE names are not here:
         # _expire_typed_for_checkpoint below already waits for the applier alone. The end-of-turn
@@ -5131,7 +5135,6 @@ class Gate2Engine:
                 if due(m.expires_on, m.source_actor_id, target.entity_id):
                     self._remove_modifier_instance(target, mid, SYSTEM_EXPIRATION, actor_id=actor_id,
                         payload={"modifier_id":mid,"checkpoint":checkpoint}, expected=m, expiring=True)
-        self._expire_typed_for_checkpoint(checkpoint, actor_id, nominal=nominal)
 
     def resolve_repeat_save(self, holder: ActorState, iid: str, c: Any, repeat: dict[str, Any], checkpoint: str, *,
                             extra_mode: str | None = None, roll_source: str | None = None) -> None:

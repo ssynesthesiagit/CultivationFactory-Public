@@ -963,7 +963,7 @@
       "applies_to": "self",
       "holds": "trigger_damage",
       "most": "5*cl",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1033,7 +1033,7 @@
   "duration": {
    "kind": "minutes",
    "amount": 1,
-   "concentration": true
+   "concentration": false
   },
   "effects": [],
   "modifier": {
@@ -1050,7 +1050,7 @@
    "duration": {
     "kind": "minutes",
     "amount": 1,
-    "concentration": true
+    "concentration": false
    },
    "effects": [
     {
@@ -1063,9 +1063,7 @@
        "type": "mark",
        "mark": "Pressure Anchor",
        "applies_to": "target",
-       "duration": {
-        "kind": "concentration"
-       },
+       "duration": "one_minute",
        "repeat_save": {
         "ability": "str",
         "when": "end"
@@ -1350,7 +1348,11 @@
       "applies_to": "target",
       "flat": -10,
       "damage_types": [],
-      "duration": "until_start_of_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    }
@@ -2229,8 +2231,8 @@
   },
   "cost": [],
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -2244,7 +2246,7 @@
       "name": "ten_thousand_rebounds",
       "label": "Ten Thousand Rebounds",
       "applies_to": "self",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "of": [
@@ -2285,7 +2287,7 @@
         "name": "rebounded",
         "label": "Struck by the Ten Thousand Rebounds",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "save",
@@ -2858,7 +2860,7 @@
       "applies_to": "self",
       "holds": "trigger_damage",
       "most": "5*cl",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "of": [

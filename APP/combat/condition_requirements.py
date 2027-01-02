@@ -97,6 +97,8 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
                    'kind': defense.get('kind') or 'resistance', 'damage_types': [kind]}
             if isinstance(row.get('amount'), str):  # "reduce it by PB": of whoever grants it
                 row['amount'] = formula_value(row['amount'], numbers_of(engine, engine.state.actors[condition.source_actor_id]))[0]
+            if defense.get('per_mark'):  # so much for each of the mark that carries it
+                row['amount'] *= condition.data['count']
             rows.append(row)
     shooter = engine.state.actors.get(source_actor_id)
     if shooter is not None and shooter is not target and _ranged(typed):

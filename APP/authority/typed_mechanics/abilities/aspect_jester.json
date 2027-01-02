@@ -21,7 +21,118 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "to": "actor",
+    "actor": "marked foil",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked foil: come closer",
+       "marked foil: strike the fool",
+       "marked foil: ignore the fool",
+       "marked foil: show your hand"
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Pause",
+        "stacking": 3,
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "cause": "jester",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 3 pause"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 2 pause"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "marked pause"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 8
+            },
+            "damage_types": [
+             "psychic"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "JESTER_BASE_DELIVER_THE_PUNCHLINE"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ]
+   }
+  ]
  },
  "JESTER_BASE_SET_THE_SCENE": {
   "activation": {
@@ -39,9 +150,9 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
+   "amount": 1,
    "concentration": false,
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes"
   },
   "target": {
    "text": "one visible/audible creature"
@@ -52,12 +163,24 @@
     "label": "Come Closer",
     "effects": [
      {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "JESTER_BASE_SET_THE_SCENE",
+       "tianxia.talent.jester.grand_entrance_setup",
+       "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
       "type": "mark",
       "mark": "Foil",
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -66,8 +189,9 @@
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
-      }
+       "kind": "one_minute"
+      },
+      "lasts_while": "marked foil"
      }
     ]
    },
@@ -75,12 +199,24 @@
     "label": "Strike the Fool",
     "effects": [
      {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "JESTER_BASE_SET_THE_SCENE",
+       "tianxia.talent.jester.grand_entrance_setup",
+       "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
       "type": "mark",
       "mark": "Foil",
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -89,8 +225,9 @@
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
-      }
+       "kind": "one_minute"
+      },
+      "lasts_while": "marked foil"
      }
     ]
    },
@@ -98,12 +235,24 @@
     "label": "Ignore the Fool",
     "effects": [
      {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "JESTER_BASE_SET_THE_SCENE",
+       "tianxia.talent.jester.grand_entrance_setup",
+       "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
       "type": "mark",
       "mark": "Foil",
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -112,8 +261,9 @@
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
-      }
+       "kind": "one_minute"
+      },
+      "lasts_while": "marked foil"
      }
     ]
    },
@@ -121,12 +271,24 @@
     "label": "Show Your Hand",
     "effects": [
      {
+      "type": "end_effect",
+      "applies_to": "target",
+      "maker": "self",
+      "of": [
+       "JESTER_BASE_SET_THE_SCENE",
+       "tianxia.talent.jester.grand_entrance_setup",
+       "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+      ],
+      "select": "any",
+      "count": "all"
+     },
+     {
       "type": "mark",
       "mark": "Foil",
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -135,8 +297,9 @@
       "applies_to": "target",
       "harmful": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
-      }
+       "kind": "one_minute"
+      },
+      "lasts_while": "marked foil"
      }
     ]
    }
@@ -154,151 +317,129 @@
   "effects": [
    {
     "type": "on_event",
-    "event": [
-     "hit",
-     "missed"
-    ],
-    "actor": "marked Foil: Strike the Fool",
-    "on": "self",
-    "to": "actor",
+    "event": "turn_start",
+    "by": "self",
     "effects": [
      {
-      "type": "remove_condition",
-      "condition": "state.unfulfilled",
-      "applies_to": "target"
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": [
-     "hit",
-     "missed",
-     "aimed",
-     "technique_used"
-    ],
-    "actor": "marked Foil: Ignore the Fool",
-    "on": "other",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "remove_condition",
-      "condition": "state.unfulfilled",
-      "applies_to": "target"
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "technique_used",
-    "by": "enemy",
-    "actor": "marked Foil: Show Your Hand",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "remove_condition",
-      "condition": "state.unfulfilled",
-      "applies_to": "target"
-     }
-    ]
-   }
-  ],
-  "options": [],
-  "upgrades": [
-   {
-    "of": [
-     "JESTER_BASE_SET_THE_SCENE"
-    ],
-    "by_label": {
-     "": {
-      "before": [
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 120,
+      "requires_mark": "Foil",
+      "requires_state": [
+       "marked foil: come closer",
+       "marked foil: strike the fool",
+       "marked foil: ignore the fool",
+       "marked foil: show your hand"
+      ],
+      "allow_decline": true,
+      "choice_name": "A Joke That Takes a Moment: whose scene still waits",
+      "effects": [
        {
-        "type": "state",
-        "name": "unfulfilled",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
-        "on_expire": [
+        "type": "paid_option",
+        "name": "A Joke That Takes a Moment",
+        "ways": [
+         [
+          {
+           "resource_id": "resource:core.qi",
+           "amount": 10
+          }
+         ],
+         [
+          {
+           "resource_id": "resource:core.stamina",
+           "amount": 10
+          }
+         ],
+         [
+          {
+           "resource_id": "resource:core.resonance",
+           "amount": 10
+          }
+         ]
+        ],
+        "effects": [
          {
-          "type": "if_target_state",
-          "states": [
-           "within 120"
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 30,
+             "sides": 10
+            },
+            "damage_types": [
+             "psychic"
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "flustered",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "WIS",
+             "when": "end"
+            }
+           },
+           {
+            "type": "next_d20_mode",
+            "applies_to": "target",
+            "mode": "DISADVANTAGE",
+            "kinds": [
+             "attack",
+             "check"
+            ],
+            "duration": "one_minute"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Foil: Come Closer",
+          "applies_to": "target"
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Foil: Strike the Fool",
+          "applies_to": "target"
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Foil: Ignore the Fool",
+          "applies_to": "target"
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Foil: Show Your Hand",
+          "applies_to": "target"
+         },
+         {
+          "type": "paid_option",
+          "name": "Set the Scene",
+          "ways": [
+           []
           ],
           "effects": [
            {
-            "type": "paid_option",
-            "name": "A Joke That Takes a Moment",
-            "ways": [
-             [
-              {
-               "resource_id": "resource:core.qi",
-               "amount": 10
-              }
-             ],
-             [
-              {
-               "resource_id": "resource:core.stamina",
-               "amount": 10
-              }
-             ],
-             [
-              {
-               "resource_id": "resource:core.resonance",
-               "amount": 10
-              }
-             ]
+            "type": "cast_technique",
+            "name": "Set the Scene",
+            "of": [
+             "JESTER_BASE_SET_THE_SCENE"
             ],
-            "effects": [
-             {
-              "type": "save",
-              "ability": "wis",
-              "dc": "technique_save_dc",
-              "applies_to": "target",
-              "on_fail": [
-               {
-                "type": "damage",
-                "applies_to": "target",
-                "dice": {
-                 "count": 30,
-                 "sides": 10
-                },
-                "damage_types": [
-                 "psychic"
-                ]
-               },
-               {
-                "type": "condition",
-                "condition": "flustered",
-                "applies_to": "target",
-                "duration": "until_start_of_your_next_turn"
-               }
-              ],
-              "on_success": [
-               {
-                "type": "half_damage",
-                "applies_to": "target"
-               }
-              ]
-             },
-             {
-              "type": "paid_option",
-              "name": "Set the Scene",
-              "ways": [
-               []
-              ],
-              "effects": [
-               {
-                "type": "cast_technique",
-                "name": "Set the Scene",
-                "of": [
-                 "JESTER_BASE_SET_THE_SCENE"
-                ],
-                "at": "target",
-                "paid": true,
-                "again": true
-               }
-              ]
-             }
-            ]
+            "at": "target",
+            "paid": true,
+            "again": true
            }
           ]
          }
@@ -306,35 +447,11 @@
        }
       ]
      }
-    }
-   }
-  ],
-  "answers": [
-   {
-    "name": "Come Closer",
-    "free": true,
-    "activation": {
-     "economy": "reaction",
-     "trigger": "A Foil comes closer",
-     "trigger_reading": [
-      {
-       "kind": "enters_range",
-       "toward": true,
-       "min_move_ft": 5,
-       "requires_mark": "Foil: Come Closer",
-       "self_only": true
-      }
-     ]
-    },
-    "effects": [
-     {
-      "type": "remove_condition",
-      "condition": "state.unfulfilled",
-      "applies_to": "target"
-     }
     ]
    }
-  ]
+  ],
+  "options": [],
+  "upgrades": []
  },
  "tianxia.talent.jester.court_of_words_without_offense_martial_domain": {
   "activation": {
@@ -644,7 +761,7 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -653,8 +770,9 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "lasts_while": "marked foil"
            }
           ]
          },
@@ -667,7 +785,7 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -676,8 +794,9 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "lasts_while": "marked foil"
            }
           ]
          },
@@ -690,7 +809,7 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -699,8 +818,9 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "lasts_while": "marked foil"
            }
           ]
          },
@@ -713,7 +833,7 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -722,8 +842,9 @@
             "applies_to": "target",
             "harmful": true,
             "duration": {
-             "kind": "until_start_of_next_turn"
-            }
+             "kind": "one_minute"
+            },
+            "lasts_while": "marked foil"
            }
           ]
          }
@@ -1228,7 +1349,11 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -1238,7 +1363,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "spend_mark",
@@ -1260,7 +1385,11 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -1270,7 +1399,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "spend_mark",
@@ -1386,10 +1515,55 @@
           ]
          },
          {
-          "type": "condition",
-          "condition": "flustered",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "type": "rider_repeat_group",
+          "name": "Mocking Heaven's Decree",
+          "duration": "one_minute",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "flustered",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "WIS",
+             "when": "end"
+            }
+           },
+           {
+            "type": "condition",
+            "condition": "no_bonus_actions",
+            "applies_to": "target",
+            "duration": "one_minute"
+           },
+           {
+            "type": "condition",
+            "condition": "mocked_by_heaven",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "condition_data": {
+             "label": "Mocked: Disadvantage on every roll",
+             "rule": {
+              "attacks_have": "DISADVANTAGE",
+              "check_mode": {
+               "STR": "DISADVANTAGE",
+               "DEX": "DISADVANTAGE",
+               "CON": "DISADVANTAGE",
+               "INT": "DISADVANTAGE",
+               "WIS": "DISADVANTAGE",
+               "CHA": "DISADVANTAGE"
+              },
+              "save_mode": {
+               "STR": "DISADVANTAGE",
+               "DEX": "DISADVANTAGE",
+               "CON": "DISADVANTAGE",
+               "INT": "DISADVANTAGE",
+               "WIS": "DISADVANTAGE",
+               "CHA": "DISADVANTAGE"
+              }
+             }
+            }
+           }
+          ]
          },
          {
           "type": "next_d20_mode",
@@ -1399,41 +1573,7 @@
            "attack",
            "check"
           ],
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "condition",
-          "condition": "no_bonus_actions",
-          "applies_to": "target",
-          "duration": "target_next_turn"
-         },
-         {
-          "type": "condition",
-          "condition": "mocked_by_heaven",
-          "applies_to": "target",
-          "duration": "target_next_turn",
-          "condition_data": {
-           "label": "Mocked: Disadvantage on every roll",
-           "rule": {
-            "attacks_have": "DISADVANTAGE",
-            "check_mode": {
-             "STR": "DISADVANTAGE",
-             "DEX": "DISADVANTAGE",
-             "CON": "DISADVANTAGE",
-             "INT": "DISADVANTAGE",
-             "WIS": "DISADVANTAGE",
-             "CHA": "DISADVANTAGE"
-            },
-            "save_mode": {
-             "STR": "DISADVANTAGE",
-             "DEX": "DISADVANTAGE",
-             "CON": "DISADVANTAGE",
-             "INT": "DISADVANTAGE",
-             "WIS": "DISADVANTAGE",
-             "CHA": "DISADVANTAGE"
-            }
-           }
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -1545,7 +1685,15 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "flustered",
-          "duration": "until_start_of_your_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          },
          {
           "type": "next_d20_mode",
@@ -1555,14 +1703,21 @@
            "attack",
            "check"
           ],
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          },
          {
           "type": "speed",
           "applies_to": "target",
           "flat": -10,
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "on_success": [
@@ -1675,10 +1830,33 @@
       ]
      },
      {
-      "type": "condition",
-      "condition": "flustered",
-      "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "type": "rider_repeat_group",
+      "name": "The Whole Court Laughs",
+      "duration": "one_minute",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "flustered",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "set": 0,
+        "duration": "one_minute"
+       },
+       {
+        "type": "condition",
+        "condition": "no_bonus_actions",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
      },
      {
       "type": "next_d20_mode",
@@ -1688,19 +1866,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_end_of_your_next_turn"
-     },
-     {
-      "type": "speed",
-      "applies_to": "target",
-      "set": 0,
-      "duration": "until_end_of_your_next_turn"
-     },
-     {
-      "type": "condition",
-      "condition": "no_bonus_actions",
-      "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -1878,7 +2044,11 @@
     "type": "condition",
     "condition": "flustered",
     "applies_to": "target",
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute",
+    "repeat_save": {
+     "ability": "WIS",
+     "when": "end"
+    }
    },
    {
     "type": "next_d20_mode",
@@ -1888,7 +2058,7 @@
      "attack",
      "check"
     ],
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "spend_mark",
@@ -2103,7 +2273,11 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -2113,7 +2287,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "spend_mark",
@@ -2136,7 +2310,11 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -2146,7 +2324,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "spend_mark",
@@ -2194,7 +2372,11 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -2204,7 +2386,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "roll_target": {
@@ -2218,7 +2400,7 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "its next Concentration saving throw",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -2247,7 +2429,11 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "flustered",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
+       }
       },
       {
        "type": "disadvantage",
@@ -2257,7 +2443,7 @@
         "next": true
        },
        "on": "next Concentration saving throw",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       }
      ],
      "on_success": [
@@ -2405,7 +2591,7 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -10,
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2416,7 +2602,11 @@
           "type": "condition",
           "condition": "no_bonus_actions",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          }
         ]
        },
@@ -2427,7 +2617,11 @@
           "type": "condition",
           "condition": "flustered",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          },
          {
           "type": "next_d20_mode",
@@ -2437,7 +2631,7 @@
            "attack",
            "check"
           ],
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2458,7 +2652,7 @@
              "kind": "attack",
              "next": true
             },
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -2770,9 +2964,13 @@
       "type": "condition",
       "condition": "flustered",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "menu": "thrown_slipper_rebuke",
-      "option": "The Foil becomes Flustered"
+      "option": "The Foil becomes Flustered",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      },
      {
       "type": "next_d20_mode",
@@ -2782,7 +2980,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "menu": "thrown_slipper_rebuke",
       "option": "The Foil becomes Flustered"
      },
@@ -2790,7 +2988,7 @@
       "type": "speed",
       "flat": -10,
       "applies_to": "target",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "menu": "thrown_slipper_rebuke",
       "option": "Reduce its Speed by 10 feet until the start of its next turn"
      },
@@ -3015,7 +3213,9 @@
     "check": {
      "name": "Jester Check"
     },
-    "until": "start_of_your_next_turn"
+    "until": {
+     "rounds": 10
+    }
    }
   ]
  },
@@ -3094,7 +3294,11 @@
           "type": "condition",
           "condition": "flustered",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          },
          {
           "type": "next_d20_mode",
@@ -3104,7 +3308,7 @@
            "attack",
            "check"
           ],
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -3237,7 +3441,11 @@
          "condition": "flustered",
          "distance_ft": 0,
          "on": "",
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "WIS",
+          "when": "end"
+         }
         },
         {
          "type": "next_d20_mode",
@@ -3247,7 +3455,7 @@
           "attack",
           "check"
          ],
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute"
         }
        ],
        "on_success": []
@@ -3324,12 +3532,24 @@
       "label": "Come Closer + Strike the Fool",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3338,8 +3558,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3347,8 +3568,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      },
@@ -3356,12 +3578,24 @@
       "label": "Come Closer + Ignore the Fool",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3370,8 +3604,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3379,8 +3614,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      },
@@ -3388,12 +3624,24 @@
       "label": "Come Closer + Show Your Hand",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3402,8 +3650,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3411,8 +3660,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      },
@@ -3420,12 +3670,24 @@
       "label": "Strike the Fool + Ignore the Fool",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3434,8 +3696,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3443,8 +3706,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      },
@@ -3452,12 +3716,24 @@
       "label": "Strike the Fool + Show Your Hand",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3466,8 +3742,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3475,8 +3752,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      },
@@ -3484,12 +3762,24 @@
       "label": "Ignore the Fool + Show Your Hand",
       "effects": [
        {
+        "type": "end_effect",
+        "applies_to": "target",
+        "maker": "self",
+        "of": [
+         "JESTER_BASE_SET_THE_SCENE",
+         "tianxia.talent.jester.grand_entrance_setup",
+         "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
         "type": "mark",
         "mark": "Foil",
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -3498,8 +3788,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        },
        {
         "type": "mark",
@@ -3507,8 +3798,9 @@
         "applies_to": "target",
         "harmful": true,
         "duration": {
-         "kind": "until_start_of_next_turn"
-        }
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
        }
       ]
      }
@@ -3617,7 +3909,7 @@
  "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop": {
   "activation": {
    "economy": "passive",
-   "trigger": "When your Foil fulfills a Proposition and you do not deliver a Punchline",
+   "trigger": null,
    "requirement": null,
    "modifies": "Set the Scene"
   },
@@ -3630,133 +3922,265 @@
   "effects": [
    {
     "type": "on_event",
-    "event": [
-     "hit",
-     "missed"
-    ],
-    "by": "enemy",
-    "to": "actor",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Foil: Come Closer",
     "effects": [
      {
-      "type": "if_marked",
-      "mark": "Foil: Strike the Fool",
+      "type": "if_target_state",
+      "states": [
+       "marked encore"
+      ],
       "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked foil: come closer",
+         "marked foil: strike the fool",
+         "marked foil: ignore the fool",
+         "marked foil: show your hand"
+        ],
+        "effects": [],
+        "otherwise": [
+         {
+          "type": "remove_condition",
+          "condition": "state.too_proud_to_stop",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Encore",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Foil: Come Closer",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
+       },
        {
         "type": "state",
         "name": "too_proud_to_stop",
         "label": "Too Proud to Stop: your next Punchline spends no Reaction",
         "applies_to": "self",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
-    ],
-    "on": "self"
-   },
-   {
-    "type": "on_event",
-    "event": [
-     "hit",
-     "missed",
-     "creature_save_failed",
-     "creature_save_succeeded"
-    ],
-    "by": "enemy",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Foil: Ignore the Fool",
-      "effects": [
-       {
-        "type": "state",
-        "name": "too_proud_to_stop",
-        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
-        "applies_to": "self",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ],
-    "on": "ally"
-   },
-   {
-    "type": "on_event",
-    "event": "creature_acted",
-    "by": "enemy",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Foil: Show Your Hand",
-      "effects": [
-       {
-        "type": "state",
-        "name": "too_proud_to_stop",
-        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
-        "applies_to": "self",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ],
-    "technique": true
-   },
-   {
-    "type": "on_event",
-    "event": "entered_reach",
-    "by": "enemy",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Foil: Come Closer",
-      "effects": [
-       {
-        "type": "state",
-        "name": "too_proud_to_stop",
-        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
-        "applies_to": "self",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ],
-    "on": "self"
-   },
-   {
-    "type": "on_event",
-    "event": "enters_range",
-    "by": "enemy",
-    "to": "actor",
-    "effects": [
-     {
-      "type": "if_marked",
-      "mark": "Foil: Come Closer",
-      "effects": [
-       {
-        "type": "state",
-        "name": "too_proud_to_stop",
-        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
-        "applies_to": "self",
-        "duration": "until_start_of_your_next_turn"
-       }
-      ]
-     }
-    ],
-    "subject": "approached me"
+    ]
    },
    {
     "type": "on_event",
     "event": "spend_mark",
     "by": "self",
+    "mark": "Foil: Strike the Fool",
     "effects": [
      {
-      "type": "remove_condition",
-      "condition": "state.too_proud_to_stop",
-      "applies_to": "self"
+      "type": "if_target_state",
+      "states": [
+       "marked encore"
+      ],
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked foil: come closer",
+         "marked foil: strike the fool",
+         "marked foil: ignore the fool",
+         "marked foil: show your hand"
+        ],
+        "effects": [],
+        "otherwise": [
+         {
+          "type": "remove_condition",
+          "condition": "state.too_proud_to_stop",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Encore",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Foil: Strike the Fool",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
+       },
+       {
+        "type": "state",
+        "name": "too_proud_to_stop",
+        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+        "applies_to": "self",
+        "duration": "one_minute"
+       }
+      ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Foil: Ignore the Fool",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked encore"
+      ],
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked foil: come closer",
+         "marked foil: strike the fool",
+         "marked foil: ignore the fool",
+         "marked foil: show your hand"
+        ],
+        "effects": [],
+        "otherwise": [
+         {
+          "type": "remove_condition",
+          "condition": "state.too_proud_to_stop",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Encore",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Foil: Ignore the Fool",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
+       },
+       {
+        "type": "state",
+        "name": "too_proud_to_stop",
+        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+        "applies_to": "self",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Foil: Show Your Hand",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked encore"
+      ],
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked foil: come closer",
+         "marked foil: strike the fool",
+         "marked foil: ignore the fool",
+         "marked foil: show your hand"
+        ],
+        "effects": [],
+        "otherwise": [
+         {
+          "type": "remove_condition",
+          "condition": "state.too_proud_to_stop",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "mark",
+        "mark": "Encore",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Foil: Show Your Hand",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "one_minute"
+        },
+        "lasts_while": "marked foil"
+       },
+       {
+        "type": "state",
+        "name": "too_proud_to_stop",
+        "label": "Too Proud to Stop: your next Punchline spends no Reaction",
+        "applies_to": "self",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "JESTER_BASE_SET_THE_SCENE"
+    ],
+    "by_label": {
+     "": {
+      "before": [
+       {
+        "type": "remove_condition",
+        "condition": "state.too_proud_to_stop",
+        "applies_to": "self"
+       }
+      ]
+     }
+    }
    }
   ]
  },
@@ -3841,7 +4265,7 @@
               "type": "state",
               "name": "playing_the_fool",
               "applies_to": "target",
-              "duration": "until_start_of_your_next_turn",
+              "duration": "one_minute",
               "rule": {
                "stands_in_for": [
                 "Foil: Come Closer",
@@ -3862,7 +4286,8 @@
     },
     "rows": {
      "mark": {
-      "by_stand_in": true
+      "by_stand_in": true,
+      "lasts_while": null
      }
     }
    }
@@ -3949,10 +4374,27 @@
           ]
          },
          {
-          "type": "condition",
-          "condition": "flustered",
-          "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "type": "rider_repeat_group",
+          "name": "The Words Heaven Could Not Punish",
+          "duration": "one_minute",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "flustered",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "WIS",
+             "when": "end"
+            }
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "one_minute"
+           }
+          ]
          },
          {
           "type": "next_d20_mode",
@@ -3962,13 +4404,7 @@
            "attack",
            "check"
           ],
-          "duration": "until_end_of_your_next_turn"
-         },
-         {
-          "type": "condition",
-          "condition": "stunned",
-          "applies_to": "target",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "extra_targets",

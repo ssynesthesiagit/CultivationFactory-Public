@@ -735,12 +735,13 @@
           "type": "state",
           "applies_to": "target",
           "name": "warm",
-          "duration": "until_start_of_its_next_turn",
+          "duration": "one_minute",
           "rule": {
            "save_mode": {
             "CON": "ADVANTAGE"
            }
-          }
+          },
+          "label": "Warm from the pot: Advantage on Constitution saves"
          }
         ],
         "handoff": true
@@ -1476,7 +1477,11 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "dazed",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_miss": []
@@ -1950,7 +1955,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2065,7 +2074,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "restrained",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [

@@ -1,4 +1,91 @@
 {
+ "SAND_BASE_WHO_STRUGGLES_SINKS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "on": "any",
+    "actor": "buried",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not before attacks",
+       "moved 10"
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Sunk in Sand",
+        "applies_to": "target",
+        "stacking": 2,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "lasts_while": "buried"
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked 2 sunk in sand"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Under the Sand",
+          "applies_to": "target",
+          "harmful": true,
+          "duration": {
+           "kind": "until_removed"
+          },
+          "rule": {
+           "no_reactions": true,
+           "silenced": true
+          },
+          "lasts_while": "marked 2 sunk in sand"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "duration": "one_minute",
+          "condition_data": {
+           "label": "Restrained: sunk in the sand",
+           "lasts_while": "marked sunk in sand"
+          }
+         }
+        ]
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "spend_mark",
+        "mark": "Sunk in Sand",
+        "applies_to": "target",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "SAND_BASE_GATHER_SAND": {
   "activation": {
    "economy": "action",
@@ -730,9 +817,10 @@
       "type": "condition",
       "condition": "blinded",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      },
      {
@@ -1334,7 +1422,7 @@
   "effects": [],
   "options": [
    {
-    "label": "Grind an object or Barrier: 6d8 Slashing",
+    "label": "Grind an object or Barrier: 8d8 Slashing",
     "effects": [
      {
       "type": "object_damage",
@@ -1383,7 +1471,7 @@
         "condition": "none",
         "damage_types": [],
         "distance_ft": 0,
-        "duration": "until_end_of_your_next_turn",
+        "duration": "one_minute",
         "flat": -2,
         "formula": "none",
         "on": ""
@@ -1403,7 +1491,9 @@
       "check": {
        "name": "Cultivation Check"
       },
-      "until": "start_of_your_next_turn"
+      "until": {
+       "rounds": 10
+      }
      }
     ]
    }
@@ -1678,8 +1768,8 @@
    "feet": 30
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -1687,7 +1777,7 @@
     "type": "state",
     "name": "sand_clone_decoy",
     "applies_to": "self",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "label": "Sand Clone Decoy: an attack that misses you strikes the decoy instead; you shift 15 feet freely and the decoy bursts into Storming Sand"
    }
   ],
@@ -2430,8 +2520,8 @@
    "feet": 60
   },
   "duration": {
-   "kind": "until_end_of_your_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -2472,6 +2562,17 @@
       ]
      },
      {
+      "type": "state",
+      "name": "sand_coffin",
+      "label": "Sand Coffin: Restrained, no voice",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
       "type": "condition",
       "applies_to": "target",
       "flat": 0,
@@ -2481,13 +2582,19 @@
       "condition": "restrained",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "condition_data": {
+       "lasts_while": "sand_coffin"
+      }
      },
      {
       "type": "condition",
       "applies_to": "target",
       "condition": "silenced",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "condition_data": {
+       "lasts_while": "sand_coffin"
+      }
      }
     ],
     "on_success": []
@@ -2518,29 +2625,34 @@
    "feet": 0
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
    {
-    "roll_target": {
-     "kind": "incoming_attack",
-     "preview": {
-      "kind": "attack",
-      "group": "attack"
-     }
-    },
-    "type": "disadvantage",
+    "type": "state",
+    "name": "sand_mirror",
+    "label": "Sand Mirror: attacks against you have Disadvantage until one hits you",
     "applies_to": "self",
-    "flat": 0,
-    "formula": "none",
-    "damage_types": [],
-    "ability": "none",
-    "condition": "none",
-    "distance_ft": 0,
-    "on": "attack rolls against you",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute",
+    "rule": {
+     "attacked_with": "DISADVANTAGE"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "while": "sand_mirror",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.sand_mirror"
+     }
+    ]
    }
   ],
   "min_cl": 5
@@ -2611,8 +2723,7 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -10,
-      "duration": "until_start_of_next_turn",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -2669,8 +2780,7 @@
         "type": "speed",
         "applies_to": "target",
         "flat": -10,
-        "duration": "until_start_of_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -3189,7 +3299,11 @@
            }
           },
           "condition": "buried",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ],
         "on_success": []
@@ -3249,7 +3363,7 @@
        "type": "ac_bonus",
        "amount": -1,
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     }
@@ -3589,7 +3703,7 @@
         "type": "healing_reduction",
         "amount": "none",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -3848,7 +3962,11 @@
       "condition": "restrained",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [

@@ -131,7 +131,7 @@ def targets(ctx: Any, spec: dict[str, Any]) -> None:
         from .attack_reach import maximum
         from .weapon_delivery import ready_weapons
         from .targeting import line_of_effect
-        weapon = ready_weapons(ctx.engine, ctx.actor).get(ctx.typed.get("weapon_source_id"))
+        weapon = ready_weapons(ctx.engine, ctx.actor).get(ctx.typed.get("delivered_by"))
         if weapon is None:
             return
         reach = maximum(ctx.engine, ctx.actor, weapon, base=int(weapon.reach_ft or weapon.range_ft or 5))

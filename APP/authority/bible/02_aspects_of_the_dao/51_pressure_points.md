@@ -20,6 +20,7 @@
 - **Pressure Points Ability:** Choose **Dexterity** or **Wisdom** (or **your Body Refining key ability** via Body Refining synergy, or your Chakra key ability via Chakra) for your Pressure Points Save DC (`8 + PB + mod`) and precision tool attacks.
 - **Martial Focus:** Way of Pressure Points uses **Martial Focus** (hold 1 at a time; expend without an Action for Counterpoints and advanced Seals; regain via *Patient Hand*, *Two-Finger Doctrine*, or Short Rest).
 - **Points & Seals:** Landing a **Precision Contact** (1/turn for free; 2/turn at Nascent Soul) lets you **Apply a Point** (instant nerve/stance disruption), **Close a Seal** (consuming an existing Point on the target for a heavy lock), or **Read the Body** (*Reading Touch*). A creature holds 1 of your Points at a time (`2` with *Twin Gate Method*, `3` in *Sovereign Nine-Gate Hand*).
+- **The Point that waits:** A Point stays in the flesh and sinks. For each of your turns that begins while it sits there, up to three, the creature has −1 on its save against the Seal that closes it.
 - **Readable Body:** Mortal techniques require anatomy, joints, or structural seams. At **Foundation Realm** (*Meridian-Sight Touch*), you read spiritual seams, Qi gates, elemental currents, and construct hinges—affecting virtually any creature.
 
 ---
@@ -34,10 +35,10 @@ Gain proficiency in **Medicine** or **Sleight of Hand** (or a bonus Mortal Point
 Make a melee attack with an **Unarmed Strike**, a **Light/Finesse weapon**, or a **pressure tool** (acupuncture needle, iron finger-pin, fan spine, jade rod). Deals normal attack damage (`1d6 + mod` minimum for needles/unarmed, scaling to `1d8` CL 5, `1d10` CL 10, `1d12` CL 15) AND triggers **Touch the Point** (1/turn):
 - **Apply a Point:** Apply one Point talent you know (e.g., *Numbing Point*).
 - **Close a Seal:** Consume 1 existing Point on the target to trigger one Seal talent you know.
-- **Read the Body (*Reading Touch*):** Instantly learn if the target is Bloodied, afflicted by conditions/Exhaustion, impaired, or running active physical/Qi buffs—and gain **+1d4** to your next Pressure Points attack or Save DC against it before your next turn.
+- **Read the Body (*Reading Touch*):** Instantly learn if the target is Bloodied, afflicted by conditions/Exhaustion, impaired, or running active physical/Qi buffs—and gain **+1d4** to your next Pressure Points attack or Save DC against it within 1 minute.
 
 ### Numbing Point *(Base Point)*
-**Trigger:** Touch the Point | **Save:** None | **Duration:** Until start of your next turn
+**Trigger:** Touch the Point | **Save:** None | **Duration:** 1 minute
 Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Leg** (`-10 ft` Speed and no Opportunity Attacks), **Numb Breath** (`-1d4` on next save or ability check), **Numb Grip** (Disadvantage on the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object before the effect ends), or **Numb Reflex** (Disadvantage on the next Dexterity save or Dexterity [Acrobatics] check before the effect ends).
 
 ---
@@ -45,23 +46,23 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 ## Mortal Realm Talents (CL 1+)
 
 ### Point Talents
-- **Breath-Catching Point:** No save; target has **Disadvantage on its next Constitution save** (including Concentration, breath weapons, or poison) until your next turn.
-- **Grip-Severing Point:** Con save or target **drops one held object** (Advantage if two-handed; Disadvantage on next attack with it even on save).
-- **Stance-Breaking Point:** Str or Dex save (target's choice) or choose: **Prone**, **pushed 5 ft**, **no Reactions**, or **Speed 0** until your next turn (`-10 ft` Speed on save).
-- **Speech-Knot Point:** Con save when target next tries to speak/use a Verbal component before your next turn—on fail, speech stutters and the Verbal ability fails (action/CP not wasted, must switch action or stop).
-- **Eye-Watering Point:** No save; target has **Disadvantage on Perception and ranged attacks** (or attacks past 10 ft) until your next turn.
-- **Weak Pulse Point:** No save; the next healing or Temp HP the target receives before your next turn is **reduced by `PB + key mod`**.
+- **Breath-Catching Point:** No save; target has **Disadvantage on its next Constitution save** (including Concentration, breath weapons, or poison) within 1 minute.
+- **Grip-Severing Point:** Con save or target **drops one held object** (Advantage if two-handed; Disadvantage on its next attack within 1 minute even on a save).
+- **Stance-Breaking Point:** Str or Dex save (target's choice) or choose: **Prone**, **pushed 5 ft**, **no Reactions**, or **Speed 0**, the last two for up to 1 minute, with a new save at the end of each of its turns against Strength (`-10 ft` Speed until your next turn on a save).
+- **Speech-Knot Point:** Con save when target next tries to speak/use a Verbal component within 1 minute—on fail, speech stutters and the Verbal ability fails (action/CP not wasted, must switch action or stop).
+- **Eye-Watering Point:** No save; target has **Disadvantage on Perception and ranged attacks** (or attacks past 10 ft) for up to 1 minute, with a Constitution save at the end of each of its turns.
+- **Weak Pulse Point:** No save; the next healing or Temp HP the target receives within 1 minute is **reduced by `PB + key mod`**.
 
 ### Seal Talents *(Consume 1 Point on Target)*
-- **Joint Seal:** Str save or disable one limb until the end of the target's next turn (leg = half Speed; arm = disarmed and no Reactions; wing = cannot fly).
-- **Breath Seal:** Con save or cannot speak/use Verbal components and rolls Concentration saves with **Disadvantage** until end of target's next turn (no Opportunity Attacks on save).
-- **Falling Gate Seal:** Dex save or falls **Prone and cannot stand** until the start of your next turn (still falls Prone on save).
-- **Grip Seal:** Str save or the target drops what it holds and loses its Reactions until the end of its next turn (on a save, Disadvantage on its next attack).
+- **Joint Seal:** Str save or disable one limb for up to 1 minute, with a new save at the end of each of its turns (leg = half Speed; arm = disarmed and no Reactions; wing = cannot fly).
+- **Breath Seal:** Con save or cannot speak/use Verbal components and rolls Concentration saves with **Disadvantage** for up to 1 minute, with a new save at the end of each of its turns (no Opportunity Attacks on save).
+- **Falling Gate Seal:** Dex save or falls **Prone and cannot stand** for up to 1 minute, with a new save at the end of each of its turns (still falls Prone on save).
+- **Grip Seal:** Str save or the target drops what it holds and loses its Reactions for up to 1 minute, with a new save at the end of each of its turns (on a save, Disadvantage on its next attack within 1 minute).
 
 ### Counterpoints & Diagnostics
 - **Intercepting Tap *(Reaction when hit in melee, expend Focus)*:** Make a *Precision Contact* attack; on a hit, reduce incoming damage by **`PB + key mod`** and apply 1 Point (`-2` damage on miss).
 - **Retaliatory Nerve *(Reaction when missed in melee, expend Focus)*:** Make a *Precision Contact* attack dealing normal damage + 1 Point.
-- **Patient Hand *(Focus)*:** Dodge or Search within 30 ft of a foe to **regain Martial Focus** and gain Advantage on your next attack against it by the end of your next turn.
+- **Patient Hand *(Focus)*:** Dodge or Search within 30 ft of a foe to **regain Martial Focus** and gain Advantage on your next attack against it within 1 minute.
 - **Pulse Diagnosis & Gentle Release *(Diagnostic, Action Touch)*:** Read disease, poison, meridians or hidden wounds (Medicine DC 10/15/20). Touch an ally to stabilize it, heal `PB` HP and repeat one save against Poisoned or Frightened.
 
 ---
@@ -71,17 +72,17 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 ### Realm Evolutions
 **Prerequisite:** CL 5+
 - **Meridian-Sight Touch:** Your Pressure Points affect Constructs, Undead, Elementals, Plants, and Spirits by reading their animating hinges and Qi seams.
-- **Meridian Flick:** While holding Martial Focus (or spending 1 CP/Stamina), project fingertip Qi-needles so your **Precision Contact reach extends to 15 feet** (`30 ft` in *Chamber of Nine Gates*, `60 ft` in *Sovereign Nine-Gate Hand*).
+- **Meridian Flick:** While holding Martial Focus (or for 1 minute after spending 1 CP/Stamina), project fingertip Qi-needles so your **Precision Contact reach extends to 15 feet** (`30 ft` in *Chamber of Nine Gates*, `60 ft` in *Sovereign Nine-Gate Hand*).
 - **Twin Gate Method:** Stack up to **2 Pressure Points** on the same creature (choose whether a new hit stacks the second Point or consumes 1 to trigger a Seal).
 
 ### Foundation Points, Seals & Counterpoints
 **Prerequisite:** CL 5+
-- **Qi-Needle Tap *(Point, Meridian)*:** Con save or **suppress one active body-, movement-, or breath-enhancing buff** on the target until the start of your next turn.
-- **Locked Breath Method *(Seal, Meridian; Prereq: Breath Seal)*:** Con save or target cannot speak/chant/roar/use Verbal abilities until end of its next turn AND must make an immediate **Concentration save** vs your DC.
-- **Soft Paralysis Tap *(Seal, Meridian)*:** Con save or **Restrained** until the start of your next turn (**Speed 0** even on a save).
+- **Qi-Needle Tap *(Point, Meridian)*:** Con save or **suppress one active body-, movement-, or breath-enhancing buff** on the target for 1 minute.
+- **Locked Breath Method *(Seal, Meridian; Prereq: Breath Seal)*:** Con save or target cannot speak/chant/roar/use Verbal abilities for up to 1 minute, with a new save at the end of each of its turns, AND must make an immediate **Concentration save** vs your DC.
+- **Soft Paralysis Tap *(Seal, Meridian)*:** Con save or **Restrained** for up to 1 minute, with a new save at the end of each of its turns (**Speed 0** until the start of your next turn even on a save).
 - **Empty-Hand Anesthetic *(Point, Diagnostic)*:** Touch a willing ally for **`PB + key mod` Temp HP** and Advantage on its next save vs Frightened or pain.
 - **Stolen Pulse Step *(Point)*:** Move **10 feet** (or half Speed if target already bore your Point) without provoking Opportunity Attacks from the target.
-- **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or the target is disarmed and has **`−2 AC`** until the end of its next turn.
+- **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or the target is disarmed and has **`−2 AC`** for 1 minute.
 - **Interrupting Point *(Counterpoint, Reaction within 30 ft when marked foe casts/activates an ability, expend Focus)*:** Con save or its activation **stutters and delays** until after the current turn—disrupting timing and wasting combo windows (`+2d6` Psychic, `3d6` CL 10, `4d6` CL 15, nerve-jolt on fail).
 - **Needle Meets Blade *(Counterpoint, Reaction when marked foe hits you in melee, expend Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15); if reduced to 0, apply 1 Point to the attacker.
 
@@ -98,9 +99,9 @@ Glowing acupuncture star-maps and invisible alignment lines fill the air around 
 
 ### Core Meridian Arts
 **Prerequisite:** CL 10+
-- **Technique-Closing Point *(Seal, Meridian; Prereq: Interrupting Point)*:** Con or Wis save (target's choice) or target **cannot use one observed non-Secret talent, spell, or stance** until the end of its next turn (takes `3d8` Force nerve-backlash if it saves and still uses it).
+- **Technique-Closing Point *(Seal, Meridian; Prereq: Interrupting Point)*:** Con or Wis save (target's choice) or target **cannot use one observed non-Secret talent, spell, or stance** for 1 minute (takes `3d8` Force nerve-backlash if it saves and still uses it).
 - **Nine-Needle Cascade *(Point, Meridian)*:** On *Touch the Point*, bounce a Qi-needle to 1 additional enemy within 10 feet of the target (Dex save or suffer *Numbing Point* + `2d8` Force; expend Focus to apply the same **Seal** to both marked foes).
-- **Reversing Pulse *(Counterpoint, Reaction within 30 ft)*:** When a marked foe would heal, gain Temp HP, or end a condition, Con save or **halve the healing/Temp HP** or delay the condition-end until the end of its next turn.
+- **Reversing Pulse *(Counterpoint, Reaction within 30 ft)*:** When a marked foe would heal, gain Temp HP, or end a condition, Con save or **halve this and every healing/Temp HP** for 1 minute, or keep the condition on it for 1 minute more.
 - **Life Gate Touch *(Diagnostic, Action Touch, 2 CP or expend Focus; Prereq: Gentle Release)*:** Willing ally immediately spends 1 Hit Die (`+key mod` HP), ends Poisoned/Frightened/ordinary Paralyzed, **or** drops 1 Exhaustion level (1/LR).
 - **Meridian Diagram Memory *(Diagnostic, Action, Touch)*:** Map a creature (Medicine DC 10). Recognize its disguises and possession, gain Advantage on your next *Precision Contact* against it and give it Disadvantage on its next Seal save.
 
@@ -117,8 +118,8 @@ Nine spectral starlight needles orbit your hands as every meridian on the battle
 
 ### Sovereign Meridian Techniques
 **Prerequisite:** CL 15+
-- **Shut the Heaven Gate *(Seal, Meridian)*:** Con save or target is **Stunned** until the start of your next turn (**Dazed**—no Reactions, only Action OR Bonus Action—even on a successful save). Deals **`+4d10` Force** shock on a failed save.
-- **Steal the Breath Between Actions *(Counterpoint, Reaction within 60 ft, expend Focus, 1/LR)*:** When a marked foe takes a Bonus Action or Reaction, Wis save or the Bonus Action/Reaction **fails and is wasted** (blocks further Bonus Actions/Reactions until end of its next turn on save).
+- **Shut the Heaven Gate *(Seal, Meridian)*:** Con save or target is **Stunned** for up to 1 minute, with a new save at the end of each of its turns (**Dazed**—no Reactions, only Action OR Bonus Action—until the start of your next turn even on a successful save). Deals **`+4d10` Force** shock on a failed save.
+- **Steal the Breath Between Actions *(Counterpoint, Reaction within 60 ft, expend Focus, 1/LR)*:** When a marked foe takes a Bonus Action or Reaction, Wis save or the Bonus Action/Reaction **fails and is wasted** (on a save it blocks further Bonus Actions/Reactions for up to 1 minute, with a new save at the end of each of its turns against Wisdom).
 - **Meridian Stillness Field *(Domain, Action, 60 ft, 30-ft radius, Conc 1 min, 4 CP/Stamina or Expend Focus + 2 CP; Prereq: Chamber of Nine Gates)*:** Marked enemies inside suffer `-15 ft` Speed, cannot take Reactions, cannot regain HP above half, and roll saves against your Seals with **Disadvantage**; they take **`2d8` Force** at the start of their turn, and the first time each round a marked enemy inside activates a non-Secret technique, it makes a Constitution save or takes **`2d8 + key mod` Psychic or Force damage** and cannot take Reactions until the start of its next turn.
 - **Return the Broken Pulse *(Diagnostic, Action Touch, 6 CP, 1/LR; Prereq: Life Gate Touch)*:** Strike the life-gate of a creature dead within the last round—if its soul is free and willing (and not dead of old age/destroyed), it snaps back to life with **`PB × 5` HP**.
 
@@ -129,8 +130,8 @@ Nine spectral starlight needles orbit your hands as every meridian on the battle
 ### The Point Between Heartbeats
 **Prerequisite:** CL 17+, *Sovereign Nine-Gate Hand*, GM approval | **Action** | **Range:** 90 ft | **Cost:** Expend Focus + 6 CP/Stamina | **1/Week**
 You touch the impossible silent instant before an enemy's next breath even begins. Target one creature you can perceive—it makes a Constitution saving throw:
-- **Failed Save:** Takes **`14d10` Force/Psychic** nerve-shock and is **Totally Sealed** until the end of its next turn: **Paralyzed**, loses Concentration, all non-Secret buffs/stances/CP recovery suppressed, no Reactions/Bonus Actions/Legendary Actions, and the next attack that hits it is an **automatic Critical Hit** (`+6d10` Force or Psychic).
-- **Successful Save:** Takes `7d10` Force/Psychic and is **Partially Sealed** until the start of your next turn: no Reactions, Speed halved, Disadvantage on Concentration saves, and the next attack against it has Advantage.
+- **Failed Save:** Takes **`14d10` Force/Psychic** nerve-shock and is **Totally Sealed** for up to 1 minute, with a new save at the end of each of its turns: **Paralyzed**, loses Concentration, no CP recovery, no Reactions/Bonus Actions/Legendary Actions, and the next attack that hits it is an **automatic Critical Hit** (`+6d10` Force or Psychic). Its non-Secret buffs and stances are suppressed for 1 minute.
+- **Successful Save:** Takes `7d10` Force/Psychic and is **Partially Sealed** for up to 1 minute, with a new save at the end of each of its turns: no Reactions, Speed halved, Disadvantage on Concentration saves. The next attack against it within 1 minute has Advantage.
 
 ---
 

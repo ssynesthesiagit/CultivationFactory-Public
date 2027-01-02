@@ -35,7 +35,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Spear Intent",
         "type": "mark",
@@ -66,7 +66,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Spear Intent",
         "type": "mark",
@@ -99,7 +99,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Spear Intent",
         "type": "mark",
@@ -130,7 +130,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Spear Intent",
         "type": "mark",
@@ -178,7 +178,41 @@
    "kind": "instant"
   },
   "target": null,
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Spear Intent",
+    "by": "self",
+    "again": true,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "choose": false,
+      "prefer": "nearest",
+      "range_from_user": false,
+      "sight": false,
+      "exclude_first": true,
+      "behind_first": {
+       "shape": "line",
+       "size_ft": 10
+      },
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Spear Intent",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "TAL_SPEAR_COILING_SOFT_SPEAR": {
   "activation": {
@@ -443,22 +477,30 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
-          "option": "Stunned"
+          "option": "Stunned",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "condition",
           "condition": "held_fast",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
-          "option": "Speed 0"
+          "option": "Speed 0",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "No Reactions"
          },
@@ -466,7 +508,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "both",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Held at Distance"
          },
@@ -484,8 +526,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor",
+          "success_rounds": 10,
           "menu": "spear_pinned_heaven",
           "option": "Defense Suppressed",
           "spares_secret": true
@@ -495,7 +536,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "menu": "spear_pinned_heaven",
           "option": "Spear Intent"
@@ -506,15 +547,19 @@
           "type": "condition",
           "condition": "held_fast",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Speed 0",
-          "menu_success": true
+          "menu_success": true,
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "No Reactions",
           "menu_success": true
@@ -523,7 +568,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "both",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Held at Distance",
           "menu_success": true
@@ -542,8 +587,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor",
+          "success_rounds": 10,
           "menu": "spear_pinned_heaven",
           "option": "Defense Suppressed",
           "menu_success": true,
@@ -554,7 +598,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "menu": "spear_pinned_heaven",
           "option": "Spear Intent",
@@ -655,22 +699,30 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
-          "option": "Stunned"
+          "option": "Stunned",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "condition",
           "condition": "held_fast",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
-          "option": "Speed 0"
+          "option": "Speed 0",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "No Reactions"
          },
@@ -678,7 +730,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "both",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Held at Distance"
          },
@@ -696,8 +748,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor",
+          "success_rounds": 10,
           "menu": "spear_pinned_heaven",
           "option": "Defense Suppressed",
           "spares_secret": true
@@ -707,7 +758,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "menu": "spear_pinned_heaven",
           "option": "Spear Intent"
@@ -718,15 +769,19 @@
           "type": "condition",
           "condition": "held_fast",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Speed 0",
-          "menu_success": true
+          "menu_success": true,
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "No Reactions",
           "menu_success": true
@@ -735,7 +790,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "both",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "menu": "spear_pinned_heaven",
           "option": "Held at Distance",
           "menu_success": true
@@ -754,8 +809,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor",
+          "success_rounds": 10,
           "menu": "spear_pinned_heaven",
           "option": "Defense Suppressed",
           "menu_success": true,
@@ -766,7 +820,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "menu": "spear_pinned_heaven",
           "option": "Spear Intent",
@@ -886,7 +940,7 @@
       "applies_to": "enemies_in_area",
       "mark": "Spear Intent",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -1003,7 +1057,11 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "STR",
+          "when": "end"
+         }
         }
        ]
       }
@@ -1061,17 +1119,16 @@
        "mark": "Spear Intent",
        "effects": [
         {
-         "type": "disadvantage",
+         "type": "condition",
+         "condition": "concentration_mode",
          "applies_to": "target",
-         "on": "the resulting Concentration saving throw",
-         "roll_target": {
-          "kind": "concentration",
-          "next": false,
-          "preview": {
-           "kind": "save",
-           "group": "the resulting concentration saving throw"
+         "condition_data": {
+          "label": "Broken rhythm: Disadvantage on Concentration saves",
+          "rule": {
+           "concentration_mode": "DISADVANTAGE"
           }
-         }
+         },
+         "duration": "one_minute"
         }
        ]
       }
@@ -1245,13 +1302,17 @@
         "mark": "Spear Intent",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_miss": []
@@ -1344,7 +1405,7 @@
       "mark": "Spear Intent",
       "applies_to": "creatures_in_area",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1388,7 +1449,7 @@
       "applies_to": "target",
       "deferred": true,
       "duration": {
-       "kind": "until_start_of_next_turn"
+       "kind": "one_minute"
       },
       "mark": "Spear Intent",
       "type": "mark"
@@ -1867,8 +1928,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor_start",
+          "success_rounds": 10,
           "spares_secret": true
          }
         ],
@@ -1952,8 +2012,7 @@
           ],
           "choose_instance": true,
           "on_success": "suppress",
-          "success_rounds": 1,
-          "until": "actor_start",
+          "success_rounds": 10,
           "spares_secret": true
          }
         ],
@@ -2065,7 +2124,7 @@
         "mark": "Spear Intent",
         "applies_to": "creatures_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -2086,7 +2145,7 @@
        "force"
       ],
       "attacker_scope": "anyone",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "applies_to": "enemies_in_area"
@@ -2165,15 +2224,19 @@
        {
         "applies_to": "creatures_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "one_minute"
         },
         "mark": "Spear Intent",
         "type": "mark"
        },
        {
         "applies_to": "creatures_in_area",
-        "duration": "until_start_of_your_next_turn",
-        "type": "reaction_denied"
+        "duration": "one_minute",
+        "type": "reaction_denied",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2230,15 +2293,19 @@
          {
           "applies_to": "creatures_in_area",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           },
           "mark": "Spear Intent",
           "type": "mark"
          },
          {
           "applies_to": "creatures_in_area",
-          "duration": "until_start_of_your_next_turn",
-          "type": "reaction_denied"
+          "duration": "one_minute",
+          "type": "reaction_denied",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -2685,7 +2752,7 @@
          "type": "speed",
          "applies_to": "target",
          "flat": -10,
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute"
         }
        ],
        "on_success": []
@@ -2703,7 +2770,11 @@
         {
          "type": "reaction_denied",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "DEX",
+          "when": "end"
+         }
         }
        ],
        "on_success": []
@@ -2722,7 +2793,11 @@
          "type": "held_at_distance",
          "applies_to": "target",
          "mode": "closer",
-         "duration": "until_start_of_your_next_turn"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "DEX",
+          "when": "end"
+         }
         }
        ],
        "on_success": []
@@ -2730,7 +2805,7 @@
      ]
     },
     {
-     "label": "Apply Spear Intent",
+     "label": "Turn Its Next Blow Aside",
      "effects": [
       {
        "type": "save",
@@ -2738,12 +2813,14 @@
        "dc": "technique_save_dc",
        "on_fail": [
         {
-         "type": "mark",
-         "mark": "Spear Intent",
+         "type": "disadvantage",
          "applies_to": "target",
-         "duration": {
-          "kind": "until_end_of_next_turn"
-         }
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "on": "its next attack roll",
+         "duration": "one_minute"
         }
        ],
        "on_success": []
@@ -2894,7 +2971,7 @@
          "mark": "Spear Intent",
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "one_minute"
          }
         }
        ]
@@ -3465,7 +3542,7 @@
           "applies_to": "target",
           "mark": "Spear Intent",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -3591,15 +3668,23 @@
     ],
     "after": [
      {
-      "type": "speed",
+      "type": "condition",
+      "condition": "held_fast",
       "applies_to": "target",
-      "becomes": 0,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      },
      {
       "type": "target_resistance_ignored",
@@ -3609,12 +3694,12 @@
        "force"
       ],
       "attacker_scope": "anyone",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "deny_teleport",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "applies_to": "enemies_in_area"
@@ -3805,7 +3890,7 @@
       "mark": "Spear Intent",
       "applies_to": "creatures_in_area",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -3886,7 +3971,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -3951,7 +4036,7 @@
           "mark": "Spear Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]

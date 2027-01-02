@@ -18,6 +18,7 @@
 ## Core Protection Rules
 
 - **Aegis:** A personal protective enchantment placed on one creature (max 1 Aegis per creature from you; lasts 1 hour with Concentration, or **Persistent** for **+2 CP** with no Concentration).
+- **Layer on Layer:** In a fight, each Aegis of yours lays on a layer at the start of each of your turns, up to three. The next damage its bearer takes is **`PB`** less for each layer and takes the layers with it. Then they begin anew.
 - **Succor:** A clutch **Reaction** (range **300 ft**, or 1 mile with *Succor Adept*) triggered by sacrificing one of your **Persistent Aegises** on a protected ally to save them from an attack, failed save, or lethal strike.
 - **Ward & Barrier:** A stationary protected area (`20-ft radius × 10-ft tall` cylinder at Mortal, scaling to `25 ft` Foundation, `30 ft` Core, `40 ft` Nascent; Concentration 1 min, or **Persistent** for **+2 CP**). You maintain 1 active Ward at a time. A **Barrier** physically blocks movement, attacks, breath weapons, projectiles, and ghost strikes crossing its edge (does not stop teleportation, gaze, or internal effects unless augmented).
 

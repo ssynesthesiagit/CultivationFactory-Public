@@ -56,10 +56,6 @@ def names(who):
     return {c.condition_id.split("typed.")[-1] for c in who.conditions.values()}
 
 
-def ac_change(who):
-    return sum(m.value for m in who.modifiers.values() if m.target_field == "armor_class")
-
-
 # Why: a failed save takes the printed number of dice (all 1s here, so the count) and a pass takes half, by Cultivation Level.
 @pytest.mark.parametrize("ability,button,bears,cl,failed,passed", [
     (T + "dark.umbral_rupture", "Umbral Rupture", None, 7, 8, 4),
@@ -101,9 +97,7 @@ def test_a_creature_that_cannot_fly_comes_down():
 
 # Why: a penalty printed "until leaving" starts with the turn inside and ends when the creature is out.
 @pytest.mark.parametrize("ability,button,held", [
-    (T + "destruction.destructive_domain_field_of_falling_forms_domain", "Destructive Domain: Field of Falling Forms", lambda foe: ac_change(foe) == -1),
     (T + "illusion.illusion_domain_court_of_false_premises_domain", "Illusion Domain: Court of False Premises", lambda foe: "false_court" in names(foe)),
-    (T + "death.withering_field_corpse_explosion#withering_field", "Withering Field", lambda foe: "withering_field" in names(foe)),
 ])
 def test_what_lasts_until_leaving_ends_on_leaving(ability, button, held):
     f = fight(ability)

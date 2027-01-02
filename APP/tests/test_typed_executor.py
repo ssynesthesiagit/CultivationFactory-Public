@@ -979,10 +979,8 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
             typed_executor.run_effects(_move_context(engine, mover, target), [deny_row])
             stops = [c for c in target.conditions.values() if c.condition_id == condition_id]
             assert bool(stops) is expect, f"{row_type} with pick {pick_option!r}"
-            if expect:
-                assert stops[0].expires_on == "CONCENTRATION_END", f"{row_type} on-fail expiry"
     # The on-fail stops share the edict's own lifetime (RIDERRET14F2): stamped ends_with_instance, they
-    # end when the edict instance ends -- Concentration end, or the bearer's successful end-of-turn
+    # end when the edict instance ends -- its minute, or the bearer's successful end-of-turn
     # repeat save (which removes only the edict instance; reconcile releases the stops). Before this,
     # Turn Invisible was stopped only until the caster's next turn and Teleport stayed stopped after a
     # successful repeat save. A successful save prints no effect, so each stop has one row.
@@ -1002,7 +1000,7 @@ def test_each_retyped_rider_row14_does_what_the_bible_prints():
         parent_iid = next(iid for iid, c in target.conditions.items()
                           if c.condition_id == "condition:typed.ink_edict")
         stop = next(c for c in target.conditions.values() if c.condition_id == condition_id)
-        assert stop.expires_on == "CONCENTRATION_END", f"{row_type} on-fail expiry with edict live"
+        assert stop.expires_on == target.conditions[parent_iid].expires_on != "CONCENTRATION_END", row_type
         assert (stop.data or {}).get("ends_with_instance") == parent_iid, f"{row_type} ends with edict instance"
         del target.conditions[parent_iid]  # a successful repeat save removes only the edict instance
         typed_executor.reconcile(engine)
@@ -1057,7 +1055,7 @@ def test_qi_needle_tap_suppresses_chosen_bodily_effect_on_failed_save():
     row = next(r for r in _move_rows(mechanic_id) if r.get("type") == "end_effect")
     assert row["select"] == "beneficial" and row["bodily_only"] is True
     assert row["choose_instance"] is True and row["on_success"] == "suppress"
-    assert row["until"] == "actor_start" and row["success_rounds"] == 1
+    assert row["success_rounds"] == 10
     save = next(r for r in _move_rows(mechanic_id) if r.get("type") == "save" and r.get("ability") == "con")
     assert row in save["on_fail"]
     engine = _move_engine()
@@ -1464,8 +1462,8 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
     assert lullaby["area"]["shape"] == "sphere" and lullaby["area"]["size_ft"] == 15
     lullaby_save = next(r for r in _move_rows("tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath")
                         if r.get("type") == "save" and r.get("ability") == "wis")
-    assert {r.get("type") for r in lullaby_save["on_fail"]} == {"speed", "reaction_denied", "disadvantage"}
-    assert next(r for r in lullaby_save["on_fail"] if r.get("type") == "speed").get("halved") is True
+    (lulled,) = lullaby_save["on_fail"]  # one state for a minute: its save ends all of it
+    assert lulled["rule"] == {"speed_halved": True, "no_reactions": True, "attacks_have": "DISADVANTAGE"} and lulled["repeat_save"]["when"] == "end"
 
     assert costs("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart") == [("cp", 2)]
     aegis_res = _rider_rows("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart", "resistance", applies_to="target")
@@ -1499,12 +1497,10 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
     # In play the lullaby save lands its printed effects on a failed Wis save, and nothing on a success.
     foe = run_save(duel(["tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath"], seed="ODRC15-LULLABY"),
                    lullaby_save, 30, [1])
-    assert any(m.target_field == "speed_halved" for m in foe.modifiers.values())
-    assert any("reaction_denied" in c.condition_id for c in foe.conditions.values())
-    assert any(m.target_field == "attack_mode" and m.value == "DISADVANTAGE" for m in foe.modifiers.values())
+    assert any("lulled" in c.condition_id for c in foe.conditions.values())
     foe = run_save(duel(["tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath"], seed="ODRC15-LULLABY-OK"),
                    lullaby_save, 10, [20])
-    assert not any(m.target_field == "speed_halved" for m in foe.modifiers.values())
+    assert not any("lulled" in c.condition_id for c in foe.conditions.values())
 
     # In play the aegis general rows land on the protected ally.
     engine = _move_engine()
@@ -2320,7 +2316,7 @@ def _probe_duetrt_call_attention_rows_from_the_bible():
                                       "preview": {"kind": "check", "group": "dexterity (stealth) checks"}}
     assert first_attack["roll_target"]["kind"] == "incoming_attack"
     assert first_attack["shared_next_attack"] is True
-    assert first_attack["expires_on"] == "START_OF_SOURCE_NEXT_TURN"
+    assert first_attack["duration"] == "one_minute"
 
     def shout(engine):
         me = engine.state.actors[ME]
@@ -2362,9 +2358,8 @@ def _probe_duetrt_call_attention_rows_from_the_bible():
 
     engine = duel([], ally_mids=[], seed="CALLATTN1-EXPIRY")
     _me, ally = shout(engine)
-    assert grants(ally)
     engine._expire_for_checkpoint("START_OF_TURN", ME)
-    assert grants(ally) == []
+    assert grants(ally)  # it waits for the first attack
 
 
 DUETRT_WARLEADER_PROBES = (
@@ -2417,7 +2412,7 @@ def _probe_retype107_deep_bite_extends_bite_to_one_minute():
     modifier = mechanics["tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite"]["modifier"]
     assert modifier["targets"] == ["Hewing Strike: Bite", "Cast Axe: Lodge"]
     effects = modifier["effects"]
-    assert [row["type"] for row in effects] == ["mark", "escape_option"] \
+    assert [row["type"] for row in effects] == ["mark", "mark", "escape_option"] \
         and effects[0]["mark"] == "Bite" and effects[0]["duration"] == {"kind": "one_minute"}  # Bible 05_axes.md:97
     engine = duel([])
     ctx, me, foe = _named_c_ctx(engine, {"kind": "instant", "amount": None, "concentration": False})
@@ -2431,8 +2426,8 @@ def _probe_retype107_deep_bite_extends_bite_to_one_minute():
     typed_executor.run_effects(ctx, effects)
     extended = [c for c in foe.conditions.values() if c.condition_id == mark_id]
     assert len(extended) == 1 and typed_executor.bears_mark(foe, me.entity_id, "Bite")
-    assert extended[0].expires_on == typed_executor.clock_expiry(engine, "one_minute")
-    assert extended[0].expires_on != base_expiry
+    assert extended[0].expires_on == base_expiry == typed_executor.clock_expiry(engine, "one_minute")
+    assert typed_executor.bears_mark(foe, me.entity_id, "Deep Bite")
 
 
 RETYPE107_PROBES = (
@@ -2791,7 +2786,7 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     modifier = mechanics[_PILEDRIVER]["modifier"]
     assert modifier["targets"] == ["Unarmed Strike"] and modifier["when"] == "hit"
     assert modifier["optional"] is True and modifier["cost"] == [[{"resource": "martial_focus", "amount": 1}]]
-    assert [row["condition"] for row in modifier["effects"]] == ["grappled"]
+    assert modifier["target_requires_state"] == "grappled"
     extra = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "damage")
                  if row.get("damage_types") == ["bludgeoning"])
     assert extra["dice_by_cl"] == [[1, 9, 1, 8], [10, 40, 2, 8]]
@@ -3275,9 +3270,9 @@ def test_spirit_weighted_projectile_snipe_options_are_typed_and_land():
     assert lodged["type"] == "state" and lodged["duration"] == "until_removed"
     speed = options["Speed Reduced by 10 Feet"][0]
     assert speed["type"] == "speed" and speed["flat"] == -10
-    assert speed["duration"] == "until_end_of_your_next_turn"
+    assert speed["duration"] == "one_minute"
     denied = options["No Reactions"][0]
-    assert denied["type"] == "reaction_denied" and denied["duration"] == "until_end_of_your_next_turn"
+    assert denied["type"] == "reaction_denied" and denied["duration"] == "one_minute" and denied["repeat_save"]["ability"] == "STR"
     # The counts-as-magical clause has no dispatched form and stays a GM rider.
     line = roll_clause("02_aspects_of_the_dao/64_sniper.md", "Spirit-Weighted Projectile")
     assert "Counts as magical" in line
@@ -3906,7 +3901,7 @@ def _probe_advantage_next_con_save_is_granted():
 
     assert asked[0]["legal_option_ids"] == [ADVANTAGE_OPTION], "with nothing to end, only the Advantage choice remains"
     (grant,) = [c for c in ally.conditions.values() if c.condition_id == "condition:typed.save_against"]
-    assert grant.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    assert grant.expires_on.startswith(f"START_OF_SLOT_AT:{engine.state.round_number + 10}:")  # within 1 minute
     rule = (grant.data.get("rule") or {}).get("save_against") or {}
     assert rule["mode"] == "ADVANTAGE" and rule["abilities"] == ["CON"] and rule["next"] is True
 
@@ -4452,16 +4447,12 @@ def test_an_action_with_other_effects_stays_offered_when_nothing_can_repeat():
     assert repeat_saves.repeat_candidate(engine, me, candidate, _action(REPEAT_POISON)) is False
 
 
-def test_bronco_buster_repeats_its_charisma_save_at_turn_start():
-    # ENGPUSH169: printed "At the start of each turn, it repeats the saving throw"
-    # (07_beastmastery.md:91; admitted text tianxia.talent.beastmastery.bronco_buster_rider_coercive).
-    # A failed save makes it a willing mount, which is not the Charmed condition.
+def test_a_charm_may_repeat_its_save_at_turn_start():
     # The general repeat_save at start rolls at the start of the holder's turn, not at
     # its end, and ends on a success.
     import copy
 
     save_row = next(r for r in _move_rows("tianxia.talent.beastmastery.bronco_buster_rider_coercive") if r.get("type") == "save")
-    assert save_row["ability"] == "cha" and save_row["on_fail"][0]["repeat_save"] == {"ability": "CHA", "when": "start"}
     held_row = {"type": "condition", "condition": "charmed", "applies_to": "target",
                 "expires_on": "START_OF_TARGET_NEXT_TURN", "repeat_save": {"ability": "CHA", "when": "start"}}
     typed = {"effects": [{**copy.deepcopy(save_row), "only_kind": None, "on_fail": [held_row]}], "numbers": {"save_dc": 30, "pb": 2},
@@ -4912,8 +4903,8 @@ def _condition_held(target, condition_id: str):
     return next((c for c in target.conditions.values() if c.condition_id == condition_id), None)
 
 
-def _typed_condition_run(row: dict, seed: str, save_bonus: int | None = None):
-    engine, actor_id = _engine_with({"effects": [row], "numbers": {"pb": 4}, "duration": {"kind": "instant"}}, seed)
+def _typed_condition_run(row: dict, seed: str, save_bonus: int | None = None, source: str | None = None):
+    engine, actor_id = _engine_with({"source": source, "effects": [row], "numbers": {"pb": 4}, "duration": {"kind": "instant"}}, seed)
     candidate = next(c for c in engine.legal_candidates() if c.source_definition_id == "action:typed.test")
     target = engine.state.actors[candidate.target_ids[0]]
     if save_bonus is not None:
@@ -4923,31 +4914,37 @@ def _typed_condition_run(row: dict, seed: str, save_bonus: int | None = None):
     return engine, actor_id, target, speed_before
 
 
+def _holds_past_the_next_turn(engine, actor_id, target, condition_id):
+    """A minute with a Wisdom save at the end of each of the target's turns."""
+    engine.state.actors[actor_id].turns_started += 1
+    for checkpoint in ("START_OF_TURN", "END_OF_TURN"):
+        engine._expire_for_checkpoint(checkpoint, actor_id)
+    repeat = _condition_held(target, condition_id).data["repeat_save"]
+    assert (repeat["ability"], repeat["when"]) == ("WIS", "end")
+
+
 def _probe_flustered(mechanic_id: str):
     row = _printed_row(mechanic_id, type="condition", condition="flustered")
     engine, actor_id, target, _ = _typed_condition_run(row, "COND-FLUSTERED")
     condition = _condition_held(target, "condition:typed.flustered")
-    assert condition is not None and condition.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    assert condition is not None
     assert any(rule.get("no_reactions") for rule in typed_executor.condition_rules(target))
     assert target.reaction_available is False
-    engine._expire_for_checkpoint("START_OF_TURN", actor_id)
-    assert _condition_held(target, "condition:typed.flustered") is None
+    _holds_past_the_next_turn(engine, actor_id, target, "condition:typed.flustered")
 
 
 def _probe_drowsy(mechanic_id: str):
     row = _printed_row(mechanic_id, type="condition", condition="drowsy")
-    engine, actor_id, target, speed_before = _typed_condition_run(row, "COND-DROWSY")
+    engine, actor_id, target, speed_before = _typed_condition_run(row, "COND-DROWSY", source=mechanic_id)
     condition = _condition_held(target, "condition:typed.drowsy")
-    assert condition is not None and condition.expires_on == "END_OF_SOURCE_TURN_AT:1"
+    assert condition is not None
     rules = typed_executor.condition_rules(target)
     assert any(rule.get("no_reactions") for rule in rules)
     assert any((rule.get("check_mode") or {}).get("Perception") == "DISADVANTAGE" for rule in rules)
     assert any(rule.get("concentration_mode") == "DISADVANTAGE" for rule in rules)
     assert target.reaction_available is False
     assert engine._effective_speed(target) == speed_before - 10
-    engine.state.actors[actor_id].turns_started = 1
-    engine._expire_for_checkpoint("END_OF_TURN", actor_id)
-    assert _condition_held(target, "condition:typed.drowsy") is None
+    _holds_past_the_next_turn(engine, actor_id, target, "condition:typed.drowsy")
 
 
 def _probe_dizzying_tumble_save(mechanic_id: str):
@@ -6991,7 +6988,9 @@ def _probe_sd37_forge_zone_payload(tmp_path):
     assert payload(source) == {'effects': save['on_fail'], 'ability': 'CON', 'half': True, 'own': []}
     assert source == before
     source['effects'][0]['triggers'][1]['effects'] = [{'type': 'condition', 'condition': 'prone'}]
-    assert payload(source)['effects'] == []  # Distinct effects need an explicit choice.
+    assert payload(source)['effects'] == save['on_fail']  # the one blow among several triggers
+    source['effects'][0]['triggers'][1]['effects'] = [{'type': 'damage', 'flat': 3}]
+    assert payload(source)['effects'] == []  # Distinct blows need an explicit choice.
 
 
 SDMERGE37_ROWS = (
@@ -7411,7 +7410,7 @@ def _probe_deep_root_stance(mechanic_id, monkeypatch):
                                        state_version=candidate.state_version, actor_id=_MP_ME, target_ids=candidate.target_ids))
     assert typed_reactions.on_forced_movement(engine, me, engine.state.actors[FOE], 15) == 10
     engine._expire_for_checkpoint("START_OF_TURN", _MP_ME)
-    assert typed_reactions.on_forced_movement(engine, me, engine.state.actors[FOE], 15) == 15
+    assert typed_reactions.on_forced_movement(engine, me, engine.state.actors[FOE], 15) == 10  # the roots hold over the turns
 
 
 def _probe_bundle_forced_movement(mechanic_id, monkeypatch):

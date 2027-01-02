@@ -1,4 +1,18 @@
 {
+ "SOURCE_BASE_NAILED_TO_THE_VEIN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
  "SOURCE_BASE_SOURCE_PULSE": {
   "activation": {
    "economy": "action",
@@ -502,7 +516,10 @@
     "type": "condition",
     "applies_to": "ally",
     "condition": "stone_shell",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute",
+    "condition_data": {
+     "lasts_while": "unconscious|stunned|paralyzed|petrified|incapacitated"
+    }
    },
    {
     "type": "resistance",
@@ -651,31 +668,36 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "speed",
+      "type": "mark",
+      "mark": "Nailed Down",
       "applies_to": "target",
-      "becomes": 0,
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn"
+      "harmful": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "rule": {
+       "speed_zero": true
+      },
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "lasts_while": "mineral_surface"
      }
     ],
     "on_success": [
      {
-      "type": "speed",
+      "type": "mark",
+      "mark": "Drag of the Vein",
       "applies_to": "target",
-      "flat": -10,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 10,
-      "on": "",
-      "duration": "until_start_of_next_turn"
+      "harmful": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "speed_delta": -10,
+      "lasts_while": "mineral_surface"
      }
     ]
    }
@@ -740,16 +762,18 @@
    "precondition": "",
    "effects": [
     {
-     "type": "reaction_denied",
+     "type": "mark",
+     "mark": "Nailed Hands",
      "applies_to": "target",
-     "flat": 0,
-     "formula": "none",
-     "damage_types": [],
-     "ability": "none",
-     "condition": "none",
-     "distance_ft": 0,
-     "on": "",
-     "duration": "until_start_of_next_turn"
+     "harmful": true,
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     },
+     "rule": {
+      "no_reactions": true
+     },
+     "lasts_while": "marked nailed down"
     }
    ]
   }
@@ -1162,7 +1186,7 @@
            "amount": "pb",
            "consume": "next",
            "vs": "target",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         },
@@ -1176,7 +1200,7 @@
            "amount": "pb",
            "consume": "next",
            "vs": "target",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         }
@@ -1874,11 +1898,37 @@
   },
   "effects": [
    {
+    "type": "state",
+    "name": "palm_on_stone",
+    "label": "Palm on the stone: you feel what moves on it",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "ends_if_incapacitated": true
+   },
+   {
     "type": "gain_sense",
     "sense": "tremorsense",
     "applies_to": "self",
     "range_ft": 30,
-    "duration": "until_start_of_your_next_turn"
+    "duration": "special",
+    "requires_condition": "condition:typed.state.palm_on_stone"
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "forced_moved"
+    ],
+    "by": "any",
+    "on": "self",
+    "while": "palm_on_stone",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.palm_on_stone"
+     }
+    ]
    }
   ]
  },
@@ -2324,10 +2374,18 @@
      "duration": "instant",
      "on_fail": [
       {
-       "type": "healing_reduction",
+       "type": "mark",
+       "mark": "Cut Root",
        "applies_to": "target",
-       "amount": "none",
-       "duration": "until_start_of_your_next_turn"
+       "harmful": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "rule": {
+        "healing_denied": true
+       },
+       "lasts_while": "mineral_surface"
       }
      ],
      "on_success": []
@@ -2381,11 +2439,16 @@
       "on_hit_bonus": null
      },
      {
-      "type": "speed",
+      "type": "mark",
+      "mark": "Circuit's Drag",
       "applies_to": "target",
-      "flat": -10,
-      "formula": "none",
-      "duration": "until_start_of_next_turn"
+      "harmful": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "speed_delta": -20,
+      "lasts_while": "mineral_surface"
      }
     ],
     "self": "mineral_surface"
@@ -2450,7 +2513,10 @@
        "type": "condition",
        "condition": "cannot_teleport",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute",
+       "condition_data": {
+        "lasts_while": "mineral_surface"
+       }
       }
      ],
      "on_success": []

@@ -1,4 +1,44 @@
 {
+ "FIRE_BASE_THE_FIRE_CATCHES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": [
+     "crowded 5 burning",
+     "not burning"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "burning",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "FIRE_BASE_CONFLAGRATION": {
   "activation": {
    "economy": "action",
@@ -95,7 +135,11 @@
       "condition": "burning",
       "distance_ft": 0,
       "on": "",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ],
     "on_success": [
@@ -106,7 +150,11 @@
       "type": "condition",
       "condition": "kindled",
       "applies_to": "target",
-      "duration": "until_start_of_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    },
@@ -229,7 +277,11 @@
       "type": "condition",
       "condition": "burning",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ],
     "on_miss": []
@@ -314,7 +366,11 @@
         "type": "condition",
         "condition": "burning",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ],
       "on_miss": []
@@ -397,7 +453,11 @@
         "type": "condition",
         "condition": "burning",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ],
       "on_miss": []
@@ -477,7 +537,11 @@
         "type": "condition",
         "condition": "burning",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ],
       "on_miss": []
@@ -566,7 +630,11 @@
         "type": "condition",
         "condition": "burning",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ],
       "on_miss": []
@@ -683,7 +751,12 @@
        {
         "type": "condition",
         "applies_to": "target",
-        "condition": "burning"
+        "condition": "burning",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ]
      }
@@ -811,7 +884,8 @@
            {
             "type": "condition",
             "condition": "burning",
-            "applies_to": "target"
+            "applies_to": "target",
+            "duration": "one_minute"
            }
           ],
           "on_success": []
@@ -904,7 +978,7 @@
          "condition": "burning",
          "distance_ft": 0,
          "on": "",
-         "duration": "special"
+         "duration": "one_minute"
         }
        ],
        "on_success": []
@@ -1006,7 +1080,11 @@
           "condition": "burning",
           "distance_ft": 0,
           "on": "",
-          "duration": "special"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "on_success": [
@@ -1038,10 +1116,18 @@
         "ability": "con",
         "on_fail": [
          {
-          "type": "healing_reduction",
-          "amount": "none",
+          "type": "mark",
+          "mark": "White Fire",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "rule": {
+           "healing_denied": true
+          },
+          "lasts_while": "burning"
          }
         ],
         "on_success": []
@@ -1124,7 +1210,7 @@
       "type": "condition",
       "applies_to": "creatures_in_area",
       "condition": "burning",
-      "duration": "special"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -1414,7 +1500,7 @@
       "condition": "burning",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -1573,7 +1659,7 @@
       "condition": "burning",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1707,7 +1793,7 @@
        "named": false,
        "trigger": "hit"
       },
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1789,7 +1875,8 @@
      {
       "type": "condition",
       "condition": "burning",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": "one_minute"
      },
      {
       "type": "change_ground",
@@ -1896,7 +1983,11 @@
       "type": "condition",
       "condition": "kindled",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    },
@@ -1939,8 +2030,8 @@
    "feet": 0
   },
   "duration": {
-   "kind": "until_end_of_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -1959,14 +2050,14 @@
     ],
     "deferred": true,
     "distance_ft": 0,
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "flat": 0,
     "formula": "pb",
     "on": "",
     "on_hit_bonus": {
      "attach_to_attack": true,
      "bound": false,
-     "clause": " with Ignite or a melee attack before the end of your turn",
+     "clause": " with Ignite or a melee attack",
      "limit": "next",
      "named": false,
      "trigger": "hit"
@@ -2120,7 +2211,12 @@
          {
           "type": "condition",
           "applies_to": "target",
-          "condition": "burning"
+          "condition": "burning",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          },
          {
           "type": "choose_effects",
@@ -2179,8 +2275,11 @@
               "on": "",
               "type": "suppress_resistance",
               "applies_to": "target",
-              "duration": "until_start_of_its_next_turn",
-              "expires_on": "START_OF_TARGET_NEXT_TURN"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ]
            }
@@ -2194,7 +2293,12 @@
          {
           "type": "condition",
           "applies_to": "target",
-          "condition": "kindled"
+          "condition": "kindled",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          }
          }
         ],
         "applies_to": "enemies_in_area"
@@ -2659,7 +2763,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": "one_minute"
        }
       ],
       "on_miss": []
@@ -2747,7 +2852,7 @@
       "type": "condition",
       "applies_to": "attacker",
       "condition": "kindled",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -2915,7 +3020,8 @@
        {
         "type": "condition",
         "applies_to": "target",
-        "condition": "burning"
+        "condition": "burning",
+        "duration": "one_minute"
        },
        {
         "type": "suppress_resistance",
@@ -2923,7 +3029,7 @@
         "damage_types": [
          "fire"
         ],
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -2934,7 +3040,8 @@
        {
         "type": "condition",
         "applies_to": "target",
-        "condition": "kindled"
+        "condition": "kindled",
+        "duration": "one_minute"
        }
       ]
      }
@@ -3258,16 +3365,18 @@
     ],
     "after": [
      {
-      "type": "reaction_denied",
+      "type": "state",
+      "name": "heaven_pierced",
+      "label": "Heaven-Piercing Flame Lance: no Reactions",
       "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "rule": {
+       "no_reactions": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "suppress_resistance",
@@ -3275,13 +3384,13 @@
       "damage_types": [
        "fire"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "healing_reduction",
       "applies_to": "target",
       "amount": "none",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "applies_to": "other_creatures_in_area"
@@ -3367,7 +3476,8 @@
        "if_dropped": [
         {
          "duration": {
-          "kind": "until_start_of_next_turn"
+          "kind": "minutes",
+          "amount": 1
          },
          "terrain": "fire terrain",
          "type": "terrain_patch"
@@ -3425,9 +3535,7 @@
        {
         "type": "state",
         "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
-        },
+        "duration": "one_minute",
         "name": "passed_coal",
         "label": "Banked Ember"
        }
@@ -3468,7 +3576,7 @@
       "type": "condition",
       "condition": "kindled",
       "applies_to": "attacker",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "lent_to": "passed_coal",
@@ -3544,7 +3652,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -3594,6 +3703,21 @@
       ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "any",
+    "on": "enemy",
+    "condition": "burning",
+    "mark": "Searing Brand",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Searing Brand",
+      "applies_to": "target"
+     }
+    ]
    }
   ],
   "modifier": {
@@ -3616,7 +3740,8 @@
       "count": 1,
       "sides": 6
      },
-     "max_cl": 9
+     "max_cl": 9,
+     "duration": "one_minute"
     },
     {
      "type": "condition",
@@ -3626,21 +3751,21 @@
       "count": 2,
       "sides": 6
      },
-     "min_cl": 10
-    },
-    {
-     "type": "exposed",
-     "applies_to": "target",
-     "benefits": "invisible",
-     "against": "you",
-     "duration": "until_start_of_your_next_turn"
+     "min_cl": 10,
+     "duration": "one_minute"
     },
     {
      "type": "mark",
      "mark": "Searing Brand",
      "applies_to": "target",
      "duration": {
-      "kind": "until_start_of_your_next_turn"
+      "kind": "minutes",
+      "amount": 1
+     },
+     "rule": {
+      "no_benefit_from": [
+       "invisible"
+      ]
      }
     }
    ]
@@ -3699,7 +3824,12 @@
      {
       "type": "condition",
       "applies_to": "target",
-      "condition": "burning"
+      "condition": "burning",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ],
     "on_success": [
@@ -3933,9 +4063,9 @@
   },
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "until_end_of_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": null,
   "effects": [
@@ -3969,12 +4099,12 @@
       "type": "state",
       "name": "white_hot_focus",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
       "type": "advantage",
       "applies_to": "self",
-      "duration": "until_end_of_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "attack",
        "next": true
@@ -3996,13 +4126,12 @@
       "type": "state",
       "name": "white_hot_focus",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
       "applies_to": "target",
-      "duration": "until_end_of_turn",
-      "expires_on": "END_OF_CURRENT_TURN",
+      "duration": "one_minute",
       "roll_target": {
        "kind": "save",
        "next": true
@@ -4017,7 +4146,7 @@
       "type": "state",
       "name": "white_hot_focus",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
       "type": "extra_damage",
@@ -4026,7 +4155,7 @@
       "damage_types": [
        "fire"
       ],
-      "duration": "until_end_of_turn",
+      "duration": "one_minute",
       "deferred": true,
       "on_hit_bonus": {
        "clause": " with fire damage",
@@ -4053,7 +4182,7 @@
       "type": "state",
       "name": "white_hot_focus",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
       "type": "target_resistance_ignored",
@@ -4062,7 +4191,7 @@
        "fire"
       ],
       "attacker_scope": "chooser",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -4098,10 +4227,7 @@
      "from": "fire terrain",
      "terrain": "fire terrain",
      "name": "Wildfire Trail",
-     "squares": 6,
-     "duration": {
-      "kind": "until_start_of_your_next_turn"
-     }
+     "squares": 6
     },
     {
      "type": "state",
@@ -4126,10 +4252,7 @@
       "from": "fire terrain",
       "terrain": "fire terrain",
       "name": "Wildfire Trail",
-      "squares": 4,
-      "duration": {
-       "kind": "until_start_of_your_next_turn"
-      }
+      "squares": 4
      }
     ]
    }

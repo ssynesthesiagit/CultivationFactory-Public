@@ -45,6 +45,7 @@ def test_sand_coffin_applies_only_the_printed_save_outcome_and_expiry(tmp_path, 
     if not success:
         assert any(c.condition_id == 'condition:typed.silenced' for c in reload(tmp_path, mid).state.actors[FOE].conditions.values())
         settle(table, mid, table.state(mid)['menu']['end_turn'])
-        assert not any(c.condition_id == 'condition:typed.silenced' for c in reload(tmp_path, mid).state.actors[FOE].conditions.values())
+        # Every Strength save fails, so the coffin still holds: up to a minute.
+        assert any(c.condition_id == 'condition:typed.silenced' for c in reload(tmp_path, mid).state.actors[FOE].conditions.values())
 
 

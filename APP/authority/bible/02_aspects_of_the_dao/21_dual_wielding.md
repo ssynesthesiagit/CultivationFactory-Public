@@ -20,6 +20,7 @@
 - **Qualifying Pair:** Two separate one-handed melee weapons held in each hand (unless *Mixed Defense* or *Empty-Hand Twin Form* expands it).
 - **Lead Weapon & Answering Weapon:** Whichever weapon you attack with first each turn is your **Lead Weapon**; the other is your **Answering Weapon**.
 - **Paired Strike:** Your Light-property extra attack with your Answering Weapon (by default a Bonus Action; *Ambidexterity* or 5.5e *Nick* moves it into the Attack action). Apply **1 Pair talent** per turn unless upgraded.
+- **Crossed cuts:** When both weapons of your pair hit the same creature in one turn, the cuts cross and bleed: `PB` Slashing damage at the start of each of its turns for 1 minute. Each later turn on which you cross them again adds `PB`, up to three times. Any healing closes them.
 
 ---
 
@@ -42,7 +43,7 @@ Expend **Martial Focus** (1/turn) to make your **Paired Strike** as part of your
 ### Pair Talents *(Modify or Replace Paired Strike)*
 - **Following Strike:** Make **one additional Answering Weapon attack** as part of the same Paired Strike against a **different enemy** (requires at least one Lead Weapon hit this turn).
 - **Synchronous Accuracy *(Expend Focus)*:** When a Lead Weapon attack misses, make **two Answering Weapon attacks** as your Paired Strike instead of one.
-- **Defensive Whirl *(Expend Focus)*:** Hitting with your Paired Strike gives the target **Disadvantage** on attacks against you until the end of its next turn.
+- **Defensive Whirl *(Expend Focus)*:** Hitting with your Paired Strike gives the target **Disadvantage** on attacks against you for up to 1 minute, with a new Wisdom save at the end of each of its turns.
 - **Dizzying Combination:** Hitting with your Paired Strike forces a Dexterity save: **Fail** = halve all the target's Speeds for 1 minute (repeats save end of turn).
 - **Dancing Display:** Hitting with your Paired Strike prevents Opportunity Attacks from that target for the rest of your turn.
 - **Combo Maneuvers:** Replace your Paired Strike with an Unarmed Strike **Shove** or **Grapple** (free unequip if needed).
@@ -85,13 +86,13 @@ Catch the blow between twin guards: reduce incoming damage by **`2d8 + ability m
 **Prerequisite:** CL 10+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** Expend Martial Focus + 5 CP | **Use Limit:** Once per Short Rest
 Establish a synchronized killing rhythm:
 - *Balanced Defense* increases by **`+1 AC`**; add your ability modifier to **all** Paired Strikes automatically; apply **two Pair talents** per turn.
-- Every weapon hit in your Qualifying Pair adds **`+2d8` Force or weapon damage** once per turn per weapon (`+2d8` total if both hit).
+- Every weapon hit in your Qualifying Pair adds **`+2d8` Force or weapon damage** once per turn per weapon (`+4d8` total if both hit).
 - When *Paired Rhythm* restores Focus, shift **10 feet** freely without Opportunity Attacks.
 
 ### Twin-Blade Cross Slash
 **Prerequisite:** CL 10+ | **Action** | **Range:** Melee reach (or 30-ft crossed wave) | **Cost:** Expend Martial Focus + 4 CP
 Sweep both weapons in an X-shaped cutting shockwave against one target (or a 30-ft × 10-ft line, enemies only; Dexterity save):
-- **Hit / Fail Save:** Deal both weapons' combined damage **`+ 8d8` Slashing/Force** (`11d8` at CL 15) and inflict **Bleeding (`3d8` at start of target's next turn)** while stripping Reactions.
+- **Hit / Fail Save:** Deal both weapons' combined damage **`+ 8d8` Slashing/Force** (`11d8` at CL 15) and inflict **Bleeding (`3d8` at the start of each of its turns)** while stripping Reactions. Both last up to 1 minute; a Constitution save at the end of each of its turns ends them together.
 - **Success:** Half damage only.
 
 ### Sovereign Twin Flow
@@ -112,7 +113,7 @@ Move as two mirrored shadows sharing one blade-heart (pure grounded twin-blade v
 ### Ten-Thousand Paired Cuts
 **Prerequisite:** CL 15+ | **Action** | **Area:** 30-ft cone or 20-ft radius around you (enemies only) | **Cost:** Expend Martial Focus + 10 CP | **Use Limit:** Once per Long Rest
 Unleash an uninterrupted storm of alternating cuts. Enemies in the area make a Dexterity save:
-- **Fail:** Take **`20d10` Slashing/Piercing/Force damage**, lose Reactions, and suffer **Disadvantage** on attacks until the end of your next turn.
+- **Fail:** Take **`20d10` Slashing/Piercing/Force damage**, lose Reactions, and suffer **Disadvantage** on attacks for up to 1 minute, with a new save at the end of each of its turns.
 - **Success:** Half damage only.
 
 ---
@@ -123,7 +124,7 @@ Unleash an uninterrupted storm of alternating cuts. Enemies in the area make a D
 **Prerequisite:** CL 17+, *Twin-Moon Tempo Zenith*, twin-moon inheritance scripture | **Action** | **Range:** 60 ft | **Cost:** Expend Martial Focus + 12 CP | **Use Limit:** Once per week
 Strike one foe or up to **three enemies** in range, then blink to an open space within 60 feet if you wish:
 - Make **one twin-blade strike** against each target (or concentrate both horizons on **one target** for **`19d10 + both weapons' damage` Force/Slashing**, ignoring Resistance; split across 2–3 targets for **`10d10`** each).
-- Each struck target makes a Constitution save or is **Stunned** until the end of your next turn (half damage on a miss).
+- Each struck target makes a Constitution save or is **Stunned** for up to 1 minute, with a new save at the end of each of its turns (half damage on a miss).
 
 ---
 
@@ -154,8 +155,8 @@ Make your Paired Strike as part of this Action before your first Lead attack. Ag
 ## Path Synergies
 
 - **Body Refining — Split-Meridian Coordination:** Use your Body Refining key ability for Save DCs. Regaining Martial Focus via *Paired Rhythm* grants **`+1 AC`** until your next turn (`+2 AC` at CL 15).
-- **Qi Cultivation — Alternating Qi Circuit:** Use INT or CHA. Expending Focus on a Way of Twin Weapons talent lets one weapon deal **Force** (or an elemental type you know) **`+ 1d6`** damage until end of turn.
-- **Spirit Awakening — Two Hands, One Intent:** Use WIS. When one weapon misses a creature and the other hits it the same turn, gain **Advantage** on your next attack against it before the end of your next turn.
+- **Qi Cultivation — Alternating Qi Circuit:** Use INT or CHA. Expending Focus on a Way of Twin Weapons talent lets one weapon deal **Force** (or an elemental type you know) **`+ 1d6`** damage for 1 minute.
+- **Spirit Awakening — Two Hands, One Intent:** Use WIS. When one weapon misses a creature and the other hits it the same turn, gain **Advantage** on your next attack against it within 1 minute.
 
 ---
 

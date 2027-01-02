@@ -95,9 +95,7 @@ def _assert_replay(loaded):
 def _cast_pill(tmp_path, pin_dice, *, initial_success=False):
     combat, table, mid = table_fight(tmp_path, [POISON_PILL], ally_talents=[])
     before = combat._load_session(mid).engine
-    # One real CON save followed by the actual damage dice at CL 15: the
-    # pinned Bible Poison Pill scales to 12d8 at CL 15 (7d8 at CL 5-9, 9d8 at
-    # CL 10-14, in the typed dice_by_cl row). Minimum damage leaves the
+    # One real CON save followed by the 12d8 of CL 15. Minimum damage leaves the
     # synthetic target alive for the duration and repeat-save checks.
     pin_dice(before, [20 if initial_success else 1, *([1] * 12)])
     state = table.state(mid)
@@ -259,10 +257,9 @@ def test_venom_initial_success_half_damage_without_condition_or_repeat(tmp_path,
     # initial save applies no Poisoned condition (short or otherwise) and
     # never acquires the failed branch's end-of-turn repeat.
     table, mid, before, loaded = _cast_pill(tmp_path, pin_dice, initial_success=True)
-    # The twelve pinned damage dice are all 1s (12 full damage), so a successful
-    # save takes exactly half: 6 HP.
+    full = next(event.payload["total"] for event in loaded.engine.events if event.event_type == "DAMAGE_ROLLED")
     assert (before.state.actors[RIGHT].current_hp
-            - loaded.engine.state.actors[RIGHT].current_hp) == 6
+            - loaded.engine.state.actors[RIGHT].current_hp) == full // 2 > 0
     assert _condition(loaded.engine, POISONED) is None
     _assert_replay(loaded)
     for _ in loaded.engine.state.initiative_order:

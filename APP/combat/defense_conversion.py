@@ -92,7 +92,7 @@ def _aspect_word(aspect: str) -> str:
 
 def target_resistance_ignored(ctx: Any, effect_row: dict[str, Any]) -> None:
     """Put the printed bypass on every declared subject.  No subject, no condition and no rider."""
-    from .typed_executor import effect_subjects, stated_expiry
+    from .typed_executor import effect_expiry, effect_subjects
 
     if strike := ctx.damage_cache.get("adding_to"):
         from .hit_settlement import current
@@ -107,7 +107,7 @@ def target_resistance_ignored(ctx: Any, effect_row: dict[str, Any]) -> None:
     scope = scope_of(effect_row)
     for subject in effect_subjects(ctx, effect_row, harmful=True):
         who = ctx.actor.display_name
-        expires = stated_expiry(ctx, effect_row, subject, condition=True) or ctx.expires_on()
+        expires = effect_expiry(ctx, effect_row, subject, condition=True)
         from .status_text import until_words
         until = until_words(ctx.engine, expires, actor=ctx.actor, holder=subject)
         reading = _reading(who, subject.display_name, kinds, until, aspect, scope)

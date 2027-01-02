@@ -51,6 +51,7 @@ Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **
 - **Elemental Gut:** Pick Acid, Cold, Fire, Lightning, Necrotic, Poison, or Thunder matching the Satiety source to gain **Resistance** to that type while the Mantle holds (limited to the first matching hit each round at GM discretion if the source's link is faint).
 - **Deep Nourishment:** On activation, clear one nonmagical hunger, thirst, forced-march, or travel-fatigue penalty short of Exhaustion; while active, gain **Advantage** on Constitution saves against Exhaustion from travel, starvation, thirst, exposure, disease, or hostile terrain.
 - **Demon-Beast Course:** When fueling the Mantle with demon-beast Satiety, pick **two** basic Mantle benefits suited to the beast instead of one, and gain **1 Impurity** when the Mantle ends unless another talent alters it.
+- **Eaten Is Eaten:** While your Mantle burns, every hit of yours takes a bite. For 1 minute the target's Hit Point maximum falls by the damage of that hit, and bites add up. No healing gives back what was eaten. When a bitten enemy drops to 0 Hit Points, you gain 1 Satiety.
 - **Cultivator Course:** When fueling the Mantle with Forbidden Satiety from a Forbidden Hunger talent, choose **one** basic Mantle benefit fitting the consumed cultivator's Path or known Aspect (further enhanced by Forbidden Hunger talents).
 
 ---
@@ -75,14 +76,14 @@ Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **
 
 ### A Mouthful of the Living
 **Prerequisite:** CL 5+ | **Action** | **Range:** 5 ft | **Cost:** 3 CP
-Bite the qi out of one creature. It makes a Constitution save, taking **`7d8` Necrotic damage** (`9d8` CL 10, `12d8` CL 15), or half on a success. You regain HP equal to half the damage dealt and bank 1 **Satiety**. If a bite drops its target to 0 HP, you may move up to 10 feet and bite another enemy at once for no CP, up to `PB` times in one turn. You swallow qi and no flesh, so this is never a Forbidden meal.
+Bite the qi out of one creature. It makes a Constitution save, taking **`7d8` Necrotic damage** (`9d8` CL 10, `12d8` CL 15), or half on a success. You regain HP equal to half the damage dealt and bank 1 **Satiety**. If a bite drops its target to 0 HP, you may move up to 10 feet and bite another enemy at once for no CP, up to `PB` times in one turn. Each bite is *Eaten*, with or without a Mantle. You swallow qi and no flesh, so this is never a Forbidden meal.
 
 ---
 
 ## Core Formation Realm Talents (CL 10+)
 
-- **Hundred-Flavour Mantle & Three-Course Battle Body *(Mantle)*:** Spend `+1` Satiety on activation to run a primary + 2-round secondary Mantle benefit (*Hundred-Flavour*); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain `PB` Temp HP (`PB`/LR, *Three-Course*).
-- **Devour the Venom, Keep the Fang *(Mantle)*:** Venom Satiety grants Acid, Poison or Necrotic Resistance (Reaction + 1 CP to resist all three until the end of your next turn and gain `PB` Temp HP).
+- **Hundred-Flavour Mantle & Three-Course Battle Body *(Mantle)*:** Spend `+1` Satiety on activation to run a second Mantle benefit beside the first for the whole Mantle (*Hundred-Flavour*); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain `PB` Temp HP (`PB`/LR, *Three-Course*).
+- **Devour the Venom, Keep the Fang *(Mantle)*:** Venom Satiety grants Acid, Poison or Necrotic Resistance (Reaction + 1 CP to resist all three for 1 minute and gain `PB` Temp HP).
 - **Predator-King Digestion *(Beast-Course)*:** *Predator Step* adds full Climb or Swim Speed, and once per Mantle add **`+3d8` damage** on a hit against a Bloodied foe.
 - **Cauldron Stomach, Feast After the Hunt, Demon Meat Without Madness & Inner Banquet Furnace:** `+2` max Satiety + carry 1 over Long Rest (*Cauldron Stomach*); mark slain monsters within 60 ft for `-1 CP` / Advantage (*Feast*); cut demon-beast Impurity by 1 and mask visible demonic signs (*Without Madness*); 3 CP Short Rest banquet grants `PB` allies **`2 × PB` Temp HP** and CON save Advantage (*Inner Banquet*).
 
@@ -109,7 +110,7 @@ Swallow one creature at most one size larger than you; a Strength save avoids it
 
 ### The Long Table *(Banquet)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60-ft Emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP and 1 Satiety
-You lay a table, and your enemies are on it. An enemy that starts its turn inside makes a Constitution save, taking **`9d8` Necrotic damage** on a failure, or half on a success. Each time one fails, you choose yourself or an ally inside, and that creature regains HP equal to half the damage dealt. No enemy inside can regain HP.
+You lay a table, and your enemies are on it. An enemy that starts its turn inside makes a Constitution save, taking **`9d8` Necrotic damage** on a failure, or half on a success. Each time one fails, you choose yourself or an ally inside, and that creature regains HP equal to half the damage dealt. No enemy inside can regain HP, and every bite is *Eaten*.
 
 ---
 
@@ -118,7 +119,7 @@ You lay a table, and your enemies are on it. An enemy that starts its turn insid
 ### Orthodox Secret Inheritances *(GM / Lineage Gated)*
 - **Scripture of the Empty Bowl *(CL 5+)*:** Starting combat at 0 Satiety triggers free *Taste the Qi* (+`PB` Temp HP and Advantage on next Hunger Check).
 - **Heavenly Gourmand's Thousand-Flavour Canon *(CL 10+)*:** Name a flavor principle (Bitter, Sweet, Spicy, Smoky, etc.) during *Refine the Meal* for a matching Mantle bonus.
-- **Dragon-Marrow Banquet Scripture *(CL 15+)*:** Mighty dragon/sky-beast meals grant **Dragon-Marrow Satiety** (2 Mantle benefits + breath weapon `10d10` Acid, Cold, Fire, Lightning, Poison, or Thunder damage, plus one dragon-marrow sign while the Mantle lasts: **Flood Sign** [Swim Speed equal to your Speed], **Sky Sign** [Fly Speed equal to your Speed until the end of your next turn], **Scale Sign** [*Thick Hide* cuts damage by **`3 × PB`** on its first trigger], **Breath Sign** [once before the Mantle ends, add **`+2d8`** matching damage when dealing Acid, Cold, Fire, Lightning, Poison, or Thunder damage with a Hunger or compatible Aspect talent], or **Majesty Sign** [Advantage on your next Intimidation or Persuasion check before your next Long Rest against a creature honoring draconic, imperial, or beast-sovereign authority]).
+- **Dragon-Marrow Banquet Scripture *(CL 15+)*:** Mighty dragon/sky-beast meals grant **Dragon-Marrow Satiety** (2 Mantle benefits + breath weapon `10d10` Acid, Cold, Fire, Lightning, Poison, or Thunder damage, plus one dragon-marrow sign while the Mantle lasts: **Flood Sign** [Swim Speed equal to your Speed], **Sky Sign** [Fly Speed equal to your Speed], **Scale Sign** [*Thick Hide* cuts damage by **`3 × PB`** on its first trigger], **Breath Sign** [once before the Mantle ends, add **`+2d8`** matching damage when dealing Acid, Cold, Fire, Lightning, Poison, or Thunder damage with a Hunger or compatible Aspect talent], or **Majesty Sign** [Advantage on your next Intimidation or Persuasion check before your next Long Rest against a creature honoring draconic, imperial, or beast-sovereign authority]).
 - **Famine-Surviving Saint Method *(CL 10+)*:** Short Rest famine bowl shields `PB` allies from hunger/thirst/forced march for 24 hours.
 - **Old Monster Kitchen Manual *(CL 5+)*:** *Taste the Qi* reveals "what part must not be eaten" (`+2 / +3 / +4` Hunger Check when avoiding it).
 - **The Last Meal Before Immortality *(CL 15+, 1 hour, 8 CP)*:** Grant one ally sharing a threshold meal a **`1d10` Last Meal Die** usable on any breakthrough, duel, or tribulation roll.
@@ -145,7 +146,7 @@ If the damage matches an *Elemental Gut* type, gain Resistance to it for this hi
 
 ### The Last Course Bites *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** Melee reach | **Cost:** 10 CP
-End your *Digestive Mantle* early to make a melee Cultivation Attack. On a hit deal `30d10` Acid or Force damage. For each different basic benefit you gave up, choose one until your next turn: halve the target's Speed, strip its Reactions or give it Disadvantage on attacks. On a miss recover 1 Satiety spent on that Mantle.
+End your *Digestive Mantle* early to make a melee Cultivation Attack. On a hit deal `30d10` Acid or Force damage. For each different basic benefit you gave up, choose one for 1 minute: halve the target's Speed, strip its Reactions (repeats a Constitution save end of turn) or give it Disadvantage on attacks. On a miss recover 1 Satiety spent on that Mantle.
 
 ---
 
