@@ -373,7 +373,7 @@
  {"id": "FORMATIONS_BASE_PAPER_WALL", "numbers": [120], "reason": "120: every Pulse Array is set at 120 ft, 29_formations.md:362"},
  {"id": "insight.camp-kitchen-adept", "numbers": [5], "reason": "the food is handed over; 5: beside you"},
  {"id": "insight.conceptual-edge", "numbers": [10], "reason": "until the scene ends: the scene, counted in rounds"},
- {"id": "tianxia.path.gu.feature.quick_jar", "numbers": [8, 40], "reason": "8 and 40: below Gu CL 9, and up to the last level, 06b_gu.md:237"},
+ {"id": "tianxia.path.gun.feature.quick_jar", "numbers": [8, 40], "reason": "8 and 40: below Gun CL 9, and up to the last level, 06b_gun.md:237"},
  {"id": "tianxia.subpath.body.flesh_crucible.feature.crushing_grip", "numbers": [15], "reason": "only a held creature; 15: the farthest a hold reaches"},
  {"id": "tianxia.subpath.body.sumo.feature.straw_boundary", "numbers": [100], "reason": "stops it just inside the ring; 100: as far as that takes"},
  {"id": "tianxia.subpath.qi.devil_heart_second_furnace.feature.second_furnace_core", "numbers": [7], "reason": "one button for each amount of Devil Qi; the pool holds PB, 02_qi_cultivation_subpaths.md:24292"},
@@ -570,7 +570,7 @@
  {"id": "tianxia.treasure.wondrous.691.pot_of_gold_lacquer#mend", "numbers": [99], "reason": "no printed limit"},
  {"id": "tianxia.treasure.wondrous.692.shears_of_the_dwarf_pine_gardener#prune", "numbers": [6], "reason": "no printed limit: as often as sizes go"},
  {"id": "tianxia.treasure.wondrous.630.rack_of_five_hanging_stones", "numbers": [2, 3], "reason": "Printed as one to four others; 2 and 3 are the steps between."},
- {"id": "tianxia.gu.an_afternoon_that_never_was", "numbers": [12], "reason": "12: half of the printed 24d10 on a success"},
+ {"id": "tianxia.gun.an_afternoon_that_never_was", "numbers": [12], "reason": "12: half of the printed 24d10 on a success"},
  {"id": "tianxia.talent.sand.court_of_ten_thousand_dunes_domain", "numbers": [2], "reason": "the +2 AC of Half Cover, 58_sand.md:81"},
  {"id": "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley", "numbers": [2], "reason": "the other enemies of 'up to 3'"}
 ]

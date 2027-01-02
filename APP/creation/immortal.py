@@ -83,7 +83,7 @@ class Workshop:
         self.main = self.aspects[0] if self.aspects else ""
         self.weapon = 5 + self.who["mod"] + (4 if self.who["cl"] >= 11 else 0)
         self.swing = 5 + self.who["cl"] + self.who["mod"]  # the damage of one good action: the measure of everything that is not damage
-        self.sources = {key: source for mechanic in self.mechanics.values() if "stock" not in mechanic for key in immortal.source_ways(mechanic)  # a Gu teaches no Art
+        self.sources = {key: source for mechanic in self.mechanics.values() if "stock" not in mechanic for key in immortal.source_ways(mechanic)  # a Gun teaches no Art
                         if immortal.carries(source := immortal.source_of(key, self.mechanics))}
         self.marks = {row["mark"].replace("_", " ") for mechanic in self.mechanics.values() for row in immortal._walk([*mechanic.values()]) if row.get("type") == "mark"}
         self._made: dict[str, Any] = {}

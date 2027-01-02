@@ -165,7 +165,7 @@ Trouble: A merchant arrives with fifty bolts tied end to end. His clerk went in 
 city | 12 | 15000 | 500
 Twelve bedrooms open off a mile of folded passage inside a single beam. Walk till the sounds of the street die away. The last bed stands in knee-deep clover.
 Comes with: A half-spirit walks the passage each morning ringing a spoon against a cup so guests can find breakfast.
-Seller: Gu Xiu | She misses her grown sons. She spent a fortnight in the clover while they lived through twenty years outside.
+Seller: Gun Xiu | She misses her grown sons. She spent a fortnight in the clover while they lived through twenty years outside.
 Better: quiet 1600 | Give the half-spirit a path round the sleepers.
 Better: garden 900 | Her sons will plant fruit trees along the mile.
 Better: hall 1200 | Floor the clover meadow for a summer school of sleeping exercises.

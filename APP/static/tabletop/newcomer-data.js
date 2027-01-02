@@ -278,14 +278,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Brood": [
     {
-      "source": "tianxia.gu.alarm_brood",
+      "source": "tianxia.gun.alarm_brood",
       "name": "Alarm Brood",
       "text": "Alarm Brood\nReaction\nRange: 1000 ft\nCost: 3 Honey\nWhen an ally takes damage: The attacker makes a Wisdom save. On a failure it is Frightened for 1 minute (it repeats the save at the end of each of its turns), has Disadvantage on attack rolls for 1 minute and loses Concentration. Once per scene."
     },
     {
-      "source": "tianxia.gu.lantern_brood",
+      "source": "tianxia.gun.lantern_brood",
       "name": "Lantern Brood",
-      "text": "Lantern Brood\nAction\nRange: 60 ft\nCost: 5 Nectar\n3 bodies appear in free spaces in range for 1 minute: Spark Fly, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Fire damage. One Bonus Action commands everything your Gu have called within 120 feet."
+      "text": "Lantern Brood\nAction\nRange: 60 ft\nCost: 5 Nectar\n3 bodies appear in free spaces in range for 1 minute: Spark Fly, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Fire damage. One Bonus Action commands everything your Gun have called within 120 feet."
     }
   ],
   "Bud": [
@@ -958,7 +958,7 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Glaze": [
     {
-      "source": "tianxia.gu.jade_glaze",
+      "source": "tianxia.gun.jade_glaze",
       "name": "Jade Glaze",
       "text": "Jade Glaze\nBonus Action\nRange: Self\nCost: 1 Nectar\nYou gain +1 Armor Class for 1 minute."
     },
@@ -1518,9 +1518,9 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Nectar": [
     {
-      "source": "authority/bible/01_cultivators_handbook/06b_gu.md",
+      "source": "authority/bible/01_cultivators_handbook/06b_gun.md",
       "name": "Nectar",
-      "text": "Cultivation Points: Nectar (Gu CL × key ability modifier, minimum Gu CL)\nRecovery: Short Rest: Nectar equal to Gu CL (1/Long Rest) · Long Rest: Half maximum Nectar (rounded down) · Full Cultivation Session: Full (1/Long Rest)"
+      "text": "Cultivation Points: Nectar (Gun CL × key ability modifier, minimum Gun CL)\nRecovery: Short Rest: Nectar equal to Gun CL (1/Long Rest) · Long Rest: Half maximum Nectar (rounded down) · Full Cultivation Session: Full (1/Long Rest)"
     }
   ],
   "Nightmare Essence": [
@@ -2042,7 +2042,7 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Shroud": [
     {
-      "source": "tianxia.gu.shroud_coat",
+      "source": "tianxia.gun.shroud_coat",
       "name": "Shroud Coat",
       "text": "Shroud Coat\nWhile it is awake you have +2 Armor Class, Resistance to Necrotic damage and Advantage on saves against frightened."
     },
@@ -2460,7 +2460,7 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Treasury": [
     {
-      "source": "tianxia.gu.treasury_eye",
+      "source": "tianxia.gun.treasury_eye",
       "name": "Treasury Eye",
       "text": "Treasury Eye\nOutside fights. Cost: 1 Honey. Once a day it bathes a vault up to a mile across in light for an hour. Every treasure shines in the colour of its strongest power, and the keeper can read the fair price of each in Spirit Stones."
     },

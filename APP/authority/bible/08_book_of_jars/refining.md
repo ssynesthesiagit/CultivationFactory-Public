@@ -1,15 +1,15 @@
 ## Refining
 
-Its Gu work on Gu: they store and make Nectar, raise other Gu, follow recipes, and push a keeper up to the next stage.
+Its Gun work on Gun: they store and make Nectar, raise other Gun, follow recipes, and push a keeper up to the next stage.
 
-## Single Gu
+## Single Gun
 
 ### Bronze Pearl   *(Refining, rank 1)*
 A round bronze beetle that never unrolls. It is warm like a hen's egg.
 **Eats:** Nothing. It is finished.
 **Part:** You gain 1d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* Swallow it while your Gu CL is 1 to 3, and you reach the next stage at once, without AP. It works once for each person.
+**Spent.** *Outside fights.* Swallow it while your Gun CL is 1 to 3, and you reach the next stage at once, without AP. It works once for each person.
 
 ### Clear Drop   *(Refining, rank 1)*
 A drop of water with a tail.
@@ -66,14 +66,14 @@ A white flower on four roots. It closes at the least noise.
 **Eats:** Milk.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Nectar. Up to ten Gu sleep in it and need no food. Nobody hears them, and no Keeper's Ear finds them.
+**Called.** *Outside fights.* **Cost:** 1 Nectar. Up to ten Gun sleep in it and need no food. Nobody hears them, and no Keeper's Ear finds them.
 
 ### Red Steel Pearl   *(Refining, rank 2)*
 A round red beetle as heavy as a cannonball.
 **Eats:** Nothing. It is finished.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 1 Nectar. Swallow it while your Gu CL is 5 to 7, and you reach the next stage at once, without AP. It works once for each person.
+**Spent.** *Outside fights.* **Cost:** 1 Nectar. Swallow it while your Gun CL is 5 to 7, and you reach the next stage at once, without AP. It works once for each person.
 
 ### Warty Toad   *(Refining, rank 2)*
 A brown toad. Each wart is a different colour of earth.
@@ -87,7 +87,7 @@ A cocoon with a slow heartbeat. It has not decided yet.
 **Eats:** Nothing while it is closed.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Nectar. Put a hurt or starved Gu in front of it. It opens, takes the Gu in and closes. After a week the Gu comes out healthy and fed.
+**Called.** *Outside fights.* **Cost:** 1 Nectar. Put a hurt or starved Gun in front of it. It opens, takes the Gun in and closes. After a week the Gun comes out healthy and fed.
 **Recipe:** Pillow Wings and a fitting material.
 
 ### Backward Kettle   *(Refining, rank 3)*
@@ -95,28 +95,28 @@ A black beetle that walks tail first and steams from the wrong end.
 **Eats:** Recipes.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. Put in a Gu of rank 2 or lower that was made by a recipe or by raising. By morning you have the Gu it was made from, unharmed, and half of the materials.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. Put in a Gun of rank 2 or lower that was made by a recipe or by raising. By morning you have the Gun it was made from, unharmed, and half of the materials.
 
 ### Brass Toad   *(Refining, rank 3)*
 A toad of yellow brass with a coin under its tongue.
 **Eats:** Brass buttons.
 **Part:** The target cannot take Reactions until the start of your next turn.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. It croaks when treasure, Spirit Stones or a sleeping Gu lies hidden within 60 feet, and louder the nearer you come. It also carries one small thing under its tongue that no search finds.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. It croaks when treasure, Spirit Stones or a sleeping Gun lies hidden within 60 feet, and louder the nearer you come. It also carries one small thing under its tongue that no search finds.
 
 ### Broken Gate   *(Refining, rank 3)*
 A red mole cricket with the forehead of a ram.
 **Eats:** Bulls' horns.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Grown in.** For good you have 10 fewer maximum Hit Points. Swallow it at Gu CL 8, and it breaks the gate to the third rank open for you at once, whatever you still lack. It is not gentle: you sleep for three days.
+**Grown in.** For good you have 10 fewer maximum Hit Points. Swallow it at Gun CL 8, and it breaks the gate to the third rank open for you at once, whatever you still lack. It is not gentle: you sleep for three days.
 
 ### Careful Feelers   *(Refining, rank 3)*
 A longhorn beetle that tests each step twice.
 **Eats:** Fine flour.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. Once a day, when you fail a check to raise a Gu or to follow a recipe, it was only nearly a mistake: make the check again with Advantage.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. Once a day, when you fail a check to raise a Gun or to follow a recipe, it was only nearly a mistake: make the check again with Advantage.
 
 ### Gold Cup   *(Refining, rank 3)*
 A yellow beetle, hollow like a cup. It looks around for its brother.
@@ -137,7 +137,7 @@ A clear bag of skin with a knot in it. The knot is its head.
 **Eats:** Steam.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. It holds up to three Gu, or one room full of air, smoke, scent or poison mist, and keeps it as it was. Open it and everything comes out at once.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. It holds up to three Gun, or one room full of air, smoke, scent or poison mist, and keeps it as it was. Open it and everything comes out at once.
 **Recipe:** Fist Wind and a fitting material.
 
 ### Once More   *(Refining, rank 3)*
@@ -181,14 +181,14 @@ A round silver beetle. Breath does not mist it.
 **Eats:** Nothing. It is finished.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 2 Nectar. Swallow it while your Gu CL is 9 to 11, and you reach the next stage at once, without AP. It works once for each person.
+**Spent.** *Outside fights.* **Cost:** 2 Nectar. Swallow it while your Gun CL is 9 to 11, and you reach the next stage at once, without AP. It works once for each person.
 
 ### Clear Well   *(Refining, rank 4)*
 A ring of grey stones, each with two legs.
 **Eats:** Rain.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Set out.** *Outside fights.* **Cost:** 3 Nectar. Set it on any ground. By morning there is a well with clean water for two hundred people, also in a desert. It stays as long as the Gu does.
+**Set out.** *Outside fights.* **Cost:** 3 Nectar. Set it on any ground. By morning there is a well with clean water for two hundred people, also in a desert. It stays as long as the Gun does.
 
 ### Empty Sleeves   *(Refining, rank 4)*
 A thin grey spider with very quick fingers.
@@ -202,7 +202,7 @@ A mossy turtle as small as a button. It sits down and nothing can move it.
 **Eats:** Moss.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 3 Nectar. Before you raise a Gu or follow a recipe, name one of the Gu that go in. If the work fails, that one lives, and so does the knowledge of what went wrong: the next try has Advantage.
+**Called.** *Outside fights.* **Cost:** 3 Nectar. Before you raise a Gun or follow a recipe, name one of the Gun that go in. If the work fails, that one lives, and so does the knowledge of what went wrong: the next try has Advantage.
 
 ### Nine Eyes Worm   *(Refining, rank 4)*
 A black silkworm with nine eyes. At least one of them is always sober.
@@ -223,7 +223,7 @@ A round gold beetle. You can see tomorrow's weather in it.
 **Eats:** Nothing. It is finished.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 3 Nectar. Swallow it while your Gu CL is 13 to 15, and you reach the next stage at once, without AP. It works once for each person.
+**Spent.** *Outside fights.* **Cost:** 3 Nectar. Swallow it while your Gun CL is 13 to 15, and you reach the next stage at once, without AP. It works once for each person.
 
 ### Brook in a Shell   *(Refining, rank 5)*
 A blue egg. Hold it to your ear and you hear a brook.
@@ -237,7 +237,7 @@ A flower as wide as a cartwheel. It blooms under the ground and never above.
 **Eats:** A cow, once a year.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Set out.** *Outside fights.* **Cost:** 4 Nectar. Plant it, and it sinks out of sight. Up to a thousand Gu and a houseful of goods sleep between its petals, without food and without growing older. It opens for you and for one other person you name.
+**Set out.** *Outside fights.* **Cost:** 4 Nectar. Plant it, and it sinks out of sight. Up to a thousand Gun and a houseful of goods sleep between its petals, without food and without growing older. It opens for you and for one other person you name.
 
 ### Cracked Heart   *(Refining, rank 5)*
 A second heart, no larger than a cherry, with a crack in it. It beats out of time.
@@ -258,14 +258,14 @@ A round purple beetle, clear to the middle. In the middle sits another.
 **Eats:** Nothing. It is finished.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 4 Nectar. Swallow it while your Gu CL is 17 to 19, and you reach the next stage at once, without AP. It works once for each person.
+**Spent.** *Outside fights.* **Cost:** 4 Nectar. Swallow it while your Gun CL is 17 to 19, and you reach the next stage at once, without AP. It works once for each person.
 
 ### Hundred Times   *(Refining, rank 6)*
 A grey ant that has never dropped anything.
 **Eats:** One crumb, always the same size.
 **Part:** You gain 8d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. You need no check to raise a mortal Gu or to follow a recipe for one. It simply works, every time.
+**Called.** *Outside fights.* **Cost:** 1 Honey. You need no check to raise a mortal Gun or to follow a recipe for one. It simply works, every time.
 
 ### Second Dantian   *(Refining, rank 6)*
 A small sun in a smaller sky. It was an insect once.
@@ -294,7 +294,7 @@ A red-hot beetle with shoulders. Put it down on stone.
 **Eats:** Coal, by the sack.
 **Part:** You gain 12d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Any raising and any recipe you force with it succeeds, whatever it is. Then roll a d6. On a 1 the workshop is gone, with every other Gu that was awake in it.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Any raising and any recipe you force with it succeeds, whatever it is. Then roll a d6. On a 1 the workshop is gone, with every other Gun that was awake in it.
 
 ### Chain Link   *(Refining, rank 8)*
 Two iron rings with legs. You never see where one goes through the other.
@@ -319,17 +319,17 @@ A pale crab shaped like a right hand.
 
 ### One Rung Up   *(Refining, rank 8)*
 A centipede like a ladder. It always stands upright.
-**Eats:** The Gu nobody wanted.
+**Eats:** The Gun nobody wanted.
 **Part:** You gain 12d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. To raise a mortal Gu you need only the Gu itself and the material, no second one, and no check. To raise an immortal Gu you have Advantage, and a failure no longer kills it.
+**Called.** *Outside fights.* **Cost:** 2 Honey. To raise a mortal Gun you need only the Gun itself and the material, no second one, and no check. To raise an immortal Gun you have Advantage, and a failure no longer kills it.
 
 ### Anything Money Buys   *(Refining, rank 9)*
 A fat gold fly with a purse for a belly.
 **Eats:** A fortune.
 **Part:** You gain 14d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 2 Honey. It turns into any material without life that you can name, as much as fits on a cart, from copper up to what immortals kill for. It cannot become a Gu or a living thing. Ten years later another one hatches somewhere.
+**Spent.** *Outside fights.* **Cost:** 2 Honey. It turns into any material without life that you can name, as much as fits on a cart, from copper up to what immortals kill for. It cannot become a Gun or a living thing. Ten years later another one hatches somewhere.
 **Recipe:** Sleepless Council, Bitter Road, Mourning Pearl, Elder Lamp, Fools Crown and a fitting material.
 
 ### Done Already   *(Refining, rank 9)*
@@ -337,7 +337,7 @@ A wasp beside its finished nest. Nobody saw it build.
 **Eats:** The first brick of a house.
 **Part:** You gain 14d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Once a year, begin a work that you could finish with your own means within a year: a wall, a book, a road, a Gu. Sleep. In the morning it is done.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Once a year, begin a work that you could finish with your own means within a year: a wall, a book, a road, a Gun. Sleep. In the morning it is done.
 
 ### Ice Proof   *(Refining, rank 9)*
 A white worm that carves while you talk.
@@ -347,7 +347,7 @@ A white worm that carves while you talk.
 **Called.** *Outside fights.* **Cost:** 2 Honey. Tell it everything you know of a person, a place or a plan. Overnight it carves all of it in ice, and you can walk through and look at it from every side. What follows from your facts you see there, also if you never thought of it. What you did not know is a hole in the ice.
 
 ### Sovereign Egg   *(Refining, rank 9)*
-A plain brown egg. All other Gu in the room have turned to face it.
+A plain brown egg. All other Gun in the room have turned to face it.
 **Eats:** Nothing. It waits for one person.
 **Part:** You gain 14d6 Temporary Hit Points for 1 minute.
 
@@ -358,4 +358,4 @@ It looks different each time you blink.
 **Eats:** Two of everything.
 **Part:** You gain 14d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Once a year, close a hall on it and two Gu. In spring a Gu comes out that has never existed: it does one thing of each parent in a single call, at the rank of the higher one. You give it its name.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Once a year, close a hall on it and two Gun. In spring a Gun comes out that has never existed: it does one thing of each parent in a single call, at the rank of the higher one. You give it its name.

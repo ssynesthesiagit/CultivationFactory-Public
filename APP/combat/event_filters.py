@@ -1386,7 +1386,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .effect_endings import found
 
         return bool(found(engine, who, {"select": "any", "kinds": [state[13:]], "spares_secret": True}))
-    if state == "carries_gu":
+    if state == "carries_gun":
         from .living_sources import roster
         return bool(roster(engine, who))
     if state == "temp_hp":

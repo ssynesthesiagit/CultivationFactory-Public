@@ -261,7 +261,7 @@ function chapterView(id) {
   const node = h("div", {class: `chapter chapter-${id}`}, h("h1", {tabindex: -1}, TITLES[id]), h("p", {class: "about-chapter"}, ABOUT[id]), said, box, next ? h("a", {class: "btn next", href: `#${next}`}, `Next: ${TITLES[next]}`) : ending);
   const person = id === "person" ? personFields() : null, needs = h("p", null, "What you may carry comes from your ", h("a", {href: "#path"}, "Path"), " and your ", h("a", {href: "#origin"}, "Background"), ". Choose them first."); // only Gear can have nothing to choose
   return {node, update() {
-    if (id === "dao") put(node.querySelector(".about-chapter"), look.keeper ? "Your dantian, your Heart Gu and the Gu of your clan." : ABOUT.dao);
+    if (id === "dao") put(node.querySelector(".about-chapter"), look.keeper ? "Your dantian, your Heart Gun and the Gun of your clan." : ABOUT.dao);
     put(said, draft.said?.[id] || "");
     node.classList.toggle("is-working", Boolean(work?.list.includes(id) && !work.got.has(id)));
     const groups = groupsOf(id);
@@ -318,7 +318,7 @@ function ideaView() {
         row.node.classList.toggle("is-working", Boolean(waiting));
         row.node.classList.toggle("is-now", Boolean(now));
         put(row.picks, picksOf(id).join(", "));
-        put(row.said, draft.said?.[id] || (c.done ? "" : id === "dao" && look.keeper ? "Choose your first Gu." : ABOUT[id]));
+        put(row.said, draft.said?.[id] || (c.done ? "" : id === "dao" && look.keeper ? "Choose your first Gun." : ABOUT[id]));
         put(row.state, now ? "Choosing" : c.done || work ? "" : "Open");
       }
     }};

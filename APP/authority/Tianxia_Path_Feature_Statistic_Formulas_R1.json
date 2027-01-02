@@ -39,9 +39,9 @@
     {
       "applicability": "While not wearing armor; a shield is permitted. One base AC calculation applies; alternates replace rather than stack.",
       "display_name": "The Open Dantian",
-      "feature_id": "tianxia.path.gu.feature.the_open_dantian",
+      "feature_id": "tianxia.path.gun.feature.the_open_dantian",
       "formula": {
-        "formula_id": "tianxia.path.gu.the_open_dantian.ac",
+        "formula_id": "tianxia.path.gun.the_open_dantian.ac",
         "root": {
           "op": "add",
           "terms": [
@@ -56,18 +56,18 @@
             {
               "ability": "path_key",
               "op": "ability_modifier",
-              "path_id": "tianxia.path.gu"
+              "path_id": "tianxia.path.gun"
             }
           ]
         },
         "schema_version": "TianxiaFoundry.SafeFormula.v1"
       },
       "kind": "base_ac_calculation",
-      "rule_id": "tianxia.path.gu.feature.the_open_dantian.ac_calculation",
+      "rule_id": "tianxia.path.gun.feature.the_open_dantian.ac_calculation",
       "source": {
         "heading": "CL 1 — The Open Dantian",
         "line": 230,
-        "path": "authority/bible/01_cultivators_handbook/06b_gu.md",
+        "path": "authority/bible/01_cultivators_handbook/06b_gun.md",
         "source_sha256": "0b96f9aff9568bc9e31ba1c987fad2a6d45cc88974546d5500ed6fbeaaea92e1"
       }
     },

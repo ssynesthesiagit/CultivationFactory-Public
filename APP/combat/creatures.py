@@ -84,8 +84,8 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
     least, strength = _strength(body, template)
     if great:
         group = "Great beast"
-    elif animal in beast.GU_WILDS:
-        group = "Gu Wilds"
+    elif animal in beast.GUN_WILDS:
+        group = "Gun Wilds"
     elif animal in beast.DESERT:
         group = "Desert dead"
     if divine:
@@ -150,7 +150,7 @@ def _built_card(creature: dict[str, Any]) -> dict[str, Any]:
         card["line"] += " · " + creature["body"]["sign"]
     if nest := creature.get("infestation"):
         card["cultivation_level"] = nest["level"]
-        card["line"] = card["line"].replace(" · ", f" · {nest['stage'].title()}, Gu of CL {nest['level']} · ", 1)
+        card["line"] = card["line"].replace(" · ", f" · {nest['stage'].title()}, Gun of CL {nest['level']} · ", 1)
     return card
 
 
@@ -407,7 +407,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
     key = cultivation["key"] if cultivation else body["attack_key"] or "STR"
     features = [f"{path}.feature.{name}" for name, since in FEATURES.get(cultivation["path"], {}).items() if level >= since] if cultivation else []
     page = {
-        **({"gu": made.pop("gu")} if "gu" in made else {}),
+        **({"gun": made.pop("gun")} if "gun" in made else {}),
         "identity": {"display_name": made["name"], "name": made["name"], "species": body["name"], "creature_types": made["creature_types"], "size": body["size"], "cultivation_level": level,
                      "realm": cultivation["realm"] if cultivation else None, "key_ability": key, "proficiency_bonus": body["pb"], "path_id": path, "path_ids": [path] if path else [],
                      "paths": [{"path_id": path, "effective_cl": level, "key_ability": key}] if path else []},

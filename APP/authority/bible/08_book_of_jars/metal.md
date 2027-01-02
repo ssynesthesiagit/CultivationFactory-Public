@@ -2,7 +2,7 @@
 
 Metal keepers harden their bodies, cut with living blades and mend the creatures that wear them.
 
-## Single Gu
+## Single Gun
 
 ### Copper Coat   *(Metal, rank 1)*
 A penny coloured beetle rubs green stains onto cloth.
@@ -23,7 +23,7 @@ A soft grey larva breathes hot scales of iron.
 **Eats:** Rust.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 1 Nectar. It melts into one injured metal Gu of rank two or lower. In ten minutes the metal closes a crack or replaces one lost limb.
+**Spent.** *Outside fights.* **Cost:** 1 Nectar. It melts into one injured metal Gun of rank two or lower. In ten minutes the metal closes a crack or replaces one lost limb.
 
 ### Gilt Iris   *(Metal, rank 2)*
 A tiny gold spider spins circles over closed eyelids.
@@ -192,7 +192,7 @@ A steel centipede opens two rows of narrow wings.
 **Eats:** Silverfish.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Flying File**, Armor Class 13 + your PB, 160 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes twice a turn for 4d10 Slashing damage. On a hit the target drops one thing it holds. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Flying File**, Armor Class 13 + your PB, 160 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes twice a turn for 4d10 Slashing damage. On a hit the target drops one thing it holds. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Iron Curtain   *(Metal, rank 6)*
 A broad shield bug drops iron slats from its folded wings.
@@ -213,4 +213,4 @@ A centipede with a dragon's whiskers swims through clouds.
 **Eats:** Scales from a mountain dragon.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Hundred Foot Drake**, Armor Class 12 + your PB, 480 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 8d10 Piercing damage within 15 feet. On a hit the target is pulled 50 feet toward you and falls Prone. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Hundred Foot Drake**, Armor Class 12 + your PB, 480 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 8d10 Piercing damage within 15 feet. On a hit the target is pulled 50 feet toward you and falls Prone. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.

@@ -53,7 +53,7 @@ def history_name(stable_id: str | None, names: dict[str, str]) -> str:
         return "use"
     vocabulary = _vocabulary()
     whole = stable_id.split("+", 1)[0]
-    clean = re.split("[#@]", whole, maxsplit=1)[0]  # "@2" is which Gu of the stock it was
+    clean = re.split("[#@]", whole, maxsplit=1)[0]  # "@2" is which Gun of the stock it was
     for ability in (whole, whole.split(":")[-1]):  # one ability of a heading that prints several
         if ability in vocabulary:
             return vocabulary[ability]
@@ -186,7 +186,7 @@ def duration_clause(duration: str | None) -> str:
 # dodging target, a reach the weapon does not cover). Only "attack_mode" is that record.
 # The other two roll-mode fields look similar but mean the opposite, and wording them as
 # an attack's own roll would tell the player the wrong thing:
-#   * "incoming_attack_mode" (Guardian Spirit Posture, Gu Brute) is defensive -- it
+#   * "incoming_attack_mode" (Guardian Spirit Posture, Gun Brute) is defensive -- it
 #     changes attacks made *against* the holder, not the holder's own attack roll.
 #   * "attack_mode_vs" (Vex) is the holder's own next attack roll, but only against one
 #     named creature, so dropping the named target would promise an unrestricted benefit.

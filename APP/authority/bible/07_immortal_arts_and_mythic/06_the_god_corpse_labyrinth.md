@@ -14,7 +14,7 @@ You are **Open** as long as your cultivation runs, which is always, unless you c
 - **Close the gates (Bonus Action):** You are **Closed**. You cannot spend or regain CP, and everything of yours that needs CP to keep going ends. What costs no CP stays: your level, your Foundation, your Core and its powers.
 - **Open the gates (Action):** Your cultivation runs again.
 
-A keeper of Gu closes the Heart in the same way: no Nectar or Honey spent or regained, and no Gu answers.
+A keeper of Gun closes the Heart in the same way: no Nectar or Honey spent or regained, and no Gun answers.
 
 ### Stain
 **Stain** is the divinity caught in your cultivation. It starts at 0. You gain it only while you are Open:
@@ -42,7 +42,7 @@ Roll 1d12 and add 2 for every Break you already have.
 | 10, 11 | **Low Ceiling.** You never enter a Realm higher than the highest you have reached |
 | 12 or more | **Hollow.** All of it goes: CP, Aspects, Arts, Foundation, Core and the weight of your Realm. You never cultivate again, and nobody is a demon or a Tennin any longer. Your Hit Points, Proficiency Bonus, skills and memory stay. Where levels are compared you count as CL 1, until you have lived inside the Labyrinth for a year: then your body has a weight of its own, and your old level counts |
 
-**A Break is for good.** No pill, art, master, Core or Realm mends it, and a new life on another Path begins with the same Breaks. For a keeper, Cracked Sea takes Nectar, and Dead Way kills every Gu of one family and closes that family to them.
+**A Break is for good.** No pill, art, master, Core or Realm mends it, and a new life on another Path begins with the same Breaks. For a keeper, Cracked Sea takes Nectar, and Dead Way kills every Gun of one family and closes that family to them.
 
 ### How the Careful Do It
 - **God-wax:** Ferrymen sell it in grey cakes. One cake covers a person in ten minutes. It takes the Stain of the next scene in which a Gift or a Beat touches you, and then it falls off in flakes. It does nothing for food, rest, meditation or Gifts of your own. You can wear one cake at a time.

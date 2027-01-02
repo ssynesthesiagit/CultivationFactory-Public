@@ -1,8 +1,8 @@
 ## Scouting
 
-These Gu uncover hidden foes, keep a record of what happened and carry word back home.
+These Gun uncover hidden foes, keep a record of what happened and carry word back home.
 
-## Single Gu
+## Single Gun
 
 ### Banner Lice   *(Scouting, rank 1)*
 Tiny black lice that stand shoulder to shoulder on cloth.

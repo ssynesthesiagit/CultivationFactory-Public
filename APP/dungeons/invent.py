@@ -100,7 +100,7 @@ def invent(row, wish, *, land=None, facts=None, seed):
     keys = dict(land=[land] if land else "empire yamato jambudvipa steppe desert ocean ladder".split(),
                 habitat="height open sand sea snow stone water wood".split(), shape=["hall", "gallery", "warren"],
                 place=DATA["places"], layout=layout.FAMILIES, hazard=DATA["hazards"],
-                denizen=[k for k, folk in foes.DENIZENS.items() if folk["paths"] != ["Gu"] and "mountain" not in folk["animals"]],
+                denizen=[k for k, folk in foes.DENIZENS.items() if folk["paths"] != ["Gun"] and "mountain" not in folk["animals"]],
                 way=[name.removeprefix("Way of ") for name in dao.aspects()], template=beast.TEMPLATES,
                 plot=plots.PLOTS, skill=mortal.SKILLS)
     rng = Random(seed)

@@ -495,7 +495,7 @@ def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     who = engine.state.actors.get(actor_id)
     sealed = who is not None and any("system_sealed_" in c.condition_id for c in who.conditions.values())
     rows = sorted((row for row in rows if row.get("block") == block and not off(engine, actor_id, row)
-                   and not ("stock" in row and who and not engine._has_condition(who, AWAKE + row["stock"]))  # a Gu that sleeps
+                   and not ("stock" in row and who and not engine._has_condition(who, AWAKE + row["stock"]))  # a Gun that sleeps
                    and not (sealed and is_sealed(who, str(row.get("feature_id") or "")))),
                   key=lambda row: row.get("priority", 0))
     if closed := chosen_system.barred(engine.state.actors[actor_id]) if actor_id in engine.state.actors else ():

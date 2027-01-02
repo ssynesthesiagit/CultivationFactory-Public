@@ -2578,7 +2578,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         from .divinity import project
         owner_sheet = project(owner_sheet, div)
     authority = typed_authority or rule_json(TYPED_AUTHORITY)
-    if "gu" in owner_sheet and "creature" not in owner_sheet:
+    if "gun" in owner_sheet and "creature" not in owner_sheet:
         from .living_sources import active_sheet
         owner_sheet = active_sheet(owner_sheet, authority["mechanics"])
     typed_resources = authority.get("resources") or {}
@@ -2619,7 +2619,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .spiritual_bodies import abilities
     being = owner_sheet.get("being") or {}
     body_powers = abilities(being, int(identity["cultivation_level"]), _require_maximum_hp(stats),
-                            gu_cl=identity.get("path_levels", {}).get(path_keys.BY_SHORT_NAME["Gu"], identity["cultivation_level"]),
+                            gun_cl=identity.get("path_levels", {}).get(path_keys.BY_SHORT_NAME["Gun"], identity["cultivation_level"]),
                             pb=pb) if being.get("spiritual_body") else {}
     body_powers.update(lifetime.powers(owner_sheet, owner_items))
     for power in body_powers.values():
@@ -2648,17 +2648,17 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             if pool in pools:
                 pools[pool] += pb
     living_hp = 0
-    if "gu" in owner_sheet and "creature" not in owner_sheet:
+    if "gun" in owner_sheet and "creature" not in owner_sheet:
         from .living_sources import INDEX, PATH, deep
         level = identity["path_levels"][PATH] if "path_levels" in identity else identity["cultivation_level"]
         depth = owner_sheet["path_and_subpath"].get("depth", "Middling")
         bonus = next(units for _, _, name, units in INDEX["depths"] if name == depth)
         from .inner_land import opened, honey
         from .mythic import realm
-        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level) + deep(owner_sheet, level, authority["gu"])
-        living_hp = deep(owner_sheet, level, authority["gu"], "hp")
+        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level) + deep(owner_sheet, level, authority["gun"])
+        living_hp = deep(owner_sheet, level, authority["gun"], "hp")
         if land := opened(owner_sheet):
-            pools["honey"] = honey(land, pb) + deep(owner_sheet, level, authority["gu"], "honey")
+            pools["honey"] = honey(land, pb) + deep(owner_sheet, level, authority["gun"], "honey")
     resources = [
         ResourceDefinition(resource_id=RESOURCE_IDS[name], initial=maximum, maximum=maximum) for name, maximum in pools.items()
     ] + [
@@ -2843,21 +2843,21 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                         block["cost"] = 0
             circuit = compile_circuit(path_keys.PATHS[path]["index"]["wheels"], ranks, ids, mechanics, stats)
     else:
-        # A standalone ability has the owner's level but no Wheel circuit, and no Gu that calls it.
-        keeps = "gu" in owner_sheet
+        # A standalone ability has the owner's level but no Wheel circuit, and no Gun that calls it.
+        keeps = "gun" in owner_sheet
         values = {**(form_values if keeps else read_values)(numbers["cl"], pb), **forms}
         for source in ids:
             feature = mechanics.get(source, {})
-            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and (feature.get("kind") == "gu" or feature.get("subpath_id")):
+            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and (feature.get("kind") == "gun" or feature.get("subpath_id")):
                 mechanics[source] = fill_form(feature, values)
     for key in ids:
         if cap := mechanics.get(key, {}).get("extra_per_strain"):
             mechanics[key] = copy.deepcopy(mechanics[key])
             mechanics[key]["effects"][0]["on_fail"][0]["dice"]["count"] += min(cap, len(trades.get("harvest", {}).get("named", {})))
     roster = None
-    if "gu" in owner_sheet:
+    if "gun" in owner_sheet:
         from . import living_sources
-        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["gu"], authority["moves"])
+        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["gun"], authority["moves"])
     mechanics = with_picks(ids, mechanics, owner_sheet)
     # What a technique is made of, forged or out of a manual: the art itself, not what else its owner has built into it.
     as_printed = {**mechanics, **{key: fill_form(with_parts(mechanics[key], mechanics), values) for key in used if key in mechanics}}
@@ -8249,7 +8249,7 @@ RULES = Path(__file__).resolve().parent / "rules" / "weapon_specials.json"
 FORMS = {
     **dict.fromkeys(("bi_shou", "dao", "duan_dao", "duan_jian", "emei_ci", "gou_shuang_gou", "hu_die_dao", "jian", "lian", "liu_ye_dao",
                      "xi_jian", "zhan_ma_dao", "zi_wu"), "Blade"),
-    **dict.fromkeys(("bang", "chui", "da_chui", "gan_bang", "gu_duo", "lang_ya_bang", "shou_chui", "tie_bian", "tie_chi", "tie_jian",
+    **dict.fromkeys(("bang", "chui", "da_chui", "gan_bang", "gun_duo", "lang_ya_bang", "shou_chui", "tie_bian", "tie_chi", "tie_jian",
                      "zhan_chui", "zhan_gao", "fu", "shou_fu", "yue", "zhan_fu"), "Hafted"),
     **dict.fromkeys(("biao_qiang", "cha_hu_cha", "chang_qiang", "duan_cha", "duan_qiang", "gang_cha", "ge", "guandao_yanyuedao", "gun", "ji",
                      "mao", "mei_jian_dao", "qiang", "yue_ya_chan"), "Polearm"),

@@ -41,7 +41,7 @@ You gain one Spiritual Body of your choice. If you were born with one, the new o
 *Recipe:* DC 36, three years. A bone from someone who had that Body, given and not taken · marrow of a beast of CL 21 or higher · milk from your own mother, or a stone from her grave.
 
 **One More Room**
-You gain one more Immortal Art slot. A Gu keeper gains one more Place and can know two more Joined Moves.
+You gain one more Immortal Art slot. A Gun keeper gains one more Place and can know two more Joined Moves.
 *Recipe:* DC 32, one year. A page from a manual whose last reader is dead · amber with something still awake in it · silence from a place where nobody has ever spoken, carried in a stoppered jar.
 
 **The Garden Under the Ribs**

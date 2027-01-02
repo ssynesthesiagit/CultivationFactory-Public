@@ -29,7 +29,7 @@ from path_keys import key_options
 from proficiency_bonus import ability_cap
 from story import models
 
-from . import core, gu, moves, raising, shaped, sheet
+from . import core, gun, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
 from .menus import JOBS, POWERS, jobs
 from .rows import ABILITIES, numbers, path_level
@@ -56,9 +56,9 @@ THE BACKGROUNDS: the life before, its wealth, three abilities of which one or tw
 THE ORIGIN INSIGHTS: what they knew about life before anybody taught them to fight
 {origins}"""
 ASPECTS = "THE ASPECTS, each with the paths it belongs to and what one does with it in play\n"
-FAMILIES = """This person is a keeper of Gu: insects and worms, each of them one small law of the world become a living thing. They live in the keeper's body and do one thing each. The keeper alone can do next to nothing: what they can do is what their Gu do, and that is lopsided. Who owns nothing that heals does not heal. All that is called an art elsewhere is a Gu here.
+FAMILIES = """This person is a keeper of Gun: insects and worms, each of them one small law of the world become a living thing. They live in the keeper's body and do one thing each. The keeper alone can do next to nothing: what they can do is what their Gun do, and that is lopsided. Who owns nothing that heals does not heal. All that is called an art elsewhere is a Gun here.
 
-THE FAMILIES OF GU, and what those of each do
+THE FAMILIES OF GUN, and what those of each do
 """
 
 DIRECTION = """Answer with these lines:
@@ -89,20 +89,20 @@ Answer with these lines:
 PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the arts for the Action, the Bonus Action and the Reaction
 {lines}"""
 
-SHELF = """Now the Gu. A keeper of level {level} wakes Gu up to rank {rank}. Without any Gu this person has:
+SHELF = """Now the Gun. A keeper of level {level} wakes Gun up to rank {rank}. Without any Gun this person has:
 {given}
 
-THE GU THEY CAN OWN, by family, with the rank each is first seen at.
-{gu}
+THE GUN THEY CAN OWN, by family, with the rank each is first seen at.
+{gun}
 {more}
-Choose what makes this one person good at the way of fighting you gave them. First the Gu that do what the idea promises, by what their text says: each thing the idea names has a Gu here. Then a blow or a bolt of a high rank, something for the Bonus Action, something for the Reaction. Then what makes those better.
-Whoever fights has six jobs to do, and < > behind the name of a Gu says which of them it does: {jobs}. One Gu for each job that the idea does not rule out, more for the jobs that their way of fighting lives by. At most two that need Concentration. Pass over Gu that answer something they never do.
+Choose what makes this one person good at the way of fighting you gave them. First the Gun that do what the idea promises, by what their text says: each thing the idea names has a Gun here. Then a blow or a bolt of a high rank, something for the Bonus Action, something for the Reaction. Then what makes those better.
+Whoever fights has six jobs to do, and < > behind the name of a Gun says which of them it does: {jobs}. One Gun for each job that the idea does not rule out, more for the jobs that their way of fighting lives by. At most two that need Concentration. Pass over Gun that answer something they never do.
 Answer with these lines:
-EACH | go through the idea from its first word to its last: every body, creature, weapon and trick in it, each followed by = and the two or three Gu from above that do it, with ; between them. All of these Gu come again further down, each of them in one line only and once
-PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the Gu for the Action, the Bonus Action and the Reaction
+EACH | go through the idea from its first word to its last: every body, creature, weapon and trick in it, each followed by = and the two or three Gun from above that do it, with ; between them. All of these Gun come again further down, each of them in one line only and once
+PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the Gun for the Action, the Bonus Action and the Reaction
 {lines}"""
 
-JOINED = """Now what several of their Gu do at once. One Gu leads, and its call is made. Up to {limit} others join, and each adds its part and more dice. Each of these moves works once in a scene, so it is what people tell of afterwards.{before}
+JOINED = """Now what several of their Gun do at once. One Gun leads, and its call is made. Up to {limit} others join, and each adds its part and more dice. Each of these moves works once in a scene, so it is what people tell of afterwards.{before}
 
 WHO CAN LEAD
 {leads}
@@ -110,13 +110,13 @@ WHO CAN LEAD
 WHO CAN JOIN
 {joins}
 
-Make {count}. First what the idea names and nothing above does yet, then another job in a fight for each. The Gu of one move serve one picture: what one sees is one thing, not several beside each other.
+Make {count}. First what the idea names and nothing above does yet, then another job in a fight for each. The Gun of one move serve one picture: what one sees is one thing, not several beside each other.
 Answer with these lines:
 {lines}"""
-JOIN = """LEAD {n} | the Gu that leads move {n}
+JOIN = """LEAD {n} | the Gun that leads move {n}
 WITH {n} | who joins it, with ; between them
 SEEN {n} | in one sentence of at most 18 words, what one sees when all of them act at once. Stop before it lands
-NAME {n} | two to five plain words for what is seen, as those would say it who saw it and lived. No name of a Gu, no two built alike"""
+NAME {n} | two to five plain words for what is seen, as those would say it who saw it and lived. No name of a Gun, no two built alike"""
 
 PERSON = """Now the person, in plain words and in particulars, without words from the game. Nothing you have said before is said again.
 Answer with these lines:
@@ -228,11 +228,11 @@ def lists(rules: Any) -> dict[str, Any]:
     kin += [(f"{HALF_SPIRIT}: {one['name']}", {"people": [HALF_SPIRIT], "likeness": [one["id"]]}, one["line"]) for one in menus.likenesses]
     systems = {name: SYSTEM.format(paths="\n".join(f"- {p['name']}: main ability {' or '.join(p['keys'])}. {p['line']}" for p in walked), dao=dao, backgrounds="\n".join(backgrounds),
                                    origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins))
-               for name, walked, dao in (("system", paths, ASPECTS + aspects), ("keeper", [p for p in paths if p["id"] == gu.PATH], FAMILIES + "\n".join(f"{one['name']}: {one['line']}" for one in gu.families())))}
+               for name, walked, dao in (("system", paths, ASPECTS + aspects), ("keeper", [p for p in paths if p["id"] == gun.PATH], FAMILIES + "\n".join(f"{one['name']}: {one['line']}" for one in gun.families())))}
     return {
         "paths": paths, "aspects": {short(one["name"]): one["id"] for one in menus.aspects}, "lives": lives, "origins": {one["name"]: one["id"] for one in menus.origins},
         "peoples": {name: choices for name, choices, _ in kin}, "kin": "; ".join(f"{name} ({line.split('.')[0].lower()})" for name, _, line in kin[1:]),
-        "families": [one["name"] for one in gu.families()], **systems,
+        "families": [one["name"] for one in gun.families()], **systems,
     }
 
 
@@ -579,7 +579,7 @@ class Character:
             shape.append('"SKILLS | " ' + ' "; " '.join([one_of(skills)] * (wanted + 2)))
             take["SKILLS"] = lambda said: learned.extend(said.split("; "))
         named = re.search(r"\b(?:named|called|name is)\s+((?:[A-Z][\w'-]+ ?){1,3})", draft["idea"])
-        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao="Gu" if path_access.gu_only(picks["path"]) else self.rules.menus.names[picks["aspect"][0]])]
+        offered = [named[1].strip()] if named else [row["name"] for row in names.suggestions(random.random(), 8, dao="Gun" if path_access.gun_only(picks["path"]) else self.rules.menus.names[picks["aspect"][0]])]
         for tag, part, hint, form in (
             ("NAME", "name", f"the one that fits: {', '.join(offered)}", one_of(offered)),
             ("TITLE", "title", "what people call them behind their back, two to four words", "title"),
@@ -612,14 +612,14 @@ class Character:
 
 
 class Keeper(Character):
-    """A keeper of Gu: families in the place of Aspects, Gu in the place of arts."""
+    """A keeper of Gun: families in the place of Aspects, Gun in the place of arts."""
     system = "keeper"
-    walks = "Gu"
+    walks = "Gun"
 
     def dao(self, ways: dict[str, str]) -> tuple[str, str, dict[str, Callable[[str], None]]]:
         count = 3 + (self.draft["level"] >= 9) + (self.draft["level"] >= 17)
-        return (f'"FAMILIES | " {' "; " '.join([one_of(lists(self.rules)["families"])] * count)} life {ways[gu.PATH]}',
-                f"FAMILIES | the {count} families of Gu whose lines do what the idea names, with ; between them, the most important first. What they do counts, not in what mood: who calls wolves out of the snow needs Gu that command beasts, not Gu of ice. Each thing the idea names has its family here",
+        return (f'"FAMILIES | " {' "; " '.join([one_of(lists(self.rules)["families"])] * count)} life {ways[gun.PATH]}',
+                f"FAMILIES | the {count} families of Gun whose lines do what the idea names, with ; between them, the most important first. What they do counts, not in what mood: who calls wolves out of the snow needs Gun that command beasts, not Gun of ice. Each thing the idea names has its family here",
                 {"FAMILIES": lambda said: setattr(self, "families", list(dict.fromkeys(said.split("; "))))})
 
     def aspects(self) -> list[str]:
@@ -633,8 +633,8 @@ class Keeper(Character):
             self.put("dao", {"clan_families": own + random.sample([one for one in bred if one not in own], slot["needs"] - len(own))})
 
     def shelf(self, rank: int) -> list[dict]:
-        """The Gu of their families and of the clan's, and for each job nobody there does a few of other families."""
-        rows = [row for row in gu.kinds() + gu.immortals() if row["rank"] <= rank]
+        """The Gun of their families and of the clan's, and for each job nobody there does a few of other families."""
+        rows = [row for row in gun.kinds() + gun.immortals() if row["rank"] <= rank]
         families = {*self.families, *self.draft["choices"]["clan_families"]}
         near = [row for row in rows if row["group"] in families]
         done = {job for row in near for job in row["jobs"]}
@@ -644,25 +644,25 @@ class Keeper(Character):
         return near
 
     def arts(self) -> None:
-        """All their Gu, each asked for with the others of its rank, the school and the later gains, with the printed texts in view."""
+        """All their Gun, each asked for with the others of its rank, the school and the later gains, with the printed texts in view."""
         level = self.draft["level"]
         self.clan()
         waiting, more, lines, shape, take, risen = self.branches()
-        rank = gu.rank_at(level)
+        rank = gun.rank_at(level)
         shelf = self.shelf(rank)
         shape.insert(0, '"EACH | " told')
-        take["EACH"] = str  # only for the model itself: it finds the Gu of every part before it chooses
-        places: dict[str, tuple[list[dict], dict[str, dict]]] = {}  # the open places of one line, and the Gu that fit them
+        take["EACH"] = str  # only for the model itself: it finds the Gun of every part before it chooses
+        places: dict[str, tuple[list[dict], dict[str, dict]]] = {}  # the open places of one line, and the Gun that fit them
         for name, slot in waiting.items():
-            kind, top = name.partition(":")[0], gu.rank_at(slot.get("level", 1))
+            kind, top = name.partition(":")[0], gun.rank_at(slot.get("level", 1))
             if kind == "heart":
-                tag, fit = "HEART", [row for row in shelf if row["rank"] == min(top, gu.MORTAL)]
-            elif kind == "clan_gu":
+                tag, fit = "HEART", [row for row in shelf if row["rank"] == min(top, gun.MORTAL)]
+            elif kind == "clan_gun":
                 tag, fit = "CLAN", [row for row in shelf if row["rank"] == 1 and row["group"] in self.draft["choices"]["clan_families"]]
-            elif kind == "gu":
-                tag, fit = f"RANK {min(top, gu.MORTAL)}", [row for row in shelf if row["rank"] <= min(top, gu.MORTAL)]
-            elif kind == "immortal_gu":
-                tag, fit = f"RANK {top}", [row for row in shelf if gu.MORTAL < row["rank"] <= top]
+            elif kind == "gun":
+                tag, fit = f"RANK {min(top, gun.MORTAL)}", [row for row in shelf if row["rank"] <= min(top, gun.MORTAL)]
+            elif kind == "immortal_gun":
+                tag, fit = f"RANK {top}", [row for row in shelf if gun.MORTAL < row["rank"] <= top]
             elif kind in ("field", "laws"):  # of the land inside them
                 tag, fit = kind.upper(), slot["options"]
                 if tag not in places:
@@ -670,32 +670,32 @@ class Keeper(Character):
             else:
                 continue
             places.setdefault(tag, ([], {row["name"]: row for row in fit}))[0].append(slot)
-        says = {"HEART": f"of rank {min(rank, gu.MORTAL)}, no other, bound to their heart, awake at all times: what the idea names first{', then another thing it names' if level >= gu.SECOND_HEART else ''}", "CLAN": f"of rank 1 from {' and '.join(self.draft['choices']['clan_families'])}, which their clan breeds"}
+        says = {"HEART": f"of rank {min(rank, gun.MORTAL)}, no other, bound to their heart, awake at all times: what the idea names first{', then another thing it names' if level >= gun.SECOND_HEART else ''}", "CLAN": f"of rank 1 from {' and '.join(self.draft['choices']['clan_families'])}, which their clan breeds"}
         rules = []
         for number, (tag, (slots, fit)) in enumerate(places.items()):
             count = sum(slot["needs"] - len(slot["picked"]) for slot in slots)
-            lines.append(f"{tag} | {count} {'of these' if tag in ('FIELD', 'LAWS') else 'different Gu ' + (says.get(tag) or f'of rank {tag[-1]}, lower ones only where nothing of this rank fits them')}, with ; between them, the most important first")
-            shape.append(f'"{tag} | " ' + ' "; " '.join([f"gu{number}"] * count))
-            rules.append(f"gu{number} ::= {one_of(fit)}")
+            lines.append(f"{tag} | {count} {'of these' if tag in ('FIELD', 'LAWS') else 'different Gun ' + (says.get(tag) or f'of rank {tag[-1]}, lower ones only where nothing of this rank fits them')}, with ; between them, the most important first")
+            shape.append(f'"{tag} | " ' + ' "; " '.join([f"gun{number}"] * count))
+            rules.append(f"gun{number} ::= {one_of(fit)}")
             take[tag] = lambda said, slots=slots, fit=fit: self.fill(slots, [fit[name] for name in said.split("; ")], list(fit.values()))
         if not places:
             return
         within = {row["id"] for row in shelf}
-        if moves := [move for move in gu.moves() if all(len(within.intersection(need["of"])) >= need["count"] for need in move["needs"])]:
+        if moves := [move for move in gun.moves() if all(len(within.intersection(need["of"])) >= need["count"] for need in move["needs"])]:
             names = self.rules.menus.names
-            more.append("\nMOVES OF SEVERAL GU, which a keeper has as soon as the Gu for one are there\n" + "\n".join(
+            more.append("\nMOVES OF SEVERAL GUN, which a keeper has as soon as the Gun for one are there\n" + "\n".join(
                 f"- {move['name']} ({' + '.join(f'{need['count']} of ' * (len(need['of']) > 1) + ', '.join(names[key] for key in need['of'] if key in within) for need in move['needs'])}): {move['line']}" for move in moves))
         families: dict[str, list[str]] = {}
         for row in sorted(shelf, key=lambda row: row["rank"]):
             families.setdefault(row["group"], []).append(f"- {row['name']} [rank {row['rank']}]{f' <{', '.join(row['jobs'])}>' if row['jobs'] else ''}: {row['line']}")
         self.ask(SHELF.format(level=level, rank=rank, given=self.given(), jobs="; ".join(f"{job}: {does}" for job, does in JOBS.items()), more="\n".join(more), lines="\n".join(lines),
-                              gu="\n".join(f"{family}\n" + "\n".join(rows) for family, rows in families.items())),
+                              gun="\n".join(f"{family}\n" + "\n".join(rows) for family, rows in families.items())),
                  ' "\\n" '.join(shape) + "\n" + "\n".join(rules), take, {}, 1400, presence_penalty=1.5, repeat_last_n=400)
         risen()
         self.grant([*self.draft["choices"].get("heart", []), *self.families], ["dao", "arts"])
 
     def own(self) -> None:
-        """Moves of several Gu: the written ones that theirs are enough for, and up to three of their own."""
+        """Moves of several Gun: the written ones that theirs are enough for, and up to three of their own."""
         self.open()
         bench = core.bench(self.walk)
         made = (self.draft.get("designs") or {}).get("joined", [])
@@ -733,7 +733,7 @@ class Keeper(Character):
         self.tell({"chapter": "arts", "say": "", "choices": {}, "story": {}, "designs": self.draft["designs"]})
 
     def fill(self, slots: list[dict], chosen: list[dict], others: list[dict]) -> None:
-        """Each Gu once, into the places of its line in the order of the levels. For one named twice comes another of their families, the highest first."""
+        """Each Gun once, into the places of its line in the order of the levels. For one named twice comes another of their families, the highest first."""
         owned = {key for picks in self.draft["choices"].values() for key in picks}
         random.shuffle(others)
         others.sort(key=lambda row: (row.get("group") not in self.families, -row.get("rank", 0)))
@@ -773,10 +773,10 @@ TEMPERS = ("patient", "greedy", "vain", "tender", "stubborn", "merry", "bitter",
 
 def imagine(rules: Any, draft: dict, tell: Callable[[dict], Any], model: dict, *, chapters: list[str] | None = None, wish: str = "") -> dict:
     """Design the character of this draft, or these chapters of it. ``tell`` hears of every choice when it is made."""
-    keeper = draft["choices"].get("path") == [gu.PATH] or not draft["choices"].get("path") and re.search(r"\bgu(?: keeper| master| path| cultivator)?\b", draft["idea"], re.I)
+    keeper = draft["choices"].get("path") == [gun.PATH] or not draft["choices"].get("path") and re.search(r"\bgu(?: keeper| master| path| cultivator)?\b", draft["idea"], re.I)
     one = (Keeper if keeper else Character)(rules, draft, tell, model, chapters, wish)
     if keeper:
-        one.put("path", {"path": [gu.PATH]})
+        one.put("path", {"path": [gun.PATH]})
     one.direct()
     one.arts()
     one.person()

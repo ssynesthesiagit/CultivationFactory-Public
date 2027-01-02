@@ -16,7 +16,7 @@ from combat.table_levelup import entered_subpaths
 
 from app.core import canonical_json
 
-from . import gu, sheet as sheets
+from . import gun, sheet as sheets
 from .dice import Dice
 from .forging import Design, Forge
 from .immortal import Workshop
@@ -40,7 +40,7 @@ PURPOSE = {
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
     "gift": "Your version of the Aspect brings this talent.",
-    "joined": "One Gu leads with an Action. Each other kind adds its Part.",
+    "joined": "One Gun leads with an Action. Each other kind adds its Part.",
     "forged": "Moves nobody else has, made from the arts you know.",
     "immortal": "An ability you have, raised by a Dao. One comes with each level from 15 on.",
 }
@@ -93,8 +93,8 @@ class Climb(Walk):
 
     @property
     def keeper(self):
-        """Whether these levels are levels of Gu alone."""
-        return self.fed == gu.PATH if self.fed else super().keeper
+        """Whether these levels are levels of Gun alone."""
+        return self.fed == gun.PATH if self.fed else super().keeper
 
     def steps(self) -> None:
         self.stand()
@@ -124,7 +124,7 @@ class Climb(Walk):
         self.have["taught"] = self.now.get("taught", ())
         self.scores = dict(table_advance.current_scores(sheet))
         self.stood = table_advance.path_levels(sheet)
-        self.kept = self.stood.get(gu.PATH, 0)
+        self.kept = self.stood.get(gun.PATH, 0)
         self.schools = entered_subpaths(sheet)
         self.subpaths, self.insights = list(self.schools.values()), list(table_growth.insight_ids(sheet))
         self.features = list(sheet["path_and_subpath"]["path_feature_record_ids"])
@@ -223,7 +223,7 @@ class Climb(Walk):
         def ways(path_id: str) -> list[dict[str, Any]]:
             return [row for row in self.menus.methods if teaches[row["id"]] == {*paths, path_id} and table_method.status(self.sheet, records[row["id"]])["legal"]]
 
-        fresh = [row for row in self.menus.paths if row["id"] != gu.PATH and row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
+        fresh = [row for row in self.menus.paths if row["id"] != gun.PATH and row["id"] not in paths and (row["id"] in teaches.get(method_id, ()) or ways(row["id"]))]
         if not fresh:
             return
         for path_id in self.slot("path", "second_path", "Another Path", fresh, optional=True, level=cl, aside="Walk another Path too"):
@@ -243,12 +243,12 @@ class Climb(Walk):
             self.rows.append(self.chapters["arts"][-1])
 
     def joined(self):
-        stock, land = self.sheet["gu"], self.sheet.get("land")
-        for cl in range(self.kept + 1, self.stood[gu.PATH] + 1):
-            stock = gu.gain(stock, self.choices, cl, self.draft["id"], self.sheet.get("places", 0))
+        stock, land = self.sheet["gun"], self.sheet.get("land")
+        for cl in range(self.kept + 1, self.stood[gun.PATH] + 1):
+            stock = gun.gain(stock, self.choices, cl, self.draft["id"], self.sheet.get("places", 0))
             if cl >= 21:
-                land = gu.growing(land, self.choices, cl)
-        return gu.Joined(self.stood[gu.PATH], stock, land)
+                land = gun.growing(land, self.choices, cl)
+        return gun.Joined(self.stood[gun.PATH], stock, land)
 
     def smith(self) -> Forge:
         """Where the character forges once it has the new levels."""
@@ -361,7 +361,7 @@ def climbed(rules: Any, now: dict[str, Any], walk: Climb, draft: dict[str, Any] 
     span = range(min(draft["from"] + 1, draft["level"]), draft["level"] + 1)
     sheet, table = sheets.with_own_arts(rules, draft, draft["id"], now["base"], lambda own: sheets.levels(
         rules, now["saved"], draft["choices"], span, walk.schools, own, climbs_from=(draft["from"], table_advance.path_levels(now["sheet"])),
-        jars=(now["sheet"].get("gu"), draft["id"], now["sheet"].get("places", 0))))
+        jars=(now["sheet"].get("gun"), draft["id"], now["sheet"].get("places", 0))))
     return table_advance.memorized(sheet), table
 
 

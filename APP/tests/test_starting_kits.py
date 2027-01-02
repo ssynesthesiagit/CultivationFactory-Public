@@ -24,7 +24,7 @@ def test_explicit_weapon_pick_for_abandoned_orphan_qi_cultivator() -> None:
 def test_picks_select_from_closed_menus_and_weapon_picks_never_fall_back() -> None:
     menus = starting_kits.choice_menus("tianxia.background.military_brat", QI)
     weapon_menu = next(menu for menu in menus if menu["choice_id"] == "background:1")
-    pick = weapon_menu["options"].index("Gu Duo (Mace)")
+    pick = weapon_menu["options"].index("Gun Duo (Mace)")
     for invalid_pick in (None, 99, -1, True):
         picks = {"background:1": pick}
         if invalid_pick is not None:
@@ -32,7 +32,7 @@ def test_picks_select_from_closed_menus_and_weapon_picks_never_fall_back() -> No
         with pytest.raises(FoundryError, match="Choose a weapon"):
             starting_kits.resolve_starting_kit("tianxia.background.military_brat", QI, picks=picks)
     kit = starting_kits.resolve_starting_kit("tianxia.background.military_brat", QI, picks={"background:1": pick, "path:1": 1})
-    assert any(item["name"] == "Gu Duo (Mace)" and item["printed"] == "a simple weapon" for item in kit["items"])
+    assert any(item["name"] == "Gun Duo (Mace)" and item["printed"] == "a simple weapon" for item in kit["items"])
     assert not any(c["fallback_used"] for c in kit["choices"])
 
 

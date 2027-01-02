@@ -1,8 +1,8 @@
 ## Undead
 
-Undead Gu turn living flesh into the flesh of the walking dead for the length of a fight: hard, tireless and nearly without pain. They also get up those who have already fallen.
+Undead Gun turn living flesh into the flesh of the walking dead for the length of a fight: hard, tireless and nearly without pain. They also get up those who have already fallen.
 
-## Single Gu
+## Single Gun
 
 ### Tomb Breath   *(Undead, rank 1)*
 A puff of green mold that crawls away from light.
@@ -16,7 +16,7 @@ A brass beetle that rings once at each step.
 **Eats:** Yellow paper and rooster blood.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Walking Corpse**, Armor Class 12 + your PB, 40 Hit Points, Speed 30 feet, Resistance to Necrotic and Cold damage, immunity to Poison damage. It strikes once a turn for 2d8 Bludgeoning damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Walking Corpse**, Armor Class 12 + your PB, 40 Hit Points, Speed 30 feet, Resistance to Necrotic and Cold damage, immunity to Poison damage. It strikes once a turn for 2d8 Bludgeoning damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Night Walker   *(Undead, rank 2)*
 A grey louse, cold as a cellar step.
@@ -30,7 +30,7 @@ The skeleton of a dragonfly. It still flies, out of habit.
 **Eats:** Bone dust.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Bone Dragonfly**, Armor Class 13 + your PB, 60 Hit Points, Speed 40 feet, Fly Speed 40 feet, immunity to Poison damage. It strikes once a turn for 3d8 Piercing damage. On a hit the target cannot regain Hit Points until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Bone Dragonfly**, Armor Class 13 + your PB, 60 Hit Points, Speed 40 feet, Fly Speed 40 feet, immunity to Poison damage. It strikes once a turn for 3d8 Piercing damage. On a hit the target cannot regain Hit Points until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Shaggy Dead   *(Undead, rank 3)*
 A ball of coarse black hair. It has been growing since somebody died.
@@ -51,7 +51,7 @@ A gold moth that only flies toward somebody.
 **Eats:** Nothing. It lives for one name.
 **Part:** You regain 4d6 Hit Points.
 
-**Spent.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. The Gu dies. One ally returns to life with 5 times your PB Hit Points and one level of Exhaustion, if it died within the last minute. Outside a fight it works up to fourteen hours after the death, if the body is whole.
+**Spent.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. The Gun dies. One ally returns to life with 5 times your PB Hit Points and one level of Exhaustion, if it died within the last minute. Outside a fight it works up to fourteen hours after the death, if the body is whole.
 
 ### Stiff Leaper   *(Undead, rank 4)*
 A blue-grey cricket that jumps without bending its legs.
@@ -100,7 +100,7 @@ A red beetle shaped like a coffin. Something inside it scratches.
 **Eats:** A bowl of blood at each new moon.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Red Revenant**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage, immunity to Poison damage. It strikes twice a turn for 4d10 Necrotic damage. On a hit the target takes 7d10 Necrotic damage at the start of each of its turns until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Red Revenant**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage, immunity to Poison damage. It strikes twice a turn for 4d10 Necrotic damage. On a hit the target takes 7d10 Necrotic damage at the start of each of its turns until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Six-Armed Dead   *(Undead, rank 5)*
 A red spider with six hands and three angry faces.
@@ -128,4 +128,4 @@ It looks exactly like the one it is for, as a small child, asleep.
 **Eats:** Nothing. Somebody gave up something for it.
 **Part:** You gain 14d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 2 Honey. Give it to one person, living or dead, of whom you know the true name. They have a whole new life from its first day: young, healthy, with all they remember. There is one such Gu for each kind of being, and nobody knows who makes them.
+**Spent.** *Outside fights.* **Cost:** 2 Honey. Give it to one person, living or dead, of whom you know the true name. They have a whole new life from its first day: young, healthy, with all they remember. There is one such Gun for each kind of being, and nobody knows who makes them.

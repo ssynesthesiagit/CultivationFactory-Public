@@ -556,7 +556,7 @@ def create_app(
     def combat_creatures() -> dict[str, Any]:
         from combat.creatures import beast, bodies, divinities, kinds
         from combat.divinity import PARTS
-        from creation.gu import INDEX
+        from creation.gun import INDEX
 
         return {"parts": list(PARTS), "nests": {stage: row["count"] for stage, row in INDEX["stages"].items()},
                 "mountains": [name.title() for name in INDEX["mountains"]], "kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
@@ -569,7 +569,7 @@ def create_app(
 
     @app.post("/api/combat/creatures")
     def combat_creature_add(body: CombatCreatureRequest) -> dict[str, Any]:
-        build = body.model_dump(exclude={"gu", "mountain"} if not body.gu else set())
+        build = body.model_dump(exclude={"gun", "mountain"} if not body.gun else set())
         if not build["labyrinth"]:
             build.pop("labyrinth")
         project_id = combat.add_creature(build)
@@ -1015,13 +1015,13 @@ def create_app(
     def tabletop_character_reactions(project_id: str, body: TabletopReactionsRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.save_reactions(project_id, body.model_dump(mode="json")))
 
-    @app.post("/api/tabletop/characters/{project_id}/gu")
-    def tabletop_gu(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.gu(project_id, body))
+    @app.post("/api/tabletop/characters/{project_id}/gun")
+    def tabletop_gun(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.gun(project_id, body))
 
-    @app.post("/api/tabletop/characters/{project_id}/advancement/gu")
-    def tabletop_give_gu(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.give_gu(project_id, body))
+    @app.post("/api/tabletop/characters/{project_id}/advancement/gun")
+    def tabletop_give_gun(project_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return _tabletop(lambda: tabletop.give_gun(project_id, body))
 
     @app.get("/api/tabletop/characters/{project_id}/trades")
     def tabletop_trades(project_id: str, open_book: bool = False) -> dict[str, Any]:

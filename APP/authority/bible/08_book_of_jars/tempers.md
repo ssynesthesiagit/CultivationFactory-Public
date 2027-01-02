@@ -1,6 +1,6 @@
 ## Tempers
 
-Roll 1d20 when you get a Gu. Its temper affects you while it is awake. Two Gu with the same temper give you its effect once.
+Roll 1d20 when you get a Gun. Its temper affects you while it is awake. Two Gun with the same temper give you its effect once.
 
 | d20 | Temper | What it does to you |
 |---:|---|---|
@@ -19,7 +19,7 @@ Roll 1d20 when you get a Gu. Its temper affects you while it is awake. Two Gu wi
 | 13 | Fussy | Add 1 to Constitution saves while you have Temporary Hit Points and subtract 1 from them while you have none. |
 | 14 | Eager | On your first turn of combat your Speed increases by 5 feet. On your second turn it drops by 5 feet. |
 | 15 | Stubborn | Reduce each push against you by 5 feet and increase each pull against you by 5 feet. |
-| 16 | Jealous | You gain +1 on your Heart Gu's Cultivation Attacks and take −1 on those of your other Gu. |
+| 16 | Jealous | You gain +1 on your Heart Gun's Cultivation Attacks and take −1 on those of your other Gun. |
 | 17 | Drowsy | You take −2 to Initiative and gain +1 on saves against being Stunned. |
 | 18 | Twitchy | You gain +1 on Opportunity Attacks and take −1 AC against them. |
 | 19 | Ravenous | Your first melee hit each turn deals 1 extra damage. The first melee hit you take each round deals 1 extra damage to you. |

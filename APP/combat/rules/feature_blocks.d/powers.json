@@ -115,7 +115,7 @@
     {
      "block": "made_weapon",
      "while": "sketched_mace",
-     "weapon": "tianxia.mortal.weapon.gu_duo",
+     "weapon": "tianxia.mortal.weapon.gun_duo",
      "name": "Sketched Mace",
      "keeps_compiling": true
     },

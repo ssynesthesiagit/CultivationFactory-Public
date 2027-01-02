@@ -2,7 +2,7 @@
 
 Earth keepers wear stone, trap feet in soft ground and raise hills where they need them.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Anvil Beetle   *(Earth, rank 1)*
 A black square of a beetle with a hollow underneath, always looking for a good flat seat. Lift it by the legs or you will take the floorboard with it.
@@ -28,7 +28,7 @@ This snail tries to fill every gap it finds with the square lip of its shell. Pu
 
 **Breeds**
 - **Wicket** *(rank 1)* **Bonus Action** | **Range:** 30 ft. Open one 5-foot gap in your Close the Gap wall, or shut its open gap.
-- **Doorstop** *(rank 1)* *Outside fights.* **Cost:** 1 Nectar. Seal a closed door for 10 minutes. A creature can force it open with a Strength check against your Gu Save DC.
+- **Doorstop** *(rank 1)* *Outside fights.* **Cost:** 1 Nectar. Seal a closed door for 10 minutes. A creature can force it open with a Strength check against your Gun Save DC.
 - **Bent Corner** *(rank 2)* *Outside fights.* When you set out the shell across a passage, it may turn one right angle after a 5-foot section.
 - **Step Up** *(rank 2)* **Bonus Action** | **Range:** Self | **Cost:** 3 Nectar. Leap up to 20 feet in a straight line without provoking Opportunity Attacks. You may carry an adjacent ally to a space beside you.
 - **Firing Slit** *(rank 3)* **Bonus Action** | **Range:** 60 ft | **Cost:** 5 Nectar. Give yourself or one ally Three-Quarters Cover until the start of your next turn. The first ranged hit against the sheltered creature in that time deals 3d8 Piercing damage back to the attacker.
@@ -141,7 +141,7 @@ This flat white mite taps the lid of a crock once for each bean inside. The cler
 - **Count Your Own** *(rank 3)* **Action** | **Range:** Self | **Cost:** 4 Nectar. Count your Hit Points. An odd total gives you 4d8 Temporary Hit Points for 1 minute. On an even total regain 4d8 Hit Points instead.
 - **Balance to Zero** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 11 Nectar. Erase your Count on an enemy with at most 40 Hit Points. Deal Force damage equal to its remaining Hit Points. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Grit Hide   *(Earth, rank 1)*
 A squat tick packs grit between its scales.
@@ -275,7 +275,7 @@ A horned lizard cuts a furrow with its chin.
 **Eats:** Cave pearls.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Clay Drake**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet. It strikes twice a turn for 4d8 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Clay Drake**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet. It strikes twice a turn for 4d8 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Clay Crucible   *(Earth, rank 4)*
 A bowl shaped beetle bakes clay against its belly.
@@ -338,7 +338,7 @@ A little clay figure walks on its knuckles and grows moss on its head.
 **Eats:** Hilltop turf.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Walking Hill**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet. It strikes twice a turn for 4d10 Bludgeoning damage within 15 feet. On a hit the target is pushed 30 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Walking Hill**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet. It strikes twice a turn for 4d10 Bludgeoning damage within 15 feet. On a hit the target is pushed 30 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Jade Coffin   *(Earth, rank 5)*
 A green moth wraps sleeping beetles in clear silk.

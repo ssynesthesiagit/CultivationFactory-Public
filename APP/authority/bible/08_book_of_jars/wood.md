@@ -2,14 +2,14 @@
 
 Wood keepers grow soldiers and shelters from living stems and dress wounds with leaves.
 
-## Single Gu
+## Single Gun
 
 ### Balm Leaf   *(Wood, rank 1)*
 A leaf insect folds along a pink vein.
 **Eats:** Dew.
 **Part:** You regain 1d6 Hit Points.
 
-**Spent.** **Action** | **Range:** 5 ft | **Cost:** 1 Nectar. The Gu dies. You or one ally regains 1d8 + your key ability modifier Hit Points and gains 1d8 Temporary Hit Points for 1 minute.
+**Spent.** **Action** | **Range:** 5 ft | **Cost:** 1 Nectar. The Gun dies. You or one ally regains 1d8 + your key ability modifier Hit Points and gains 1d8 Temporary Hit Points for 1 minute.
 
 ### Breathing Reed   *(Wood, rank 1)*
 A hollow green grub whistles through its sides.
@@ -51,7 +51,7 @@ A green cricket knots grass into little elbows.
 **Eats:** Lawn clippings.
 **Part:** The target takes 1d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Grass Doll**, Armor Class 12 + your PB, 6 Hit Points, Speed 30 feet. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Grass Doll**, Armor Class 12 + your PB, 6 Hit Points, Speed 30 feet. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Balm Rosette   *(Wood, rank 2)*
 Nine green flaps ring the head of this plump caterpillar.
@@ -79,7 +79,7 @@ A round grub with a black crust clicks under a boot.
 **Eats:** Potato peel.
 **Part:** The target takes 2d6 Thunder damage.
 
-**Spent.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. The Gu dies. Each enemy in a 10-foot radius makes a Dexterity save. On a failure it takes 5d8 Thunder damage. On a success it takes half damage only.
+**Spent.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. The Gun dies. Each enemy in a 10-foot radius makes a Dexterity save. On a failure it takes 5d8 Thunder damage. On a success it takes half damage only.
 
 ### Cup Grass   *(Wood, rank 2)*
 A green mantis cups rain in its folded arms.
@@ -213,7 +213,7 @@ A beetle beats a dry leaf like a drum.
 **Eats:** Hawthorn berries.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. 4 bodies appear in free spaces in range for 1 minute: **Hedge Guard**, Armor Class 14 + your PB, 35 Hit Points each, Speed 30 feet. Each strikes once a turn for 2d8 Piercing damage within 10 feet. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. 4 bodies appear in free spaces in range for 1 minute: **Hedge Guard**, Armor Class 14 + your PB, 35 Hit Points each, Speed 30 feet. Each strikes once a turn for 2d8 Piercing damage within 10 feet. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Hooked Creeper   *(Wood, rank 4)*
 A long green larva ends in a claw of five curled buds.

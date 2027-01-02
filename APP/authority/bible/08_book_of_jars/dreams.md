@@ -2,7 +2,7 @@
 
 Smoke and shadows hide a keeper's tracks, steal a prize or open a path into someone else's sleep.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Pillow Grub   *(Dreams, rank 2)*
 The grub has the colour and give of boiled rice. It wants the warm hollow under a sleeper's cheek and will settle for the crook of an elbow.
@@ -118,14 +118,14 @@ Stand up from Prone or, if already standing, lose 3 Hit Points. One enemy loses 
 - **Give It Back** *(rank 3)* **Reaction** | **Range:** 60 ft | **Cost:** 5 Nectar. When an enemy misses you, lose 5 Hit Points. It must pass a Wisdom save or become Unconscious until damaged or until the end of its next turn.
 - **Thirteen Nights** *(rank 5)* **Action** | **Range:** Self | **Cost:** 12 Nectar. Lose 13 Hit Points. Each enemy within 30 feet must pass a Wisdom save or take 6d8 Psychic damage and become Unconscious until damaged or until the end of its next turn. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Ash Blister   *(Dreams, rank 1)*
 A swollen grey tick leaks powder through a seam in its belly.
 **Eats:** Cold ash.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Spent.** *Outside fights.* **Cost:** 1 Nectar. Crush it over one resting Gu. The dust hides that Gu's glow and presence until dawn or until it acts.
+**Spent.** *Outside fights.* **Cost:** 1 Nectar. Crush it over one resting Gun. The dust hides that Gun's glow and presence until dawn or until it acts.
 
 ### Breath Thief   *(Dreams, rank 1)*
 A clear mite cups two tiny hands over its mouth.
@@ -216,7 +216,7 @@ A pitch dark slug melts into a pool when light touches it.
 **Eats:** Lampblack.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Spent.** **Action** | **Range:** Self | **Cost:** 2 Nectar. The Gu dies. You may walk through creatures without provoking Opportunity Attacks, have Resistance to Bludgeoning, Piercing and Slashing damage and are Invisible for 1 minute.
+**Spent.** **Action** | **Range:** Self | **Cost:** 2 Nectar. The Gun dies. You may walk through creatures without provoking Opportunity Attacks, have Resistance to Bludgeoning, Piercing and Slashing damage and are Invisible for 1 minute.
 
 ### Swaying Bead   *(Dreams, rank 2)*
 A round green spider swings in time with a quiet voice.
@@ -230,14 +230,14 @@ A hollow cicada draws air through a dozen soft valves without a hiss.
 **Eats:** Mist from caves.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Called.** *Outside fights.* **Cost:** 3 Nectar. Once an hour it hides every sign of your breathing and the presence of your cultivation for half an hour. Calling another Gu breaks the cover.
+**Called.** *Outside fights.* **Cost:** 3 Nectar. Once an hour it hides every sign of your breathing and the presence of your cultivation for half an hour. Calling another Gun breaks the cover.
 
 ### Night Spool   *(Dreams, rank 3)*
 A black silkworm wraps fireflies until their jars go dark.
 **Eats:** Black silk.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Called.** *Outside fights.* **Cost:** 3 Nectar. Each evening it can wind dark thread around one Gu, hiding its glow and presence even while it holds an effect. The thread wears through at sunrise.
+**Called.** *Outside fights.* **Cost:** 3 Nectar. Each evening it can wind dark thread around one Gun, hiding its glow and presence even while it holds an effect. The thread wears through at sunrise.
 
 ### Streak Hare   *(Dreams, rank 3)*
 A long eared hopper leaves a row of fading ears behind it.
@@ -335,7 +335,7 @@ A flat mantis holds up a human outline between two stick arms.
 **Eats:** Oil from theatre lamps.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Shadow Actor**, Armor Class 12 + your PB, 130 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Necrotic damage. On a hit the target drops one thing it holds. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Shadow Actor**, Armor Class 12 + your PB, 130 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Necrotic damage. On a hit the target drops one thing it holds. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Sealed Passage   *(Dreams, rank 6)*
 A narrow worm crawls through sealing wax without spoiling the stamp.
@@ -370,7 +370,7 @@ A black stick insect walks east while its shadow walks west.
 **Eats:** Ink from paired portraits.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Called.** **Bonus Action** | **Range:** Self | **Cost:** 2 Honey. You may move up to 200 feet at once without provoking Opportunity Attacks and are Invisible for 1 minute. It appears in a free space beside you for 1 minute: **Parting Twin**, Armor Class 12 + your PB, 170 Hit Points, Speed 30 feet. One Bonus Action commands everything your Gu have called within 120 feet. Once a day split off a double identical in voice, scent and appearance. For an hour it runs a route you choose at your speed while you take another. It dissolves at the first wound. Once per scene.
+**Called.** **Bonus Action** | **Range:** Self | **Cost:** 2 Honey. You may move up to 200 feet at once without provoking Opportunity Attacks and are Invisible for 1 minute. It appears in a free space beside you for 1 minute: **Parting Twin**, Armor Class 12 + your PB, 170 Hit Points, Speed 30 feet. One Bonus Action commands everything your Gun have called within 120 feet. Once a day split off a double identical in voice, scent and appearance. For an hour it runs a route you choose at your speed while you take another. It dissolves at the first wound. Once per scene.
 
 ### Quilted Mail   *(Dreams, rank 7)*
 A plated moth tucks squares of soft silk over its keeper's eyes.

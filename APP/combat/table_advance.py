@@ -82,7 +82,7 @@ def normalized(document: Any) -> dict[str, Any]:
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
         out["foundation_status"] = document.get("foundation_status") or ""
-        for key in ("gu", "joined_moves", "land", "spring"):
+        for key in ("gun", "joined_moves", "land", "spring"):
             if key in document:
                 out[key] = document[key]
         out["lived"] = document.get("lived") or {}
@@ -981,7 +981,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if "gu" not in table and "land" not in table and "joined_moves" not in table and not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
+    if "gun" not in table and "land" not in table and "joined_moves" not in table and not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")) and not feature_choices.untaught(sheet):
         return sheet
     if ebb := table["being"].get("tide", {}).get("out"):  # levels a keeper has let out: they rest in the record until the tide brings them back
         levels = table["levels"][:-ebb]
@@ -992,8 +992,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     out = copy_to_write(leveled)
     if "land" in table:
         out["land"] = table["land"]
-    if "gu" in table:
-        out["gu"] = table["gu"]
+    if "gun" in table:
+        out["gun"] = table["gun"]
     if "joined_moves" in table:
         out["path_and_subpath"]["joined_moves"] = table["joined_moves"]
     if table["variant_key_abilities"]:
@@ -1079,7 +1079,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         paths = out["path_and_subpath"]
         paths.update(spring=spring, depth=spring["depth"])
         if spring["road"] == "pour":
-            from creation.gu import CALLS
+            from creation.gun import CALLS
             paths["paths"] = [dict(row, status="ASLEEP") if row["path_id"] != PATH else row for row in paths["paths"]]
             out = active_sheet(out, CALLS)
             out["path_and_subpath"]["half_ap"] = out["identity"]["path_levels"][PATH] < out["identity"]["cultivation_level"]

@@ -8,7 +8,7 @@ import {draftButtonStates, overlayButtonStates} from "./option-composition.js?v=
 const BOOKKEEPING = /\.(dropped_item|unburdened|shaping|augments|[a-z_]+_(?:choice|pick)|destruction_(?:blast|tether)_type|open_the_gate)$/;
 // A mark named after a benefit ("Temporary Hit Point") is a misread line of a technique's text, not a mark any rule reads.
 const MISREAD = /^condition:typed\.mark\.temporary_hit_points?\./;
-// What stays as it is all fight long: a held item, an awake Gu, a sense, a benefit waiting for its moment.
+// What stays as it is all fight long: a held item, an awake Gun, a sense, a benefit waiting for its moment.
 const STEADY = /^condition:typed\.(?:held_object$|sense$|save_against$|mark\.|awake\.)/;
 export const shownCondition = row => !row?.hidden && !BOOKKEEPING.test(row?.condition_id || "") && !MISREAD.test(row?.condition_id || "");
 

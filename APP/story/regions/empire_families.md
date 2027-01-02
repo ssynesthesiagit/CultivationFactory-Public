@@ -163,7 +163,7 @@ Wants: Yulan offers first pick of the spring litter to someone who will move the
 ## Deng Xiaopo
 Knock | 5 5 | qi | a caller who wakes pupils for dawn practice
 Head: Deng Xiaopo | a blind man of seventy with pink eyelids | He has begun missing the faintest replies.
-Other: Gu Lian | a brisk woman who lets rooms to pupils | She answers for three tenants who slipped away last winter.
+Other: Gun Lian | a brisk woman who lets rooms to pupils | She answers for three tenants who slipped away last winter.
 House: His head rests in a basket padded with failed examination papers. Parents pay to have a sheet put nearest his ear the night before a fresh attempt.
 Holds: His teacher showed him how to send a knock through a wall with qi. Only a person breathing in the taught rhythm can answer, so schools pay him to check attendance.
 Presses: The school bursar is coming on the next round because three pupils still draw meal money after leaving town. If Deng certifies them present again he will lose his pension this year.
@@ -308,8 +308,8 @@ Wants: Shaowen offers three private assays for somebody to borrow the county sca
 
 ## The Gus of Hide Rail
 Skinner's Row | 1 5 | qi | cleaners of pelts taken from spirit beasts
-Head: Gu Mingzhu | a strong woman of forty with a milky eye | She can still see movement through a beast's empty eye socket.
-Other: Gu Qingshan | her grey-haired uncle with a high giggle | He saw the hunter sew two skins together.
+Head: Gun Mingzhu | a strong woman of forty with a milky eye | She can still see movement through a beast's empty eye socket.
+Other: Gun Qingshan | her grey-haired uncle with a high giggle | He saw the hunter sew two skins together.
 House: The Gus stretch skins on willow hoops across the shop. Speak through the hide you want. A hunter who hears an answer can claim a live beast's price.
 Holds: Their first master taught them to keep a trace of the beast's sight alive with qi. Night watchmen buy owl skins to see the road clearly after dark.
 Presses: A hunter wants them to certify a calfskin sewn to a tiger's head as a whole tiger fit for a senior's cloak. Discovery at the winter hunt will cost the Gus their working hands.

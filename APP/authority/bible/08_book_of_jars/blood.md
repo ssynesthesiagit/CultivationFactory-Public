@@ -2,7 +2,7 @@
 
 Keepers spend blood on blades and shields and follow the ties between kin.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Debt Leech   *(Blood, rank 2)*
 A leech with a red stripe down each side hatches only where two mortally wounded enemies bled into the same puddle. To keep the stripes equal it takes blood from you before you know whether you hit.
@@ -101,13 +101,13 @@ This fat flea has a flat back like a bread plate. At supper it sits very still u
 **Eats:** Crumbs from a trough. **Found:** Behind the ears of the headwomen's hounds.
 **Part:** You gain +1 AC until the start of your next turn.
 
-**Eat from My Hand.** *(Called)* **Action** | **Range:** 30 ft | **Cost:** 1 Nectar. Feed an enemy and mark it as a Tenant for 1 minute. A Beast or Gu carrier cannot attack you or choose you as its sole target for 1 minute or until you damage it. Others take 1d6 / 2d6 / 3d6 / 4d6 / 5d6 Piercing damage.
+**Eat from My Hand.** *(Called)* **Action** | **Range:** 30 ft | **Cost:** 1 Nectar. Feed an enemy and mark it as a Tenant for 1 minute. A Beast or Gun carrier cannot attack you or choose you as its sole target for 1 minute or until you damage it. Others take 1d6 / 2d6 / 3d6 / 4d6 / 5d6 Piercing damage.
 
 **Breeds**
 - **Who Fed You** *(rank 1)* **Bonus Action** | **Range:** 30 ft | **Cost:** 1 Nectar. Call your Tenant to the trough. Pull it 10 feet toward you and learn its current and maximum Hit Points.
 - **Good Tenant** *(rank 1)* *Outside fights.* Feed a Beast from your hand. For a month it spares the last person to feed it. A new meal changes its allegiance.
 - **Rent Is Due** *(rank 2)* **Bonus Action** | **Range:** 30 ft | **Cost:** 2 Nectar. For 1 minute the next hit your Tenant lands on its own turn costs it 4d6 Necrotic damage.
-- **A Friend's Beast** *(rank 2)* **Bonus Action** | **Range:** 30 ft | **Cost:** 3 Nectar. Hand an ally the feed. It regains 3d6 Hit Points. A Beast or Gu carrier also gets 2d6 Temporary Hit Points for 1 minute.
+- **A Friend's Beast** *(rank 2)* **Bonus Action** | **Range:** 30 ft | **Cost:** 3 Nectar. Hand an ally the feed. It regains 3d6 Hit Points. A Beast or Gun carrier also gets 2d6 Temporary Hit Points for 1 minute.
 - **Notice to Leave** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. Evict your Tenant, erasing its mark. On a failed Strength save it is pushed 30 feet away, falls Prone and cannot take Reactions until the start of your next turn.
 - **A Month's Rent** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 11 Nectar. Collect from one Tenant and erase its mark. On a failed Constitution save it takes 10d10 Necrotic damage and you regain 5d8 Hit Points. On a success it takes half damage only. Once per scene.
 
@@ -122,11 +122,11 @@ Two stick insects share a single coat of straw. When one bows, the other turns r
 - **A Family Matter** *(rank 3)* **Action** | **Range:** 30 ft | **Cost:** 6 Nectar. Name an enemy and a creature on your side within 30 feet. On a failed Wisdom save the enemy becomes kin to that creature until the start of your next turn. Each passes half its incoming damage to the other, rounded down.
 - **Inheritance** *(rank 3)* **Bonus Action** | **Range:** 30 ft | **Cost:** 4 Nectar. Pick one of your kin pairs through a member on your side. If the other member would drop to 0 Hit Points in the next minute it stays at 1 instead and gains 3d8 Temporary Hit Points for 1 minute.
 - **Mistaken for the Heir** *(rank 3)* **Reaction** | **Range:** 30 ft | **Cost:** 4 Nectar. When an ally you made kin is hit, swap places with it by teleportation and take the attack in its place with the same roll.
-- **The Family Comb** *(rank 3)* *Outside fights.* Comb two people's hair with the same comb. For a year every Gu and every test of ancestry reads them as close kin.
+- **The Family Comb** *(rank 3)* *Outside fights.* Comb two people's hair with the same comb. For a year every Gun and every test of ancestry reads them as close kin.
 - **Black Sheep** *(rank 4)* **Bonus Action** | **Range:** 30 ft | **Cost:** 5 Nectar. Cut your enemy's kin tie. The other member regains 5d8 Hit Points and the enemy is Frightened until the start of your next turn.
 - **One Blood** *(rank 5)* **Action** | **Range:** 30 ft | **Cost:** 11 Nectar. Join an ally and another creature on your side within 30 feet as kin for 1 minute. Each passes half its incoming damage to the other, rounded down. Both regain 5d8 Hit Points. Once per Long Rest.
 
-## Single Gu
+## Single Gun
 
 ### Frost Briar   *(Blood, rank 1)*
 A red aphid with a thorn of ice on its brow.
@@ -238,7 +238,7 @@ A red moth that clicks its wing edges together to gather bats.
 **Eats:** Bat blood.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Razor Bat**, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Slashing damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Razor Bat**, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Slashing damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Scarlet Double   *(Blood, rank 3)*
 A paper thin red moth that walks along the edge of a shadow.
@@ -308,7 +308,7 @@ A thick red worm that knots itself around the neck of a jar.
 **Eats:** Python blood.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Crimson Python**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet. It strikes twice a turn for 4d10 Bludgeoning damage within 15 feet. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Crimson Python**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet. It strikes twice a turn for 4d10 Bludgeoning damage within 15 feet. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Kin Compass   *(Blood, rank 5)*
 A round flea whose two feelers cross when kin touch its shell.
@@ -336,7 +336,7 @@ A red silk moth that spins a curtain from a single puncture in its wing.
 **Eats:** A bowl of ox blood.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Spent.** **Action** | **Range:** Self | **Cost:** 7 Nectar. The Gu dies. Everyone on your side within 30 feet of you takes 9d10 less damage from the next harm and has Resistance to Slashing, Piercing and Bludgeoning damage for 1 minute. You lose 7d10 Hit Points.
+**Spent.** **Action** | **Range:** Self | **Cost:** 7 Nectar. The Gun dies. Everyone on your side within 30 feet of you takes 9d10 less damage from the next harm and has Resistance to Slashing, Piercing and Bludgeoning damage for 1 minute. You lose 7d10 Hit Points.
 
 ### Vein Hound   *(Blood, rank 5)*
 A long nosed tick that sneezes red dust when it loses a trail.
@@ -350,7 +350,7 @@ A red stick insect with the profile of a different relative on each side.
 **Eats:** Blood freely given by close kin.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Guardian of Kin**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet. It strikes twice a turn for 7d10 Necrotic damage within 20 feet. On a hit the target is Frightened until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Guardian of Kin**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet. It strikes twice a turn for 7d10 Necrotic damage within 20 feet. On a hit the target is Frightened until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Battle Leech   *(Blood, rank 6)*
 An armoured leech that grows a fresh row of teeth with each bite.
@@ -420,7 +420,7 @@ A white spider that weaves separate red webs into one cloth without a seam.
 **Eats:** Silk from two ancestral shrines.
 **Part:** You gain 12d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Once a decade join two willing households by touching a drop of blood from each to its web. Every member of either house counts as blood kin to the other for all Gu until you cut the cloth.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Once a decade join two willing households by touching a drop of blood from each to its web. Every member of either house counts as blood kin to the other for all Gun until you cut the cloth.
 
 ### Scar Ledger   *(Blood, rank 8)*
 A parchment moth that copies old scars onto its wings in raised lines.

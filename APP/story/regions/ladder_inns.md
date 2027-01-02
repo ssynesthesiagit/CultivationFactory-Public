@@ -48,7 +48,7 @@ Night: A pine begs to be planted before the mast cutters trim its roots. The raf
 
 ## The Two Banks
 village | 2
-Host: Gu Ping | he, 61 | His eyebrows meet over a burn scar. | He wants his daughter accepted at the forge across the gorge.
+Host: Gun Ping | he, 61 | His eyebrows meet over a burn scar. | He wants his daughter accepted at the forge across the gorge.
 Common: Lock makers from opposite banks lie feet together on the boards above the stream.
 Room: For 2 ST you have a little balcony from which you can lower a line for trout.
 Quiet: -

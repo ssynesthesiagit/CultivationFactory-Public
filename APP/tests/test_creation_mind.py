@@ -97,13 +97,13 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         mind.imagine(rules, draft, heard.append, deepseek)
 
 
-def test_what_the_ai_designs_for_a_gu_keeper_is_legal_whole_and_has_moves_of_several_gu(catalog_environment, monkeypatch):
+def test_what_the_ai_designs_for_a_gun_keeper_is_legal_whole_and_has_moves_of_several_gun(catalog_environment, monkeypatch):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     qwen, deepseek = (next(row for row in models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
     for level, model, hand in ((9, qwen, writer), (33, deepseek, careless)):
         random.seed(level)
         monkeypatch.setattr(models, "ask", hand(random.Random(level)))
-        draft = {"id": "x", "level": level, "power": "supporting", "idea": "a Gu keeper who cooks", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
+        draft = {"id": "x", "level": level, "power": "supporting", "idea": "a Gun keeper who cooks", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
         heard = []
         made = mind.imagine(rules, draft, heard.append, model)
         walk = Walk(rules, rules.menus, made)

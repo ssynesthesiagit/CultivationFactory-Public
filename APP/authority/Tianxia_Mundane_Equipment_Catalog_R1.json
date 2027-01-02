@@ -10,7 +10,7 @@
   "sources": {
     "bible_book6_mundane": {
       "path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-      "sha256": "8256fd7693d167ebcebf7e3b93e7d3ee29a86663d730661445935a6e6b25406b"
+      "sha256": "4a4d862ab3870a5a09bd41663ce31035047e44378c969e624f5765bd7ee59071"
     },
     "bible_book6_chassis": {
       "path": "authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md",
@@ -1030,10 +1030,10 @@
       "price_display": "2 ST"
     },
     {
-      "item_id": "tianxia.mortal.instrument.gu",
+      "item_id": "tianxia.mortal.instrument.gun",
       "category": "instrument",
       "source": "bible_book6",
-      "name": "Gu (Drum)",
+      "name": "Gun (Drum)",
       "weight": "3 lb.",
       "price_cc": 60,
       "price_display": "6 ST"
@@ -1726,10 +1726,10 @@
       "attack_kind": "melee"
     },
     {
-      "item_id": "tianxia.mortal.weapon.gu_duo",
+      "item_id": "tianxia.mortal.weapon.gun_duo",
       "category": "weapon",
       "source": "bible_book6",
-      "name": "Gu Duo (Mace)",
+      "name": "Gun Duo (Mace)",
       "damage": "1d6 Bludgeoning",
       "properties": "—",
       "price_cc": 50,

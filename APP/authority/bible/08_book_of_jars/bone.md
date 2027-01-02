@@ -2,7 +2,7 @@
 
 Bone keepers grow blades, wings and shields from their own frames and stitch flesh over bare bone.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Marrow Worm   *(Bone, rank 2)*
 A pink worm doubles back inside a bone until the two ends meet. It likes the long bones best, so swallow it standing up.
@@ -13,7 +13,7 @@ A pink worm doubles back inside a bone until the two ends meet. It likes the lon
 
 **Breeds**
 - **Shoulder the Beam** *(rank 2)* **Action** | **Range:** 5 ft | **Cost:** 3 Nectar. Brace yourself or one ally. No force can move the braced creature until the start of your next turn.
-- **Bar the Door** *(rank 2)* *Outside fights.* **Cost:** 3 Nectar. For 1 minute a creature trying to force open a door you hold must beat your Gu Save DC on a Strength check.
+- **Bar the Door** *(rank 2)* *Outside fights.* **Cost:** 3 Nectar. For 1 minute a creature trying to force open a door you hold must beat your Gun Save DC on a Strength check.
 - **Long Bones** *(rank 3)* **Action** | **Range:** 15 ft. Make a melee Cultivation Attack against one enemy. On a hit, it takes 2d8 / 3d8 / 4d8 Bludgeoning damage.
 - **Take Root** *(rank 3)* **Bonus Action** | **Range:** Self | **Cost:** 5 Nectar. Plant both feet. Your Speed is 0 and you are immune to Prone and forced movement until the start of your next turn.
 - **Heavy Frame** *(rank 4)* *Outside fights.* For an hour you can lift, push and drag twice your usual load. You leave prints as deep as a cart's ruts.
@@ -101,7 +101,7 @@ Five little horns fit the ends of a glove. Once the snail has felt a good surgeo
 **Eats:** Hangnails. **Found:** Inside the stitching gloves of Hathe.
 **Part:** You gain 1d4 Temporary Hit Points for 1 minute.
 
-**Try My Hand.** *(Waiting)* **Bonus Action** | **Range:** 30 ft | **Cost:** 1 Nectar. An ally's next weapon attack within 1 minute uses your Gu attack bonus and your key ability modifier in place of its weapon ability modifier for damage.
+**Try My Hand.** *(Waiting)* **Bonus Action** | **Range:** 30 ft | **Cost:** 1 Nectar. An ally's next weapon attack within 1 minute uses your Gun attack bonus and your key ability modifier in place of its weapon ability modifier for damage.
 
 **Breeds**
 - **Try Yours** *(rank 1)* **Bonus Action** | **Range:** 30 ft | **Cost:** 1 Nectar. Borrow an ally's grip for your next weapon attack within 1 minute. Use its Strength modifier for damage and that modifier plus its proficiency bonus for the attack roll.
@@ -109,7 +109,7 @@ Five little horns fit the ends of a glove. Once the snail has felt a good surgeo
 - **Steady Stitches** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 3 Nectar. Guide an ally's hand. The next time it hits on its turn within 1 minute it regains 3d8 Hit Points and ends Poisoned.
 - **Gloves Off** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 4 Nectar. One enemy makes a Strength save. On a failure it cannot repeat any action, attack or technique it used on its previous turn until the start of your next turn.
 - **A Fallen Hand** *(rank 3)* **Reaction** | **Range:** 30 ft | **Cost:** 5 Nectar. When another creature drops to 0 Hit Points, take a last swing. Make one weapon attack with Advantage.
-- **Both Hands** *(rank 5)* **Action** | **Range:** 30 ft | **Cost:** 11 Nectar. Lend an ally your Gu attack bonus and key ability modifier for its next weapon attack within 1 minute. It may spend its Reaction to make a melee weapon attack right now. Then make a weapon attack yourself. Once per scene.
+- **Both Hands** *(rank 5)* **Action** | **Range:** 30 ft | **Cost:** 11 Nectar. Lend an ally your Gun attack bonus and key ability modifier for its next weapon attack within 1 minute. It may spend its Reaction to make a melee weapon attack right now. Then make a weapon attack yourself. Once per scene.
 
 ### Last Guest   *(Bone, rank 4)*
 This ivory beetle keeps a little brass key between its jaws. At a wake it sits on the dead keeper's lips and refuses to open the door.
@@ -123,10 +123,10 @@ This ivory beetle keeps a little brass key between its jaws. At a wake it sits o
 - **One Last Toast** *(rank 4)* **Bonus Action** | **Range:** 30 ft | **Cost:** 6 Nectar. Watch over one ally for 1 minute. The first blow that would leave it at 0 Hit Points leaves it at 1 instead and gives it 4d8 Temporary Hit Points for 1 minute.
 - **Shut the Door** *(rank 4)* **Reaction** | **Range:** 5 ft | **Cost:** 5 Nectar. When an enemy walks out of your reach, pull it 10 feet back toward you and set its Speed to 0 until the start of your next turn.
 - **Flowers for the Dead** *(rank 4)* **Reaction** | **Range:** 60 ft | **Cost:** 6 Nectar. When another creature drops to 0 Hit Points, scatter grave flowers. You and each ally within 15 feet of you regain 3d8 Hit Points.
-- **The Night's Watch** *(rank 4)* *Outside fights.* Keep vigil over a corpse until dawn. None of its Gu can leave it or be taken from it during your watch.
+- **The Night's Watch** *(rank 4)* *Outside fights.* Keep vigil over a corpse until dawn. None of its Gun can leave it or be taken from it during your watch.
 - **One More Round** *(rank 5)* **Action** | **Range:** Self | **Cost:** 13 Nectar. Each living ally within 30 feet at 0 Hit Points regains 6d8 Hit Points, ends Unconscious and stands for free. Once per Long Rest.
 
-## Single Gu
+## Single Gun
 
 ### Joint Cane   *(Bone, rank 1)*
 A pale stick insect snaps cleanly at each hollow joint.

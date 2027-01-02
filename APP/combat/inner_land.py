@@ -27,7 +27,7 @@ def judge(sheet):
     from factory_authoring.path_access import TYPED
     from .living_sources import standing
     grain = (sheet.get("land") or {}).get("grain") or standing(
-        sheet["gu"], sheet["aspects_and_talents"]["learned_talent_record_ids"], rule_json(TYPED)["gu"])
+        sheet["gun"], sheet["aspects_and_talents"]["learned_talent_record_ids"], rule_json(TYPED)["gun"])
     return BOOK["judge"][max(grain, key=grain.get)]
 
 

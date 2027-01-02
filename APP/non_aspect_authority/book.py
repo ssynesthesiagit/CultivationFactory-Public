@@ -9,7 +9,7 @@ from catalog_authority.aspect_identity import resolve_aspect_id
 from path_keys import PATHS as PATH_TABLE
 from non_aspect_authority.subpath_excerpts import BibleSection, bible_sections
 
-METHODS_BOOKS = ("04_methods_and_foundations/01_cultivation_methods_catalog.md", "04_methods_and_foundations/03_gu_methods.md")
+METHODS_BOOKS = ("04_methods_and_foundations/01_cultivation_methods_catalog.md", "04_methods_and_foundations/03_gun_methods.md")
 METHODS_BOOK = METHODS_BOOKS[0]
 FOUNDATIONS_BOOK = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
 PATHS = {row["name"]: row["compact"] for row in PATH_TABLE.values()}

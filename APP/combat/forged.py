@@ -429,8 +429,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     if form.get("follows"):
         text.append("It moves with you.")
     economy = str(technique.get("action_type") or "action").lower().replace(" ", "_")
-    # A reaction Forged Technique ("Counter" base form) "expresses" its Primary Aspect Effect's own trigger (gu
-    # Gu's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
+    # A reaction Forged Technique ("Counter" base form) "expresses" its Primary Aspect Effect's own trigger (gun
+    # Gun's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
     # Defenses/Bone-Breaker do) -- this was hardcoded to None, so classify_trigger (combat/reaction_triggers.py)
     # could never recognize any reaction Forged Technique's trigger at all, for any character.
     trigger = primary.get("activation", {}).get("trigger") if economy == "reaction" else None
@@ -489,7 +489,7 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     reading = rules()["triggers"].get(trigger)
     # A Counter elevates ANY Primary Aspect Effect into a reaction (that is what choosing the "counter" Base Form, or
     # a Reaction Activation augment, means) -- the technique's own activation is already "reaction" by then
-    # (mechanic_for's ``economy``), whatever the primary talent's own printed economy is. Gu's Brute-Gravity Counter
+    # (mechanic_for's ``economy``), whatever the primary talent's own printed economy is. Gun's Brute-Gravity Counter
     # borrows Break Defenses' printed "Whenever you successfully shove a creature" even though Break Defenses itself
     # is a passive; only a Counter that borrows an already-Reaction primary (Arrow-Turning Breath) also borrows that
     # primary's own effects (below) instead of the save wrapped around its payload by mechanic_for.

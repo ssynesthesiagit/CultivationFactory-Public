@@ -29,11 +29,11 @@ def _templates(packs):
 SPIRITS = _templates(SPIRIT_PACKS)
 PEOPLES = _templates(PEOPLE_PACKS)
 DESERT = _templates(json.loads((HERE / 'desert_dead.json').read_text(encoding='utf-8')))
-GU_WILDS = _templates(json.loads((HERE / 'gu_wilds.json').read_text(encoding='utf-8')))
+GUN_WILDS = _templates(json.loads((HERE / 'gun_wilds.json').read_text(encoding='utf-8')))
 PACKS = {**SPIRIT_PACKS, **PEOPLE_PACKS}
-BODIES = {**SPIRITS, **PEOPLES, **DESERT, **GU_WILDS}
+BODIES = {**SPIRITS, **PEOPLES, **DESERT, **GUN_WILDS}
 FAMILIES = {name: pack['templates'] for name, pack in PACKS.items()}
-FAMILIES.update(gu_wilds=GU_WILDS, dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
+FAMILIES.update(gun_wilds=GUN_WILDS, dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
                 jambudvipa={k: t for k, t in PEOPLES.items() if t['origin'] == 'Jambudvipa'})
 DRAGON_DAOS = json.loads((HERE / 'dragon_mythic.json').read_text(encoding='utf-8'))
 TEMPLATES = json.loads((HERE / 'beast_templates.json').read_text(encoding='utf-8'))
@@ -190,8 +190,8 @@ def spirit_body(key):
     body['anatomy'] = t['template']
     if 'level' in t:
         body['level'] = t['level']
-    if 'gu' in t:
-        body.update({k: t[k] for k in ('gu', 'mountain', 'rank', 'take', 'village')})
+    if 'gun' in t:
+        body.update({k: t[k] for k in ('gun', 'mountain', 'rank', 'take', 'village')})
     if 'sign' in t:
         body.update(sign=t['sign'], approach=t['approach'])
     return body
@@ -615,9 +615,9 @@ def worth(template):
 
 
 def build(animal='random', row=None, column=None, *, core=None, seed=None, name=None, deed=None,
-          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gu=None, mountain=None, labyrinth=None, divinity=None, lodgers=None):
+          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gun=None, mountain=None, labyrinth=None, divinity=None, lodgers=None):
     """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core.
-    gu: the stage of a ridden beast, its Gu drawn; lodgers: these Gu instead, rows as in a keeper's sheet["gu"]."""
+    gun: the stage of a ridden beast, its Gun drawn; lodgers: these Gun instead, rows as in a keeper's sheet["gun"]."""
     rng = random.Random(seed)
     animal = _body_key(animal)
     dragon = animal == 'dragon' or animal in DRAGONS
@@ -648,7 +648,7 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
     tags = ['Beast', 'Swarm'] if kind.startswith('Swarm') else [kind]
     sheet = {'animal': animal, 'body': body, 'creature_types': tags, 'name': name or body['name'],
              'attribution': FAUNA['attribution'], 'adaptation': FAUNA['adaptation']}
-    if animal in GU_WILDS:
+    if animal in GUN_WILDS:
         tags.append(body['name'])
     tags.extend(DESERT.get(animal, {}).get('tags', ()))
     if great:
@@ -724,21 +724,21 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
             for key in ("imprint", "core_features", "cultivation"):
                 sheet.pop(key, None)
             sheet["creature_types"] = [t for t in tags if t not in ("Demon", "Tennin")]
-    wild = body.get("gu", {})  # a beast of the Wilds is printed with the Gu it is born to
-    if nest := gu or wild.get("stage"):
+    wild = body.get("gun", {})  # a beast of the Wilds is printed with the Gun it is born to
+    if nest := gun or wild.get("stage"):
         from combat.typed_numbers import AUTHORITY_PATH
         from rule_files import rule_json
         data = rule_json(AUTHORITY_PATH)
-        index = PATHS[BY_SHORT_NAME["Gu"]]["index"]
+        index = PATHS[BY_SHORT_NAME["Gun"]]["index"]
         stage = index["stages"][nest]
         level = (cl or match(body)) + stage["levels"]
         if not wild:
             _extra_hp(sheet["body"], stage["hp"] * (cl or sheet.get("hit_dice_available", count)))
         sheet["infestation"] = {"stage": nest, "level": level, "free": stage["free"]}
         if lodgers:
-            sheet["gu"] = lodgers
+            sheet["gun"] = lodgers
             return sheet
-        arts, shelf = data["mechanics"], data["gu"]
+        arts, shelf = data["mechanics"], data["gun"]
         top = min(5, sum(at <= level for at in index["ranks"]))
         kinds = [key for key, row in shelf.items() if max(1, top - 1) <= row["rank"] <= top and arts[key]["effects"] and not row.get("unique") and not row.get("access")]
         born = wild.get("own", [])
@@ -746,7 +746,7 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
             families = index["mountains"][(mountain or body["mountain"]).lower()] if (mountain or wild) and rng.randrange(6) else ()
             key = born[i] if i < len(born) else rng.choice([k for k in kinds if shelf[k]["family"] in families] or kinds)
             kinds = [k for k in kinds if k != key]
-            sheet.setdefault("gu", []).append({"kind": key, "rank": shelf[key]["rank"], "awake": True, "heart": False, "temper": rng.choice(index["tempers"])})
+            sheet.setdefault("gun", []).append({"kind": key, "rank": shelf[key]["rank"], "awake": True, "heart": False, "temper": rng.choice(index["tempers"])})
     return sheet
 
 
@@ -825,7 +825,7 @@ def card(sheet):
                 out.append(f"**{key.replace('_', ' ').title()}:** {text}")
     if 'great' in sheet:
         out.append(sheet['great']['warning'] + '. ' + sheet['great']['rule'])
-    if 'gu' in b:
+    if 'gun' in b:
         out.extend([b['sign'], '**How it fights.** ' + b['approach'], '**Take.** ' + b['take'], '**In the village.** ' + b['village']])
     elif 'sign' in b:
         out.extend(['**Sign.** ' + b['sign'], '**Approach.** ' + b['approach']])
@@ -877,21 +877,21 @@ def main():
     parser.add_argument('--seed', type=int, help='local encounter seed, not a formation roll')
     parser.add_argument('--name', help='individual name')
     parser.add_argument('--deed', help='replace the example origin with an actual deed')
-    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *PACKS, 'gu_wilds', 'spirit_beasts', 'peoples', 'jambudvipa', 'dragons'], help='list pack choices')
+    parser.add_argument('--list', choices=['animals', 'graph', 'daos', 'templates', 'planes', 'divine', *PACKS, 'gun_wilds', 'spirit_beasts', 'peoples', 'jambudvipa', 'dragons'], help='list pack choices')
     parser.add_argument('--json', action='store_true')
     args = vars(parser.parse_args())
     listing = args.pop('list')
     as_json = args.pop('json')
     saved = args.pop('saved')
-    if listing in PACKS or listing in ('gu_wilds', 'spirit_beasts', 'peoples', 'jambudvipa'):
+    if listing in PACKS or listing in ('gun_wilds', 'spirit_beasts', 'peoples', 'jambudvipa'):
         if as_json:
-            groups = dict(gu_wilds=GU_WILDS, spirit_beasts=SPIRIT_PACKS, peoples=PEOPLE_PACKS, jambudvipa=FAMILIES['jambudvipa'])
+            groups = dict(gun_wilds=GUN_WILDS, spirit_beasts=SPIRIT_PACKS, peoples=PEOPLE_PACKS, jambudvipa=FAMILIES['jambudvipa'])
             print(json.dumps(PACKS.get(listing, groups.get(listing)),
                              ensure_ascii=False, indent=2))
         else:
             for key, t in FAMILIES[listing].items():
                 b = spirit_body(key)
-                feature = t['mountain'] + ' Mountain' if listing == 'gu_wilds' else t['follow'].split('.')[0]
+                feature = t['mountain'] + ' Mountain' if listing == 'gun_wilds' else t['follow'].split('.')[0]
                 print(f"{key} | {t['template']} | AC {b['ac']} · {b['hp']} HP | {feature}")
         return
     if listing == 'dragons':

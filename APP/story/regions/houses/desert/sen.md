@@ -281,9 +281,9 @@ Its rule: Walk softly. The skin has a twin in the nursery and a hard step here w
 
 ## High Bed
 8 | Way of Gravity
-Sen Gu | A man of 63 with a long braid. It runs over the foot of the bed and round a peg with the other cords. | He sleeps tied down. He used to come awake walking along the cliff face with the bed on his back. Now he ties it to the house too.
+Sen Gun | A man of 63 with a long braid. It runs over the foot of the bed and round a peg with the other cords. | He sleeps tied down. He used to come awake walking along the cliff face with the bed on his back. Now he ties it to the house too.
 A heavy pull tests the ropes. Move the weight into one strand at a time and hear the note go up. A practised hand can play a little air without sitting up.
-Its rule: Check the knots first. The braid grows just enough in a month to let a bare toe touch the cliff. Gu keeps a pair of shears at the head.
+Its rule: Check the knots first. The braid grows just enough in a month to let a bare toe touch the cliff. Gun keeps a pair of shears at the head.
 
 # The first evening
 ## A man offers {name} a pair of cork shoes if they give up a bed near the window. He sets the shoes on the sill of the Sling. They are thick enough to sleep through a march. Lira charges double for a view down the cliff and the man has just paid her in full for a belt at the back. He has a knife open on his knee and wants an answer before she comes along to tuck the ends in.

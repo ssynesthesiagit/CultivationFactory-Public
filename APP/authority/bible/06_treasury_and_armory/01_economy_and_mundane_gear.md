@@ -171,7 +171,7 @@ Starting coin scales by your Background's **Wealth Tier** (*Destitute / Humble /
 |---|---|---|---|
 | **Bo (Cymbals)** | 6 ST | 3 lb. | — |
 | **Dizi (Transverse Flute)** | 2 ST | 1 lb. | — |
-| **Gu (Drum)** | 6 ST | 3 lb. | — |
+| **Gun (Drum)** | 6 ST | 3 lb. | — |
 | **Guqin (Seven-String Zither)** | 3 GT | 2 lb. | — |
 | **Guzheng (Bridged Zither)** | 2 GT 5 ST | 10 lb. | — |
 | **Jiao (War Horn)** | 3 ST | 2 lb. | — |
@@ -263,7 +263,7 @@ Starting coin scales by your Background's **Wealth Tier** (*Destitute / Humble /
 | **Ge (Dagger-Axe)** | 2 GT | 1d8 Slashing | Reach, Two-Handed, Hooking, Pulling Method | 6 lb. | — |
 | **Gong Jian (Bow and Arrow)** | 5 GT | 1d8 Piercing | Ammunition, Range 150/600, Two-Handed Method | 2 lb. | — |
 | **Gou / Shuang Gou (Hook Sword / Double Hooks)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Hooking, Paired, Special Method | 6 lb. | — |
-| **Gu Duo (Mace)** | 5 ST | 1d6 Bludgeoning | — | 4 lb. | — |
+| **Gun Duo (Mace)** | 5 ST | 1d6 Bludgeoning | — | 4 lb. | — |
 | **Guandao / Yanyuedao (Reclining Moon Blade)** | 2 GT | 1d10 Slashing | Reach, Heavy, Two-Handed, Sweeping Method | 6 lb. | — |
 | **Gun (Staff)** | 2 CC | 1d8 Bludgeoning | Two-Handed, Reach, Nonlethal Method | 4 lb. | — |
 | **Hu Die Dao (Butterfly Sabers)** | 2 GT 5 ST | 1d6 Slashing | Finesse, Light, Paired, Guarding Hilt Method | 6 lb. | — |

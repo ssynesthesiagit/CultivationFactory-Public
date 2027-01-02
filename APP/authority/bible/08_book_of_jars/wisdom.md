@@ -1,8 +1,8 @@
 ## Wisdom
 
-These Gu sharpen a fighter's judgement and help a keeper piece together clues.
+These Gun sharpen a fighter's judgement and help a keeper piece together clues.
 
-## Single Gu
+## Single Gun
 
 ### Offcut Bee   *(Wisdom, rank 1)*
 A woolly bee that builds with scraps of different leaves.
@@ -86,7 +86,7 @@ A pearl white flea curled tight around a bead of air.
 **Eats:** Rice milk.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Spent.** **Reaction** | **Range:** Self | **Cost:** 3 Nectar. The Gu dies. When you fail a save: You succeed after all.
+**Spent.** **Reaction** | **Range:** Self | **Cost:** 3 Nectar. The Gun dies. When you fail a save: You succeed after all.
 
 ### Spark Whisker   *(Wisdom, rank 3)*
 A blue ant whose whiskers spark when they cross.
@@ -128,7 +128,7 @@ A clear cicada with a green drop behind each eye.
 **Eats:** Mint oil.
 **Part:** You regain 4d6 Hit Points.
 
-**Spent.** **Action** | **Range:** Self | **Cost:** 8 Nectar. The Gu dies. Everyone on your side within 20 feet of you is no longer Charmed, Frightened or Stunned and gains 3 Nectar.
+**Spent.** **Action** | **Range:** Self | **Cost:** 8 Nectar. The Gun dies. Everyone on your side within 20 feet of you is no longer Charmed, Frightened or Stunned and gains 3 Nectar.
 
 ### Amber Index   *(Wisdom, rank 5)*
 A honey coloured louse that sorts crumbs by smell.
@@ -331,7 +331,7 @@ A gold ring of joined grubs that keep trying to swallow the same coin.
 **Eats:** A treasury's last coin.
 **Part:** The target has Disadvantage on its next attack roll until the start of your next turn.
 
-**Spent.** **Action** | **Range:** 1000 ft | **Cost:** 3 Honey. The Gu dies. Each enemy in a 80-foot radius makes an Intelligence save. On a failure it loses Concentration, is Incapacitated for 1 minute (it repeats the save at the end of each of its turns) and has Disadvantage on Intelligence and Wisdom checks for 1 minute. Once per scene.
+**Spent.** **Action** | **Range:** 1000 ft | **Cost:** 3 Honey. The Gun dies. Each enemy in a 80-foot radius makes an Intelligence save. On a failure it loses Concentration, is Incapacitated for 1 minute (it repeats the save at the end of each of its turns) and has Disadvantage on Intelligence and Wisdom checks for 1 minute. Once per scene.
 
 ### Patient Chisel   *(Wisdom, rank 9)*
 A stone grey borer that cuts a single groove for years.

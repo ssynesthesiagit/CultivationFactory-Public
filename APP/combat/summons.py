@@ -330,7 +330,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             source = {**source, "range_ft": REACH}
         key = source.get("group") or source["creature"]  # a "group" reuses a creature's stats under its own name (Legion's formations)
         creature = table["beasts"][source["beast"]] if "beast" in source else source["creature"]
-        if isinstance(creature, str):  # a row of the table; a Gu carries the creature's numbers itself
+        if isinstance(creature, str):  # a row of the table; a Gun carries the creature's numbers itself
             creature = table["creatures"][creature]
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
