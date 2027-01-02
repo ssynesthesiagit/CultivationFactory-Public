@@ -5157,7 +5157,8 @@ def _technique_moment(engine: Any, actor: Any, typed: dict[str, Any], intent: An
     pending = getattr(engine, "_typed_pending_technique", None) or {}
     aimed = pending["context"].targets if pending else [reactor]
     return Moment(engine, "TECHNIQUE_DECLARED", _technique_answers, {
-        "actor_id": actor.entity_id, "target_id": reactor.entity_id, "source_id": pending.get("technique"), "action_name": pending.get("action_name")},
+        "actor_id": actor.entity_id, "target_id": reactor.entity_id, "source_id": pending.get("technique"), "action_name": pending.get("action_name"),
+        "action_id": pending["context"].action.source_definition_id if pending else None},
         actor=actor, typed=typed, intent=intent, reactor=reactor, kinds=kinds, spoken=_spoken(typed),
         title=uses(engine, reactor, actor, pending.get("action_name"), aimed))
 

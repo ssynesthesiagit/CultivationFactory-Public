@@ -12,7 +12,7 @@ from combat.gate2_engine import MAP_PICK
 from combat.gate4_models import ReactionDecision
 from combat.roll_modifiers import roll_modifiers
 from combat.action_legality import _candidate_rules
-from combat.option_text import CHOICE_LINE
+from combat.option_text import CHOICE_LINE, compiled_words
 from combat.refusal_words import _why
 from combat.tabletop import engine_button_description
 from tests.foundation_fight import *
@@ -211,6 +211,14 @@ def _wordless_choices(made, seen):
         if said.replace(CHOICE_LINE, "").strip(" \n.").casefold() in ("", row["display_name"].casefold()):
             wordless.append(row["display_name"])
     return wordless
+
+
+@pytest.mark.parametrize("effect, words", [
+    ({"type": "extra_targets", "count": "all", "within_ft_of_first": 5, "effects": [{"type": "deny_invisible"}]}, "Reaches every creature within 5 feet of the first: "),
+    ({"type": "contest_against", "actor_check": {"options": [{"label": "Strength (Athletics)"}, {"label": "Dexterity (Acrobatics)"}]}}, "You and it test Strength (Athletics) or Dexterity (Acrobatics) against"),
+])
+def test_a_choice_says_how_far_it_reaches_and_what_is_tested(effect, words):  # the button read "within None feet"
+    assert compiled_words([effect], {}).startswith(words)
 
 
 def test_every_refusal_rule_has_its_words():

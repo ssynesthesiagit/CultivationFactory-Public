@@ -286,6 +286,15 @@ def _own_words(action: str) -> tuple[dict[str, Any], str, dict[str, Any] | None]
     return row, text, engine_button_layout(row, fallback_text=text) if text.strip() else None
 
 
+def _cause(action: Any) -> dict[str, Any]:
+    """What a question answers, as its window tells it: the name, what it does, and its card."""
+    from .decision_text import effect_lines, plain
+
+    row, text, card = _own_words(action.model_dump_json())
+    seen = (row["parameters"].get("typed") or {}).get("picture") or ""
+    return {"name": action.display_name, "does": " ".join(effect_lines(plain(text.replace(seen, "")))), "text": text, "card": card}
+
+
 class TabletopService:
     def __init__(self, combat: Any, data_root: Path):
         self.combat = combat
@@ -2625,7 +2634,7 @@ class TabletopService:
             from .reaction_words import printed
 
             rules = _rules_texts()
-            asked = {"window": {**offer, "answers": [
+            asked = {"window": {**offer, "cause": offer.get("cause") and _cause(engine.action_catalog[offer["cause"]]), "answers": [
                 {**one, "does": one["does"] or printed(rules.get(one["feature_id"], ""), one["name"]), "rules": rules.get(one["feature_id"], "")}
                 for one in offer["answers"]]}}
             if spec:
@@ -2645,11 +2654,9 @@ class TabletopService:
 
     @_one_at_a_time
     def delete_match(self, match_id: str) -> None:
-        """Remove a saved fight (clear out test fights from the table's list)."""
-        import shutil
-
+        """Take a fight out of the saved fights. Its record goes to the archive beside them, which nothing in the app reads."""
         match_dir = self._match_dir(match_id).resolve()
-        root = (Path(self.combat.userdata_root) / "Combat" / "Matches").resolve()
+        root = self.combat.matches_root.resolve()
         if root not in match_dir.parents or not match_dir.is_dir():
             raise TabletopError("TABLETOP_MATCH_NOT_FOUND", "That fight does not exist.", 404)
         from .gate3_storage import Gate3MatchStore
@@ -2657,7 +2664,9 @@ class TabletopService:
         store = Gate3MatchStore(self.combat.userdata_root, match_id)
         try:
             with store.writer_lock():
-                shutil.rmtree(match_dir)
+                archive = root.parent / "Archive"
+                archive.mkdir(exist_ok=True)
+                match_dir.rename(archive / match_dir.name)
                 self._names.pop(match_id, None)
                 journal_feed.forget(match_dir)  # the removed journal must not be read again
         except FileNotFoundError as exc:

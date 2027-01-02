@@ -686,7 +686,7 @@ def trigger_text(context: dict, prompt: dict, actors: dict, definitions: dict) -
 def effect_lines(text: str) -> list[str]:
     """The lines of a printed rule that say what it does."""
     return [line for line in text.splitlines() if line and not re.match(
-        r"^(?:(?:Action Type|Timing Detail|Trigger|Cost|Range|Target|Area|Duration|Use Limit|Limit|Prerequisite):|"
+        r"^(?:(?:Action|Requires|Action Type|Timing Detail|Trigger|Cost|Range|Target|Area|Duration|Use Limit|Limit|Prerequisite):|"
         r"(?:Reaction|Action|Bonus Action|No Action|Augment)(?:$|.* \| )|Choose one of the following:)", line, re.I)]
 
 

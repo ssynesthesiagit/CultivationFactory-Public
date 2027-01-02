@@ -143,3 +143,13 @@ test('the name of an ability with several ways answers to hover like the ways th
   assert.match(text(head), /^Shove/);
   assert.equal(head.dataset.tipFrom, 'tipText');
 });
+
+test('the window says what the ability it answers does, and the ability and every answer have a hover card', () => {
+  const h = ask([shield], {cause: {name: 'Drying Line', does: 'The watcher gains Truesight.', text: 'Cost: 5 Nectar.\nThe watcher gains Truesight.', card: null}});
+  const cause = h.dialog.querySelector('.cause');
+  assert.match(text(cause), /^Drying Line: The watcher gains Truesight\./);
+  assert.equal(cause.querySelector('p').dataset.tipFrom, 'tipText');
+  assert.equal(h.dialog.querySelector('.pick').dataset.tipFrom, 'tipText');
+  cause.querySelector('.more').click();
+  assert.match(text(h.dialog.querySelector('.cause .detail')), /5 Nectar/, 'a press opens all of it where nothing hovers');
+});

@@ -29,6 +29,9 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert "FIGHT | who" not in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
     assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and (seen["fight"]["match"], sheets.how["light"]) == ("MATCH-2", "pitch dark")
+    sheets.deleted = ("MATCH-2",)  # taken out of the saved fights before its end, it can begin again
+    assert play.game.view(who["party"], who["player"])["fight"]["match"] is None
+    sheets.deleted = ()
     play.game.pen.submit(lambda: None).result()
     assert all({call.args[0] for call in save.call_args_list} == {my, "Kuang Ren"} for save in (sheets.table.save_token, sheets.table.save_picture))
     day, night = (ground.now(world.named(yard, "place"), mortal.region("empire"), hour * 60)["plan"] for hour in (12, 23))  # the place keeps its ground

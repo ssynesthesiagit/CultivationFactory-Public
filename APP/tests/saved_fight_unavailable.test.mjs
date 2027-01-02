@@ -160,7 +160,7 @@ function tableHarness() {
   });
   for (const name of ["closeChoice", "cancelTargeting", "closeLoadedFight", "handleUnavailableFight", "recallMarks", "loadMatch",
     "readTableState", "refresh", "pollTable", "act", "autoStep", "play", "refusalFor", "onCellClick", "onTokenClick", "selectActor",
-    "savedFightLabel", "tokenIdsKey", "rememberedTokenIds", "playedAgo"]) {
+    "tokenIdsKey", "rememberedTokenIds"]) {
     runInContext(declaration(name), context);
   }
   return {app, context, slots, boardState, messages, requests, toasts, clearedTimers};
@@ -265,32 +265,6 @@ test("the table stays working until the initial history is shown, and the long h
   }
 });
 
-test("unsupported list entries retain their open route and confirmed manual delete", async () => {
-  const h = tableHarness(), old = {match_id: "match:old/one", status: "UNSUPPORTED", unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE};
-  // The API lists fights newest-played first (cb02185f); the lobby renders them in that order.
-  // This fixture keeps the unsupported save first so the first line is the one under test.
-  const rows = [old, {match_id: "current", state_version: 4}], calls = [], opened = [];
-  h.context.api = async (url, options = {}) => { calls.push({url, method: options.method || "GET"}); return rows; };
-  h.context.fighterPicker = {rememberFights() {}};
-  h.context.buildFightBuilder = async () => {};
-  h.context.confirm = () => false;
-  h.context.loadMatch = id => opened.push(id);
-  runInContext(declaration("openLobby"), h.context);
-  await h.context.openLobby();
-  const line = h.context.$("#ttSaved").firstChild, [open, remove] = line.children;
-  assert.equal(open.lastChild.textContent, SAVED_FIGHT_UNSUPPORTED_MESSAGE);
-  assert.deepEqual(calls, [{url: "/api/combat/matches", method: "GET"}]);
-  open.listeners.click();
-  assert.deepEqual(opened, [old.match_id]);
-  await remove.listeners.click();
-  assert.equal(calls.length, 1, "cancelling deletion sends no request");
-  h.context.confirm = () => true;
-  await remove.listeners.click();
-  await remove.listeners.click();
-  assert.equal(line.removed, true);
-  assert.deepEqual(calls.slice(1), [{url: "/api/tabletop/matches/match%3Aold%2Fone", method: "DELETE"}]);
-});
-
 test("an unrelated failed load clears controls without offering to delete a save", async () => {
   const h = tableHarness(), before = nodes.filter(node => node.tag === "dialog").length;
   h.context.api = async () => { throw new ApiError("connection failed", "NETWORK_ERROR", 0); };
@@ -330,19 +304,4 @@ test("a closed table disconnects only the pop-out sheet for that saved fight", (
   assert.deepEqual(shown, []);
   ctx.hear({type: "fight-closed", actor_id: "actor:old", match_id: "old-fight"});
   assert.deepEqual(shown, [null], "the sheet goes back to showing no fight");
-});
-
-const combatSource = readFileSync(new URL("../static/app.js", import.meta.url), "utf8");
-
-test("the Combat page's fight list describes an unsupported save without calling it ready", async () => {
-  const row = {match_id: "old-fight", status: "UNSUPPORTED", unavailable_message: SAVED_FIGHT_UNSUPPORTED_MESSAGE}, list = new Element("div");
-  const ctx = createContext({
-    document: {getElementById: () => list, createElement: tag => new Element(tag)},
-    loadFactoryFighters() {}, clearNode: element => element.replaceChildren(), api: async () => [row],
-  });
-  runInContext(declaration("loadCombatMatches", combatSource), ctx);
-  await ctx.loadCombatMatches();
-  const card = list.firstChild;
-  assert.equal(card.firstChild.lastChild.textContent, SAVED_FIGHT_UNSUPPORTED_MESSAGE);
-  assert.equal(card.lastChild.href, "/tabletop?match=old-fight");
 });

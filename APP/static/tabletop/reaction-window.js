@@ -46,13 +46,23 @@ export function askWindow(dialog, prompt, {faces, plan, changed, cancel, done}) 
     draw();
   }
 
+  /** The small (i) and what it opens in place: a finger has no hover card. */
+  const more = (key, name) => h("button", {type: "button", class: "more", "data-key": `i ${key}`, "aria-expanded": String(told.has(key)), "aria-label": `Rules of ${name}`,
+    onclick: () => { told.delete(key) || told.add(key); draw(); }}, strokes("", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5.5M12 7.6v.1"));
+
+  function cause() {
+    const {name, does, text, card} = asked.cause;
+    return h("div", {class: "cause"}, h("p", {tip: () => ({ability: {name, text, hover: card}})}, h("b", null, `${name}: `), does), more("cause", name),
+      told.has("cause") && h("div", {class: "detail"}, renderReadableRules(document, text)));
+  }
+
   function answer(row) {
     const on = picks.has(row.id), takes = row.takes_reaction, price = on ? priceOf(row) : row.price, rule = plan?.choices.find(one => one.id === row.feature_id);
     const counted = row.held != null, unit = counted && row.options[0].price.replace(/^\d+ /, "");
     const only = answers.filter(one => one.takes_reaction).length < 2;
     const under = on ? opened(row) : [];
     return [h("div", {class: `answer${on && !solo ? " is-on" : ""}${solo ? " is-solo" : ""}`},
-      h(solo ? "div" : "button", {class: "pick", ...!solo && {type: "button", role: takes && !only ? "radio" : "checkbox", "aria-checked": String(on), "data-key": row.id, onclick: () => press(row)}},
+      h(solo ? "div" : "button", {class: "pick", tip: () => ({ability: {name: row.name, text: row.rules || row.does}}), ...!solo && {type: "button", role: takes && !only ? "radio" : "checkbox", "aria-checked": String(on), "data-key": row.id, onclick: () => press(row)}},
         h("span", {class: takes && !only ? "box is-round" : "box"}, strokes("", "m5 12.5 4.5 4.5L19 7.5")), h("span", {class: "name"}, row.name),
         h("span", {class: takes ? "price takes" : "price"}, takes ? [h("strong", null, sign(true), "Your Reaction"), price && h("small", null, `and ${price}`)]
           : [h("strong", null, price || "Free"), h("small", {class: "stays"}, "Reaction stays")]),
@@ -61,8 +71,7 @@ export function askWindow(dialog, prompt, {faces, plan, changed, cancel, done}) 
       on && row.options.length > 1 && h("div", {class: "choose", role: "group", "aria-label": `${row.name}: choose`}, row.options.map(option =>
         h("button", {type: "button", "data-key": option.id, "aria-pressed": String(picks.get(row.id) === option.id), onclick: () => { picks.set(row.id, option.id); draw(); }},
           counted ? option.price.split(" ")[0] : option.short)), counted && h("small", null, `of ${row.held} ${unit}`)),
-      h("button", {type: "button", class: "more", "data-key": `i ${row.id}`, "aria-expanded": String(told.has(row.id)), "aria-label": `Rules of ${row.name}`,
-        onclick: () => { told.delete(row.id) || told.add(row.id); draw(); }}, strokes("", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5.5M12 7.6v.1")),
+      more(row.id, row.name),
       told.has(row.id) && h("div", {class: "detail"}, renderReadableRules(document, row.rules || row.does),
         rule && h("p", null, "From now on", setting([rule], row.name, value => { choose(plan, [rule], value); changed(); draw(); })))),
     under.length > 0 && h("div", {class: "under"}, h("p", {class: "note"}, `With ${row.name} you can also use:`), under.map(answer))];
@@ -86,6 +95,7 @@ export function askWindow(dialog, prompt, {faces, plan, changed, cancel, done}) 
       h("div", {class: "inside"},
         faces.own && h("p", {class: "fighter"}, faces.own, prompt.reactor),
         stakes(),
+        asked.cause && cause(),
         asked.step != null && h("ol", {class: "track", "aria-label": "How far the attack has come"}, TRACK.map((name, i) =>
           h("li", {class: i < asked.step ? "was" : null, "aria-current": i === asked.step ? "step" : null}, name))),
         asked.spent && h("p", {class: "gone"}, sign(false), h("span", null, h("b", null, "Your Reaction is spent. "), asked.spent)),

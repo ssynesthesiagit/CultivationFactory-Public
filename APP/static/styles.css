@@ -251,15 +251,15 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 .style-card.is-active { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
 
 /* A row in a list: divided by a rule, never boxed. */
-.record, .match-card, .items-owned-card, .items-browse-list > * { min-width: 0; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
-.match-card, .items-owned-card, .table-callout { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; align-items: center; }
+.record, .items-owned-card, .items-browse-list > * { min-width: 0; padding: var(--space-4) 0; border-top: 1px solid var(--cf-line); }
+.items-owned-card, .table-callout { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; align-items: center; }
 .saved-fights, .fight-builder, .items-make, .items-owned, .catalog-results-panel, .settings-group, .settings-main, .settings-preview, .combat-panel, #statusCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
 :is(.settings-check, .items-preview, .colour-field) > span > :is(strong, small, b), .items-preview > strong { display: block; }
 .settings-check small { color: var(--cf-muted); font-weight: 400; }
 .sheet-field-grid fieldset, .items-make fieldset { min-width: 0; padding: 0; border: 0; }
 .sheet-field-grid > fieldset { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; }
 
-.match-list, .items-owned-list, .items-browse-list { display: grid; }
+.items-owned-list, .items-browse-list { display: grid; }
 
 /* ---------- Items ---------- */
 .items-kind, .items-source { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
@@ -274,7 +274,6 @@ main { width: 100%; max-width: 1320px; padding: var(--space-6) var(--space-6) va
 /* ---------- Combat setup ---------- */
 #screen-combat { overflow-x: clip; }
 .saved-fights { gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--cf-line); }
-.match-list > :first-child { border-top: 0; }
 .fight-builder { gap: var(--space-5); }
 .fight-builder-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-5); }
 .fight-builder-team { display: grid; gap: var(--space-3); align-content: start; justify-items: start; min-width: 0; }

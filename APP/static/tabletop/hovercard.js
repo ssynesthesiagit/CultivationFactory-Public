@@ -326,9 +326,10 @@ export function createHoverCard({doc = globalThis.document, win = globalThis.win
     avoid = nextAvoid || rectOf(next) || (anchor ? pointBox(anchor.x, anchor.y, 2) : null);
     pointer = anchor ? {x: anchor.x, y: anchor.y} : null;
     anchorPoint = pointer ? {x: pointer.x, y: pointer.y} : null;
-    // A modal window is drawn above the page, so a card for something in it goes inside it.
+    // A modal window is drawn above the page, so a card for something in it goes inside it. A window that is
+    // drawn anew drops the card: then it goes back in.
     const home = next?.closest?.("dialog[open]") || doc.body;
-    if (home && node.parentNode && node.parentNode !== home) home.appendChild(node);
+    if (home && node.parentNode !== home) home.appendChild(node);
     if (build) build(node);
     contentKey = key;
     node.hidden = false;

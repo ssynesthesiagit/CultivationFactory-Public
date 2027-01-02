@@ -69,6 +69,10 @@
 .rx-ask .fighter { display: flex; gap: var(--space-2); align-items: center; font-weight: 600; }
 .rx-ask .fighter .tt-face { width: 28px; height: 28px; font-size: 11px; }
 .rx-ask .stakes { display: grid; gap: var(--space-2); }
+.rx-ask .cause { position: relative; border-radius: var(--cf-radius); background: var(--cf-tile); }
+.rx-ask .cause > p { display: -webkit-box; overflow: hidden; margin: 10px 40px 10px 12px; color: var(--cf-muted); -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.rx-ask .cause b { color: var(--cf-text); }
+.rx-ask .cause .detail { padding-left: 12px; }
 .rx-ask .bar { display: flex; height: 12px; overflow: hidden; border-radius: 4px; background: var(--cf-input); }
 .rx-ask .bar b { background: var(--cf-shell); }
 .rx-ask .bar i { background: repeating-linear-gradient(115deg, var(--cf-danger) 0 4px, var(--cf-danger-bg) 4px 7px); }

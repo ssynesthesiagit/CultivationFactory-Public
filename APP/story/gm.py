@@ -269,6 +269,8 @@ class Scene:
     def __init__(self, world: World, party_id: int, actor_id: int | None = None):
         self.world = world
         self.party = world.thing(party_id)
+        if "match" in (now := self.party["data"].get("fight") or {}) and not world.bodies.there(now["match"]):
+            del now["match"]  # the player has deleted it from the saved fights before its end: it can begin again
         self.players = world.things("kind='player' AND state!='gone' AND json_extract(data,'$.party')=? ORDER BY id", party_id)
         for one in self.players:
             one["body"] = world.bodies.of(one)

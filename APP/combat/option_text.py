@@ -155,7 +155,9 @@ def _said(effect, typed, who="it"):
         return f"against a creature that is {' or '.join(map(str, filter(None, states)))}, {inner}"
     if kind == "extra_targets" and inner:
         count = "every" if effect.get("count") in ("any", "all") else f"up to {effect.get('count')}"
-        return f"reaches {count} {'foe' if effect.get('who') == 'hostile' else 'creature'} within {effect.get('range_ft')} feet: {inner}"
+        near, far = effect.get("within_ft_of_first"), effect.get("range_ft")
+        where = f" within {near} feet of the first" if near else " in reach" if far == "reach" else f" within {far} feet" if far else ""
+        return f"reaches {count} {'foe' if effect.get('who') == 'hostile' else 'creature'}{where}: {inner}"
     if kind == "attack":
         hit = "; ".join(filter(None, (_said(each, typed) for each in effect.get("on_hit") or [])))
         return hit and f"you make a {'melee' if 'melee' in str(effect.get('attack_kind')) else 'ranged'} attack; on a hit, {hit}"
@@ -170,7 +172,8 @@ def _said(effect, typed, who="it"):
     if kind == "take_object":
         return "you take one item it holds"
     if kind == "contest_against":
-        return f"you and it test {effect.get('actor_check', {}).get('label')} against each other"
+        check = effect["actor_check"]
+        return f"you and it test {' or '.join(one['label'] for one in check.get('options') or [check])} against each other"
     if kind == "recover_weapon":
         return f"{who} pick{s} up your weapon from within {effect.get('within_ft')} feet"
     if kind == "handle_item":

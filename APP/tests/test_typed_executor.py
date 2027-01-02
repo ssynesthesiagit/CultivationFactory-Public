@@ -5371,7 +5371,8 @@ def test_delete_respects_writer_and_retained_store(tmp_path):
         assert seat_error.value.diagnostic.code == "MATCH_STORAGE_LOCKED"
 
     table.delete_match(session.match_id)
-    assert not session.store.match_dir.exists()
+    assert not session.store.match_dir.exists() and combat.list_matches() == []
+    assert (tmp_path / "Combat" / "Archive" / session.store.match_dir.name / "Journal.ndjson").is_file()  # the record is kept
     with pytest.raises(FileNotFoundError):
         with session.store.writer_lock():
             pass
