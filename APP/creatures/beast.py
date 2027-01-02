@@ -301,6 +301,36 @@ def _path_features(path, cl, key, attack, special_core):
     return notes
 
 
+TIMES = {'uses': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4}
+BLOW = re.compile(r"([A-Z][\w’' -]*)\. \w[\w ]* (Attack Roll|Saving Throw): [^:]*?(?:Hit|Failure): (\d+)(?: \((\d+)d(\d+)(?: ([+-]) (\d+))?\))?")
+
+
+def _bite(body, cl):
+    """The blows of a beast grow with it: those of one turn deal about five for each level after the first together. Dice printed higher stay."""
+    text = re.sub(r'Hit: (\d+) (?=[A-Z])', r'Hit: \1 (1d4) ', body.get('actions', ''))
+    blows, best = {}, {}
+    for name, kind, _, n, size, sign, flat in BLOW.findall(text):
+        if n:
+            blows[name] = int(n) * (int(size) + 1) / 2, int((sign or '') + (flat or '0'))
+            if kind == 'Attack Roll':
+                best[name] = sum(blows[name])
+    if not best:
+        return
+    first = max(best, key=best.get)
+    if cl >= 5 and 'Multiattack' not in text:
+        text = f'Multiattack. It makes two {first} attacks. {text}'
+    turn = re.split('Attack Roll|Saving Throw', text)[0]
+    swings = {name: TIMES[found[1].lower()] for name in blows if (found := re.search(rf'({"|".join(TIMES)}) {name}', turn, re.I))} or {first: 1}
+    dice, flat = (sum(blows[name][part] * n for name, n in swings.items()) for part in (0, 1))
+    more = max(1, round((5 * min(cl, 20) - 5 - flat) / dice))
+
+    def grown(match):
+        lead, n, size, bonus = match.groups()
+        n = int(n) * more
+        return f"{lead}{n * (int(size) + 1) // 2 + int((bonus or '0').replace(' ', ''))} ({n}d{size}{bonus or ''})"
+    body['actions'] = re.sub(r'(Hit: |[—,] ?or |Failure: )\d+ \((\d+)d(\d+)( [+-] \d+)?\)', grown, text)
+
+
 # Book 7, Mythic Realms. Minimum CL, Realm, effective PB, cap, floor, Mandate.
 MYTHIC = (
     (21, 'Void', 7, 28, 26, 9),
@@ -372,24 +402,34 @@ def _cultivate(body, dao, cl, special_core):
     else:
         realm, pb = REALMS[tier], 2 + (cl - 1) // 4
     # An exceptional wild specimen, then its actual ASIs. Never lower natural scores.
-    original = body['scores'][ability]
-    trained = max(original, 16)
-    for level, cap in ((4, 22), (8, 22), (12, 23), (16, 24), (19, 24),
-                       (22, 28), (26, 30), (30, 30), (34, 32), (38, 34)):
-        if cl >= level:
-            trained = max(trained, min(cap, trained + 2))
-    change = _grow(body, ability, trained)
+    def train(key):
+        trained = max(body['scores'][key], 16)
+        for level, cap in ((4, 22), (8, 22), (12, 23), (16, 24), (19, 24),
+                           (22, 28), (26, 30), (30, 30), (34, 32), (38, 34)):
+            if cl >= level:
+                trained = max(trained, min(cap, trained + 2))
+        return _grow(body, key, trained)
+
+    # The body that bites is trained with the ability its art is made of.
+    if body['attack_key'] and body['attack_key'] != ability:
+        train(body['attack_key'])
+    change = train(ability)
+    _bite(body, cl)
     _apply_pb(body, pb)
-    key = mod(trained)
+    key = mod(body['scores'][ability])
     attack = pb + key
     # The tougher whole track wins; never add animal and cultivator HP or dice.
     die = PATHS[BY_SHORT_NAME[path]]['hit_die']
     later = die // 2 + 1
     con = mod(body['scores']['CON'])
-    hp = die + con + (cl - 1) * max(1, later + con)
+    # It has flesh where a person has arts: half as many dice again with each Realm.
+    many = cl + cl * min(tier, 3) // 2
+    hp = die + con + (many - 1) * max(1, later + con)
     if hp >= body['hp']:
         body['hp'] = hp
-        body['hit_dice'] = f'{cl}d{die}' + (f'{cl*con:+}' if con else '')
+        body['hit_dice'] = f'{many}d{die}' + (f'{many*con:+}' if con else '')
+    # Its hide hardens with each Realm it was not born to.
+    body['ac'] += max(0, tier - min(match(body), 20) // 5)
     if path == 'Body':
         body['ac'] = max(body['ac'], 10 + attack)
     pool = POOLS[path]

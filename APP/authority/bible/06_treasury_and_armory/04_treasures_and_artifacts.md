@@ -1,6 +1,6 @@
-# Wondrous Treasures, Immortal Artifacts & Treasure Sets (726 Entries, 9 Sets)
+# Wondrous Treasures, Immortal Artifacts & Treasure Sets (732 Entries, 9 Sets)
 
-All **726 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
+All **732 canonical Tianxia Wondrous Treasures, Set Pieces & Immortal Artifacts**—robes, flying gourds, jade bells, storage rings, sect banners, formation plates, ability-enhancing regalia, matched Treasure Sets, and immortal heirlooms—organized by Grade.
 
 ---
 
@@ -815,7 +815,7 @@ Jute, smelling of cold earth, and now and then something in it turns round. **It
 
 ---
 
-## Spiritual Treasures (229)
+## Spiritual Treasures (232)
 
 ### Source-Stone Sorting Tray
 **Grade:** Spiritual · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 200 GT · *Aspects: Source, Earth, Harvest*
@@ -2272,9 +2272,30 @@ Straw with a gauze veil, and it hums.
 
 **The Nearest.** At the end of each of your turns every swarm flies to the nearest creature within 30 feet that isn't wearing your Wax Seal, friend or enemy, you too, and stings it for 2d6 Poison damage. Your friends will do well to accept a seal.
 
+### Willow Leaf That Would Not Fall
+**Grade:** Spiritual · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 400 GT · *Aspects: Air, Flowers, Weather*
+
+As long as a coffin, curled at both ends, and still green in winter. Breathe on the stalk and it drifts up with you inside. Lie still: it turns over for people who fidget.
+
+Carries 1 across the sky, 200 miles a day.
+
+### Umbrella of the Woman Who Went Out for Vinegar
+**Grade:** Spiritual · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 450 GT · *Aspects: Air, Weather, Jester*
+
+Oiled paper, one rib mended with red thread. Open it on a roof, step off, and hold on with both hands. Its owner was away for eleven years and did bring the vinegar.
+
+Carries 1 across the sky, 200 miles a day. In rain it has to be held the right way up like any other umbrella, and then you walk.
+
+### Ferryman's Third Plank
+**Grade:** Spiritual · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 900 GT · *Aspects: Water, Air, Force*
+
+A bench plank, worn hollow in three places. Three people stand on it, one behind the other. Whoever stands in front steers by leaning. Whoever stands at the back pays, because that is how the ferryman always did it.
+
+Carries 3 across the sky, 200 miles a day.
+
 ---
 
-## Saint Treasures (122)
+## Saint Treasures (125)
 
 ### Sect Steward's Endless Ledger
 **Grade:** Saint · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Sect Stewardship, Ink, Space*
@@ -2441,6 +2462,7 @@ The talisman cannot cross a sealed dimensional boundary.
 As an Action, place the carving in an unoccupied space within 10 feet. It becomes a Large cloud crane with AC 17, 60 Hit Points, a walking Speed of 20 feet, and a Fly Speed of 80 feet.
 The crane can carry up to four Medium creatures and 500 pounds of cargo. It understands your languages and obeys your spoken directions but cannot attack.
 The crane remains for up to 8 hours, until reduced to 0 Hit Points, or until dismissed as a Bonus Action. It then returns to carving form. If reduced to 0 Hit Points, it cannot transform again until 7 days have passed.
+Carries 4 across the sky, 600 miles a day.
 
 ### Formation-Breaking Surveyor's Compass
 **Grade:** Saint · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Formations, Source, Force*
@@ -3230,6 +3252,27 @@ Broad pigskin, and whatever hangs from it sounds like a kitchen falling downstai
 
 **Nineteen Loops.** You draw from the belt and put things away without any action, as often as you like. It won't take two of a kind, so you'll be buying axes, flails, fans and fishing spears in every town you come to, and looking at what the enemy is holding.
 
+### Flying Sword, Three Careful Owners
+**Grade:** Saint · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2200 GT · *Aspects: Sword, Air, Metal*
+
+Broad enough for two pairs of feet. It was ridden gently and sharpened never, and it will not fight for you. It remembers the way to the three houses where it used to live and suggests them whenever you are not sure.
+
+Carries 2 across the sky, 600 miles a day.
+
+### Carpet That Was Beaten Once
+**Grade:** Saint · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 3000 GT · *Aspects: Air, Thread, Sand*
+
+Red and blue, with a scorched corner. It lies down for anybody who takes their shoes off. Somebody beat it, once, over a washing line, and there is still a hole in that roof.
+
+Carries 6 across the sky, 600 miles a day.
+
+### Night Heron Sedan Chair
+**Grade:** Saint · **Type:** Vehicle · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 5500 GT · *Aspects: Air, Dark, Dreams*
+
+Black lacquer, two benches, curtains. The poles rest on nothing, and you hear wings but never see any. It flies by day and by night, and whoever sleeps in it wakes up rested and somewhere else.
+
+Carries 4 across the sky, 1,200 miles a day.
+
 ---
 
 ## Sovereign Treasures (108)
@@ -3413,6 +3456,7 @@ The compass can track one creature at a time.
 The chariot can carry twelve Medium creatures and 5,000 pounds of cargo. It has AC 20, 250 Hit Points, a ground Speed of 80 feet, and a Fly Speed of 150 feet.
 While under open sky, it can enter **Star-Road Travel** after 10 minutes of uninterrupted movement. During Star-Road Travel, it covers up to 500 miles per hour and appears as a streak of light. It cannot attack, enter enclosed structures, or cross a planar boundary in this state.
 Star-Road Travel can be maintained for 8 hours between Long Rests. If forced to end over unsafe terrain, the chariot descends to the nearest unoccupied ground space.
+Carries 12 across the sky, 4,000 miles a day.
 
 ### Thousand-Mile Cloud Palace
 **Grade:** Sovereign · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Air, Space, Sect Stewardship*
@@ -3421,6 +3465,7 @@ As a 1-hour ritual beneath open sky, the treasure expands into a flying palace o
 The palace contains private rooms for fifty creatures, kitchens, meeting halls, training courts, protected storage for 100,000 pounds, and a central Formation chamber.
 It has AC 20, 1,000 Hit Points, a Fly Speed of 100 feet, and can travel up to 1,000 miles per day. It cannot Dash, enter a space narrower than 250 feet, or travel between planes.
 While stationary, the palace can hover. If reduced to 0 Hit Points, it descends safely for 1 minute before collapsing into dormant seed form. It reforms after 30 days and repairs worth 10 Perfect Spirit Stones.
+Carries 50 across the sky, 1,000 miles a day.
 
 ### Starfall Ore Refinement Crucible
 **Grade:** Sovereign · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 20000 GT · *Aspects: Metal, Stars, Blacksmith*
@@ -4404,6 +4449,7 @@ After a 1-hour navigation ritual, it can cross to another known plane or demipla
 During transit, the ark exists in a protected void corridor. Occupants cannot leave, attack outside, or complete a Long Rest unless the journey lasts at least 8 hours.
 A sealed plane, inaccurate destination, or Immortal boundary can prevent arrival. On failure, the ark returns to its point of departure without consuming the stone.
 If destroyed in transit, it automatically attempts an emergency return before breaking apart.
+Carries 1,000 across the sky, 6,000 miles a day.
 
 ### Heaven-Observing Mirror Tower
 **Grade:** Imperial · **Type:** Wondrous Item · **Attunement:** No Attunement · **Appraisal:** 100000 GT · *Aspects: Mirror, Stars, The Hidden Eye*
@@ -4965,6 +5011,7 @@ An ancient bronze-hulled star-vessel rigged with world-sail silk and inscribed w
 - **Vessel Profile:** Carries up to **5,000 Medium creatures** and **5,000,000 pounds** of cargo, with **AC 25**, **5,000 Hit Points**, Resistance to all non-Immortal damage, a **Fly Speed of 300 feet**, and complete environmental shelter against void vacuum, planar storms, and tribulation fallout.
 - **Cross the Celestial Sea (1-Hour Navigation Rite):** Chart and cross between known worlds, realms, or planes—even through chaotic astral tides—arriving within 1d4 hours without consuming Spirit Stones. Only an Immortal planetary seal or Mythic Decree can bar its passage.
 - **Star-Hull Bulwark (Reaction, 3/Long Rest):** When the ark or its crew would be hit by an area attack, siege strike, or planar hazard, raise its bronze star-veil to halve all incoming damage and grant every creature aboard Advantage on the saving throw.
+Carries 5,000 across the sky, 10,000 miles a day.
 
 ### Heaven-Sealing Mandate Fragment
 **Grade:** Immortal · **Type:** Wondrous Item · **Attunement:** 2 Attunement Slot(s) · **Appraisal:** Priceless *(Story Only)* · *Aspects: Authority, Sealing, Law*

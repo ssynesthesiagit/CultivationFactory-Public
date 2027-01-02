@@ -33,7 +33,7 @@ def discover(row, wish, seed, data_dir, **context):
     return key
 
 
-# Like Story bouts (bets.pays), reckon a side by the sum of its levels.
+# Like Story bouts (bets.pays), reckon a side by the sum of its levels: this many times the level against four heroes.
 # One roll per pack. None keeps the ordinary leader. The rarest forms belong to keepers.
 DIFFICULTIES = {
     "easy": ("Easy", "A light watch. An occasional Dire hunter.", 1, {None: 9, "dire": 1}),
@@ -46,7 +46,7 @@ DIFFICULTIES = {
 }
 
 
-def generate(style, seed, level, size=10, difficulty="standard", plot="", layout="", lord="", denizens="", place="", *, challenges=events.OBSTACLES):
+def generate(style, seed, level, size=10, difficulty="standard", plot="", layout="", lord="", denizens="", place="", *, heroes=4, challenges=events.OBSTACLES):
     rng = Random(f"{style}/{seed}")
     t = STYLES[style].copy()
     if style.startswith("god_"):
@@ -93,7 +93,7 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
                     clue="", requires=[], key_text="", stash="", find=prizes.pop() if i == end or i >= count else "")
         if room["kind"] in ("battle", "lord"):
             role = story["role"] if i == end else story["pack"]
-            room["foes"], line = foes.group(rng, t, band, level, difficulty, role)
+            room["foes"], line = foes.group(rng, t, band, level, difficulty, role, heroes)
             if "court" in room["foes"][0]:
                 room["name"] = room["foes"][0]["place"]
             room["text"] += " " + line
@@ -109,7 +109,7 @@ def generate(style, seed, level, size=10, difficulty="standard", plot="", layout
     events.place(rng, t, level, rooms, challenges)
     for room in rooms:
         if room["challenge"] and (role := events.fight_role(room["challenge"])):
-            room["watch"], _ = foes.group(rng, t, band, level, difficulty, role)
+            room["watch"], _ = foes.group(rng, t, band, level, difficulty, role, heroes)
     dungeon = dict(style=style, seed=str(seed), level=level, size=size, difficulty=difficulty, title=t["name"],
                    about=t["about"], color=t["color"], look=t["look"],
                    layout=family, lord=t["lord"], aim=t["aim"], denizens=company, place=site, ground=t["ground"],

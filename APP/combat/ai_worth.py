@@ -397,6 +397,8 @@ class Worth:
             return {"setup": 0 if self.fighting_friends else CONTROL}
         if info.get("lets_go"):
             return {"setup": CONTROL}
+        if "frees" in info:
+            return {"setup": info["frees"] * self.loose(info)}
         if info.get("passenger"):
             return {"help": CONTROL if any(friend.current_hp <= 0 and _feet(self.actor.position, friend.position) <= 5
                                        for friend in self.friends.values()) else 0}
@@ -581,6 +583,13 @@ class Worth:
             return gain + self.edge(info)
         # The more is up already, the less one more preparation can add.
         return gain + points * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
+
+    def loose(self, info):
+        """What getting out of a hold gives: an even fight again, and the enemies a walk then brings into reach."""
+        ready = self.actor.action_available and info["economy"] != "ACTION"
+        gaps = [(foe, _feet(self.actor.position, foe.position)) for foe in self.foes]
+        return 4 * CONTROL + max((self._reach_worth(foe, max(5, feet - self.actor.speed_ft), ready) - self._reach_worth(foe, feet, ready)
+                                  for foe, feet in gaps), default=0)
 
     def followup_gain(self, candidate, info):
         """Compare the best affordable strikes from here for the lifetime of the preparation."""

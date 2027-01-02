@@ -97,7 +97,7 @@ def start(state, options):
         table.buttons.save_player(pid, choice)
     portraits = table.token_urls(options["party"])
     floor = generate(style, options["seed"], options["level"], options.get("size", 10), options.get("difficulty", "standard"),
-                     **{k: options[k] for k in PINS if options.get(k)})
+                     heroes=len(options["party"]), **{k: options[k] for k in PINS if options.get(k)})
     heroes = [dict(_hero(state.combat, pid), portrait=portraits.get(pid)) for pid in options["party"]]
     run = dict(id=token_hex(8), size=floor["size"], party=heroes, depth=1, count=0, been=[], bag=json.loads(json.dumps(bag.EMPTY)))
     _enter(state, run, floor)
@@ -241,7 +241,7 @@ def _hunted(run, floor):
     run["hunts"] += 1
     dice, style = Random(f"{floor['style']}/{floor['seed']}/hunt/{run['hunts']}"), STYLES[floor["style"]]
     style = dict(style, lord=floor["lord"])
-    pack, _ = foes.group(dice, style, floor["denizens"], floor["level"], floor["difficulty"], "hunters")
+    pack, _ = foes.group(dice, style, floor["denizens"], floor["level"], floor["difficulty"], "hunters", len(run["party"]))
     run.update(watch=pack, ambush="hunt", facing="hunt")
     _say(run, "Too much noise, for too long. They have found you.")
 
@@ -514,7 +514,7 @@ def _deeper(state, run, floor, room, what):
     for curio in run["bag"]["curios"]:
         curio.pop("wanted", None)
     run["bag"]["keys"].clear()
-    _enter(state, run, generate(style, seed, harder["level"], run["size"], harder["difficulty"]))
+    _enter(state, run, generate(style, seed, harder["level"], run["size"], harder["difficulty"], heroes=len(run["party"])))
     _say(run, f"Floor {run['depth']}. {STYLES[style]['about']}")
 
 

@@ -239,6 +239,8 @@ class _Body:
         strike, against = self.body["attack_key"] or "STR", self.body["dc_key"] or self.body["attack_key"] or "STR"
         self.own = {"pb": pb, "attack_bonus": pb + _mod(scores[strike]), "save_dc": 8 + pb + _mod(scores[against]), "key_mod": _mod(scores[strike])}
         found = [(economy, *ability) for section, economy in SECTIONS.items() for ability in printed(self.body.get(section) or "")]
+        if twice := re.match(r"Multiattack\. It makes two (.+?) attacks\.", self.body.get("actions") or ""):
+            self.table["Multiattack"] = {"strikes": [twice[1], twice[1]]}
         self.strikes, self.done = {}, {}
         self.sense_when = {}
         for _, name, _, text in found:
