@@ -1284,7 +1284,7 @@ class Scene:
         def interest(pair):
             row, (speaker, level) = pair
             peer = any(abs(level - rank) <= 1 for rank in ranks.get(row["id"], ()))
-            return bool(topic and topic & roads._said(row["text"])), row["reach"] == "world", peer, row["near"], row["reach"] == "region", row["at"]
+            return len(topic & roads._said(row["text"])), row["reach"] == "world", peer, row["near"], row["reach"] == "region", row["at"]
 
         row, (speaker, _) = max(((r, p) for r in news for p in speakers), key=interest)
         where = self.world.thing(row["place"])["name"]
