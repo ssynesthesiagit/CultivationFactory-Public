@@ -43,7 +43,7 @@ wants: relics books
 - mate | Hu Dingbao | The Sling Loft | A big man of thirty with a laugh that starts the slings swinging. He sings both parts of the wedding dance equally badly. | His wife is suing for divorce because he let Ma Ninety take their lock off the rail and sell it. He wants to find the couple who bought it before his wife sees them hang it up again.
 - mate | Duan Little Apron | The Sling Loft | A quiet apprentice of twenty-two with a long scar down his nose. He pulls his apron up to his chin to eat. | His parents make the two halves of the same lock and have spoken only through him for years. He wants a place at a distant forge and needs a messenger to take over.
 - master | Master Xiang Red Coal | The Joining Forge | A handsome smith of sixty-one with long lashes burnt short at the ends. He sings in a high sweet voice while he works. | The former choirmaster sent him a purse from Lingjiao to make pins that jump loose under a cart. He kept the money and wants a witness when he gives it to the judge.
-- master | Sister Gu Jinlu | The Southern Sockets | A broad woman of fifty-three with a silver cap on one tooth. She leans a warm shoulder into whoever sits beside her. | She can feel a flaw in a link from the way the anchors pull. One holds the weight of a man more than it should. She wants to open it before the Audit comes.
+- master | Sister Gun Jinlu | The Southern Sockets | A broad woman of fifty-three with a silver cap on one tooth. She leans a warm shoulder into whoever sits beside her. | She can feel a flaw in a link from the way the anchors pull. One holds the weight of a man more than it should. She wants to open it before the Audit comes.
 
 # Head
 ## Abbot Yu Dingxian
@@ -77,7 +77,7 @@ The Smiths take shares in the wedding toll and hear suits for divorce. Each must
 Mother Qin sends a newly parted couple home by different doors. She puts the pieces of their lock into the hands of {name} and asks which two houses have room for a guest tonight.
 
 # Masters
-## Sister Gu Jinlu
+## Sister Gun Jinlu
 The Southern Sockets | Way of Chains | 11
 Two pupils pull on opposite ends of a chain while she opens the middle link with her fingers. Each learns to feel the instant the other takes the strain and slip a hand into the gap.
 Takes: Somebody who held two ends together until the last cart got across and told its owner the exact weight of his load.
@@ -235,7 +235,7 @@ Drive the pin flush before the last turn. Strike when the dancers stamp. If the 
 custom: plain
 name: The Last Two Upright
 hour: 11
-host: Sister Gu Jinlu
+host: Sister Gun Jinlu
 comer: a mill guard from Fengkou in a coat cut close to give the wind little purchase
 about: The smiths link the fighters at the waist by a short chain. Each tries to put the other on the planks without going down too. Both must be on their feet to start again after a double fall. The crowd soon knows which fighter can get up without the other's help.
 between: The monks lay the pair along the two chains of the ring and sing the bones back into place through the iron, and an hour later they are whole again

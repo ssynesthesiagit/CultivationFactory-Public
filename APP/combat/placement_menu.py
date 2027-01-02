@@ -346,7 +346,9 @@ def search(engine, root, context, *, budget=None, held=None):
             if row is None or row.metadata.get('empty_area') or ai_candidate_vetoed(engine, actor, row, action):
                 continue
             row = row.model_copy(update={'metadata': {**shared, **row.metadata}})
-            scores = [controller._score_candidate(context, row, options, strike_available=strike_available)
+            # What an area does to its enemies counts for each one caught, as its damage already does.
+            each = row.model_copy(update={'metadata': {**row.metadata, 'rider_utility': row.metadata.get('rider_utility', 0) * max(1, row.metadata.get('hostiles_in_area', 0))}})
+            scores = [controller._score_candidate(context, each, options, strike_available=strike_available)
                       for options in _option_sets(row)]
             scored.append((max(s.total for s in scores), row.candidate_id, row))
     from . import field_pickups

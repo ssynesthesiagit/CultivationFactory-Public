@@ -1,7 +1,7 @@
 """Opt-in combat rules. The saved bundles, conditions and journal own all scene state."""
 from functools import cache
 from itertools import combinations
-from . import attack_reach, damage_context, life_state, needle, physiology, reaction_words, senses, speech, typed_executor, zones
+from . import attack_reach, damage_context, dynamic_size, life_state, needle, physiology, reaction_words, senses, speech, typed_executor, zones
 from .divinity import CLOSED, PARTS, POOLS, RECORD, RUINS, around, gate_actions, has_gates, new, rib_action, settle
 from .gate2_runtime_models import CandidateKind, DiceSpec, Position, ZoneState
 from .history_feed import note
@@ -411,12 +411,12 @@ class Labyrinth:
         typed_executor.block_attack(ctx, {**effect, "count":1, **({} if forced else {"reach_ft":120})})
 
     def swap(self, left, right, source):
-        a, b = left.position, right.position
-        for who, other in ((left, right), (right, left)):
+        places = dynamic_size.exchanged(self, left, right, right.position, left.position)
+        for who, other, point in zip((left, right), (right, left), places or ()):
             occupied = self._occupied_volumes_except(who.entity_id, ignore_actor_ids=(other.entity_id,))
-            if not self.grid.volume_legal(other.position, footprint=self._footprint(who), occupied_cells=occupied):
+            if not self.grid.volume_legal(point, footprint=self._footprint(who), occupied_cells=occupied):
                 return
-        for who, point in ((left, b), (right, a)):
+        for who, point in zip((left, right), places or ()):
             needle.step_to(self, who, point, source)
             self.touch(who, source)
 

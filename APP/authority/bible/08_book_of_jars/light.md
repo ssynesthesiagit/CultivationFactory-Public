@@ -2,7 +2,7 @@
 
 These insects light roads, catch hidden foes in bright cages and carry keepers on beams of colour.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Wick Louse   *(Light, rank 1)*
 A yellow thread trails from its tail. It likes a crowd and lights a separate little flame for every face bent over the jar.
@@ -118,14 +118,14 @@ One ally may walk 5 / 10 / 15 / 20 / 25 feet to a space they have not visited th
 - **Lost and Found** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 6 Nectar. End Frightened, Blinded and Prone on one ally. They may walk up to 60 feet closer to you without provoking Opportunity Attacks.
 - **Home Before Dark** *(rank 4)* **Action** | **Range:** Self | **Cost:** 10 Nectar. Each creature on your side within 60 feet ends Frightened and stands up from Prone. Each returns to where it began its last turn if open and within 60 feet, and gains 5d8 Temporary Hit Points for 1 minute. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Blink Cap   *(Light, rank 1)*
 A white tick whose shell flashes as it splits.
 **Eats:** Chalk dust.
 **Part:** The target loses 10 feet of Speed until the start of your next turn.
 
-**Spent.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. The Gu dies. Each enemy in a 10-foot radius makes a Constitution save. On a failure it is Blinded until the end of its next turn.
+**Spent.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. The Gun dies. Each enemy in a 10-foot radius makes a Constitution save. On a failure it is Blinded until the end of its next turn.
 
 ### Blue Stain   *(Light, rank 1)*
 A blue midge that leaves a bright thumbprint wherever it lands.

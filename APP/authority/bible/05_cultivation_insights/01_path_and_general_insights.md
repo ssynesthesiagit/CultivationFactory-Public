@@ -3618,11 +3618,9 @@ Requires: Spirit Awakening, Domain Pressure, CL8+
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
-Your Domain Pressure becomes a 30-foot cone.
+Your Domain Pressure reaches 15 feet farther.
 
-When you activate Domain Pressure, you may spend 3 additional Resonance.
-
-A creature that fails its saving throw by 5 or more is also stunned until the end of your next turn.
+A creature that fails its saving throw against it by 5 or more gains two Resonance Marks instead of one.
 
 ### Qi Efficiency
 

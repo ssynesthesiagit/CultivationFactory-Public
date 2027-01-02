@@ -9,7 +9,9 @@
   zone field "line": true            the area is itself such a line: a creature stepping onto it crosses it.
   A mark named in rules/typed_conditions.json "mark_lines" is a line from its maker to its bearer: "line_crossed" for anyone else.
   zone field "closed_in": "<area>"   this area is the ground those lines close in: it changes with them and ends when they are broken.
-  zone field "along": "<area>"       this area is the squares those lines run over, likewise.
+  zone field "along": "<area>"       this area is the squares those lines run over, likewise. "along_ft": 120 joins all
+                                     the maker's areas of that name this close, whatever they are. Stepping over a line is entering it; the
+                                     effect "move_typed_area" with "sweeps": "<this area>" takes its lines over whoever is in the way.
   zone field "around": {"mark": "<mark>", "feet": 10}   this area is the ground this near to everyone standing who bears the
                                      owner's mark: it goes where they go and ends with the last of them.
   zone field "facets": {"name": "Shape", "count": 1, "of": [{"label", "inside", "triggers", "difficult", "visual"}, ...]}
@@ -30,14 +32,14 @@ from .relation_models import opposed
 QUESTION = "area_facets:"
 
 
-def lines(engine: Any, owner: Any, name: str) -> list[tuple[Any, Any]]:
-    """Each pair of the owner's areas of this name that a line joins."""
+def lines(engine: Any, owner: Any, name: str, feet: int | None = None) -> list[tuple[Any, Any]]:
+    """Each pair of the owner's areas of this name that a line joins: those that say so, or all of them this close."""
     from . import zones
     from .effect_cover import rays
 
-    ends = [zone for zone in zones.owned(engine, owner, name) if zone.trigger_profile.get("joins") and zone.affected_cells]
+    ends = [zone for zone in zones.owned(engine, owner, name) if (feet or zone.trigger_profile.get("joins")) and zone.affected_cells]
     return [(one, two) for number, one in enumerate(ends) for two in ends[number + 1:]
-            if engine.grid.distance_ft(one.center, two.center) <= one.trigger_profile["joins"]["feet"]
+            if engine.grid.distance_ft(one.center, two.center) <= (feet or one.trigger_profile["joins"]["feet"])
             and next(rays(engine, (one.center,), (two.center,), purpose="effect"), None) is not None]
 
 
@@ -64,12 +66,77 @@ def ground_within(engine: Any, owner: Any, name: str) -> list[Any]:
             for y in range(min(e.y for e in ends), max(e.y for e in ends) + 1) if _closes(joined, cell := Position(x=x, y=y, z=ends[0].z))]
 
 
-def line_ground(engine: Any, owner: Any, name: str) -> list[Any]:
+def line_ground(engine: Any, owner: Any, name: str, feet: int | None = None) -> list[Any]:
     """Every square the lines run over."""
     from .gate2_runtime_models import Position
 
     return [Position(x=x, y=y, z=z) for x, y, z in dict.fromkeys(
-        (x, y, one.center.z) for one, two in lines(engine, owner, name) for x, y in engine.grid.ray_cells(one.center, two.center))]
+        (x, y, one.center.z) for one, two in lines(engine, owner, name, feet) for x, y in engine.grid.ray_cells(one.center, two.center))]
+
+
+def stepped_over(engine: Any, zone: Any, start: Any, end: Any) -> bool:
+    """Whether this step goes over one of the lines an "along" area runs on."""
+    return bool(along := zone.trigger_profile.get("along")) and any(
+        _crosses(one.center, two.center, start, end) for one, two in lines(engine, engine.state.actors[zone.owner_id], along, zone.trigger_profile.get("along_ft")))
+
+
+def _clear(engine: Any, one: Any, two: Any) -> bool:
+    from .effect_cover import rays
+
+    return next(rays(engine, (one,), (two,), purpose="effect"), None) is not None
+
+
+def _bodies(engine: Any, creatures: Any) -> dict[str, set[Any]]:
+    return {who.entity_id: set(engine._actor_cells(who)) for who in creatures}
+
+
+def best_ends(engine: Any, owner: Any, name: str, feet: int, cells: list[Any], foes: list[Any], count: int) -> tuple[list[Any], set[str]]:
+    """Where up to ``count`` new areas go so that the lines between them, and to those that stand, run over the most of these foes; and
+    whom all the lines then run over."""
+    from . import zones
+
+    bodies, grid = _bodies(engine, foes), engine.grid
+    near = [cell for cell in cells if any(grid.distance_between_cell_sets_ft({(cell.x, cell.y)}, body) == 5 for body in bodies.values())]
+    ground = {(cell.x, cell.y) for cell in line_ground(engine, owner, name, feet)}
+    ends, under = [zone.center for zone in zones.owned(engine, owner, name)], {key for key, body in bodies.items() if ground & body}
+    placed: list[Any] = []
+    while len(placed) < count:
+        ways = [(end, cell) for end in ends + placed for cell in cells]
+        if count - len(placed) > 1:
+            ways += itertools.combinations(near, 2)
+        reached = [(way, {key for key, body in bodies.items() if key not in under and not body.isdisjoint(grid.ray_cells(*way))})
+                   for way in ways if grid.distance_ft(*way) <= feet]
+        way, caught = next((row for row in sorted(reached, key=lambda row: -len(row[1])) if not row[1] or _clear(engine, *row[0])), (None, None))
+        if not caught:
+            break
+        under |= caught
+        placed += [cell for cell in way if cell not in ends + placed]
+    return placed, under
+
+
+def swept(engine: Any, owner: Any, row: dict[str, Any], zone: Any, cell: Any, creatures: Any) -> list[str]:
+    """Whom of these the lines of one area run over on its way to this square."""
+    from . import zones
+
+    lit = next(iter(zones.owned(engine, owner, row["sweeps"])), None)
+    way = [cell.model_copy(update={"x": x, "y": y}) for x, y in engine.grid.ray_cells(zone.center, cell)[1:]]
+    found: dict[str, None] = {}
+    for end in [other.center for other in zones.owned(engine, owner, row["area"]) if other is not zone]:
+        if lit and engine.grid.distance_ft(cell, end) <= lit.trigger_profile["along_ft"]:
+            ground = {square for at in way for square in engine.grid.ray_cells(at, end)}
+            under = [key for key, body in _bodies(engine, creatures).items() if ground & body]
+            if under and _clear(engine, cell, end):
+                found.update(dict.fromkeys(under))
+    return list(found)
+
+
+def best_sweep(engine: Any, owner: Any, row: dict[str, Any], foes: list[Any]) -> tuple[Any, Any, list[str]]:
+    """Which of the owner's areas to move, and where, so that its lines go over the most of these foes: the area, the square, and whom."""
+    from . import zones
+    from .gate2_engine import area_destinations
+
+    return max(((zone, cell, swept(engine, owner, row, zone, cell, foes)) for zone in zones.owned(engine, owner, row["area"])
+                for cell in area_destinations(engine, zone, row["distance_ft"])[0]), key=lambda found: len(found[2]))
 
 
 def ground_around(engine: Any, owner: Any, mark: str, feet: int) -> list[Any]:
@@ -90,17 +157,18 @@ def followed(engine: Any, owner_id: str, spec: dict[str, Any]) -> list[Any] | No
         return ground_around(engine, engine.state.actors[owner_id], spec["around"]["mark"], spec["around"]["feet"])
     if spec.get("closed_in"):
         return ground_within(engine, engine.state.actors[owner_id], spec["closed_in"])
-    return line_ground(engine, engine.state.actors[owner_id], spec["along"]) if spec.get("along") else None
+    return line_ground(engine, engine.state.actors[owner_id], spec["along"], spec.get("along_ft")) if spec.get("along") else None
 
 
 def redraw(engine: Any) -> None:
-    """An area that follows lines or creatures ("closed_in", "along", "around") changes with them and ends when nothing of them is left."""
+    """An area that follows lines or creatures ("closed_in", "along", "around") changes with them and ends when nothing of them is left;
+    one its maker concentrates on waits for them to come back."""
     from . import zones
 
     for zone in list(zones.typed_zones(engine)):
         cells = followed(engine, zone.owner_id, zone.trigger_profile) if zone.active else None
         if cells is not None:
-            if not cells:
+            if not cells and not zone.concentration_link:
                 zones.remove(engine, zone, "BROKEN")
             elif {(c.x, c.y) for c in cells} != {(c.x, c.y) for c in zone.affected_cells}:
                 zone.affected_cells = cells

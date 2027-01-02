@@ -1,0 +1,2565 @@
+{
+  "tianxia.gun.hem_moth": {
+    "name": "Turn the Edge",
+    "rank": 1,
+    "activation": {
+      "trigger": "You or an ally are hit by a melee attack",
+      "classification": {
+        "kinds": [
+          "hit",
+          "ally_hit"
+        ],
+        "melee_only": true
+      },
+      "economy": "reaction"
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "ally",
+        "dice": {
+          "count": "$rank",
+          "sides": 8
+        },
+        "formula": "key_ability_modifier"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.hem_moth.fasten_down": {
+    "name": "Fasten Down",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Fasten Down",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "condition_immunities": [
+            "forced_movement"
+          ]
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hem_moth.loose_seam": {
+    "name": "Loose Seam",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Loose Seam",
+        "duration": "one_minute",
+        "once": true,
+        "received_melee_hit": [
+          {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 5,
+            "now": true,
+            "no_oa": true,
+            "prefer_distance": true
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.hem_moth.baste": {
+    "name": "Baste",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "dice": {
+          "count": "$rank",
+          "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "duration": "one_minute",
+        "next": true,
+        "melee_only": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hem_moth.catch_the_blade": {
+    "name": "Catch the Blade",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.hem_moth.fold_together": {
+    "name": "Fold Together",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "resistance",
+        "applies_to": "allies_in_area",
+        "damage_types": [
+          "bludgeoning",
+          "piercing",
+          "slashing"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gun.hem_moth.funeral_coat": {
+    "name": "Funeral Coat",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Funeral Coat",
+        "duration": "one_minute",
+        "once": true,
+        "at_zero": [
+          {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per long rest",
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.bowstring_spider": {
+    "name": "Pluck",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+              "kind": "attack",
+              "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Pinned Sleeve",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.bowstring_spider.across_the_path": {
+    "name": "Across the Path",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Across the Path",
+        "triggers": [
+          {
+            "on": [
+              "enter"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "dex",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 4,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "slashing"
+                    ]
+                  },
+                  {
+                    "type": "condition",
+                    "applies_to": "target",
+                    "condition": "prone",
+                    "duration": null
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ],
+            "first_entrant": true,
+            "spend_area": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": 15
+    }
+  },
+  "tianxia.gun.bowstring_spider.finger_guard": {
+    "name": "Finger Guard",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "dice": {
+          "count": 3,
+          "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "duration": "one_minute",
+        "next": true,
+        "ranged_only": true,
+        "return_damage": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.bowstring_spider.nail_to_the_post": {
+    "name": "Nail to the Post",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 8,
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Pinned Sleeve"
+    }
+  },
+  "tianxia.gun.bowstring_spider.bent_bow": {
+    "name": "Bent Bow",
+    "rank": 3,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ]
+  },
+  "tianxia.gun.bowstring_spider.draw_to_the_ear": {
+    "name": "Draw to the Ear",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Draw to the Ear",
+        "duration": "one_minute",
+        "once": true,
+        "own_turn_start": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "dex",
+            "on_fail": [
+              {
+                "type": "damage",
+                "applies_to": "target",
+                "dice": {
+                  "count": 13,
+                  "sides": 10
+                },
+                "damage_types": [
+                  "piercing"
+                ]
+              },
+              {
+                "type": "state",
+                "applies_to": "target",
+                "name": "Draw to the Ear",
+                "duration": "until_start_of_your_next_turn",
+                "rule": {
+                  "speed_zero": true
+                }
+              }
+            ],
+            "on_success": [
+              {
+                "type": "half_damage",
+                "applies_to": "target"
+              }
+            ]
+          }
+        ],
+        "to_chosen_target": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 180
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.bowstring_spider.cut_the_pass": {
+    "name": "Cut the Pass",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Cut the Pass",
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "dex",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 12,
+                      "sides": 10
+                    },
+                    "damage_types": [
+                      "slashing"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 14
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "until_start_of_your_next_turn"
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "line",
+      "size_ft": 120
+    }
+  },
+  "tianxia.gun.door_spider": {
+    "name": "Mind the Door",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Mind the Door",
+        "difficult_terrain": true,
+        "triggers": [
+          {
+            "on": [
+              "enter"
+            ],
+            "who": "enemy",
+            "effects": [
+              {
+                "type": "mark",
+                "applies_to": "target",
+                "mark": "Door Thread",
+                "duration": "one_minute"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": "$reach"
+    }
+  },
+  "tianxia.gun.door_spider.let_the_cat_through": {
+    "name": "Let the Cat Through",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.door_spider.wake_the_house": {
+    "name": "Wake the House",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "allies_in_area",
+        "condition": "unconscious"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gun.door_spider.knotted_end": {
+    "name": "Knotted End",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Knotted End",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "speed_zero": true
+            }
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "inside": "Mind the Door"
+    }
+  },
+  "tianxia.gun.door_spider.look_in": {
+    "name": "Look In",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Look In",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "senses": {
+            "blindsight": 20
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.door_spider.carry_a_thread": {
+    "name": "Carry a Thread",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ]
+          },
+          {
+            "type": "speed",
+            "applies_to": "target",
+            "amount": -20,
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Door Thread"
+    }
+  },
+  "tianxia.gun.door_spider.spiders_house": {
+    "name": "Spider's House",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "allies_in_area",
+        "name": "Spider's House",
+        "duration": "one_minute",
+        "rule": {
+          "senses": {
+            "blindsight": 60
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "emanation",
+      "size_ft": 60
+    }
+  },
+  "tianxia.gun.spindle_worm": {
+    "name": "Twist the Wrist",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+              "kind": "attack",
+              "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.spindle_worm.ankle_loop": {
+    "name": "Ankle Loop",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Ankle Loop",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "no_dash": true
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.spindle_worm.wind_in": {
+    "name": "Wind In",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ]
+  },
+  "tianxia.gun.spindle_worm.cross_the_strings": {
+    "name": "Cross the Strings",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "disarmed"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.spindle_worm.unravel": {
+    "name": "Unravel",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "grappled"
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "restrained"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.spindle_worm.wrong_hand": {
+    "name": "Wrong Hand",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "wis",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          },
+          {
+            "type": "swap_places",
+            "applies_to": "target"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.spindle_worm.work_the_puppet": {
+    "name": "Work the Puppet",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "wis",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 10
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "toward"
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.apron_spider": {
+    "name": "Spread the Apron",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Spread the Apron",
+        "inside": [
+          {
+            "name": "Spread the Apron",
+            "id": "spread_the_apron",
+            "who": "ally",
+            "rule": {
+              "cover": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": "$length"
+    }
+  },
+  "tianxia.gun.apron_spider.flour_sieve": {
+    "name": "Flour Sieve",
+    "rank": 2,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.apron_spider.tie_the_strings": {
+    "name": "Tie the Strings",
+    "rank": 2,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": []
+  },
+  "tianxia.gun.apron_spider.quick_catch": {
+    "name": "Quick Catch",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Quick Catch",
+        "duration": "one_minute",
+        "rule": {
+          "fall_ignored_ft": 60
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.apron_spider.shake_out": {
+    "name": "Shake Out",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "near 60 spread the apron"
+      ]
+    },
+    "effects": [
+      {
+        "type": "each_area",
+        "area": "Spread the Apron",
+        "occupants": "any",
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "dex",
+            "on_fail": [
+              {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "direction": "away",
+                "distance_ft": 15
+              },
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "on_success": []
+          }
+        ],
+        "uses_up": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.apron_spider.gather_the_corners": {
+    "name": "Gather the Corners",
+    "rank": 4,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "near 60 spread the apron"
+      ]
+    },
+    "effects": [
+      {
+        "type": "each_area",
+        "area": "Spread the Apron",
+        "occupants": "enemy",
+        "effects": [
+          {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "dex",
+            "on_fail": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "restrained",
+                "duration": "until_start_of_your_next_turn"
+              }
+            ],
+            "on_success": []
+          }
+        ],
+        "uses_up": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.apron_spider.lift_the_dough": {
+    "name": "Lift the Dough",
+    "rank": 5,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "near 5 spread the apron"
+      ]
+    },
+    "effects": [
+      {
+        "type": "each_area",
+        "area": "Spread the Apron",
+        "occupants": "ally",
+        "effects": [
+          {
+            "type": "general_flight",
+            "applies_to": "target",
+            "speed_ft": 30,
+            "hover": false,
+            "duration": {
+              "kind": "minutes",
+              "amount": 1
+            }
+          },
+          {
+            "type": "ac_bonus",
+            "applies_to": "target",
+            "amount": 2,
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "uses_up": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.buttonhole_worm": {
+    "name": "Sew a Pair",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Sew a Pair",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "no_teleport": true
+            }
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Button",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.buttonhole_worm.button_to_the_wall": {
+    "name": "Button to the Wall",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Button to the Wall",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "speed_zero": true
+            }
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Button",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.buttonhole_worm.tug_the_coat": {
+    "name": "Tug the Coat",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "on_fail": [
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 20
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Button"
+    }
+  },
+  "tianxia.gun.buttonhole_worm.fasten_inside_out": {
+    "name": "Fasten Inside Out",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 15
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Button",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.buttonhole_worm.loose_button": {
+    "name": "Loose Button",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "swap_places",
+            "applies_to": "target"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Button"
+    }
+  },
+  "tianxia.gun.buttonhole_worm.rip_the_seam": {
+    "name": "Rip the Seam",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "str",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 9,
+              "sides": 10
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 20
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 15
+    }
+  },
+  "tianxia.gun.buttonhole_worm.button_the_row": {
+    "name": "Button the Row",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 8,
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "until_start_of_your_next_turn"
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Button",
+            "duration": "one_minute"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "area": {
+      "shape": "sphere",
+      "size_ft": 20
+    }
+  },
+  "tianxia.gun.bridge_spider": {
+    "name": "A Thread Across",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "A Thread Across",
+        "inside": [
+          {
+            "id": "footbridge",
+            "name": "Footbridge",
+            "who": "ally",
+            "rule": {
+              "ignore_difficult": true
+            }
+          }
+        ],
+        "triggers": [
+          {
+            "on": [
+              "enter"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "mark",
+                "applies_to": "self",
+                "mark": "Crossing",
+                "duration": "one_minute",
+                "stacking": 6
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": 40
+    }
+  },
+  "tianxia.gun.bridge_spider.return_ticket": {
+    "name": "Return Ticket",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "marked Crossing"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Crossing",
+        "count": 1
+      },
+      {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "no_opportunity_attacks": true,
+        "unwilling": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.bridge_spider.two_banks": {
+    "name": "Two Banks",
+    "rank": 2,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": []
+  },
+  "tianxia.gun.bridge_spider.cut_underfoot": {
+    "name": "Cut Underfoot",
+    "rank": 3,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "marked Crossing"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Crossing",
+        "count": 1
+      },
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            },
+            "damage_types": [
+              "slashing"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "inside": "A Thread Across"
+    }
+  },
+  "tianxia.gun.bridge_spider.safety_line": {
+    "name": "Safety Line",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "marked Crossing"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Crossing",
+        "count": 1
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Safety Line",
+        "duration": "one_minute",
+        "rule": {
+          "condition_immunities": [
+            "forced_movement"
+          ],
+          "fall_ignored_ft": 40
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.bridge_spider.collect_the_toll": {
+    "name": "Collect the Toll",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "marked Crossing"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Crossing",
+        "count": 1
+      },
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            },
+            "damage_types": [
+              "piercing"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 15
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 40
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.bridge_spider.all_come_over": {
+    "name": "All Come Over",
+    "rank": 4,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "marked 2 Crossing"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Crossing",
+        "all": 2
+      },
+      {
+        "type": "allied_turns",
+        "radius_ft": 40,
+        "effects": [
+          {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 60,
+            "now": true,
+            "no_oa": true,
+            "prefer_distance": true
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "All Come Over",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "cover": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.gun.slow_coat": {
+    "name": "Cut to Fit",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Cut to Fit",
+        "duration": "one_minute",
+        "once": true,
+        "remember_attack": true,
+        "received_hit": [
+          {
+            "type": "damage_reduction",
+            "applies_to": "target",
+            "flat": {
+              "by_rank": [
+                null,
+                null,
+                20,
+                30,
+                40
+              ]
+            },
+            "duration": "one_minute",
+            "next": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.slow_coat.turn_the_coat": {
+    "name": "Turn the Coat",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Turn the Coat",
+        "duration": "one_minute",
+        "once": true,
+        "remember_attack": true,
+        "received_melee_hit": [
+          {
+            "type": "damage_reduction",
+            "applies_to": "target",
+            "flat": 25,
+            "duration": "one_minute",
+            "next": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.slow_coat.lend_the_coat": {
+    "name": "Lend the Coat",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Lend the Coat",
+        "duration": "one_minute",
+        "once": true,
+        "remember_attack": true,
+        "received_hit": [
+          {
+            "type": "damage_reduction",
+            "applies_to": "target",
+            "flat": 25,
+            "duration": "one_minute",
+            "next": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.slow_coat.a_day_s_wear": {
+    "name": "A Day's Wear",
+    "rank": 3,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": []
+  },
+  "tianxia.gun.slow_coat.the_patch_remembers": {
+    "name": "The Patch Remembers",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "The Patch Remembers",
+        "duration": "one_minute",
+        "once": true,
+        "remember_attack": true,
+        "received_ranged_hit": [
+          {
+            "type": "damage_reduction",
+            "applies_to": "target",
+            "flat": 35,
+            "duration": "one_minute",
+            "next": true,
+            "reflect": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 7
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.slow_coat.worn_thin": {
+    "name": "Worn Thin",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "hp_cost",
+        "applies_to": "self",
+        "amount": 8,
+        "unreducible": true
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Worn Thin",
+        "duration": "one_minute",
+        "once": true,
+        "received_hit": [
+          {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 30,
+            "now": true,
+            "no_oa": true,
+            "prefer_distance": true
+          },
+          {
+            "type": "condition",
+            "applies_to": "self",
+            "condition": "invisible",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.slow_coat.a_whole_day": {
+    "name": "A Whole Day",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "allied_turns",
+        "radius_ft": 30,
+        "effects": [
+          {
+            "type": "rider_damage_state",
+            "applies_to": "target",
+            "name": "A Whole Day",
+            "duration": "one_minute",
+            "once": true,
+            "remember_attack": true,
+            "received_hit": [
+              {
+                "type": "damage_reduction",
+                "applies_to": "target",
+                "flat": 20,
+                "duration": "one_minute"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    },
+    "use_limit": "once per scene"
+  }
+}

@@ -81,6 +81,11 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Sympathetic Vessel *(Reaction, 1 CP)*:** You or your spirit within 120 ft resist possession or banishment with Advantage.
 - **Warding Name *(Reaction, 1 CP)*:** A spirit within 120 ft rerolls against possession, banishment or forced movement.
 
+### It Steps Out in Person *(Covenant, Hosting)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+
+A Major Spirit bonded to you takes a body in range, beside any body it already wears: AC equal to your Save DC, `6 × CL` HP, Speed 30 feet. At once, and on each of your later turns without an action, it moves and strikes with your **Cultivation Attack** for **`3d8` + key mod** damage of its Nature (`4d8` CL 10, `6d8` CL 15). Once per turn, when it has struck, you may ask for a second strike, which adds 1 **Bond Strain**. At 3 Strain or 0 HP it goes home and the art ends.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -90,12 +95,17 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Second Major Bond *(Repeatable at CL 15+)*:** Maintain **+1 additional Major Spirit Bond**.
 - **Great Nature Expression *(Repeatable)*:** Teach a bonded spirit **1 Foundation talent** from its active Nature Aspects.
 - **Deep Hosting:** House a spirit in your dantian, spine, heart-blood, or weapon soul—granting **+2 AC**, **Resistance to 1 Nature damage type**, or **`+2d6` Nature damage** once per turn.
-- **Manifest Spirit Domain *(Action, 60 ft or spirit's space, 20-ft radius, Conc 1 min, 3 CP)*:** Project a miniature field of your spirit's Nature (e.g., grasping blood-petals, ghostly command banners, mist-lanterns)—granting allies `+1 AC`/Advantage on 1 theme save and forcing enemies entering/starting inside to make a **Constitution or Dexterity save** (matching the spirit's Nature when cast) or take **`4d8` Nature damage** (`6d8` CL 15) and `-10 ft` Speed (half damage and no Speed reduction on success).
+- **Manifest Spirit Domain *(Action, 60 ft or spirit's space, 20-ft radius, Conc 1 min, 3 CP)*:** Project a miniature field of your spirit's Nature (e.g., grasping blood-petals, ghostly command banners, mist-lanterns)—granting allies `+1 AC`/Advantage on 1 theme save and forcing enemies entering/starting inside to make a **Constitution or Dexterity save** (matching the spirit's Nature when cast) or take **`5d8` Nature damage** (`7d8` CL 15) and `-10 ft` Speed (half damage and no Speed reduction on success).
 - **Pact-Brother Battle Rhythm:** 1/round when you and a Covenant spirit both damage the same foe, choose: **-1 Bond Strain**, grant **Advantage** on the next attack vs that foe, or shift you/the spirit **10 feet** freely.
 - **Spirit Body:** Upgrade a Major Spirit's manifestation with **`+2 × CL` HP**, **1 Nature Damage Resistance**, a Fly/Swim/Burrow/Incorporeal speed, or full object manipulation.
 - **Court of Small Spirits & Spirit Court Command:** Coordinate Minor Spirit Agreements to scout districts, watch camps, or lend `+1`/bonus range to your Major Spirit's actions.
 - **Exorcist's Mercy, Possession Contest, Unjust Chain Reversal & Name-Binding *(Restricted)*:** Suppress hostile hosting/possession without killing the spirit; Reaction to tip possession contests; turn a broken *Binding Seal* back onto its cruel binder (`PB + key mod` Psychic + blocks commands); bind via partial True Name.
 - **Spirit Pact Technique:** Formally co-forge dual-Aspect Forged Techniques anchored to your Spirit Bond.
+
+### A Guest in Somebody Else's House *(Hosting)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
+
+Send your bonded spirit into one enemy, which makes a Charisma save. On a failure, at the start of each of its turns you move it up to its Speed and make the attacks of its Action for it, against whichever of your enemies you choose, and it does nothing else. It saves at the end of each of its turns. Meanwhile the spirit has no body and you have none of its Nature Expressions. Thrown out, it comes home with 1 **Bond Strain** more. Called home on your turn, it deals **`6d8`** damage of its Nature (`8d8` CL 15) on the way out.
 
 ---
 
@@ -105,8 +115,8 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 **Prerequisite:** CL 15+
 - **Avatar Hosting *(Sovereign Form, Bonus Action or Action, Conc 1 min, 5 CP)*:** Merge seamlessly with a willing Major Spirit Bond as one radiant/terrifying Avatar:
   - **Fly 60 ft (Hover)** (or spirit's signature movement), **+3 AC**, **Resistance to 2 Nature damage types + B/P/S**, and unleash **1 Major Nature Expression per turn** as a **Bonus Action** without separate commands.
-  - Gain **Advantage** on saves against mental/spiritual control and deal **`+3d10` Nature damage** once per turn.
-- **Spirit Domain: Court Between Breaths *(Action, 60-ft Emanation, Conc 1 min, 5 CP)*:** Reveal spirits. Allies resist possession outright. Use *Manifest the Spirit Nature* free once a turn. Foes start turns inside taking **`6d8` Psychic/Radiant/Nature**.
+  - Gain **Advantage** on saves against mental/spiritual control and deal **`+5d10` Nature damage** once per turn.
+- **Spirit Domain: Court Between Breaths *(Action, 60-ft Emanation, Conc 1 min, 5 CP)*:** Reveal spirits. Allies resist possession outright. Use *Manifest the Spirit Nature* free once a turn. Foes start turns inside taking **`8d8` Psychic/Radiant/Nature**.
 - **Sovereign Nature Expression:** Teach a bonded spirit **1 Core Formation talent** from its active Nature Aspects (or a Nascent expression for a Great Spirit avatar with GM approval).
 - **Great Spirit Covenant:** Enter a solemn covenant with an ancient mountain god, ancestor sovereign, or city tutelary spirit—gaining a lesser avatar as a Major Bond, a sacred Shrine Anchor, or 1 campaign-level divine answer.
 - **Ninefold Spirit Court:** Hold **3 Major Bonds** and **`2 × PB` Minor Agreements**; 1/LR perform a 10-min rite to guard a sect hall, scout an entire valley, or guide refugees cleanly through haunted lands.
@@ -132,7 +142,7 @@ Choose one willing Major Spirit Bond—your bond transcends mastery, hosting, or
 
 ### An Offering of Breath *(Void Realm, CL 21+)*
 **Bonus Action** | **Range:** 60 ft | **Cost:** 6 CP
-Reduce **Bond Strain** by 1. One of your spirits in range regains `6d10` HP. If you host the spirit, regain those HP yourself. You may immediately **Manifest the Spirit Nature** for free with one of its Simple Expressions.
+Reduce **Bond Strain** by 1. One of your spirits in range regains `9d10` HP. If you host the spirit, regain those HP yourself. You may immediately **Manifest the Spirit Nature** for free with one of its Simple Expressions.
 
 ---
 
@@ -140,7 +150,7 @@ Reduce **Bond Strain** by 1. One of your spirits in range regains `6d10` HP. If 
 
 ### The Spirit Chooses a Champion *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP
-A willing Major Spirit lends a willing ally one single-target attack Expression. The ally may use it as a Bonus Action with your Cultivation Attack bonus, paying its usual CP cost. Once per turn on a hit, the spirit may add `6d10` Nature damage or repeat the attack against a second target in range for free.
+A willing Major Spirit lends a willing ally one single-target attack Expression. The ally may use it as a Bonus Action with your Cultivation Attack bonus, paying its usual CP cost. Once per turn on a hit, the spirit may add `8d10` Nature damage or repeat the attack against a second target in range for free.
 
 ---
 

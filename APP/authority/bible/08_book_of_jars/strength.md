@@ -1,15 +1,15 @@
 ## Strength
 
-Strength Gu lend a keeper the force of animals. The force steps out of the body as a pale beast that strikes on its own, and every further beast makes the next blow heavier.
+Strength Gun lend a keeper the force of animals. The force steps out of the body as a pale beast that strikes on its own, and every further beast makes the next blow heavier.
 
-## Single Gu
+## Single Gun
 
 ### Bear Strength   *(Strength, rank 1)*
 A round brown beetle that growls when it is picked up.
 **Eats:** Honey.
 **Part:** The target takes 1d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Bear Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Slashing damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Bear Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Slashing damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Black Boar Bristle   *(Strength, rank 1)*
 A black weevil that runs into things on purpose.
@@ -37,14 +37,14 @@ A brown longhorn beetle that pulls three times its weight.
 **Eats:** Bamboo leaves.
 **Part:** The target takes 1d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Ox Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Bludgeoning damage. On a hit the target is pushed 5 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Ox Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Bludgeoning damage. On a hit the target is pushed 5 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Spotted Boar   *(Strength, rank 1)*
 A white ladybird with black spots and two tiny tusks.
 **Eats:** Acorns.
 **Part:** The target takes 1d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Boar Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. It appears in a free space in range for 1 minute: **Boar Phantom**, Armor Class 12 + your PB, 6 Hit Points, Speed 40 feet. It strikes once a turn for 1d6 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### White Boar Bristle   *(Strength, rank 1)*
 A white weevil with very good manners and a very hard head.
@@ -72,14 +72,14 @@ A big brown beetle with a hump of muscle.
 **Eats:** Salmon.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Brown Bear Phantom**, Armor Class 12 + your PB, 12 Hit Points, Speed 40 feet. It strikes once a turn for 2d6 Slashing damage. On a hit the target is pushed 10 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Brown Bear Phantom**, Armor Class 12 + your PB, 12 Hit Points, Speed 40 feet. It strikes once a turn for 2d6 Slashing damage. On a hit the target is pushed 10 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Crocodile Strength   *(Strength, rank 2)*
 A green beetle that lies still and smiles.
 **Eats:** One whole chicken a week.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Crocodile Phantom**, Armor Class 12 + your PB, 12 Hit Points, Speed 40 feet. It strikes once a turn for 2d6 Piercing damage. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Crocodile Phantom**, Armor Class 12 + your PB, 12 Hit Points, Speed 40 feet. It strikes once a turn for 2d6 Piercing damage. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Ten Sacks More   *(Strength, rank 2)*
 A grey grub that leaves a dent in the table.
@@ -93,14 +93,14 @@ A green beetle with a shell on top of its shell.
 **Eats:** Water weed.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Turtle Phantom**, Armor Class 12 + your PB, 40 Hit Points, Speed 20 feet. It strikes once a turn for 2d8 Bludgeoning damage. On a hit the target has Disadvantage on its next attack roll until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Turtle Phantom**, Armor Class 12 + your PB, 40 Hit Points, Speed 20 feet. It strikes once a turn for 2d8 Bludgeoning damage. On a hit the target has Disadvantage on its next attack roll until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### All at Once   *(Strength, rank 3)*
 A red beetle that holds its breath and then shouts.
 **Eats:** A full meal, swallowed in one go.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** **Action** | **Range:** Self | **Cost:** 4 Nectar. Everyone on your side within 15 feet of you has Advantage on attack rolls and deals 1d8 Force damage more with its first hit each turn until the start of your next turn. You may let up to three of your other Gu that call a phantom do it at once, each for its own price.
+**Called.** **Action** | **Range:** Self | **Cost:** 4 Nectar. Everyone on your side within 15 feet of you has Advantage on attack rolls and deals 1d8 Force damage more with its first hit each turn until the start of your next turn. You may let up to three of your other Gun that call a phantom do it at once, each for its own price.
 
 ### Drawn Bow   *(Strength, rank 3)*
 A bent yellow cricket that has been about to jump for an hour.
@@ -129,7 +129,7 @@ A dark green beetle with a groove around its neck from the yoke.
 **Eats:** Hay.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Green Ox Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 30 feet. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target is pushed 15 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Green Ox Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 30 feet. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target is pushed 15 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Ground Strength   *(Strength, rank 3)*
 A brown beetle. Its feet take root when it rests.
@@ -150,7 +150,7 @@ A bay beetle that gallops in its sleep.
 **Eats:** Oats and an apple.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Horse Phantom**, Armor Class 12 + your PB, 25 Hit Points, Speed 80 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is pushed 5 feet away from you and falls Prone. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Horse Phantom**, Armor Class 12 + your PB, 25 Hit Points, Speed 80 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is pushed 5 feet away from you and falls Prone. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### One Boulder More   *(Strength, rank 3)*
 A grey grub. Two people carry its box.
@@ -171,7 +171,7 @@ A black beetle as long as a finger. It winds itself around pencils.
 **Eats:** Eggs, whole.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Python Phantom**, Armor Class 12 + your PB, 25 Hit Points, Speed 40 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is Restrained until the end of its next turn and loses 15 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Python Phantom**, Armor Class 12 + your PB, 25 Hit Points, Speed 40 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is Restrained until the end of its next turn and loses 15 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Red Cheeks   *(Strength, rank 3)*
 A plump pink grub that is glad to be awake.
@@ -192,7 +192,7 @@ A grey beetle that carries a pebble and is proud of it.
 **Eats:** Gravel.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Stone Turtle Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 20 feet, Resistance to Piercing and Slashing damage. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target has a Speed of 0 until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Stone Turtle Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 20 feet, Resistance to Piercing and Slashing damage. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target has a Speed of 0 until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Storm Strength   *(Strength, rank 3)*
 A pale beetle with its hair blown back.
@@ -213,7 +213,7 @@ A white beetle with a long soft nose.
 **Eats:** A melon a day.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **White Elephant Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 30 feet. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target falls Prone. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **White Elephant Phantom**, Armor Class 12 + your PB, 80 Hit Points, Speed 30 feet. It strikes once a turn for 3d8 Bludgeoning damage. On a hit the target falls Prone. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Clenched Teeth   *(Strength, rank 4)*
 A grey beetle covered in old cracks.
@@ -227,7 +227,7 @@ A white beetle with scales, tusks and a beard.
 **Eats:** An ox a month.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Drake Elephant Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Bludgeoning damage. On a hit the target falls Prone and is pushed 20 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Drake Elephant Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Bludgeoning damage. On a hit the target falls Prone and is pushed 20 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Four Ounces   *(Strength, rank 4)*
 A slim green mantis. Whatever pushes it ends up behind it.
@@ -256,14 +256,14 @@ A blue beetle with snow on its horns.
 **Eats:** Grass from above the clouds.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Sky Ox Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Bludgeoning damage. On a hit the target is pushed 20 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Sky Ox Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Bludgeoning damage. On a hit the target is pushed 20 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Striped King Strength   *(Strength, rank 4)*
 A striped beetle with small wings. It walks as if the room belonged to it.
 **Eats:** A goat a week.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Striped King Phantom**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet. It strikes twice a turn for 4d8 Slashing damage. On a hit the target falls Prone and takes 5d10 Slashing damage at the start of each of its turns until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Striped King Phantom**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet. It strikes twice a turn for 4d8 Slashing damage. On a hit the target falls Prone and takes 5d10 Slashing damage at the start of each of its turns until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Ten Boulders More   *(Strength, rank 4)*
 A grey grub. The floor complains.
@@ -291,7 +291,7 @@ A red sack that kicks.
 **Eats:** Your own phantoms.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 4 Nectar. Give it three of your phantom Gu of rank 3 or higher, and they are gone. The next time you raise a Gu that grows into the body, the work cannot fail.
+**Called.** *Outside fights.* **Cost:** 4 Nectar. Give it three of your phantom Gun of rank 3 or higher, and they are gone. The next time you raise a Gun that grows into the body, the work cannot fail.
 **Recipe:** Petal Bed, Rising Fleece, Sinking Fleece, Jade Lattice, Frozen Sinew, Still Flame, Gilt Drift, Yellow Gold Pearl, Winter Pasture, Winter Table and a fitting material.
 
 ### Drake Strength   *(Strength, rank 5)*
@@ -299,7 +299,7 @@ A gold beetle with whiskers. Water rises a little when it drinks.
 **Eats:** Pearls.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Drake Phantom**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 4d10 Force damage within 15 feet. On a hit the target is pushed 20 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. It appears in a free space in range for 1 minute: **Drake Phantom**, Armor Class 12 + your PB, 220 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 4d10 Force damage within 15 feet. On a hit the target is pushed 20 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Hundred Boulders More   *(Strength, rank 5)*
 A grey grub. Nobody has lifted it, it came by itself.
@@ -362,7 +362,7 @@ A pink and grey beetle that smells of spring and means harm.
 **Eats:** Peach blossom and venison.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Blossom Wolf Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Piercing damage. On a hit the target is Charmed until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Blossom Wolf Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Piercing damage. On a hit the target is Charmed until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Bronze Cauldron   *(Strength, rank 6)*
 A green bronze beetle on three thick legs. It has never fallen over.
@@ -383,28 +383,28 @@ A winged bear the size of a thumbnail. It is asleep on its back.
 **Eats:** Mountain honey, by the hive.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Flying Bear Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Slashing damage. On a hit the target falls Prone and has a Speed of 0 until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Flying Bear Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Slashing damage. On a hit the target falls Prone and has a Speed of 0 until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Iron Eagle Strength   *(Strength, rank 6)*
 A black beetle with an iron crest. It looks down on you, wherever it sits.
 **Eats:** Snakes.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Iron Eagle Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 80 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Slashing damage. On a hit the target is pulled 40 feet toward you and is attacked with Advantage until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Iron Eagle Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 80 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Slashing damage. On a hit the target is pulled 40 feet toward you and is attacked with Advantage until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Own Shape   *(Strength, rank 6)*
 A beetle with your face. It is waiting for you to say something first.
 **Eats:** Your own doubts.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Phantom of Yourself**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. It strikes twice a turn for 7d10 Force damage. On a hit the target is pushed 40 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Phantom of Yourself**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. It strikes twice a turn for 7d10 Force damage. On a hit the target is pushed 40 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Sky Drake Strength   *(Strength, rank 6)*
 A gold beetle that casts the shadow of something else.
 **Eats:** A rain cloud.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Sky Drake Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Force damage within 20 feet. On a hit the target is pushed 40 feet away from you and cannot fly for 1 minute. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Sky Drake Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 7d10 Force damage within 20 feet. On a hit the target is pushed 40 feet away from you and cannot fly for 1 minute. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Star Bear   *(Strength, rank 6)*
 A brown beetle with two gray wings and a very bad temper.
@@ -418,28 +418,28 @@ A dark blue beetle with seven lights along its back.
 **Eats:** Meteor iron and marrow.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Star Hound Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Radiant damage. On a hit the target cannot hide or be Invisible and cannot teleport for 1 minute. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Star Hound Phantom**, Armor Class 13 + your PB, 280 Hit Points, Speed 40 feet. It strikes twice a turn for 7d10 Radiant damage. On a hit the target cannot hide or be Invisible and cannot teleport for 1 minute. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Storm Lion Strength   *(Strength, rank 6)*
 A maned beetle. The mane moves without wind.
 **Eats:** A bull a week.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Storm Lion Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet. It strikes twice a turn for 7d10 Thunder damage. On a hit the target is Frightened until the end of its next turn and is pushed 40 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Storm Lion Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet. It strikes twice a turn for 7d10 Thunder damage. On a hit the target is Frightened until the end of its next turn and is pushed 40 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Whale Strength   *(Strength, rank 6)*
 A blue-black beetle. Hold it, and your ears ring with deep water.
 **Eats:** A barrel of herring.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Whale Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Swim Speed 80 feet. It strikes twice a turn for 7d10 Bludgeoning damage within 15 feet. On a hit the target is pushed 40 feet away from you and falls Prone. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. It appears in a free space in range for 1 minute: **Whale Phantom**, Armor Class 12 + your PB, 380 Hit Points, Speed 30 feet, Swim Speed 80 feet. It strikes twice a turn for 7d10 Bludgeoning damage within 15 feet. On a hit the target is pushed 40 feet away from you and falls Prone. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Ten Thousand of Me   *(Strength, rank 7)*
 A beetle with your face, and beside it another one, and behind them more.
 **Eats:** Your name, said by others.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. 10 bodies appear in free spaces in range for 1 minute: **One of You**, Armor Class 14 + your PB, 110 Hit Points each, Speed 30 feet. Each strikes once a turn for 4d10 Force damage. On a hit the target is pushed 5 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. 10 bodies appear in free spaces in range for 1 minute: **One of You**, Armor Class 14 + your PB, 110 Hit Points each, Speed 30 feet. Each strikes once a turn for 4d10 Force damage. On a hit the target is pushed 5 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 **Recipe:** Own Shape, The Edge and a fitting material.
 
 ### The Strong   *(Strength, rank 7)*

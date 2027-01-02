@@ -568,7 +568,7 @@
       ],
       "words": [
        "drum",
-       ".instrument.gu"
+       ".instrument.gun"
       ],
       "drive": true,
       "small": true
@@ -2330,5 +2330,54 @@
    }
   ],
   "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.all_hands_on_the_beat_release": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": "any_ally charges 1"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "wheel_power": true,
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "choose": false,
+    "exclude_self": true,
+    "needs_target": [
+     "charges 1"
+    ],
+    "sight": false,
+    "effects": [
+     {
+      "type": "release_now",
+      "attack": {
+       "type": "granted_weapon_attack",
+       "by": "target",
+       "unarmed": "too"
+      }
+     }
+    ]
+   }
+  ]
  }
 }

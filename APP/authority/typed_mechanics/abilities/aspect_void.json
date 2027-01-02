@@ -45,7 +45,8 @@
       "type": "condition",
       "condition": "hollowed",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "deep": 3
      },
      {
       "type": "damage",
@@ -149,7 +150,22 @@
        {
         "type": "deny_temp_hp",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
+       },
+       {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "conditions": [
+         "hollowed"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "hollowed",
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ]
        }
       ]
      }
@@ -206,7 +222,22 @@
        {
         "type": "deny_invisible",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
+       },
+       {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "conditions": [
+         "hollowed"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "hollowed",
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ]
        }
       ]
      }
@@ -265,10 +296,25 @@
         "label": "Cost Lock",
         "name": "cost lock",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "rule": {
          "no_cost_reduction": true
-        }
+        },
+        "duration": "one_minute"
+       },
+       {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "conditions": [
+         "hollowed"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "hollowed",
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ]
        }
       ]
      }
@@ -567,7 +613,7 @@
          {
           "type": "deny_temp_hp",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -577,7 +623,7 @@
          {
           "type": "deny_invisible",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -589,10 +635,10 @@
           "label": "Cost Lock",
           "name": "cost lock",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "rule": {
            "no_cost_reduction": true
-          }
+          },
+          "duration": "one_minute"
          }
         ]
        }
@@ -729,14 +775,14 @@
   },
   "area": null,
   "duration": {
-   "amount": 1,
-   "concentration": true,
-   "kind": "minutes"
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
   },
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "target",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -750,11 +796,8 @@
       "condition": "hollowed",
       "distance_ft": 0,
       "on": "",
-      "duration": "special",
-      "repeat_save": {
-       "ability": "CON",
-       "when": "end"
-      }
+      "duration": "one_minute",
+      "deep": 3
      }
     ],
     "on_success": [
@@ -762,7 +805,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "hollowed",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -842,7 +885,7 @@
       "type": "condition",
       "condition": "hollowed",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -945,7 +988,22 @@
           {
            "type": "deny_temp_hp",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute"
+          },
+          {
+           "type": "if_target_state",
+           "applies_to": "target",
+           "conditions": [
+            "hollowed"
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "hollowed",
+             "applies_to": "target",
+             "duration": "one_minute"
+            }
+           ]
           }
          ]
         }
@@ -1002,7 +1060,22 @@
           {
            "type": "deny_invisible",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           "duration": "one_minute"
+          },
+          {
+           "type": "if_target_state",
+           "applies_to": "target",
+           "conditions": [
+            "hollowed"
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "hollowed",
+             "applies_to": "target",
+             "duration": "one_minute"
+            }
+           ]
           }
          ]
         }
@@ -1061,11 +1134,26 @@
            "label": "Cost Lock",
            "name": "cost lock",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "rule": {
             "no_cost_reduction": true,
             "no_cp_regain": true
-           }
+           },
+           "duration": "one_minute"
+          },
+          {
+           "type": "if_target_state",
+           "applies_to": "target",
+           "conditions": [
+            "hollowed"
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "hollowed",
+             "applies_to": "target",
+             "duration": "one_minute"
+            }
+           ]
           }
          ]
         }
@@ -1217,13 +1305,13 @@
             ]
            },
            {
-            "label": "Hollowed until the start of your next turn",
+            "label": "Hollowed, or one step deeper",
             "effects": [
              {
               "type": "condition",
               "condition": "hollowed",
               "applies_to": "target",
-              "duration": "until_end_of_your_next_turn"
+              "duration": "one_minute"
              }
             ]
            }
@@ -1398,7 +1486,6 @@
       "applies_to": "target",
       "label": "Damage reduction cut",
       "name": "erode_reduction",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "rule": {
        "damage_resistance_rules": [
         {
@@ -1406,7 +1493,8 @@
          "amount": "pb"
         }
        ]
-      }
+      },
+      "duration": "one_minute"
      }
     ]
    },
@@ -1416,9 +1504,9 @@
      {
       "type": "ac_bonus",
       "applies_to": "target",
-      "flat": -1,
+      "flat": -2,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1430,7 +1518,7 @@
       "applies_to": "target",
       "flat": -10,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1450,7 +1538,7 @@
         "select": "beneficial",
         "choose_instance": true,
         "on_success": "suppress",
-        "success_rounds": 1
+        "success_rounds": 10
        }
       ]
      }
@@ -1464,10 +1552,10 @@
       "applies_to": "target",
       "label": "No cost reduction",
       "name": "erode_cost",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "rule": {
        "no_cost_reduction": true
-      }
+      },
+      "duration": "one_minute"
      }
     ]
    },
@@ -1479,7 +1567,7 @@
       "applies_to": "target",
       "condition": "no_invisible",
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1577,21 +1665,64 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "target",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
      {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force",
+       "necrotic",
+       "psychic"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
+      ]
+     },
+     {
       "type": "condition",
       "applies_to": "target",
       "condition": "hollowed",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
      {
+      "type": "half_damage"
+     },
+     {
       "type": "deny_temp_hp",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": "one_minute"
      }
     ]
    }
@@ -1736,7 +1867,7 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "hollowed",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -1889,7 +2020,7 @@
        "type": "condition",
        "condition": "hollowed",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
+       "duration": "one_minute"
       },
       {
        "type": "end_effect",
@@ -1901,7 +2032,7 @@
        "select": "beneficial",
        "choose_instance": true,
        "on_success": "suppress",
-       "until": "actor_start"
+       "success_rounds": 10
       }
      ],
      "on_success": [],
@@ -2123,8 +2254,7 @@
           "condition": "hollowed",
           "distance_ft": 0,
           "on": "",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute"
          }
         ],
         "on_success": [
@@ -2546,10 +2676,7 @@
         "applies_to": "target",
         "condition": "hollowed",
         "duration": "one_minute",
-        "repeat_save": {
-         "ability": "CON",
-         "when": "end"
-        }
+        "deep": 3
        },
        {
         "type": "end_effect",
@@ -2563,7 +2690,7 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "hollowed",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -2674,7 +2801,7 @@
            {
             "type": "deny_temp_hp",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2684,7 +2811,7 @@
            {
             "type": "deny_invisible",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2696,12 +2823,27 @@
             "label": "Cost Lock",
             "name": "cost lock",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "rule": {
              "no_cost_reduction": true
-            }
+            },
+            "duration": "one_minute"
            }
           ]
+         }
+        ]
+       },
+       {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "conditions": [
+         "hollowed"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "hollowed",
+          "applies_to": "target",
+          "duration": "one_minute"
          }
         ]
        }
@@ -2848,13 +2990,13 @@
                  ]
                 },
                 {
-                 "label": "Hollowed until the start of your next turn",
+                 "label": "Hollowed, or one step deeper",
                  "effects": [
                   {
                    "type": "condition",
                    "condition": "hollowed",
                    "applies_to": "target",
-                   "duration": "until_end_of_your_next_turn"
+                   "duration": "one_minute"
                   }
                  ]
                 }
@@ -3033,13 +3175,13 @@
                  ]
                 },
                 {
-                 "label": "Hollowed until the start of your next turn",
+                 "label": "Hollowed, or one step deeper",
                  "effects": [
                   {
                    "type": "condition",
                    "condition": "hollowed",
                    "applies_to": "target",
-                   "duration": "until_end_of_your_next_turn"
+                   "duration": "one_minute"
                   }
                  ]
                 }
@@ -3277,7 +3419,9 @@
    "feet": 120
   },
   "duration": {
-   "kind": "until_end_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": {
    "kind": "enemy",
@@ -3289,7 +3433,7 @@
     "name": "price_of_zero",
     "label": "The Price of Zero",
     "applies_to": "target",
-    "duration": "until_end_of_your_next_turn",
+    "duration": "one_minute",
     "on_expire": [
      {
       "type": "gain_resource",
@@ -3595,7 +3739,7 @@
       "formula": "pb+1"
      },
      "ac_bonus": {
-      "flat": -2
+      "flat": -3
      },
      "speed": {
       "flat": -11
@@ -3706,5 +3850,421 @@
     }
    ]
   }
+ },
+ "tianxia.talent.void.name_it_and_it_is_gone": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "What it used",
+    "effects": [
+     {
+      "type": "ability_lockout",
+      "applies_to": "target",
+      "attacks": true,
+      "mode": "choose",
+      "pick": "seen"
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          8
+         ],
+         [
+          10,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
+        ],
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ]
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "unremembered",
+        "label": "What it used is gone from it",
+        "rule": {},
+        "harmful": true,
+        "duration": "concentration",
+        "expires_on": "CONCENTRATION_END",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "hollowed",
+        "duration": "concentration",
+        "parent_condition": "state.unremembered"
+       },
+       {
+        "type": "ability_lockout",
+        "applies_to": "target",
+        "attacks": true,
+        "mode": "barred",
+        "pick": "chosen",
+        "parent_condition": "state.unremembered",
+        "duration": "concentration"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Its flight",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          8
+         ],
+         [
+          10,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
+        ],
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ]
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "unremembered",
+        "label": "Its flight is gone from it",
+        "rule": {
+         "flight_disabled": true
+        },
+        "harmful": true,
+        "duration": "concentration",
+        "expires_on": "CONCENTRATION_END",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "hollowed",
+        "duration": "concentration",
+        "parent_condition": "state.unremembered"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "target": {
+     "kind": "creature",
+     "requires_state": "flying"
+    }
+   },
+   {
+    "label": "Its Reactions",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          8
+         ],
+         [
+          10,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
+        ],
+        "damage_types": [
+         "force",
+         "necrotic",
+         "psychic"
+        ]
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "unremembered",
+        "label": "Its Reactions is gone from it",
+        "rule": {
+         "no_reactions": true
+        },
+        "harmful": true,
+        "duration": "concentration",
+        "expires_on": "CONCENTRATION_END",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "hollowed",
+        "duration": "concentration",
+        "parent_condition": "state.unremembered"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.void.nothing_to_bury": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        13,
+        8
+       ],
+       [
+        10,
+        14,
+        13,
+        8
+       ],
+       [
+        15,
+        40,
+        16,
+        8
+       ]
+      ],
+      "damage_types": [
+       "force",
+       "necrotic",
+       "psychic"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "disadvantage_if_condition": "hollowed"
+   },
+   {
+    "type": "if_dropped",
+    "effects": [
+     {
+      "type": "leaves_no_body",
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "range_from_user": false,
+      "within_ft_of_first": 15,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward_first",
+          "distance_ft": 15
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            5,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ],
+          "damage_types": [
+           "force",
+           "necrotic",
+           "psychic"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

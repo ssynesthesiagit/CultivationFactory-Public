@@ -1139,7 +1139,7 @@
       "type": "healing",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 10
       }
      },

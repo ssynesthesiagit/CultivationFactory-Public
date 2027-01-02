@@ -6,6 +6,7 @@ same query without changing Speed or storing a second movement allowance.
 
 from contextvars import ContextVar
 from dataclasses import replace
+from functools import cache
 from .swimming import surcharge as swimming_surcharge
 from .typed_executor import condition_rule_instances
 
@@ -20,7 +21,22 @@ def surcharge(engine, actor, mode="walk"):
     rules = condition_rules(actor)
     if mode == "walk":
         value += sum(rule.get("walk_extra_ft", 0) for rule in rules)
-    return value + max((rule.get("step_extra_ft", 0) for rule in rules), default=0)
+    # What an area charges goes by the square each step leaves (area_toll), not by where the walk began.
+    return value + max((rule.get("step_extra_ft", 0) for held, rule in condition_rule_instances(actor) if "zone_modifiers" not in held.data), default=0)
+
+
+def area_toll(engine, actor):
+    """What a step costs on top in areas whose rule gives ``step_extra_ft``, by the square it leaves."""
+    from .zones import _inside, continuous_rule_applies, cut_off, typed_zones
+
+    charged = [(zone, row["rule"]["step_extra_ft"]) for zone in typed_zones(engine) for row in zone.trigger_profile.get("inside") or ()
+               if (row.get("rule") or {}).get("step_extra_ft") and continuous_rule_applies(engine, zone, actor, row) and not cut_off(engine, zone, actor)]
+
+    @cache
+    def toll(position):
+        there = actor.model_copy(update={"position": position})
+        return max((feet for zone, feet in charged if _inside(engine, there, zone)), default=0)
+    return toll if charged else lambda position: 0
 
 
 def approach_surcharge(engine, actor, previous, destination):
@@ -69,8 +85,10 @@ def walk_edge_surcharge(engine, actor):
     portable Combustive Step), so the offered price of an edge equals what the committed step charges. The gate2 step
     loop needs no callable: it prices each committed edge with flight.step_cost, which already includes the same
     swimming term. Forced displacements charge no movement and do not pass it."""
+    toll = area_toll(engine, actor)
+
     def price(previous, destination):
-        return swimming_surcharge(engine, actor, previous, destination, 'walk') + approach_surcharge(engine, actor, previous, destination)
+        return toll(previous) + swimming_surcharge(engine, actor, previous, destination, 'walk') + approach_surcharge(engine, actor, previous, destination)
     return price
 
 
@@ -225,25 +243,44 @@ def optional_displacement_distance(ctx, subject, row, maximum_ft):
     return int(picked[0]) if picked else 0
 
 
+def _best_bearing(ctx, row, movers):
+    """The bearing that carries them into most of the user's own areas, and then farthest from the user."""
+    from .gate2_runtime_models import Position
+    from .zones import _inside, typed_zones
+
+    engine, steps = ctx.engine, int(row["distance_ft"]) // ctx.engine.grid.square_size_ft
+    areas = [zone for zone in typed_zones(engine) if zone.owner_id == ctx.actor.entity_id and any("enter" in trigger["on"] for trigger in zone.trigger_profile.get("triggers") or ())]
+
+    def way(body, key):
+        here, (dx, dy) = body.position, DIRECTIONS[key]
+        return [Position(x=here.x + dx * step, y=here.y + dy * step, z=here.z) for step in range(steps + 1) if engine.grid.in_bounds((here.x + dx * step, here.y + dy * step))]
+
+    def worth(key):
+        ways = [(body, way(body, key)) for body in movers]
+        return (sum(not _inside(engine, body, zone, cells[0]) and any(_inside(engine, body, zone, cell) for cell in cells) for body, cells in ways for zone in areas),
+                sum(engine.grid.distance_ft(ctx.actor.position, cells[-1]) for _, cells in ways))
+    return max(DIRECTIONS, key=worth)
+
+
 def shared_direction(ctx, row):
     """One bearing per activation, including vertical displacement on a three-dimensional board."""
     from .save_context import pick
-    from .typed_executor import block_forced_movement, run_effects
+    from .typed_executor import block_forced_movement, effect_subjects, in_state_now, run_effects
 
+    in_area = row.get("applies_to") in ("creatures_in_area", "allies_in_area", "enemies_in_area")
+    movers = [body for body in effect_subjects(ctx, row, harmful=True) if not row.get("only_state") or in_state_now(ctx, body, row["only_state"])] if in_area else [ctx.target]
+    if not movers:
+        return
     if "_bearing" not in ctx.damage_cache:
         choices = list(DIRECTIONS) if row.get("direction") == "horizontal" else [*DIRECTIONS, "up", "down"]
         bearing, = pick(ctx.engine, ctx.actor, "bearing", ctx.action.display_name, choices, subject=ctx.actor,
-                        labels={key: key.title() for key in choices}, optional=False, preferred=["up" if "up" in choices else choices[0]], intent=ctx.intent)
+                        labels={key: key.title() for key in choices}, optional=False, preferred=["up" if "up" in choices else _best_bearing(ctx, row, movers)], intent=ctx.intent)
         ctx.damage_cache["_bearing"] = bearing
     bearing = ctx.damage_cache["_bearing"]
-    if row.get("applies_to") in ("creatures_in_area", "allies_in_area", "enemies_in_area"):
-        from .typed_executor import effect_subjects, in_state_now
+    if in_area:
         # Move the front rank first so it frees the squares the rear rank needs.
         dx, dy = DIRECTIONS[bearing]
-        movers = effect_subjects(ctx, row, harmful=True)
         for body in sorted(movers, key=lambda a: a.position.x * dx + a.position.y * dy, reverse=True):
-            if row.get("only_state") and not in_state_now(ctx, body, row["only_state"]):
-                continue
             single = ctx.on_hit_context(body)
             shared_direction(single, {**row, "applies_to": "target"})
             if row.get("stand"):

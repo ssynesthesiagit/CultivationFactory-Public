@@ -41,7 +41,7 @@ Where the hills begin west of Luoyan two rows of cobblers face one another acros
 - more | The Inward Slot | The return road ends at a bronze slot behind the Starting Comb. It shuts on the first clean letter stamped at the high saddle. Nineteen other runners get to keep theirs.
 
 # People
-- host | Postmaster Zhai Gu | The Starting Comb | Fifty-two, built like a paving block with a little head on top. He gives directions in breaths, allowing two for a gate. | Eleven orders to close the Post have come addressed to his predecessor. He keeps sending them on to the old man's unmarked grave. The next rider has orders to bring back a receipt.
+- host | Postmaster Zhai Gun | The Starting Comb | Fifty-two, built like a paving block with a little head on top. He gives directions in breaths, allowing two for a gate. | Eleven orders to close the Post have come addressed to his predecessor. He keeps sending them on to the old man's unmarked grave. The next rider has orders to bring back a receipt.
 - clerk | Red Heel Mo | The Sorting Walk | A brisk woman of 33 with a scarlet birthmark above her shoe. She can read an address on a bag going past at a gallop. | A farewell letter from home made her brother beg for his life on the scaffold. She delays family letters on execution days to spare other prisoners that pain. A mother has caught her doing it and wants her dismissed.
 - judge | Inspector Stint | The Sorting Walk | A neat, sour little man of 69 in the padded trousers of a retired rider. He says 'Next' in place of goodbye. | He won a mare from a woman in a race for the Imperial bag nine years ago. He has learnt that the judges took money to shorten his road. He wants to find her and return the mare and her foal.
 - inn | Yu Spoons | The Goose Bath | Thirty-seven, a plump woman who tastes the kite men's noodles for spring. She hangs a pair of shears well out of reach. | War awards the short routes to the older service. The fliers cut their noodles to the new frontier. She's saved a whole one in salt since her father ran the disputed mile.
@@ -52,19 +52,19 @@ Where the hills begin west of Luoyan two rows of cobblers face one another acros
 - master | Hou Over the Gate | The Passing Bay | A long-legged acrobat of 26 with a patch of brown fur on each elbow. He talks into his armpit when he's feeling shy. | The fur spreads a little each time he overtakes a horse. He has promised to beat the imperial relay to Luoyan and hopes to find a pupil to run the last few yards.
 
 # Head
-## Zhai Gu
-Postmaster Zhai Gu | 18 | The Starting Comb
+## Zhai Gun
+Postmaster Zhai Gun | 18 | The Starting Comb
 He arrives at the far end of the street on foot. The Imperial riders dismount. A square man of fifty-two in a short red vest, with a small head and great bare calves, he comes straight through the twenty lanes to the person he has come to see. When he looks at them the air carries their voice to him from any distance. An old woman on the hill can call him back from the marsh with a single word. Men who have seen him turn in the middle of a charge to hear a dying runner's last instructions get off the road to let him pass.
-Zhai Gu used to run beside an imperial horse carrying spare shoes for the rider. During the war the riders delivered orders to hold the river road and threw away the letters announcing peace. Zhai picked one up. He ran all night and put the letter in the commander's hand just as the archers drew their bows. Soldiers on both banks went home that morning. Nineteen went back over the hills with Zhai. Together they started a post where a copper gets your letter there as fast as the Emperor's seal.
+Zhai Gun used to run beside an imperial horse carrying spare shoes for the rider. During the war the riders delivered orders to hold the river road and threw away the letters announcing peace. Zhai picked one up. He ran all night and put the letter in the commander's hand just as the archers drew their bows. Soldiers on both banks went home that morning. Nineteen went back over the hills with Zhai. Together they started a post where a copper gets your letter there as fast as the Emperor's seal.
 Speaks: Short sentences. Allow two breaths for a gate and one for a greeting. He always stops to hear a person out. He thanks the cobbler by name before he thanks the winner. A frightened runner gets a mile of his company. He asks a liar to take him to the spot at a walk. He accepts a correction at once and runs the corrected order himself. He never asks what a letter says, even when the answer could save his life.
 Wants: He wants the right to carry letters through every prison gate in the Empire. His daughter was sent to the mines for carrying one inside her shoe. She has been there eleven years. He could get her out tomorrow by accepting an Imperial seal on every bag. Only he has seen the price written on the back of the offer. He must supply the riders with the names of everyone who writes to a prisoner.
 - "Your father paid a copper. He bought the whole journey."
 - "I know you ran fast. The grave was still open when you got there."
 - "Thank you for coming back. I sent the wrong man and you knew it."
 # Audience
-## An Imperial rider comes into the Pigeon Holes at dawn and asks for {name}. The runners swing their legs off the shelves together and block the aisle until he shows them the Postmaster's seal. He walks his horse down to the Starting Comb beside them. Zhai Gu is kneeling in the first lane, fitting a pair of shoes to a woman in prison grey. "This woman has served her sentence. The governor has given her leave to take one letter out of the prison. Every prisoner put a name to it. The riders will let it go through if one of us agrees to stay inside until they get a receipt from the capital. You won this road yesterday. You know how long that takes. Will you go in? If you do, I shall carry it myself and bring you the receipt in six days. If I fall you stay there for life. If you refuse, she goes home free and the governor burns the letter here in front of us."
+## An Imperial rider comes into the Pigeon Holes at dawn and asks for {name}. The runners swing their legs off the shelves together and block the aisle until he shows them the Postmaster's seal. He walks his horse down to the Starting Comb beside them. Zhai Gun is kneeling in the first lane, fitting a pair of shoes to a woman in prison grey. "This woman has served her sentence. The governor has given her leave to take one letter out of the prison. Every prisoner put a name to it. The riders will let it go through if one of us agrees to stay inside until they get a receipt from the capital. You won this road yesterday. You know how long that takes. Will you go in? If you do, I shall carry it myself and bring you the receipt in six days. If I fall you stay there for life. If you refuse, she goes home free and the governor burns the letter here in front of us."
 - His daughter signed the letter. He has been offered a private visit if he can get a runner inside. He means to give that visit to {name} and ask for news of her.
-- The governor has sent eleven orders to close the Post to the late Postmaster, one of the nineteen who opened the road with Zhai Gu. He needs a living runner inside to accept the next one. Zhai Gu wants someone who will insist on reading the address before taking delivery.
+- The governor has sent eleven orders to close the Post to the late Postmaster, one of the nineteen who opened the road with Zhai Gun. He needs a living runner inside to accept the next one. Zhai Gun wants someone who will insist on reading the address before taking delivery.
 # Ranks
 ## Short Haul
 a red vest with a low pocket and one pair of hemp shoes, issued separately
@@ -74,7 +74,7 @@ Red Heel Mo slips a letter into {name}'s wallet and points downhill. The cobbler
 ## Hill Runner
 a red vest edged in black and a strip of raw silk wound close above each ankle
 A Hill Runner can take a bag past a closed toll and leave the bill in the slit under the gate. They answer for the short hauls on their road, and fetch the late ones in on their backs.
-At the top of the Switchback {name} finds a young runner asleep over a full bag. Zhai Gu ties the black edge on their vest and leaves them to bring both home before supper.
+At the top of the Switchback {name} finds a young runner asleep over a full bag. Zhai Gun ties the black edge on their vest and leaves them to bring both home before supper.
 
 ## Through Post
 a white coat with red lining, a double wallet and a brush short enough to keep in the cheek
@@ -82,7 +82,7 @@ A Through Post carries a letter from the writer to the reader without changing h
 A writer seals a letter addressed to himself and moves two paces down the bench. The whole Post stands as {name} crosses that distance in a white coat and makes their first delivery.
 
 # Masters
-## Postmaster Zhai Gu
+## Postmaster Zhai Gun
 The Starting Comb | Way of Air | 12
 He sends the pupil off with a mouthful of his breath. At the end of a mile they have to blow it back into his hand. He can taste how many words they wasted on the road.
 Takes: A runner who has put a letter through a shutting gate on the wind of their own arrival.

@@ -10,7 +10,7 @@
   "sources": {
     "catalog": {
       "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-      "sha256": "e365103ceb18f9d02b612324baf9e69f85634c624551d8a1abb43817b9d0a073"
+      "sha256": "e45dddca44091539072b9b5a5dcf58a2abafe34f8ef73eb7bfb2aa835962ee33"
     }
   },
   "wealth": {
@@ -72,7 +72,7 @@
       "tianxia.mortal.weapon.duan_qiang",
       "tianxia.mortal.weapon.fei_biao",
       "tianxia.mortal.weapon.gan_bang",
-      "tianxia.mortal.weapon.gu_duo",
+      "tianxia.mortal.weapon.gun_duo",
       "tianxia.mortal.weapon.gun",
       "tianxia.mortal.weapon.lian",
       "tianxia.mortal.weapon.shou_chui",
@@ -146,7 +146,7 @@
     "musical_instrument": [
       "tianxia.mortal.instrument.bo",
       "tianxia.mortal.instrument.dizi",
-      "tianxia.mortal.instrument.gu",
+      "tianxia.mortal.instrument.gun",
       "tianxia.mortal.instrument.guqin",
       "tianxia.mortal.instrument.guzheng",
       "tianxia.mortal.instrument.jiao",
@@ -2398,7 +2398,7 @@
       },
       "fallback_option": "option_a"
     },
-    "tianxia.path.gu": {
+    "tianxia.path.gun": {
       "model": "5.5e Cleric/Druid",
       "option_a": {
         "entries": [

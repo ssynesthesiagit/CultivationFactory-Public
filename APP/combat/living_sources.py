@@ -10,12 +10,12 @@ from .gate2_runtime_models import EconomyKind
 from .read_queries import pure
 from .stuck import paid
 from .typed_amounts import by_cl
-from .wheel_moves import fill_form, gu_values, rank_values
+from .wheel_moves import fill_form, gun_values, rank_values
 
-PATH = path_keys.BY_SHORT_NAME["Gu"]
+PATH = path_keys.BY_SHORT_NAME["Gun"]
 INDEX = path_keys.PATHS[PATH]["index"]
 POOL = path_keys.CORE_IDS[path_keys.POOLS[PATH]]
-MORTAL = 5  # the highest rank a Gu can be raised to; those of rank 6 and above are immortal
+MORTAL = 5  # the highest rank a Gun can be raised to; those of rank 6 and above are immortal
 AWAKE = "condition:typed.awake."
 DEAD = "condition:typed.spent."
 OVERFLOW = "once_per_round:fact.overflow"
@@ -31,7 +31,7 @@ def rank_at(level):
 
 
 def rank_of(entry, level):
-    """A Heart Gu keeps step with its keeper, and past the gate only the one that became immortal."""
+    """A Heart Gun keeps step with its keeper, and past the gate only the one that became immortal."""
     return min(rank_at(level), 9 if entry.get("immortal") else MORTAL) if entry["heart"] else entry["rank"]
 
 
@@ -40,21 +40,21 @@ def depth(roll=10):
 
 
 def standing(stock, learned, shelf):
-    """How many different Gu of each family a keeper has owned."""
+    """How many different Gun of each family a keeper has owned."""
     return Counter(shelf[key]["family"] for key in {*(row["kind"] for row in stock), *learned} if key in shelf)
 
 
 def places(sheet, level, shelf):
-    """(Places for mortal Gu, Places for immortal ones); a Gu grown in may bring some of its own."""
-    return (band(INDEX["places"], level) + sheet.get("places", 0) + sum(shelf.get(row["kind"], {}).get("places", 0) for row in sheet["gu"]),
+    """(Places for mortal Gun, Places for immortal ones); a Gun grown in may bring some of its own."""
+    return (band(INDEX["places"], level) + sheet.get("places", 0) + sum(shelf.get(row["kind"], {}).get("places", 0) for row in sheet["gun"]),
             band(INDEX["immortal_places"], level))
 
 
 def awake_rows(sheet, level, shelf):
-    """{slot: awake} for every Gu this keeper can wake: each Heart and every Gu grown in, the others while there is room,
-    the strongest first. One Gu may stand a rank above its keeper, and fills two Places."""
+    """{slot: awake} for every Gun this keeper can wake: each Heart and every Gun grown in, the others while there is room,
+    the strongest first. One Gun may stand a rank above its keeper, and fills two Places."""
     top, room, awake, high = rank_at(level), list(places(sheet, level, shelf)), {}, False
-    for i, row in sorted(enumerate(sheet["gu"]), key=lambda each: -each[1]["rank"]):
+    for i, row in sorted(enumerate(sheet["gun"]), key=lambda each: -each[1]["rank"]):
         rank = rank_of(row, level)
         above = rank > top
         if above and (rank > top + 1 or rank > MORTAL):
@@ -71,8 +71,8 @@ def awake_rows(sheet, level, shelf):
 
 
 def deep(sheet, level, shelf, pool="nectar"):
-    """What the awake Gu add to their keeper's maximum Nectar, Honey or Hit Points."""
-    return sum(shelf.get(sheet["gu"][i]["kind"], {}).get(pool, 0) for i, up in awake_rows(sheet, level, shelf).items() if up)
+    """What the awake Gun add to their keeper's maximum Nectar, Honey or Hit Points."""
+    return sum(shelf.get(sheet["gun"][i]["kind"], {}).get(pool, 0) for i, up in awake_rows(sheet, level, shelf).items() if up)
 
 
 def active_sheet(sheet, mechanics):
@@ -84,20 +84,20 @@ def active_sheet(sheet, mechanics):
     paths, identity = sheet["path_and_subpath"], sheet["identity"]
     active = [row for row in paths["paths"] if row.get("status") != "ASLEEP"]
     key = path_keys.sheet_key(sheet, PATH)
-    identity.update(path_id=PATH, path_ids=[PATH], paths=active, path="Gu", key_ability=key, path_levels={PATH: identity["path_levels"][PATH]})
+    identity.update(path_id=PATH, path_ids=[PATH], paths=active, path="Gun", key_ability=key, path_levels={PATH: identity["path_levels"][PATH]})
     paths.update(path_record_id=PATH, path_record_ids=[PATH], paths=active,
                  subpaths=[row for row in paths.get("subpaths", ()) if row["owning_path_id"] == PATH])
     paths.pop("wheels", None)
-    paths["subpath_record_ids"] = [k for k in paths.get("subpath_record_ids", ()) if k.startswith("tianxia.subpath.gu.")]
+    paths["subpath_record_ids"] = [k for k in paths.get("subpath_record_ids", ()) if k.startswith("tianxia.subpath.gun.")]
     paths["subpath_record_id"] = next(iter(paths["subpath_record_ids"]), None)
     paths.pop("tradition_record_id", None)
     sheet["forged_techniques"] = []
     sheet["immortal_arts"] = []
     for field in ("path_feature_record_ids", "source_granted_subpath_feature_record_ids"):
-        paths[field] = [i for i in paths.get(field, ()) if i.startswith((PATH + ".", "tianxia.subpath.gu."))]
+        paths[field] = [i for i in paths.get(field, ()) if i.startswith((PATH + ".", "tianxia.subpath.gun."))]
     arts = sheet["aspects_and_talents"]
     arts.update(aspect_record_ids=[], automatic_aspect_component_record_ids=[], background_talent_record_id=None,
-                learned_talent_record_ids=[i for i in arts["learned_talent_record_ids"] if mechanics.get(i, {}).get("kind") == "gu"])
+                learned_talent_record_ids=[i for i in arts["learned_talent_record_ids"] if mechanics.get(i, {}).get("kind") == "gun"])
     stats = sheet["ability_scores_and_statistics"]
     pool = next(row for row in stats["primary_resource"]["definitions"] if row["name"] == "Nectar")
     stats["primary_resource"] = {"name": pool["name"], "maximum": pool["max"], "definitions": [pool]}
@@ -129,7 +129,7 @@ def grown_dice(text, ranks):
 
 
 def grow(row, ranks):
-    """The call of a Gu raised that many ranks above the one it is printed at. Dice printed rank by rank stand already."""
+    """The call of a Gun raised that many ranks above the one it is printed at. Dice printed rank by rank stand already."""
     from .factory_compiler import _every_row
     row = deepcopy(row)
     for effect in _every_row(row["effects"]):
@@ -143,7 +143,7 @@ def grow(row, ranks):
 
 
 def told(words, printed, rank, grown=0):
-    """The printed words of a call for one Gu. Values the book lists start at the printed rank; a single value grows."""
+    """The printed words of a call for one Gun. Values the book lists start at the printed rank; a single value grows."""
     def value(match):
         values = match[0].split(" / ")
         return values[min(max(0, rank - printed), len(values) - 1)] if len(values) > 1 else grown_dice(match[0], grown)
@@ -152,7 +152,7 @@ def told(words, printed, rank, grown=0):
 
 
 def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves):
-    """Scale each Gu separately. What was owned once stays known to the keeper, even for a lost source."""
+    """Scale each Gun separately. What was owned once stays known to the keeper, even for a lost source."""
     from .factory_compiler import _DAMAGE_TYPES, _every_row
     from .table_advance import path_levels
     from .spiritual_bodies import BODIES
@@ -162,7 +162,7 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
     key = sheet["identity"]["key_ability"] if nest else path_keys.sheet_key(sheet, PATH)
     attack = numbers["pb"] + mods[key]
     stats = {**numbers, "key_mod": mods[key], "cl": level, "attack_bonus": attack, "save_dc": 8 + attack}
-    ties = standing(sheet["gu"], ids, shelf)
+    ties = standing(sheet["gun"], ids, shelf)
     ids[:] = [i for i in ids if i not in shelf]
     rules, stock = {"pb": numbers["pb"], "level": level, "overflow": bool(kin)}, {}
     from character_creation.feature_choices import picked
@@ -170,9 +170,9 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
         row = mechanics.get(source, {})
         if kin and row.get("kind") == "spiritual_body":
             by_source[source] = stats
-        if row.get("path_id") == PATH or row.get("subpath_id", "").startswith("tianxia.subpath.gu.") or row.get("stock_rule"):
+        if row.get("path_id") == PATH or row.get("subpath_id", "").startswith("tianxia.subpath.gun.") or row.get("stock_rule"):
             by_source[source] = stats
-            mechanics[source] = fill_form(row, {"$key": key, "$pb": numbers["pb"], "$key_mod": mods[key], **gu_values(level)})
+            mechanics[source] = fill_form(row, {"$key": key, "$pb": numbers["pb"], "$key_mod": mods[key], **gun_values(level)})
             rules.update(mechanics[source].get("stock_rule", {}))
             if row.get("stock_rule", {}).get("chosen_resistance"):
                 mechanics[source]["blocks"][0]["damage_types"].append(sheet["path_and_subpath"].get("resistance", "fire"))
@@ -205,11 +205,11 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
         for source in ids:
             if any(e["type"] == "exchange_stock" for e in mechanics.get(source, {}).get("effects", [])):
                 mechanics[source] = {**mechanics[source], "cost": []}
-    awake = awake_rows(sheet, level, shelf) if not nest else dict.fromkeys(range(len(sheet["gu"])), True)
+    awake = awake_rows(sheet, level, shelf) if not nest else dict.fromkeys(range(len(sheet["gun"])), True)
     from .status_text import plain, printed_rules
     words = printed_rules()
     for i, up in awake.items():
-        entry, slot = sheet["gu"][i], str(i)
+        entry, slot = sheet["gun"][i], str(i)
         rank = rank_of(entry, level)
         if entry.get("aspect"):
             from .borrowed_abilities import talent_level
@@ -252,7 +252,7 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
             if rank > MORTAL:
                 extra = 0 if entry["heart"] else int(not strength)
                 record["cost"] = [] if entry["heart"] else [[{**part, "amount": part["amount"] + extra} for part in way] for way in record["cost"]]
-            elif rank > rank_at(level) and not nest:  # a Gu above its keeper asks twice the price
+            elif rank > rank_at(level) and not nest:  # a Gun above its keeper asks twice the price
                 record["cost"] = [[{**part, "amount": 2 * part["amount"]} for part in way] for way in record["cost"]]
             if rules.get("long_fence") and item["placed"]:
                 for field, size in (("range", "feet"), ("area", "size_ft")):
@@ -280,7 +280,7 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
             mid = f"{source}@{slot}"
             if any(twin["kind"] == entry["kind"] for twin in stock.values() if twin is not item):
                 own_bodies(record, slot)
-            if source in shelf:  # the button tells this call alone, with the dice this Gu rolls
+            if source in shelf:  # the button tells this call alone, with the dice this Gun rolls
                 text = told(words[source].partition("\n")[2], row["rank"], strong, grown)
                 record["text"] = re.sub(r"\b\d+(?=d\d+)", lambda n: str(int(times * int(n[0]))), plain(text))
                 record["name"] = kind["name"] if record["name"] in kind["name"] else f"{kind['name']} · {record['name']}"
@@ -310,7 +310,7 @@ def own_bodies(record, mark):
 
 
 def joined_move(move, stock, shelf, mechanics, rules, level):
-    """One lead Gu whose call is carried by others, each adding its Part."""
+    """One lead Gun whose call is carried by others, each adding its Part."""
     supporters = [str(i) for i in move["supporters"]]
     slots = [str(move["lead"]), *supporters]
     if not rules.get("supporters") or not all(i in stock for i in slots):
@@ -349,7 +349,7 @@ def joined_move(move, stock, shelf, mechanics, rules, level):
 
 
 def makers(move, stock):
-    """The slots that make a written move: each Gu or number of Gu it asks for, the highest first. None when something is missing."""
+    """The slots that make a written move: each Gun or number of Gun it asks for, the highest first. None when something is missing."""
     slots = []
     for need in move["needs"]:
         fits = [slot for slot, item in stock.items() if slot not in slots and item["kind"] in need["of"]]
@@ -361,7 +361,7 @@ def makers(move, stock):
 
 
 def written_move(moves, move, stock):
-    """A move of the Book of Jars: these Gu together do what none of them does alone."""
+    """A move of the Book of Jars: these Gun together do what none of them does alone."""
     from .status_text import plain
     line = moves[move["written"]]
     slots = makers(line, stock)
@@ -408,7 +408,7 @@ def buttons(actions, mechanics, roster, info, resources):
         if "land" in roster:
             ways["Honey"] = "Pay 1 Honey in place of the Nectar. Once per turn the call gains the force of your Grain."
         if roster.get("sacrifice") and not item["heart"]:
-            ways[roster["sacrifice"]] = "Pay no Nectar, and the call rolls twice as many dice. The Gu dies."
+            ways[roster["sacrifice"]] = "Pay no Nectar, and the call rolls twice as many dice. The Gun dies."
         if roster.get("blood_price"):
             ways["Blood"] = f"Pay {roster['blood_price']} Hit Points for each Nectar."
         if roster.get("overflow"):
@@ -590,7 +590,7 @@ def awake_data(engine, actor, item):
 
 
 def temper_description(engine, holder, row, data):
-    """The awake Gu's card prints its Aspect. Its temper's rule stands beside it."""
+    """The awake Gun's card prints its Aspect. Its temper's rule stands beside it."""
     if data.get("temper") and row.get("source_definition_id") == PATH:
         from .tempers import rule
         return {"reading": f"{data['temper']}: {rule(data['temper'])}"}
@@ -698,7 +698,7 @@ def allowed(engine, actor, action):
 
 
 def call_together(ctx, row):
-    """Several Gu whose calls bring bodies of one kind answer at once, each for its own price."""
+    """Several Gun whose calls bring bodies of one kind answer at once, each for its own price."""
     from .borrowed_abilities import _start, go_off
     from .save_context import pick
     from .summons import owned_by
@@ -737,7 +737,7 @@ def lend(ctx, row):
     actor, target, engine = ctx.actor, ctx.target, ctx.engine
     calls = [a for a in techniques(engine, actor, row) if allowed(engine, actor, a)]
     labels = {a.parameters["stock"]: roster(engine, actor)[a.parameters["stock"]]["label"] for a in calls}
-    if not labels or not asks_consent(engine, ctx.intent, target, row["name"], "Carry a Gu?", prefer_accept=True, asker=actor):
+    if not labels or not asks_consent(engine, ctx.intent, target, row["name"], "Carry a Gun?", prefer_accept=True, asker=actor):
         return
     slot, = pick(engine, actor, "lend", row["name"], list(labels), subject=target, labels=labels, optional=False)
     keys = [_prepared(row, target.entity_id, a) for a in calls if a.parameters["stock"] == slot]
@@ -1003,4 +1003,4 @@ def heard(engine, reader, creature):
 
 def audible(engine, reader, creature):
     return ", ".join(item["label"] for slot, item in roster(engine, creature).items()
-                     if engine._has_condition(creature, AWAKE + slot)) or "No awake Gu"
+                     if engine._has_condition(creature, AWAKE + slot)) or "No awake Gun"

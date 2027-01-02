@@ -107,7 +107,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 ### Court of the Heavenly Ledger *(Fate Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** **`+1 AC`**, **`+1` to saves**, cannot be Surprised; once per round roll your Fate Die and add it to an ally's d20 roll.
-- **Enemies:** Once per round subtract your Fate Die from an enemy's roll inside the aura; enemies that roll a natural 1 inside take **`6d8` Psychic damage** (`8d8` CL 15).
+- **Enemies:** Once per round subtract your Fate Die from an enemy's roll inside the aura; enemies that roll a natural 1 inside take **`8d8` Psychic damage** (`11d8` CL 15).
 
 ### Fortune Reversal & Steal the Auspicious Hour *(Reactions)*
 **Prerequisite:** CL 10+ | **Range:** 60 ft
@@ -116,7 +116,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ### Chain of Misfortune, Execration Word, Name in Red Ink & Auspices
 **Prerequisite:** CL 10+
-- **Chain of Misfortune *(Curse, Action, 60 ft, Conc 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`5d8` Psychic** (`7d8` CL 15), strip Reactions, or knock Prone.
+- **Chain of Misfortune *(Curse, Action, 60 ft, Conc 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`8d8` Psychic** (`10d8` CL 15), strip Reactions, or knock Prone.
 - **Execration Word *(Action, 60 ft, 6 CP)*:** Extend an active 1-round Curse Word into **1 minute** (Concentration; repeats save end of turn).
 - **Registrar Star Auspice (4 CP):** Let a willing ally maintain **two** Auspices at once without dropping the first.
 - **Complete Mandala Auspice (4 CP):** Treat d20 rolls of 9 or lower on proficient skill/tool checks as **10**. **Release:** Treat one attack or save roll as **15**.
@@ -135,7 +135,7 @@ Step into the heavenly ledger as its living arbiter (grounded in uncanny certain
 
 ### Calamity Finds a Path & Rewrite the Disaster
 **Prerequisite:** CL 15+ | **Use Limit:** Once per Long Rest *(+1 Heaven's Notice)*
-- **Calamity Finds a Path (Action, 120 ft, 10 CP):** Trigger a plausible chain of fatal mishaps (Charisma save): **Fail** = **`10d10` scene-appropriate damage** (choose Psychic, Force, Bludgeoning, Piercing, Slashing, Fire, Cold, Lightning, or Thunder) plus three secondary effects (Prone, Disarmed, Restrained, Blinded, or no Reactions until next turn); **Success** = half damage only.
+- **Calamity Finds a Path (Action, 120 ft, 10 CP):** Trigger a plausible chain of fatal mishaps (Charisma save): **Fail** = **`25d10` scene-appropriate damage** (choose Psychic, Force, Bludgeoning, Piercing, Slashing, Fire, Cold, Lightning, or Thunder) plus three secondary effects (Prone, Disarmed, Restrained, Blinded, or no Reactions until next turn); **Success** = half damage only.
 - **Rewrite the Disaster (Reaction, 60 ft, 12 CP):** Replace a rolled d20 (before outcome) with a **natural 1 or natural 20** (unwilling target gets a Charisma save).
 
 ### Borrowed Lifespan Talisman, Sever the Red Thread & Golden Road of Fortune

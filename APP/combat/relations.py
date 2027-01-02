@@ -335,6 +335,8 @@ def _spared(engine: Any, holder: Any, held: Any, bar: dict[str, Any]) -> str | N
 
 def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     """A bar with objects: true also prevents using equipment or interacting with objects."""
+    from .typed_executor import _walk_rows
+
     if action is not None and silenced(engine, actor, action.source_definition_id):
         return False
     for _, held, bar in bars(actor):
@@ -358,7 +360,7 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
             continue
         aimed = bar["attack"] == "any" or _spared(engine, actor, held, bar) in (candidate.target_ids or ())
         if aimed and (_attacks(action) or (bar.get("damaging_saves") and _forces_damaging_save(action)) or
-                      bar.get("saves") and any(row.get("type") == "save" for row in _rows(action)) or bar.get("aimed") and len(candidate.target_ids) == 1):
+                      bar.get("saves") and any(row.get("type") == "save" for one in _rows(action) for row in (one, *_walk_rows(one.get("triggers")))) or bar.get("aimed") and len(candidate.target_ids) == 1):
             return False
     return None
 

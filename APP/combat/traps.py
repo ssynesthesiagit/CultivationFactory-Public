@@ -11,7 +11,7 @@
 
 A creature maintains as many as its Proficiency Bonus; the oldest makes room. Its ``trap_rules`` blocks change that:
 "limit" ("pb": that many more), "height_ft_by_cl" (how high its traps reach), "snaps" (a trap set on an enemy goes off at
-once), "perception_penalty"; each may name a state it needs ("while") and the ``kind`` it speaks of. An enemy knows of a trap only when its passive
+once), "stays" (going off uses none of them up), "perception_penalty"; each may name a state it needs ("while") and the ``kind`` it speaks of. An enemy knows of a trap only when its passive
 Perception meets the Save DC. Every trap that goes off is the event ``trap_triggered`` ("<kind>_triggered"): by its owner, on the creature it
 struck, ``harmed`` when that creature failed its save or lost Hit Points to it.
 """
@@ -198,7 +198,7 @@ def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, 
                  for event in engine.events[before:])
     if zone.trigger_profile["trap"].get("most_a_round"):
         creature.turn_flags[_struck(engine, zone)] = creature.turn_flags.get(_struck(engine, zone), 0) + 1
-    if not rearmed and not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains"):
+    if not rearmed and not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains") and not any(row.get("stays") for row in _rules(engine, owner)):
         remove(engine, zone, "SPRUNG")
     on_creature_event(engine, creature, f"{zone.trigger_profile['trap'].get('kind') or 'trap'}_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
                       zone_id=zone.zone_id)
@@ -288,44 +288,71 @@ def rig(ctx: Any, row: dict[str, Any]) -> None:
         republish(ctx.engine, mine[-1], ctx.source)
 
 
+def _sharpen(rows: list[dict[str, Any]], more: list[dict[str, Any]]) -> bool:
+    """Whoever this trap catches suffers ``more`` damage: all of it on a failed save or a hit, else half. False: the trap rolls nothing."""
+    rolls = False
+    for row in rows:
+        if row["type"] == "extra_targets":
+            rolls |= _sharpen(row["effects"], more)
+        elif row["type"] == "save":
+            row["on_fail"], rolls = [*row["on_fail"], *({**one, "save_half": True} for one in more)], True
+        elif row["type"] == "attack":
+            row["on_hit"], row["on_miss"], rolls = [*row["on_hit"], *more], [*row["on_miss"], {"type": "half_damage", "effects": more}], True
+    return rolls
+
+
 def set_several(ctx: Any, row: dict[str, Any]) -> None:
     """The user sets ``count`` traps at once ("pb") in free spaces within ``within_ft``, at no further cost. ``layered``: each
-    may hold a second one's effect; ``effects``: what each does besides; ``beyond_limit``: they do not count as maintained;
-    ``duration``: how long they stay armed, instead of their own."""
+    may hold a second one's effect; ``effects``: what each does besides; ``caught``: what whoever it catches suffers besides (``_sharpen``);
+    ``beyond_limit``: they do not count as maintained; ``duration``: how long they stay armed, instead of their own.
+    ``under_target``: one trap instead, where the target stands, which goes off at once and is used up."""
+    from .factory_compiler import _expected_damage
     from .gate2_runtime_models import Position
     from .needle import ask, cell_id, checkpoint_id, position_of
-    from .zones import create, free_square
+    from .zones import create, fire_trigger, free_square, remove
 
     engine, actor, known = ctx.engine, ctx.actor, _kinds(ctx)
-    foes = [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
-    reach = int(row["within_ft"]) // engine.grid.square_size_ft
-    here = actor.position
-    cells = [Position(x=here.x + dx, y=here.y + dy, z=here.z) for dx in range(-reach, reach + 1) for dy in range(-reach, reach + 1)
-             if engine.grid.in_bounds((here.x + dx, here.y + dy))]
-    taken = {(zone.center.x, zone.center.y) for zone in owned(engine, actor)}
-    cells = sorted((cell for cell in cells if (cell.x, cell.y) not in taken and free_square(engine, cell)), key=lambda cell: (
-        min((engine.grid.distance_ft(cell, foe.position) for foe in foes), default=0), engine.grid.distance_ft(cell, here), cell.y, cell.x))
-    if not known or not cells:
+    if not known:
         return
-    count = int(ctx.numbers["pb"]) if row["count"] == "pb" else int(row["count"])
     name = ctx.action.display_name
-    spaces = ask(engine, ctx.intent, checkpoint_id(engine, "set_traps", ctx.source), actor, "choice:needle.trap_spaces", [cell_id(cell) for cell in cells],
-                 labels={cell_id(cell): f"{cell.x},{cell.y}" for cell in cells}, maximum=count, default_count=count, name=name,
-                 space_cells={cell_id(cell): {"x": cell.x, "y": cell.y, "z": cell.z} for cell in cells},
-                 prompt=f"Where are the traps? Up to {count} spaces.", required=True)
+    if row.get("under_target"):
+        spaces = [cell_id(ctx.target.position)]
+    else:
+        foes = [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
+        reach = int(row["within_ft"]) // engine.grid.square_size_ft
+        here = actor.position
+        cells = [Position(x=here.x + dx, y=here.y + dy, z=here.z) for dx in range(-reach, reach + 1) for dy in range(-reach, reach + 1)
+                 if engine.grid.in_bounds((here.x + dx, here.y + dy))]
+        taken = {(zone.center.x, zone.center.y) for zone in owned(engine, actor)}
+        cells = sorted((cell for cell in cells if (cell.x, cell.y) not in taken and free_square(engine, cell)), key=lambda cell: (
+            min((engine.grid.distance_ft(cell, foe.position) for foe in foes), default=0), engine.grid.distance_ft(cell, here), cell.y, cell.x))
+        if not cells:
+            return
+        count = int(ctx.numbers["pb"]) if row["count"] == "pb" else int(row["count"])
+        spaces = ask(engine, ctx.intent, checkpoint_id(engine, "set_traps", ctx.source), actor, "choice:needle.trap_spaces", [cell_id(cell) for cell in cells],
+                     labels={cell_id(cell): f"{cell.x},{cell.y}" for cell in cells}, maximum=count, default_count=count, name=name,
+                     space_cells={cell_id(cell): {"x": cell.x, "y": cell.y, "z": cell.z} for cell in cells},
+                     prompt=f"Where are the traps? Up to {count} spaces.", required=True)
     for number, place in enumerate(spaces, 1):
         kind = ask(engine, ctx.intent, checkpoint_id(engine, "trap_kind", place), actor, "choice:needle.trap_kind", list(known), labels={one: one for one in known},
+                   preferred=sorted(known, key=lambda one: -_expected_damage(_built(known[one])["triggers"][0]["effects"], known[one].parameters["typed"]["numbers"])),
                    name=name, prompt=f"Which trap goes in space {number} of {len(spaces)}?", required=True)[0]
         action = known[kind]
         spec = copy.deepcopy(_built(action))
         if row.get("layered"):
             _layer(ctx, spec, kind, place)
         spec["triggers"][0]["effects"].extend(copy.deepcopy(row.get("effects") or []))
+        if row.get("caught") and not _sharpen(spec["triggers"][0]["effects"], row["caught"]):
+            spec["triggers"][0]["effects"].append({"type": "save", "ability": "DEX", "dc": "technique_save_dc", "applies_to": "target", "on_fail": row["caught"], "on_success": [{"type": "half_damage"}]})
         if row.get("beyond_limit"):
             spec["trap"]["beyond_limit"] = True
         if row.get("duration"):
             spec["duration"] = row["duration"]
-        create(replace(ctx, action=action, typed=action.parameters["typed"], targets=[], damage_cache={}), spec, at=position_of(place))
+        trap = create(replace(ctx, action=action, typed=action.parameters["typed"], targets=[], damage_cache={}), spec, at=position_of(place))
+        if row.get("under_target"):
+            fire_trigger(engine, trap, ctx.target, "enter")
+            if trap.active:
+                remove(engine, trap, "SPRUNG")
 
 
 def copy_beside(ctx: Any, row: dict[str, Any]) -> None:

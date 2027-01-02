@@ -5,7 +5,7 @@ from functools import lru_cache
 from typing import Any
 
 from path_keys import PATHS
-from factory_authoring.path_access import gu_only
+from factory_authoring.path_access import gun_only
 from app.core import canonical_json
 from character_creation.constructed_arts.records import construct_starting_kit
 from character_creation.feature_choices import contracts, creation_features
@@ -22,7 +22,7 @@ from rule_files import rule_json
 from stage2.ability_changes import published_path_records
 from stage2.formulas import evaluate_formula
 
-from . import gu, immortal
+from . import gun, immortal
 from .forging import Forge, smithy
 from .menus import insight_text
 from .rows import ABILITIES, SKILL_ABILITY, being, numbers
@@ -104,7 +104,7 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
         if choices.get("background") else None
     new, learned = trained(menus, choices, 1)
     aspects = list(dict.fromkeys([*([route["canonical_aspect_id"]] if route else []), *choices.get("aspect", []), *new]))
-    if keeper := gu_only(paths):
+    if keeper := gun_only(paths):
         route, aspects = None, []
     else:
         learned = [*choices.get("aspect_talent", []), *learned]
@@ -115,7 +115,7 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
         kit = starting_kit(draft, draft.get("id") or "draft")
         equipment = [{"name": "Starting kit", "content_type": "item", "gained_at_cl": 1, "starting_kit": starting_kit_row(kit)}]
     return {
-        **({"gu": gu.stock(choices, 1, draft.get("id"))} if keeper else {}),
+        **({"gun": gun.stock(choices, 1, draft.get("id"))} if keeper else {}),
         **({"being": being(choices)} if choices.get("spiritual_body") else {}),
         "identity": {
             "display_name": draft.get("name") or "Unnamed", "concept": (draft.get("story") or {}).get("concept") or draft.get("idea"),
@@ -123,7 +123,7 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
             "realm": "Mortal", "realm_display": "Mortal Realm", "path": " / ".join(names[path_id] for path_id in paths), "path_id": paths[0], "path_ids": list(paths),
             "paths": path_rows, "key_ability": key_name,
         },
-        "path_and_subpath": {**(gu.birth(draft) if keeper else {}), "path_record_id": paths[0], "path_record_ids": list(paths), "paths": path_rows, "path_feature_record_ids": feature_ids,
+        "path_and_subpath": {**(gun.birth(draft) if keeper else {}), "path_record_id": paths[0], "path_record_ids": list(paths), "paths": path_rows, "path_feature_record_ids": feature_ids,
                              "subpath_record_ids": [], "feature_build_choices": {}},
         "aspects_and_talents": {
             "aspect_record_ids": aspects, "learned_talent_record_ids": learned,
@@ -149,8 +149,8 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
 
 def trained(menus: Any, choices: dict[str, list[str]], cl: int) -> tuple[list[str], list[str]]:
     """The new Aspects and the talents of one level: what its rise brought, its extra arts, then its own talent."""
-    if gu_only(choices.get("path")) and not choices.get("second_path"):
-        return [], gu.won(choices, cl)
+    if gun_only(choices.get("path")) and not choices.get("second_path"):
+        return [], gun.won(choices, cl)
     aspects, talents = [], [key for key in choices.get(f"rise:{cl}", []) if key in menus.talents]
     for record_id in choices.get(f"training:{cl}", []):
         if record_id in menus.talents:
@@ -234,14 +234,14 @@ def with_own_arts(rules: Any, draft: dict[str, Any], owner: str, start: dict[str
 def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]]] = {}) -> dict[str, Any]:
     """Everything after level 1 and every lasting pick, in the shape of growth gained at the table: that is where sheet,
     fight and level-up read them, and each level can be taken back there. ``own``: the arts the character made itself."""
-    return levels(rules, {**table_advance.empty(), "being": being(draft["choices"])}, draft["choices"], range(2, draft["level"] + 1), {}, own, jars=(gu.stock(draft["choices"], 1, draft.get("id")), draft.get("id"), 0))
+    return levels(rules, {**table_advance.empty(), "being": being(draft["choices"])}, draft["choices"], range(2, draft["level"] + 1), {}, own, jars=(gun.stock(draft["choices"], 1, draft.get("id")), draft.get("id"), 0))
 
 
 def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
            own: dict[str, list[dict[str, Any]]], *, climbs_from: tuple[int, dict[str, int]] | None = None, jars: tuple[Any, Any, int] = (None, None, 0)) -> dict[str, Any]:
     """The growth record with these levels added. ``subpaths``: those entered before, by Path. ``climbs_from``: the level of a
     finished character and of each of its Paths; an older open choice answered on the way goes with the first level, so taking
-    that back opens it again. ``jars``: the Gu before, the seed of their tempers, and the Places beyond those of the level."""
+    that back opens it again. ``jars``: the Gun before, the seed of their tempers, and the Places beyond those of the level."""
     menus = rules.menus
     names, at, rows = menus.names, table_advance.now(), []
     picks = {slot[5:]: picked[0] for slot, picked in choices.items() if slot.startswith("pick:")}
@@ -300,17 +300,17 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
                                                       "note": "", "choice": "", "parameters": {}, "gm": False, "at": at}]
             if choices.get(f"rise_ability:{cl}"):
                 table["abilities"] = [*table["abilities"], {"type": "ability", "reason": "insight_selection", "cl": cl, "changes": numbers(choices[f"rise_ability:{cl}"]), "insight_rule": menus.insight_rise(rise[0]), "at": at}]
-        for gu_level in passed.get(gu.PATH, ()):
-            table["gu"] = stock = gu.gain(stock, choices, gu_level, seed, places)
-            if gu_level >= 21:
-                table["land"] = gu.growing(table.get("land"), choices, gu_level)
+        for gun_level in passed.get(gun.PATH, ()):
+            table["gun"] = stock = gun.gain(stock, choices, gun_level, seed, places)
+            if gun_level >= 21:
+                table["land"] = gun.growing(table.get("land"), choices, gun_level)
         for kind, made in own.items():
             if here := [each for each in made if each["cl"] == cl]:
                 table[kind] = table.get(kind, []) + here
         aspects, talents = gained[cl]
-        if choices.get("advance_path") == [gu.PATH]:
-            talents = gu.won(choices, stood[gu.PATH])
-        elif not gu_only(paths) and (waiting := waiting + (cl > top) - len(choices.get(f"talent:{cl}", ()))):  # talents for which the known Aspects had nothing yet
+        if choices.get("advance_path") == [gun.PATH]:
+            talents = gun.won(choices, stood[gun.PATH])
+        elif not gun_only(paths) and (waiting := waiting + (cl > top) - len(choices.get(f"talent:{cl}", ()))):  # talents for which the known Aspects had nothing yet
             row["waiting"] = waiting
         table["aspects"] = table["aspects"] + [learned(record_id, cl) for record_id in aspects]
         recorded = [record_id for record_id in talents if record_id in choices.get("recorded", ())]

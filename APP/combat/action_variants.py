@@ -168,6 +168,17 @@ def attacks_of(engine: Any, actor: Any) -> int:
     return _attacks((getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, []))
 
 
+def blows_of(engine: Any, actor: Any) -> int:
+    """How many attacks its Attack action makes, or a creature's Multiattack."""
+    own = [typed["effects"] for action in engine.action_catalog.values() if action.owner_id == actor.entity_id and not action.costs
+           and str(action.economy).upper() == "ACTION" and (typed := action.parameters.get("typed") or {}).get("effects")]
+    return max([attacks_of(engine, actor), *(sum(_attacks_in(row) for row in effects) for effects in own if effects[0]["type"] == "attack")])
+
+
+def _attacks_in(row: dict[str, Any]) -> int:
+    return int(row.get("count") or 1) if row["type"] == "attack" else sum(map(_attacks_in, row["effects"])) if row["type"] == "extra_targets" else 0
+
+
 def rest_of_the_attack_action(info: dict[str, Any]) -> list[Any] | None:
     special = special_ids() & set(info["owned_ids"]) or any(
         action.owner_id == info["actor_id"] and action.parameters.get("replaces_attack") for action in info.get("actions") or [])

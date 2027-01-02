@@ -94,6 +94,7 @@ def _engine(bundle, *, foe_at=(4, 6), foe_large=False, **resources):
     engine._system_start_turn()
     engine.state.actors[FOE].armor_class = -50
     if foe_large:
+        engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = 200
         # Hook the Giant's Knee only applies to a creature larger than its user.
         engine.actor_footprints[FOE] = engine._footprint(FOE).model_copy(update={
             "width_cells": 2, "height_cells": 2, "occupied_relative_cells": (

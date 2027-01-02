@@ -41,6 +41,7 @@ WORDS = {
     "control": "it disrupts what the enemy can do",
     "help": "a wounded fighter can stay in the fight",
     "reply": "it limits the enemy's next attack",
+    "standing": "its ground hurts whoever stays there",
     "rescue": "an ally is likely to fall without treatment",
     "guard": "it protects this fighter from the next blow",
     "command": "it brings summoned allies into the attack",

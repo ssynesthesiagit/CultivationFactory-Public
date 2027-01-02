@@ -64,14 +64,18 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 
 ### Glass, Burial & Mirage Arts
 **Prerequisite:** CL 5+
-- **Sand Coffin *(Action, 60 ft, 1 CP)*:** Target 1 **Buried** foe: Str/Con save or **Restrained** and **cannot speak/use Verbal components** until the end of your next turn (`+3d8` Bludgeoning crush, `5d8` CL 10, `7d8` CL 15).
-- **Sand Needle Volley *(Action, 90 ft, 1 CP)*:** Target up to **3 enemies** within 10 feet of Sand Terrain: Dex save (`3d8` Piercing, half on save; `5d8` CL 10, `7d8` CL 15) + `-10 ft` Speed until your next turn.
+- **Sand Coffin *(Action, 60 ft, 1 CP)*:** Target 1 **Buried** foe: Str/Con save or **Restrained** and **cannot speak/use Verbal components** until the end of your next turn (`+4d8` Bludgeoning crush, `6d8` CL 10, `8d8` CL 15).
+- **Sand Needle Volley *(Action, 90 ft, 1 CP)*:** Target up to **3 enemies** within 10 feet of Sand Terrain: Dex save (`4d8` Piercing, half on save; `6d8` CL 10, `8d8` CL 15) + `-10 ft` Speed until your next turn.
 - **Glass Edge Scripture:** Your Scouring talents may deal **Slashing or Piercing**; damaging a Buried foe coats it in razor glass so its first 5+ ft move deals **`PB + key mod` Piercing**.
 - **Dune Wall *(Action, 60 ft, 30 ft long × 10 ft high, Conc 1 min, 1 CP)*:** Packed dune granting **Three-Quarters Cover** whose spaces count as Deep Sand Terrain.
 - **Desert Skin Method *(Bonus Action, 1 min, 1 CP)*:** Gain **Fire Resistance** and Advantage vs Exhaustion. Ignore Sand Terrain.
 - **Sand Mirror Mirage *(Bonus Action, 1 CP)*:** Until your next turn, attacks against you have **Disadvantage**.
 - **Sand Burrow Step *(Bonus Action, 1 CP)*:** Sink into Sand Terrain and emerge **30 feet** away on another sand/dust/earth patch (no Opportunity Attacks).
 - **Thousand-Grain Grip *(Reaction, 0 CP)*:** When a Buried foe tries to escape or move 5+ feet, impose **Disadvantage** on its check/save and deal **`PB + key mod` Slashing** if it fails.
+
+### Bring Down the Dune *(Storming, Burial)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Self (15-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+**Storming Sand** stands around you and walks where you walk. An enemy that starts its turn inside makes a Dexterity save, taking **`4d8` Slashing damage** (`5d8` CL 10, `6d8` CL 15), or half on a success. As a later Action, let it fall and end the art: each enemy inside makes a Strength save, taking **`6d8` Bludgeoning damage** (`8d8` CL 10, `11d8` CL 15), or half on a success. Whoever fails is **Buried** to the neck and **Restrained** for up to 1 minute, and saves at the end of each of its turns.
 
 ---
 
@@ -80,16 +84,16 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 ### Court of Ten Thousand Dunes *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **30-ft Emanation** | **Duration:** 1 minute | **Cost:** 3 CP | **1/Short Rest**
 A moving desert court of singing dunes and mirages surrounds you:
-- Every ground square inside becomes **Shallow Sand Terrain** for enemies; as a **Bonus Action** each turn, upgrade up to `PB` squares to **Deep** or **Storming Sand** and deal **`4d8` Slashing** (`6d8` CL 15) to enemies inside.
+- Every ground square inside becomes **Shallow Sand Terrain** for enemies; as a **Bonus Action** each turn, upgrade up to `PB` squares to **Deep** or **Storming Sand** and deal **`5d8` Slashing** (`7d8` CL 15) to enemies inside.
 - You and chosen allies gain **Half Cover** from drifting haze and ignore Difficult Terrain inside.
 
 ### Core Dune & Glass Arts
 **Prerequisite:** CL 10+
-- **Dune Sea Advance *(Bonus Action, 90 ft, 1 CP)*:** Surge up to **6 Sand Terrain squares** **30 feet** through enemies—Str save or **`4d8` Bludgeoning/Slashing** (`6d8` CL 15) + pushed **10 feet** + **Buried**.
-- **Glass Prison *(Action, 60 ft, Conc 1 min, 2 CP)*:** Flash-fuse sand around a Buried/Deep-Sand target: Dex save or **Restrained** inside razor glass, taking **`3d8` Piercing damage (minimum `CL` Piercing, no save)** at the start of each turn and the first time each turn it attacks, casts, or attempts to escape (AC 15, `8 × CL` HP to shatter).
-- **Erosion Scripture *(Action, 90 ft, 2 CP)*:** Grind stone, armor, weapons, or Barriers—deal **`6d8` Slashing** (double vs structures/Barriers, ignoring nonmagical Resistance), corrode an enemy's armor/shield by **`-2 AC`** until the end of your next turn (Con save), OR use **Anchor Scour** (roll a Cultivation Check against a formation anchor, Barrier surface, or ongoing terrain effect; on a success, suppress one 5-foot section or one minor anchor benefit until the start of your next turn).
+- **Dune Sea Advance *(Bonus Action, 90 ft, 1 CP)*:** Surge up to **6 Sand Terrain squares** **30 feet** through enemies—Str save or **`5d8` Bludgeoning/Slashing** (`7d8` CL 15) + pushed **10 feet** + **Buried**.
+- **Glass Prison *(Action, 60 ft, Conc 1 min, 2 CP)*:** Flash-fuse sand around a Buried/Deep-Sand target: Dex save or **Restrained** inside razor glass, taking **`4d8` Piercing damage (`5d8` CL 15) (minimum `CL` Piercing, no save)** at the start of each turn and the first time each turn it attacks, casts, or attempts to escape (AC 15, `8 × CL` HP to shatter).
+- **Erosion Scripture *(Action, 90 ft, 2 CP)*:** Grind stone, armor, weapons, or Barriers—deal **`8d8` Slashing** (double vs structures/Barriers, ignoring nonmagical Resistance), corrode an enemy's armor/shield by **`-2 AC`** until the end of your next turn (Con save), OR use **Anchor Scour** (roll a Cultivation Check against a formation anchor, Barrier surface, or ongoing terrain effect; on a success, suppress one 5-foot section or one minor anchor benefit until the start of your next turn).
 - **Sand Clone Decoy *(Bonus Action, 1 CP)*:** On the first miss against you before your turn, burst into **Storming Sand** in your space and shift **15 feet** freely.
-- **Devouring Dune Mouth *(Action, 90 ft, 15-ft radius, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Str save or are pulled **10 feet** inward, **Buried**, and take **`4d8` Bludgeoning**; as a **Bonus Action** each turn while active, compress the dune to force every Buried enemy inside to repeat the Str save or take **`5d8` Bludgeoning** (`7d8` CL 15).
+- **Devouring Dune Mouth *(Action, 90 ft, 15-ft radius, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Str save or are pulled **10 feet** inward, **Buried**, and take **`5d8` Bludgeoning** (`7d8` CL 15); as a **Bonus Action** each turn while active, compress the dune to force every Buried enemy inside to repeat the Str save or take **`5d8` Bludgeoning** (`7d8` CL 15).
 - **Sand Memory Witness *(10-min Ritual, 1 CP)*:** Ask up to **3 questions** about physical events that disturbed a 30-ft cube of sand/dust within the last 24 hours.
 - **Glass Mirage Reflection *(Reaction, 2 CP)*:** When targeted by an attack/single-target technique near Sand Terrain, Wis save or the attack strikes a mirage 10 feet away and **misses automatically**.
 
@@ -102,16 +106,16 @@ A moving desert court of singing dunes and mirages surrounds you:
 Your body becomes a flowing monarch of golden dunes and obsidian glass (subterranean & dune-wave mastery—no arbitrary sky-flight):
 - Gain **Burrow 60 ft** through sand, dirt and stone, **Tremorsense 90 ft**, **+20 ft Speed**, **+3 AC** and **Resistance to B/P/S and Fire damage**.
 - **Scouring Hand** deals **`5d10 + key mod` Slashing/Piercing**, targets **two enemies** per Action, and erodes **`−1 AC`** until your next turn.
-- Spaces within **15 feet** of you automatically become **Storming Sand Terrain** (enemies starting turn inside take **`3d8` Slashing** and are **Buried** on a failed Str save).
+- Spaces within **15 feet** of you automatically become **Storming Sand Terrain** (enemies starting turn inside take **`4d8` Slashing** and are **Buried** on a failed Str save).
 - Once per round when hit, dissolve partially into grains to **halve the damage** and shift **15 feet** freely.
 
 ### Sovereign Desert Cataclysms
 **Prerequisite:** CL 15+
-- **Thousand-Mile Sandstorm Body *(Action, 30-ft Emanation, Conc 1 min, 4 CP)*:** Hostile creatures entering/starting turn inside make a Con save or take **`6d8` Slashing** + **Blinded** until next turn (half damage on save).
-- **Burial of the Nameless Army *(Action, 120 ft, 30-ft radius, Conc 1 min, 5 CP)*:** Enemies inside make a Str save or are **Buried and Restrained** beneath crushing dunes, taking **`6d8` Bludgeoning** at the start of each turn (half damage and Buried only on save).
+- **Thousand-Mile Sandstorm Body *(Action, 30-ft Emanation, Conc 1 min, 4 CP)*:** Hostile creatures entering/starting turn inside make a Con save or take **`7d8` Slashing** + **Blinded** until next turn (half damage on save).
+- **Burial of the Nameless Army *(Action, 120 ft, 30-ft radius, Conc 1 min, 5 CP)*:** Enemies inside make a Str save or are **Buried and Restrained** beneath crushing dunes, taking **`10d8` Bludgeoning** at the start of each turn (half damage and Buried only on save).
 - **Glass Desert Judgment *(Action, 120 ft, 20-ft radius, 4 CP)*:** Flash-fuse an entire sandfield into erupting crystal spires: Dex save (`11d10` Piercing, half on save) + **Restrained** until end of next turn; terrain becomes razor glass Difficult Terrain for 1 minute where hostile creatures moving more than 5 feet take **`CL` Piercing damage automatically (no save)** once per turn.
-- **Desert Drinks the River *(Action, 120 ft, 4 CP)*:** Choose one: **Dry the Body** (1 foe makes a Con save for **`10d8` Necrotic or Force damage**, half on save, and **no HP recovery** until your next turn), **Break the Water** (instantly evaporate/suppress a 30-ft cube of water, fog, slime, or plant mass into dry sand), or **Desiccate the Object** (deal **`6d8` damage** to one nonmagical plant, rope, paper, leather, wooden, or clay object/structure and give it **Vulnerability to Fire, Bludgeoning, and Slashing damage** until the end of your next turn).
-- **Erode the Path of Return *(Reaction, 120 ft, 3 CP)*:** When a foe teleports, burrows, or turns invisible from your Sand Terrain, Dex/Cha save or **cancel the movement/invisibility** and deal **`6d8` Force/Slashing**.
+- **Desert Drinks the River *(Action, 120 ft, 4 CP)*:** Choose one: **Dry the Body** (1 foe makes a Con save for **`14d8` Necrotic or Force damage**, half on save, and **no HP recovery** until your next turn), **Break the Water** (instantly evaporate/suppress a 30-ft cube of water, fog, slime, or plant mass into dry sand), or **Desiccate the Object** (deal **`8d8` damage** to one nonmagical plant, rope, paper, leather, wooden, or clay object/structure and give it **Vulnerability to Fire, Bludgeoning, and Slashing damage** until the end of your next turn).
+- **Erode the Path of Return *(Reaction, 120 ft, 3 CP)*:** When a foe teleports, burrows, or turns invisible from your Sand Terrain, Dex/Cha save or **cancel the movement/invisibility** and deal **`8d8` Force/Slashing**.
 
 ---
 

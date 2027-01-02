@@ -86,7 +86,7 @@ def test_line_prices_the_construct_bonus_only_against_a_construct():
     key = 'tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt'
     _, engine, me, foe = _fight(key, cl=15)
     action = next(a for a in engine.action_catalog.values() if a.display_name == 'Formation-Splitting Bolt')
-    for kind, damage in [('Humanoid', 36), ('Construct', 108)]:
+    for kind, damage in [('Humanoid', 45), ('Construct', 135)]:
         foe.creature_types = (kind,)
         _, facts, _ = preview(engine, me, action, foe.position)
         assert facts['hostile_damage_by_id'][FOE] == damage
@@ -112,16 +112,16 @@ def test_the_first_target_does_not_take_the_arc_too():
 
 
 @pytest.mark.parametrize('key,prefix,cl,dice',[
-    ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',5,'4d8+2'),
+    ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',5,'5d8+2'),
     ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',15,'8d8+2'),
-    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',5,'6d6'),
-    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',17,'10d6'),
+    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',5,'9d6'),
+    ('tianxia.talent.magma.lava_burst_magma_armor#lava_burst','Lava Burst',17,'13d6'),
     # owner/qi-armor-5 MOD1 (merge 5c892c64): add the Path key modifier;
     # this fixture's CON 14 contributes +2 once, at every printed level band.
     (M+'MAGMA_GLOB','Magma Glob',1,'1d10+2'),
     (M+'MAGMA_GLOB','Magma Glob',17,'4d10+2'),
     ('tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain','Obsidian Rain',10,'10d8'),
-    ('tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail','Heaven-Piercing Nail',15,'12d10'),
+    ('tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail','Heaven-Piercing Nail',15,'16d10'),
     (T+'NEEDLE_FLICK','Needle Flick',1,'1d8+2'),
     (T+'NEEDLE_FLICK','Needle Flick',15,'4d8+2'),
     ('tianxia.talent.metal.core_metal_supremacy#white_tiger_severance','White Tiger Severance',10,'9d8'),
@@ -134,14 +134,14 @@ def test_printed_damage_tables_reach_the_engine(key,prefix,cl,dice):
 
 
 ZONES=[
-    ('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field','Conductive Field',['4d6+2']),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','Blackglass River',['7d6','2d6']),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['7d8']),
-    ('tianxia.talent.magma.court_of_the_living_volcano_domain','Court of the Living Volcano',['3d8']),
+    ('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field','Conductive Field',['5d6+2']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','Blackglass River',['9d6','3d6']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['8d8']),
+    ('tianxia.talent.magma.court_of_the_living_volcano_domain','Court of the Living Volcano',['5d8']),
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['6d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
-    ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),
+    ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['7d8']),
     ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['7d8']),
 ]
 
@@ -180,9 +180,9 @@ def test_an_eruption_bursts_at_once_and_keeps_erupting(key,name,later):
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',1,'2d6'),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',5,'4d6'),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',11,'6d6'),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',5,'6d6'),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',11,'8d6'),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',10,'5d8'),
+    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',5,'9d6'),
+    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',11,'10d6'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',10,'6d8'),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',10,'6d6'),
 ])
 def test_zone_damage_scales_at_lower_levels(key,prefix,cl,dice):
@@ -205,7 +205,7 @@ def test_hostile_fields_do_not_damage_allies(key,prefix):
     assert not te.bears_mark(ally,ME,'Charged')
 
 
-@pytest.mark.parametrize('cl,impact,burn',[(1,'2d8','1d6'),(5,'4d8','1d6'),(11,'6d8','2d6'),(17,'7d8','3d6')])
+@pytest.mark.parametrize('cl,impact,burn',[(1,'2d8','1d6'),(5,'5d8','1d6'),(11,'6d8','2d6'),(17,'8d8','3d6')])
 def test_lava_spit_separates_impact_from_burning(cl,impact,burn):
     _,engine,me,foe=_fight('tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp',cl=cl)
     _cast(engine,'Lava Spit')
@@ -227,7 +227,7 @@ def test_molten_splash_deals_the_terrain_tick_and_cools_after_the_next_turn():
 
 
 @pytest.mark.parametrize('slug,prefix,dice',[
-    ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['4d8','4d8']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['6d8','6d8']),
 ])
 def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,dice):
     _,engine,me,foe=_fight(slug)
@@ -335,18 +335,18 @@ def test_flash_step_sets_thirty_feet_of_opportunity_free_movement():
 def test_lightning_chains_damages_and_restrains_its_target():
     _,engine,me,foe=_fight('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains')
     _cast(engine,'Lightning Chains',target_id=foe.entity_id)
-    assert _damage(engine)==['7d8+2'] and _conditions(foe,'restrained')
+    assert _damage(engine)==['8d8+2'] and _conditions(foe,'restrained')
 
 
 @pytest.mark.parametrize('dc,stunned',[(-50,False),(50,True)])
-def test_spirit_circuit_shock_deals_6d8_and_stuns_only_on_a_failed_save(dc,stunned):
-    # 44_lightning.md:103: an action, 60 ft, 1 CP: 6d8 Psychic-Lightning, and a Wisdom save or Stunned 1 round.
+def test_spirit_circuit_shock_hurts_and_stuns_only_on_a_failed_save(dc,stunned):
+    # 44_lightning.md:103: an action, 60 ft, 1 CP: 8d8 Psychic-Lightning, and a Wisdom save or Stunned 1 round.
     key='tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock'
     assert AUTH[key]['activation']['economy']=='action' and AUTH[key]['range']['feet']==60
     _,engine,me,foe=_fight(key,dc=dc)
     foe.creature_types=('Spirit',)
     _cast(engine,'Spirit-Circuit Shock')
-    assert _damage(engine)==['6d8']
+    assert _damage(engine)==['8d8']
     assert bool(_conditions(foe,'stunned'))==stunned
 
 
@@ -414,9 +414,9 @@ def test_white_tiger_glance_waits_for_the_named_opponent():
     assert critical_ranges(engine, me, None, foe.entity_id) == [19]
 
 
-@pytest.mark.parametrize('hp,extra',[(2000,[]),(800,['4d10'])])
+@pytest.mark.parametrize('hp,extra',[(2000,[]),(800,['6d10'])])
 def test_killing_star_extra_damage_requires_bloodied(hp,extra):
     _,engine,me,foe=_fight('tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star')
     foe.current_hp=hp
     _cast(engine,'White Tiger Killing Star')
-    assert _damage(engine)==['13d10']+extra
+    assert _damage(engine)==['16d10']+extra

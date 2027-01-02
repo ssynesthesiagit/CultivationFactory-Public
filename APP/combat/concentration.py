@@ -280,15 +280,25 @@ def _made_by(sequence: int | None, ending: int | None, starts: list[int]) -> boo
     return ending is None or len(starts) < 2 or owner_copy(sequence, starts) == ending
 
 
+def of_technique(engine: Any, made_by: str, source: str) -> bool:
+    """Whether what lasts as long as the concentration on ``source`` was made by it, or by a button it gives while it runs
+    (to its user or to others). A button that is a Concentration of its own holds its own."""
+    from .blessings import PREFIX
+
+    if made_by == source or made_by.startswith(f"{PREFIX}{source}."):
+        return True
+    action = engine.action_catalog.get(made_by)
+    typed = (action.parameters or {}).get("typed") or {} if action is not None else {}
+    return bool(typed) and not (typed.get("duration") or {}).get("concentration") and technique_of(engine, made_by) == technique_of(engine, source)
+
+
 def end_conditions(engine: Any, actor: Any, source: str, ending: int | None, reason: str) -> None:
     """Take off the conditions that last as long as this copy does (expires_on CONCENTRATION_END), wherever they are filed;
     another copy of the same technique keeps its own."""
-    from .blessings import PREFIX
-
-    starts, button = copies(actor, source, ending), f"{PREFIX}{source}."  # a button of the technique makes them too
+    starts = copies(actor, source, ending)
     for other in list(engine.state.actors.values()):
         for iid, row in list(other.conditions.items()):
-            if (row.source_definition_id == source or row.source_definition_id.startswith(button)) and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(iid, row), ending, starts) \
+            if row.expires_on == "CONCENTRATION_END" and of_technique(engine, row.source_definition_id, source) and _made_by(made_at(iid, row), ending, starts) \
                     or other is actor and ending and (row.data or {}).get("holds") == ending and (row.data.get("rule") or {}).get("unbroken_concentration") == "held":
                 engine._remove_condition_instance(other, iid, source, actor_id=actor.entity_id,
                     payload={"instance_id": iid, "reason": reason}, expected=row)
@@ -302,7 +312,7 @@ def end_modifiers(engine: Any, actor: Any, source: str, reason: str, ending: int
     starts = copies(actor, source, ending)
     for other in list(engine.state.actors.values()):
         for mid, row in list(other.modifiers.items()):
-            if row.source_definition_id == source and row.expires_on == "CONCENTRATION_END" and _made_by(made_at(mid, row), ending, starts):
+            if row.expires_on == "CONCENTRATION_END" and of_technique(engine, row.source_definition_id, source) and _made_by(made_at(mid, row), ending, starts):
                 engine._remove_modifier_instance(other, mid, source, actor_id=actor.entity_id,
                     payload={"modifier_id": mid, "reason": reason}, expected=row)
 

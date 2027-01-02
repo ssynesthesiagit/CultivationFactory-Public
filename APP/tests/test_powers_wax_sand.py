@@ -139,7 +139,7 @@ def test_molten_snare(monkeypatch):
     f.e.state.current_actor_id = FOE
     script(f.e, [1] * 12)
     f.e._system_start_turn()  # the foe starts its turn in the wax
-    assert f.me.resources["resource:core.qi"] == 7 and lost(f, hp) == 3
+    assert f.me.resources["resource:core.qi"] == 7 and lost(f, hp) == 4
 
 
 # Upgrades that add a condition or a benefit to an ability already on the sheet.
@@ -201,7 +201,7 @@ FORBIDDEN = T + "equipment.forbidden_armaments_branches_carry_corruption_sect_co
 VEST = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.armor.light_lamellar_vest", "name": "Light Lamellar Vest", "quantity": 1}]}}
 
 
-@pytest.mark.parametrize("cl, talents, kit, taken", [(9, [], VEST, 8), (9, [FORBIDDEN], VEST, 4), (3, [FORBIDDEN], VEST, 8), (9, [], None, 24)])
+@pytest.mark.parametrize("cl, talents, kit, taken", [(9, [], VEST, 5), (9, [FORBIDDEN], VEST, 1), (3, [FORBIDDEN], VEST, 5), (9, [], None, 24)])
 def test_corpse_lamellar(monkeypatch, cl, talents, kit, taken):
     pick(monkeypatch)
     f = Fight([T + "equipment.lamellar_flow_guard", *talents], cl=cl, qi=9, kit=kit)

@@ -269,7 +269,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "formula": "key",
@@ -280,13 +280,13 @@
          [
           1,
           14,
-          3,
+          4,
           8
          ],
          [
           15,
           40,
-          5,
+          6,
           8
          ]
         ]
@@ -359,7 +359,7 @@
         "type": "temp_hp",
         "applies_to": "self",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 10
         }
        },
@@ -367,7 +367,7 @@
         "type": "temp_hp",
         "applies_to": "ally",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 10
         }
        }
@@ -801,7 +801,7 @@
     "type": "damage_modifier",
     "applies_to": "self",
     "dice": {
-     "count": 2,
+     "count": 3,
      "count_formula": null,
      "sides": 8,
      "bonus": null,
@@ -823,19 +823,19 @@
      [
       1,
       9,
-      2,
+      3,
       8
      ],
      [
       10,
       14,
-      3,
+      4,
       8
      ],
      [
       15,
       40,
-      4,
+      5,
       8
      ]
     ]
@@ -1075,7 +1075,7 @@
     "type": "damage_modifier",
     "applies_to": "self",
     "dice": {
-     "count": 3,
+     "count": 4,
      "count_formula": null,
      "sides": 10,
      "bonus": null,
@@ -1093,13 +1093,13 @@
      [
       1,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ]
@@ -1617,7 +1617,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 6,
          "sides": 10
         },
         "damage_types": [

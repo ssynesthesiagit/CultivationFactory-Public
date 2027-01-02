@@ -56,9 +56,10 @@ def _compile_block(block: str, spec: dict[str, Any], row: dict[str, Any], number
     if block != "mark_caps":
         return None
     caps, more = ({str(name).lower(): _resolve(value, numbers) for name, value in (spec.get(key) or {}).items()} for key in ("caps", "more"))
-    if not caps and not more and not spec.get("grows"):
+    grows, deepens = ({name.lower(): value for name, value in (spec.get(key) or {}).items()} for key in ("grows", "deepens"))
+    if not caps and not more and not grows and not deepens:
         return None
-    return [{**row, "caps": caps, "more": more, "grows": {name.lower(): steps for name, steps in (spec.get("grows") or {}).items()}, "while": spec.get("while"), "within_ft": spec.get("within_ft"), **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
+    return [{**row, "caps": caps, "more": more, "grows": grows, "deepens": deepens, "while": spec.get("while"), "within_ft": spec.get("within_ft"), **({"keeps_compiling": True} if spec.get("keeps_compiling") else {})}]
 
 
 def raised(engine: Any, owner: Any, subject: Any, name: str) -> int:
@@ -69,6 +70,15 @@ def raised(engine: Any, owner: Any, subject: Any, name: str) -> int:
     return sum((row.get("more") or {}).get(name.lower(), 0) for row in _rows(engine, owner.entity_id, "mark_caps")
                if (not row.get("while") or active(engine, owner, row["while"]))
                and (not row.get("within_ft") or engine._distance_actor_to_actor(owner, subject) <= row["within_ft"]))
+
+
+def deepens(engine: Any, owner: Any, subject: Any, name: str) -> int | None:
+    """``deepens`` of a mark_caps block, {<mark>: 3}: whatever places this mark of the owner on an enemy, they add up to that many."""
+    from .relation_models import opposed
+    from .typed_reactions import _rows
+
+    return next((most for row in _rows(engine, owner.entity_id, "mark_caps") if (most := (row.get("deepens") or {}).get(name.lower()))),
+                None) if opposed(owner, subject) else None
 
 
 # Owner-selected replacement for marks explicitly opting into cap_replacement.
@@ -137,9 +147,9 @@ def _stacking(effect: dict[str, Any]) -> Any:
     return effect.get("stacking")
 
 
-def _cap(ctx: Any, stacking: Any) -> int | None:
+def _cap(numbers: dict[str, Any], stacking: Any) -> int | None:
     """Resolve a declared cap: a number, "PB" (the row's proficiency number), or what a form makes of that."""
-    pb = int((getattr(ctx, "numbers", None) or {}).get("pb") or getattr(ctx.actor, "proficiency_bonus", 0) or 0)
+    pb = int(numbers.get("pb") or 0)
     if str(stacking).startswith("pb+"):
         return pb + int(stacking[3:])
     return {"PB": pb, "double_pb": 2 * pb}.get(stacking) or int(stacking)
@@ -199,7 +209,11 @@ def _grown(engine: Any, owner: Any, name: str, number: int) -> dict[str, Any] | 
     {"rule": {...}}]]}, each step on top of the ones before. None when nothing makes this mark grow."""
     from .typed_reactions import _rows
 
-    steps = [step for row in _rows(engine, owner.entity_id, "mark_caps") for step in (row.get("grows") or {}).get(name.lower(), ())]
+    return grown([step for row in _rows(engine, owner.entity_id, "mark_caps") for step in (row.get("grows") or {}).get(name.lower(), ())], number)
+
+
+def grown(steps: Any, number: int) -> dict[str, Any] | None:
+    """[[least number, data], ...]: the data of every step reached, each on top of the ones before. None without steps."""
     if not steps:
         return None
     held: dict[str, Any] = {"rule": {}, "speed_delta": 0}
@@ -214,7 +228,7 @@ def _set(engine: Any, owner: Any, subject: Any, name: str, number: int, source: 
     from .roll_modifiers import remove_instance
 
     old = _mark(owner, subject, name)
-    lifetime = expires if expires is not None else old.expires_on if old else "UNTIL_REMOVED"
+    lifetime = old.expires_on if old and (expires is None or old.expires_on == "UNTIL_REMOVED") else expires or "UNTIL_REMOVED"  # never shorter than it stood
     kept = {**(data if data is not None else (old.data or {}) if old else {}), **(_grown(engine, owner, name, number) or {})}
     rider = kept.pop("rider", None)
     if rider or old and old.data.get("riders"):
@@ -295,18 +309,26 @@ def _pool(owner: Any, subject: Any, shared: str, *, exclude: str = "") -> int:
     return sum(max(1, int(c.data.get("count") or 1)) for c in _pooled(owner, subject, shared) if c.condition_id != exclude)
 
 
+def most(engine: Any, owner: Any, subject: Any, effect: dict[str, Any], numbers: dict[str, Any]) -> int:
+    """How many marks of this row the creature can bear."""
+    stacking, name = _stacking(effect), str(effect.get("mark") or "")
+    if stacking is None:
+        return deepens(engine, owner, subject, name) or 1
+    cap = _cap(numbers, _declared(stacking)[0]) + raised(engine, owner, subject, name)
+    # "most": one, and more with the talents that say so, up to this many
+    return min(cap, int(stacking["most"])) if isinstance(stacking, dict) and stacking.get("most") else cap
+
+
 def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: dict[str, Any] | None) -> bool | None:
     stacking = _stacking(effect)
     if stacking is None:
         return None
     name = str(effect.get("mark") or "")
-    cap_value, shared = _declared(stacking)
-    cap = _cap(ctx, cap_value) + raised(ctx.engine, ctx.actor, subject, name)
-    if isinstance(stacking, dict) and stacking.get("most"):  # one, and more with the talents that say so, up to this many
-        cap = min(cap, int(stacking["most"]))
-    # "count": 2 places two marks at once, "PB" that many, "max" every mark the maximum allows.
+    shared = _declared(stacking)[1]
+    cap = most(ctx.engine, ctx.actor, subject, effect, ctx.numbers)
+    # "count": 2 places two marks at once, "PB" that many, "pool_spent" a formula's, "max" every mark the maximum allows.
     placing = effect.get("count") or 1
-    number = cap if placing == "max" else count(ctx.engine, ctx.actor, subject, name) + (_cap(ctx, placing) if placing == "PB" else int(placing))
+    number = cap if placing == "max" else count(ctx.engine, ctx.actor, subject, name) + (_cap(ctx.numbers, placing) if placing == "PB" else ctx.formula(placing))
     if cap:
         number = min(number, cap)
     if effect.get("hidden"):

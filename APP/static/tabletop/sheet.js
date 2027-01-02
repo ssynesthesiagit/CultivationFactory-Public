@@ -76,7 +76,7 @@ function paintLive() {
   const s = sheet.summary, held = actor?.equipment_state;
   put($("char-sub"), [s.rating || `CL ${s.cultivation_level}`, s.path_summary || s.paths?.join(" / ") || s.path, s.realm, s.species, s.size].filter(Boolean).join(", "));
   $("level-up").href = `/static/level/level.html?project=${encodeURIComponent(projectId)}`;
-  $("tab-gu").hidden = !sheet.gu;
+  $("tab-gun").hidden = !sheet.gun;
   $("level-up").hidden = isCreature || Boolean(actor) || s.cultivation_level >= 40;
   $("workshop").href = `/static/tabletop/workshop.html?project=${encodeURIComponent(projectId)}`;
   $("workshop").hidden = !sheet.trades?.length || Boolean(actor);
@@ -272,7 +272,7 @@ const page = {h, $, fetchJson, toast, press, roll, url, send, saveReactions, sav
   reloadSheet: async () => { sheet = await fetchJson(url("sheet")); await page.redraw(); }};
 const opened = {}; // tab -> what draws it again, once its module has loaded
 const TABS = {
-  gu: async () => (await import("./gu.js")).initGu(page),
+  gun: async () => (await import("./gun.js")).initGu(page),
   abilities: async () => (await import("./sheet-abilities.js?v=tablelook1")).initAbilities(page),
   setup: async () => (await import("./sheet-setup.js?v=tablelook1")).initSetup(page),
   journal: async () => {

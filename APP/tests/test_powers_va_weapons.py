@@ -118,8 +118,8 @@ def test_each_weapon_of_a_pair_has_its_own_bonus_once_a_turn():
     fight = _fight("dual_wielding.court_of_twin_moons_martial_domain", weapon="bi_shou", quantity=2)
     fight.me_uses("Court of Twin Moons")
     pressed = ("Bi Shou (Dagger) attack", "Bi Shou (Dagger) attack", "Bi Shou (Dagger) (copy 2) Paired Strike")
-    first, again, other = (_press(fight, button, 15, 2, 3) for button in pressed)
-    assert (first[1:], again[1:], other[1:]) == ([3], [], [3])
+    first, again, other = (_press(fight, button, 15, 2, 3, 3) for button in pressed)
+    assert (first[1:], again[1:], other[1:]) == ([6], [], [6])
 
 
 def test_a_blow_reads_the_marks_the_foe_bore_before_it():  # the mark it leaves itself must not earn the second effect

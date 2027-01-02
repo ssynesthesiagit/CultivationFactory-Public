@@ -36,7 +36,7 @@ READIED = 0.5        # a blow held for the moment it shows itself
 CROWDED = 0.7        # a shot with an enemy beside the shooter
 EXHAUSTED = 60       # the level of Exhaustion for emptying a CP pool: about half a lost turn over the rest of a fight
 # What each part of a move's worth is, in the words of its reason.
-WORDS = {"search": "it lets the side strike a missing enemy", "harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
+WORDS = {"search": "it lets the side strike a missing enemy", "harm": "it hurts the enemy most for what it costs", "standing": "its ground hurts whoever stays there", "control": "it holds an enemy back",
          "command": "it brings its creatures into the fight", "setup": "it makes the next moves stronger",
          "help": "it helps a creature that needs it", "guard": "it keeps this fighter safer",
          "reach": "more can be done from there", "danger": "it is safer there", "ground": "it is better ground to fight from",
@@ -344,7 +344,7 @@ class Worth:
     def ability(self, candidate):
         facts, info = candidate.metadata, self.actions.get(candidate.source_definition_id) or {}
         costs = facts.get("compiled_costs") or info.get("costs") or ()
-        parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp - LIFE * bool(self.saving and info.get("long_rest"))}
+        parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp - self.given_up(info) - LIFE * bool(self.saving and info.get("long_rest"))}
         if info.get("own_life"):
             parts["own_harm"] = -self.own_harm(info["own_life"])
         if info.get("avoids_loss"):
@@ -436,6 +436,8 @@ class Worth:
             targets = around
         damage = 0 if info.get("non_damage_zone") else info["damage"] if around or info.get("scaled") or info.get("calls") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
         caught = caught or info.get("wounds", {})
+        if "ripens" in info:  # not yet, unless it kills
+            caught = {key: n if n >= min(info["ripens"][key], self.life[key][0]) else 0 for key, n in caught.items()}
         parts["harm"] = sum(self.harm(caught.get(key, damage), foe, info) * self.chance(info, foe) for key, foe in targets.items())
         if len(self.foes) > 1 and damage and (answered := targets.keys() & set(self.profile.get("drums", ()))):  # a hit gives that one a turn
             parts["own_harm"] = parts.get("own_harm", 0) - NEXT_TURN * self.own_harm(FOE_TURN * self.actor.maximum_hp) * sum(
@@ -461,6 +463,18 @@ class Worth:
             parts["harm"] += sum(self.harm(unshielded, foe) for foe in targets.values() if not foe.temporary_hp)
         if later := info.get("delayed_damage"):
             parts["harm"] += NEXT_TURN * sum(self.harm(later, foe) * self.chance(info, foe) for foe in targets.values())
+        if "lays" in info and (caught or not targets):  # without a blow of its own, its damage is that of the area
+            parts["standing"] = self.held_ground(info["lays"][0], set(facts.get("creatures_in_area", ())) - set(info["lays"][1]), info)
+        if "primes" in info:
+            parts["standing"] = parts.get("standing", 0) + self.primed(facts.get("creatures_in_area", ()), *info["primes"])
+        if "wakes" in info:
+            parts["standing"] = self.held_ground(*info["wakes"])
+        if "moves_harm" in info:
+            parts["standing"] = self.moved_ground(info["moves_harm"], candidate.target_ids)
+        if "bleeds" in info and (others := len(targets) - 1):
+            parts["harm"] += NEXT_TURN * sum(self.harm(info["bleeds"] * others / (others + 1), foe) * self.chance(info, foe) * (1 - (1 - self.chance(info, foe)) ** others) for foe in targets.values())
+        if info.get("turns_it"):  # its own blows fall on its friends
+            parts["harm"] += NEXT_TURN * sum(self.chance(info, foe) * max((self.harm(FOE_TURN * foe.maximum_hp, other) for other in self.foes if other is not foe), default=0) for foe in targets.values())
         wronged = [self.friends[key] for key in (*caught, *(candidate.target_ids if info.get("harms_friend") else ())) if key in self.friends]
         points = max(info.get("control", 0), int(facts.get("rider_utility") or 0), info.get("area_control", 0) if caught or around else 0)
         if "worth" in info:
@@ -477,11 +491,12 @@ class Worth:
         elif targets and (info.get("this_turn") or info.get("too_late")):
             parts["setup"] = self.edge(info, targets)
         elif targets:
-            already = {c.removeprefix("condition:typed.") for foe in targets.values() for c in foe.conditions}
-            if not info.get("for_willing") and (not info.get("conditions") or not set(info["conditions"]) <= already):
+            if not info.get("for_willing"):
                 parts["control"] = sum(points * CONTROL * self.dao["control"] * self.target_weight[foe.entity_id]
                                        * self.chance(info, foe) for foe in targets.values()
-                                       if foe.entity_id not in info.get("laid", ()))  # its own mark already stands there
+                                       if foe.entity_id not in info.get("laid", ())  # all it would bring already stands there
+                                       and info.get("shuts", {}).get(foe.entity_id, 1))  # nothing seen yet that could be shut
+                parts["control"] += sum(NEXT_TURN * self.own_harm(info["shuts"][key]) * self.chance(info, foe) for key, foe in targets.items() if "shuts" in info)
             if info.get("unlocks"):
                 parts["setup"] = self.followup_gain(candidate, info)
         elif info.get("calls"):
@@ -495,10 +510,13 @@ class Worth:
         elif "lends" in info:  # a friend strikes whoever stands beside it
             friends = [self.friends[key] for key in candidate.target_ids if key in self.friends]
             parts["command"] = CALLED_HIT * max((self.harm(info["lends"], foe) for friend in friends for foe in self.foes if _feet(friend.position, foe.position) <= 5), default=0)
+        elif "blows" in info:  # whoever bears it strikes more often, in its next turn and in those after
+            parts["setup"] = 0 if candidate.source_definition_id in self.profile.get("active_sources", ()) else (1 + self.lasting()) * CALLED_HIT * max(
+                (self.harm(info["blows"][key], foe) for key in candidate.target_ids for foe in self.foes), default=0)
         elif "commands" in info and self.foes:
             blow = CALLED_HIT * max(self.harm(info["commands"], foe) for foe in self.foes)  # as an Action, instead of its own
             parts["command"] = blow if info["economy"] == "ACTION" else max(blow, 60 + min(points, 8) * CONTROL)
-        elif (not damage or info.get("setup")) and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
+        elif (not damage or info.get("setup")) and "wakes" not in info and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
             parts["setup"] = self.preparation(candidate, info, points)
         if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:
             parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
@@ -512,6 +530,10 @@ class Worth:
             parts["help"] += sum(self._help(friend, 0, info["held_guard"]) for friend in protected)
         if info.get("fools"):  # half the enemies take it for a friend and leave it alone
             parts["help"] += self._help(self.actor, 0, NEXT_TURN * FOE_TURN * self.actor.maximum_hp * sum(self.danger.values()))
+        if "hampers" in info:
+            inside = facts.get("creatures_in_area", ())
+            parts["harm"] += NEXT_TURN * sum(self.harm(info["pays_out"], foe) for foe in self.foes if foe.entity_id in inside)
+            parts["help"] += self._help(self.actor, 0, FOE_TURN * self.actor.maximum_hp * max(0, sum(info["hampers"].get(key, 0) for key in inside)))
         if info.get("bars", 0) > 0:  # a rule on everybody around takes more from the enemies than from its friends
             parts["help"] += self._help(self.actor, 0, FOE_TURN * self.actor.maximum_hp * info["bars"])
         if pulls := info.get("pulls"):  # out of a body: it hurts, a better weapon is in hand for the next turns, and there is room for the next one
@@ -539,6 +561,9 @@ class Worth:
                     if _feet(centre.position, friend.position) <= radius:
                         key = "own_harm" if friend is self.actor else "allies"
                         parts[key] = parts.get(key, 0) - 1.2 * self.own_harm(amount, friend)
+        for key in info.get("finds_friends", ()):
+            whose = "own_harm" if key == self.actor.entity_id else "allies"
+            parts[whose] = parts.get(whose, 0) - 1.2 * self.own_harm(damage, self.friends[key])
         if facts.get("nonenemy_area_count"):
             parts["allies"] = parts.get("allies", 0) - 150 * int(facts["nonenemy_area_count"])
         if info.get("guard") or candidate.source_definition_id == "system:combat.dash":
@@ -555,6 +580,27 @@ class Worth:
         near = worth.get("foe_within_ft")
         foes = sum(near is None or _feet(self.actor.position, foe.position) <= near for foe in self.foes)
         return 0 if "while" not in worth and source in self.profile.get("active_sources", ()) else worth["tenths"] / 10 * (foes if worth.get("each") else bool(foes))
+
+    def held_ground(self, harm, inside, info=None):
+        """What an area does to those who start their turns in it: soon, and the earlier in the fight the likelier, again."""
+        return NEXT_TURN * (1 + self.lasting()) * sum(self.harm(harm, foe, info) for foe in self.foes if foe.entity_id in inside)
+
+    def primed(self, inside, harm, costs, spared=()):
+        """An area that goes off next turn: of itself, or by another action of its own."""
+        if any(self.actor.resources.get(pool, 0) < n for pool, n in costs):
+            return 0
+        return max(0, NEXT_TURN * (sum(self.harm(harm, foe) for foe in self.foes if foe.entity_id in inside and foe.entity_id not in spared) - self.cost(costs)))
+
+    def moved_ground(self, moves, aimed):
+        """What an area gains by standing over other enemies than now, and by going over some on the way."""
+        harm, now, then, *swept = moves
+        return sum(self.harm(harm, foe) for foe in self.foes if swept and foe.entity_id in swept[0]) + self.held_ground(harm, then.get(None) or then.get(next(iter(aimed), None), ())) - self.held_ground(harm, now)
+
+    def given_up(self, info):
+        """What the lasting art this ends is still worth: by its own word of the best Action, or by whom its area holds."""
+        if "lost_area" in info:
+            return self.held_ground(*info["lost_area"])
+        return self.stated(None, info["lost_worth"]) * (self.strongest["ACTION"] or CONTROL) if "lost_worth" in info else 0
 
     def preparation(self, candidate, info, points):
         """An ability that harms nobody and leaves something behind for its user or a friend."""
@@ -721,6 +767,10 @@ class Worth:
             parts = {"wait": -20 if candidate.kind == "HOLD_POSITION" else 1}  # before a move that changes nothing
         else:
             parts = self.ability(view)
+            judged = self.actions.get(view.source_definition_id, {}).get("judged")
+            if judged is not None:  # a law forbids it here: as likely as not it is lost, and hurts
+                parts = {name: value / 2 if value > 0 else value for name, value in parts.items()}
+                parts["own_harm"] = parts.get("own_harm", 0) - self.own_harm(judged)
         kept = [part for part in legacy.components if part.component in ("observed_area_stay", "repeated_setting") and part.value]
         rows = (*(ComponentScore(component=name, value=round(value), explanation=WORDS[name]) for name, value in parts.items()
                   if round(value)), *kept)
@@ -811,13 +861,20 @@ def effect_worth(ctx, chooser, subject, option):
             who = actor if effect.get("applies_to") in (None, "self") else subject
             if who is not chooser and not located(engine, chooser, who):
                 continue
-            amount = average_amount(effect, numbers)
+            stored = str(effect.get("formula")).startswith("held_in_")
+            amount = ctx.formula(effect["formula"]) if stored else average_amount(effect, numbers)
             healing = min(amount, who.maximum_hp - who.current_hp) if kind == "healing" else 0
+            if stored and healing * 2 < amount:
+                continue  # most of what was saved up would be wasted: it can wait
             shield = max(0, amount - who.temporary_hp) if kind == "temp_hp" else 0
             value += Worth._help(who, healing, shield) * (1 if relation(engine, chooser, who) == ALLY else -1)
         elif kind in ("fail_act", "negate_attack", "counter_technique") or (
                 kind == "pending_technique_result" and effect.get("cancel")):
             value += _prevented(ctx, chooser, subject, effect)
+        elif kind == "extra_targets" and effect["who"] == "ally" and actor is chooser:  # for whichever friend it helps most
+            from .extra_targets import _pick
+            value += max((effect_worth(ctx, chooser, friend, {"effects": effect["effects"]})
+                          for friend in _pick(ctx, {**effect, "count": "any"}, preview=list(engine.state.actors.values()))), default=0)
     return value
 
 

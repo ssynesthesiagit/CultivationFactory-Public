@@ -126,6 +126,15 @@ class Fight:
         for who in self.e.state.actors.values():  # as each turn begins
             who.turn_flags = {key: value for key, value in who.turn_flags.items() if "_round_" in key or key.startswith("once_per_round:")}
 
+def turns(f, *dice):
+    """Everybody else's turn goes by, and it is mine again."""
+    while True:
+        script(f.e, list(dice) or [1] * 9)
+        use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)
+        if f.e.deciding_actor().entity_id == ME:
+            return
+
+
 @contextmanager
 def picking(*words):
     """While it runs, whoever is asked picks the option that holds one of these words (each once), else what the computer picks."""

@@ -343,8 +343,8 @@ def gate(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     if getattr(candidate.kind, "value", candidate.kind) != "MOVE" or candidate.destination is None:
         return None
     for held in actor.conditions.values():
-        tied = (tether(engine, held, actor) if (held.condition_id in _TETHER_READERS or "tether_ft" in (held.data or {}))
-                else None)
+        tied = (tether(engine, held, actor.model_copy(update={"position": candidate.destination}) if (held.data or {}).get("tether_mark") else actor)  # the partner nearest to where it goes
+                if held.condition_id in _TETHER_READERS or "tether_ft" in (held.data or {}) else None)
         if tied is not None and engine.grid.distance_ft(candidate.destination, tied[0]) > tied[1]:
             return False  # beyond the tether's length
         among = (held.data or {}).get("tied_together_ft")

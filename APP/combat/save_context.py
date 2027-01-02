@@ -287,7 +287,7 @@ def ongoing_turn_start(engine: Any, actor: Any) -> None:
         action = engine.action_catalog.get(condition.source_definition_id)
         if action is None:  # placed by something that happened, not by a button
             action = generic_reaction_context(engine, source, actor, {"feature_id": condition.source_definition_id}).action
-        typed = {"numbers": data["numbers"], "duration": {"kind": "instant"}, "effects": effects}
+        typed = {"source": condition.source_definition_id, "numbers": data["numbers"], "duration": {"kind": "instant"}, "effects": effects}
         # An accepted turn boundary can offer the same damage reactions as an action.
         with lasting(engine, condition.source_definition_id):
             run_effects(Context(engine, source, action, intent_for(engine), typed, [actor], actor, {}), effects)
@@ -647,7 +647,7 @@ def choose_failed_save_recipient(ctx: Any, row: dict) -> None:
             from . import mark_limits
 
             for other in subjects.values():
-                if mark_limits.count(ctx.engine, ctx.actor, subject, grant['mark']) >= mark_limits._cap(ctx, grant['stacking']):
+                if mark_limits.count(ctx.engine, ctx.actor, subject, grant['mark']) >= mark_limits._cap(ctx.numbers, grant['stacking']):
                     break
                 if other is not subject and mark_limits.spend(ctx.engine, ctx.actor, other, grant['mark'], ctx.source):
                     run_effects(ctx.on_hit_context(subject), [grant])

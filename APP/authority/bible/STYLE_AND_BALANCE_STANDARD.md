@@ -84,13 +84,35 @@ All scaling aligns cleanly to the four standard player Realms: **Mortal (CL 1–
 |---|---|---|---|---|
 | **0-CP Base Attack** (Offensive / Hybrid / Support) | `1d10` / `1d8` + key mod | `2d10` / `2d8` + key mod | `3d10` / `3d8` + key mod | `4d10` / `4d8` + key mod |
 | **Flagship CP Band** *(riders/stances may cost less)* | 1–2 CP | 3–5 CP | 5–8 CP | 10–15 CP |
-| **Single-Target Strike / Execution** | `2d8–3d10` + rider (1–2 CP) | `5d8–6d10` + condition (3–4 CP) | `8d8–11d8` or `7d8` + hard lock (6–7 CP) | **Offensive:** `14d10–16d10` · **Control/Support:** `10d10–13d10` + severe lock/effect (10–15 CP) |
-| **Burst AoE (15–30 ft / Line / Cone)** | `3d6–3d8` + rider (1–2 CP) | `6d6–7d8` + rider (4–5 CP) | `8d8–11d8` + rider (6–7 CP) | **Offensive:** `14d10–16d10` · **Control/Support:** `10d10–13d10` + strong zone/effect (10–15 CP) |
-| **Sustained Zone / Domain (Conc, 1 min)** | `1d8–2d6` or strong control (1–2 CP) | `3d8–4d8` / turn + control (3–4 CP) | `5d8–6d8` / turn or 30-ft Domain Aura (6–7 CP) | `7d8–10d8` / turn or 60–120 ft terrain/law rewrite (10–15 CP) |
+| **Single-Target Strike / Execution** | `2d8–3d10` + rider (1–2 CP) | by cost, see **Harm by cost** | by cost | by cost |
+| **Burst AoE (15–30 ft / Line / Cone)** | `3d6–3d8` + rider (1–2 CP) | by cost, see **Harm by cost** | by cost | by cost |
+| **Sustained Zone / Domain (Conc, 1 min)** | `1d8–2d6` or strong control (1–2 CP) | by cost + control | by cost, or 30-ft Domain Aura | by cost, or 60–120 ft terrain/law rewrite |
 | **Reaction Defense / Counter** | Reduce `1d10 + mod` (1 CP); scales by Realm | Counter / shield + rider (2–3 CP) | High-impact intercept or counterstrike (3–4 CP) | Cheat-death / 150% reflection / counter-chain (4–8 CP) |
 | **Combat Summon / Legion / Construct** | Utility helper (1–2 CP) | Skirmisher (`AC 12+PB`, `HP 5×CL`, `1d10+mod`) | Combat avatar (`AC 13+PB`, `HP 6×CL`, `2d10+mod` + rider, 5–6 CP) | Sovereign legion / elite construct (`AC 15+PB`, `HP 8×CL`, 2 attacks) |
 | **Nascent Soul Apex (Archetype-Specific)** | — | — | — | **10–15 CP, 1 min, no Conc, 1/LR:** Stance attacks `6d10–8d10` / `6d12` (Offensive) or `5d10–6d10` (Control/Support, never below live); Aerial Ascension (elemental/cosmic only), Martial Zenith, Grand Domain, Phantom Step, Masterwork/Legion, Court Edict, or Immortal Sanctuary |
 | **Secret Inheritance (CL 17+, Varied by Dao Tier)** | — | — | — | **10–15 CP, 1/Week or Quest-bound:** **Offensive:** `18d10–20d10` (below Unmaking's `24d10` self-harm ceiling); **Control/Support:** `14d10–16d10` (Sound `20d10` live floor) + supreme terrain, lock, reflection, or non-blast miracles |
+
+#### Harm by cost
+
+What one use of a paid art deals in full, for a Dao that lives by harm. It grows at CL 10 and CL 15 by the same table, and healing counts like a blow at one foe. An art that also holds, blinds or takes something away stays a step below; one with a real price or a setup stands above. A passed save halves it, and the half grows with the level too.
+
+| | 1–2 CP | 3 CP | 4 CP | 5 CP | 6 CP | 7–8 CP | 10+ CP |
+|---|---|---|---|---|---|---|---|
+| One foe, Foundation | `5d8–6d8` | `7d8` | `8d8` | `10d8` | — | — | — |
+| One foe, Core Formation | `6d8–8d8` | `9d8` | `11d8` | `12d8` | `13d8` | `14d8–16d8` | — |
+| One foe, Nascent Soul | `8d8–10d8` | `12d8` | `14d8` | `15d8` | `16d8` | `18d8–20d8` | `25d10` |
+| An area, Foundation | `6d6–6d8` | `7d8` | `8d8` | `9d8` | — | — | — |
+| An area, Core Formation | `8d6–7d8` | `8d8` | `9d8` | `10d8` | `11d8` | `12d8–13d8` | — |
+| An area, Nascent Soul | `10d6–9d8` | `10d8` | `12d8` | `13d8` | `14d8` | `15d8–16d8` | `20d10` |
+| Every turn in a place, Foundation | `3d8` | `4d8` | `5d8` | `5d8` | — | — | — |
+| Every turn in a place, Core Formation | `4d8` | `5d8` | `6d8` | `6d8` | `7d8` | `7d8–8d8` | — |
+| Every turn in a place, Nascent Soul | `5d8` | `7d8` | `7d8` | `8d8` | `8d8` | `9d8–10d8` | `10d8` |
+
+#### How long it lasts
+
+- **A hindrance lasts 1 minute.** Whoever bears one that stops them from acting, moving or seeing saves again at the end of each of their turns; a lesser one stays, or somebody spends an Action to take it off. "Until your next turn" is for what belongs to one blow: a stance, a parry, a feint, a lost Reaction.
+- **Every Dao has one edge of its own:** a way in which what it leaves behind deepens, spreads, comes due or turns into something else while the fight goes on. It stands once, near the mark or in the Core Rules; the arts only say that they feed it.
+- **The same hindrance from the same art is renewed, never doubled.** Different arts add up.
 
 ### Aspect Entry Template (Standardized Across All 90 Aspects)
 

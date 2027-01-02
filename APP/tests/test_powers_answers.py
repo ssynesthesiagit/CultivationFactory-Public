@@ -145,7 +145,7 @@ def test_answers_to_an_act():
     for name, probe, met, unmet in [
             ("Dawnlit Rebuke: 2d8+2 for 1 Qi", dawnlit, (8, 1), (0, 0)),
             ("Reactive Defense: an attack after Dodge with a shield", reactive_defense, True, False),
-            ("Iron Rain Readiness: ranged only", iron_rain, (26, 2), (50, 0)),
+            ("Iron Rain Readiness: ranged only", iron_rain, (19, 2), (50, 0)),
             ("Edge Against Edge: +1 AC", edge, False, True),
             ("Spirit Intercession: own spirit only", intercession, "DISADVANTAGE", "NORMAL"),
             ("Strike From the Missing Step", missing_step, (True, True, True, 0), (False, False, False, 1))]:

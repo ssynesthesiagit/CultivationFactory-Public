@@ -464,7 +464,7 @@ Manifest a complete 9-Node battlefield Domain with **two Pattern Layers** (allie
 - **Array Within Array (*Layered Pattern*, +2 CP):** Nest a 10-ft secondary array inside a Prepared Array.
 - **Formation Maze (Reaction, 2 CP):** On entry or starting inside, a foe failing a Wisdom save cannot approach your allies until your next turn.
 - **Spirit-Lock Array (*Sealing Gate*):** Failed *Sealing Gate* Pulse also blocks summoning/banishment/possession and forces possessing spirits to save (Charisma) or be ejected.
-- **Formation Devours Technique (Reaction, 3 CP):** When a hostile technique crosses your array boundary, win a Formation Check to cut its damage by **`5d8`** (`7d8` CL 15), grant keyed allies Advantage on saves, or steal `PB` CP.
+- **Formation Devours Technique (Reaction, 3 CP):** When a hostile technique crosses your array boundary, win a Formation Check to cut its damage by **`6d8`** (`9d8` CL 15), grant keyed allies Advantage on saves, or steal `PB` CP.
 
 ### Node Mastery & Sect Infrastructure
 **Prerequisite:** CL 10+
@@ -497,12 +497,12 @@ The ground opens along the line. Enemies in it make a Dexterity save and take `9
 Become the living Array Eye of an unfolding earth-and-heaven diagram (grounded at the geometric center—no flight):
 - **Instant Array Step (Bonus Action, 0 CP):** Teleport up to **60 feet** to any Node or open square inside your 60-ft diagram; **`+2 AC`**; **Resistance** to Force and one chosen element.
 - Carry **three Pattern Layers** simultaneously inside the 60-ft moving aura; Pulse **two layers free** every turn (or all three for 2 CP).
-- Allies inside use *Formation Step* freely once per turn; enemies starting their turn inside take **`7d8` Force (or your active array's damage type)** damage (Constitution save for half).
+- Allies inside use *Formation Step* freely once per turn; enemies starting their turn inside take **`10d8` Force (or your active array's damage type)** damage (Constitution save for half).
 
 ### Nine Palaces Killing Array, Mountain-Sealing Great Array & Battlefield Reversal
 **Prerequisite:** CL 15+
 - **Nine Palaces Killing Array (*Killing Line*):** Pulse *Killing Line* against **three enemies** at once for **`5d10 + key mod`** each; hitting 2+ snaps a persistent Flow Line between them until the start of your next turn, dealing **`6d8`** to every enemy along the line immediately (Dexterity save for half) and dealing automatic **`CL` Force damage (no save)** whenever a hostile creature crosses the line.
-- **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`7d8` Force** on failed escape attempts.
+- **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`10d8` Force** on failed escape attempts.
 - **Turn the Battlefield Inside Out (Action, 120 ft, 7 CP, 1/LR):** Force any number of enemies inside your array to save (Wisdom) or **swap positions** with equal keyed allies inside the array.
 - **Array That Swallows the Attack (*Formation Devours Technique*, +3 CP):** Each devoured attack banks **`7d8` Force** for 1 minute (up to **`12d8`**). Discharge it on a Pulse as a Formation Attack.
 
@@ -558,7 +558,7 @@ Choose a surviving Node in that array. It becomes the Eye with `4 × CL` HP as t
 
 ### Cut a Gate Out *(Void Realm, CL 21+)*
 **Action** | **Range:** one array of yours with open gates within 120 ft | **Cost:** 12 CP
-You take one gate out of the ring, with the ground and everybody in it. Each enemy there makes a Charisma save. On a failure it is nowhere until the end of your next turn, and can do nothing. Then it comes back where it stood, or beside it, and takes `20d10` Force damage. On a success it is pushed into the nearest free space of a neighbouring gate and takes half. Allies in the gate may come with the ground, untouched, or step out of it. Until it is back, nobody can enter, and the world is sewn together where it was.
+You take one gate out of the ring, with the ground and everybody in it. Each enemy there makes a Charisma save. On a failure it is nowhere until the end of your next turn, and can do nothing. Then it comes back where it stood, or beside it, and takes `25d10` Force damage. On a success it is pushed into the nearest free space of a neighbouring gate and takes half. Allies in the gate may come with the ground, untouched, or step out of it. Until it is back, nobody can enter, and the world is sewn together where it was.
 
 ## Dao Lord Realm Talents (CL 26+)
 

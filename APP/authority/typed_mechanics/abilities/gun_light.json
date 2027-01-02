@@ -1,0 +1,2435 @@
+{
+  "tianxia.gun.wick_louse": {
+    "name": "Count the Faces",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Count the Faces",
+        "duration": "one_minute",
+        "visual": {
+          "light": {
+            "bright_ft": "$length",
+            "dim_ft": 0
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": "$length"
+    },
+    "concentration": true
+  },
+  "tianxia.gun.wick_louse.lamp_hook": {
+    "name": "Lamp Hook",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Lamp Hook",
+        "duration": "one_minute",
+        "visual": {
+          "light": {
+            "bright_ft": "$length",
+            "dim_ft": 0
+          }
+        },
+        "follows_owner": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "emanation",
+      "size_ft": "$length"
+    },
+    "concentration": true
+  },
+  "tianxia.gun.wick_louse.snuff": {
+    "name": "Snuff",
+    "rank": 1,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+          "kind": "attack",
+          "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "in_my_zone": "count the faces|lamp hook|circle of lamps"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.wick_louse.mark_a_face": {
+    "name": "Mark a Face",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Mark a Face",
+        "duration": "one_minute",
+        "rule": {
+          "no_hide": true
+        }
+      },
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Lamplight",
+        "duration": "one_minute"
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "deny_teleport",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "in_my_zone": "count the faces|lamp hook|circle of lamps"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.wick_louse.read_the_room": {
+    "name": "Read the Room",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": "any",
+        "range_ft": 60,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "read_creature",
+            "applies_to": "target",
+            "facts": [
+              "ac",
+              "conditions"
+            ]
+          }
+        ],
+        "choose": false,
+        "each": true,
+        "in_my_zone": "count the faces|lamp hook|circle of lamps"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.wick_louse.every_eye": {
+    "name": "Every Eye",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 30,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Every Eye",
+            "duration": "one_minute",
+            "rule": {
+              "senses": {
+                "blindsight": 30
+              }
+            }
+          }
+        ],
+        "prefer": "all",
+        "in_my_zone": "count the faces|lamp hook|circle of lamps"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.wick_louse.circle_of_lamps": {
+    "name": "Circle of Lamps",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Circle of Lamps",
+        "duration": "one_minute",
+        "visual": {
+          "light": {
+            "bright_ft": 30,
+            "dim_ft": 0
+          }
+        },
+        "difficult": "hostile"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per scene",
+    "area": {
+      "shape": "sphere",
+      "size_ft": 30
+    },
+    "concentration": true
+  },
+  "tianxia.gun.glass_snail": {
+    "name": "Wet Window",
+    "rank": 2,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "worn": {
+      "rule": {
+        "senses": {
+          "darkvision": {
+            "by_rank": [
+              0,
+              30,
+              60,
+              90,
+              120
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tianxia.gun.glass_snail.blink_clear": {
+    "name": "Blink Clear",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "blinded"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.glass_snail.bead_of_water": {
+    "name": "Bead of Water",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+          "conditions",
+          "current_hp"
+        ]
+      },
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Tear",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.glass_snail.show_me": {
+    "name": "Show Me",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Show Me",
+        "duration": "one_minute",
+        "rule": {
+          "senses": {
+            "darkvision": {
+              "by_rank": [
+                0,
+                30,
+                60,
+                90,
+                120
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.glass_snail.read_the_ripple": {
+    "name": "Read the Ripple",
+    "rank": 3,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Read the Ripple",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "senses": {
+            "blindsight": 60
+          }
+        }
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "marks": [
+          "Tear"
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.glass_snail.look_round_the_edge": {
+    "name": "Look Round the Edge",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Look Round the Edge",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 5
+        }
+      },
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": "any",
+        "range_ft": 90,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "read_creature",
+            "applies_to": "target",
+            "facts": [
+              "conditions",
+              "current_hp"
+            ]
+          }
+        ],
+        "bearing_mark": "Tear",
+        "choose": false,
+        "each": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.glass_snail.wash_the_whole_eye": {
+    "name": "Wash the Whole Eye",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Wash the Whole Eye",
+        "duration": "one_minute",
+        "rule": {
+          "senses": {
+            "truesight": 60
+          }
+        }
+      },
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": "any",
+        "range_ft": 30,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "blinded"
+          }
+        ],
+        "choose": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.gun.noon_beetle": {
+    "name": "Pin the Shadow",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "radiant"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+              "bright light"
+            ],
+            "effects": [
+              {
+                "type": "deny_teleport",
+                "applies_to": "target",
+                "duration": "until_start_of_your_next_turn"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.noon_beetle.turn_the_shutters": {
+    "name": "Turn the Shutters",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "radiant"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Turn the Shutters",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "no_hide": true
+            }
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "states": [
+              "bright light"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.noon_beetle.flash_in_the_pan": {
+    "name": "Flash in the Pan",
+    "rank": 1,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 2,
+          "sides": 8
+        }
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "self",
+            "name": "Flash in the Pan",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "cover": 2
+            }
+          }
+        ],
+        "states": [
+          "bright light"
+        ],
+        "of": "self"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.noon_beetle.short_shadow": {
+    "name": "Short Shadow",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "DEX",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "radiant"
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Short Shadow",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "speed_zero": true
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_state": [
+        "bright light"
+      ]
+    }
+  },
+  "tianxia.gun.noon_beetle.long_shadow": {
+    "name": "Long Shadow",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "DEX",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 8,
+              "sides": 8
+            },
+            "damage_types": [
+              "radiant"
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Long Shadow",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "no_hide": true
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.gun.noon_beetle.step_on_it": {
+    "name": "Step on It",
+    "rank": 3,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "radiant"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.noon_beetle.nail_down_noon": {
+    "name": "Nail Down Noon",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Nail Down Noon",
+        "duration": "one_minute",
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "enemy",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "DEX",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 4,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "radiant"
+                    ]
+                  },
+                  {
+                    "type": "deny_teleport",
+                    "applies_to": "target",
+                    "duration": "until_end_of_current_turn"
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "visual": {
+          "light": {
+            "bright_ft": 20,
+            "dim_ft": 0
+          }
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 20
+    },
+    "concentration": true
+  },
+  "tianxia.gun.porch_moth": {
+    "name": "Leave a Light",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "worn": {
+      "rule": {
+        "senses": {
+          "darkvision": {
+            "by_rank": [
+              15,
+              30,
+              45,
+              60,
+              75
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tianxia.gun.porch_moth.draw_the_shade": {
+    "name": "Draw the Shade",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.porch_moth.doorstep": {
+    "name": "Doorstep",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Doorstep",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 2
+        }
+      },
+      {
+        "type": "swap_places",
+        "applies_to": "target"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.porch_moth.come_inside": {
+    "name": "Come Inside",
+    "rank": 2,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "reaction_teleport",
+        "applies_to": "ally",
+        "distance_ft": 30,
+        "where": "beside_ally",
+        "then": [
+          {
+            "type": "temp_hp",
+            "applies_to": "self",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.gun.porch_moth.take_the_latch": {
+    "name": "Take the Latch",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Take the Latch",
+        "duration": "one_minute",
+        "rule": {
+          "senses": {
+            "darkvision": 60
+          }
+        }
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Take the Latch",
+        "once": true,
+        "duration": "one_minute",
+        "received_miss": [
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.porch_moth.last_one_in": {
+    "name": "Last One In",
+    "rank": 3,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An ally takes damage",
+      "classification": {
+        "kinds": [
+          "ally_damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "redirect_damage_to_self",
+        "applies_to": "self",
+        "resisted": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally"
+    }
+  },
+  "tianxia.gun.porch_moth.every_boat_in": {
+    "name": "Every Boat In",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 2,
+        "range_ft": 60,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "no_opportunity_attacks": true,
+            "unwilling": false
+          },
+          {
+            "type": "resistance",
+            "applies_to": "target",
+            "damage_types": [
+              "acid",
+              "bludgeoning",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "necrotic",
+              "piercing",
+              "poison",
+              "psychic",
+              "radiant",
+              "slashing",
+              "thunder"
+            ],
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "each": true,
+        "prefer": "all"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.gun.witness_fly": {
+    "name": "Silver Remembers",
+    "rank": 3,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "worn": {
+      "rule": {
+        "senses": {
+          "truesight": {
+            "by_rank": [
+              0,
+              0,
+              5,
+              10,
+              15
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tianxia.gun.witness_fly.wash_basin": {
+    "name": "Wash Basin",
+    "rank": 3,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.witness_fly.drying_line": {
+    "name": "Drying Line",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Drying Line",
+        "duration": "one_minute",
+        "rule": {
+          "senses": {
+            "truesight": 15
+          }
+        }
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Drying Line",
+        "once": true,
+        "duration": "one_minute",
+        "received_hit": [
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Reflection",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.witness_fly.polished_shield": {
+    "name": "Polished Shield",
+    "rank": 4,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+          "count": 3,
+          "sides": 8
+        },
+        "damage_types": [
+          "radiant"
+        ]
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Polished Shield",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "no_hide": true
+        }
+      },
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Reflection",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.witness_fly.know_you_anywhere": {
+    "name": "Know You Anywhere",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+          "ac",
+          "current_hp",
+          "weaknesses"
+        ]
+      },
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Reflection",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.witness_fly.pass_the_glass": {
+    "name": "Pass the Glass",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 30,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Pass the Glass",
+            "duration": "one_minute",
+            "rule": {
+              "senses": {
+                "truesight": 30
+              }
+            }
+          }
+        ],
+        "each": true,
+        "prefer": "all"
+      },
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": "any",
+        "range_ft": 30,
+        "who": "hostile",
+        "sight": false,
+        "effects": [
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "bearing_mark": "Reflection",
+        "choose": false
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.witness_fly.caught_looking": {
+    "name": "Caught Looking",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "WIS",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 10
+            },
+            "damage_types": [
+              "psychic"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "one_minute",
+            "repeat_save": {
+              "ability": "WIS",
+              "when": "end"
+            }
+          },
+          {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "effects": [
+              {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "prone",
+                "duration": null
+              }
+            ],
+            "marks": [
+              "Reflection"
+            ]
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.gun.shutter_crab": {
+    "name": "Blink the House Dark",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "until_start_of_its_next_turn"
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ],
+        "duration": "until_start_of_its_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.shutter_crab.half_a_blink": {
+    "name": "Half a Blink",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "blinded"
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Half a Blink",
+        "duration": "one_minute",
+        "rule": {
+          "cover": 5
+        }
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "radiant"
+        ],
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.shutter_crab.inside_shutters": {
+    "name": "Inside Shutters",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "until_start_of_your_next_turn"
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Inside Shutters",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "senses": {
+            "blindsight": 10
+          }
+        }
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.shutter_crab.pull_the_cord": {
+    "name": "Pull the Cord",
+    "rank": 4,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You take damage",
+      "classification": {
+        "kinds": [
+          "damaged"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+          "count": 5,
+          "sides": 8
+        }
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "blinded"
+          },
+          {
+            "type": "movement",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "no_opportunity_attacks": true,
+            "unwilling": false
+          }
+        ],
+        "conditions": [
+          "blinded"
+        ],
+        "of": "self"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.shutter_crab.next_window": {
+    "name": "Next Window",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "blinded"
+          },
+          {
+            "type": "condition",
+            "applies_to": "self",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          },
+          {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+              "acid",
+              "bludgeoning",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "necrotic",
+              "piercing",
+              "poison",
+              "psychic",
+              "radiant",
+              "slashing",
+              "thunder"
+            ],
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "conditions": [
+          "blinded"
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.shutter_crab.dazzle_the_street": {
+    "name": "Dazzle the Street",
+    "rank": 4,
+    "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy misses you with an attack",
+      "classification": {
+        "kinds": [
+          "missed"
+        ]
+      }
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "CON",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": []
+      },
+      {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "effects": [
+          {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "blinded"
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "conditions": [
+          "blinded"
+        ],
+        "of": "self"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.shutter_crab.close_the_house": {
+    "name": "Close the House",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+          "count": 6,
+          "sides": 8
+        }
+      },
+      {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "until_start_of_its_next_turn"
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ],
+        "duration": "until_start_of_its_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 13
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    },
+    "use_limit": "once per long rest"
+  },
+  "tianxia.gun.ditch_lantern": {
+    "name": "Never Been",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "unvisited_step",
+        "applies_to": "target",
+        "distance_ft": "$length"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.ditch_lantern.one_light_ahead": {
+    "name": "One Light Ahead",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.ditch_lantern.led_astray": {
+    "name": "Led Astray",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "WIS",
+        "on_fail": [
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 15,
+            "direction": "away"
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.ditch_lantern.the_long_way_round": {
+    "name": "The Long Way Round",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "unvisited_step",
+        "applies_to": "target",
+        "distance_ft": 30
+      },
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "The Long Way Round",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "cover": 2
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.ditch_lantern.a_private_light": {
+    "name": "A Private Light",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": 3,
+        "range_ft": 30,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "A Private Light",
+            "duration": "one_minute",
+            "rule": {
+              "senses": {
+                "darkvision": 60
+              }
+            }
+          },
+          {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "blinded"
+          }
+        ],
+        "prefer": "all"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.ditch_lantern.lost_and_found": {
+    "name": "Lost and Found",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "frightened"
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "blinded"
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "rider_step",
+        "applies_to": "ally",
+        "now": true,
+        "distance_ft": 60,
+        "no_oa": true,
+        "toward": "caster",
+        "closer": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.ditch_lantern.home_before_dark": {
+    "name": "Home Before Dark",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "extra_targets",
+        "applies_to": "target",
+        "count": "any",
+        "range_ft": 60,
+        "who": "ally",
+        "sight": false,
+        "effects": [
+          {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "frightened"
+          },
+          {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "prone"
+          },
+          {
+            "type": "return_to_start",
+            "applies_to": "target",
+            "distance_ft": 60
+          },
+          {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "duration": "one_minute"
+          }
+        ],
+        "choose": false,
+        "each": true
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene"
+  }
+}

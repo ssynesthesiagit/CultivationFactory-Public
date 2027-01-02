@@ -1,9 +1,9 @@
 {
   "fields": {
     "Meadow": "Your maximum Honey rises by 2.",
-    "Larder": "Feeds every Gu of two families, your own and those of everybody you send the harvest to, and two immortal Gu of your choice.",
-    "Nursery": "At the end of each Long Rest, up to PB of your Gu that died since the last one hatch again. Immortal Gu never do.",
-    "Workshop": "Advantage on checks to raise Gu and to follow recipes. A failure no longer kills a Gu.",
+    "Larder": "Feeds every Gun of two families, your own and those of everybody you send the harvest to, and two immortal Gun of your choice.",
+    "Nursery": "At the end of each Long Rest, up to PB of your Gun that died since the last one hatch again. Immortal Gun never do.",
+    "Workshop": "Advantage on checks to raise Gun and to follow recipes. A failure no longer kills a Gun.",
     "Village": "People who asked to come in, or had nowhere else. They farm, quarrel and pray to you. You have Advantage on the check against each calamity.",
     "Wild Corner": "One beast of a CL at least 3 below yours lives here. Once per Long Rest as an Action, let it out within 30 feet. It fights for you for 1 minute. If it dies, you must catch another."
   },

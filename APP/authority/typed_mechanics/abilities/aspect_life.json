@@ -4350,5 +4350,348 @@
   "target": {
    "kind": "ally_or_self"
   }
+ },
+ "tianxia.talent.life.the_pulse_you_keep_for_later": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "pulse_for_later",
+    "label": "The Pulse You Keep for Later",
+    "applies_to": "self",
+    "duration": "concentration",
+    "worth": {
+     "tenths": 12,
+     "foe_within_ft": 60
+    }
+   },
+   {
+    "type": "state",
+    "name": "kept_pulse",
+    "label": "Pulse kept",
+    "applies_to": "self",
+    "holds": {
+     "dice": {
+      "count": 3,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       3,
+       8
+      ],
+      [
+       10,
+       14,
+       5,
+       8
+      ],
+      [
+       15,
+       40,
+       7,
+       8
+      ]
+     ],
+     "formula": "key_ability_modifier"
+    },
+    "duration": "concentration"
+   },
+   {
+    "type": "choose_effects",
+    "name": "The Pulse You Keep for Later",
+    "count": 1,
+    "options": [
+     {
+      "label": "Keep it for later",
+      "effects": []
+     },
+     {
+      "label": "Give the whole sum to one Sealed Ally",
+      "while": "friend 60 marked Pulse Seal",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "exclude_self": true,
+        "count": 1,
+        "range_ft": 60,
+        "requires_mark": "Pulse Seal",
+        "prefer": "wounded",
+        "choice_name": "Who gets the pulse you kept?",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "formula": "held_in_kept_pulse"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.kept_pulse"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "pulse_for_later",
+    "effects": [
+     {
+      "type": "state",
+      "name": "kept_pulse",
+      "label": "Pulse kept",
+      "applies_to": "self",
+      "holds": {
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         3,
+         8
+        ],
+        [
+         10,
+         14,
+         5,
+         8
+        ],
+        [
+         15,
+         40,
+         7,
+         8
+        ]
+       ],
+       "formula": "key_ability_modifier"
+      },
+      "duration": "concentration"
+     },
+     {
+      "type": "choose_effects",
+      "name": "The Pulse You Keep for Later",
+      "count": 1,
+      "options": [
+       {
+        "label": "Keep it for later",
+        "effects": []
+       },
+       {
+        "label": "Give the whole sum to one Sealed Ally",
+        "while": "friend 60 marked Pulse Seal",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 1,
+          "range_ft": 60,
+          "requires_mark": "Pulse Seal",
+          "prefer": "wounded",
+          "choice_name": "Who gets the pulse you kept?",
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "formula": "held_in_kept_pulse"
+           }
+          ]
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.kept_pulse"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Let Go of the Pulse",
+    "state": "kept_pulse",
+    "economy": "no_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 1,
+      "range_ft": 60,
+      "requires_mark": "Pulse Seal",
+      "prefer": "wounded",
+      "choice_name": "Who gets the pulse you kept?",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "held_in_kept_pulse"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.kept_pulse"
+     },
+     {
+      "type": "end_concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.nobody_is_carried_out_tonight": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "nobody_is_carried_out",
+    "label": "Nobody Is Carried Out Tonight",
+    "applies_to": "self",
+    "duration": "concentration",
+    "worth": {
+     "tenths": 20,
+     "while": [
+      "friend 60 bloodied",
+      "not nobody_is_carried_out"
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally with your Pulse Seal would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 60,
+      "where": {
+       "while": "nobody_is_carried_out",
+       "subject": [
+        "marked Pulse Seal",
+        "not unseen",
+        "not caught_tonight"
+       ]
+      }
+     }
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 1
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "ally",
+      "mark": "Pulse Seal",
+      "count": 1
+     },
+     {
+      "type": "state",
+      "name": "caught_tonight",
+      "label": "Already caught once tonight",
+      "applies_to": "ally",
+      "duration": "concentration"
+     },
+     {
+      "type": "state",
+      "name": "carried_back",
+      "label": "Carried back: heals at the start of its next turn",
+      "applies_to": "ally",
+      "expires_on": "START_OF_TARGET_NEXT_TURN",
+      "on_expire": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

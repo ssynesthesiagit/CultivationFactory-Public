@@ -10795,5 +10795,459 @@
    "concentration": false
   },
   "effects": []
+ },
+ "tianxia.talent.hunger.the_long_table_banquet": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    },
+    {
+     "resource": "resource:named.satiety",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Long Table",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "the_long_table",
+      "who": "hostile",
+      "name": "On the Long Table",
+      "reading": "You cannot regain Hit Points here",
+      "rule": {
+       "healing_denied": true
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "name": "The Long Table",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 9,
+           "sides": 8
+          },
+          "damage_types": [
+           "necrotic"
+          ]
+         },
+         {
+          "type": "regain_half_dealt",
+          "who": "ally",
+          "as": "healing"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.hunger.a_mouthful_of_the_living": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 7,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        7,
+        8
+       ],
+       [
+        10,
+        14,
+        9,
+        8
+       ],
+       [
+        15,
+        40,
+        12,
+        8
+       ]
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "regain_half_dealt"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.satiety",
+    "flat": 1
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "of": [
+     "tianxia.talent.hunger.a_mouthful_of_the_living"
+    ],
+    "answers_own": true,
+    "limit": "once_per_turn",
+    "uses": "pb",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "now": true,
+      "prefer_enemy": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "exclude_first": true,
+      "range_ft": 5,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "damage_types": [
+           "necrotic"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            9,
+            8
+           ],
+           [
+            15,
+            40,
+            12,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "type": "regain_half_dealt"
+       },
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.satiety",
+        "flat": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.hunger.down_in_one_piece_mantle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "digestive_mantle",
+    "not down_in_one_piece"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "not larger 2"
+   ]
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "swallowed",
+      "label": "Swallowed: Acid damage at the start of each of its turns",
+      "duration": "one_minute",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "acid"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "held": true,
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "str",
+       "when": "end"
+      },
+      "label": "Swallowed whole",
+      "return_at": "self",
+      "on_return": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "swallowed"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_removed"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.down_in_one_piece"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "down_in_one_piece",
+      "label": "You hold a creature in your belly",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends_if_unconscious": true
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Spit it out",
+    "state": "down_in_one_piece",
+    "economy": "action",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "target": {
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": null,
+      "sight": false,
+      "choose": false,
+      "held": true,
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "spatial_absence",
+        "return_beside": "first"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

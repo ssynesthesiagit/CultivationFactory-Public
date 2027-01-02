@@ -309,12 +309,12 @@ class Forge:
             elif mine:
                 often = sum(COMMON.get(str(each).lower(), 0.1) for each in row["damage_types"]) if kind == "resistance" and row.get("damage_types") else 1
                 brief = 0.3 if re.search(r"end_of_(current_)?turn", str(row.get("duration"))) else 1  # gone before anybody else moves
-                sums["help"] += min(1, often) * brief * odds * point * (rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="SELF")
+                sums["help"] += min(1, often) * brief * odds * point * (rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="SELF", lasting=False)
                                                 or 3 * (kind in ("movement", "resistance", "ac_bonus"))) * row.get("turns", 1) ** 0.7
             elif row.get("effects"):
                 self._add(sums, control, row["effects"], odds / 2, foes, weapon)
             else:
-                points = rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="HOSTILE_ENTITY")
+                points = rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="HOSTILE_ENTITY", lasting=False)
                 points *= odds * foes * point * row.get("turns", 1) ** 0.7 * (1.4 if row.get("repeat_save") else 1)
                 name = deed(row)
                 key = self.table["same_deed"].get(name, name)

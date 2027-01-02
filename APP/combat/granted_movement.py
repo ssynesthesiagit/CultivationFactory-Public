@@ -777,7 +777,8 @@ def walk_in_step(ctx: Any, row: dict[str, Any]) -> None:
 def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
     """"It uses its movement to move toward you by the safest available route" (``direction`` "toward" or "away"): the creature
     walks with its own movement, never into a danger it can see, and has no movement left afterwards. ``from`` "area": away from the
-    area's middle instead of the user; ``spends`` "reaction": it runs its Speed with its Reaction, and only if it has one."""
+    area's middle instead of the user; ``spends`` "reaction": it runs its Speed with its Reaction, and only if it has one;
+    ``dazed``: even one that is held or can't act walks, as far as its Speed would carry it otherwise, straight through any danger."""
     from .event_filters import _in_state
     from .gate2_runtime_models import Position
     from .typed_executor import condition_immune
@@ -808,9 +809,14 @@ def compelled_walk(ctx: Any, row: dict[str, Any]) -> None:
         from .reaction_spent import take
         take(engine, walker, ctx.source)
         walker.movement_remaining_ft = engine._effective_speed(walker)
-    toward = row["direction"] == "toward"
+    toward, dazed = row["direction"] == "toward", row.get("dazed")
     gap = lambda square: max(5, engine.grid.distance_ft(square, aim)) if toward else -engine.grid.distance_ft(square, aim)  # noqa: E731
-    routes = [move for move in engine._movement_candidates(walker) if gap(move.destination) < gap(walker.position) and not move.metadata["hazard_exposure"]]
+    routes = [move for move in engine._movement_candidates(walker, movement_grant_ft=walker.speed_ft if dazed else None)
+              if gap(move.destination) < gap(walker.position) and (dazed or not move.metadata["hazard_exposure"])]
+    if dazed:
+        if routes:
+            move(engine, walker, min(routes, key=lambda one: (gap(one.destination), one.movement_cost_ft)), ctx.intent, walker.speed_ft, [], nonprovoking=True)
+        return
     if routes:
         best = min(routes, key=lambda move: (gap(move.destination), len(move.metadata["reaction_exposure"]), move.movement_cost_ft))
         engine._resolve_movement(walker, best, ctx.intent or engine._active_intent)
@@ -1573,7 +1579,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         excluded += tuple(w.entity_id for w in engine.state.actors.values() if w is not ctx.target and _in_state(engine, actor, w, group))
         exempt = f" Creatures you {group} cannot make Opportunity Attacks against you during this step."
     # Nobody asked: it stays, unless the walk leads through foes (a technique that lets it pass creatures).
-    foes = {other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)}
+    foes = {other.position for other in engine.state.actors.values() if other.active and other.current_hp > 0 and opposed(other, actor)}
     best = max(options, key=lambda key: (len(foes.intersection(options[key].canonical_path)), -options[key].movement_cost_ft))
     preferred = best if foes.intersection(options[best].canonical_path) else stay
     if row.get('now') and (row.get('way') or row.get('closer') or row.get('where') or row.get('beside_target') or row.get('carry_held') or row.get('exact_cell') or row.get('this_save') or row.get('carry_target') or row.get('prefer_distance')):
@@ -1583,7 +1589,8 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         else:
             preferred = max(options, key=lambda key: engine.grid.distance_ft(actor.position, options[key].destination))
     if row.get("prefer_enemy") and foes:
-        preferred = min(options, key=lambda k: min(engine.grid.distance_ft(options[k].destination, f) for f in foes))
+        spots = {stay: actor.position, **{key: c.destination for key, c in options.items()}}  # beside one already: it stays
+        preferred = min(spots, key=lambda k: min(engine.grid.distance_ft(spots[k], f) for f in foes))
     if row.get("obstacle") or row.get("exact_distance"):
         preferred = best
     if 'offer' in row:

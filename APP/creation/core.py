@@ -5,7 +5,7 @@ from typing import Any
 
 from combat.realm_bands import TOP, realm_of
 
-from . import gu, sheet
+from . import gun, sheet
 from .dice import Dice
 from .forging import Forge
 from .immortal import Workshop
@@ -43,8 +43,8 @@ def _walk(rules: Rules, draft: dict[str, Any], **how: Any) -> Walk:
 def bench(walk):
     land = None
     for cl in range(21, walk.level + 1):
-        land = gu.growing(land, walk.choices, cl)
-    return gu.Joined(walk.level, gu.stock(walk.choices, walk.level, walk.draft.get("id")), land)
+        land = gun.growing(land, walk.choices, cl)
+    return gun.Joined(walk.level, gun.stock(walk.choices, walk.level, walk.draft.get("id")), land)
 
 
 def _whole(walk: Walk) -> dict[str, Any]:

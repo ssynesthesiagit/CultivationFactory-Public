@@ -1,7 +1,7 @@
 """Weapon arts, seals, shields and stolen things: one test per shared rule, each with what must not happen."""
 import pytest
 
-from combat import needle, save_context, typed_executor
+from combat import needle, save_context, typed_executor, zones
 from combat.gate2_runtime_models import Position, ReactionDecision
 from combat.paid_relocation import Destination
 from tests.athletics_sweep_support import BOW_KIT
@@ -301,3 +301,101 @@ def test_a_fighter_downed_by_declaring_a_bonus_action_cannot_finish_it():
     f.me.current_hp = 1
     press(f, "Frost-Sheathed Guard", ALLY, dice=(4, 4, 4))
     assert f.me.current_hp == 0 and not f.ally.temporary_hp
+
+
+def turn_of(f, who, *dice):
+    """Everybody ends their turn until it is this fighter's; the dice are the next ones rolled."""
+    script(f.e, [*dice, *[2] * 60])
+    for _ in range(4):
+        end_turn(f)
+        if f.e.deciding_actor().entity_id == who:
+            return
+
+
+def arena(*mine, stone=True, **places):
+    f = rivals(*mine)
+    f.e.battlefield_document = {"base_ground": "stone" if stone else "wood", "grounds": []}
+    for who, (x, y) in places.items():
+        getattr(f, who).position = Position(x=x, y=y)
+    return f
+
+
+# Why: the dice of a blow grow with the marks it spends.
+def test_marks_spent_scale_the_dice():
+    f = arena("now_it_has_reached_the_heart")
+    dose = {"type": "mark", "mark": "Dose Mark", "applies_to": "target", "stacking": "PB", "duration": {"kind": "until_end_of_scene"}}
+    run(f, ALLY, *[dose] * 4)
+    press(f, "Now It Has Reached the Heart", ALLY, dice=[1, *[8] * 14])
+    assert f.ally.current_hp == 900 - (6 + 4 * 2) * 8 and bears(f.ally, "paralyzed")
+    run(f, ALLY, dose)
+    press(f, "Now It Has Reached the Heart", ALLY, dice=[1, *[8] * 8])
+    assert f.ally.current_hp == 900 - 112 - (6 + 2) * 8
+
+
+# Why: a lasting art asks its question at the start of each of its maker's turns, not only when it is cast.
+def test_a_lasting_art_asks_at_each_turn_start():
+    f = arena("the_pulse_you_keep_for_later")
+    f.foe.team_id, f.foe.position = f.me.team_id, Position(x=3, y=5)
+    run(f, FOE, {"type": "mark", "mark": "Pulse Seal", "applies_to": "target", "duration": {"kind": "until_end_of_scene"}})
+    press(f, "The Pulse You Keep for Later", dice=[8] * 7, pick=["Keep"])
+    assert f.foe.current_hp == 900
+    with picking("Give"):
+        turn_of(f, ME, *[1] * 7)
+    given = f.foe.current_hp - 900
+    with picking("Keep"):
+        turn_of(f, ME, *[1] * 7)
+    assert given > 7 * 9 and f.foe.current_hp == 900 + given
+
+
+# Why: whoever is inside a creature is out of everybody's reach, still hurts it, and comes out when it coughs.
+def test_inside_a_creature_until_it_saves():
+    f = arena("live_in_its_lungs")
+    run(f, ALLY, {"type": "mark", "mark": "Smoke Trace", "applies_to": "target", "duration": {"kind": "until_end_of_scene"}})
+    press(f, "Live in Its Lungs", ALLY, dice=[1])
+    ready(f.e)
+    assert not any({ALLY, FOE} & set(c.target_ids) for c in f.e.legal_candidates() if "Hard Way" not in c.display_name)
+    turn_of(f, ALLY, *[8] * 10)
+    assert f.ally.current_hp == 900 - 80 and f.me.concentration
+    script(f.e, [20] * 5)
+    end_turn(f)
+    assert not f.me.concentration and not bears(f.ally, "silenced")
+
+
+# Why: a burning Domain is clear air until its maker's next turn and then smoke again, without being cast anew.
+def test_an_area_can_be_put_out_for_a_round():
+    f = arena("give_it_a_spark", "court_of_hidden_witnesses_domain", ally=(8, 6))
+    press(f, "Smoke Domain", at=(8, 6))
+    smoke = lambda: [len(z.affected_cells) for z in zones.typed_zones(f.e)]  # noqa: E731
+    before = smoke()
+    press(f, "Give It a Spark", dice=[1, 1, *[8] * 14])
+    assert f.ally.current_hp == 900 - 14 * 8 and sum(smoke()) == 0 and f.me.concentration
+    turn_of(f, ME)
+    assert smoke() == before
+
+
+# Why: a line of light catches who crosses it between two squares and who it is dragged over; the lines need stone.
+@pytest.mark.parametrize("stone", [True, False])
+def test_a_line_between_two_seals(stone):
+    f = arena("light_between_the_seals", stone=stone, ally=(8, 8))
+    press(f, "Light Between the Seals", pick=["at 5,5", "at 11,11"])
+    turn_of(f, ALLY, 1, *[8] * 7)
+    assert f.ally.current_hp == 900 - (56 if stone else 0)  # it starts its turn on the line
+    f.ally.position = Position(x=8, y=7)
+    turn_of(f, ME)
+    turn_of(f, ALLY, 1, *[8] * 7)
+    step = next(c for c in f.e.legal_candidates() if c.kind == "MOVE" and c.destination == Position(x=7, y=8))
+    f.e.execute_intent(ActionIntent(intent_id="step", decision_id=step.decision_id, candidate_id=step.candidate_id, state_version=step.state_version,
+                                    actor_id=ALLY, destination=step.destination))
+    assert f.ally.current_hp == 900 - (112 if stone else 0)  # from one side to the other, between two lit squares
+
+
+# Why: an area laid now goes off at the start of its maker's next turn, and the ground beside a Seal holds still.
+def test_the_ground_turns_over_except_beside_a_seal():
+    f = arena("the_dragon_turns_over", me=(1, 6), ally=(3, 6), foe=(13, 8))
+    f.foe.maximum_hp = f.foe.current_hp = 900
+    press(f, "Source Seal", at=(2, 6))
+    press(f, "The Dragon Turns Over", at=(9, 6))
+    end_turn(f)
+    assert f.foe.current_hp == 900
+    turn_of(f, ME, *[1] * 60)
+    assert f.me.current_hp == f.ally.current_hp == 900 and f.foe.current_hp == 900 - 18 and bears(f.foe, "prone")

@@ -2999,5 +2999,265 @@
     "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#mass_tame"
    ]
   }
+ },
+ "tianxia.talent.beastmastery.two_jaws_one_bone_pack_joint_action": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "with 5 beast_ally"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        11,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "lasts_while": [
+        "within 5",
+        "with 5 beast_ally"
+       ],
+       "label": "Seized between two jaws"
+      },
+      "repeat_save": {
+       "ability": "str",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 5,
+      "requires_state": [
+       "affected by two_jaws_one_bone_pack_joint_action"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.every_hoof_in_the_valley_pack": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 120,
+   "width_ft": 20,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 9,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        9,
+        8
+       ],
+       [
+        15,
+        40,
+        12,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "run_over_by_the_herd",
+    "label": "Run over by the herd",
+    "applies_to": "enemies_in_area",
+    "duration": "turn"
+   },
+   {
+    "type": "extra_targets",
+    "applies_to": "self",
+    "who": "ally",
+    "count": "any",
+    "each": true,
+    "choose": false,
+    "range_ft": 30,
+    "requires_state": [
+     "my beast_ally"
+    ],
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "chooser": "target",
+      "distance_ft": 120,
+      "no_opportunity_attacks": true,
+      "to_strike": "run_over_by_the_herd",
+      "optional": true,
+      "on_arrival": [
+       {
+        "type": "granted_weapon_attack",
+        "by": "target",
+        "at": "any",
+        "against": "run_over_by_the_herd",
+        "unarmed": "too",
+        "melee": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

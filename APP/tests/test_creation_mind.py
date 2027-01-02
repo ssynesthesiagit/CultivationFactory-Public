@@ -97,13 +97,13 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         mind.imagine(rules, draft, heard.append, deepseek)
 
 
-def test_what_the_ai_designs_for_a_gu_keeper_is_legal_whole_and_has_moves_of_several_gu(catalog_environment, monkeypatch):
+def test_what_the_ai_designs_for_a_gun_keeper_is_legal_whole_and_has_moves_of_several_gun(catalog_environment, monkeypatch):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     qwen, deepseek = (next(row for row in models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
     for level, model, hand in ((9, qwen, writer), (33, deepseek, careless)):
         random.seed(level)
         monkeypatch.setattr(models, "ask", hand(random.Random(level)))
-        draft = {"id": "x", "level": level, "power": "supporting", "idea": "a Gu keeper who cooks", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
+        draft = {"id": "x", "level": level, "power": "supporting", "idea": "a Gun keeper who cooks", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
         heard = []
         made = mind.imagine(rules, draft, heard.append, model)
         walk = Walk(rules, rules.menus, made)
@@ -336,10 +336,11 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     table.undo_level(made)
 
     # When the Aspects they know have no art left, the level's own art waits; it is owed as soon as another Aspect has one for them.
-    water = "tianxia.aspect.water"  # ten arts below level 10, including one learned through training
+    water = "tianxia.aspect.water"  # eleven arts below level 10, including two learned through training
     before = next(row for one in menus.backgrounds for row in menus.routes(one["id"]) if row["canonical_aspect_id"] == water)
     chosen = {"path": ["tianxia.path.spirit_awakening"], "aspect": [water], "background_talent": [before["background_talent_choice_id"]], **{f"training:{cl}": [] for cl in range(1, 8)}}
     chosen["training:5"] = ["tianxia.talent.water.the_pool_counts_feet"]
+    chosen["training:6"] = ["tianxia.talent.water.the_wave_comes_home"]
     few = state.creation.make(core.fill(rules, {"id": "few", "level": 7, "power": "heroic", "choices": chosen}, seed=3))
     leveling.rise(few, 8, leveling.look(few, 8, {"training:8": []}, fill=True)["choices"])
     assert leveling.stand(few)["saved"]["levels"][-1]["waiting"] == 1

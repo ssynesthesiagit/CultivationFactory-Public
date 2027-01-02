@@ -89,6 +89,10 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
 **Trigger:** You or an ally within range is hit by an attack roll
 A pane of golden Ward Qi snaps into place. The creature that was hit gains **`+5 AC`** until the start of its next turn, including against the triggering attack, which misses if the new AC is higher than its roll. It needs no Aegis on the creature and spends none.
 
+### Every Crack Is Signed *(Aegis)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Self (60-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+While this lasts, each attack that hits a bearer of your **Aegis** deals **`1d8` + `PB`** less damage (`2d8` CL 10, `3d8` CL 15), and the attacker leaves one crack in the ward, up to `PB` cracks each. As an Action on a later turn, let the cracks burst. Each enemy within 120 feet that left any makes a Charisma save, taking **`3d8` Force damage** for each of its own cracks, or half on a success. The art then ends.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -109,7 +113,7 @@ A pane of golden Ward Qi snaps into place. The creature that was hit gains **`+5
 - **Heaven-Sheltering Aegis *(Prereq: Armored Aegis, Bulwark, Luck; Action Touch, 1 min No Conc, 12 CP, 1/LR)*:** Cloak yourself or one willing ally in an exalted sovereign halo:
   - Base **AC = Cultivation Save DC + 2** (shields still stack), **Advantage on all saving throws**, and **Resistance to ALL damage**.
   - Once during the minute, if the bearer would drop to **0 HP**, they drop to **1 HP** instead (and gain `25` Temp HP) and the Aegis shines on for 1 more round before fading.
-- **Citadel of One Breath *(Ward; Prereq: Barrier Ward, Greater Barrier, Buttress; Reaction when your Barrier would break, 10 CP, 1/LR)*:** The Barrier refuses to fall—remaining at **1 HP** and becoming **indestructible** until the start of your next turn (cannot lose HP, cannot be shoved, blocks teleportation unless beating your Save DC, and reflects `4d10` Force to attackers).
+- **Citadel of One Breath *(Ward; Prereq: Barrier Ward, Greater Barrier, Buttress; Reaction when your Barrier would break, 10 CP, 1/LR)*:** The Barrier refuses to fall—remaining at **1 HP** and becoming **indestructible** until the start of your next turn (cannot lose HP, cannot be shoved, blocks teleportation unless beating your Save DC, and reflects `10d10` Force to attackers).
 - **Unplottable *(Aegis; Prereq: Obscurity, +3 CP)*:** Bearer becomes completely invisible to scrying, divination, supernatural tracking, True Sight of alignment/type, and area scans.
 
 ---

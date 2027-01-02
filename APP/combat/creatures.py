@@ -44,7 +44,8 @@ FEATURES = {  # what a wild cultivator has of its Path, from which Cultivation L
     "Body": {"iron_fist": 1, "stomping_step": 1, "stamina_guard": 2, "extra_attack": 5, "body_tempering": 5, "refined_iron_fist": 5, "core_tempering_expression": 10,
              "extra_attack_improvement": 11, "blood_pump": 15, "heavenly_fist": 17, "perfected_core_tempering": 17, "immortal_body": 20},
     "Qi": {"qi_sensing": 1, "qi_technique_potency": 1, "qi_armor": 5, "golden_core_form": 10, "golden_core_efficiency": 11, "nascent_soul": 15, "perfected_golden_core": 17, "immortal_of_qi": 20},
-    "Spirit": {"spiritual_sense": 1, "soulward_response": 1, "soul_armor": 11, "immortal_spirit": 20}}
+    "Spirit": {"spiritual_sense": 1, "soulward_response": 1, "the_mark_goes_deeper": 1, "slip_the_flesh": 2, "domain_pressure": 5, "the_soul_leaves_last": 5, "half_out_of_the_world": 7, "soul_armor": 11,
+               "immortal_spirit": 20}}
 CHOICES = {BODY_REFINING + ".feature.core_tempering_expression": {"choice": "blood_furnace"}, QI_CULTIVATION + ".feature.golden_core_form": {"choice": "stable"}}
 HEAD = re.compile(r"(?:(?:^|(?<=\n))([^.\n(—]{2,60}?)|(?<=[.!”] )([A-Z][\w’'-]*(?: (?:of|the|under|and|to|in|for|from|with|a|[A-Z][\w’'-]*))*))(?: \(([^)]*)\))?(?:\.| —) ")
 ROLL = re.compile(r"(Melee|Ranged|Melee or Ranged) Attack Roll: \+(\d+)[^,]*, (?:reach (\d+))?(?:[^:]*?range (\d+)(?:/(\d+))?)?[^:]*Hit: ")
@@ -84,8 +85,8 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
     least, strength = _strength(body, template)
     if great:
         group = "Great beast"
-    elif animal in beast.GU_WILDS:
-        group = "Gu Wilds"
+    elif animal in beast.GUN_WILDS:
+        group = "Gun Wilds"
     elif animal in beast.DESERT:
         group = "Desert dead"
     if divine:
@@ -150,7 +151,7 @@ def _built_card(creature: dict[str, Any]) -> dict[str, Any]:
         card["line"] += " · " + creature["body"]["sign"]
     if nest := creature.get("infestation"):
         card["cultivation_level"] = nest["level"]
-        card["line"] = card["line"].replace(" · ", f" · {nest['stage'].title()}, Gu of CL {nest['level']} · ", 1)
+        card["line"] = card["line"].replace(" · ", f" · {nest['stage'].title()}, Gun of CL {nest['level']} · ", 1)
     return card
 
 
@@ -407,7 +408,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
     key = cultivation["key"] if cultivation else body["attack_key"] or "STR"
     features = [f"{path}.feature.{name}" for name, since in FEATURES.get(cultivation["path"], {}).items() if level >= since] if cultivation else []
     page = {
-        **({"gu": made.pop("gu")} if "gu" in made else {}),
+        **({"gun": made.pop("gun")} if "gun" in made else {}),
         "identity": {"display_name": made["name"], "name": made["name"], "species": body["name"], "creature_types": made["creature_types"], "size": body["size"], "cultivation_level": level,
                      "realm": cultivation["realm"] if cultivation else None, "key_ability": key, "proficiency_bonus": body["pb"], "path_id": path, "path_ids": [path] if path else [],
                      "paths": [{"path_id": path, "effective_cl": level, "key_ability": key}] if path else []},

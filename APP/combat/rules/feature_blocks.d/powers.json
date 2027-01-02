@@ -115,7 +115,7 @@
     {
      "block": "made_weapon",
      "while": "sketched_mace",
-     "weapon": "tianxia.mortal.weapon.gu_duo",
+     "weapon": "tianxia.mortal.weapon.gun_duo",
      "name": "Sketched Mace",
      "keeps_compiling": true
     },
@@ -1816,6 +1816,9 @@
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.immortal_treasure_body": {
    "block": "life_state", "kind": "reforge", "while": "immortal_treasure_body"
+  },
+  "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper": {
+   "block": "mark_caps", "deepens": {"Resonance": 3}, "grows": {"Resonance": [[2, {"rule": {"no_reactions": true}}]]}
   },
   "tianxia.path.spirit_awakening.feature.immortal_spirit": {
    "also": [{"block": "life_state", "kind": "unbodied", "fragment": "soul_fragment"}],
@@ -9933,6 +9936,11 @@
   "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
    "block": "trap_rules",
    "limit": "pb"
+  },
+  "tianxia.talent.trap.the_floor_tilts": {
+   "block": "trap_rules",
+   "while": "the_floor_tilts",
+   "stays": true
   },
   "tianxia.talent.trap.court_of_the_hidden_nail_domain": {
    "block": "trap_rules",

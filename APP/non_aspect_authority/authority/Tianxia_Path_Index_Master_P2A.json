@@ -2,7 +2,7 @@
   "schema_version": "HF05ZVK-R1F.PathIndexMaster.P2A.v1",
   "release": "Phase 2A — Machine-Readable Path Indexes",
   "canonical_path_count": 5,
-  "canonical_feature_count": 154,
+  "canonical_feature_count": 158,
   "paths": [
     {
       "canonical_id": "tianxia.path.body_refining",
@@ -102,8 +102,8 @@
       "introduction": "Open Wheels in your body to move, protect allies and strike. Choose Constitution or Wisdom."
     },
     {
-      "canonical_id": "tianxia.path.gu",
-      "display_name": "Gu",
+      "canonical_id": "tianxia.path.gun",
+      "display_name": "Gun",
       "publication_revision": "R1",
       "key_ability": {
         "options": [
@@ -115,10 +115,10 @@
       "hit_die": "d8",
       "resource_id": "tianxia.resource.nectar",
       "resource_name": "Nectar",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source": {
-        "factory_path": "authority/bible/01_cultivators_handbook/06b_gu.md",
-        "corpus_path": "authority/bible/01_cultivators_handbook/06b_gu.md",
+        "factory_path": "authority/bible/01_cultivators_handbook/06b_gun.md",
+        "corpus_path": "authority/bible/01_cultivators_handbook/06b_gun.md",
         "sha256": "076b94ae67746888e7b30eb08e2f0e146ee7ecf1863ad9d7e045cde8cbd3087c",
         "bytes": 18072,
         "line_count": 267
@@ -676,8 +676,8 @@
       ],
       "feature_kind": "anchor_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 146,
-      "source_line_end": 171
+      "source_line_start": 16,
+      "source_line_end": 26
     },
     "tianxia.path.spirit_awakening.feature.soulward_response": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -689,8 +689,8 @@
       ],
       "feature_kind": "defensive_discipline",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 278,
-      "source_line_end": 300
+      "source_line_start": 59,
+      "source_line_end": 61
     },
     "tianxia.path.spirit_awakening.feature.spiritual_sense": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -702,8 +702,8 @@
       ],
       "feature_kind": "sense_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 301,
-      "source_line_end": 349
+      "source_line_start": 63,
+      "source_line_end": 67
     },
     "tianxia.path.spirit_awakening.feature.mind_spike": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -715,8 +715,8 @@
       ],
       "feature_kind": "attack_chassis",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 350,
-      "source_line_end": 381
+      "source_line_start": 69,
+      "source_line_end": 74
     },
     "tianxia.path.spirit_awakening.feature.soul_gaze": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -728,8 +728,8 @@
       ],
       "feature_kind": "sense_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 382,
-      "source_line_end": 414
+      "source_line_start": 97,
+      "source_line_end": 100
     },
     "tianxia.path.spirit_awakening.feature.spirit_awakening_subpath": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -741,8 +741,8 @@
       ],
       "feature_kind": "subpath_selection",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 259,
-      "source_line_end": 277
+      "source_line_start": 102,
+      "source_line_end": 103
     },
     "tianxia.path.spirit_awakening.feature.ability_score_improvement_or_cultivation_insight": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -754,12 +754,17 @@
         8,
         12,
         16,
-        19
+        19,
+        22,
+        26,
+        30,
+        34,
+        38
       ],
       "feature_kind": "advancement_choice",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 242,
-      "source_line_end": 258
+      "source_line_start": 30,
+      "source_line_end": 53
     },
     "tianxia.path.spirit_awakening.feature.domain_pressure": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -771,8 +776,8 @@
       ],
       "feature_kind": "area_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 415,
-      "source_line_end": 437
+      "source_line_start": 105,
+      "source_line_end": 109
     },
     "tianxia.path.spirit_awakening.feature.subpath_feature": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -789,8 +794,8 @@
       ],
       "feature_kind": "subpath_feature_slot",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 259,
-      "source_line_end": 277
+      "source_line_start": 102,
+      "source_line_end": 103
     },
     "tianxia.path.spirit_awakening.feature.astral_projection": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -802,8 +807,8 @@
       ],
       "feature_kind": "projection_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 438,
-      "source_line_end": 492
+      "source_line_start": 116,
+      "source_line_end": 121
     },
     "tianxia.path.spirit_awakening.feature.soul_vessel": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -815,8 +820,8 @@
       ],
       "feature_kind": "asset_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 493,
-      "source_line_end": 564
+      "source_line_start": 130,
+      "source_line_end": 136
     },
     "tianxia.path.spirit_awakening.feature.soul_armor": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -828,8 +833,8 @@
       ],
       "feature_kind": "defensive_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 565,
-      "source_line_end": 582
+      "source_line_start": 138,
+      "source_line_end": 141
     },
     "tianxia.path.spirit_awakening.feature.spiritual_exorcism": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -841,8 +846,8 @@
       ],
       "feature_kind": "procedure_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 583,
-      "source_line_end": 672
+      "source_line_start": 143,
+      "source_line_end": 151
     },
     "tianxia.path.spirit_awakening.feature.domain_manifestation": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -854,8 +859,8 @@
       ],
       "feature_kind": "domain_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 673,
-      "source_line_end": 728
+      "source_line_start": 153,
+      "source_line_end": 160
     },
     "tianxia.path.spirit_awakening.feature.soul_splitting": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -867,8 +872,8 @@
       ],
       "feature_kind": "fragment_feature",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 729,
-      "source_line_end": 790
+      "source_line_start": 162,
+      "source_line_end": 170
     },
     "tianxia.path.spirit_awakening.feature.immortal_spirit": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -880,8 +885,8 @@
       ],
       "feature_kind": "capstone",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 791,
-      "source_line_end": 881
+      "source_line_start": 172,
+      "source_line_end": 177
     },
     "tianxia.path.body_refining.feature.the_ground_walks_with_you": {
       "path_id": "tianxia.path.body_refining",
@@ -997,8 +1002,8 @@
       ],
       "feature_kind": "path_gift",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 151,
-      "source_line_end": 152
+      "source_line_start": 185,
+      "source_line_end": 186
     },
     "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -1010,8 +1015,8 @@
       ],
       "feature_kind": "path_gift",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 154,
-      "source_line_end": 155
+      "source_line_start": 188,
+      "source_line_end": 189
     },
     "tianxia.path.spirit_awakening.feature.the_fragment_stands_in": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -1023,8 +1028,8 @@
       ],
       "feature_kind": "path_gift",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 157,
-      "source_line_end": 158
+      "source_line_start": 191,
+      "source_line_end": 192
     },
     "tianxia.path.spirit_awakening.feature.every_name_in_the_world": {
       "path_id": "tianxia.path.spirit_awakening",
@@ -1036,8 +1041,8 @@
       ],
       "feature_kind": "path_gift",
       "index_file": "spirit_awakening.path_index.p2a.json",
-      "source_line_start": 160,
-      "source_line_end": 163
+      "source_line_start": 194,
+      "source_line_end": 197
     },
     "tianxia.path.chakra.feature.sink_the_heel": {
       "path_id": "tianxia.path.chakra",
@@ -1690,87 +1695,87 @@
       "feature_kind": "path_feature",
       "index_file": "chakra.path_index.p2a.json"
     },
-    "tianxia.path.gu.feature.the_open_dantian": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.the_open_dantian": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "The Open Dantian",
       "minimum_cl": 1,
       "granted_at_cl": [
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 154,
       "source_line_end": 157
     },
-    "tianxia.path.gu.feature.heart_gu": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
-      "display_name": "Heart Gu",
+    "tianxia.path.gun.feature.heart_gun": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
+      "display_name": "Heart Gun",
       "minimum_cl": 1,
       "granted_at_cl": [
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 158,
       "source_line_end": 164
     },
-    "tianxia.path.gu.feature.shed_husk": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.shed_husk": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Shed Husk",
       "minimum_cl": 1,
       "granted_at_cl": [
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 165,
       "source_line_end": 169
     },
-    "tianxia.path.gu.feature.keepers_ear": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.keepers_ear": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Keeper's Ear",
       "minimum_cl": 1,
       "granted_at_cl": [
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 170,
       "source_line_end": 176
     },
-    "tianxia.path.gu.feature.quick_jar": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.quick_jar": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Quick Jar",
       "minimum_cl": 2,
       "granted_at_cl": [
         2
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 177,
       "source_line_end": 181
     },
-    "tianxia.path.gu.feature.gu_subpath": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
-      "display_name": "Gu Subpath",
+    "tianxia.path.gun.feature.gun_subpath": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
+      "display_name": "Gun Subpath",
       "minimum_cl": 3,
       "granted_at_cl": [
         3
       ],
       "feature_kind": "subpath_selection",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 182,
       "source_line_end": 185
     },
-    "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.ability_score_improvement_or_cultivation_insight": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Ability Score Improvement or Cultivation Insight",
       "minimum_cl": 4,
       "granted_at_cl": [
@@ -1786,39 +1791,39 @@
         38
       ],
       "feature_kind": "advancement_choice",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 62,
       "source_line_end": 90
     },
-    "tianxia.path.gu.feature.second_call": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.second_call": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Second Call",
       "minimum_cl": 5,
       "granted_at_cl": [
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 186,
       "source_line_end": 190
     },
-    "tianxia.path.gu.feature.burn_bright": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.burn_bright": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Burn Bright",
       "minimum_cl": 5,
       "granted_at_cl": [
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 191,
       "source_line_end": 195
     },
-    "tianxia.path.gu.feature.subpath_feature": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.subpath_feature": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Subpath Feature",
       "minimum_cl": 6,
       "granted_at_cl": [
@@ -1830,282 +1835,334 @@
         33
       ],
       "feature_kind": "subpath_feature_slot",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 182,
       "source_line_end": 185
     },
-    "tianxia.path.gu.feature.joined_moves": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.joined_moves": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Joined Moves",
       "minimum_cl": 7,
       "granted_at_cl": [
         7
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 204,
       "source_line_end": 214
     },
-    "tianxia.path.gu.feature.brood_jar": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.brood_jar": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Brood Jar",
       "minimum_cl": 9,
       "granted_at_cl": [
         9
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 215,
       "source_line_end": 218
     },
-    "tianxia.path.gu.feature.crowned_heart": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.crowned_heart": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Crowned Heart",
       "minimum_cl": 10,
       "granted_at_cl": [
         10
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 219,
       "source_line_end": 226
     },
-    "tianxia.path.gu.feature.third_call": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.third_call": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Third Call",
       "minimum_cl": 11,
       "granted_at_cl": [
         11
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 227,
       "source_line_end": 231
     },
-    "tianxia.path.gu.feature.far_mouth": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.far_mouth": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Far Mouth",
       "minimum_cl": 13,
       "granted_at_cl": [
         13
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 232,
       "source_line_end": 236
     },
-    "tianxia.path.gu.feature.two_hearts": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.two_hearts": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Two Hearts",
       "minimum_cl": 15,
       "granted_at_cl": [
         15
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 237,
       "source_line_end": 240
     },
-    "tianxia.path.gu.feature.perfected_heart_old_companions": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.perfected_heart_old_companions": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Perfected Heart, Old Companions",
       "minimum_cl": 17,
       "granted_at_cl": [
         17
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 241,
       "source_line_end": 245
     },
-    "tianxia.path.gu.feature.immortal_of_the_wilds": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.immortal_of_the_wilds": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Immortal of the Wilds",
       "minimum_cl": 20,
       "granted_at_cl": [
         20
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 246,
       "source_line_end": 251
     },
-    "tianxia.path.gu.feature.amber": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.amber": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Amber",
       "minimum_cl": 1,
       "granted_at_cl": [
         1
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 131,
       "source_line_end": 137
     },
-    "tianxia.path.gu.feature.family_ties": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.family_ties": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Family Ties",
       "minimum_cl": 5,
       "granted_at_cl": [
         5
       ],
       "feature_kind": "path_feature",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 196,
       "source_line_end": 203
     },
-    "tianxia.path.gu.feature.the_inner_land": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.the_inner_land": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "The Inner Land",
       "minimum_cl": 21,
       "granted_at_cl": [
         21
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 25,
       "source_line_end": 43
     },
-    "tianxia.path.gu.feature.honey": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.honey": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Honey",
       "minimum_cl": 21,
       "granted_at_cl": [
         21
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 44,
       "source_line_end": 54
     },
-    "tianxia.path.gu.feature.grain": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.grain": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Grain",
       "minimum_cl": 21,
       "granted_at_cl": [
         21
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 55,
       "source_line_end": 72
     },
-    "tianxia.path.gu.feature.undying_gu": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
-      "display_name": "Immortal Gu",
+    "tianxia.path.gun.feature.undying_gun": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
+      "display_name": "Immortal Gun",
       "minimum_cl": 21,
       "granted_at_cl": [
         21
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 73,
       "source_line_end": 101
     },
-    "tianxia.path.gu.feature.the_closed_valley": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.the_closed_valley": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "The Closed Valley",
       "minimum_cl": 26,
       "granted_at_cl": [
         26
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 110,
       "source_line_end": 123
     },
-    "tianxia.path.gu.feature.back_door": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.back_door": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Back Door",
       "minimum_cl": 26,
       "granted_at_cl": [
         26
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 124,
       "source_line_end": 127
     },
-    "tianxia.path.gu.feature.step_inside": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.step_inside": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Step Inside",
       "minimum_cl": 31,
       "granted_at_cl": [
         31
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 128,
       "source_line_end": 134
     },
-    "tianxia.path.gu.feature.another_hand": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.another_hand": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Another Hand",
       "minimum_cl": 31,
       "granted_at_cl": [
         31
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 135,
       "source_line_end": 138
     },
-    "tianxia.path.gu.feature.the_valley_obeys": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.the_valley_obeys": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "The Valley Obeys",
       "minimum_cl": 36,
       "granted_at_cl": [
         36
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 139,
       "source_line_end": 142
     },
-    "tianxia.path.gu.feature.rooted_grain": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.rooted_grain": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "Rooted Grain",
       "minimum_cl": 36,
       "granted_at_cl": [
         36
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 143,
       "source_line_end": 146
     },
-    "tianxia.path.gu.feature.the_only_one": {
-      "path_id": "tianxia.path.gu",
-      "path_name": "Gu",
+    "tianxia.path.gun.feature.the_only_one": {
+      "path_id": "tianxia.path.gun",
+      "path_name": "Gun",
       "display_name": "The Only One",
       "minimum_cl": 40,
       "granted_at_cl": [
         40
       ],
       "feature_kind": "path_gift",
-      "index_file": "gu.path_index.p2a.json",
+      "index_file": "gun.path_index.p2a.json",
       "source_line_start": 147,
       "source_line_end": 154
+    },
+    "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "The Mark Goes Deeper",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "feature_kind": "mark_feature",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 76,
+      "source_line_end": 89
+    },
+    "tianxia.path.spirit_awakening.feature.slip_the_flesh": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "Slip the Flesh",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "feature_kind": "defensive_discipline",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 91,
+      "source_line_end": 95
+    },
+    "tianxia.path.spirit_awakening.feature.the_soul_leaves_last": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "The Soul Leaves Last",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "feature_kind": "defensive_feature",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 111,
+      "source_line_end": 114
+    },
+    "tianxia.path.spirit_awakening.feature.half_out_of_the_world": {
+      "path_id": "tianxia.path.spirit_awakening",
+      "path_name": "Spirit Awakening",
+      "display_name": "Half Out of the World",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "feature_kind": "form_feature",
+      "index_file": "spirit_awakening.path_index.p2a.json",
+      "source_line_start": 123,
+      "source_line_end": 128
     }
   },
   "canonical_ids": {
@@ -2114,7 +2171,7 @@
       "tianxia.path.qi_cultivation",
       "tianxia.path.spirit_awakening",
       "tianxia.path.chakra",
-      "tianxia.path.gu"
+      "tianxia.path.gun"
     ],
     "features": [
       "tianxia.path.body_refining.feature.a_world_worn_as_skin",
@@ -2240,37 +2297,41 @@
       "tianxia.path.chakra.feature.first_breath",
       "tianxia.path.chakra.feature.rising_and_falling",
       "tianxia.path.chakra.feature.burning_blood",
-      "tianxia.path.gu.feature.ability_score_improvement_or_cultivation_insight",
-      "tianxia.path.gu.feature.brood_jar",
-      "tianxia.path.gu.feature.burn_bright",
-      "tianxia.path.gu.feature.crowned_heart",
-      "tianxia.path.gu.feature.far_mouth",
-      "tianxia.path.gu.feature.gu_subpath",
-      "tianxia.path.gu.feature.heart_gu",
-      "tianxia.path.gu.feature.immortal_of_the_wilds",
-      "tianxia.path.gu.feature.joined_moves",
-      "tianxia.path.gu.feature.keepers_ear",
-      "tianxia.path.gu.feature.perfected_heart_old_companions",
-      "tianxia.path.gu.feature.quick_jar",
-      "tianxia.path.gu.feature.second_call",
-      "tianxia.path.gu.feature.shed_husk",
-      "tianxia.path.gu.feature.subpath_feature",
-      "tianxia.path.gu.feature.the_open_dantian",
-      "tianxia.path.gu.feature.third_call",
-      "tianxia.path.gu.feature.two_hearts",
-      "tianxia.path.gu.feature.amber",
-      "tianxia.path.gu.feature.family_ties",
-      "tianxia.path.gu.feature.the_inner_land",
-      "tianxia.path.gu.feature.honey",
-      "tianxia.path.gu.feature.grain",
-      "tianxia.path.gu.feature.undying_gu",
-      "tianxia.path.gu.feature.the_closed_valley",
-      "tianxia.path.gu.feature.back_door",
-      "tianxia.path.gu.feature.step_inside",
-      "tianxia.path.gu.feature.another_hand",
-      "tianxia.path.gu.feature.the_valley_obeys",
-      "tianxia.path.gu.feature.rooted_grain",
-      "tianxia.path.gu.feature.the_only_one"
+      "tianxia.path.gun.feature.ability_score_improvement_or_cultivation_insight",
+      "tianxia.path.gun.feature.brood_jar",
+      "tianxia.path.gun.feature.burn_bright",
+      "tianxia.path.gun.feature.crowned_heart",
+      "tianxia.path.gun.feature.far_mouth",
+      "tianxia.path.gun.feature.gun_subpath",
+      "tianxia.path.gun.feature.heart_gun",
+      "tianxia.path.gun.feature.immortal_of_the_wilds",
+      "tianxia.path.gun.feature.joined_moves",
+      "tianxia.path.gun.feature.keepers_ear",
+      "tianxia.path.gun.feature.perfected_heart_old_companions",
+      "tianxia.path.gun.feature.quick_jar",
+      "tianxia.path.gun.feature.second_call",
+      "tianxia.path.gun.feature.shed_husk",
+      "tianxia.path.gun.feature.subpath_feature",
+      "tianxia.path.gun.feature.the_open_dantian",
+      "tianxia.path.gun.feature.third_call",
+      "tianxia.path.gun.feature.two_hearts",
+      "tianxia.path.gun.feature.amber",
+      "tianxia.path.gun.feature.family_ties",
+      "tianxia.path.gun.feature.the_inner_land",
+      "tianxia.path.gun.feature.honey",
+      "tianxia.path.gun.feature.grain",
+      "tianxia.path.gun.feature.undying_gun",
+      "tianxia.path.gun.feature.the_closed_valley",
+      "tianxia.path.gun.feature.back_door",
+      "tianxia.path.gun.feature.step_inside",
+      "tianxia.path.gun.feature.another_hand",
+      "tianxia.path.gun.feature.the_valley_obeys",
+      "tianxia.path.gun.feature.rooted_grain",
+      "tianxia.path.gun.feature.the_only_one",
+      "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper",
+      "tianxia.path.spirit_awakening.feature.slip_the_flesh",
+      "tianxia.path.spirit_awakening.feature.the_soul_leaves_last",
+      "tianxia.path.spirit_awakening.feature.half_out_of_the_world"
     ]
   },
   "authority": "Individual Path index records are machine-readable projections of the active canonical player Path chapters. The source chapters and authority manifest remain controlling."

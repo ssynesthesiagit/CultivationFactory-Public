@@ -145,7 +145,7 @@ The Swarm spreads through a 15-foot-radius cloud around its space until it chang
 ### Forget Your Shape
 **Action** | **Range:** 60 ft | **Cost:** 4 CP
 
-Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `6d8` Force damage (`8d8` CL 10, `10d8` CL 15) and its hands run together: until the end of its next turn it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
+Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `8d8` Force damage (`11d8` CL 10, `14d8` CL 15) and its hands run together: until the end of its next turn it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
 
 ### Spilled, Not Dead
 **When your Shape is destroyed** | **Range:** 60 ft
@@ -166,7 +166,7 @@ You may return to the form your Shape had just before. If you do, this Reshape c
 
 Distance and edges go soft around you.
 - **Your Shape** may step from any space in the Domain to any other open space in it at the start of its turn, and *Reshape* costs no CP while both of you are inside.
-- **Enemies** that start their turn inside make a Constitution save, taking `5d8` Force damage on a failure or half as much on a success. On a failure they also lose every damage Resistance until the start of their next turn.
+- **Enemies** that start their turn inside make a Constitution save, taking `7d8` Force damage (`9d8` CL 15) on a failure or half as much on a success. On a failure they also lose every damage Resistance until the start of their next turn.
 
 ### It Saw You Do That
 **Reaction** | **Range:** 60 ft | **Cost:** 4 CP | **Trigger:** An enemy you can see deals damage to you, an ally or your Shape
@@ -191,7 +191,7 @@ Your Shape has +2 AC and Advantage on all saving throws. Once per turn when it h
 ### Unfinished Ground
 **Action** | **Range:** 90 ft | **Area:** 20-ft radius | **Cost:** 6 CP
 
-A piece of the world forgets what it was for. Each creature of your choice in the area makes a Dexterity save, taking `9d8` Force damage on a failure or half as much on a success. Until the start of your next turn the area is Difficult Terrain for enemies, and walls, doors and Barriers inside it that are raised by a technique of a lower Source CL than yours have no substance.
+A piece of the world forgets what it was for. Each creature of your choice in the area makes a Dexterity save, taking `11d8` Force damage (`14d8` CL 15) on a failure or half as much on a success. Until the start of your next turn the area is Difficult Terrain for enemies, and walls, doors and Barriers inside it that are raised by a technique of a lower Source CL than yours have no substance.
 
 ---
 
@@ -214,7 +214,7 @@ Bore every Opening it has left. It wakes at once, and its Waking Burst deals an 
 ### Return to Clay
 **Action** | **Range:** 120 ft | **Cost:** 11 CP
 
-Take one creature back to before it was anyone. It makes a Charisma save. On a failure, it takes `12d10` Force damage and slumps into a faceless figure of wet clay, Incapacitated and with its Speed reduced to 10 feet, until the end of its next turn. On a success, it takes half as much damage and has Disadvantage on its next attack roll before the end of its next turn.
+Take one creature back to before it was anyone. It makes a Charisma save. On a failure, it takes `25d10` Force damage and slumps into a faceless figure of wet clay, Incapacitated and with its Speed reduced to 10 feet, until the end of its next turn. On a success, it takes half as much damage and has Disadvantage on its next attack roll before the end of its next turn.
 
 ### It Wears Your Face
 **Augment on Call a Shape or Reshape** | **Cost:** +8 CP

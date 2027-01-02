@@ -74,6 +74,10 @@ Slice a hair-thin spatial fault at one visible creature or object (ranged **Cult
 - **Anchor Seal *(10-min Ritual, Touch, 24 hours, 2 CP)*:** Create a **Spatial Anchor** on a fixed doorway, stone, mirror, or marker (max `PB` active).
 - **Sleeve of a Hundred Steps *(Prereq: Spatial Storage, Reaction, 1/SR)*:** Catch up to **20 feet** of falling or forced movement affecting you or an adjacent ally—bank it and spend it as free bonus movement before the end of your next turn.
 
+### The Longest Ten Paces *(Fold)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Fold distance into a 20-foot radius. For enemies inside, every foot costs four feet of movement, and nothing they aim at a creature reaches more than 5 feet away. You and your allies walk and strike through it as if it were ordinary ground. As a Bonus Action on a later turn, let the distance snap shut. Each enemy inside makes a Strength save, taking **`6d8` Force damage** (`8d8` CL 10, `11d8` CL 15) and being dragged to the middle on a failure, or half damage on a success. The art then ends.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -87,9 +91,9 @@ Local distance turns treacherous for everyone except you:
 ### Core Dimensional Arts
 **Prerequisite:** CL 10+
 - **Pocket Sanctuary *(1-hour Ritual, 8 hours, 8 CP)*:** Create a safe 20-ft extradimensional rest chamber with 1 visible entrance holding up to 10 Medium creatures.
-- **Phase Step *(Forbidden Fold, Bonus Action, 3 CP)*:** Until end of turn, pass through creatures and solid walls as Difficult Terrain, ignore Opportunity Attacks, resist B/P/S, and cannot be Grappled/Restrained (shunted out with `4d10` Force if ending inside solid matter).
+- **Phase Step *(Forbidden Fold, Bonus Action, 3 CP)*:** Until end of turn, pass through creatures and solid walls as Difficult Terrain, ignore Opportunity Attacks, resist B/P/S, and cannot be Grappled/Restrained (shunted out with `5d10` Force, `7d10` CL 15, if ending inside solid matter).
 - **Line-of-Sight Gate *(Prereq: Close Gate, Action, 120 ft, until end of next turn, 5 CP)*:** Suspend two **10-ft-wide portals** in open air at any angle.
-- **Spatial Severance *(Action, 90 ft, 5 CP)*:** Dex save (`8d8` Force, `10d8` CL 15; half on save) + **cannot teleport** until the end of your next turn (start of next turn on save).
+- **Spatial Severance *(Action, 90 ft, 5 CP)*:** Dex save (`12d8` Force, `15d8` CL 15; half on save) + **cannot teleport** until the end of your next turn (start of next turn on save).
 - **Fold Prison *(Action, 60 ft, Conc 1 min, 6 CP)*:** Cha save or trap a foe in a sealed spatial loop (**Incapacitated** and Total Cover from outside; repeats Cha save at end of each turn).
 - **Expand the Room *(Action, 30 ft, 10 min, 3 CP)*:** Double the interior floor space of any bounded chamber/wagon/courtyard (≤30-ft cube) without altering its exterior.
 
@@ -105,7 +109,7 @@ Local distance turns treacherous for everyone except you:
 
 ### Sovereign Dimensional Arts
 **Prerequisite:** CL 15+
-- **Exile Beyond the Horizon *(Forbidden, Action, 60 ft, Conc 1 min, 12 CP, 1/LR)*:** Cha save or **banish** one creature into a sealed pocket horizon for 1 minute (repeat Cha save at end of turn; on initial save, target still takes `4d10` Force and cannot teleport for 1 round).
+- **Exile Beyond the Horizon *(Forbidden, Action, 60 ft, Conc 1 min, 12 CP, 1/LR)*:** Cha save or **banish** one creature into a sealed pocket horizon for 1 minute (repeat Cha save at end of turn; on initial save, target still takes `10d10` Force and cannot teleport for 1 round).
 - **Anchor Gate *(Prereq: Anchor Seal, 10-min Ritual, 10 min duration, 8 CP)*:** Open a stable two-way portal between two of your Spatial Anchors up to **3 miles** apart (`5 miles` at CL 20).
 - **Sect Gate Network *(Prereq: Anchor Gate, Strategic Project, 8-hour Ritual)*:** Establish a permanent territorial sect gate network linking prepared Spatial Anchors (requires rare spatial jade, materials, and sect wards).
 - **Spatial Maze *(Action, 60 ft, 30-ft cube, Conc 1 min, 9 CP)*:** Enemies treat the cube as Difficult Terrain and moving >10 ft forces a Wis save or loops them right back to where they started.

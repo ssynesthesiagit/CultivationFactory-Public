@@ -35,7 +35,7 @@ wants: plants books
 - more | The Bitter Well | Men in straw overshoes occupy the whole bench where farmers wait to swear away a debt. Behind them the well rope hangs slack until the woman who owns the well calls for a judge.
 
 # People
-- host | Second Mayor Gu Fen | The Goose Yard | Yan's eldest disciple is sixty-three, handsome and quite grey. She carries equal loads on both arms and walks at a great pace. | Her husband sets men on the oath bench to keep the flooded farmers out. She needs a witness to the payments from the east ward seed lender before she will put her husband out.
+- host | Second Mayor Gun Fen | The Goose Yard | Yan's eldest disciple is sixty-three, handsome and quite grey. She carries equal loads on both arms and walks at a great pace. | Her husband sets men on the oath bench to keep the flooded farmers out. She needs a witness to the payments from the east ward seed lender before she will put her husband out.
 - clerk | Fu Wheatsheaf | The Hall of Measures | A mild man of forty with a great yellow beard. He calls the names of the fields and waits for volunteers. | He grew up in a fold below the well. His people want seed for ground that sees the sun once a year. He will trade an easy posting for an ear of the mayor's barley.
 - judge | Cui Zhongde | The Hall of Measures | A very small man of seventy with large bare feet. Every time the well rope moves he rolls up his trousers. | The woman below the bitter well has leave to appeal every finding. He goes down in the bucket to hear her. His predecessor refused and for a summer the whole town drank mud.
 - inn | Shen Big Apron | The Parted Goose | A red-haired widower of forty-five who can carry a roast goose in each hand and carve both at the table. | His late wife let the field behind the inn to her brother. He built upwards to pay for her funeral. His brother-in-law is claiming twice the land for the same rent.
@@ -69,7 +69,7 @@ The cook sets {name} on the board and goes down on one knee to look underneath. 
 ## Field Walker
 a green smock with a measuring cord wound round the waist and a bronze scraper
 A Walker can draw a boundary that holds until the next hearing. They eat at the disputed farm for as long as the case lasts and must work the share of whoever has to go into town to argue it.
-Gu Fen asks {name} for a foot of cord. She compares it with a foot marked out on the hall floor. When the ends agree she gives them the whole coil.
+Gun Fen asks {name} for a foot of cord. She compares it with a foot marked out on the hall floor. When the ends agree she gives them the whole coil.
 
 ## Giver of Seed
 a plum silk coat with green sleeves and a pair of little gold grain scales
@@ -77,7 +77,7 @@ They may lend from the mayor's bins and sit beside her to judge claims. At sowin
 The first mayor empties {name}'s drawer into her own bin. She invites them to take what they please from it and steps aside to let in a queue of farmers.
 
 # Masters
-## Second Mayor Gu Fen
+## Second Mayor Gun Fen
 The Turnip Press | Way of the Harvest | 9
 She sets a green head of barley between two ripe ones and has the pupil pass a hand over them. They must ripen the middle one without shaking a single grain from the others.
 Takes: Somebody who has gone gleaning after a widow and carried what they found to her house.
@@ -210,7 +210,7 @@ Twelve widows must show Hua Twice where their farms stood or Hedu keeps the isla
 # Trial
 is: a judgement on how much land a man who rented the noon shadow of an inn may claim now that the inn stands a storey higher
 words: judg\w*|shadow\w*|pebbles?|inn|goose|field|measur\w*|wells?|boundar\w*|mark\w*
-begins: {name} takes a basket of white pebbles from Gu Fen and follows the farmer and the innkeeper out into the field.
+begins: {name} takes a basket of white pebbles from Gun Fen and follows the farmer and the innkeeper out into the field.
 end: Hua Twice calls the last finding across the square, and {host}, comes to collect the stones and lead the new hands to the seed store
 ## The Goose Yard | noon
 The noon shadow cuts the field in two. At its edge a row of beehives stands open to the warmth. Halfway back to the inn the stumps of an old hedge run close to the line of the old shadow.

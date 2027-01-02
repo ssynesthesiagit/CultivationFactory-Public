@@ -298,6 +298,14 @@ def test_selects_a_step_to_open_a_sphere_on_two_visible_foes_without_catching_an
     assert not Ground(Turn(ctx, 2), 0).blast_at(step)
 
 
+@pytest.mark.parametrize("blows, better", [(12, "blade"), (40, "order")])
+def test_a_servants_blows_weigh_as_much_as_ones_own(blows, better):
+    """It called and commanded servants turn after turn while its own blade would have done twice as much."""
+    servant = fighter(OTHER, "us", 7).model_copy(update={"primary_combatant": False})
+    order = dict(damage=0, commands=blows, ready=True, range=60, costs=[], economy="ACTION")
+    assert chosen(situation({"blade": strike(20), "order": order}, friends=[servant])) == better
+
+
 def test_two_ends_of_a_flash_step_and_a_chain_share_the_damage_price():
     from combat.tactics.exchange import recipients
 

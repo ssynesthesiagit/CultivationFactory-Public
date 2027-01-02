@@ -478,7 +478,7 @@ What unbalances a pill unbalances a person. Each time a creature fails a save ag
 ### Furnace Vent *(Volatile)*
 **Action** | **Area:** 15-ft cone | **Cost:** 1 CP + 1 Reagent Stock
 Crack a pressurized furnace packet. Enemies in the cone make a Constitution save:
-- **Fail:** Take **Fire or Poison** damage (`3d6` Mortal, `5d6` Foundation, `7d6` Core, `9d6` Nascent) and have **Disadvantage on their next attack roll**.
+- **Fail:** Take **Fire or Poison** damage (`3d6` Mortal, `6d6` Foundation, `8d6` Core, `10d6` Nascent) and have **Disadvantage on their next attack roll**.
 - **Success:** Half damage only.
 
 ### Binding Dregs & Corrosive Distillate *(Furnace)*
@@ -488,7 +488,7 @@ Enhance your *Field Formulae*:
 
 ### Cauldron Guard *(Cauldron)*
 **Reaction** | **Trigger:** Hit by an attack | **Cost:** 1 CP
-Interpose a flash of furnace vapor, reducing damage by **`1d10 + key mod`** (`2d10 / 3d10 / 4d10` by Realm) and stepping **10 feet** without provoking Opportunity Attacks.
+Interpose a flash of furnace vapor, reducing damage by **`1d10 + key mod`** (`3d10 / 4d10 / 5d10` by Realm) and stepping **10 feet** without provoking Opportunity Attacks.
 
 ### Refinement Foundations *(Refinement)*
 - **Rapid Refinement:** Spend `+2 CP` to cut Common/Uncommon refinement time to **one-quarter** (`PB`/Long Rest).
@@ -520,7 +520,7 @@ One pill from your belt was in your mouth all along. It works now, even if you a
 
 ### Catch It in the Pot
 **Reaction** | **Trigger:** you or an ally within 10 feet of your Field Furnace is hit by a ranged attack or fails a save against an area technique | **Cost:** 1 CP
-The furnace swallows part of it. Reduce the damage by `1d10 + key mod` (`2d10` at CL 5, `3d10` at CL 10, `4d10` at CL 15). The furnace gains 1 Boil, or 2 if nothing is left of the damage.
+The furnace swallows part of it. Reduce the damage by `1d10 + key mod` (`3d10` at CL 5, `4d10` at CL 10, `5d10` at CL 15). The furnace gains 1 Boil, or 2 if nothing is left of the damage.
 
 ### Out of My Light
 **When you give a pill from your belt to an ally within 30 feet** | **Cost:** 1 CP
@@ -533,18 +533,18 @@ You and the patient trade places without provoking Opportunity Attacks. Somebody
 ### Explosive Pill *(Recipe, Volatile)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Cost:** 3 CP *(or 1 pre-refined Explosive Pill for 0 CP)*
 Hurl a volatile pill tuned to **Acid, Cold, Fire, Lightning, or Poison**. Creatures inside make a Dexterity save:
-- **Fail:** Take **`6d6` damage** (`8d6` Core Formation, `10d6` Nascent Soul) and suffer a 1-round secondary effect (Poisoned / Slowed / Burning / no Reactions).
+- **Fail:** Take **`9d6` damage** (`10d6` Core Formation, `13d6` Nascent Soul) and suffer a 1-round secondary effect (Poisoned / Slowed / Burning / no Reactions).
 - **Success:** Half damage.
 
 ### Poison Pill *(Recipe, Volatile)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 3 CP *(or 1 prepared Poison Pill)*
-Choose **Venom**, **Nerve**, or **Rotting** formula (Constitution save; each scales to `8d8` at CL 10 and `10d8` at CL 15):
-- **Fail:** **Venom** deals **`6d8` Poison/Necrotic damage** and **Poisoned** for 1 minute; **Nerve** deals **`6d8` Poison/Necrotic damage** and **cannot take Reactions or Bonus Actions** (Speed halved) for 1 minute; **Rotting** deals **`6d8` Poison/Necrotic damage** and **cannot regain HP** for 1 minute (repeat save at end of each turn).
+Choose **Venom**, **Nerve**, or **Rotting** formula (Constitution save; each scales to `9d8` at CL 10 and `12d8` at CL 15):
+- **Fail:** **Venom** deals **`7d8` Poison/Necrotic damage** and **Poisoned** for 1 minute; **Nerve** deals **`7d8` Poison/Necrotic damage** and **cannot take Reactions or Bonus Actions** (Speed halved) for 1 minute; **Rotting** deals **`7d8` Poison/Necrotic damage** and **cannot regain HP** for 1 minute (repeat save at end of each turn).
 - **Success:** Half damage only.
 
 ### Meridian-Sealing Pill *(Recipe, Volatile)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 3 CP
-Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fail** = **`5d8` Acid/Poison damage** (`7d8` CL 10, `9d8` CL 15), **cannot regain CP**, and **costs of its techniques increase by +1 CP** for 1 minute (repeat save each turn); **Success** = half damage and 1-round penalty.
+Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fail** = **`7d8` Acid/Poison damage** (`9d8` CL 10, `12d8` CL 15), **cannot regain CP**, and **costs of its techniques increase by +1 CP** for 1 minute (repeat save each turn); **Success** = half damage and 1-round penalty.
 
 ### Restorative, Energy & Treacherous Pills *(Uncommon Recipes)*
 **Prerequisite:** CL 5+
@@ -556,7 +556,7 @@ Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fai
 ### Choking Smoke Pellet & Backdraft Fumes *(Volatile)*
 **Prerequisite:** CL 5+
 - **Choking Smoke Pellet *(Action, 60 ft, 15-ft radius, 2 CP)*:** Heavily Obscured toxic cloud (Conc 1 min). Enemies entering/starting turn make a Constitution save: **Fail** = `4d8` Poison damage (`6d8` CL 10, `8d8` CL 15) and **Silenced** until next turn; **Success** = half damage.
-- **Backdraft Fumes *(Reaction, when hit in melee, 1 CP)*:** Attacker makes a Constitution save or takes **`4d8 + key mod` Fire or Poison damage** (`5d8` CL 10, `7d8` CL 15) and has Disadvantage on its remaining attacks this turn (half damage on a successful save).
+- **Backdraft Fumes *(Reaction, when hit in melee, 1 CP)*:** Attacker makes a Constitution save or takes **`5d8 + key mod` Fire or Poison damage** (`6d8` CL 10, `8d8` CL 15) and has Disadvantage on its remaining attacks this turn (half damage on a successful save).
 
 ### Batch & Enhanced Refinement *(Refinement)*
 **Prerequisite:** CL 5+
@@ -587,7 +587,7 @@ Manifest a roaring spiritual pill furnace around yourself:
 
 ### Ten Thousand Dregs Field *(Volatile)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
-Blanket the ground in boiling cauldron sludge (difficult terrain for enemies). Once per turn on entry or turn start, enemies make a Constitution save: **Fail** = **`5d8` Acid or Poison damage**, **−2 AC**, and **cannot regain HP** until next turn; **Success** = half damage.
+Blanket the ground in boiling cauldron sludge (difficult terrain for enemies). Once per turn on entry or turn start, enemies make a Constitution save: **Fail** = **`5d8` Acid or Poison damage** (`7d8` CL 15), **−2 AC**, and **cannot regain HP** until next turn; **Success** = half damage.
 
 ### Pill Devouring *(Volatile)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** Consume 1 pill or `100 ST` reagent | **Use Limit:** 1/Short Rest
@@ -605,8 +605,8 @@ Swallow raw unrefined potency: gain **`6d8` Temporary HP**, **`+2` to Alchemy Sa
 
 ### Lid Down
 **Prerequisite:** CL 10+ | **Action** | **Range:** one enemy of Large size or smaller within 10 feet of your Field Furnace, which is within 60 ft of you | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
-It makes a Strength save. On a success it takes `5d8` Fire damage and is singed. On a failure it is in the furnace with the lid on: off the board, Restrained, out of sight and out of everybody's reach.
-- At the start of each of its turns it takes `5d8` Acid or Fire damage (`7d8` at CL 15), and its Temper moves a step.
+It makes a Strength save. On a success it takes `8d8` Fire damage (`10d8` CL 15) and is singed. On a failure it is in the furnace with the lid on: off the board, Restrained, out of sight and out of everybody's reach.
+- At the start of each of its turns it takes `8d8` Acid or Fire damage (`10d8` at CL 15), and its Temper moves a step.
 - It can attack the furnace from inside and hits it automatically. It repeats the save at the end of each of its turns.
 - On a success, or when the furnace breaks, it climbs out on the nearest free square. Until then the furnace does nothing else.
 
@@ -627,14 +627,14 @@ Up to four other allies within 30 feet of the furnace receive the same pill, wit
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Open your dantian as a living sovereign pill furnace (grounded in swirling herbal fire and jade vapor—no flight):
 - **Immunity to Poison, Acid, Disease, and Poisoned**; **Resistance to Fire and Necrotic damage**; **`+2 AC`** from orbiting bronze-and-jade cauldron rings.
-- **Field Formulae** cost **0 Reagent Stock**, deal **`5d10 + key mod`** damage/Temp HP, and can be hurled once per turn as a **Bonus Action** (with one free *Formula Intensification* option).
+- **Field Formulae** cost **0 Reagent Stock**, deal **`7d10 + key mod`** damage/Temp HP, and can be hurled once per turn as a **Bonus Action** (with one free *Formula Intensification* option).
 - **Instant Dosage:** Whenever you or an ally within 30 feet consumes a pill or receives *Medicinal Smoke*, also end one condition (*Blinded, Deafened, Frightened, Paralyzed, Poisoned,* or *Restrained*) and grant **`PB` CP recovery** (once per ally per activation).
 
 ### World Within the Furnace *(Sovereign Furnace)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 40-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
 Trap the battlefield inside a living refinement chamber:
-- **Allies** regain **`3d8` HP** at the start of their turns and gain Advantage on all saving throws.
-- **Enemies** make a Constitution save on entry or turn start: **Fail** = **`8d8` Fire, Acid, or Poison damage** (ignores Resistance), **Poisoned**, and one furnace choke chosen when you manifest the chamber until the start of its next turn—**Burn Away Dross** (cannot regain HP), **Numb the Meridians** (cannot take Reactions), or **Clog the Breath** (cannot speak above a whisper or supply Verbal components); **Success** = half damage.
+- **Allies** regain **`4d8` HP** at the start of their turns and gain Advantage on all saving throws.
+- **Enemies** make a Constitution save on entry or turn start: **Fail** = **`10d8` Fire, Acid, or Poison damage** (ignores Resistance), **Poisoned**, and one furnace choke chosen when you manifest the chamber until the start of its next turn—**Burn Away Dross** (cannot regain HP), **Numb the Meridians** (cannot take Reactions), or **Clog the Breath** (cannot speak above a whisper or supply Verbal components); **Success** = half damage.
 
 ### Heaven-Defying & Resurrection Pills *(Legendary Recipes)*
 **Prerequisite:** CL 15+
@@ -645,7 +645,7 @@ Trap the battlefield inside a living refinement chamber:
 ### Hold This a Moment
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft | **Cost:** 12 CP and one pill from your belt | **Use Limit:** Once per Long Rest
 You throw a pill that heaven has been looking for. The target makes a Dexterity save. On a failure it has caught it, and the pill does not let go. On a success the pill lies on the ground in its square.
-At the start of your next turn the bolt comes. A bearer takes `13d10` Lightning damage and is Stunned until the end of its next turn. If the pill lies on the ground, each creature within 5 feet of it takes half the damage and is not Stunned.
+At the start of your next turn the bolt comes. A bearer takes `25d10` Lightning damage and is Stunned until the end of its next turn. If the pill lies on the ground, each creature within 5 feet of it takes half the damage and is not Stunned.
 On its own turn the bearer can use a **Bonus Action** to press the pill on a creature within 5 feet, which makes the same save. So can that creature. This has ended friendships of four hundred years.
 
 ### The Doctor Goes First
@@ -668,7 +668,7 @@ Condense an entire Realm crossing into a single glowing elixir:
 
 ### Catch the Bitter Fraction *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** you or an ally within 60 feet takes Acid or Poison damage | **Cost:** 5 CP
-Reduce the damage by `10d10` and collect 1 dose of Bitter Dregs, up to your PB. You may immediately spend that dose to throw *Corrosive Dregs* at the source within 120 feet. The target has Disadvantage on its save.
+Reduce the damage by `12d10` and collect 1 dose of Bitter Dregs, up to your PB. You may immediately spend that dose to throw *Corrosive Dregs* at the source within 120 feet. The target has Disadvantage on its save.
 
 ### One Stomach for Both *(Void Realm, CL 21+)*
 **Bonus Action** | **Range:** 90 ft | **Duration:** 1 minute | **Cost:** 5 CP
@@ -680,7 +680,7 @@ A creature makes a Constitution save. On a failure it digests what you swallow. 
 
 ### Room for Four *(Dao Lord Realm, CL 26+)*
 **Action** | **Range:** 120 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP | **Use Limit:** Once per Short Rest
-Your Field Furnace is the size of a house for as long as this lasts. It fills a 20-foot square and has `10 × CL` HP. Use *Lid Down* on up to four enemies of any size within 30 feet of it, for no further cost. Each takes `15d10` Acid, Fire or Poison damage at the start of each of its turns. Those inside can attack each other, and tend to.
+Your Field Furnace is the size of a house for as long as this lasts. It fills a 20-foot square and has `10 × CL` HP. Use *Lid Down* on up to four enemies of any size within 30 feet of it, for no further cost. Each takes `16d10` Acid, Fire or Poison damage at the start of each of its turns. Those inside can attack each other, and tend to.
 
 ---
 
@@ -688,11 +688,11 @@ Your Field Furnace is the size of a house for as long as this lasts. It fills a 
 
 ### Three Mouths of the Furnace *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP | **Duration:** 1 minute
-Seat a Pill Spirit on each of up to three willing allies as a mark. At the start of its turn each bearer may receive *Medicinal Smoke* for free or swallow the spirit, ending its mark to regain `12d10` HP and 8 CP.
+Seat a Pill Spirit on each of up to three willing allies as a mark. At the start of its turn each bearer may receive *Medicinal Smoke* for free or swallow the spirit, ending its mark to regain `25d10` HP and 8 CP.
 
 ### What Is Left of You *(Heavenly Emperor Realm, CL 31+)*
 **Reaction** | **Trigger:** an enemy of CL 20 or higher drops to 0 HP within 120 feet | **Cost:** 10 CP
-There is no corpse. There is a pill on your belt. Within a day, somebody can swallow it: they regain `20d10` HP, are Immune for 1 minute to the damage type that the enemy dealt last, and add `10d10` damage of that type once on each of their turns. They gain 1 Impurity that nothing prevents. Relatives of the pill can smell it on them for a year.
+There is no corpse. There is a pill on your belt. Within a day, somebody can swallow it: they regain `25d10` HP, are Immune for 1 minute to the damage type that the enemy dealt last, and add `25d10` damage of that type once on each of their turns. They gain 1 Impurity that nothing prevents. Relatives of the pill can smell it on them for a year.
 
 ---
 

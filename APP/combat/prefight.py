@@ -92,7 +92,7 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
         if any(e.get('type') in {'confirm_anchor', 'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip', 'handle_item'}
                or (e.get('type') == 'condition' and str(e.get('condition', '')).split('.')[-1]
                    in {'disarmed', 'unconscious', 'incapacitated'})
-               or (e.get('state') and rules()['conditions'].get(f"state.{e['state']}", {}).get('no_attacks'))
+               or {**rules()['conditions'].get(f"state.{e.get('state')}", {}), **(e.get('condition_data') or {}).get('rule', {})}.get('no_attacks')
                for e in _walk(typed.get('effects'))):
             out[-1]['ai_eligible'] = False
     return out

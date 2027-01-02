@@ -76,6 +76,10 @@
 - **Rebel Vessel (*Animate Minor Vessel*, Fray):** Dexterity save: **Fail** = foe's weapon imposes Disadvantage, armor **Grapples** its wearer (Action STR/DEX save to break), or held item leaps 10 feet away.
 - **Speak to the Vessel (1 CP):** Temporarily give an object, tree, corpse, or beast INT 10, senses 30 ft, and speech to answer questions.
 
+### The Sword Changes Sides *(Fray, Awakening)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+Choose an enemy in range. The weapon in its hand tears free (Wisdom save to keep it) and fights for you; one it has already lost comes without asking. At once, and as a Bonus Action on each of your later turns, the weapon flies up to 30 feet and makes a **Cultivation Attack** for **`3d8` + key mod Force damage** (`4d8` CL 10, `6d8` CL 15), with Advantage against its old holder. The holder saves at the end of each of its turns; a success ends the art. When the art ends, the weapon flies home to its hand.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -84,15 +88,19 @@
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura | **Duration:** 1 minute (no Concentration) | **Cost:** 3 CP | **Use Limit:** Once per Short Rest
 Choose one Mandate family when activating:
 - At the start of each turn, apply **1 free Imbue or Fray** from that family to a Vessel inside.
-- Allies inside wielding imbued gear deal **`+1d8` Force** once per turn; enemies carrying Frayed gear take **`4d8` Force** (`6d8` CL 15) at the start of their turn (Wisdom save for half).
+- Allies inside wielding imbued gear deal **`+1d8` Force** once per turn; enemies carrying Frayed gear take **`5d8` Force** (`7d8` CL 15) at the start of their turn (Wisdom save for half).
 
 ### Mass Mandate, True Tempering & Heavy-Light Field
 **Prerequisite:** CL 10+
 - **Referential Mandate (*Court of Ten Thousand Mandates*):** Spread one Imbue among three allies. Your Court's free Mandate may Imbue three allies or Fray three enemies.
 - **Mass Mandate (+2 CP):** Apply one Imbue or Fray to up to **`PB` targets** at once (uses half Load, rounded up).
 - **True Tempering Command (*Tempered Equipment*):** Add a signature upgrade to *Temper*: **Hungry Edge** (`+key mod` damage 1/turn), **Guardian Shell** (`−PB` damage 1/round), **Steady Tool** (floor 10 on checks), **Hidden Quality** (concealed Mandate), or **Sect Mark** (the Vessel displays your sect, clan, personal, or scripture mark and grants Advantage on checks to be recognized as legitimate by allies who know it).
-- **Heavy-Light Field (*Lighten and Burden*, Action, 60 ft, 20-ft sphere, Conc 1 min, 3 CP):** **Light Field** (half weight, Advantage jumping, safe slow fall) or **Heavy Field** (enemy difficult terrain, `4d8` Force and **Prone** on failed Strength save).
+- **Heavy-Light Field (*Lighten and Burden*, Action, 60 ft, 20-ft sphere, Conc 1 min, 3 CP):** **Light Field** (half weight, Advantage jumping, safe slow fall) or **Heavy Field** (enemy difficult terrain, `5d8` Force, `7d8` CL 15, and **Prone** on failed Strength save).
 - **Suppress Item Spirit (*Counter-Mandate*, +1 CP) & Awaken Vessel Spirit (3 CP, 24 hours):** Suppress a magic item property, construct action, or item bonus for 2 rounds (*Suppress*); awaken a 24-hour autonomous vessel spirit (*Awaken*).
+
+### Wake the Whole Rack
+**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
+The weapons of up to `PB` willing creatures wake. Once per turn, a hit with a woken weapon deals **`2d8`** more Force damage (`3d8` CL 15). As a Bonus Action its bearer may let the weapon go: it leaps at one creature within 60 feet, hits without a roll for **`4d8` Force damage** (`6d8` CL 15) and returns to the hand. That weapon is asleep again, and the art is over for its bearer.
 
 ---
 
@@ -106,8 +114,8 @@ Choose one Mandate family when activating:
 
 ### Reverse the Weight of Heaven, Unmake the King's Armor & Grand Awakening
 **Prerequisite:** CL 15+
-- **Reverse the Weight of Heaven (*Heavy-Light Field*, Action, 120 ft, ten 10-ft cubes, Conc 1 min, 5 CP, 1/LR):** Reverse gravity in any direction (enemies take **`10d10` Force/Bludgeoning** slamming into ceilings/walls and are **Restrained** against the shifted surface on a failed Strength save; half on pass).
-- **Unmake the King's Armor (*Suppress Item Spirit*, Action, 120 ft, 4 CP, 1/LR):** Imbuement Check vs target DC: deal **`10d10` Force** to the wearer/construct and **suppress an item's AC bonus, weapon enchantment, or defensive property for 1 minute**.
+- **Reverse the Weight of Heaven (*Heavy-Light Field*, Action, 120 ft, ten 10-ft cubes, Conc 1 min, 5 CP, 1/LR):** Reverse gravity in any direction (enemies take **`11d10` Force/Bludgeoning** slamming into ceilings/walls and are **Restrained** against the shifted surface on a failed Strength save; half on pass).
+- **Unmake the King's Armor (*Suppress Item Spirit*, Action, 120 ft, 4 CP, 1/LR):** Imbuement Check vs target DC: deal **`14d10` Force** to the wearer/construct and **suppress an item's AC bonus, weapon enchantment, or defensive property for 1 minute**.
 - **Name the Army's Gear (*Mass Mandate*):** Affect up to **10 Vessels** with *Mass Mandate* for only 3 Mandate Load.
 - **Awaken True Vessel Spirit *(Rite, Touch, 10 CP + major story cost)*:** Permanently awaken a true, sapient vessel spirit inside a cherished tool, weapon, tree, or relic.
 
@@ -134,7 +142,7 @@ Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) 
 
 ### The Reverse Inscription *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy within 60 feet passes its save against your Fray Mandate | **Cost:** 4 CP
-Turn the rejected command into an Imbue on a willing ally within 60 feet, free of Concentration and Load through your next turn. Its next weapon hit deals **`6d10` extra Force**.
+Turn the rejected command into an Imbue on a willing ally within 60 feet, free of Concentration and Load through your next turn. Its next weapon hit deals **`8d10` extra Force**.
 
 ---
 

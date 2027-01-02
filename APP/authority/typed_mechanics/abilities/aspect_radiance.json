@@ -439,7 +439,7 @@
     "type": "healing",
     "applies_to": "allies_in_area",
     "dice": {
-     "count": 4,
+     "count": 5,
      "sides": 8
     },
     "formula": "key_ability_modifier"
@@ -469,7 +469,7 @@
       "type": "damage",
       "applies_to": "enemies_in_area",
       "dice": {
-       "count": 7,
+       "count": 9,
        "sides": 8
       },
       "damage_types": [
@@ -479,13 +479,13 @@
        [
         1,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]
@@ -706,20 +706,20 @@
        "radiant"
       ],
       "dice": {
-       "count": 8,
+       "count": 10,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         14,
-        8,
+        10,
         8
        ],
        [
         15,
         40,
-        10,
+        13,
         8
        ]
       ]
@@ -812,7 +812,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         }
        },
@@ -829,7 +829,7 @@
            "radiant"
           ],
           "dice": {
-           "count": 2,
+           "count": 3,
            "sides": 8
           }
          }
@@ -931,7 +931,7 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 1,
+       "count": 2,
        "sides": 8
       },
       "damage_types": [
@@ -958,20 +958,20 @@
        "radiant"
       ],
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         14,
-        3,
+        5,
         8
        ],
        [
         15,
         40,
-        4,
+        6,
         8
        ]
       ]
@@ -1026,13 +1026,27 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 8,
+       "count": 10,
        "sides": 10
       },
       "damage_types": [
        "radiant"
       ],
-      "formula": "key_ability_modifier"
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        10,
+        10
+       ],
+       [
+        15,
+        40,
+        12,
+        10
+       ]
+      ]
      },
      {
       "type": "if_creature_kind",
@@ -1044,7 +1058,7 @@
         "type": "extra_damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 5,
          "sides": 10
         },
         "damage_types": [
@@ -1072,11 +1086,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "radiant"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
           ]
          }
         ],
@@ -1100,11 +1128,25 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
          "radiant"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
         ]
        }
       ],
@@ -1151,7 +1193,7 @@
     "type": "extra_damage",
     "applies_to": "self",
     "dice": {
-     "count": 1,
+     "count": 2,
      "sides": 8
     },
     "damage_types": [
@@ -1172,7 +1214,7 @@
     "type": "extra_damage",
     "applies_to": "allies_in_area",
     "dice": {
-     "count": 1,
+     "count": 2,
      "sides": 8
     },
     "damage_types": [
@@ -1261,14 +1303,14 @@
              "radiant"
             ],
             "dice": {
-             "count": 6,
+             "count": 7,
              "sides": 8
             },
             "dice_by_cl": [
              [
               1,
               14,
-              6,
+              7,
               8
              ],
              [
@@ -1302,20 +1344,20 @@
              "radiant"
             ],
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "dice_by_cl": [
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              8,
               8
              ]
             ]
@@ -1821,26 +1863,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "dice_by_cl": [
          [
           1,
           9,
-          4,
+          5,
           8
          ],
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          10,
           8
          ]
         ],
@@ -2251,14 +2293,14 @@
          "radiant"
         ],
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "dice_by_cl": [
          [
           1,
           9,
-          3,
+          4,
           8
          ],
          [
@@ -2433,26 +2475,26 @@
        "radiant"
       ],
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        8,
         8
        ],
        [
         15,
         40,
-        9,
+        10,
         8
        ]
       ]
@@ -2626,7 +2668,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
@@ -2637,19 +2679,19 @@
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]
@@ -2664,7 +2706,7 @@
         "type": "extra_damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "damage_types": [
@@ -2675,19 +2717,19 @@
          [
           1,
           9,
-          2,
+          3,
           8
          ],
          [
           10,
           14,
-          3,
+          4,
           8
          ],
          [
           15,
           40,
-          4,
+          5,
           8
          ]
         ]
@@ -3643,7 +3685,7 @@
     "type": "damage_modifier",
     "applies_to": "protected",
     "dice": {
-     "count": 6,
+     "count": 9,
      "sides": 10
     }
    },
@@ -3827,7 +3869,7 @@
       "type": "damage",
       "applies_to": "creatures_in_area",
       "dice": {
-       "count": 15,
+       "count": 20,
        "count_formula": null,
        "sides": 10,
        "bonus": null,
@@ -3854,7 +3896,7 @@
         "type": "extra_damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 6,
          "sides": 10
         },
         "damage_types": [
@@ -3938,7 +3980,7 @@
         "type": "damage",
         "applies_to": "creatures_in_area",
         "dice": {
-         "count": 15,
+         "count": 20,
          "count_formula": null,
          "sides": 10,
          "bonus": null,
@@ -3965,7 +4007,7 @@
           "type": "extra_damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 10
           },
           "damage_types": [
@@ -4049,7 +4091,7 @@
         "type": "damage",
         "applies_to": "creatures_in_area",
         "dice": {
-         "count": 15,
+         "count": 20,
          "count_formula": null,
          "sides": 10,
          "bonus": null,
@@ -4076,7 +4118,7 @@
           "type": "extra_damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 10
           },
           "damage_types": [
@@ -4236,7 +4278,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 15,
+         "count": 20,
          "sides": 10
         }
        },
@@ -4253,7 +4295,7 @@
            "radiant"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 10
           }
          }
@@ -4307,7 +4349,7 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 15,
+       "count": 20,
        "sides": 10
       },
       "damage_types": [
@@ -4353,7 +4395,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 15,
+         "count": 20,
          "sides": 10
         }
        },
@@ -4370,7 +4412,7 @@
            "radiant"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 10
           }
          }
@@ -4424,7 +4466,7 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 15,
+       "count": 20,
        "sides": 10
       },
       "damage_types": [
@@ -4504,7 +4546,7 @@
       "type": "healing",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
       "formula": "none"
@@ -4531,7 +4573,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -4617,7 +4659,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 10,
+         "count": 16,
          "sides": 10
         },
         "damage_types": [
@@ -4631,7 +4673,7 @@
         "type": "half_damage",
         "applies_to": "target",
         "dice": {
-         "count": 10,
+         "count": 16,
          "sides": 10
         },
         "damage_types": [
@@ -4703,7 +4745,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 10,
            "count_formula": null,
            "sides": 8,
            "bonus": null,

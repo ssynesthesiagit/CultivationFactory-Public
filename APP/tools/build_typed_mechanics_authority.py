@@ -13,7 +13,7 @@ sys.path.insert(0, str(APP))
 
 from non_aspect_authority.subpath_excerpts import bible_section, bible_section_at_line, bible_sections
 from combat.typed_executor import slug
-from tools import gu_lines
+from tools import gun_lines
 from tools.typed_mechanics_helpers import CATALOG, heading_tags, sources
 
 NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
@@ -185,7 +185,7 @@ def check_area_recipients(key, node, inherited=False):
                                   (area and name in ("options", "answers", "upgrades")))
 
 
-def build(rows: list[dict], texts: dict[str, str], gu: tuple) -> dict:
+def build(rows: list[dict], texts: dict[str, str], gun: tuple) -> dict:
     catalog = json.loads(CATALOG.read_bytes())
     aspect_names = {row["canonical_aspect_id"]: row["canonical_aspect_name"] for row in catalog["memberships"]}
     records = {}
@@ -195,12 +195,12 @@ def build(rows: list[dict], texts: dict[str, str], gu: tuple) -> dict:
             raise ValueError(f"Duplicate abilities in {path.name}: {sorted(duplicates)}")
         records.update(book)
 
-    lines, living, words, places, moves = gu
+    lines, living, words, places, moves = gun
     records.update(lines)
     for key, (book, heading) in places.items():
         section = bible_section(book, heading)
         texts[key] = f"### {living[key]['name']}\n" + re.sub(r"^(.*\| \*\*\w+:\*\* [^.|\n]+)\. ", r"\1\n", words[key])
-        rows.append({"id": key, "name": records[key]["name"], "kind": "gu", "aspect_id": None, "text": texts[key], "bible": True,
+        rows.append({"id": key, "name": records[key]["name"], "kind": "gun", "aspect_id": None, "text": texts[key], "bible": True,
                      "source": {"path": "authority/bible/" + book, "line": section.line_start,
                                 "end_line": section.line_end, "text_sha256": section.section_sha256}})
     identities = {}
@@ -255,7 +255,7 @@ def build(rows: list[dict], texts: dict[str, str], gu: tuple) -> dict:
     return {
         "release": "R1",
         "aspect_names": dict(sorted(aspect_names.items())),
-        "gu": living,
+        "gun": living,
         "moves": moves,
         "resources": json.loads((DATA / "resources.json").read_bytes()),
         "talents_without_source_text": sorted(row["canonical_talent_id"] for row in catalog["talents"]
@@ -265,14 +265,14 @@ def build(rows: list[dict], texts: dict[str, str], gu: tuple) -> dict:
 
 
 def main() -> int:
-    gu = gu_lines.build()  # first: it writes Book 8, which everything below reads
+    gun = gun_lines.build()  # first: it writes Book 8, which everything below reads
     sections = {}
     native_texts = native_path_texts(sections)
     compile_catalog_sections(sections)
     rows = sources()
     texts = bible_rules_texts(rows, native_texts)
     add_granted_sections(rows, texts)
-    data = build(rows, texts, gu)
+    data = build(rows, texts, gun)
     payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     OUTPUT.write_bytes(payload)
     (APP / "combat/rules/bible_sections.json").write_text(

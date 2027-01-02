@@ -252,7 +252,7 @@ ENTRY_BOOKS = (
     ("03_paths_and_subpaths/01_body_refining_subpaths.md", "tianxia.subpath.body", "tianxia.path.body_refining", 2),
     ("03_paths_and_subpaths/02_qi_cultivation_subpaths.md", "tianxia.subpath.qi", "tianxia.path.qi_cultivation", 3),
     ("03_paths_and_subpaths/03_spirit_awakening_traditions.md", "tianxia.tradition.spirit", "tianxia.path.spirit_awakening", 2),
-    ("03_paths_and_subpaths/06_gu_subpaths.md", "tianxia.subpath.gu", "tianxia.path.gu", 3),
+    ("03_paths_and_subpaths/06_gun_subpaths.md", "tianxia.subpath.gun", "tianxia.path.gun", 3),
 )
 
 

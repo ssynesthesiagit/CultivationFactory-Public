@@ -40,7 +40,7 @@ from __future__ import annotations
 from path_keys import CP_POOLS
 import copy
 from pathlib import Path
-from typing import Any, Callable, Iterable, Literal
+from typing import Any, Callable, Iterable, Iterator, Literal
 
 from .relation_models import is_foe, is_friend, opposed
 from . import keyed_fields, senses, damage_context, joined_areas, object_interaction, traps, concentration, zone_sources
@@ -538,8 +538,9 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
         choice, = pick(engine, actor, "blessing", spec["name"], list(areas), subject=ctx.target, labels=labels, optional=False)
         source = areas[choice].trigger_profile
         spec = {**spec, "part_of_area": choice, "inside": source["inside"], "triggers": source["triggers"]}
+    from .action_geometry import record_for
     key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"), spec.get("name"),
-           ctx.target.entity_id if spec.get("center") == "target" else None)
+           ctx.target.entity_id if spec.get("center") == "target" else None, (record_for(engine, actor) or {}).get("id"))
     if ctx.damage_cache.get(key):
         return None
     ctx.damage_cache[key] = True
@@ -565,7 +566,7 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
             made = _create(ctx, {**spec, "cells": [cell]}, cell)
         return made
     if spec.get("count"):  # "create up to three": each is laid down in turn
-        made = [zone for _ in range(int(spec["count"])) if (cell := _asked_place(ctx, spec)) and (zone := _create(ctx, spec, cell))]
+        made = [zone for left in range(int(spec["count"]), 0, -1) if (cell := _asked_place(ctx, spec, left)) and (zone := _create(ctx, spec, cell))]
         return made[0] if made else None
     if spec.get("ask_place") and at is None:
         at = _asked_place(ctx, spec)
@@ -597,22 +598,31 @@ def _walked_cells(ctx: Any, spec: dict[str, Any]) -> tuple[Position, ...]:
     return tuple(Position(x=x, y=y) for x, y in list(way)[:ctx.formula(spec["squares"])])
 
 
-def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
+def places(engine: Any, actor: ActorState, spec: dict[str, Any]) -> tuple[int, dict[str, Position]]:
+    """How far from its user an area asked for may lie, and the squares it may have."""
+    from .needle import cell_id
+    from .typed_reactions import physical_melee_reach
+
+    feet = (physical_melee_reach(engine, actor) or 5) if spec["ask_place"] == "reach" else int(spec["ask_place"])
+    taken = (set() if spec.get("under") else {tuple(cell) for cell in engine._occupied_cells_except(actor.entity_id)} | {(actor.position.x, actor.position.y)}) | {
+        (c.x, c.y) for old in owned(engine, actor, spec["name"] if (spec.get("wall") or {}).get("touching") else _kind(spec)) for c in old.affected_cells}
+    return feet, {cell_id(cell): cell for cell in engine.grid.cells_in_radius(actor.position, feet // engine.grid.square_size_ft)
+                  if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))
+                  and (not spec.get("visible") or engine._line_of_sight_actor_to_cell(actor, cell))}
+
+
+def _asked_place(ctx: Any, spec: dict[str, Any], left: int = 1) -> Position | None:
     """Where its user lays an area on the ground when no button aims it ("at the start of each of your turns, place ..."):
-    ``visible`` requires line of sight. ``ask_place`` is how far from its user in feet, or "reach"; ``unoccupied`` leaves out the places where the area would hold a creature. A line runs across the way from its user, ``size_ft`` long."""
+    ``visible`` requires line of sight. ``ask_place`` is how far from its user in feet, or "reach"; ``unoccupied`` leaves out the places where the area would hold a creature.
+    ``under``: also where somebody stands, first under "ally". ``left``: so many are still to be laid. A line runs across the way from its user, ``size_ft`` long."""
     from .gate2_engine import MOVE_QUESTION
     from .needle import cell_id
     from .save_context import pick
-    from .typed_reactions import physical_melee_reach
 
     engine, actor = ctx.engine, ctx.actor
-    feet = (physical_melee_reach(engine, actor) or 5) if spec["ask_place"] == "reach" else int(spec["ask_place"])
-    taken = {tuple(cell) for cell in engine._occupied_cells_except(actor.entity_id)} | {(actor.position.x, actor.position.y)} | {
-        (c.x, c.y) for old in owned(engine, actor, spec["name"] if (spec.get("wall") or {}).get("touching") else _kind(spec)) for c in old.affected_cells}
-    cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(actor.position, feet // engine.grid.square_size_ft)
-             if (cell.x, cell.y) not in taken and engine.grid.in_bounds((cell.x, cell.y))
-             and (not spec.get("visible") or engine._line_of_sight_actor_to_cell(actor, cell))}
-    foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)]
+    feet, cells = places(engine, actor, spec)
+    foes = [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
+    near = [other.position for other in engine.state.actors.values() if other.active and not opposed(other, actor)] if spec.get("under") == "ally" else [foe.position for foe in foes]
     if ground := (spec.get("wall") or {}).get("touching"):
         base = [p for z in owned(engine, actor, ground) for p in z.affected_cells]
         cells = {key: p for key, p in cells.items() if any(engine.grid.distance_ft(p, q) <= 5 for q in base)
@@ -620,7 +630,10 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     if spec.get("unoccupied"):  # nobody stands in the area it would fill
         there = [other.position for other in engine.state.actors.values() if other.active]
         cells = {key: cell for key, cell in cells.items() if all(engine.grid.distance_ft(cell, one) > spec["size_ft"] for one in there)}
-    order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
+    order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], one) for one in near), default=0), key))
+    if spec.get("joins") and not spec.get("under"):  # first where its lines run over the most enemies
+        best = [cell_id(cell) for cell in joined_areas.best_ends(engine, actor, _kind(spec), spec["joins"]["feet"], list(cells.values()), foes, left)[0]]
+        order = [*best, *(key for key in order if key not in best)]
     name = str(spec["name"])
     chosen = pick(engine, actor, MOVE_QUESTION + "place", name, order, subject=actor, preferred=order[:1], optional=True,
                   labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
@@ -730,7 +743,8 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
         zone.affected_cells, zone.trigger_profile["shape"] = cells, "painted"  # that ground only, whatever the shape of the ability
     if wall:
         clear_wall_plan(engine, actor, ctx.source)  # the points it laid out are used up
-    for greater in owned(engine, actor, spec["part_of_area"])[:1] if spec.get("part_of_area") else ():
+    from .action_geometry import here
+    for greater in (here(engine, actor) if spec["part_of_area"] == "here" else owned(engine, actor, spec["part_of_area"]))[:1] if spec.get("part_of_area") else ():
         zone.trigger_profile["depends_on" if spec.get("blessing_of") else "with_area"] = greater.zone_id  # a section of a greater work falls with it
     if spec.get("at_once"):  # how many of this area its owner may have: the oldest makes room
         mine = _limited(engine, actor, ctx.source, spec)
@@ -911,7 +925,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"becomes": copy.deepcopy(spec["becomes"])} if spec.get("becomes") else {}),
                          **({"team_sees": True} if spec.get("team_sees") else {}),
                          **({"at_once": spec["at_once"]} if spec.get("at_once") else {}),
-                         **{key: spec[key] for key in ("closed_in", "along", "around") if spec.get(key)},
+                         **{key: spec[key] for key in ("closed_in", "along", "along_ft", "around") if spec.get(key)},
                          **{key: spec[key] for key in ("line", "sections") if spec.get(key)},  # joined_areas.stepped, effect_cover.stats
                          **({"divides": dict(spec["divides"])} if spec.get("divides") else {}),  # combat/divisions.py
                          **({"keeps_objects": dict(spec["keeps_objects"])} if spec.get("keeps_objects") else {}),  # objects._kept
@@ -1299,6 +1313,7 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
     modifiers. Owning plug-ins call this reconciler when eligibility changes:
     only zone-derived effects are removed, and eligible effects resume once."""
     from . import speech
+    from .cost_reductions import seal_cap
     for zone in typed_zones(engine):
         if zone.trigger_profile.get("size_while"):
             _resize(engine, zone)
@@ -1350,13 +1365,14 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
                                          "WHILE_INSIDE_ZONE", expires_on="UNTIL_REMOVED",
                                          source_actor_id=zone.owner_id if operation == "ADD" else None)
                 speeds = {name: engine._effective_speed(actor) if feet == "speed" else feet for name, feet in (row.get("speeds") or {}).items()}
-                condition = row.get("condition_from_center")
+                condition, rule = row.get("condition_from_center"), copy.deepcopy(row.get("rule") or {})
+                seal_cap(rule, zone.trigger_profile.get("numbers") or {})
                 engine._apply_condition(actor, "condition:typed." + condition if condition else ZONE_EFFECT,
                                         zone.source_definition_id, zone.owner_id, expires_on="UNTIL_REMOVED",
                                         data={"key": key, "zone_id": zone.zone_id, "name": row.get("name"), "reading": row.get("reading"),
                                               **({"avoid": zone.zone_id} if condition else {}),
                                               **speeds,  # "allies gain Swim 60 ft": {"swim_speed_ft": 60}; "speed" is its walking Speed
-                                              "rule": dict(row.get("rule") or {}), "muffles": bool(row.get("muffles")),
+                                              "rule": rule, "muffles": bool(row.get("muffles")),
                                               "zone_modifiers": sorted(set(actor.modifiers) - before)})
 
 
@@ -1578,7 +1594,7 @@ def typed_zones(engine: Any) -> list[ZoneState]:
 
 def owned(engine: Any, owner: Any, name: str | list[str], *, linked_from: ActorState | None = None, inside: str | None = None) -> list[ZoneState]:
     """The owner's areas of this name or zone id ("any": all of them), carrying the talent of this name, or counting as one (lower case; "a|b": of either).
-    ``inside`` limits centers to an owned field, e.g. "Mist". ``linked_from`` with "10 60 beacon": another beacon within 60 feet of one within 10 feet (or "nearest") to the mover."""
+    "a without b": its areas a that none of its areas b covers. ``inside`` limits centers to an owned field, e.g. "Mist". ``linked_from`` with "10 60 beacon": another beacon within 60 feet of one within 10 feet (or "nearest") to the mover."""
     if isinstance(name, list):
         name = "|".join(name)
     if linked_from is not None:
@@ -1587,6 +1603,10 @@ def owned(engine: Any, owner: Any, name: str | list[str], *, linked_from: ActorS
         starts = sorted(areas, key=lambda a: engine._distance_actor_to_cell(linked_from, a.center))[:1] if near == "nearest" else [
             a for a in areas if engine._distance_actor_to_cell(linked_from, a.center) <= int(near)]
         return [a for a in areas if any(a is not b and engine.grid.distance_ft(a.center, b.center) <= int(span) for b in starts)]
+    if " without " in name:  # "source seal without open seal": those with none of the owner's other kind on them
+        name, _, other = name.partition(" without ")
+        held = {cell for zone in owned(engine, owner, other) for cell in zone.affected_cells}
+        return [zone for zone in owned(engine, owner, name) if zone.center not in held]
     if name.startswith("* "):
         return [zone for zone in owned(engine, owner, "any", inside=inside)
                 if any(label.endswith(name[1:].lower()) for label in ground_names(zone))]
@@ -2219,6 +2239,10 @@ def on_turn_start(engine: Any, actor: ActorState) -> None:
     start its turn inside a zone."""
     close_openings(engine, actor)
     sync_walls(engine)
+    for zone in typed_zones(engine):  # "owner_start": what its maker's turn sets off in it, for everyone inside
+        if zone.owner_id == actor.entity_id and any("owner_start" in trigger["on"] for trigger in zone.trigger_profile.get("triggers") or ()):
+            for creature in [who for who in engine.state.actors.values() if _inside(engine, who, zone)]:
+                fire_trigger(engine, zone, creature, "owner_start")
     expire_owned_zones(engine, actor)
     from .formation_gates import arrive
     arrive(engine, actor)
@@ -2716,6 +2740,8 @@ def on_moved(engine: Any, mover: ActorState, start: Position, end: Position, *, 
             fire_trigger(engine, zone, mover, "enter", forced=forced)
             if forced and not reappeared:
                 fire_trigger(engine, zone, mover, "forced")
+        if not was and not now and joined_areas.stepped_over(engine, zone, start, end):
+            fire_trigger(engine, zone, mover, "enter", forced=forced)
         if was and start != end:
             fire_trigger(engine, zone, mover, "traverse")
         if was and not now and not inside:
@@ -3073,6 +3099,23 @@ def edges_refused(engine: Any, mover: ActorState, *, teleport: bool = False) -> 
                                     and _crosses(engine, mover, zone, way, start, end)), None)
 
 
+def harmed_at(engine: Any, zone: ZoneState, creature: ActorState, at: Position, triggers: list[dict[str, Any]]) -> bool:
+    """Whether one of these triggers of the area would be for the creature if it stood on this square."""
+    there = creature.model_copy(update={"position": at})
+    return any(_applies(engine, zone, there, trigger) for trigger in triggers)
+
+
+def coming_harm(engine: Any, creature: ActorState) -> Iterator[tuple[ZoneState, int, list[Position]]]:
+    """Each area the creature stands in that goes off when its maker's next turn starts, its harm, and the squares where that would meet it."""
+    from .factory_compiler import _expected_damage
+
+    for zone in typed_zones(engine):
+        triggers = [row for row in zone.trigger_profile.get("triggers") or () if "owner_start" in row["on"]]
+        if triggers and _inside(engine, creature, zone) and harmed_at(engine, zone, creature, creature.position, triggers):
+            yield (zone, sum(_expected_damage(row["effects"], zone.trigger_profile["numbers"]) for row in triggers),
+                   [cell for cell in zone.affected_cells if harmed_at(engine, zone, creature, cell, triggers)])
+
+
 def hurts_at_start(engine, creature):
     return any("start" in trigger.get("on", ()) and _applies(engine, zone, creature, trigger)
                and _hurts(trigger.get("effects"), zone.trigger_profile.get("numbers") or {})
@@ -3095,6 +3138,7 @@ def hazard_test(engine: Any, creature: ActorState, *,
     native zones. This pure seam shares footprint, crossing and distance
     semantics with personal AI previews without widening their knowledge."""
     ends: list[tuple[frozenset[tuple[int, int]], bool]] = []  # squares that hurt on ending a step in them; and whether it stands in them
+    choosy: list[tuple[frozenset[tuple[int, int]], ZoneState, list[dict[str, Any]]]] = []  # what only harms a creature in some state: as it would stand there
     lines: list[ZoneState] = []
     terrains: list[tuple[ZoneState, frozenset[tuple[int, int]], bool, int]] = []  # zone, squares, standing, feet threshold
     for zone in typed_zones(engine) if zone_states is None else zone_states:
@@ -3103,17 +3147,22 @@ def hazard_test(engine: Any, creature: ActorState, *,
         profile = zone.trigger_profile
         numbers = profile.get("numbers") or {}
         squares = frozenset((cell.x, cell.y) for cell in zone.affected_cells)
-        moments = {moment for trigger in profile.get("triggers") or []
-                   if _applies(engine, zone, creature, trigger) and _hurts(trigger.get("effects"), numbers) for moment in trigger.get("on") or []}
-        if moments & ({"enter"} if immediate_only else {"enter", "start"}):
-            ends.append((squares, engine._footprint_intersects(creature, zone.affected_cells)))
+        standing = engine._footprint_intersects(creature, zone.affected_cells)
+        harmful = [trigger for trigger in profile.get("triggers") or [] if _hurts(trigger.get("effects"), numbers)]
+        moments = {moment for trigger in harmful if _applies(engine, zone, creature, trigger) for moment in trigger.get("on") or []}
+        soon = {"enter"} if immediate_only else {"enter", "start", "owner_start"}
+        if by_state := [trigger for trigger in harmful if trigger.get("is") and soon & set(trigger["on"])]:
+            if not standing:
+                choosy.append((squares, zone, by_state))
+        elif moments & soon:
+            ends.append((squares, standing))
         if "cross" in moments and profile.get("shape") == "line":
             lines.append(zone)
         rule = profile.get("move_through")
         if movement_mode == "walking" and rule and (rule.get("who") == "any" or hostile_to(engine, zone, creature)) and _hurts(_through_effects(rule), numbers):
             least = engine._effective_speed(creature) // 2 if rule.get("min_ft") == "half_speed" else int(rule.get("min_ft", 10))
-            terrains.append((zone, squares, engine._footprint_intersects(creature, zone.affected_cells), least))
-    if not (ends or lines or terrains):
+            terrains.append((zone, squares, standing, least))
+    if not (ends or choosy or lines or terrains):
         return None
     here = creature.position
     # One query may test hundreds of destinations and shared path prefixes.
@@ -3124,6 +3173,8 @@ def hazard_test(engine: Any, creature: ActorState, *,
     def hurts_there(destination: Position) -> bool:
         cells = set(engine._actor_cells(creature, destination))
         if cells & dangerous_cells or any(_crosses_line(zone, here, destination) for zone in lines):
+            return True
+        if any(cells & squares and harmed_at(engine, zone, creature, destination, triggers) for squares, zone, triggers in choosy):
             return True
         for zone, squares, standing, least in terrains:
             through, intersects = _movement_distance_through_zone(engine, creature, zone, (here, destination))

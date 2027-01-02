@@ -63,9 +63,9 @@ Place **1 Debt Imprint** (harm, betrayal, oath-breaking, theft, cruelty) or **1 
 ### Harm Returned, Karmic Mirror & Burden of Deeds
 **Prerequisite:** CL 5+ | **Range:** 60 ft
 - **Harm Returned (Reaction, 3 CP + 2 Debt):** When a foe with 2+ Debt damages you or an ally, reflect **half the triggering damage** (max `5 × CL`) as Psychic damage back onto it.
-- **Karmic Mirror (Reaction, 4 CP + 1 Debt):** When a foe harms you alone or a Red Thread ally alone, it saves Cha or suffers the same damage or condition (until your next turn ends). On a save it takes **`3d8` Psychic** (`4d8` CL 10, `5d8` CL 15).
-- **Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt):** Charisma save: **Fail** = **`5d8` Psychic** (`7d8` CL 10, `9d8` CL 15) plus stack **1 burden per Debt Imprint** (`−5 ft` Speed, `−1` attacks, `−1` saves, no Reactions, Disadvantage on checks; repeats save end of turn).
-- **Debt Written on Bone (Bonus Action, 1 min, 3 CP + 1 Debt):** The next time the foe deals damage, it takes **`5d8 + key mod` Psychic** (`7d8` CL 10, `9d8` CL 15), loses its Reactions or loses Advantage for the rest of the turn.
+- **Karmic Mirror (Reaction, 4 CP + 1 Debt):** When a foe harms you alone or a Red Thread ally alone, it saves Cha or suffers the same damage or condition (until your next turn ends). On a save it takes **`4d8` Psychic** (`6d8` CL 10, `7d8` CL 15).
+- **Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt):** Charisma save: **Fail** = **`7d8` Psychic** (`9d8` CL 10, `12d8` CL 15) plus stack **1 burden per Debt Imprint** (`−5 ft` Speed, `−1` attacks, `−1` saves, no Reactions, Disadvantage on checks; repeats save end of turn).
+- **Debt Written on Bone (Bonus Action, 1 min, 3 CP + 1 Debt):** The next time the foe deals damage, it takes **`7d8 + key mod` Psychic** (`9d8` CL 10, `12d8` CL 15), loses its Reactions or loses Advantage for the rest of the turn.
 
 ### Grace, Exchange & Oathcraft
 **Prerequisite:** CL 5+
@@ -82,13 +82,13 @@ Place **1 Debt Imprint** (harm, betrayal, oath-breaking, theft, cruelty) or **1 
 ### Court of Cause and Effect *(Karma Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - *Record the Deed* expands to **120 feet** and triggers **twice per round** (first use costs no Reaction); Imprints created inside don't fade when the Court ends.
-- Allies gain **`+1 AC`** and **`+1` saves** while carrying a Grace Imprint; enemies carrying Debt take **`4d8` Psychic/Radiant** (`6d8` CL 15) whenever they damage an ally inside (1/turn per foe).
+- Allies gain **`+1 AC`** and **`+1` saves** while carrying a Grace Imprint; enemies carrying Debt take **`5d8` Psychic/Radiant** (`8d8` CL 15) whenever they damage an ally inside (1/turn per foe).
 
 ### Chain of Consequence, Trial of the Ledger & Judgment Writ
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft
-- **Chain of Consequence (5 CP + 3 Debt):** Charisma save: **Fail** = next time the target deals damage before end of your next turn, it takes **equal Psychic damage** (max `10 × CL`); **Success** = **`7d8` Psychic** (`9d8` CL 15).
-- **Trial of the Ledger (Conc 1 min, 7 CP, 2+ Imprints):** Charisma save: **Fail** = the first time each turn it creates a Debt Cause it takes **`+6d8` bonus Psychic/Radiant** (`+8d8` CL 15); each turn it creates a Grace Cause it gains `2 × PB` Temp HP (repeats save end of turn); **Success** = until the start of your next turn, the first time it creates a Debt Cause it takes **`PB + key mod` Psychic**.
-- **Judgment Writ (24 hrs, 6 CP):** One foe saves Cha or takes **`5d8 + PB` Psychic/Radiant** (`7d8` CL 15) the first time each turn it harms your side.
+- **Chain of Consequence (5 CP + 3 Debt):** Charisma save: **Fail** = next time the target deals damage before end of your next turn, it takes **equal Psychic damage** (max `10 × CL`); **Success** = **`11d8` Psychic** (`14d8` CL 15).
+- **Trial of the Ledger (Conc 1 min, 7 CP, 2+ Imprints):** Charisma save: **Fail** = the first time each turn it creates a Debt Cause it takes **`+9d8` bonus Psychic/Radiant** (`+13d8` CL 15); each turn it creates a Grace Cause it gains `2 × PB` Temp HP (repeats save end of turn); **Success** = until the start of your next turn, the first time it creates a Debt Cause it takes **`PB + key mod` Psychic**.
+- **Judgment Writ (24 hrs, 6 CP):** One foe saves Cha or takes **`8d8 + PB` Psychic/Radiant** (`10d8` CL 15) the first time each turn it harms your side.
 
 ### Reversal of Due Fortune, Fate Deferred, Great Oath & Red Thread Network
 **Prerequisite:** CL 10+
@@ -105,12 +105,12 @@ Place **1 Debt Imprint** (harm, betrayal, oath-breaking, theft, cruelty) or **1 
 Stand as the immovable witness of Heaven's ledger (grounded judicial authority—no flight):
 - **`+3 AC`** against any creature holding a Debt Imprint; **Immunity** to Charmed, Frightened, and Psychic; **Resistance** to Radiant and Necrotic; **Truesight 60 ft** to read oaths, curses, and blood-debts.
 - *Record the Deed* range jumps to **300 feet** (working through allied/Red Thread senses), triggers **twice per round without a Reaction**, and max Imprints per creature increases by **`+2`**.
-- *Settle Minor Account* deals **`5d10 + key mod` Psychic/Radiant** (or restores **`5d10 + key mod` HP** on Grace).
+- *Settle Minor Account* deals **`7d10 + key mod` Psychic/Radiant** (or restores **`7d10 + key mod` HP** on Grace).
 
 ### Heavenly Retribution & Ten Thousand Debts Return to Source
 **Prerequisite:** CL 15+ | **Action** | **Use Limit:** Once per Long Rest
-- **Heavenly Retribution (120 ft, 10 CP, 3+ Debt):** Consume up to `PB` Debt Imprints on one foe (Charisma save): **Fail** = **`4d10` Psychic/Radiant per Debt spent** (max `16d10`), strips 1 active buff per Debt, and **Stunned** until start of its next turn; **Success** = half damage only.
-- **Ten Thousand Debts Return to Source (300 ft, 12 CP, 1+ Debt & major recent Cause):** Charisma save: **Fail** = **`10d10` Psychic/Radiant** and until end of your next turn, any damage or harmful condition the target inflicts rebounds in full onto itself; **Success** = half initial damage.
+- **Heavenly Retribution (120 ft, 10 CP, 3+ Debt):** Consume up to `PB` Debt Imprints on one foe (Charisma save): **Fail** = **`6d10` Psychic/Radiant per Debt spent** (max `24d10`), strips 1 active buff per Debt, and **Stunned** until start of its next turn; **Success** = half damage only.
+- **Ten Thousand Debts Return to Source (300 ft, 12 CP, 1+ Debt & major recent Cause):** Charisma save: **Fail** = **`25d10` Psychic/Radiant** and until end of your next turn, any damage or harmful condition the target inflicts rebounds in full onto itself; **Success** = half initial damage.
 
 ### Borrowed Tomorrow, Mandate of Heaven & No Lie Before the Ledger
 **Prerequisite:** CL 15+

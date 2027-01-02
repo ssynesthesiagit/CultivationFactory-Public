@@ -185,7 +185,8 @@ def test_harm_that_was_seen_to_do_nothing_is_not_tried_again(tmp_path, controlle
 
 def test_an_art_without_a_weapon_of_its_own_can_be_weighed(tmp_path, monkeypatch):
     """It takes the weapon of the strike, so its data name none: whoever had seen a foe withstand something stopped in the middle of a fight."""
-    combat, _, session = fight(tmp_path, ["tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point"], foe_at=FAR)
+    combat, _, session = fight(tmp_path, ["tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point"], foe_at=FAR,
+                             extra_items=["tianxia.mortal.weapon.qiang"])
     monkeypatch.setattr(ai_tactics, "_withstood", lambda *_: {FOE: {"PIERCING"}})
     context = context_for(combat, session)
     assert any("Spear Light" in c.display_name for c in context.legal_candidates)
@@ -335,6 +336,15 @@ def test_what_it_saw_is_saved_with_the_last_event_of_a_fight(tmp_path):
     assert personal_memory(loaded.engine) == personal_memory(session.engine) and personal_memory(loaded.engine)[1][OWNER]["creatures"]
 
 
+# Why: harm an area deals later (a turn that starts on it, a step across it) counts when the area is laid, and only where it can hurt.
+@pytest.mark.parametrize("ground", ["stone", "wood"])
+def test_an_area_that_hurts_later_is_worth_laying(tmp_path, ground):
+    combat, _, session = fight(tmp_path, ["tianxia.talent.source.light_between_the_seals"], foe_at=FAR)
+    combat.controller = LocalDeterministicController()
+    session.engine.battlefield_document = {"base_ground": ground, "grounds": []}
+    assert selected(context_for(combat, session))[1].display_name.startswith("Light Between the Seals") is (ground == "stone")
+
+
 # ---- how it works
 def test_a_prone_flier_stands_up_before_it_plans_its_flight(tmp_path):
     combat, _, session = fight(tmp_path, ["AIR_BASE_WIND_LASH"], flight=True, foe_at={"x": 3, "y": 7})
@@ -435,7 +445,7 @@ def test_defence_is_worth_using_even_when_it_damages_later():
     plan = Worth(context)
     form = next(c for c in context.legal_candidates if c.kind == "BONUS_ACTION" and c.metadata.get("expected_damage"))
     parts = plan.ability(form)
-    assert not parts["harm"] and sum(parts.values()) > 0
+    assert not parts["harm"] and sum(parts.values()) > 0  # the blood takes its toll from the next turn on
     assert not plan.actions[form.source_definition_id]["attack"]
 
 
@@ -452,3 +462,47 @@ def test_a_recent_wound_matters_even_when_there_is_no_target():
     assert not context.tactics["foes"]
     image = next(c for c in context.legal_candidates if c.display_name == "Unfold Dao Image")
     assert sum(Worth(context).ability(image).values()) > 0
+
+
+def planned(engine):
+    from combat.gate4_policy import PolicyLibrary
+    return selected(build_decision_context(engine, PolicyLibrary(ROOT).fallback(), for_ai=True))
+
+
+def test_a_hold_is_cast_again_once_everybody_has_broken_free():
+    """Catches: a computer that guards its concentration on a hold for the rest of the fight when nobody is held any more."""
+    from tests.h1_support import duel, script, ME, FOE
+
+    engine = duel("tianxia.talent.air.nothing_underfoot_vector_storm", cl=10)
+    actor, foe, chosen = engine.state.actors[ME], engine.state.actors[FOE], []
+    for _time in range(2):
+        actor.bonus_action_available = False
+        script(engine, [1] * 20)
+        choice, move = planned(engine)
+        engine.execute_intent(choice.intent)
+        actor.action_available = True
+        chosen += [move.display_name, planned(engine)[1].display_name]
+        for condition in [*foe.conditions.values()]:
+            engine._remove_condition(foe, condition.condition_id, "test")
+    assert [name.startswith("Nothing Underfoot") for name in chosen] == [True, False, True, False], chosen
+
+
+def test_taking_note_of_a_venom_is_not_worth_a_turn_of_the_fight():
+    """Catches: a computer that spends its turns appraising, priced like a blessing, instead of fighting."""
+    from tests.h1_support import duel
+
+    engine = duel("POISON_BASE_APPRAISE_THE_VENOM", cl=10)
+    assert "Appraise the Venom" in {move.display_name for move in engine.legal_candidates()}
+    assert planned(engine)[1].display_name == "Deliver the Dose"
+
+
+def test_an_area_that_stays_is_worth_its_later_turns():
+    """Catches: an area that harms only from the next turn on counted as a cost and never as harm to the enemies in it."""
+    from tests.h1_support import duel, ME, FOE
+
+    engine = duel("tianxia.talent.hunger.the_long_table_banquet", cl=15)
+    actor, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    foe.current_hp = foe.maximum_hp = 100
+    actor.resources["resource:named.satiety"], actor.bonus_action_available = 3, False
+    move = planned(engine)[1]
+    assert move.display_name.startswith("The Long Table"), move.display_name

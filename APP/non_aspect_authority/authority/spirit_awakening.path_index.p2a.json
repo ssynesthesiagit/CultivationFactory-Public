@@ -8,9 +8,9 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
-    "sha256": "a73fec5d8799bfbce15d84c4a71c4c6dc28d1ef49e58712a51da840655e0eb21",
-    "bytes": 14244,
-    "line_count": 151
+    "sha256": "4bf82808e3e043addd223648d51f184097766a4e7445bf6bc31fe63a9215280d",
+    "bytes": 19402,
+    "line_count": 197
   },
   "path_profile": {
     "key_ability": {
@@ -120,6 +120,10 @@
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.mind_spike",
           "display_name": "Mind Spike"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper",
+          "display_name": "The Mark Goes Deeper"
         }
       ]
     },
@@ -129,6 +133,10 @@
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.soul_gaze",
           "display_name": "Soul Gaze"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.slip_the_flesh",
+          "display_name": "Slip the Flesh"
         }
       ]
     },
@@ -156,6 +164,10 @@
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.domain_pressure",
           "display_name": "Domain Pressure"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.the_soul_leaves_last",
+          "display_name": "The Soul Leaves Last"
         }
       ]
     },
@@ -174,6 +186,10 @@
         {
           "canonical_id": "tianxia.path.spirit_awakening.feature.astral_projection",
           "display_name": "Astral Projection"
+        },
+        {
+          "canonical_id": "tianxia.path.spirit_awakening.feature.half_out_of_the_world",
+          "display_name": "Half Out of the World"
         }
       ]
     },
@@ -475,6 +491,27 @@
       "notes": []
     },
     {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper",
+      "display_name": "The Mark Goes Deeper",
+      "aliases": [],
+      "feature_kind": "mark_feature",
+      "minimum_cl": 1,
+      "granted_at_cl": [
+        1
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 1 — The Mark Goes Deeper",
+          "source_line_start": 76,
+          "source_line_end": 89
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
       "canonical_id": "tianxia.path.spirit_awakening.feature.soul_gaze",
       "display_name": "Soul Gaze",
       "aliases": [],
@@ -487,8 +524,29 @@
       "source_sections": [
         {
           "source_heading": "CL 2 — Soul Gaze",
-          "source_line_start": 76,
-          "source_line_end": 79
+          "source_line_start": 97,
+          "source_line_end": 100
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.slip_the_flesh",
+      "display_name": "Slip the Flesh",
+      "aliases": [],
+      "feature_kind": "defensive_discipline",
+      "minimum_cl": 2,
+      "granted_at_cl": [
+        2
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 2 — Slip the Flesh",
+          "source_line_start": 91,
+          "source_line_end": 95
         }
       ],
       "shared_rule_id": null,
@@ -508,8 +566,8 @@
       "source_sections": [
         {
           "source_heading": "CL 3 — Spirit Awakening Tradition",
-          "source_line_start": 81,
-          "source_line_end": 82
+          "source_line_start": 102,
+          "source_line_end": 103
         }
       ],
       "shared_rule_id": null,
@@ -567,8 +625,29 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Domain Pressure",
-          "source_line_start": 84,
-          "source_line_end": 88
+          "source_line_start": 105,
+          "source_line_end": 109
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.the_soul_leaves_last",
+      "display_name": "The Soul Leaves Last",
+      "aliases": [],
+      "feature_kind": "defensive_feature",
+      "minimum_cl": 5,
+      "granted_at_cl": [
+        5
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 5 — The Soul Leaves Last",
+          "source_line_start": 111,
+          "source_line_end": 114
         }
       ],
       "shared_rule_id": null,
@@ -593,8 +672,8 @@
       "source_sections": [
         {
           "source_heading": "CL 3 — Spirit Awakening Tradition",
-          "source_line_start": 81,
-          "source_line_end": 82
+          "source_line_start": 102,
+          "source_line_end": 103
         }
       ],
       "shared_rule_id": null,
@@ -614,8 +693,29 @@
       "source_sections": [
         {
           "source_heading": "CL 7 — Astral Projection",
-          "source_line_start": 90,
-          "source_line_end": 95
+          "source_line_start": 116,
+          "source_line_end": 121
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
+      "canonical_id": "tianxia.path.spirit_awakening.feature.half_out_of_the_world",
+      "display_name": "Half Out of the World",
+      "aliases": [],
+      "feature_kind": "form_feature",
+      "minimum_cl": 7,
+      "granted_at_cl": [
+        7
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 7 — Half Out of the World",
+          "source_line_start": 123,
+          "source_line_end": 128
         }
       ],
       "shared_rule_id": null,
@@ -635,8 +735,8 @@
       "source_sections": [
         {
           "source_heading": "CL 9 — Soul Vessel",
-          "source_line_start": 97,
-          "source_line_end": 103
+          "source_line_start": 130,
+          "source_line_end": 136
         }
       ],
       "shared_rule_id": null,
@@ -656,8 +756,8 @@
       "source_sections": [
         {
           "source_heading": "CL 11 — Soul Armor",
-          "source_line_start": 105,
-          "source_line_end": 108
+          "source_line_start": 138,
+          "source_line_end": 141
         }
       ],
       "shared_rule_id": null,
@@ -677,8 +777,8 @@
       "source_sections": [
         {
           "source_heading": "CL 13 — Spiritual Exorcism",
-          "source_line_start": 110,
-          "source_line_end": 118
+          "source_line_start": 143,
+          "source_line_end": 151
         }
       ],
       "shared_rule_id": null,
@@ -698,8 +798,8 @@
       "source_sections": [
         {
           "source_heading": "CL 15 — Domain Manifestation",
-          "source_line_start": 120,
-          "source_line_end": 126
+          "source_line_start": 153,
+          "source_line_end": 160
         }
       ],
       "shared_rule_id": null,
@@ -719,8 +819,8 @@
       "source_sections": [
         {
           "source_heading": "CL 17 — Soul Splitting",
-          "source_line_start": 128,
-          "source_line_end": 136
+          "source_line_start": 162,
+          "source_line_end": 170
         }
       ],
       "shared_rule_id": null,
@@ -740,8 +840,8 @@
       "source_sections": [
         {
           "source_heading": "CL 20 — Immortal Spirit",
-          "source_line_start": 138,
-          "source_line_end": 143
+          "source_line_start": 172,
+          "source_line_end": 177
         }
       ],
       "shared_rule_id": null,
@@ -761,8 +861,8 @@
       "source_sections": [
         {
           "source_heading": "CL 26 — One Will Under One Sky",
-          "source_line_start": 151,
-          "source_line_end": 152
+          "source_line_start": 185,
+          "source_line_end": 186
         }
       ],
       "shared_rule_id": null,
@@ -782,8 +882,8 @@
       "source_sections": [
         {
           "source_heading": "CL 31 — The Herald of the Decree",
-          "source_line_start": 154,
-          "source_line_end": 155
+          "source_line_start": 188,
+          "source_line_end": 189
         }
       ],
       "shared_rule_id": null,
@@ -803,8 +903,8 @@
       "source_sections": [
         {
           "source_heading": "CL 36 — The Fragment Stands In",
-          "source_line_start": 157,
-          "source_line_end": 158
+          "source_line_start": 191,
+          "source_line_end": 192
         }
       ],
       "shared_rule_id": null,
@@ -824,8 +924,8 @@
       "source_sections": [
         {
           "source_heading": "CL 40 — Every Name in the World",
-          "source_line_start": 160,
-          "source_line_end": 163
+          "source_line_start": 194,
+          "source_line_end": 197
         }
       ],
       "shared_rule_id": null,
@@ -835,7 +935,7 @@
   ],
   "counts": {
     "progression_levels": 30,
-    "unique_feature_records": 20
+    "unique_feature_records": 24
   },
   "authority_notes": [
     "The player Path chapter is the controlling source for the Path chassis and features.",

@@ -15,7 +15,7 @@ DIRECTIONS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 
 def plan(sheet, *, major=None):
     from .inner_land import judge
-    layers = [{"aspect_id": judge(sheet)}] if "gu" in sheet else aspect_dao.sheet_dao(sheet)["layers"]
+    layers = [{"aspect_id": judge(sheet)}] if "gun" in sheet else aspect_dao.sheet_dao(sheet)["layers"]
     def tests(layer):
         profile = aspect_dao.authority()["aspects"][layer["aspect_id"]]
         return [row["trigram"] for row in profile["testing_trigrams"]]
@@ -34,7 +34,7 @@ def start(combat, *, project_ids, opponent_actor_ids=None, deed="victory", direc
     aid = FACTORY_ACTOR_PREFIX + project_ids[0]
     sheet = (guests or {}).get(aid) or combat._factory_owner_sheet(project_ids[0])
     cl = sheet["identity"]["cultivation_level"]
-    if str(cl) not in DATA["gates"] or ("gu" not in sheet and not aspect_dao.sheet_aspect_talents(sheet)):
+    if str(cl) not in DATA["gates"] or ("gun" not in sheet and not aspect_dao.sheet_aspect_talents(sheet)):
         raise combat._error("COMBAT_UI_DATA_INVALID", "Choose a cultivator with a Dao at level 20, 25, 30, 35 or 39.",
                             subsystem="combat.factory", retry_safe=True, recommended_action="Put them first on Team 1.")
     if sheet.get("skip_tribulation") == cl:
@@ -48,7 +48,7 @@ def start(combat, *, project_ids, opponent_actor_ids=None, deed="victory", direc
     field = battlefield or combat.factory_arena(setup.get("arena_id") or DEFAULT_FACTORY_ARENA)
     trial = dict(hero=aid, eyes=eyes, counts=gate["eyes"], deed=deed, direction=0 if deed == "victory" else direction, waves=plan(sheet, major=major),
                  dice=gate["dice"], saves=gate["saves"], dc=10 + 2 * (cl + 1), light=list(light_dice), preparation=preparation, earned=earned)
-    if "gu" in sheet:
+    if "gun" in sheet:
         from .inner_land import judge
         trial["judging_aspect"] = judge(sheet)
     from .fight_rules import _start as start_fight

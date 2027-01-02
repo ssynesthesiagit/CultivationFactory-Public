@@ -102,6 +102,14 @@ Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable b
 - **Profane Breakthrough Pressure:** Add **`+PB`** to a Breakthrough or cultivation meditation check, then gain **1 Corruption** (**2** if it still fails).
 - **Demon Court Retainer (2 Essence on 0-HP kill):** Manifest a 1-minute demonic echo that can once use your Bonus Action to Help, menace, or deal `2d6` Necrotic (`3d6` CL 10, `4d6` CL 15).
 
+### Eat the Good Arm First *(Hunger)*
+**Prerequisite:** CL 5+ | **Action, while Demon Seed active** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP or Essence
+One creature makes a Constitution save, taking **`5d8` Necrotic damage** (`7d8` CL 10, `10d8` CL 15), or half on a success. On a failure you also eat one of these, and it saves at the end of each of its turns to get it back:
+- **Arm:** its weapon damage is halved; your hits deal `1d8` more Necrotic.
+- **Legs:** its Speed is halved; your Speed increases by 15 feet.
+
+As a Bonus Action on a later turn, swallow and end the art: the creature takes **`3d8`** more Necrotic damage (`4d8` CL 10, `5d8` CL 15), and you gain 1 **Devoured Essence** and 1 **Corruption**.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -128,6 +136,10 @@ Partially incarnate the seed: Demon Seed activates free, **Fly Speed equal to wa
 **Prerequisite:** CL 10+
 - **Devour the Scripture Fragment (*Demonic Technique Theft*, +3 Essence + 1 Corruption):** Reproduce one non-Secret, non-Domain effect you witnessed using your own Save DC before the end of your next turn.
 - **Demon Bone Regeneration (Start of turn, 1 Essence):** Regain **`1d8 + key mod` HP** (regrow minor missing parts on rest; regrow a limb at CL 15 for 2 Corruption).
+
+### It Has to Eat Something *(Seed, Hunger)*
+**Prerequisite:** CL 10+ | **Action, while Demon Seed active** | **Range:** 60 ft | **Cost:** 5 CP or Essence
+You let the Seed out of its cage at one creature. It makes a Constitution save, taking **`9d8` Necrotic damage** (`12d8` CL 15) plus `1d8` for each point of **Corruption** you carry, up to six, or half on a success. The Seed comes home at the start of your next turn. If the creature hasn't dropped to 0 HP by then, the Seed eats from you instead and you gain 1 Corruption.
 
 ---
 
@@ -165,7 +177,7 @@ Refuse death, seal, or fate itself by devouring the very name binding you:
 
 ### A Mouth Behind the Wound *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy damages you while your Demon Seed is active | **Cost:** 5 CP
-Spend up to three Devoured Essence. Reduce the damage by `4d10` for each spent. If you used Overdraw to pay for this talent, your Demon Seed also swallows one condition the hit would inflict on you.
+Spend up to three Devoured Essence. Reduce the damage by `6d10` for each spent. If you used Overdraw to pay for this talent, your Demon Seed also swallows one condition the hit would inflict on you.
 
 ---
 

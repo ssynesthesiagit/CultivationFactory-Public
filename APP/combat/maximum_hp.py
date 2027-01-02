@@ -97,7 +97,8 @@ def bind(engine, target, condition, amount, *, label, current_delta=0, expiry_cu
 
 def max_hp(ctx, row):
     """"Its Hit Point maximum increases by twice your PB, and its current Hit Points by the same": both leave with the effect.
-    ``adds_up``: the same effect again adds to what it already took from the maximum, instead of replacing it."""
+    ``adds_up``: the same effect again adds to what it already took from the maximum, instead of replacing it.
+    ``already_lost``: the blow has taken these Hit Points; only the maximum follows."""
     from .typed_executor import CONDITION_PREFIX, default_subjects, effect_expiry
 
     amount, name = ctx.formula(row["formula"]), CONDITION_PREFIX + "max_hp." + ctx.source.rsplit(".", 1)[-1]
@@ -109,7 +110,8 @@ def max_hp(ctx, row):
         ctx.engine._apply_condition(subject, name, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data={"label": label})
         held = next(held for held in subject.conditions.values() if held.condition_id == name)
-        bind(ctx.engine, subject, held, amount, label=label, current_delta=amount, expiry_current_delta=-amount, current_floor=1)
+        current = 0 if row.get("already_lost") else amount
+        bind(ctx.engine, subject, held, amount, label=label, current_delta=current, expiry_current_delta=-current, current_floor=1)
 
 
 def restore(ctx, row):

@@ -167,6 +167,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It regains fewer Hit Points: {'twice ' if times == 2 else ''}the Proficiency Bonus of whoever caused this is taken off")
     if rule.get("no_cost_reduction"):
         lines.append("It can't reduce what its techniques cost")
+    if rule.get("damage_halved"):
+        lines.append("It deals half damage")
     if rule.get("weapon_damage_halved"):
         lines.append("Its weapons deal half damage")
     if rule.get("no_weapon_damage"):
@@ -243,6 +245,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("Any damage ends it")
     if rule.get("one_act"):
         lines.append("It can take an Action or a Bonus Action, not both")
+    if rule.get("one_attack"):
+        lines.append("It makes one attack at most with an action")
     if rule.get("searched_beyond"):
         lines.append(f"{mode[rule['searched_beyond']['mode']]} on Perception checks to find it from {rule['searched_beyond']['feet']} feet or farther")
     if rule.get("hide_inside"):
@@ -707,10 +711,9 @@ def repeat_one_effect(engine: Any, actor: Any, iid: str, condition: Any) -> None
 
 
 def remove_companions(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
-    """Removing an affliction also removes the voice/other companion it supplied.
-
-    Repeat-one reapplies companions for the surviving picks. Match source and menu
-    so another ability's silence or another actor's affliction remains intact.
+    """Removing a condition also removes the companions it brought (Hollowed: no Temporary HP), unless its user holds another of it
+    there; an affliction's voice/other companion goes with its own source and menu, so another ability's silence remains intact.
+    Repeat-one reapplies companions for the surviving picks.
     """
     if event_type != "CONDITION_REMOVED":
         return
@@ -721,11 +724,17 @@ def remove_companions(engine: Any, event_type: str, kwargs: dict[str, Any]) -> N
     # instance retains the affliction's actual source and caster.
     source = ended.get("source_definition_id") or kwargs.get("source_definition_id") or getattr(event, "source_definition_id", "")
     owner = ended.get("source_actor_id") or kwargs.get("actor_id")
-    if payload.get("condition_id") != condition_id():
-        return
+    ended_id = str(payload.get("condition_id") or "")
     for aid in kwargs.get("target_ids") or ():
         actor = engine.state.actors.get(aid)
         if actor is None:
+            continue
+        if ended_id != condition_id():
+            if not any((c.condition_id, c.source_actor_id) == (ended_id, owner) for c in actor.conditions.values()):
+                for iid, c in list(actor.conditions.items()):
+                    if (c.data or {}).get("companion_of") == ended_id.removeprefix(CONDITION_PREFIX) and c.source_actor_id == owner:
+                        engine._remove_condition_instance(actor, iid, source, actor_id=actor.entity_id,
+                            payload={"condition_id": c.condition_id, "instance_id": iid}, expected=c)
             continue
         live = {(c.source_definition_id, c.source_actor_id, (c.data or {}).get("menu")) for _, c in _held(actor)}
         for iid, c in list(actor.conditions.items()):

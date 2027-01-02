@@ -71,24 +71,28 @@ Wisdom save:
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Target:** One Seeded or Drowsy foe | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Wisdom save:
 - **Fail:** Falls into **Dream Sleep** (repeats save end of turn; damage or Action shake wakes it).
-- **Success:** Takes **`3d8` Psychic damage** (`5d8` CL 10, `7d8` CL 15) and becomes **Drowsy** until your next turn.
+- **Success:** Takes **`4d8` Psychic damage** (`7d8` CL 10, `10d8` CL 15) and becomes **Drowsy** until your next turn.
 
 ### Nightmare Chain *(Nightmare)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Target:** One Seeded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Wisdom save:
-- **Fail:** At the start of each of its turns, takes **`4d8` Psychic damage** (`6d8` CL 10, `8d8` CL 15), becomes **Drowsy**, and has **Disadvantage** on its next attack roll (repeats save end of turn).
+- **Fail:** At the start of each of its turns, takes **`5d8` Psychic damage** (`8d8` CL 10, `11d8` CL 15), becomes **Drowsy**, and has **Disadvantage** on its next attack roll (repeats save end of turn).
 - **Success:** Half of one tick and Drowsy for 1 round.
 
 ### Dream Mirror & False Awakening
 **Prerequisite:** CL 5+
-- **Dream Mirror (Reaction, 60 ft, 3 CP):** Trigger: A foe targets you with Charmed, Frightened, Psychic damage, *Dream Sleep*, or mental intrusion. Attacker saves (Wisdom) or choose one: the effect fails against you, attacker takes **`4d8` Psychic** (`6d8` CL 10, `8d8` CL 15), attacker becomes **Drowsy**, or attacker has Disadvantage on its next attack.
+- **Dream Mirror (Reaction, 60 ft, 3 CP):** Trigger: A foe targets you with Charmed, Frightened, Psychic damage, *Dream Sleep*, or mental intrusion. Attacker saves (Wisdom) or choose one: the effect fails against you, attacker takes **`6d8` Psychic** (`8d8` CL 10, `11d8` CL 15), attacker becomes **Drowsy**, or attacker has Disadvantage on its next attack.
 - **False Awakening (Reaction, 60 ft, CL 7+, 2 CP, 1/round):** Trigger: A Seeded foe within 60 feet passes a save against your Dreams talent. Force a second Wisdom save: **Fail** = **Drowsy** and **no Reactions** until your next turn.
 
 ### Lucid Veil, Shared Dream & Memory Garden
 **Prerequisite:** CL 5+
-- **Lucid Veil *(Dreamscape, CL 7+, 3 CP)*:** Allies inside gain Advantage vs Charmed, Frightened, *Dream Sleep*, and Illusions, plus telepathic impressions; enemies entering or starting turn inside save (Wisdom) or take **`2d8` Psychic** (`3d8` CL 10, `4d8` CL 15) and become **Drowsy**.
+- **Lucid Veil *(Dreamscape, CL 7+, 3 CP)*:** Allies inside gain Advantage vs Charmed, Frightened, *Dream Sleep*, and Illusions, plus telepathic impressions; enemies entering or starting turn inside save (Wisdom) or take **`3d8` Psychic** (`4d8` CL 10, `6d8` CL 15) and become **Drowsy**.
 - **Shared Dream *(Rite, 10 min, 3 CP, 8 hours)*:** Link up to `PB` willing sleepers in a shared dream courtyard to talk, plan, or meditate.
 - **Memory Garden *(Rite, 1 hour, Touch, 4 CP)*:** Walk through one willing creature's symbolic memory to read emotional truth, missing details, or mental tampering.
+
+### Yawning Is Catching *(Slumber)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Each enemy in a 20-foot radius makes a Wisdom save. On a failure it is **Drowsy** and bears your **Dream Seed**. At the end of its next turn it saves again, with Disadvantage if another Drowsy or sleeping enemy is within 10 feet of it. On a second failure it falls into **Dream Sleep** and saves at the end of each of its turns to wake. Damage wakes it, and so does an Action by a creature within 5 feet. Whoever passes a save is done with this art.
 
 ---
 
@@ -97,12 +101,12 @@ Wisdom save:
 ### Court of the Half-Waking Moon *(Dreams Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage vs Charmed, Frightened, and *Dream Sleep*; **Resistance to Psychic damage**; silent symbolic communication.
-- **Enemies:** Count as bearing your **Dream Seed** while inside; enemies starting their turn inside save (Wisdom) or take **`5d8` Psychic damage** (`7d8` CL 15), become **Drowsy**, and cannot benefit from Advantage on attacks against you (half damage on success).
+- **Enemies:** Count as bearing your **Dream Seed** while inside; enemies starting their turn inside save (Wisdom) or take **`7d8` Psychic damage** (`9d8` CL 15), become **Drowsy**, and cannot benefit from Advantage on attacks against you (half damage on success).
 
 ### Dream Prison *(Slumber)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One Seeded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Trap the target in a looping waking dream (Wisdom save):
-- **Fail:** **`7d8` Psychic damage** (`9d8` CL 15), Speed becomes **0**, **cannot take Reactions**, and **cannot target creatures more than 10 feet away** (repeats save end of turn).
+- **Fail:** **`11d8` Psychic damage** (`13d8` CL 15), Speed becomes **0**, **cannot take Reactions**, and **cannot target creatures more than 10 feet away** (repeats save end of turn).
 - **Success:** Half damage and **Drowsy** for 1 round.
 
 ### Dream Beast
@@ -128,7 +132,7 @@ Walk awake while the battlefield dreams around you:
 
 ### World of Dreams
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
-Turn the battlefield into a sovereign Dreamscape. Enemies entering or starting their turn inside save (Wisdom) or take **`8d8` Psychic damage** (half on success), plus choose **three** persistent dream laws:
+Turn the battlefield into a sovereign Dreamscape. Enemies entering or starting their turn inside save (Wisdom) or take **`10d8` Psychic damage** (half on success), plus choose **three** persistent dream laws:
 - Difficult terrain for enemies;
 - Enemies cannot take Reactions;
 - Enemies have Disadvantage on Wisdom saves;
@@ -156,7 +160,7 @@ Fold one creature into a recursive waking dream (Wisdom save):
 
 ### A Dream Too Light to Break *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** a willing ally bearing your Dream Seed takes damage within 90 feet | **Cost:** 4 CP
-Consume the Seed to reduce the damage by `10d10`. If the ally is asleep, negate the damage instead. They may wake immediately, stand and move up to half their Speed without provoking Opportunity Attacks.
+Consume the Seed to reduce the damage by `11d10`. If the ally is asleep, negate the damage instead. They may wake immediately, stand and move up to half their Speed without provoking Opportunity Attacks.
 
 ---
 

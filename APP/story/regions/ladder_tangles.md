@@ -691,7 +691,7 @@ Wants: Everyone out counted before she surrenders the key. Knows: Which shelves 
 ### Yan Wenju
 master of the warm door | turn | 29 spirit | he, 76
 Wants: Sun on his gardens till the fruit sets. Knows: How long an hour lasts on either side of the door. Hides: He shelters paying guests at ten silver a head. Their warmth keeps the blossom alive. Says to a stranger: "Feel that peach." If pressed: He kills the guide who shows the door.
-### Gu Xuelan
+### Gun Xuelan
 teacher of the long count | snow | 30 qi | she, 68
 Wants: Her pupils home before the snow sets hard. Knows: How to hold breath in the mouth without swallowing. Hides: She taught bottlers to stretch cold for long journeys. She thought only fish would travel in it. Says to a stranger: "Watch my fingertips." If pressed: She taps the count on your teeth.
 ### Peng Laifu

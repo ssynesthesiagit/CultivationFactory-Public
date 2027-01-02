@@ -73,6 +73,10 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 - **Ashen Blindfold *(CL 7+)*:** *Blind the Line* also forces a Wis save—on fail, the attacker is **Blinded** to everything past your Smoke Veil until your next turn.
 - **Chimney Escape Method *(CL 7+)*:** From your Veil, *Slip the Chimney Path* blinks **30 ft** within that veil or beside a creature bearing your Trace. No sight needed.
 
+### The Smoke Knows Your Lungs *(Choking, Smoke Veil)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Your Smoke Veil within 60 ft | **Duration:** As long as the Veil | **Cost:** 3 CP
+Your **Smoke Veil** turns Dense and hungry for breath. The first time each turn an enemy enters it or starts its turn there, it makes a Constitution save, taking **`4d8` Poison damage** (`5d8` CL 10, `7d8` CL 15), or half on a success. On a failure it also bears your **Smoke Trace**, which does not fade while the Veil stands. Once on each of your turns, without an action, you may move the Veil so that it is centred on a creature within 60 feet that bears your Trace.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -82,7 +86,7 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 Billowing coils of sacred incense and furnace soot swallow the battlefield:
 - The entire Domain is **Dense Smoke** (you and chosen allies see through it clearly).
 - Place **+1 bonus Smoke Trace** per round and use **2 Smoke Responses** per round.
-- Enemies starting their turn inside take **`5d8` Fire or Poison** (`7d8` CL 15) lung-scorch (Con save for half) and suffer Disadvantage on Perception.
+- Enemies starting their turn inside take **`6d8` Fire or Poison** (`8d8` CL 15) lung-scorch (Con save for half) and suffer Disadvantage on Perception.
 
 ### Core Incense & Smothering Arts
 **Prerequisite:** CL 10+
@@ -93,6 +97,10 @@ Billowing coils of sacred incense and furnace soot swallow the battlefield:
 - **Cinder Without Flame *(Prereq: Cinder Wisp)*:** *Cinder Wisp* may deal **Fire, Poison, or Necrotic**; inside your veil it also forces a Con save or **blocks HP recovery** until your next turn (`+2d6` bonus damage).
 - **Evidence in the Ash *(Prereq: Funeral Incense Boundary)*:** Records killer's range band, creature category, vertical angle, and whether CP/Formations were used.
 - **Soot Eats the Path *(CL 12+, no Action)*:** Spend a Trace when a traced foe moves inside your veil—smoke becomes **Difficult Terrain**, and ending movement inside forces a Dex save or it falls **Prone** and takes **`3d6` Poison/Fire**.
+
+### Give It a Spark *(Choking, Smoke Veil, Domain)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** Your smoke within 120 ft | **Duration:** Instant | **Cost:** 5 CP
+Smoke is a fire that hasn't finished. Light your **Smoke Veil** or the smoke of your **Domain**. Every creature in it, friend or enemy, makes a Dexterity save, taking **`11d8` Fire damage** (`14d8` CL 15), or half on a success. A creature that bears your **Smoke Trace** saves with Disadvantage. The Veil is burnt away. A Domain stays, but it is clear air until the start of your next turn.
 
 ---
 
@@ -110,7 +118,11 @@ Your body dissolves into drifting black-gold incense coils and glowing embers:
 **Prerequisite:** CL 15+
 - **Thousand-Chimney Escape *(Prereq: Black Chimney Route, Reaction, 5 CP)*:** When you or an ally in smoke would be hit or fail a Dex save, whisk them up to **60 feet** to another Smoke Veil/Domain space—if out of reach/area, **the attack misses or deals 0 damage**.
 - **The Smoke Knows Who Lied *(Prereq: Soot-Marked Witness, Action, 120 ft, 5 CP)*:** Cha save or for 1 minute visible soot spills from the target's lips/hands whenever it lies (reads hostile deception for 1 round even on save).
-- **Ashen Lung Seals the Dragon Cry *(Prereq: Smothering Mandate, Reaction, 5 CP)*:** When a traced foe uses a breath weapon, roar, song, command, or Verbal spell, Con save or **the ability fails completely and its cost/use is lost** (`+6d8` choking Poison/Fire backlash).
+- **Ashen Lung Seals the Dragon Cry *(Prereq: Smothering Mandate, Reaction, 5 CP)*:** When a traced foe uses a breath weapon, roar, song, command, or Verbal spell, Con save or **the ability fails completely and its cost/use is lost** (`+9d8` choking Poison/Fire backlash).
+
+### Live in Its Lungs *(Choking)*
+**Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
+One creature that bears your **Smoke Trace** makes a Constitution save. On a success it takes **`8d8` Poison damage** and you stay outside. On a failure it breathes you in: you go where it goes, and nobody can reach you, nor you them, while it is **Silenced**, can't regain HP and takes **`10d8` Poison damage** at the start of each of its turns. It saves at the end of each of its turns to cough you out. As an Action, leave the hard way: **`9d8` Fire damage** to it, and you land within 30 feet.
 
 ---
 

@@ -23,7 +23,7 @@ from non_aspect_authority.service import COMPACT_TO_CANONICAL
 from rule_files import rule_json
 from stage2.insight_authority import compile_insight_stage2_authority
 
-from . import gu
+from . import gun
 from .rows import ABILITIES
 
 POWERS = [
@@ -361,13 +361,13 @@ class Menus:
                            for book in self.manuals for row in manuals.books()[book["id"]]["techniques"]]
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
-            "gu": gu.kinds(), "immortal_gu": gu.immortals(),
+            "gun": gun.kinds(), "immortal_gun": gun.immortals(),
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
             "manuals": self.manuals, "techniques": self.techniques, "wondrous": shelf("wondrous"), "consumables": shelf("consumables"),
             "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
-        self.names.update({row["id"]: row["name"] for row in gu.kinds() + gu.immortals()})
+        self.names.update({row["id"]: row["name"] for row in gun.kinds() + gun.immortals()})
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
         self.names.update({row["id"]: row["name"] for row in (*self.spiritual_bodies, *self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
 
@@ -466,12 +466,12 @@ class Menus:
     def spiritual_body(self, walk):
         """Only a deliberate pick, even when the dice fill the rest of the chapter. A keeper has twelve more, beside the depth of the dantian."""
         from combat.spiritual_bodies import BODIES
-        keeper = gu.PATH in walk.choices.get("path", ())
+        keeper = gun.PATH in walk.choices.get("path", ())
         kin = [row for row in self.spiritual_bodies if BODIES[row["id"].split(":")[0]].get("kin")]
         options = (kin if keeper else []) + [row for row in self.spiritual_bodies if row not in kin]
         picked = [row["id"] for row in options if row["id"] in walk.wanted.get("spiritual_body", ())][:1]
         walk.show("dao" if keeper else "origin", "spiritual_body", "Spiritual Body", picked, options, 1, lambda _: None, True, None,
-                  line="Twelve rare bodies, the Brimming, lie deeper than Bottomless: three times your proficiency bonus more Nectar, and some of it back every turn. One family of Gu is their kin. The tide inside can kill them." if keeper
+                  line="Twelve rare bodies, the Brimming, lie deeper than Bottomless: three times your proficiency bonus more Nectar, and some of it back every turn. One family of Gun is their kin. The tide inside can kill them." if keeper
                   else "Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
 
     def does(self, record_id: str) -> dict[str, str]:
@@ -487,8 +487,8 @@ class Menus:
         return {"line": clip(plain_text(max(shown["text"].split("\n"), key=len)))} if shown else {}
 
     def text(self, record_id: str) -> dict[str, str]:
-        if kind := gu.KINDS.get(record_id):
-            return {"name": kind["name"], "text": "\n\n".join([kind["look"], f"Eats {kind['eats'][:1].lower()}{kind['eats'][1:]}.", gu.printed(record_id), f"**Part:** {kind['part_text']}"])}
+        if kind := gun.KINDS.get(record_id):
+            return {"name": kind["name"], "text": "\n\n".join([kind["look"], f"Eats {kind['eats'][:1].lower()}{kind['eats'][1:]}.", gun.printed(record_id), f"**Part:** {kind['part_text']}"])}
         from combat.spiritual_bodies import BODIES
         if body := BODIES.get(record_id.partition(":")[0]):
             return {"name": self.names[record_id], "text": "\n\n".join(body[key] for key in ("sign", "always", "gift", "price", "mastery"))}

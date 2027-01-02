@@ -4399,7 +4399,7 @@
         "applies_to": "target",
         "duration": "until_removed",
         "rule": {
-         "no_weapon_attacks": true
+         "no_attacks": "weapon"
         }
        },
        {
@@ -4980,7 +4980,7 @@
       "applies_to": "self",
       "duration": "until_removed",
       "rule": {
-       "no_weapon_attacks": true,
+       "no_attacks": "weapon",
        "speed_halved": true,
        "laid_open": true
       }
@@ -5337,7 +5337,7 @@
      ],
      "untouched": true,
      "closed_areas": true,
-     "no_weapon_attacks": true,
+     "no_attacks": "weapon",
      "speed_zero": true,
      "no_teleport": true,
      "forced_movement_immune": true
@@ -5864,7 +5864,7 @@
         "applies_to": "self",
         "duration": "until_long_rest",
         "rule": {
-         "no_weapon_attacks": true
+         "no_attacks": "weapon"
         }
        }
       ],

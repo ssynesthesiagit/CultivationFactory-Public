@@ -4,7 +4,7 @@ import pytest
 
 from combat import armour, attack_provenance, concentration, cost_reductions, effect_cover, typed_reactions
 from combat.gate2_runtime_models import ModifierInstance
-from combat.typed_executor import condition_attack_penalty, mark_capacity
+from combat.typed_executor import condition_attack_penalty, condition_save_penalty, mark_capacity
 from tests.foundation_fight import *
 from tests.test_powers_fists_shields import KIT
 from tests.test_powers_shots_chains import kit
@@ -150,22 +150,22 @@ def test_grafts_and_spring_heal():
 
 # A domain strikes an enemy at the start of its turn (half on a success), never an ally, and never an unmarked one where it names a mark.
 @pytest.mark.parametrize("mid, button, cl, named, failed, state", [
-    (FEVER, "Court of the Crawling", 10, None, 20, "sickened"),
-    (VALLEY, "Valley", 17, None, 32, "restrained"),
+    (FEVER, "Court of the Crawling", 10, None, 28, "sickened"),
+    (VALLEY, "Valley", 17, None, 40, "restrained"),
     (STILLNESS, "Meridian", 15, "Point", 8, None),
-    (YANG, "Yang", 10, "Overkindled Mark", 16, None),
-    (YIN, "Yin", 10, "Waning Mark", 16, None),
+    (YANG, "Yang", 10, "Overkindled Mark", 24, None),
+    (YIN, "Yin", 10, "Waning Mark", 24, None),
 ], ids=["fever", "valley", "stillness", "yang", "yin"])
 def test_a_domain_strikes_at_the_start_of_a_turn(mid, button, cl, named, failed, state):
     f = cast(fight(mid, cl=cl), button)
     hp = f.ally.current_hp, f.foe.current_hp
-    turn_start(f, ALLY, [1] + [4] * 9)
+    turn_start(f, ALLY, [1] + [4] * 12)
     if named:
-        turn_start(f, FOE, [1] + [4] * 9)
+        turn_start(f, FOE, [1] + [4] * 12)
         assert f.foe.current_hp == hp[1]
         mark(f, named)
         f.next_round()
-    turn_start(f, FOE, ([] if named else [1]) + [4] * 9)
+    turn_start(f, FOE, ([] if named else [1]) + [4] * 12)
     assert (f.ally.current_hp, hp[1] - f.foe.current_hp) == (hp[0], failed)
     assert state is None or has(f.foe, state)
 
@@ -214,9 +214,9 @@ def test_a_natural_one_under_the_ledger():
     before = f.foe.current_hp
     f.e.state.current_actor_id = FOE
     f.foe.action_available, f.me.reaction_available = True, False
-    script(f.e, [1, *[4] * 8])
+    script(f.e, [1, *[4] * 14])
     use(f.e, "Unarmed Strike", ME, actor_id=FOE)
-    assert (before, before - f.foe.current_hp) == (f.foe.maximum_hp, 32)
+    assert (before, before - f.foe.current_hp) == (f.foe.maximum_hp, 44)
 
 
 # War Song: allies hit at +2 and each ally's hit rings once a turn, an enemy's never.
@@ -294,6 +294,30 @@ def test_void_denies_temporary_hp_and_lower_costs():
     rule(f, f.me, no_cost_reduction=True)
     costs.append(cost_reductions.apply(f.e, f.me, (("resource:core.qi", 3),), ""))
     assert costs == [(("resource:core.qi", 2),), (("resource:core.qi", 3),)]
+
+
+# The Hollow Deepens: once a turn one step more, and the minute starts again; Void Meridian Seal goes to the third step at once.
+# What the hollow brought with it goes with it, and at the third step the last paid technique is out of reach.
+def test_the_hollow_deepens():
+    from combat.action_availability import paid_techniques
+    touch, seal = "tianxia.talent.void.hollow_touch_action_60_ft_2_cp_stamina", "tianxia.talent.void.core_void_nullification#void_meridian_seal"
+    f = fight("TAL_VOID_VOID_NEEDLE", touch, seal)
+    def now():
+        held = {c.condition_id[16:]: c for c in f.foe.conditions.values()}
+        return len(f.foe.conditions), held["hollowed"].data["count"], int(held["hollowed"].expires_on.split(":")[1]), condition_save_penalty(f.foe), typed_reactions.can_react(f.e, f.foe)
+    seen = []
+    for name, die in (("Hollow Touch", 1), ("Void Needle: Empty Vitality", 15), ("Hollow Touch", 1)):
+        cast(f, name, FOE, [die] + [4] * 12); cast(f, "Hollow Touch", FOE, [1] + [4] * 12)  # the second of a turn goes no deeper
+        seen.append(now())
+        turns(f)
+        f.me.resources.update(f.me.resource_maximums)
+    assert seen == [(3, 1, 11, 0, True), (4, 2, 12, -2, True), (4, 3, 13, -2, False)]
+    f._give(FOE, {"type": "remove_condition", "condition": "hollowed", "applies_to": "target"})
+    assert [c.data["label"] for c in f.foe.conditions.values()] == ["Cannot gain temporary hit points"]  # the Needle's own
+    cast(f, "Void Meridian Seal", FOE, [1])
+    assert next(c for c in f.foe.conditions.values() if c.condition_id.endswith("hollowed")).data["count"] == 3
+    f._give(ME, {"type": "condition", "condition": "hollowed", "applies_to": "target", "duration": "one_minute", "deep": 3})
+    assert [name for name, _ in paid_techniques(f.e, f.me)] == [touch]
 
 
 # Turbulence shakes a caster's Concentration.

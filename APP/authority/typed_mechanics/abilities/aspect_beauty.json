@@ -382,20 +382,20 @@
              "psychic"
             ],
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "dice_by_cl": [
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -454,11 +454,25 @@
      {
       "type": "damage",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
       ]
      },
      {
@@ -891,11 +905,25 @@
      {
       "type": "damage",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        11,
+        8
+       ]
       ]
      },
      {
@@ -1113,24 +1141,24 @@
          [
           5,
           9,
-          5,
+          6,
           6
          ],
          [
           10,
           14,
-          7,
+          8,
           6
          ],
          [
           15,
           40,
-          9,
+          10,
           6
          ]
         ],
         "dice": {
-         "count": 5,
+         "count": 6,
          "sides": 6
         }
        },
@@ -1234,7 +1262,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -1254,19 +1282,19 @@
        [
         1,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        6,
+        8,
         8
        ],
        [
         15,
         40,
-        8,
+        10,
         8
        ]
       ]
@@ -1680,7 +1708,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 7,
+         "count": 9,
          "count_formula": null,
          "sides": 8,
          "bonus": null,
@@ -1758,7 +1786,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 9,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -1869,19 +1897,19 @@
        [
         5,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        6,
         8
        ],
        [
         15,
         40,
-        7,
+        8,
         8
        ]
       ]
@@ -1954,9 +1982,23 @@
          "psychic"
         ],
         "dice": {
-         "count": 7,
+         "count": 9,
          "sides": 8
-        }
+        },
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          9,
+          8
+         ],
+         [
+          15,
+          40,
+          12,
+          8
+         ]
+        ]
        },
        {
         "type": "condition",
@@ -2094,7 +2136,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -2114,19 +2156,19 @@
        [
         5,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        6,
+        8,
         8
        ],
        [
         15,
         40,
-        8,
+        10,
         8
        ]
       ]
@@ -2286,7 +2328,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2302,13 +2344,13 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -2478,19 +2520,19 @@
          [
           5,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          5,
+          6,
           8
          ],
          [
           15,
           40,
-          7,
+          8,
           8
          ]
         ]
@@ -2535,19 +2577,19 @@
          [
           5,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          5,
+          6,
           8
          ],
          [
           15,
           40,
-          7,
+          8,
           8
          ]
         ]
@@ -2598,19 +2640,19 @@
          [
           5,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          5,
+          6,
           8
          ],
          [
           15,
           40,
-          7,
+          8,
           8
          ]
         ]
@@ -2655,19 +2697,19 @@
          [
           5,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          5,
+          6,
           8
          ],
          [
           15,
           40,
-          7,
+          8,
           8
          ]
         ]
@@ -3818,5 +3860,142 @@
   "version": {
    "without": []
   }
+ },
+ "tianxia.talent.beauty.the_whole_street_turns_around_charm": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "applies_to": "enemies_in_area",
+    "states": [
+     "hears|not unsighted"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "rider_repeat_group",
+        "name": "The Whole Street Turns Around",
+        "duration": "concentration",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "charmed",
+          "applies_to": "target",
+          "duration": "concentration",
+          "repeat_save": {
+           "ability": "wis",
+           "when": "end"
+          },
+          "condition_data": {
+           "rule": {
+            "ends_on_damage": "layer"
+           }
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "incapacitated",
+          "applies_to": "target",
+          "duration": "concentration"
+         },
+         {
+          "type": "ongoing",
+          "condition": "turned_around",
+          "condition_label": "Turned around: it can't move by itself and walks after the one it looks at",
+          "applies_to": "target",
+          "duration": "concentration",
+          "turn_start_effects": [
+           {
+            "type": "remaining_movement",
+            "applies_to": "target",
+            "becomes": 0
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [],
+      "skip_if_immune": "charmed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "self": "moved 5",
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 0,
+      "each": true,
+      "requires_state": [
+       "turned_around"
+      ],
+      "effects": [
+       {
+        "type": "compelled_walk",
+        "applies_to": "target",
+        "direction": "toward",
+        "dazed": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "condition": "turned_around",
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Beauty Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   }
+  ]
  }
 }

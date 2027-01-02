@@ -330,10 +330,10 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         on_fail = options[option_label]["effects"][0]["on_fail"]
         damage = next(row for row in on_fail if row.get("type") == "damage")
         table = damage["dice_by_cl"]
-        assert dice_for_cl(table, 5) == {"count": 6, "sides": 8}, "CL 5 is the start of the Poison Pill's legal range"
-        assert dice_for_cl(table, 9) == {"count": 6, "sides": 8}
-        assert dice_for_cl(table, 10) == {"count": 8, "sides": 8}
-        assert dice_for_cl(table, 15) == {"count": 10, "sides": 8}
+        assert dice_for_cl(table, 5) == {"count": 7, "sides": 8}, "CL 5 is the start of the Poison Pill's legal range"
+        assert dice_for_cl(table, 9) == {"count": 7, "sides": 8}
+        assert dice_for_cl(table, 10) == {"count": 9, "sides": 8}
+        assert dice_for_cl(table, 15) == {"count": 12, "sides": 8}
 
 
 def test_olddata_landed_fate_glass_clauses():

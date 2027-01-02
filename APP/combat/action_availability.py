@@ -168,7 +168,7 @@ used this fight; "seen": one it used this fight -- the user picks (the AI: the l
 Technique-Closing Point's "Choose one ... you have seen the target use"), and the save's branches lock it with "pick": "chosen". "whole": true: all of its Aspect or Subpath; "all": true: with "any", every power that fits;
 "while": it holds only while the creature is in this named state. "excludes": "domain" (an ability named a
 Domain) and "path" (a Path, Subpath or Foundation feature) are never chosen. "pick": "dearest": the technique with the
-highest price in Cultivation Points that it still has. Nothing to pick: a plain log line, no record.
+highest price in Cultivation Points that it still has; "last_paid": the latest it used that has one. Nothing to pick: a plain log line, no record.
 Inert: with no record on a creature, the hooks return at once.
 """
 
@@ -192,6 +192,12 @@ def key_of(action: Any) -> str:
     return mechanic_of(action)
 
 
+def attack_key(action: Any) -> str:
+    """The weapon (its own or a held one) this plain attack is made with, or "": every attack with it answers to this key."""
+    typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
+    return str(typed.get("source") or "") if typed.get("weapon") and not typed.get("ability") and any(row.get("type") == "attack" for row in typed.get("effects") or ()) else ""
+
+
 def _excluded(engine: Any, action: Any, excludes: Any) -> bool:
     from .source_expressions import is_path_or_subpath_feature
 
@@ -203,17 +209,22 @@ def _excluded(engine: Any, action: Any, excludes: Any) -> bool:
         is_path_or_subpath_feature(key_of(action)) or "foundation." in key_of(action))
 
 
-def used(engine: Any, creature: Any, excludes: Any = ()) -> list[tuple[str, str]]:
-    """(ability key, catalog action id) of every named ability ``creature`` used this fight, latest first, one per ability."""
+def used(engine: Any, creature: Any, excludes: Any = (), attacks: bool = False) -> list[tuple[str, str]]:
+    """(ability key, catalog action id) of every named ability (``attacks``: and every weapon) ``creature`` used this fight, latest first, one per ability."""
     seen: dict[str, str] = {}
     for event in reversed(engine.events):
         if event.event_type != "INTENT_ACCEPTED" or event.actor_id != creature.entity_id:
             continue
         action = engine.action_catalog.get(event.source_definition_id)
-        key = key_of(action)
+        key = key_of(action) or attacks and attack_key(action)
         if key and key not in seen and not _excluded(engine, action, excludes):
             seen[key] = event.source_definition_id
     return list(seen.items())
+
+
+def expected(engine: Any, action_id: str) -> int:
+    """The average damage of one use of it: what the computer fears most of what it has seen."""
+    return int(engine.action_catalog[action_id].parameters.get("expected_damage") or 0)
 
 
 def last_used(engine: Any, creature: Any, excludes: Any = ()) -> tuple[str, str] | None:
@@ -260,7 +271,7 @@ def _effect_name(ctx: Any) -> str:
 
 def lock(ctx: Any, creature: Any, key: str, action_id: str, row: dict[str, Any]) -> None:
     """Put one lockout record on ``creature`` for ability ``key`` (its catalog action ``action_id``), as ``ctx``'s user."""
-    from .typed_executor import effect_expiry
+    from .typed_executor import effect_expiry, parent_instance_id
 
     engine = ctx.engine
     name = str(getattr(engine.action_catalog.get(action_id), "display_name", "") or key)
@@ -276,7 +287,9 @@ def lock(ctx: Any, creature: Any, key: str, action_id: str, row: dict[str, Any])
     engine._apply_condition(creature, LOCKOUT, ctx.source, ctx.actor.entity_id, expires_on=expires,
                             data={"ability": key, "name": name, "mode": mode, "when": "before" if row.get("when") == "before" else "after",
                                   "on_reuse": copy.deepcopy(row.get("on_reuse") or []), "source": ctx.source, "while": row.get("while"), "label": label,
-                                  "label_text": label_text, "source_name": source_name})
+                                  "label_text": label_text, "source_name": source_name,
+                                  **({"ends_with_instance": parent_instance_id(creature, row["parent_condition"], ctx.source, ctx.actor.entity_id)}
+                                     if row.get("parent_condition") else {})})
     note(engine, ctx.source, ctx.actor, label + ".", (creature,))
 
 
@@ -322,8 +335,11 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
             found = found if found and not _excluded(ctx.engine, ctx.engine.action_catalog.get(found[1]), row.get("excludes")) else None
         elif pick == "dearest":  # of its own techniques, the one that costs most
             found = left[0]
+        elif pick == "last_paid":  # the latest of its techniques with a price
+            paid = {name for name, _ in paid_techniques(ctx.engine, creature)}
+            found = next((one for one in used(ctx.engine, creature, row.get("excludes")) if one[0] in paid), None)
         elif pick in ("seen", "any"):  # "any": whatever it has; "only": of these powers, by their printed names
-            options = used(ctx.engine, creature, row.get("excludes")) if pick == "seen" else [
+            options = used(ctx.engine, creature, row.get("excludes"), bool(row.get("attacks"))) if pick == "seen" else [
                 (key_of(ctx.engine.action_catalog[one]), one) for one in creature.action_ids if key_of(ctx.engine.action_catalog.get(one))
                 and any(word in f"{ctx.engine.action_catalog[one].display_name} {key_of(ctx.engine.action_catalog[one])}".lower() for word in row["only"])]
             if row.get("all"):  # every one of them, without a question
@@ -334,7 +350,7 @@ def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
             if len(options) > 1:
                 labels = {key: str(ctx.engine.action_catalog[action_id].display_name) for key, action_id in options}
                 picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "ability_lockout", creature.entity_id), ctx.actor,
-                             CHOICE + "ability_lockout", list(labels), labels=labels, preferred=[options[0][0]], target_id=creature.entity_id,
+                             CHOICE + "ability_lockout", list(labels), labels=labels, preferred=[max(options, key=lambda one: expected(ctx.engine, one[1]))[0]], target_id=creature.entity_id,
                              name=_effect_name(ctx),
                              prompt=f"{_effect_name(ctx)}, delivered by {ctx.action.display_name}: choose one ability "
                                     f"{'you have seen ' if pick == 'seen' else 'of '}{creature.display_name}{' use this fight' if pick == 'seen' else ''}. This choice costs no extra action or resource.")
@@ -590,7 +606,7 @@ def barred(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
         return None
     from .typed_executor import active
 
-    key = key_of(action)
+    key = key_of(action) or attack_key(action)
     if key and any(c.data["mode"] == "barred" and (key == c.data["ability"] or key.startswith(c.data["ability"] + "."))
                    and (not c.data.get("while") or active(engine, actor, c.data["while"])) for c in rows):
         return False

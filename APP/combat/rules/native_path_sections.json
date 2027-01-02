@@ -22,5 +22,21 @@
  "tianxia.path.spirit_awakening.feature.domain_pressure": {
   "book": "01_cultivators_handbook/06_spirit_awakening.md",
   "heading": "CL 5 — Domain Pressure"
+ },
+ "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 1 — The Mark Goes Deeper"
+ },
+ "tianxia.path.spirit_awakening.feature.slip_the_flesh": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 2 — Slip the Flesh"
+ },
+ "tianxia.path.spirit_awakening.feature.the_soul_leaves_last": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 5 — The Soul Leaves Last"
+ },
+ "tianxia.path.spirit_awakening.feature.half_out_of_the_world": {
+  "book": "01_cultivators_handbook/06_spirit_awakening.md",
+  "heading": "CL 7 — Half Out of the World"
  }
 }

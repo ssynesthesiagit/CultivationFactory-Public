@@ -330,7 +330,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             source = {**source, "range_ft": REACH}
         key = source.get("group") or source["creature"]  # a "group" reuses a creature's stats under its own name (Legion's formations)
         creature = table["beasts"][source["beast"]] if "beast" in source else source["creature"]
-        if isinstance(creature, str):  # a row of the table; a Gu carries the creature's numbers itself
+        if isinstance(creature, str):  # a row of the table; a Gun carries the creature's numbers itself
             creature = table["creatures"][creature]
         if source.get("name"):
             creature = {**creature, "name": source["name"]}
@@ -857,8 +857,8 @@ def _leave(engine: Any, creature: ActorState, status: str, reason: str, *, log: 
 def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
     """The group's creatures the next call brings: all of them, or one more where a "limit" says how many may be out
     (past the limit the first one out is raised anew)."""
-    creatures = [body for body in owned_by(engine, owner.entity_id, group)
-                 if not (body.summon or {}).get("independent") or body.summon["group"] == group]
+    creatures = [body for body in owned_by(engine, owner.entity_id, group)  # one that only counts as its kin has a call of its own
+                 if body.summon["group"] == group or not body.summon.get("independent") and body.summon.get("kin") != group]
     if not creatures or not creatures[0].summon.get("limit"):
         return creatures
     from .typed_executor import active

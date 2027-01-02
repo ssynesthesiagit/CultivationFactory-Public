@@ -1,8 +1,8 @@
 ## Water & Ice
 
-These Gu carry water to dry ground, turn blows aside with currents and freeze foes in place.
+These Gun carry water to dry ground, turn blows aside with currents and freeze foes in place.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Ferry Louse   *(Water & Ice, rank 1)*
 Six flat feet row along the underside of a leaf. It wants the far bank, so keep turning the jar.
@@ -118,7 +118,7 @@ When you take Acid, Cold, Fire, Lightning or Thunder damage, reduce it by up to 
 - **Late Fee** *(rank 3)* **Action** | **Range:** Self | **Cost:** 4 Nectar. Keep your Filed Rain until the end of your next turn instead. Add 10 to its amount. Once per scene.
 - **All of It** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 12 Nectar. Spend your Filed Rain. Every enemy within 15 feet of a point takes the entire amount as Cold damage and must pass a Strength save or fall Prone. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Brook Runner   *(Water & Ice, rank 1)*
 A green skater trailing a trickle of water from each heel.
@@ -308,7 +308,7 @@ A blue centipede with three hooked toes on each foot. It coils around dripping s
 **Eats:** Eel skin.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Rain Drake**, Armor Class 12 + your PB, 25 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is pushed 15 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **Rain Drake**, Armor Class 12 + your PB, 25 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes once a turn for 3d6 Bludgeoning damage. On a hit the target is pushed 15 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Tide Mail   *(Water & Ice, rank 3)*
 A flat louse with rings of water running down its back.
@@ -378,7 +378,7 @@ A silver skater that stands upright when a face leans over the pool.
 **Eats:** Mirror carp scales.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Pool Double**, Armor Class 12 + your PB, 45 Hit Points, Speed 40 feet, Resistance to Slashing and Piercing damage. It strikes once a turn for 4d6 Bludgeoning damage. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Pool Double**, Armor Class 12 + your PB, 45 Hit Points, Speed 40 feet, Resistance to Slashing and Piercing damage. It strikes once a turn for 4d6 Bludgeoning damage. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Thirsty Acre   *(Water & Ice, rank 4)*
 A flat brown grub that swells as the mud beneath it cracks.

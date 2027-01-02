@@ -89,7 +89,7 @@ When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid dama
 ### Anvil-Quench Detonation *(Quench)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch *(30 ft if Projected)* | **Cost:** 3 CP + Spend all Forge Marks on target (min 1)
 Detonate built-up forge tension inside a marked foe, Construct, or Barrier. Target (and enemies within 10 feet) makes a Constitution save:
-- **Fail:** Takes **`5d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`7d8 + 1d8/mark` at CL 10, `9d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** until the end of your next turn as armor buckles.
+- **Fail:** Takes **`7d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`9d8 + 1d8/mark` at CL 10, `12d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** until the end of your next turn as armor buckles.
 - **Success:** Half damage only.
 
 ### Forge-Fitted Weapon & Forge-Fitted Armor *(Temper)*
@@ -128,7 +128,7 @@ Turn the battlefield into your ringing forge hall:
 - Maintain up to **three current workpieces** simultaneously (range 30 feet).
 - At the start of each of your turns, place **1 free Forge Mark** on up to two ally or enemy workpieces inside the court.
 - Allies wielding marked weapons add **`+1d8` Fire or weapon damage** once per turn; allies in marked armor reduce incoming physical/Fire damage by **`PB`** once per round.
-- Enemies in the court starting their turn with a Forge Mark take **`5d8` Fire/Force damage** (`7d8` CL 15) (Constitution save for half) as their gear overheats or rings violently.
+- Enemies in the court starting their turn with a Forge Mark take **`6d8` Fire/Force damage** (`7d8` CL 15) (Constitution save for half) as their gear overheats or rings violently.
 
 ### Seven-Hammer Revision *(Quench)*
 **Prerequisite:** CL 10+ | **Reaction** | **Range:** 30 ft | **Cost:** Spend 1 Forge Mark
@@ -143,7 +143,7 @@ When you or an ally rolls damage with a marked weapon, reroll up to `PB` damage 
 
 ### Unmake by Knowing & Ring-Test the Artifact
 **Prerequisite:** CL 10+
-- **Unmake by Knowing (Action, touch, 2 CP + 1 Forge Mark):** Deal **`7d8` Force** to an object or Barrier. Against a foe, beat its Save DC with Smith's Tools to suppress an item until your next turn ends and deal that damage if it's a Construct.
+- **Unmake by Knowing (Action, touch, 2 CP + 1 Forge Mark):** Deal **`8d8` Force** (`10d8` CL 15) to an object or Barrier. Against a foe, beat its Save DC with Smith's Tools to suppress an item until your next turn ends and deal that damage if it's a Construct.
 - **Ring-Test the Artifact (2 CP):** *Read the Flaw* on an artifact or spirit weapon reveals three deep properties (strongest role, what angers/pleases it, curses, or dormant spirit state).
 - **Dragon-Bellows Method (*Furnace Discipline*, CL 12+):** Shift controlled forge heat between **Clean Flame** (Advantage on checks to clear impurity, rust, poison residue, or corruption from a workpiece), **Hungry Flame** (halve mundane forging time, though a failed check adds a flaw), **Quiet Flame** (forge without noticeable smoke, sparks, or noise past 10 feet), or **Roaring Flame** (`+2d8` Fire damage on your next *Forge-Strike* or *Set Edge* hit).
 - **Anvil Remembers the Disciple (*Apprentice's Anvil*):** Training 1 hour with an ally grants them one free `+PB` bonus to an attack, check, or damage reduction that day.
@@ -194,7 +194,7 @@ Use *Set the Workpiece* on that armor or shield. The blow stamps two additional 
 
 ### The Sword Draws Its Master *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
-Choose up to four willing allies wielding weapons bearing your Forge Marks. Spend one mark from each weapon to pull its wielder up to 60 feet toward an enemy of their choice without provoking Opportunity Attacks. Each wielder may immediately attack with that weapon. A hit transfers the spent mark to the enemy and deals an extra `5d10` Fire damage.
+Choose up to four willing allies wielding weapons bearing your Forge Marks. Spend one mark from each weapon to pull its wielder up to 60 feet toward an enemy of their choice without provoking Opportunity Attacks. Each wielder may immediately attack with that weapon. A hit transfers the spent mark to the enemy and deals an extra `13d10` Fire damage.
 
 ---
 

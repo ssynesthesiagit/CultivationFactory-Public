@@ -3960,12 +3960,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 10
         },
         "damage_types": [
          "lightning",
          "thunder"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          7,
+          10
+         ],
+         [
+          15,
+          40,
+          9,
+          10
+         ]
         ]
        }
       ],
@@ -4005,6 +4019,20 @@
         "damage_types": [
          "lightning",
          "thunder"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          8,
+          10
+         ],
+         [
+          15,
+          40,
+          10,
+          10
+         ]
         ]
        }
       ],
@@ -11136,7 +11164,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11147,13 +11175,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -11192,7 +11220,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11203,13 +11231,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -11248,7 +11276,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11258,13 +11286,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -11303,7 +11331,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11313,13 +11341,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -11358,7 +11386,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11369,13 +11397,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -11414,7 +11442,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             },
             "damage_types": [
@@ -11425,13 +11453,13 @@
              [
               1,
               14,
-              5,
+              7,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -13777,7 +13805,7 @@
              "cold"
             ],
             "dice": {
-             "count": 7,
+             "count": 10,
              "sides": 8
             }
            },
@@ -13898,7 +13926,7 @@
              "fire"
             ],
             "dice": {
-             "count": 7,
+             "count": 10,
              "sides": 8
             }
            },
@@ -15156,7 +15184,7 @@
              "bludgeoning"
             ],
             "dice": {
-             "count": 7,
+             "count": 10,
              "sides": 8
             }
            },
@@ -15260,7 +15288,7 @@
              "slashing"
             ],
             "dice": {
-             "count": 7,
+             "count": 10,
              "sides": 8
             }
            },
@@ -17197,5 +17225,2514 @@
    }
   ],
   "version": {}
+ },
+ "tianxia.talent.weather.the_weather_breaks": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Then Wind",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside cold weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside dry weather",
+        "not inside heat weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Wind Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "wind",
+    "needs": "by 120 rain weather|by 120 cold weather|by 120 heat weather|by 120 dry weather|by 120 thunder weather"
+   },
+   {
+    "label": "Then Rain",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside cold weather",
+        "not inside wind weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside dry weather",
+        "not inside heat weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Rain Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "rain",
+    "needs": "by 120 wind weather|by 120 cold weather|by 120 heat weather|by 120 dry weather|by 120 thunder weather"
+   },
+   {
+    "label": "Then Cold",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside dry weather",
+        "not inside heat weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Cold Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "cold",
+    "needs": "by 120 wind weather|by 120 rain weather|by 120 heat weather|by 120 dry weather|by 120 thunder weather"
+   },
+   {
+    "label": "Then Heat",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside cold weather",
+        "not inside wind weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside dry weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Heat Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "heat",
+    "needs": "by 120 wind weather|by 120 rain weather|by 120 cold weather|by 120 dry weather|by 120 thunder weather"
+   },
+   {
+    "label": "Then Dry",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside cold weather",
+        "not inside wind weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Dry Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "dry",
+    "needs": "by 120 wind weather|by 120 rain weather|by 120 cold weather|by 120 heat weather|by 120 thunder weather"
+   },
+   {
+    "label": "Then Thunder",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside cold weather",
+        "not inside wind weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside dry weather",
+        "not inside heat weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "WEATHER_BASE_GATHER_WEATHER"
+      ],
+      "name": "Thunder Weather",
+      "replaces": [
+       "wind weather",
+       "rain weather",
+       "cold weather",
+       "heat weather",
+       "dry weather",
+       "thunder weather"
+      ]
+     }
+    ],
+    "pick": "thunder",
+    "needs": "by 120 wind weather|by 120 rain weather|by 120 cold weather|by 120 heat weather|by 120 dry weather"
+   },
+   {
+    "label": "Then clear skies",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside wind weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 20
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside rain weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside cold weather",
+        "not inside wind weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "The Weather Breaks: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside heat weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": [
+       [
+        "inside dry weather",
+        "not inside heat weather"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside thunder weather",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            7,
+            8
+           ],
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ],
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "END_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_areas",
+      "own": "* weather"
+     }
+    ],
+    "pick": "alone",
+    "needs": "by 120 wind weather|by 120 rain weather|by 120 cold weather|by 120 heat weather|by 120 dry weather|by 120 thunder weather"
+   }
+  ],
+  "pick_of": "WEATHER_BASE_SKY_MANTLE"
  }
 }

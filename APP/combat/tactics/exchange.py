@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from ..ai_worth import Worth, opportunity
+from ..ai_worth import CALLED_HIT, NEXT_TURN, Worth, opportunity
 from ..ai_tactics import damage_factor
 from .bearing import preference
 from .discipline import expression
@@ -116,6 +116,13 @@ def value(turn, blow):
         + 86 * min(1., blow.amount / blow.hp))
 
 
+def servants(turn, damage):
+    """The blows of called creatures weigh as much as one's own; with no enemy in sight, as against one like their caller."""
+    full = max(1, turn.me.maximum_hp)
+    return max((value(turn, Blow(t, CALLED_HIT, damage, turn.life[t][0], max(1, turn.life[t][1]), 1. if foe.primary_combatant else .42))
+                for t, foe in turn.foes.items()), default=value(turn, Blow("", CALLED_HIT, damage, full, full, 1.)))
+
+
 def cost(turn, prices):
     price = 0
     for pool, amount in prices:
@@ -226,8 +233,10 @@ def technique(turn, c):
     prices = tuple(tuple(p) for p in facts.get("compiled_costs") or info.get("costs") or ())
     result = Offer("FREE" if info.get("free") else c.kind, source, prices)
     parts, log, dao = result.parts, turn.log, turn.dao
-    possible = facts.get("hostile_damage_by_id") or (info["jumps"].get(c.target_ids[0], {}) if "jumps" in info and c.target_ids else {})
-    targets = [i for i in turn.foes if i in c.target_ids or i in possible or i in info.get("finds", ())]
+    possible = facts.get("hostile_damage_by_id") or (info["jumps"].get(c.target_ids[0], {}) if "jumps" in info and c.target_ids else {
+        i: info["wounds"][i] for i in (*c.target_ids, *info.get("finds", ())) if i in info.get("wounds", ())})
+    caught = possible or (facts.get("creatures_in_area", ()) if info.get("save") else ())  # a save that hurts nobody now still holds them
+    targets = [i for i in turn.foes if i in c.target_ids or i in caught or i in info.get("finds", ())]
     weights = recipients(turn, info, c, targets)
     targets = list(weights)
     result.target = targets[0] if targets else None
@@ -259,7 +268,7 @@ def technique(turn, c):
     if info.get("harms_friend") and any(i in turn.allies and i != turn.me.entity_id for i in c.target_ids):
         parts["allies"] = -4000
         return result
-    if facts.get("unavoidable_allies_in_area") or facts.get("nonenemy_area_count"):
+    if facts.get("unavoidable_allies_in_area") or facts.get("nonenemy_area_count") or set(info.get("finds_friends", ())) - {turn.me.entity_id}:
         parts["allies"] = -4000
         return result
     if facts.get("ai_repeated_setting"):
@@ -270,6 +279,8 @@ def technique(turn, c):
         return result
     if facts.get("self_harm"):
         parts["own_harm"] = -870 * max(1, facts.get("self_expected_damage") or 0) / turn.hp
+    if info.get("finds_friends"):
+        parts["own_harm"] = -870 * info["damage"] / turn.hp
     if "readied" in info:
         parts["ready"] = (.5 if turn.guesses else .1) * 650 * info["readied"] / turn.me.maximum_hp
         parts["cost"] = -cost(turn, info["costs"])
@@ -282,7 +293,7 @@ def technique(turn, c):
             parts["guess"] = max(9, .15 * 650 * info["damage"] / turn.me.maximum_hp) if hidden else 9
         return result
 
-    parts["cost"] -= info.get("lost", 0) * 1000 / turn.me.maximum_hp
+    parts["cost"] -= info.get("lost", 0) * 1000 / turn.me.maximum_hp + (Worth(turn.ctx).given_up(info) if info.keys() & {"lost_worth", "lost_area"} else 0)
     damage = info["damage"] if info.get("finds") or info.get("scaled") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
     if (info.get("attack") or possible or not info) and not info.get("non_damage_zone"):
         result.blows = tuple(estimate(turn, source, info, t, possible.get(t, damage), share=weights[t])
@@ -348,7 +359,16 @@ def technique(turn, c):
             if turn.level >= 5:
                 # Price the reply a threatened enemy still has on a miss.
                 parts["reply"] = parts.get("reply", 0) + turn.counter[t] * fraction * hit.finish(hit.amount)
-    points = max(0, info.get("control", 0), info.get("area_control", 0) if possible or info.get("finds") else 0,
+    if "lays" in info and (possible or not result.blows):
+        held = set(facts.get("creatures_in_area", ())) - set(info["lays"][1])
+        parts["standing"] = Worth(turn.ctx).held_ground(info["lays"][0], held, info)
+    if "primes" in info:
+        parts["standing"] = parts.get("standing", 0.) + Worth(turn.ctx).primed(facts.get("creatures_in_area", ()), *info["primes"])
+    if "wakes" in info:
+        parts["standing"] = Worth(turn.ctx).held_ground(*info["wakes"])
+    if "moves_harm" in info:
+        parts["standing"] = Worth(turn.ctx).moved_ground(info["moves_harm"], c.target_ids)
+    points = max(0, info.get("control", 0), info.get("area_control", 0) if caught or info.get("finds") else 0,
                  int(facts.get("rider_utility") or 0))
     if info.get("break_focus") and not log.sustaining.intersection(targets):
         points = turn.actions.get(info["plain"], {}).get("control", 0)
@@ -358,7 +378,10 @@ def technique(turn, c):
         denial = any(str(name).split(".")[-1] in {"stunned", "paralyzed", "incapacitated", "unconscious"}
                      for name in info.get("conditions", ()))
         parts["control"] = sum((15 if denial else 5) * min(10, points) * accuracy(info, turn.life[t][2])
-                               * dao.control * log.confidence(source, t) for t in targets)
+                               * dao.control * log.confidence(source, t) for t in targets if t not in info.get("laid", ()))
+    if later := info.get("delayed_damage"):  # what it will lose turn by turn, never a finishing blow
+        parts["later"] = NEXT_TURN * sum(value(turn, Blow(t, accuracy(info, turn.life[t][2]), later, *turn.life[t][:2], 1. if turn.foes[t].primary_combatant else .42))
+                                         for t in targets if t not in info.get("laid", ()))
 
     for row in facts.get("useful_recovery") or facts.get("choice_recovery") or ():
         ally = turn.allies.get(row["target_id"])
@@ -400,11 +423,14 @@ def technique(turn, c):
     elif info.get("defense"):
         parts["guard"] = (9 * dao.guard if log.waiting < 2 else 3.) if turn.foes or turn.ctx.tactics.get("under_fire") else 0
     elif info.get("calls") and not result.blows:
-        parts["command"] = 650 * info["damage"] / turn.me.maximum_hp
+        # It strikes now and, the earlier in the fight the likelier, again.
+        parts["command"] = servants(turn, info["damage"]) * (1 + Worth(turn.ctx).lasting())
+    elif "turn_of" in info:  # one more blow of its own, or of whoever it gives a turn
+        parts["command"] = servants(turn, info["turn_of"])
     elif info.get("commands"):
         # The servants strike this turn only where they can walk to; otherwise they set out.
         near = any(not a.primary_combatant and turn.distance(a.position, foe.position) <= a.speed_ft + 5 for a in turn.friends for foe in turn.foes.values())
-        parts["command"] = max(75, near * 650 * info["damage"] / turn.me.maximum_hp) if turn.foes else 0
+        parts["command"] = servants(turn, info["commands"]) * (1 if near else .5) if turn.foes else 0
     elif not result.blows and source not in turn.active and source not in log.used and not info.get("too_late"):
         if info.get("this_turn"):
             result.prepares = True

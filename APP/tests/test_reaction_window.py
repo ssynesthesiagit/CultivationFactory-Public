@@ -205,9 +205,9 @@ def test_the_question_says_what_happens_and_what_each_answer_does_and_costs():
     assert _names(engine.asked[1]) == ["Steel"] and engine.asked[1]["spent"] == "Back at the start of your turn."
     assert engine.asked[1]["stakes"].endswith("Your 6 Temporary HP go first.")
     me.reaction_available, me.temporary_hp, me.current_hp = True, 0, 30
-    engine.typed_passive_rows = {REACTOR: [{"block": "living_sources", "feature_id": "TEST_GU", "pb": 3, "shells": True}]}
+    engine.typed_passive_rows = {REACTOR: [{"block": "living_sources", "feature_id": "TEST_GUN", "pb": 3, "shells": True}]}
     _blow(engine, 10)
-    assert engine.asked[2]["hp"]["after"] == 23  # the shells of a Gu keeper still keep their part off
+    assert engine.asked[2]["hp"]["after"] == 23  # the shells of a Gun keeper still keep their part off
 
 
 def test_the_moment_and_the_first_words_of_an_ability_come_from_its_own_text():

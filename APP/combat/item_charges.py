@@ -511,35 +511,65 @@ def _release_answers(m):
     return False
 
 
-def _relay_release(ctx, rule):
-    """The second bearer may attack with its charged weapon or make a bonus Release, ending the chain."""
-    from .typed_reactions import spend_reaction
-    engine, maker, ally = ctx.engine, ctx.actor, ctx.target
-    run_effects(ctx, rule["effects"])
-    from .event_filters import _in_state
-    offered = {}
-    for item in stores(engine, maker, ally):
-        if "strike" in item.data["allows"]:
-            offered[item.instance_id] = ("Attack with " + item.data["label"], item, None)
+def _openings(engine, maker, ally, economies):
+    """What that bearer can release without waiting for a trigger: an attack with a charged weapon or wraps, or a button."""
+    offered = {item.instance_id: ("Attack with " + item.data["label"], item, None)
+               for item in stores(engine, maker, ally) if "strike" in item.data["allows"]}
     for button in _rows(engine, maker, "releases"):
         for action in button["effects"]:
-            if action["economy"] == "bonus_action" and stores(engine, maker, ally, action["use"]):
+            if action["economy"] in economies and stores(engine, maker, ally, action["use"]):
                 offered[action["use"]] = (action["name"], None, action)
-    key = offered and offer(ctx, ally, "RELEASE_RELAYED", choose={k: v[0] for k, v in offered.items()})
-    if not key:
-        return
-    name, item, button = offered[key]
-    if item:
-        spend_reaction(engine, ally, rule)
-        run_effects(ctx, [{**rule["answer"], **({"unarmed": True} if item.data["unarmed"] else {"with_object": item.data["vessel"]})}])
-    else:
+    return offered
+
+
+def _release(ctx, maker, ally, opening, attack, *, reaction=None, brim=False):
+    """One such Release, made now. ``brim``: the vessel it comes from is Brimming for it."""
+    from .event_filters import _in_state
+    from .typed_reactions import spend_reaction
+    engine = ctx.engine
+    name, item, button = opening
+    if button:
         targets = {a.entity_id: a for a in engine.state.actors.values() if a.active and
                    (not button.get("needs_target") or _in_state(engine, ally, a, button["needs_target"])) and
                    (a.team_id == ally.team_id) == (button["target"] == "ally") and engine._distance_actor_to_actor(ally, a) <= button["range_ft"]}
         selected = choose(ctx, ally, {k: a.display_name for k, a in targets.items()}, name)
-        if selected:
-            target = targets[selected]
-            discharge(replace(ctx, actor=ally, target=target, targets=[target]), {**button["effects"][0], "reaction": rule}, maker=maker, relay=False)
+        if not selected:
+            return
+        item = choose_item(ctx, ally, available(engine, maker, ally, button["use"]))
+    if brim:
+        change_charge(ctx, maker, item, brim=True)
+    if button:
+        target = targets[selected]
+        discharge(replace(ctx, actor=ally, target=target, targets=[target]), {**button["effects"][0], "reaction": reaction}, maker=maker, item=item, relay=False)
+    else:
+        if reaction:
+            spend_reaction(engine, ally, reaction)
+        run_effects(ctx, [{**attack, **({"unarmed": True} if item.data["unarmed"] else {"with_object": item.data["vessel"]})}])
+
+
+def _relay_release(ctx, rule):
+    """The second bearer may attack with its charged weapon or make a bonus Release, ending the chain."""
+    maker, ally = ctx.actor, ctx.target
+    run_effects(ctx, rule["effects"])
+    offered = _openings(ctx.engine, maker, ally, ("bonus_action",))
+    key = offered and offer(ctx, ally, "RELEASE_RELAYED", choose={k: v[0] for k, v in offered.items()})
+    if key:
+        _release(ctx, maker, ally, offered[key], rule["answer"], reaction=rule)
+
+
+def release_now(ctx, row):
+    """Each target bearing one of the user's charged vessels makes a Brimming Release at once, besides the one of its turn. A vessel whose
+    Release would have to wait for its moment becomes Brimming instead."""
+    engine, maker = ctx.engine, ctx.actor
+    for ally in ctx.targets:
+        made = ally.turn_flags.pop("released", None)
+        offered = _openings(engine, maker, ally, ("bonus_action", "action"))
+        key = choose(ctx, ally, {k: v[0] for k, v in offered.items()} or {"prime": "Make Brimming"}, "Choose the Release to make now.")
+        if key == "prime":
+            change_charge(ctx, maker, choose_item(ctx, ally, stores(engine, maker, ally)), brim=True)
+        else:
+            _release(replace(ctx, target=ally, targets=[ally]), maker, ally, offered[key], row["attack"], brim=True)
+        ally.turn_flags["released"] = made
 
 
 def nearby(engine, target, kind):

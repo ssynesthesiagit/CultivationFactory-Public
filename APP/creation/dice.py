@@ -13,7 +13,7 @@ from combat.table_advance import default_spread
 from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
 from factory_authoring import names, path_access, treasure_catalog
 
-from . import gu
+from . import gun
 from .menus import JOBS, jobs, stills
 from .rows import ABILITIES, SKILL_ABILITY, numbers
 
@@ -41,7 +41,7 @@ class Dice:
         if name == "people":
             return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = self.found(walk.level) if name == "manuals" else self.extra(walk, int(name.partition(":")[2])) if name.startswith("more_gu:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
+            needs = self.found(walk.level) if name == "manuals" else self.extra(walk, int(name.partition(":")[2])) if name.startswith("more_gun:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -219,28 +219,28 @@ class Dice:
 
     _aspect_talent = _bonus = _gift = _talent
 
-    def _gu(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        """The highest rank, of the families of their mountain and those they have most of, for a job that no Gu of theirs does yet."""
+    def _gun(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """The highest rank, of the families of their mountain and those they have most of, for a job that no Gun of theirs does yet."""
         if getattr(walk, "lacked", (None,))[0] != len(walk.have["talents"]):
-            walk.lacked = len(walk.have["talents"]), {*self.lacks(walk)}, Counter(gu.KINDS[key]["family"] for key in walk.have["talents"] if key in gu.KINDS)
+            walk.lacked = len(walk.have["talents"]), {*self.lacks(walk)}, Counter(gun.KINDS[key]["family"] for key in walk.have["talents"] if key in gun.KINDS)
         fit = 3.0 ** option["rank"] * (1 + walk.lacked[2][option["group"]] + 9 * self.bred(walk, option["group"])) ** 2
         return fit * (3.0 if walk.lacked[1].intersection(option["jobs"]) else 1.0) if option["jobs"] else fit / 8
 
-    _more_gu = _clan_gu = _immortal_gu = _second_heart = _gu
+    _more_gun = _clan_gun = _immortal_gun = _second_heart = _gun
 
     def _heart(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """One that hurts, as strong as this keeper can hold it, and rather one their clan breeds."""
-        return 30.0 ** option["rank"] * (1.0 if gu.duty(option["id"]) == "hurt" else 1e-6) * (1 + 9 * self.bred(walk, option["group"])) ** 2
+        return 30.0 ** option["rank"] * (1.0 if gun.duty(option["id"]) == "hurt" else 1e-6) * (1 + 9 * self.bred(walk, option["group"])) ** 2
 
     def _clan_families(self, walk: Any, name: str, option: dict[str, Any]) -> float:
-        """The family of the Heart Gu is one of them."""
-        return 100.0 if option["id"] in {gu.KINDS[key]["family"] for key in walk.choices["heart"]} else 1.0
+        """The family of the Heart Gun is one of them."""
+        return 100.0 if option["id"] in {gun.KINDS[key]["family"] for key in walk.choices["heart"]} else 1.0
 
     @staticmethod
     def bred(walk: Any, family: str) -> bool:
         """Whether the mountains of their clan breed this family."""
         clan = {*(walk.wanted.get("clan_families") or walk.choices.get("clan_families", ()))}
-        return any(family in home and clan.intersection(home) for home in gu.INDEX["mountains"].values())
+        return any(family in home and clan.intersection(home) for home in gun.INDEX["mountains"].values())
 
     def _manuals(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """Mostly on the Aspects it follows and those that go with them, and rather those written for its level."""
@@ -313,8 +313,8 @@ class Dice:
         """A name and a one-line idea when the player gave none."""
         choices = draft["choices"]
         aspects = [menus.names[key] for key in choices.get("aspect", [])]
-        if path_access.gu_only(choices.get("path")):
-            aspects = ["Gu Path"]
+        if path_access.gun_only(choices.get("path")):
+            aspects = ["Gun Path"]
         if not draft.get("name"):
             draft["name"] = names.generate(str(self.random.random()), themes=names.themes_for(aspects))["name"]
         story = draft.setdefault("story", {})

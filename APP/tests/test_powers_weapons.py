@@ -194,3 +194,12 @@ def test_spear_thrust_can_draw_an_ally_only_after_stepping(monkeypatch, advance)
     assert (f.me.position != origin) == advance
     assert f.ally.position == (origin if advance else ally)
     assert typed_reactions._qualified_ac(f.e, f.foe, f.ally, {}, False)[0] == int(advance)
+
+
+def test_an_art_that_adds_dice_to_a_spear_hit_keeps_the_spear_s_own():
+    """Catches: "normal hit +9d8" dealing only the 9d8."""
+    f = Fight(["tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point"],
+              kit={"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.qiang", "name": "qiang", "quantity": 1}]}})
+    art = next(a for a in f.e.action_catalog.values() if a.display_name.startswith("Formation-Piercing Point") and "Reach" in a.display_name)
+    hits = [h for e in art.parameters["typed"]["effects"] if e["type"] == "attack" for h in e["on_hit"] if h["type"] == "damage"]
+    assert [bool(h.get("weapon_damage")) for h in hits] == [True, False]

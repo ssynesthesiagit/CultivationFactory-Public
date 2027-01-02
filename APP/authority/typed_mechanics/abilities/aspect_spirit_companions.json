@@ -369,7 +369,7 @@
     "type": "healing",
     "applies_to": "target",
     "dice": {
-     "count": 6,
+     "count": 9,
      "sides": 10
     }
    },
@@ -536,7 +536,7 @@
        "nature"
       ],
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 10
       },
       "on_hit_bonus": null
@@ -615,7 +615,7 @@
          "nature"
         ],
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         }
        }
@@ -2149,7 +2149,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2159,13 +2159,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2220,7 +2220,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2230,13 +2230,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2297,7 +2297,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2307,13 +2307,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2374,7 +2374,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2384,13 +2384,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2451,7 +2451,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2461,13 +2461,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2522,7 +2522,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2532,13 +2532,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2599,7 +2599,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2609,13 +2609,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -2676,7 +2676,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
@@ -2686,13 +2686,13 @@
              [
               1,
               14,
-              4,
+              5,
               8
              ],
              [
               15,
               40,
-              6,
+              7,
               8
              ]
             ]
@@ -3466,7 +3466,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 6,
+             "count": 8,
              "sides": 10
             },
             "damage_types": [
@@ -3711,5 +3711,326 @@
     "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#shrine_anchor": 1
    }
   }
+ },
+ "tianxia.talent.spirit_companions.it_steps_out_in_person": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "not spirit_recovering",
+    "not full of bond_strain"
+   ],
+   "summon": {
+    "group": "stepped_out",
+    "kin": "spirit",
+    "arrives": "action",
+    "command": "free",
+    "command_range_ft": 1000,
+    "range_ft": 30,
+    "concentration": true,
+    "choose_visible_space": true,
+    "creature": {
+     "name": "Spirit in Person",
+     "ac": "dc",
+     "hp": "6*cl",
+     "speed": 30,
+     "saves_from_owner": true,
+     "attacks": [
+      {
+       "name": "Strike of Its Nature",
+       "attack_bonus": "atk",
+       "dice": "3d8",
+       "dice_by_cl": {
+        "1": "3d8",
+        "10": "4d8",
+        "15": "6d8"
+       },
+       "bonus": "key",
+       "damage_type": "nature",
+       "damage_types": [
+        "nature"
+       ],
+       "reach_ft": 5
+      }
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "summon"
+   },
+   {
+    "type": "on_event",
+    "event": "strike_settled",
+    "by": "stepped_out",
+    "actor": "foe 5 enemy",
+    "limit": "once_per_turn",
+    "optional": true,
+    "name": "A second strike (1 Bond Strain)",
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "applies_to": "self",
+      "summon": "stepped_out"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "pool_raised",
+    "by": "self",
+    "pool": "resource:named.bond_strain",
+    "subject": "full of bond_strain",
+    "while": "it_stands_in_person",
+    "answers_own": true,
+    "effects": [
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "stepped_out",
+    "effects": [
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "it_stands_in_person",
+    "label": "Your spirit stands beside you in person",
+    "duration": "concentration",
+    "expires_on": "CONCENTRATION_END"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.a_guest_in_somebody_elses_house": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "not spirit_recovering"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "somebody_else_s_house",
+      "applies_to": "target",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "condition_data": {
+       "label": "A Guest in Somebody Else's House",
+       "rule": {
+        "no_actions": true,
+        "no_reactions": true,
+        "played_by_another": true
+       }
+      }
+     },
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "spatial_absence",
+        "applies_to": "target",
+        "duration": "concentration",
+        "label": "A Guest in Somebody Else's House"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "spirit_recovering",
+      "label": "Your spirit is away: none of its Nature Expressions",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "the_guest_is_out",
+      "label": "A Guest in Somebody Else's House",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.spirit_companions.a_guest_in_somebody_elses_house"
+    ],
+    "answers_own": true,
+    "ended_on_save": true,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     },
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "actor": "somebody_else_s_house",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": "speed",
+      "choose_subject_destination": true,
+      "to_strike": true,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "its_whole_action": true
+     },
+     {
+      "type": "condition",
+      "condition": "timed_trait",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "It moves no farther this turn",
+       "rule": {
+        "speed_zero": true
+       }
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Call It Home",
+    "economy": "no_action",
+    "state": "the_guest_is_out",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "somebody_else_s_house",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ],
+        "damage_types": [
+         "nature"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
  }
 }

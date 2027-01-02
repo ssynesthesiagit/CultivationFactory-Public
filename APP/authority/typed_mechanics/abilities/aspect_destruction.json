@@ -3138,7 +3138,7 @@
      "type": "extra_damage",
      "applies_to": "target",
      "dice": {
-      "count": 2,
+      "count": 3,
       "sides": 8
      },
      "damage_types": [
@@ -3298,7 +3298,7 @@
        "force"
       ],
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       }
      }
@@ -3717,7 +3717,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 9,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3846,7 +3846,7 @@
            "force"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           },
           "duration": "instant",
@@ -3854,13 +3854,13 @@
            [
             1,
             14,
-            4,
+            6,
             8
            ],
            [
             15,
             40,
-            6,
+            8,
             8
            ]
           ]

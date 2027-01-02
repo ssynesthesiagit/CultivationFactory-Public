@@ -1,8 +1,8 @@
 ## Blades
 
-Its Gu are edges and points: light that cuts, arrows from nowhere, a hand as sharp as a saber.
+Its Gun are edges and points: light that cuts, arrows from nowhere, a hand as sharp as a saber.
 
-## Single Gu
+## Single Gun
 
 ### Colt's Saber   *(Blades, rank 2)*
 A steel grey grasshopper. Folded up it has the curve of a saber.

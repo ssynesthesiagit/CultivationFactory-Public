@@ -39,7 +39,7 @@ Outside Initiative, a cultivator who is far enough along crosses the land throug
 
 - **A Day Aloft** is 8 hours in a straight line. You land with half of your CP spent. Flying on through the night doubles the distance and costs 1 level of Exhaustion.
 - **Company:** You can take up to PB willing people with you. Then you cover half the distance.
-- **Gu keepers** fly when one of their Gu does, as far as their own CL allows.
+- **Gun keepers** fly when one of their Gun does, as far as their own CL allows.
 - **Treasures** carry anyone, of any Dao and any CL, for no CP. Each one prints how many it carries and how far it goes in a day.
 - **Gates are for feet.** City domes, sect grounds and forbidden lands turn a flyer away: you come down outside and walk in. Everyone below sees you pass, and so does everything that lives up there.
 - **In a fight** this rule gives you nothing. Only a Fly Speed of your own keeps you in the air; without one you are on the ground when Initiative is rolled.

@@ -1148,20 +1148,20 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        2,
+        3,
         8
        ],
        [
         10,
         40,
-        3,
+        4,
         8
        ]
       ],
@@ -1311,26 +1311,26 @@
       "type": "damage",
       "applies_to": "creatures_in_area",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        6,
+        8,
         8
        ],
        [
         10,
         14,
-        8,
+        9,
         8
        ],
        [
         15,
         40,
-        10,
+        12,
         8
        ]
       ],
@@ -1763,7 +1763,7 @@
     "type": "extra_damage",
     "applies_to": "target",
     "dice": {
-     "count": 1,
+     "count": 2,
      "sides": 8
     },
     "damage_types": [
@@ -1825,7 +1825,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 9,
          "sides": 8
         },
         "damage_types": [
@@ -1836,13 +1836,13 @@
          [
           1,
           14,
-          6,
+          9,
           8
          ],
          [
           15,
           40,
-          8,
+          12,
           8
          ]
         ]
@@ -1889,7 +1889,12 @@
     "label": "Spear Light",
     "range": {
      "kind": "feet",
-     "feet": 90
+     "feet": 90,
+     "overrides_weapon": true,
+     "weapon_delivery": {
+      "kind": "melee",
+      "family": "spear"
+     }
     },
     "effects": [
      {
@@ -1905,7 +1910,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 9,
          "sides": 8
         },
         "damage_types": [
@@ -1916,13 +1921,13 @@
          [
           1,
           14,
-          6,
+          9,
           8
          ],
          [
           15,
           40,
-          8,
+          12,
           8
          ]
         ]
@@ -1969,7 +1974,7 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 6,
+       "count": 9,
        "sides": 8
       },
       "damage_types": [
@@ -2033,20 +2038,20 @@
         "type": "damage",
         "applies_to": "creatures_in_area",
         "dice": {
-         "count": 9,
+         "count": 12,
          "sides": 8
         },
         "dice_by_cl": [
          [
           12,
           14,
-          9,
+          12,
           8
          ],
          [
           15,
           40,
-          11,
+          15,
           8
          ]
         ],
@@ -2138,10 +2143,23 @@
          "force"
         ],
         "dice": {
-         "count": 8,
+         "count": 10,
          "sides": 8
         },
-        "dice_by_cl": null,
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          10,
+          8
+         ],
+         [
+          15,
+          40,
+          13,
+          8
+         ]
+        ],
         "type": "damage"
        },
        {
@@ -2190,10 +2208,23 @@
            "force"
           ],
           "dice": {
-           "count": 8,
+           "count": 10,
            "sides": 8
           },
-          "dice_by_cl": null,
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            10,
+            8
+           ],
+           [
+            15,
+            40,
+            13,
+            8
+           ]
+          ],
           "type": "damage"
          },
          {
@@ -3143,7 +3174,7 @@
       "type": "damage",
       "applies_to": "creatures_in_area",
       "dice": {
-       "count": 14,
+       "count": 20,
        "count_formula": null,
        "sides": 10,
        "bonus": null,
@@ -3204,7 +3235,7 @@
         "dice": {
          "bonus": null,
          "bonus_formula": null,
-         "count": 14,
+         "count": 20,
          "count_formula": null,
          "sides": 10
         },
@@ -3286,7 +3317,7 @@
         "dice": {
          "bonus": null,
          "bonus_formula": null,
-         "count": 14,
+         "count": 20,
          "count_formula": null,
          "sides": 10
         },
@@ -3415,7 +3446,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 10,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3541,7 +3572,7 @@
         "type": "damage",
         "applies_to": "creatures_in_area",
         "dice": {
-         "count": 16,
+         "count": 20,
          "sides": 10
         },
         "damage_types": [
@@ -3748,7 +3779,7 @@
        [
         5,
         9,
-        5,
+        6,
         8
        ],
        [

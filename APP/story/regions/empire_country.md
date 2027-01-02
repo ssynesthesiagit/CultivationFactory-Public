@@ -1,7 +1,7 @@
 Places of the countryside. Ground, weight, population, position and danger govern where each kind occurs.
 The lines below give alternatives for one place. Under names the sorts of remains one can find there.
 
-Words: Shi, Qiu, Bai, Liu, He, Xia, Song, Lin, Qing, Huang, Long, Zhu, Yu, Tong, Ma, Shuang, Mei, Dong, Xi, Nan, Bei, Shui, Qingxi, Yang, Feng, Ling, Tian, Ping, Jin, Yun, Luo, Cao, Sha, Yuan, Liang, Yan, Mu, Wu, Gao, Lai, Chen, Hu, Du, Lan, Tao, Su, Xin, Cheng, Jiang, Gu, Yue, Lu, Tang, An, Hong, Chao, Qin, Fu, Gui, Shan, Ming | qiao, jiatun, hekou, jiadian, gang, ling, guan, zhuangzi, shankou, pingzi, jiacun, kou, po, tan, pu, wan, zhen, zhai, ting, cun, dian, jiaping, yan, du, gu, zhuang, jing, men, fang, yuan, jiagou, jiapo, tai
+Words: Shi, Qiu, Bai, Liu, He, Xia, Song, Lin, Qing, Huang, Long, Zhu, Yu, Tong, Ma, Shuang, Mei, Dong, Xi, Nan, Bei, Shui, Qingxi, Yang, Feng, Ling, Tian, Ping, Jin, Yun, Luo, Cao, Sha, Yuan, Liang, Yan, Mu, Wu, Gao, Lai, Chen, Hu, Du, Lan, Tao, Su, Xin, Cheng, Jiang, Gun, Yue, Lu, Tang, An, Hong, Chao, Qin, Fu, Gui, Shan, Ming | qiao, jiatun, hekou, jiadian, gang, ling, guan, zhuangzi, shankou, pingzi, jiacun, kou, po, tan, pu, wan, zhen, zhai, ting, cun, dian, jiaping, yan, du, gun, zhuang, jing, men, fang, yuan, jiagou, jiapo, tai
 
 ## ox village
 Ground: . | Many: 10 | Souls: 130 850 | Near: any | Bad: 0

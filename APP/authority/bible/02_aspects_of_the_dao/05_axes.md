@@ -134,21 +134,21 @@ Drive a single colossal hew through an entire defensive line. Enemies in the are
 ### Axe Bites the Formation *(Split)*
 **Prerequisite:** CL 10+, *Hewing Intent* | **Action** | **Range:** Reach (or 30 ft via Qi/Spirit) | **Cost:** 2 CP
 Chop directly into a Formation node, Barrier, ward, or summoned shell. Make a Way of the Axe Check vs its Save DC:
-- **Success:** Deal **`8d8` Force/Slashing damage** and **suppress** that section/barrier until the end of your next turn (permanently shattering lower-Source-CL Barriers).
+- **Success:** Deal **`8d8` Force/Slashing damage** (`10d8` CL 15) and **suppress** that section/barrier until the end of your next turn (permanently shattering lower-Source-CL Barriers).
 
 ### Law of the Falling Tree & Biting Wheel Kata *(Hew)*
 **Prerequisite:** CL 10+
-- **Law of the Falling Tree (1 CP, when dropping a foe/object or knocking Prone):** Enemies within 15 feet of the fallen target make a Dexterity save or take **`3d8` Bludgeoning damage** and fall **Prone**.
+- **Law of the Falling Tree (1 CP, when dropping a foe/object or knocking Prone):** Enemies within 15 feet of the fallen target make a Dexterity save or take **`4d8` Bludgeoning damage** and fall **Prone**.
 - **Biting Wheel Kata:** Once per turn when you hit with *Hewing Strike* or consume Bite, move **15 feet** without Opportunity Attacks; your next *Hewing Strike* against a new target applies **two Hewing secondary effects**.
 
 ### Hook the Giant's Knee & Poleaxe Armor Court *(Hook / Guard)*
 **Prerequisite:** CL 10+
-- **Hook the Giant's Knee (2 CP):** Against a larger creature, Strength save or **ground it immediately** (drops up to 40 ft, falls Prone, Speed halved until end of its next turn) plus **`+3d8` Slashing damage**.
+- **Hook the Giant's Knee (2 CP):** Against a larger creature, Strength save or **ground it immediately** (drops up to 40 ft, falls Prone, Speed halved until end of its next turn) plus **`+4d8` Slashing damage**.
 - **Poleaxe Armor Court (Reaction, when a melee attack misses you):** Immediately apply **Bite** and make **1 free axe strike** against the attacker (a mounted attacker is dismounted on a failed Strength save).
 
 ### Sever the Standard & Root-Hewing Passage *(Authority / Utility)*
 **Prerequisite:** CL 10+
-- **Sever the Standard (Action, 2 CP or Expend Focus + 1 CP):** Cleave an enemy banner, command focus, or war drum; destroying it deals **`4d8` Psychic damage** and imposes **Frightened** (Wis save, 1 round) on enemies within 30 feet.
+- **Sever the Standard (Action, 2 CP or Expend Focus + 1 CP):** Cleave an enemy banner, command focus, or war drum; destroying it deals **`5d8` Psychic damage** (`7d8` CL 15) and imposes **Frightened** (Wis save, 1 round) on enemies within 30 feet.
 - **Root-Hewing Passage (Action, 2 CP):** Cleave a clean 15-foot-wide passage through dense roots, brambles, wooden walls, bone thickets, or non-Secret restraints.
 
 ---
@@ -163,7 +163,7 @@ While visibly carrying a Ceremonial Axe or after dropping an enemy to 0 HP with 
 Become the weight that splits mountains:
 - **Reach increases by +10 feet** (projected axe arcs); **Resistance to Bludgeoning, Piercing, and Slashing damage**; **Immunity to forced movement and Prone**.
 - Every *Hewing Strike* applies **two Hewing secondary effects** and deals **`+3d10` Force or Slashing damage** (ignoring Resistance).
-- Consuming **Bite** deals **`+5d10` extra damage** and regains **Martial Focus** once per turn.
+- Consuming **Bite** deals **`+7d10` extra damage** and regains **Martial Focus** once per turn.
 
 ### Headsman's Mandate *(Execution)*
 **Prerequisite:** CL 15+, *Execution Mark* | **Action (Replaces 1 Attack)** | **Cost:** 3 CP *(or Focus + 2 CP)*
@@ -178,7 +178,7 @@ Bring the axe down like a collapsing ridge. Enemies in the area make a Strength 
 
 ### Moon-Cleaver Return & One Axe Opens the Gate
 **Prerequisite:** CL 15+
-- **Moon-Cleaver Return *(Action, 120 ft, 3 CP)*:** Hurl a sweeping crescent axe hitting up to **five enemies** (one attack roll vs each): hits deal normal weapon damage **`+ 4d8` Slashing**, apply **Bite**, and the axe returns to your hand.
+- **Moon-Cleaver Return *(Action, 120 ft, 3 CP)*:** Hurl a sweeping crescent axe hitting up to **five enemies** (one attack roll vs each): hits deal normal weapon damage **`+ 5d8` Slashing**, apply **Bite**, and the axe returns to your hand.
 - **One Axe Opens the Gate *(Action, 60 ft, 4 CP)*:** Upgrade *Axe Bites the Formation* to deal **`12d10` damage** to gates, walls, and Barriers, carving a permanent 15-ft breach through lower-Source-CL wards.
 
 ---

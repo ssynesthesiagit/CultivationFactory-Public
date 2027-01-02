@@ -1374,7 +1374,7 @@ Left there: to pinch a hot handle through a fold of cloth
 
 ## The Sleeve Passage
 2 | past a row of quilted elbows sticking out of a blind mouth
-Xie Gu | A long man of 28 stands sideways in a torn coat. | His brother is somewhere in the lining and he wants help unpicking it before the in-breath.
+Xie Gun | A long man of 28 stands sideways in a torn coat. | His brother is somewhere in the lining and he wants help unpicking it before the in-breath.
 Here the inside of a coat runs the length of a mountain gallery. A hand pushed into a sleeve comes out far down the cliff. Xie shows a climber how to get his arm back by splitting the seam from shoulder to wrist. Snow blows through the ruined coats.
 - A climber has caught hold of a ledge inside his sleeve and feels a man hanging from his fingers.
 - Xie's brother has reached the inner pocket and is trying to cut through a purse of copper coins.

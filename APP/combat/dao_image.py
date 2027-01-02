@@ -117,7 +117,7 @@ def gifts(dao):
                    effects=[{"type": "presence", "gap": spec["gap"], "reach_ft": spec["kneel_ft"]}])
     keys = path_keys.recorded_keys(dao.sheet)
     levels = dao.sheet.get("identity", {}).get("path_levels", {})
-    paths = [p for p in keys if levels.get(p, dao.cl) >= LEVELS[0] and not path_keys.PATHS[p]["index"]["path_profile"].get("gu_only")]
+    paths = [p for p in keys if levels.get(p, dao.cl) >= LEVELS[0] and not path_keys.PATHS[p]["index"]["path_profile"].get("gun_only")]
     if not paths or not dao.daos:
         return
     aspects = [a.split(".")[-1] for a in dao.daos]

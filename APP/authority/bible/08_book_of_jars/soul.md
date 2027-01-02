@@ -1,8 +1,8 @@
 ## Soul
 
-Soul Gu reach what lies behind the flesh: they strike, bind, question and mend the soul, and they call the dead to war.
+Soul Gun reach what lies behind the flesh: they strike, bind, question and mend the soul, and they call the dead to war.
 
-## Single Gu
+## Single Gun
 
 ### Grave Whisper   *(Soul, rank 1)*
 A grey moth that flutters without a sound.
@@ -86,7 +86,7 @@ A wisp that follows people home.
 **Eats:** A bowl of cold rice at the door.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Stray Shade**, Armor Class 11 + your PB, 20 Hit Points, Speed 30 feet, Fly Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. It strikes once a turn for 2d6 Necrotic damage. On a hit the target loses 10 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Stray Shade**, Armor Class 11 + your PB, 20 Hit Points, Speed 30 feet, Fly Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. It strikes once a turn for 2d6 Necrotic damage. On a hit the target loses 10 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Bone Lantern   *(Soul, rank 3)*
 A white spider whose web is a little cage.
@@ -138,7 +138,7 @@ A grey pebble that beats like a heart. Break it, and something small and bright 
 **Grown in.** For good you have 4 more maximum Hit Points. Break the stone and swallow what flies out. A body can take ten of them in a lifetime.
 
 ### Drake Soul   *(Soul, rank 3)*
-A thin gold worm with whiskers. Other Gu make way for it.
+A thin gold worm with whiskers. Other Gun make way for it.
 **Eats:** Fish scales.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
@@ -156,7 +156,7 @@ A beetle with a dented helmet.
 **Eats:** Rust from old swords.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Fallen Guard**, Armor Class 14 + your PB, 24 Hit Points each, Speed 30 feet, Resistance to Necrotic and Cold damage, immunity to Poison damage. Each strikes once a turn for 1d10 Slashing damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Fallen Guard**, Armor Class 14 + your PB, 24 Hit Points each, Speed 30 feet, Resistance to Necrotic and Cold damage, immunity to Poison damage. Each strikes once a turn for 1d10 Slashing damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Frost Soul   *(Soul, rank 3)*
 A clear beetle. Your breath freezes on it.
@@ -254,7 +254,7 @@ A round pale grub that rolls toward sadness.
 **Eats:** Candle ends.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. It catches one soul that left its body within the last minute and keeps it safe for a month. Other Gu and crafts can use, question or release the soul in it. It holds one.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. It catches one soul that left its body within the last minute and keeps it safe for a month. Other Gun and crafts can use, question or release the soul in it. It holds one.
 
 ### Thousand Cuts   *(Soul, rank 3)*
 A worm like a thin knife. It does not sleep, and for a year neither do you.
@@ -317,7 +317,7 @@ Two tiny figures in tall hats, one black, one white. They carry the same rope.
 **Eats:** Paper money.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Soul Bailiff**, Armor Class 11 + your PB, 70 Hit Points each, Speed 30 feet, Fly Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. Each strikes once a turn for 5d6 Necrotic damage within 15 feet. On a hit the target is pulled 20 feet toward you and loses 20 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Soul Bailiff**, Armor Class 11 + your PB, 70 Hit Points each, Speed 30 feet, Fly Speed 30 feet, Resistance to Bludgeoning, Piercing and Slashing damage. Each strikes once a turn for 5d6 Necrotic damage within 15 feet. On a hit the target is pulled 20 feet toward you and loses 20 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Soul Burst   *(Soul, rank 4)*
 A tight little ball of light. It trembles.
@@ -345,7 +345,7 @@ A big grey spider with nine small ones on her back. She counts them all the time
 **Eats:** Milk and grave soil.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 9 bodies appear in free spaces in range for 1 minute: **Grave Child**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet, Fly Speed 40 feet, immunity to Poison damage. Each strikes once a turn for 2d8 Necrotic damage. On a hit the target loses 30 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 9 bodies appear in free spaces in range for 1 minute: **Grave Child**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet, Fly Speed 40 feet, immunity to Poison damage. Each strikes once a turn for 2d8 Necrotic damage. On a hit the target loses 30 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Next Birth   *(Soul, rank 5)*
 A white egg with a name on it. The name changes when you look away.
@@ -380,7 +380,7 @@ A hermit crab made of light. It is already looking at you.
 **Eats:** Empty shells.
 **Part:** You gain 8d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. Your soul moves into another body: one that died within the hour, or one whose owner lies helpless and fails a Charisma save. Your Gu come with you, and your old body dies. The new one gives you its age, its face and its hands. It can be done once in ten years.
+**Called.** *Outside fights.* **Cost:** 1 Honey. Your soul moves into another body: one that died within the hour, or one whose owner lies helpless and fails a Charisma save. Your Gun come with you, and your old body dies. The new one gives you its age, its face and its hands. It can be done once in ten years.
 
 ### Last Howl   *(Soul, rank 7)*
 A wolf's throat with moth wings.

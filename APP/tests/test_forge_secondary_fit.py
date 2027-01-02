@@ -196,7 +196,7 @@ def test_a_counter_that_does_just_what_its_art_does_says_so():
         return forged_told(counter, delivered_design(counter), {"cl": 15, "pb": 5, "key_mod": 5, "save_dc": 18, "ability_mods": {}})[1:]
 
     hit = "A foe within 30 feet hits you with an attack"
-    assert lines("tianxia.gu.tab_beetle.witness_my_hand", hit) == ["The foe that set it off takes 5d8 psychic damage and it cannot take Reactions until the end of its next turn."]
+    assert lines("tianxia.gun.tab_beetle.witness_my_hand", hit) == ["The foe that set it off takes 5d8 psychic damage and it cannot take Reactions until the end of its next turn."]
     assert lines("tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp", hit) == [
         "The foe that set it off gains your Opened mark until the end of your next turn if no damage is left.", "The blow deals 10 less damage."]  # both of its amounts, as one
     assert lines("tianxia.talent.vitality.hundred_pulse_choir", hit) == ["Up to 12 allies within 60 feet: each regains 10d8+5 hit points."]

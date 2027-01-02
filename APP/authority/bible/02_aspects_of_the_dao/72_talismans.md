@@ -82,6 +82,10 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** **Reinforced Effect:** Spend supporting tags for an extra damage or healing die, `+5 ft` radius, `+1` Save DC (max `+2`), `+30 ft` range or Disadvantage on one target's first save. **Layered Array:** Fire up to three different talismans together in your chosen order.
 - **Formula Copyist:** Halve copying time and gain Advantage spotting trapped or tampered formulae.
 
+### Paper on the Forehead
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP and 1 prepared talisman for each target
+Throw up to `PB` prepared talismans, whatever is written on them, at as many creatures. Each target makes a Wisdom save. On a failure the paper sticks to its forehead and it is **Incapacitated** with Speed 0. It saves at the end of each of its turns and whenever it takes damage, and Fire damage burns the paper. Any creature within 5 feet may use an Action to peel one off.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -96,6 +100,10 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Formula Library:** Choose 1 formula family on Long Rest for `-1` crafting DC, `-1` CP cost, `+1` Prepared Limit, or Read Advantage.
 - **Demon-Subduing Tag *(Rare Formula, Action/Triggered, 30 ft)*:** Cha save or Fiend/Undead/Demon/Possessor is **Restrained**, takes **`6d8` Radiant/Force**, and cannot teleport, turn Invisible, or change hosts (repeat Cha save at end of turn).
 
+### Empty the Sleeve
+**Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 6 CP and up to 6 prepared talismans (8 at CL 15)
+Throw them all. Each sticks to an enemy you choose, as many on one as you like. At the start of your next turn every talisman still sticking bursts for **`3d8` Fire or Force damage**, your choice. A creature makes one Dexterity save against all of its own and takes half on a success. Until then, a creature may use its Action to peel every talisman off itself or off somebody within 5 feet.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)
@@ -108,6 +116,15 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Heavenly Seal *(Strategic Ritual)*:** Inscribe monumental site seals protecting sect vaults, dragon-veins, tombs, or sealing slumbering horrors.
 - **Ten Thousand Tags Obey *(Prereq: Talisman Array)*:** Link up to **`2 × PB` talismans** in an Array, and 1/LR prevent a Common/Uncommon tag from being consumed on activation.
 - **Living Scripture Servitor *(Prereq: Talisman Spirit)*:** Upgrades Talisman Spirit to `10 × PB` HP, 10-min duration, carries **3 talismans**, triggers 1 on your **Bonus Action**, and has 1-mile telepathy.
+
+### The Law of This Street
+**Prerequisite:** CL 15+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 9 CP and 1 prepared talisman
+Nail one law over a 60-foot radius. It binds everyone inside, you too.
+- **No Blade Is Drawn:** no weapon or unarmed attacks.
+- **No Qi Is Spent:** no technique that costs CP, Stamina or Essence.
+- **Nobody Leaves:** no stepping out, flying out or teleporting out.
+
+Whoever tries makes a Charisma save. On a failure the attempt and its cost are lost, and it takes **`8d8` Radiant damage**. On a success it is free of the law until its turn ends. As a Bonus Action, write another law over the first.
 
 ---
 
@@ -134,7 +151,7 @@ Use *Emergency Stroke* to write a known Common formula that takes an Action or B
 
 ### The Last Stroke Is a Door *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 120 ft | **Cost:** 12 CP
-Fold a prepared Action talisman into a **40-by-20-ft wall** (AC 15, `10 × CL` HP) for 1 minute. It is Difficult Terrain for enemies. Each ally heals `6d10` HP on first entry. When the wall breaks or expires, the talisman fires from it for free.
+Fold a prepared Action talisman into a **40-by-20-ft wall** (AC 15, `10 × CL` HP) for 1 minute. It is Difficult Terrain for enemies. Each ally heals `8d10` HP on first entry. When the wall breaks or expires, the talisman fires from it for free.
 
 ---
 

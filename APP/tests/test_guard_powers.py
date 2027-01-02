@@ -17,8 +17,8 @@ def fight(ability, mark=None, **pools):
 
 # ability, pools, foe's mark, who is hit, damage, least and most hp lost
 REDUCTIONS = [
-    (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ME, 24, 4, 18),
-    (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ALLY, 24, 4, 18),
+    (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ME, 40, 6, 34),
+    (P + "water.living_current_water_pressure#water_shield", {"qi": 5}, None, ALLY, 40, 6, 34),
     ("TAL_YIN_SPENDING_A_WANING_MARK#diminish_force", {}, "Waning Mark", ME, 24, 4, 19),
 ]
 

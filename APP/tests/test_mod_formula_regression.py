@@ -11,7 +11,7 @@ from combat.typed_executor import Context
 
 
 @pytest.mark.parametrize("row,count,sides", [
-    ("tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail", 4, 8),
+    ("tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail", 5, 8),
 ])
 @pytest.mark.parametrize("key_mod", [-2, 4])
 def test_catalog_damage_dice_keep_key_modifier(row, count, sides, key_mod):
