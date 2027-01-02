@@ -133,3 +133,13 @@ test('the sheet away from the table shows its reactions in its own section', asy
   const view = createFight({buttons: [], reaction_plan: {all: 'ask', each: {}, by_itself: [], choices: [row('shield', 'ask')]}}, {press() {}, presets: {}, saveReactions() {}});
   assert.match(text(view.fight), /shield/);
 });
+
+test('the name of an ability with several ways answers to hover like the ways themselves', async () => {
+  installDOM('<body></body>');
+  const {createFight} = await import('../static/tabletop/character-sheet.js');
+  const way = name => ({id: name, label: `Shove: ${name}`, group: 'actions', economy: 'ACTION', detail: {}});
+  const view = createFight({buttons: [way('Prone'), way('Push')], reaction_plan: {choices: []}}, {press() {}, presets: {}, saveReactions() {}});
+  const head = view.fight.querySelector('.entry-head');
+  assert.match(text(head), /^Shove/);
+  assert.equal(head.dataset.tipFrom, 'tipText');
+});
