@@ -222,7 +222,7 @@ def compile_stock(sheet, ids, mechanics, numbers, mods, by_source, shelf, moves)
         else:
             kind, sources = shelf[entry["kind"]], [entry["kind"]]
         item = stock[slot] = {**entry, "rank": rank, "awake": up, "exempt": entry["heart"] or kind["manner"] == "Grown in",
-                              "placed": kind["manner"] == "Set out", "spent": kind["manner"] == "Spent", "unique": bool(kind.get("unique")),
+                              "placed": kind["manner"] == "Set out", "spent": kind["manner"] == "Spent",
                               "label": f"{kind['name']} ({', '.join(filter(None, (f'rank {rank}', entry['temper'])))})",
                               "family": kind["family"], "base": sources[0]}
         strength = grain.get(kind["family"], 0)

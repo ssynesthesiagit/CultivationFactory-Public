@@ -281,7 +281,7 @@ def test_finds_reach_the_heros_sheet_and_go_down_with_the_party(tmp_path, monkey
 def test_living_gu_of_the_fallen_go_home_with_a_keeper():
     from creation.gu import KINDS
     ranks = [[key for key, row in KINDS.items() if row["rank"] == rank][0] for rank in (1, 2, 3, 4)]
-    stock = {str(i): dict(kind=key, unique=False) for i, key in enumerate(ranks)}
+    stock = {str(i): dict(kind=key) for i, key in enumerate([*ranks, "a Gu from before the book changed"])}
     beast = SimpleNamespace(entity_id="beast", team_id=run.arena.TEAMS[1], current_hp=0)
     engine = SimpleNamespace(state=SimpleNamespace(actors={"beast": beast}), typed_passive_rows={"beast": [dict(block="living_sources", stock=stock)]})
     given = []
