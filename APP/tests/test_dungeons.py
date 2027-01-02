@@ -94,6 +94,25 @@ def test_only_found_doors_reach_the_page_and_the_search_survives_reload(tmp_path
     assert "search" not in {row["id"] for row in found["actions"]}
 
 
+def test_the_watch_grows_with_the_party_on_every_floor_and_on_the_hunt(tmp_path, monkeypatch):
+    """Two heroes once met as many enemies as four."""
+    table = SimpleNamespace(buttons=SimpleNamespace(get=lambda pid: {}), token_urls=lambda ids: {})
+    state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path), agent_seats=SimpleNamespace(table=table))
+    monkeypatch.setattr(run, "_hero", lambda combat, pid: dict(id=pid, name=pid, body=dict(hp=12, level=10), data={}))
+    monkeypatch.setattr(run, "_show", lambda state, here, floor: here)
+    monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
+    worth = lambda foes: round(sum(f["level"] for f in foes) / 10)
+    for heroes in (2, 3, 4):
+        here = run.start(state, dict(style="kiln", seed="4", level=10, difficulty="dire", party=[str(n) for n in range(heroes)]))
+        assert {worth(r["foes"]) for r in here["floor"]["rooms"].values() if r["foes"]} == {heroes}
+        here["stir"] = run.FULL
+        run._hunted(here, here["floor"])
+        assert worth(here["watch"]) == heroes
+        run._deeper(state, here, here["floor"], None, "")
+        assert here["level"] == 11 and here["difficulty"] == "dire"
+        assert {round(sum(f["level"] for f in r["foes"]) / 11) for r in here["floor"]["rooms"].values() if r["foes"]} == {heroes}
+
+
 def test_next_fight_keeps_wounds_chakra_and_daily_uses_after_a_short_rest():
     from path_keys import CORE_IDS
     pool = CORE_IDS["chakra"]
@@ -275,7 +294,7 @@ def test_party_costs_volunteers_and_answers(monkeypatch):
                                        pools={"Stamina": 3}), data={}) for name in ("Rain", "Snow")]
     monkeypatch.setattr(run.mortal.chance, "randint", lambda *_: 1)
     cases = [("21", "try:Sleight of Hand", [1, 1]), ("14", "trial:1", [0, 1]),
-             ("49", "pay", [0, 0]), ("29", "offer", [0, 0]), ("0", "open", [0, 0]), ("6", "answer", [0, 0])]
+             ("49", "pay", [0, 0]), ("24", "offer", [0, 0]), ("0", "open", [0, 0]), ("6", "answer", [0, 0])]
     for seed, move, damage in cases:
         floor = things.furnish(generate("kiln", seed, 3, 7))
         room = next(r for r in floor["rooms"].values() if r["challenge"])

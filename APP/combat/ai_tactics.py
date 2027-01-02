@@ -18,6 +18,7 @@ from .knowledge_policy import enabled, roster
 from .rider_value import LASTING_KINDS, damage_against, estimate_rider_utility
 from .settings_service import is_setting_action
 from .lighting import darkness_maker
+from .action_text import way_out
 from .condition_requirements import condition_present
 from .typed_executor import mark_condition_id
 from .carry import weapon_allowed
@@ -913,6 +914,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **(stuck.outlook(engine, actor, (action.parameters.get("blessing") or {}).get("giver")) if "pull_stuck" in kinds or "pull_free" in kinds else {}),
                 **(sideways_fall.outlook(engine, actor, fall) if (fall := next((e for e in effects if e["type"] == "fall_sideways"), None)) else {}),
                 **({"passenger": "boards" if any(e.get("into") for e in effects) else True} if any(e.get("passenger") for e in effects) else {}),
+                **({"frees": chance} if (chance := way_out(engine, actor, action)) else {}),
                 **({"lets_go": not any(creature_attachment.carrier(engine, other) and actor in (other, creature_attachment.carrier(engine, other)) and other.concentration
                                        for other in engine.state.actors.values())} if "climb_out" in kinds else {}),
                 **({"quiets": sum(relation(engine, actor, engine.state.actors[one]) == ALLY and engine.state.actors[one].active for one in _before(engine, actor, giver))}

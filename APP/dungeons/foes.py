@@ -110,10 +110,13 @@ def _job(form, i, n):
     return "leader" if not i else "follower"
 
 
-def group(rng, style, denizens, level, difficulty, role):
+def group(rng, style, denizens, level, difficulty, role, heroes=4):
     from . import DIFFICULTIES
     band = company(rng, style, denizens) if isinstance(denizens, str) else denizens
-    _, _, count, weights = DIFFICULTIES[difficulty]
+    _, _, pair, weights = DIFFICULTIES[difficulty]
+    # Beasts come half as many again: they bite, and have no arts that do the work of three.
+    pack = 2 if any(folk["ways"] for folk in band["sides"]) else 3
+    count = max(1, (pair * heroes * pack + 4) // 8)
     form, levels = _levels(rng, style, band, level, count, role, difficulty in ("hard", "dire"))
     foes, row, names = [], (), set(band["people"])
     for i, cost in enumerate(levels):
