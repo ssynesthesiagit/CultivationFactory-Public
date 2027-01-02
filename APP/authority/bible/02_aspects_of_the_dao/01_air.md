@@ -124,12 +124,12 @@ Willing creatures inside may rise **30 feet** freely. Enemies entering or starti
 ### Breath-Stealing Palm & Vacuum Needle *(Breath / Cutting)*
 **Prerequisite:** CL 5+ | **Cost:** 0 CP *(Wind Lash Augment)*
 Choose one when *Wind Lash* hits:
-- **Breath-Stealing:** Target makes a Constitution save or takes **`+2d8` Force damage**, is **Silenced** (cannot speak/chant/shout commands), and has **Disadvantage on Concentration saves** until the end of its next turn.
+- **Breath-Stealing:** Target makes a Constitution save or takes **`+2d8` Force damage** (`3d8` CL 10, `4d8` CL 15), is **Silenced** (cannot speak/chant/shout commands), and has **Disadvantage on Concentration saves** until the end of its next turn.
 - **Vacuum Needle:** Target makes a Constitution save or takes **`+3d8` Slashing damage** (`+5d8` at CL 10) and **cannot regain HP** until the start of your next turn.
 
 ### Pressure Break *(Vector)*
 **Prerequisite:** CL 5+ | **Cost:** 0 CP *(Wind Lash Augment)*
-On a *Wind Lash* hit, target makes a Strength save: **Fail** = hurled **25 feet** away (if it hits a wall or creature, both take **`3d6` Bludgeoning damage** and fall **Prone**); **Success** = pushed 10 feet.
+On a *Wind Lash* hit, target makes a Strength save: **Fail** = hurled **25 feet** away (if it hits a wall or creature, both take **`3d6` Bludgeoning damage**, `4d6` CL 10, `5d6` CL 15, and fall **Prone**); **Success** = pushed 10 feet.
 
 ### Cloud-Sleeve Guard *(Guard)*
 **Prerequisite:** CL 5+ | **Reaction** | **Trigger:** You are targeted by an attack while maintaining an Air Current | **Cost:** 0 CP

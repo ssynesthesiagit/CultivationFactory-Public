@@ -36,7 +36,7 @@ def play(fight, name, who=None):
 
 
 def test_stages_survive_recovery_until_released():
-    for cl, damage in ((1, 11), (10, 20), (20, 32)):
+    for cl, damage in ((1, 11), (10, 26), (20, 41)):
         fight = fighter("predator", cl, "killing_pounce", "hamstring_pounce", "blood_on_the_wind")
         play(fight, "Name the Prey", FOE)
         assert not typed_reactions.can_react(fight.e, fight.foe)

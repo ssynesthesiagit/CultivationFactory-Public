@@ -63,7 +63,7 @@ Drive your point straight through the seam in its guard:
 - **Double Feint *(Feint, 1 Stamina/CP)*:** Your *Feint* grants Advantage on **all** your attacks against the target until the end of your turn.
 - **Fencing Focus *(Feint)*:** After performing a *Feint* against a valid enemy or winning a Disarm attempt, use a **Bonus Action** to **regain Martial Focus**.
 - **Greater Feint *(Feint, Expend Focus)*:** When you *Feint*, target makes a Wisdom save: **Fail** = the **first attack roll made by every ally** against it before the end of your next turn has **Advantage**.
-- **Parry and Riposte *(Guard, Reaction)*:** When hit by a melee attack while holding a Needle weapon, add **`+PB` to AC** against that attack (or reduce damage by `1d10 + DEX + PB` if it still hits). If the attack misses or deals 0 damage, immediately make **one melee attack** back against the attacker.
+- **Parry and Riposte *(Guard, Reaction)*:** When hit by a melee attack while holding a Needle weapon, add **`+PB` to AC** against that attack (or reduce damage by `1d10 + DEX + PB`, `2d10` CL 5, `3d10` CL 10, `4d10` CL 15, if it still hits). If the attack misses or deals 0 damage, immediately make **one melee attack** back against the attacker.
 - **Bind Weapon *(Guard)*:** When you win a Disarm attempt, bind the enemy's weapon, hand, or natural limb to your blade instead of knocking it away: while bound, the target is **Grappled** and cannot attack with the bound weapon/limb until it escapes.
 - **Traitorous Blade *(Guard)*:** When you win a Disarm with a free hand, immediately catch the disarmed weapon and (if desired) make **1 Bonus Action attack** with it.
 - **Group Cover *(Footwork)*:** When a hostile creature attacks you, every *other* hostile adjacent to that attacker has **Disadvantage** attacking you until the start of your next turn.
@@ -90,7 +90,7 @@ Drive your point straight through the seam in its guard:
 - **Parry Anything *(Guard, Upgrades Parry and Riposte)*:** Use *Parry and Riposte* against **ranged weapon attacks and targeted spell/Qi attacks**; riposte with a *Vacuum Cut* if in range.
 - **Needle-Catching Reversal *(Guard, Prereq: Parry and Riposte)*:** When *Parry and Riposte* causes the triggering attack to miss or deal 0 damage, **regain Martial Focus** after your riposte.
 - **Three-Point Flurry (Action, 2 Stamina/CP):** Make **3 rapid Needle thrusts** against one Feinted target (applying *Fatal Thrust* once, and each subsequent hit deals `+PB` cumulative Piercing).
-- **Flash-Point Lunge (Action, 2 Stamina/CP):** Dash **30 feet** in a straight line (no Opportunity Attacks) and deliver a *Fatal Thrust* at the end—moving at least 15 feet grants automatic **Advantage** and **`+2d6` Piercing**.
+- **Flash-Point Lunge (Action, 2 Stamina/CP):** Dash **30 feet** in a straight line (no Opportunity Attacks) and deliver a *Fatal Thrust* at the end—moving at least 15 feet grants automatic **Advantage** and **`+2d6` Piercing** (`3d6` CL 10, `4d6` CL 15).
 - **Thread the Armor (2 Stamina/CP on hit):** Ignore shields/armor bonuses (`−3` effective AC for that thrust) and inflict **`−2 AC`** until the start of your next turn.
 
 ---

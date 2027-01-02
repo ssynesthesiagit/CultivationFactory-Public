@@ -193,7 +193,7 @@ Declare an Ash Domain around yourself. The entire aura is **Ash Terrain** and mo
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
 Shape a burning humanoid double of ash. It acts immediately after your turn; use a **Bonus Action** to command it to Attack, Dash, Disengage, Dodge, Help, or Hide (without a command, it Dodges).
 - **Stats:** AC `13 + PB` · HP `6 × CL` · Speed `30 ft`, Fly `40 ft (Hover)` · Immune to Fire and Poison.
-- **Cinder Strike (Melee or Ranged 30 ft):** Cultivation Attack; Hit deals `2d10 + key mod` Fire, Necrotic, or Psychic damage and applies **Ashen Brand**.
+- **Cinder Strike (Melee or Ranged 30 ft):** Cultivation Attack; Hit deals `3d10 + key mod` (`4d10` CL 15) Fire, Necrotic, or Psychic damage and applies **Ashen Brand**.
 - **Final Collapse:** When destroyed, it explodes in a 15-foot-radius burst (`6d8` Fire or Necrotic, `8d8` CL 15, Dex save half) and leaves **Ash Terrain** for 1 minute.
 
 ### Ashen Wasteland *(Ashfall Talent)*

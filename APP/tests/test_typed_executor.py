@@ -4939,14 +4939,15 @@ def _probe_drowsy(mechanic_id: str):
     row = _printed_row(mechanic_id, type="condition", condition="drowsy")
     engine, actor_id, target, speed_before = _typed_condition_run(row, "COND-DROWSY")
     condition = _condition_held(target, "condition:typed.drowsy")
-    assert condition is not None and condition.expires_on == "START_OF_SOURCE_NEXT_TURN"
+    assert condition is not None and condition.expires_on == "END_OF_SOURCE_TURN_AT:1"
     rules = typed_executor.condition_rules(target)
     assert any(rule.get("no_reactions") for rule in rules)
     assert any((rule.get("check_mode") or {}).get("Perception") == "DISADVANTAGE" for rule in rules)
     assert any(rule.get("concentration_mode") == "DISADVANTAGE" for rule in rules)
     assert target.reaction_available is False
     assert engine._effective_speed(target) == speed_before - 10
-    engine._expire_for_checkpoint("START_OF_TURN", actor_id)
+    engine.state.actors[actor_id].turns_started = 1
+    engine._expire_for_checkpoint("END_OF_TURN", actor_id)
     assert _condition_held(target, "condition:typed.drowsy") is None
 
 

@@ -74,14 +74,14 @@
         "mark": "Dream Seed",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        },
        {
         "type": "condition",
         "condition": "drowsy",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "END_OF_SOURCE_NEXT_TURN",
         "condition_data": {
          "speed_delta": -10
         }
@@ -163,14 +163,14 @@
           "mark": "Dream Seed",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "until_end_of_your_next_turn"
           }
          },
          {
           "type": "condition",
           "condition": "drowsy",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "END_OF_SOURCE_NEXT_TURN",
           "condition_data": {
            "speed_delta": -10
           }
@@ -322,7 +322,7 @@
           "mark": "Dream Seed",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "until_end_of_your_next_turn"
           }
          }
         ],
@@ -495,7 +495,7 @@
         "mark": "Dream Seed",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ]
@@ -510,7 +510,7 @@
         "mark": "Dream Seed",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        },
        {
@@ -549,7 +549,7 @@
           "type": "condition",
           "condition": "drowsy",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "END_OF_SOURCE_NEXT_TURN",
           "condition_data": {
            "speed_delta": -10
           }
@@ -604,7 +604,7 @@
     "mark": "Dream Seed",
     "applies_to": "enemies_in_area",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "until_end_of_your_next_turn"
     }
    }
   ],
@@ -732,7 +732,27 @@
           "dice": {
            "count": 4,
            "sides": 8
-          }
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            4,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
+          ]
          }
         ]
        },
@@ -743,7 +763,7 @@
           "type": "condition",
           "condition": "drowsy",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "END_OF_SOURCE_NEXT_TURN",
           "condition_data": {
            "speed_delta": -10
           }
@@ -825,7 +845,7 @@
       "type": "condition",
       "condition": "drowsy",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN",
       "condition_data": {
        "speed_delta": -10
       }
@@ -931,7 +951,7 @@
       "condition_data": {
        "speed_delta": -10
       },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
      }
     ]
    }
@@ -1131,7 +1151,7 @@
        "type": "condition",
        "condition": "drowsy",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN",
        "condition_data": {
         "speed_delta": -10
        }
@@ -1494,7 +1514,7 @@
            "type": "condition",
            "condition": "drowsy",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
            "condition_data": {
             "speed_delta": -10
            }
@@ -1650,13 +1670,33 @@
            "condition": "none",
            "distance_ft": 0,
            "on": "",
-           "duration": "instant"
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ]
           },
           {
            "type": "condition",
            "condition": "drowsy",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "expires_on": "END_OF_SOURCE_NEXT_TURN",
            "condition_data": {
             "speed_delta": -10
            }
@@ -1783,7 +1823,7 @@
         "condition_data": {
          "speed_delta": -10
         },
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "expires_on": "END_OF_SOURCE_NEXT_TURN"
        }
       ],
       "repeat_save": {
@@ -1838,7 +1878,7 @@
       "condition_data": {
        "speed_delta": -10
       },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
      }
     ]
    }
@@ -2076,7 +2116,7 @@
       "type": "condition",
       "condition": "drowsy",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN",
       "condition_data": {
        "speed_delta": -10
       }

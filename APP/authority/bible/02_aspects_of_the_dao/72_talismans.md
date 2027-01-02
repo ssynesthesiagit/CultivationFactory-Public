@@ -77,7 +77,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Talisman Recall *(Bonus Action, 1 CP)*:** Call your crafted talisman back to your hand from up to 120 ft, or a sketched Common tag.
 - **Remote Activation:** Use your touch talismans at **60 ft**, even on foes.
 - **Binding Talisman *(Uncommon Formula, Action, 30 ft or thrown 20/60 ft)*:** Str save or **Restrained** for 1 minute (repeat Str save at end of turn; `-10 ft` Speed on save).
-- **Ghost-Warding Talisman *(Uncommon Formula, Action/Triggered, Touch, 1 hour)*:** Undead, ghosts, and possessing spirits have Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it).
+- **Ghost-Warding Talisman *(Uncommon Formula, Action/Triggered, Touch, 1 hour)*:** Undead, ghosts, and possessing spirits have Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant, `3d8` CL 10, `4d8` CL 15, burn if they strike it).
 - **Qi Storage Talisman *(Uncommon Formula, Bonus Action, Touch)*:** Store up to **`PB` CP** during crafting—activating restores that CP to the bearer.
 - **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** **Reinforced Effect:** Spend supporting tags for an extra damage or healing die, `+5 ft` radius, `+1` Save DC (max `+2`), `+30 ft` range or Disadvantage on one target's first save. **Layered Array:** Fire up to three different talismans together in your chosen order.
 - **Formula Copyist:** Halve copying time and gain Advantage spotting trapped or tampered formulae.

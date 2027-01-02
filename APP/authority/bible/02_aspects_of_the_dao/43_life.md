@@ -81,7 +81,7 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 - **Meridian Unbinding (+1 CP on *Purify*):** End **Petrified, Restrained**, Speed reductions, or movement locks.
 - **Mind-Cooling Pulse (+1 CP on *Purify*):** End **Charmed, Frightened, Stunned, or Unconscious**.
 - **One-Breath Resuscitation (Action, Touch, 3 CP):** Revive a creature that died within the **last round** with `PB` HP (gains 1 Exhaustion).
-- **Contagion Reversal *(Forbidden)*:** Throw a removed condition/poison/disease onto a living enemy within range (Constitution save or suffer it for 1 round + **`3d8` Necrotic**).
+- **Contagion Reversal *(Forbidden)*:** Throw a removed condition/poison/disease onto a living enemy within range (Constitution save or suffer it for 1 round + **`3d8` Necrotic**, `4d8` CL 10, `5d8` CL 15).
 
 ### Lend a Heartbeat
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP

@@ -113,7 +113,7 @@ Plant a dormant ember in an object, weapon, campfire, or willing creature (hold 
 Hurl a compressed fire pearl that detonates on impact. Creatures in the sphere make a Dexterity save:
 - **Fail:** Take **Fire** damage (`7d8` Foundation, `9d8` Core Formation, `11d8` Nascent Soul) and become **Burning**.
 - **Success:** Half damage. Unattended flammables ignite.
-- **Overheat Augment (+2 CP):** Add **`+2d6` Fire damage**; take `2 × PB` Overheat self-damage.
+- **Overheat Augment (+2 CP):** Add **`+2d6` Fire damage** (`3d6` CL 10, `4d6` CL 15); take `2 × PB` Overheat self-damage.
 
 ### Scorching Ray Art
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Cost:** 4 CP
@@ -147,7 +147,7 @@ Extend up to **six connected 5-foot squares** of **Fire Terrain** from your *Con
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Cost:** 3 CP
 Melt straight through one object, Barrier, door, wall section, or Construct:
 - Deal **Fire** damage (`6d10` Foundation, `8d10` Core Formation, `10d10` Nascent Soul), ignoring an ordinary object's Damage Threshold.
-- If this destroys the target, creatures within 5 feet of the breach make a Dexterity save or take **`2d6` Fire damage** and become **Burning**.
+- If this destroys the target, creatures within 5 feet of the breach make a Dexterity save or take **`2d6` Fire damage** (`3d6` CL 10, `4d6` CL 15) and become **Burning**.
 
 ---
 
@@ -167,7 +167,7 @@ Fire a blinding spear of white flame. Creatures in the line make a Dexterity sav
 - **Fail:** Take **Fire** damage (`8d8` Core Formation, `10d8` Nascent Soul) and become **Burning**.
 - **Success:** Half damage.
 - Choose **one creature** in the line: this lance **ignores its Fire Resistance**.
-- **Overheat Augment (+2 CP):** Widen the line to **10 feet** and add **`+2d8` Fire damage** (`2 × PB` Overheat self-damage).
+- **Overheat Augment (+2 CP):** Widen the line to **10 feet** and add **`+3d8` Fire damage** (`4d8` CL 15; `2 × PB` Overheat self-damage).
 
 ### Phoenix Step
 **Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Cost:** 4 CP
@@ -186,7 +186,7 @@ Stoke your core into an unstoppable forge:
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Summon a flaming spirit-bird that acts immediately after your turn (command with a **Bonus Action** to Attack, Dash, Disengage, Dodge, Help, or ignite an unattended object; uncommanded, it Dodges).
 - **Stats:** AC `13 + PB` · HP `6 × CL` · Speed `Fly 60 ft (Hover)` · Immune to Fire.
-- **Flame Talon:** Cultivation Attack; Hit deals `2d10 + key mod` Fire damage and applies **Burn**.
+- **Flame Talon:** Cultivation Attack; Hit deals `3d10 + key mod` (`4d10` CL 15) Fire damage and applies **Burn**.
 - **Fiery Rupture:** When destroyed, creatures within 10 feet make a Dexterity save or take `6d8` Fire damage (`8d8` CL 15) (half on success).
 
 ### Crown of the Inferno

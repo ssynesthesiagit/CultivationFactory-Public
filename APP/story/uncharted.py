@@ -22,7 +22,7 @@ def generate(scene, style="", *, seed=None, size=10, difficulty=None):
         style = Random(seed).choice([k for k in dungeons.WRITTEN if styles[k]["land"] == land])
     difficulty = difficulty or scene.place["data"].get("difficulty", "standard")
     plan = dungeons.generate(style, seed, level, size, difficulty, plot="slay_the_keeper",
-                             challenges=styles[style]["challenges"])
+                             heroes=len(scene.living), challenges=styles[style]["challenges"])
     base = title = f"{plan['title']} at {town}"
     site = dict(place=place, town=town, floor=plan)
     with world.saving():

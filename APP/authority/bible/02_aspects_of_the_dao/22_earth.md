@@ -167,7 +167,7 @@ Topple one of your stone walls. Its fallen face becomes Foundation Spaces outsid
 
 - **Mountain-Root Scripture:** No *Projected* Earth talents (body/contiguous surface only). **Benefit:** Gain **Deep Root Stance** (or **Load-Bearing Back**) free and **`+2` to Earth Save DCs** on contiguous ground.
 - **Road-Builder Scripture:** Walls/barriers must always leave at least one passable route (unless blocking immediate lethal harm). **Benefit:** Gain **Patient Roadmaker** free and reduce *Terraced Ascent* / *Province Road* cost by 1 CP.
-- **Grave-Soil Scripture:** Cannot Burden-Mark a peaceful living creature until it harms someone or violates a grave/seal. **Benefit:** Gain **Buried Trace** free (7-day duration) and **`+1d8`** damage vs undead/oathbreakers.
+- **Grave-Soil Scripture:** Cannot Burden-Mark a peaceful living creature until it harms someone or violates a grave/seal. **Benefit:** Gain **Buried Trace** free (7-day duration) and **`+1d8`** damage (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) vs undead/oathbreakers.
 - **Quaking Scripture:** Disadvantage/weaker Earth effects vs flyers 10+ ft off ground. **Benefit:** Gain **Tremor-Listening Palm** free and auto-mark one moving creature detected by it each round.
 - **Tiller's Mercy Scripture:** Cannot damage a living foe until it acts hostiley first. **Benefit:** Gain **Load-Bearing Back** free (and **Earth Carries the Fallen** free at CL 15).
 

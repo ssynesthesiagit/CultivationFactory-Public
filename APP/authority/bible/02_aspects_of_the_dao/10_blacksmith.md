@@ -62,7 +62,7 @@ Make an Intelligence (Smith's Tools) check (`DC = target's AC` or GM DC). On a s
 
 ### Hammer Rebuke *(Flaw, Quench)*
 **Reaction** | **Trigger:** A creature within reach misses you with a melee attack | **Cost:** Spend 1 Forge Mark
-Strike its weapon or guard (Strength save): **Fail** = takes **`1d8 + key mod` Bludgeoning/Fire**, cannot make Opportunity Attacks, and loses **10 ft Speed** until your next turn.
+Strike its weapon or guard (Strength save): **Fail** = takes **`1d8 + key mod` Bludgeoning/Fire** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15), cannot make Opportunity Attacks, and loses **10 ft Speed** until your next turn.
 
 ### Quench in Breath *(Quench)*
 When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid damage you (or the item's wearer at CL 5+) take before your next turn by **`PB`** (`2 × PB` at CL 10).

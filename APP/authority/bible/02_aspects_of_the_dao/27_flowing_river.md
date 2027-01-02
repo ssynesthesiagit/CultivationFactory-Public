@@ -65,7 +65,7 @@ When a melee attack misses you due to *Flowing Response*, redirect the **exact s
 
 ### Circular Throw & Return the Grip *(Response)*
 **Prerequisite:** CL 5+
-- **Circular Throw:** Triggering foe saves (Strength): **Fail** = hurled **15 feet** to a visible space, taking **`2d8` Bludgeoning** and falling **Prone** if it hits a wall, Barrier, or creature; **Success** = slid 5 feet.
+- **Circular Throw:** Triggering foe saves (Strength): **Fail** = hurled **15 feet** to a visible space, taking **`2d8` Bludgeoning** (`3d8` CL 10, `4d8` CL 15) and falling **Prone** if it hits a wall, Barrier, or creature; **Success** = slid 5 feet.
 - **Return the Grip (CL 7+):** On *Flowing Response* vs Grapple/Shove, attacker saves (STR/DEX) or is pushed **10 feet**, knocked **Prone**, or **Grappled** by you.
 
 ### Wave Breaker & River Takes the Spear *(Response)*

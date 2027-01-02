@@ -111,17 +111,17 @@ Close your hand around the stolen breath. The source is **Silenced** and cannot 
 ### Brimming Body *(Stance)*
 **No action** | **Range:** Self | **Cost:** 1 Stolen Pulse and 4 CP | **Duration:** 1 minute
 
-Draw the pulse into your shoulders. Once on each of your turns when you hit with a melee weapon or unarmed strike, add `2d8` Necrotic damage to the hit. While the stance lasts you count as one size larger for grappling and have Advantage on Strength checks. Each time you spend a pulse during the stance, you may pull its source 10 feet toward you or push it 10 feet away.
+Draw the pulse into your shoulders. Once on each of your turns when you hit with a melee weapon or unarmed strike, add `2d8` Necrotic damage (`3d8` CL 10, `4d8` CL 15) to the hit. While the stance lasts you count as one size larger for grappling and have Advantage on Strength checks. Each time you spend a pulse during the stance, you may pull its source 10 feet toward you or push it 10 feet away.
 
 ### Mercy Siphon
 **Action** | **Range:** Touch | **Cost:** 2 CP and 5 HP
 
-Draw Poisoned or Frightened out of a willing living ally, ending that condition and restoring 3d8 + key mod HP to them. You are Poisoned until the end of your next turn. The next time you spend a pulse while Poisoned this way, transfer this condition to its source for the remaining duration.
+Draw Poisoned or Frightened out of a willing living ally, ending that condition and restoring 3d8 + key mod (`5d8` CL 10, `7d8` CL 15) HP to them. You are Poisoned until the end of your next turn. The next time you spend a pulse while Poisoned this way, transfer this condition to its source for the remaining duration.
 
 ### Monster-Leech Instinct
 **Action** | **Range:** 30 ft | **Cost:** 4 CP
 
-Bare your teeth at one living enemy you can see. It makes a **Wisdom save**, taking `6d8` Psychic damage and becoming **Frightened** of you until the end of its next turn on a failure, or taking half damage only on a success. On a failure, you may move up to half your Speed toward it without provoking Opportunity Attacks, then take 1 Stolen Pulse from it.
+Bare your teeth at one living enemy you can see. It makes a **Wisdom save**, taking `6d8` Psychic damage (`8d8` CL 10, `10d8` CL 15) and becoming **Frightened** of you until the end of its next turn on a failure, or taking half damage only on a success. On a failure, you may move up to half your Speed toward it without provoking Opportunity Attacks, then take 1 Stolen Pulse from it.
 
 ---
 

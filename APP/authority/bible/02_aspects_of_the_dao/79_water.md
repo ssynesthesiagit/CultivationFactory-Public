@@ -84,7 +84,7 @@ A translucent knee-deep spiritual sea washes over 60 feet:
 **Prerequisite:** CL 10+
 - **Tidal Wave *(Action, 60-ft cone or 40×20-ft surging wall, 2 CP)*:** Str save (`7d8` Bludgeoning, half on save) + hurled **20 feet** + knocked **Prone** + **Soaked**.
 - **Whirlpool Prison *(Action, 90 ft, 15-ft radius, Conc 1 min, 2 CP)*:** Drag enemies **15 feet** inward (Str save or **Restrained** + **`4d8` Bludgeoning** at start of each turn; cannot use Verbal components while dragged under).
-- **Water Clone *(Action, 30 ft, Conc 1 min, 2 CP)*:** Sculpt a liquid double (`AC 15`, `5 × CL` HP, Speed 40 ft; Bonus Action *Water Lash* `3d8 + key mod` or absorb 1 hit aimed at you by splashing into a Basin).
+- **Water Clone *(Action, 30 ft, Conc 1 min, 2 CP)*:** Sculpt a liquid double (`AC 15`, `5 × CL` HP, Speed 40 ft; Bonus Action *Water Lash* `3d8 + key mod` (`4d8` CL 15) or absorb 1 hit aimed at you by splashing into a Basin).
 - **Ten Thousand Returning Streams *(Action, 60 ft, 0 CP)*:** Heal up to **`PB` allies** touching your water/Domain for **`4d8 + key mod` HP** and glide every healed ally **15 feet** freely.
 - **River Cuts the Gate *(Action, 90 ft, 1 CP)*:** Pressurized erosion jet dealing **`8d10` Slashing/Bludgeoning** to a structure, wall, shield, or Barrier (ignoring non-Secret hardness/Resistance, reducing a target's armor AC by `-2` on failed Con save, and inflicting **Scouring Erosion** until the end of your next turn so subsequent Water damage against that structure, shield, or Barrier is **doubled**).
 - **Sacred Spring *(Downtime Project / Ritual)*:** Bless a natural spring or sect pool—providing clean healing water, boosting Alchemy/Life projects, and acting as a permanent Water Source anchor.
@@ -147,7 +147,7 @@ Wrap a moving **Pressure Basin** around one Soaked enemy. Immediately and at the
 
 - **Source-Bound River Scripture:** Cannot conjure Created Water without an existing Water Source/gourd; gain **`+20 ft` Water range** and **`+PB` damage/healing** when drawing from natural water.
 - **Still-Pool Scripture:** Trade violent waves (*Tidal Wave*, *Heaven-Falling Tsunami*) for *Still Surface Method* free, **`+2` Save DC** on Mist/Illusion/Scrying, and doubled *Restorative Waters* cleansing.
-- **Salt-Bitter Scripture:** Your water burns wounds with stinging brine—add **`+1d6` Acid/Necrotic** vs Bloodied foes, but lose healing/purification talents.
+- **Salt-Bitter Scripture:** Your water burns wounds with stinging brine—add **`+1d6` Acid/Necrotic** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) vs Bloodied foes, but lose healing/purification talents.
 - **Mercy-Rain Scripture:** Halve Water damage vs living non-hostile foes; *Cleansing Water* and *Restorative Waters* cost **-1 CP (min 1)** and affect +1 ally.
 - **Vessel-Bound Tidal Scripture:** Channel all CP Water talents through a sacred gourd, jade jar, or fan; gain **+2 max Basins** and *Water Shield* free at CL 5.
 - **Ice-Edged Current Scripture:** Water talents deal **Cold + Slashing** sleet and reduce Soaked enemy Speed by `-5 ft`, but lose warm/cleansing healing bonuses.

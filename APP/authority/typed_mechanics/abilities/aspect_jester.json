@@ -1998,6 +1998,32 @@
       "damage_types": [
        "bludgeoning",
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
       ]
      }
     ],
@@ -2348,6 +2374,26 @@
           },
           "damage_types": [
            "psychic"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            5,
+            8
+           ]
           ]
          }
         ]
@@ -2492,7 +2538,27 @@
        "count": 2,
        "sides": 8
       },
-      "formula": "key_ability_modifier"
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      },
      {
       "type": "spend_mark",

@@ -89,7 +89,7 @@ Drop to **1 HP** instead, gain **`2 × PB` Temp HP**, stand freely, and gain **1
 
 ### Demonic Technique Theft *(Parasite)*
 **Prerequisite:** CL 5+ | **Reaction** | **Range:** 60 ft | **Trigger:** A creature uses a visible supernatural talent/spell | **Cost:** 3 CP or 3 Essence
-Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable before the end of your next turn (gain Resistance to its damage type, add `+1d8` of its element to your next hit, or step 15 ft).
+Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable before the end of your next turn (gain Resistance to its damage type, add `+1d8`, `2d8` CL 10, `3d8` CL 15, of its element to your next hit, or step 15 ft).
 
 ### Demon-Shadow Step & Thousand-Hunger Adaptation *(Mutant)*
 **Prerequisite:** CL 5+
@@ -100,7 +100,7 @@ Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable b
 **Prerequisite:** CL 5+
 - **Consume Fear, Refine Command (*Dread Appetite*):** Failed *Dread Appetite* grants **1 Essence** (already Frightened = strip Reactions, force item drop on Strength save, block approach to an ally, or let you move 10 ft freely).
 - **Profane Breakthrough Pressure:** Add **`+PB`** to a Breakthrough or cultivation meditation check, then gain **1 Corruption** (**2** if it still fails).
-- **Demon Court Retainer (2 Essence on 0-HP kill):** Manifest a 1-minute demonic echo that can once use your Bonus Action to Help, menace, or deal `2d6` Necrotic.
+- **Demon Court Retainer (2 Essence on 0-HP kill):** Manifest a 1-minute demonic echo that can once use your Bonus Action to Help, menace, or deal `2d6` Necrotic (`3d6` CL 10, `4d6` CL 15).
 
 ---
 

@@ -532,7 +532,27 @@
     "distance_ft": 0,
     "on": "",
     "duration": "instant",
-    "on_hit_bonus": null
+    "on_hit_bonus": null,
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      3,
+      6
+     ],
+     [
+      10,
+      14,
+      4,
+      6
+     ],
+     [
+      15,
+      40,
+      5,
+      6
+     ]
+    ]
    },
    {
     "type": "choose_effects",
@@ -611,7 +631,27 @@
      "sides": 8
     },
     "formula": "key_ability_modifier",
-    "on": "reduce the triggering damage"
+    "on": "reduce the triggering damage",
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ]
    },
    {
     "type": "save",
@@ -628,7 +668,27 @@
        "count": 3,
        "sides": 6
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        6
+       ],
+       [
+        10,
+        14,
+        5,
+        6
+       ],
+       [
+        15,
+        40,
+        7,
+        6
+       ]
+      ]
      },
      {
       "type": "forced_movement",
@@ -2664,6 +2724,32 @@
       },
       "damage_types": [
        "thunder"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        6
+       ],
+       [
+        5,
+        9,
+        3,
+        6
+       ],
+       [
+        10,
+        14,
+        4,
+        6
+       ],
+       [
+        15,
+        40,
+        5,
+        6
+       ]
       ]
      },
      {
@@ -4223,7 +4309,33 @@
       "dice": {
        "count": 1,
        "sides": 6
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
      }
     ]
    }

@@ -44,15 +44,15 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 ## Mortal Realm Talents (CL 1+)
 
 - **Battle Cadence (While Keeping the Measure, 0 CP):** Allies inside your Measure gain **`+10 ft` Speed** and add **`+PB` damage** to their first melee or ranged hit before your next turn.
-- **Rallying Song (Bonus Action, 1 CP or Expend Focus):** Up to **`PB` allies** within 30 feet immediately end **Frightened** or gain **`1d8 + key mod` Temporary HP** and may stand from Prone for free.
+- **Rallying Song (Bonus Action, 1 CP or Expend Focus):** Up to **`PB` allies** within 30 feet immediately end **Frightened** or gain **`1d8 + key mod` Temporary HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and may stand from Prone for free.
 - **Dissonant Note (Action, 60 ft, 1 CP):** Wis save or **`2d8` Psychic/Thunder** (`4d8` CL 5, `5d8` CL 10, `6d8` CL 15), pushed 10 ft and no Reactions until its turn (half damage only on a success).
-- **Rhythmic Guard (Reaction when ally within 30 ft is hit, 1 CP or Expend Focus):** Strike a jarring chord—grant the ally **+3 AC** against the triggering attack (`+4` CL 10) or reduce damage taken by **`3d8 + key mod`**.
+- **Rhythmic Guard (Reaction when ally within 30 ft is hit, 1 CP or Expend Focus):** Strike a jarring chord—grant the ally **+3 AC** against the triggering attack (`+4` CL 10) or reduce damage taken by **`3d8 + key mod`** (`4d8` CL 5, `5d8` CL 10, `6d8` CL 15).
 - **Echoing Step (Bonus Action, 1 CP):** Step on a ringing echo—move **20 feet** without provoking Opportunity Attacks; one ally within 15 feet may also shift **10 feet** freely.
 - **Captivating Melody (Action, 30 ft, Conc 1 min, 1 CP):** Up to `PB` creatures make a Wis save or are **Charmed** (or distracted with Disadvantage on Perception/Initiative) while you keep playing; ends if harmed.
 - **Harmonizing Breath (Action or Short Rest):** During a Short Rest, play a soothing piece so all resting allies regain **`+key mod + PB` extra HP** per Hit Die spent (or spend **1 CP** as an Action to stabilize a 0-HP ally at 30 ft).
 - **Weapon Hymn (Bonus Action, Touch or 30 ft, 1 min, 1 CP):** Tune up to **`PB` weapons, unarmed strikes, or natural weapons** (including your own or allies') so they hum with harmonic Qi—dealing **`+1d6` Thunder or Psychic** (`+1d8` CL 5, `+2d6` CL 10) and counting as magical.
 - **Bell of Warning:** You cannot be Surprised while conscious; as a Reaction when Initiative is rolled, grant up to `PB` allies **`+PB` to Initiative**.
-- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** and impose **Disadvantage** on its next attack roll before the end of its next turn.
+- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and impose **Disadvantage** on its next attack roll before the end of its next turn.
 
 ---
 
@@ -61,12 +61,12 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 ### Harmonic Meridian Opening & War Song
 **Prerequisite:** CL 5+
 - **Harmonic Meridian Opening (Passive):** Your Music gains **Soul-Sound** (affects Deafened foes and spirits via Qi vibration) and your *Keep the Measure* radius expands to **45 feet**.
-- **War Song (Action, 45-ft radius, Conc 1 min, 3 CP or Expend Focus):** Allies inside your Measure gain **+2 to attack rolls**, **`+1d6` Thunder/Psychic damage** once per turn, and Immunity to Frightened.
+- **War Song (Action, 45-ft radius, Conc 1 min, 3 CP or Expend Focus):** Allies inside your Measure gain **+2 to attack rolls**, **`+1d6` Thunder/Psychic damage** (`2d6` CL 10, `3d6` CL 15) once per turn, and Immunity to Frightened.
 
 ### Choruses, Echoes & Counter-Harmonies
 **Prerequisite:** CL 5+
 - **Shattering Chorus (Action, 30-ft cone or 20-ft radius within 60 ft, 3 CP):** Con save (`5d8` Thunder, half on save; `7d8` CL 10, `9d8` CL 15) + knocked **Prone** and **Deafened** 1 round; double damage to glass/brittle Barriers.
-- **Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP):** Force a Con or Wis save (target's choice) or suffer **`3d8` Psychic/Thunder** and **Disadvantage** on its attack/Concentration roll (or allies gain Advantage on saves vs that technique).
+- **Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP):** Force a Con or Wis save (target's choice) or suffer **`3d8` Psychic/Thunder** (`5d8` CL 10, `6d8` CL 15) and **Disadvantage** on its attack/Concentration roll (or allies gain Advantage on saves vs that technique).
 - **Healing Hymn (Action, 30-ft radius, 3 CP):** Up to **`PB` allies** regain **`3d8 + key mod` HP** (`5d8` CL 10, `7d8` CL 15) and end one Frightened, Charmed, or Deafened condition.
 - **Unbroken Rhythm (Passive):** Gain **Advantage on Concentration saves** to maintain Music talents; taking damage never stops your song unless you fail the save or are Incapacitated.
 - **Spirit-Calling Tune (Action, 60 ft, 2 CP):** Invisible spirits, ghosts and illusions save Wis or show themselves and gain Vulnerability to the next Thunder or Psychic blow.
@@ -145,7 +145,7 @@ Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, tak
 
 - **War Drum:** Heavy percussion only; gain *Battle Cadence* and *Bell of Warning* free, `+15 ft` Measure radius, and **`+PB` Thunder damage** once per turn on a Music technique that deals Thunder damage, but cannot learn *Captivating Melody* or subtle social illusions.
 - **Qin-Heart:** Stringed serenity and precision; gain *Harmonizing Breath* and *Heart-Sound Palace* (+1 Save DC for Psychic/Spirit Music), but cannot deal Siege/Thunder demolition damage.
-- **Funeral Bell:** Specialize in dirges, undead-banishing, and soul pressure; gain *Spirit-Calling Tune* free and `+1d8` vs undead/spirits, but lose *Rallying Song* / upbeat haste buffs.
+- **Funeral Bell:** Specialize in dirges, undead-banishing, and soul pressure; gain *Spirit-Calling Tune* free and `+1d8` (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) vs undead/spirits, but lose *Rallying Song* / upbeat haste buffs.
 - **Soloist:** Your Music buffs affect **only yourself** (doubling your personal *Keep the Measure* and *War Song* bonuses and cutting CP cost by 1, min 1); you cannot buff allies with Measures.
 - **Voice-Sealed:** You never speak or sing—only instruments and gesture-beats; immune to Silence against your own casting and gain *Silence-Breaking Note* free at CL 5, but lose verbal social Influence bonuses.
 

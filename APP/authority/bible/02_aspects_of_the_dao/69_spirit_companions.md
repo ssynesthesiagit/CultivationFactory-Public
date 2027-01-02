@@ -72,10 +72,10 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Nature Talent Investment *(Repeatable)*:** Teach a bonded spirit **1 Mortal talent** from its active Nature Aspects.
 - **External Spirit Source:** A manifested spirit originates its Nature Expressions from **its own space** *(key Body Refining enabler: the spirit projects externally without breaking Body Refining's internal rule)*.
 - **Guardian Spirit Posture *(Bonus Action, spirit within 10 ft of you/ally)*:** First attack against the protected creature suffers **Disadvantage** or target gains **`+PB` AC** (guardian-type spirits also grant `PB` Temp HP).
-- **Hosted Battle Form *(Bonus Action, 1 min, 1 CP)*:** A hosted spirit grants claws/horns/wings/bark, Advantage on 1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or **`+1d6` Nature damage** once per turn.
+- **Hosted Battle Form *(Bonus Action, 1 min, 1 CP)*:** A hosted spirit grants claws/horns/wings/bark, Advantage on 1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or **`+1d6` Nature damage** (`2d6` CL 10, `3d6` CL 15) once per turn.
 - **Spirit-Ridden Weapon:** Host a willing spirit inside a weapon, shield, or armor—channeling item-bound Nature Expressions directly through your strikes.
 - **Oath Written in Incense:** Swear a formal **Oath** with a Covenant spirit—while upheld, reduce **Bond Strain by 1** after every Long Rest and gain `+1` to its Save DC.
-- **Bind the Violent Ghost, Break the Cruel Seal & Punishing Seal *(Restricted)*:** Advantage binding spirits that attacked you unprovoked; Action Cultivation Check to loosen another binder's cruel seal for 1 min; Reaction to jolt a disobeying bound spirit for **`1d8 + key mod` Psychic or Force damage** (`+1` Strain).
+- **Bind the Violent Ghost, Break the Cruel Seal & Punishing Seal *(Restricted)*:** Advantage binding spirits that attacked you unprovoked; Action Cultivation Check to loosen another binder's cruel seal for 1 min; Reaction to jolt a disobeying bound spirit for **`1d8 + key mod` Psychic or Force damage** (`2d8` CL 10, `3d8` CL 15) (`+1` Strain).
 - **Independent Counsel *(1/fight)*:** Add `PB` to a check (half if trained).
 - **Shrine Anchor:** Anchor a bonded spirit to a 1-mile shrine.
 - **Sympathetic Vessel *(Reaction, 1 CP)*:** You or your spirit within 120 ft resist possession or banishment with Advantage.

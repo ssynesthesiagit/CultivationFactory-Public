@@ -44,7 +44,7 @@ Answer the Foil with **one learned Punchline** matching its act (never on forced
 
 ### Punchline Talents *(Reaction on Fulfilled Proposition)*
 - **A Fine Display *(Strike the Fool)*:** If the attack misses, shift **10 feet** freely and render the Foil **Flustered** (dealing **`1d8 + key mod` Psychic** at CL 5+); if it hits, reduce damage by **`PB`**.
-- **After You, Honored Guest *(Come Closer, Pratfall)*:** Shift **10 feet** freely and force a Dexterity save: **Fail** = Foil falls **Prone** and takes **`1d6 + key mod` Bludgeoning/Psychic**.
+- **After You, Honored Guest *(Come Closer, Pratfall)*:** Shift **10 feet** freely and force a Dexterity save: **Fail** = Foil falls **Prone** and takes **`1d6 + key mod` Bludgeoning/Psychic** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15).
 - **Applaud the Master *(Ignore the Fool)*:** Grant the targeted ally **`+2 AC`** (`+3` CL 10) or **`+2`** to its saving throw against the triggering attack/effect; if it misses/passes, the Foil becomes **Flustered**.
 - **Excellent Idea *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = Foil becomes **Flustered** and has **Disadvantage** on its next Concentration save; **Success** = no Reactions until your next turn.
 
@@ -62,9 +62,9 @@ Answer the Foil with **one learned Punchline** matching its act (never on forced
 
 ### Punchlines & Prop Counters
 **Prerequisite:** CL 5+
-- **Banquet Escape *(Strike the Fool, Pratfall)*:** Shift up to **half your Speed** freely; if that carries you out of reach/range, the attack **misses outright** (otherwise reduce damage by **`2d8 + key mod`**).
+- **Banquet Escape *(Strike the Fool, Pratfall)*:** Shift up to **half your Speed** freely; if that carries you out of reach/range, the attack **misses outright** (otherwise reduce damage by **`2d8 + key mod`**, `3d8` CL 10, `4d8` CL 15).
 - **Thrown Slipper Rebuke *(Ignore the Fool or Show Your Hand, Ridiculous Weapon)*:** Hurl a prop (30/60 ft) for full *Ridiculous Weapon* damage plus inflict **Flustered**, cut Speed 10 ft, or let a targeted ally shift 5 ft freely.
-- **Absurd Agreement *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = **`3d8` Psychic**, `−10 ft` Speed, no Bonus Action, **Flustered**, or grant an ally **Advantage** on its next attack against the Foil.
+- **Absurd Agreement *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = **`3d8` Psychic** (`4d8` CL 10, `5d8` CL 15), `−10 ft` Speed, no Bonus Action, **Flustered**, or grant an ally **Advantage** on its next attack against the Foil.
 - **Borrowed Gesture *(Show Your Hand or Ignore the Fool, Borrowed-Role)*:** As part of the Reaction, immediately take **Dodge**, **Disengage + 10 ft**, **Help** (30 ft), or mirror half the Foil's movement.
 
 ### Setups, Roles & Acrobatics

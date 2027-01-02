@@ -1832,7 +1832,27 @@
     "condition": "none",
     "distance_ft": 0,
     "on": "",
-    "duration": "instant"
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
    },
    {
     "type": "rider_step",

@@ -65,6 +65,10 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                      source: dict[str, Any], names: dict[str, int], cl: int, pb: int, extra: list[dict[str, Any]],
                      table: dict[str, Any], owned: set[str], owner_saves: dict[str, int] | None = None, reactions_on: str = "auto") -> dict[str, Any]:
     scores = {ability: int((creature.get("scores") or {}).get(ability, 10)) for ability in ABILITIES}
+    if creature.get("bonded"):  # Ability Score Growth of a Bonded Companion at CL 5, 10, 15 and 20
+        for _ in range(min(4, cl // 5)):
+            stat = "STR" if scores["STR"] < 20 else "CON"
+            scores[stat] = min(20, scores[stat] + 2)
     for row in extra:
         for ability in row.get("raised_scores", ()):
             scores[ability] = min(20, scores[ability] + row["score_bonus"])
@@ -80,9 +84,9 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
     attack_rows = list(creature.get("attacks") or []) + [row for extra_row in extra for row in extra_row.get("attacks") or []]
     for index, attack in enumerate(attack_rows):
         dice = attack["dice"]
-        if dice == "companion":  # the Bonded Companion chassis: 1d8 / 2d8 / 3d8 / 4d8 by CL 1-4 / 5-10 / 11-16 / 17-20
+        if dice == "companion":  # the Bonded Companion chassis: 1d8 / 2d8 / 3d8 / 4d8 by Realm (CL 1 / 5 / 10 / 15)
             dice = next(value for level, value in sorted(((int(k), v) for k, v in table.items()), reverse=True) if cl >= level)
-        elif attack.get("dice_by_cl"):  # "At CL17, damage becomes 3d8" (Paper Bite): the dice of the highest CL reached
+        elif attack.get("dice_by_cl"):  # "`3d8` CL 15" (Paper Bite): the dice of the highest CL reached
             dice = next(value for level, value in sorted(((int(k), v) for k, v in attack["dice_by_cl"].items()), reverse=True) if cl >= level)
         count, sides = _dice(dice)
         bonus = _value(attack.get("bonus") or 0, names)
@@ -235,7 +239,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         fly_speed_ft=int(creature.get("fly_speed_ft") or 0), climb_speed_ft=int(creature.get("climb_speed_ft") or 0),
         swim_speed_ft=int(creature.get("swim_speed_ft") or 0), burrow_speed_ft=int(creature.get("burrow_speed_ft") or 0),
         hover=bool(creature.get("hover")), initiative_bonus=mods["DEX"],
-        dexterity_score=scores["DEX"], proficiency_bonus=pb, saving_throws=saves, resources=(),
+        strength_score=scores["STR"], dexterity_score=scores["DEX"], proficiency_bonus=pb, saving_throws=saves, resources=(),
         action_ids=tuple(row.source_definition_id for row in actions), reaction_ids=(),
     )
     reactions, passives = (mark(rows, {"all": reactions_on}) for rows in (reactions, passives))
@@ -264,7 +268,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    **({"command_group": source["command_group"], "command_group_name": source.get("command_group_name") or source["command_group"]}
                       if source.get("command_group") else {}),
                    **({"walks_like_owner": True} if creature.get("speed") == "owner" else {}),
-                   "command": source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60) + sum(_value(row.get("command_range_ft") or 0, names) for row in extra),
+                   "command": "free" if cl >= source.get("free_from_cl", 99) else source.get("command", "bonus_action"), "command_range_ft": int(source.get("command_range_ft") or 60) + sum(_value(row.get("command_range_ft") or 0, names) for row in extra),
                    **({"attack_command": attack_command} if attack_command else {}),
                    "range_ft": int(source.get("range_ft") or 30), "concentration": bool(source.get("concentration")),
                    # The printed lifetime this source gives its creature, as one word: "ends_with_summoner" means its
@@ -363,21 +367,14 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         for pick in picks:
             animal = sheet({"animal": pick, "core": "base"})
             body = animals[pick]
-            # Guardian growth: Enlarged Frame, Twin Assault, Independent Will, Mythic Flight.
+            # Its own evolutions: an Enlarged Frame in place of the Armored Hide.
             creature = copy.deepcopy(table["creatures"][source["creature"]])
-            scores = body["scores"].copy()
-            for _ in range(min(4, cl // 5)):
-                stat = "STR" if scores["STR"] < 20 else "CON"
-                scores[stat] = min(20, scores[stat] + 2)
             size = body["size"]
             if cl >= 5:
                 size = {"Tiny": "Small", "Small": "Medium", "Medium": "Large"}[size]
                 creature.update(size=size, trained=True, mountable=True)
-            creature.update(name=body["name"], scores=scores, size_category=size, creature_types=["Beast"],
-                            hp=[[1, "10+(6+ccon)*cl"], [5, "20+(6+ccon)*cl"]])
-            creature["attacks"][0]["count_by_cl"] = {"10": 2}
-            if cl >= 15:
-                source = {**source, "command": "free"}
+            creature.update(name=body["name"], scores=body["scores"], size_category=size, creature_types=["Beast"],
+                            ac=[[1, "14+pb"], [20, "17+pb"]], hp=[[1, "10+(6+ccon)*cl"], [5, "20+(6+ccon)*cl"], [20, "80+(6+ccon)*cl"]])
             groups.append((f"beast1.{pick}", bond, source, creature, 1))
     elif _tamer(ids, mechanics, table.get("tamer_talents") or []):
         chosen = plan["beasts"] if "beasts" in plan else (table.get("tamer_default") or [])
@@ -435,7 +432,6 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                         template[field] = native["actor_template"][field]
                 if cl >= 20:
                     template.update(fly_speed_ft=90, hover=True)
-                template["strength_score"] = scores["STR"]
                 for stat in ("STR", "CON"):
                     template["saving_throws"][stat] += pb
                 bundle["cl"] = cl

@@ -58,9 +58,9 @@ This chapter defines the **Universal Combat Chassis** for full combat-capable **
   | Companion CL | Companion Strike Damage |
   |---:|---|
   | **1–4 (Mortal)** | `1d8 + modifier` |
-  | **5–10 (Foundation)** | `2d8 + modifier` |
-  | **11–16 (Core Formation)** | `3d8 + modifier` |
-  | **17–20 (Nascent Soul)** | `4d8 + modifier` |
+  | **5–9 (Foundation)** | `2d8 + modifier` |
+  | **10–14 (Core Formation)** | `3d8 + modifier` |
+  | **15–20 (Nascent Soul)** | `4d8 + modifier` |
 
 ### Initiative & Action Economy
 - **Initiative:** Your companion acts on **your Initiative** (immediately before or after your turn).
@@ -85,7 +85,7 @@ Choose one **Continuity Model** fitting your companion's nature:
 
 ## 5. Realm Evolutions *(CL 5, CL 10, CL 15 & CL 20)*
 
-At each major Realm milestone, your Bonded Companion automatically evolves.
+At each major Realm milestone, your Bonded Companion automatically evolves. Until you choose otherwise, a bonded spirit or covenant beast takes **Armored Hide**, **Twin Assault**, **Independent Will** (your first bond only) and **Immortal Companion**, a Tamer's Beast Companion takes **Enlarged Frame** in place of the hide, and ability score growth goes to Strength until it is 20, then to Constitution.
 
 ### Foundation Evolution *(CL 5 — Choose 1 + Automatic Cultivated Attacks)*
 - **Automatic — Cultivated Attacks:** Companion Strikes count as **magical / Qi-tempered** for overcoming nonmagical Resistance and Immunity.

@@ -99,7 +99,7 @@ Ignite explosive meridian velocity: increase **all Speeds by `+40 feet`**, gain 
 
 ### Flowing Pursuit *(Motion)*
 **Prerequisite:** CL 5+
-When you move **20+ feet** toward an enemy on your turn, choose **two**: ignore its Opportunity Attacks, gain **`+2 AC`** against it until your next turn, add **`+10 ft`** to a jump, or add **`+2d6` momentum damage** to your first hit against it this turn.
+When you move **20+ feet** toward an enemy on your turn, choose **two**: ignore its Opportunity Attacks, gain **`+2 AC`** against it until your next turn, add **`+10 ft`** to a jump, or add **`+2d6` momentum damage** (`3d6` CL 10, `4d6` CL 15) to your first hit against it this turn.
 
 ### Spider's Touch & Shark Swim *(Realm Evolution)*
 **Prerequisite:** CL 5+

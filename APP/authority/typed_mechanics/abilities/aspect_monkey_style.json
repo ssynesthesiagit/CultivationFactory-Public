@@ -600,7 +600,27 @@
          "force",
          "bludgeoning"
         ],
-        "on_hit_bonus": null
+        "on_hit_bonus": null,
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ]
        },
        {
         "type": "forced_movement",

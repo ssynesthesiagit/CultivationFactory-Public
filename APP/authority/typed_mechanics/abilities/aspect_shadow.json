@@ -51,7 +51,7 @@
        {
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         },
         "mark": "Shadow Mark",
         "type": "mark"
@@ -143,7 +143,7 @@
          {
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "until_end_of_your_next_turn"
           },
           "mark": "Shadow Mark",
           "type": "mark"
@@ -518,7 +518,7 @@
       "mark": "Shadow Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "until_end_of_your_next_turn"
       }
      },
      {
@@ -1080,7 +1080,7 @@
               "mark": "Shadow Mark",
               "applies_to": "target",
               "duration": {
-               "kind": "until_start_of_your_next_turn"
+               "kind": "until_end_of_your_next_turn"
               }
              }
             ]
@@ -2140,7 +2140,7 @@
       "mark": "Shadow Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "until_end_of_your_next_turn"
       }
      }
     ]

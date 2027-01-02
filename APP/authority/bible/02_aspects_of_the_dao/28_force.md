@@ -74,7 +74,7 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 ### Ground-Answering Palm & Cascading Collision *(Impact)*
 **Prerequisite:** CL 5+
 - **Ground-Answering Palm (Action, CL 7+, 30-ft × 5-ft line along connected surface from Self/Anchor, 3 CP):** Dexterity save: **Fail** = **`5d8` Force/Bludgeoning** (`7d8` CL 10, `9d8` CL 15) and fall **Prone**; **Success** = half damage.
-- **Cascading Collision (*Hammerfall*, CL 7+, +2 CP):** Slamming a pushed foe into another creature deals **`3d8 + key mod` Bludgeoning** and knocks both **Prone** on failed Strength saves (half damage on pass).
+- **Cascading Collision (*Hammerfall*, CL 7+, +2 CP):** Slamming a pushed foe into another creature deals **`3d8 + key mod` Bludgeoning** (`4d8` CL 10, `5d8` CL 15) and knocks both **Prone** on failed Strength saves (half damage on pass).
 
 ### Compression Field, Pressure Pin & Force Wall
 **Prerequisite:** CL 5+ | **Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP

@@ -101,7 +101,7 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 
 ### Living Plague & Soul Plague Method
 **Prerequisite:** CL 10+
-- **Living Plague *(Forbidden, Action, 30 ft, Conc 1 min, 6 CP)*:** Summon a crawling plague construct (**AC `13 + PB`**, **HP `6 × CL`**, Speed 30 ft / Climb 30 ft; acts on your Bonus Action; **Plague Touch:** `2d8 + key mod` Necrotic, Poison, or Psychic + 1 Contagion Token; **Contagious Body:** when destroyed, creatures of your choice within 5 feet make a Constitution save or gain **1 Contagion Token**).
+- **Living Plague *(Forbidden, Action, 30 ft, Conc 1 min, 6 CP)*:** Summon a crawling plague construct (**AC `13 + PB`**, **HP `6 × CL`**, Speed 30 ft / Climb 30 ft; acts on your Bonus Action; **Plague Touch:** `4d8 + key mod` (`5d8` CL 15) Necrotic, Poison, or Psychic + 1 Contagion Token; **Contagious Body:** when destroyed, creatures of your choice within 5 feet make a Constitution save or gain **1 Contagion Token**).
 - **Soul Plague Method:** Your Disease talents affect spirits, ghosts, Incorporeal creatures, possessing entities, and soul-bound Constructs normally (dealing Psychic or Necrotic).
 
 ---

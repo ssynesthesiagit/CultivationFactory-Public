@@ -1798,7 +1798,7 @@ It acts immediately after your turn. Without a command, it Dodges and remains ad
 
 **Bonus Action — Command:** Move and Strike, Dash, Disengage, Help, or Guard.
 
-**Stone Strike:** Cultivation Attack, reach 5 feet; `3d8 + key modifier` Bludgeoning or Force.
+**Stone Strike:** Cultivation Attack, reach 5 feet; `3d8 + key modifier` (`4d8` CL 15) Bludgeoning or Force.
 
 **Guard:** Choose one adjacent creature. Until your next turn, the Guardian may use its Reaction to impose Disadvantage on one attack against it.
 
@@ -2716,7 +2716,7 @@ Create a Medium ceramic guardian:
 
 It acts after your turn and Dodges without command. As a Bonus Action command Move and Strike, Dash, Disengage, Help, or Guard.
 
-**Ceramic Strike:** Cultivation Attack, reach 5 feet, `2d8 + key modifier` Bludgeoning or Force.
+**Ceramic Strike:** Cultivation Attack, reach 5 feet, `3d8 + key modifier` (`4d8` CL 15) Bludgeoning or Force.
 
 **Shatter Guardian — Bonus Action:** Destroy it; hostile creatures within 10 feet make Dexterity saves, taking `2d8` Slashing on failure, half on success.
 
@@ -7202,7 +7202,7 @@ It acts after your turn and Dodges without command, cannot activate item propert
 
 Speed 30 feet.
 
-**Guardian Strike:** Cultivation Attack, reach 5 feet, `2d8 + key modifier` Force or Radiant.
+**Guardian Strike:** Cultivation Attack, reach 5 feet, `3d8 + key modifier` (`4d8` CL 15) Force or Radiant.
 
 **Guardian Intercession — Reaction once per round:** When an ally within 5 feet takes damage, reduce by PB.
 
@@ -7216,7 +7216,7 @@ Speed 40 feet; Fly 60 feet and Hover; carry up to 50 pounds.
 
 Speed 20 feet.
 
-**Binding Cords:** Cultivation Attack, range 30 feet, `2d8 + key modifier` Force damage. A qualifying spirit/Daemonic/Undead target makes a Charisma save. On failure, Restrained until your next turn and cannot willingly teleport or possess; on success, Speed reduced by 10 feet.
+**Binding Cords:** Cultivation Attack, range 30 feet, `3d8 + key modifier` (`4d8` CL 15) Force damage. A qualifying spirit/Daemonic/Undead target makes a Charisma save. On failure, Restrained until your next turn and cannot willingly teleport or possess; on success, Speed reduced by 10 feet.
 
 **Guard:** Choose one adjacent willing creature; the Vessel may impose Disadvantage on one attack against it before your next turn.
 
@@ -7283,7 +7283,7 @@ Manifest Crane Sovereign, Fox Regent, Lantern Judge, or Guardian Hound General. 
 
 It acts after your turn and Dodges without command. Bonus Action command Move and Strike, Dash, Disengage, Help, Guard, or form ability.
 
-**Greater Spirit Strike:** Cultivation Attack, reach 10 feet or range 60 feet chosen on manifestation; `3d8 + key modifier` Force, Radiant, or Necrotic. Once per turn against qualifying spirit/Daemonic/Undead targets, add `2d8` Radiant or Force.
+**Greater Spirit Strike:** Cultivation Attack, reach 10 feet or range 60 feet chosen on manifestation; `5d8 + key modifier` Force, Radiant, or Necrotic. Once per turn against qualifying spirit/Daemonic/Undead targets, add `2d8` Radiant or Force.
 
 **Grandmaster Intercession — Reaction once per round:** Reduce damage to an ally within 30 feet by `2d8 + key modifier`.
 
@@ -9226,11 +9226,11 @@ Command it to:
 
 **Hit:**
 
-`2d8 + your Qi Cultivation key ability modifier`
+`3d8 + your Qi Cultivation key ability modifier`
 
 Slashing or Force damage.
 
-At CL17, damage becomes `3d8 + modifier`.
+At CL 15, damage becomes `4d8 + modifier`.
 
 ##### Carry
 
@@ -9696,7 +9696,7 @@ Command it to take one action:
 
 **Hit:**
 
-`3d8 + your Qi Cultivation key ability modifier`
+`5d8 + your Qi Cultivation key ability modifier`
 
 Choose:
 
@@ -11208,7 +11208,7 @@ Command it to:
 
 **Hit:**
 
-`2d8 + your Qi Cultivation key ability modifier`
+`2d8 + your Qi Cultivation key ability modifier` (`3d8` CL 10, `4d8` CL 15)
 
 Choose Bludgeoning, Piercing, Slashing, or Force when created.
 
@@ -11539,7 +11539,7 @@ Command it to:
 
 **Hit:**
 
-`3d8 + your Qi Cultivation key ability modifier`
+`5d8 + your Qi Cultivation key ability modifier`
 
 Choose Bludgeoning, Piercing, Slashing, Force, or Psychic when activated.
 

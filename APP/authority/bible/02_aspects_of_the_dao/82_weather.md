@@ -60,7 +60,7 @@
 
 ### Foundation Atmospheric Control
 **Prerequisite:** CL 5+
-- **Severe Shroud:** *Cloud Shroud* inside matching Gathered Weather imposes **Disadvantage** on the target's first save and adds a brutal secondary effect on fail (Wind: push 10 ft; Rain: no Reactions; Cold: Speed 0; Heat: Disadvantage on next attack; Dry: Blinded 1 round; Thunder: `+2d6` Lightning).
+- **Severe Shroud:** *Cloud Shroud* inside matching Gathered Weather imposes **Disadvantage** on the target's first save and adds a brutal secondary effect on fail (Wind: push 10 ft; Rain: no Reactions; Cold: Speed 0; Heat: Disadvantage on next attack; Dry: Blinded 1 round; Thunder: `+2d6` Lightning, `3d6` CL 10, `4d6` CL 15).
 - **Mantle of Clear Skies:** Grant an ally weather-sheltering peace—treats hazardous weather as **1 severity lower** (`2 lower` at Core) without weakening your own buffs.
 - **Weather Road:** Mantled allies ignore Difficult Terrain and obscurement in your Gathered Weather (matching Sign grants **`+10 ft` Speed**).
 - **Sudden Shift *(Bonus Action, 1 CP)*:** Pivot your active Gathered Weather into another Sign you know.

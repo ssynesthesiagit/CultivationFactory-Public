@@ -100,7 +100,7 @@ When *Hewing Strike* hits, sweep through up to **two additional enemies** within
 ### Lodged Axe Pull & Returning Axe Line *(Cast)*
 **Prerequisite:** CL 5+
 - **Returning Axe Line:** Thrown axes snap back to your hand at the end of your turn via chain, cord, or Qi line (within 60 ft; 120 ft at CL 10).
-- **Lodged Axe Pull (Bonus Action):** Yank a lodged axe in a Bitten target: Strength save or pull it **15 feet** toward you (or pull yourself 15 feet to a larger target) and deal **`2d8` Slashing damage** as it tears free.
+- **Lodged Axe Pull (Bonus Action):** Yank a lodged axe in a Bitten target: Strength save or pull it **15 feet** toward you (or pull yourself 15 feet to a larger target) and deal **`2d8` Slashing damage** (`3d8` CL 10, `4d8` CL 15) as it tears free.
 
 ### Shield-Wall Splitter & Gate-Splitting Blow *(Split)*
 **Prerequisite:** CL 5+

@@ -354,7 +354,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "until_end_of_your_next_turn"
       }
      },
      {
@@ -582,7 +582,7 @@
        "mark": "Resonance",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_your_next_turn"
+        "kind": "until_end_of_your_next_turn"
        }
       }
      ]
@@ -599,7 +599,7 @@
        "mark": "Resonance",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_your_next_turn"
+        "kind": "until_end_of_your_next_turn"
        }
       }
      ]
@@ -1247,7 +1247,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ],
@@ -1317,7 +1317,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ],
@@ -1558,7 +1558,7 @@
             "applies_to": "target",
             "mark": "Resonance",
             "duration": {
-             "kind": "until_start_of_your_next_turn"
+             "kind": "until_end_of_your_next_turn"
             }
            },
            {
@@ -2193,7 +2193,7 @@
           "mark": "Resonance",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "until_end_of_your_next_turn"
           }
          }
         ],
@@ -2306,7 +2306,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ],
@@ -2388,7 +2388,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ],
@@ -2630,7 +2630,27 @@
      "formula": "none",
      "on": "",
      "on_hit_bonus": null,
-     "type": "extra_damage"
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       40,
+       4,
+       8
+      ]
+     ]
     }
    ],
    "extra_cp": 2,

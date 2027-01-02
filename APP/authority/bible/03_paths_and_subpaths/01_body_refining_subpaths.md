@@ -967,7 +967,7 @@ Manifest one Bone Guard. You may maintain only one at a time.
 
 ##### Bone Strike
 
-**Melee Cultivation Attack:** Uses your Cultivation Attack Modifier; reach 5 feet; hit `2d8 + your Body Refining key ability modifier` Piercing or Bludgeoning damage.
+**Melee Cultivation Attack:** Uses your Cultivation Attack Modifier; reach 5 feet; hit `3d8 + your Body Refining key ability modifier` (`4d8` CL 15) Piercing or Bludgeoning damage.
 
 ##### Guard the Sovereign
 

@@ -114,7 +114,7 @@ def test_jester():
     press(f, "Set the Scene: Come Closer + Ignore the Fool", FOE)
     assert len(held(f.foe)) == 3  # the Foil and both Propositions
     guest = J + "punchline_talents_reaction_on_fulfilled_proposition#after_you_honored_guest"
-    for die, scene, hurt, shifted in ((1, True, 6, True), (19, True, 0, True), (1, False, 0, False)):
+    for die, scene, hurt, shifted in ((1, True, 13, True), (19, True, 0, True), (1, False, 0, False)):
         f = Fight([SCENE, guest], cl=12, focus=1); f.foe.position = f.me.position.model_copy(update={"x": f.me.position.x + 6})
         if scene:
             press(f, "Set the Scene: Come Closer", FOE)

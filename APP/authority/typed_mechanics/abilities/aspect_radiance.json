@@ -1638,7 +1638,27 @@
          "on": "",
          "on_hit_bonus": null,
          "type": "extra_damage",
-         "once_per_turn": "dawnmark_scripture"
+         "once_per_turn": "dawnmark_scripture",
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           1,
+           8
+          ],
+          [
+           10,
+           14,
+           2,
+           8
+          ],
+          [
+           15,
+           40,
+           3,
+           8
+          ]
+         ]
         }
        ]
       }
@@ -2650,7 +2670,27 @@
         "damage_types": [
          "radiant"
         ],
-        "on_hit_bonus": null
+        "on_hit_bonus": null,
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        }
       ]
      },
@@ -2764,7 +2804,27 @@
        "sides": 8,
        "bonus": null,
        "bonus_formula": "key_ability_modifier"
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ]
      },
      {
       "type": "repeat_save",
@@ -3446,7 +3506,33 @@
       "damage_types": [
        "radiant"
       ],
-      "on_hit_bonus": null
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      }
     ]
    },

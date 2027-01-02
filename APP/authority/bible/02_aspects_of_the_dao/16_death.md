@@ -42,12 +42,12 @@ Passively detect direction of corpses, undead, dying creatures (0 HP), ghosts, g
 
 ### Rouse Lesser Dead *(Corpse)*
 **Procedure (10 minutes)** | **Range:** Touch | **Duration:** 8 hours | **Cost:** 1 CP | **Control Load:** 1
-Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP `3 × CL + key mod`**, Speed 25 ft, Poison/Charmed/Frightened immunity; **Grave Strike:** your Cultivation Attack, `1d6 + key mod` Bludgeoning, Slashing, or Necrotic).
+Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP `3 × CL + key mod`**, Speed 25 ft, Poison/Charmed/Frightened immunity; **Grave Strike:** your Cultivation Attack, `1d6 + key mod` (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) Bludgeoning, Slashing, or Necrotic).
 
 ---
 
 ### Undead Servant Reference Stat Blocks
-- **Lesser Corpse Servant Stat Block:** Small/Medium Undead · **AC** `10 + PB` · **HP** `3 × CL + key mod` · **Speed** `25 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `1d6 + key mod` Bludgeoning, Slashing, or Necrotic · **Inert Servant:** If uncommanded, it takes the Dodge action.
+- **Lesser Corpse Servant Stat Block:** Small/Medium Undead · **AC** `10 + PB` · **HP** `3 × CL + key mod` · **Speed** `25 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `1d6 + key mod` (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) Bludgeoning, Slashing, or Necrotic · **Inert Servant:** If uncommanded, it takes the Dodge action.
 - **Corpse Servant Stat Block:** Small/Medium Undead · **AC** `12 + PB` · **HP** `5 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic (`2d10 + key mod` at CL 10) · **Grave Body:** Advantage on saving throws against effects that would Exhaust, Poison, or Frighten it.
 - **Grave Formation Stat Block:** Large/Huge Undead · **AC** `12 + PB` · **HP** `10 × CL` · **Speed** `20 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Assault*: Cultivation Attack, `4d8 + key mod` Bludgeoning, Slashing, or Necrotic (2 attacks at CL 15+) · **Mass of Dead:** Occupies spaces as a Large or Huge creature and cannot squeeze through spaces too tight for its mass of remains · **Corpse Engine:** Starting its turn within 10 feet of a corpse restores `PB` HP (cannot heal it past half its maximum HP unless another talent allows it).
 
@@ -108,7 +108,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 
 ### Grave Formation & Bone General *(Corpse, Command)*
 **Prerequisite:** CL 10+, *Corpse Servant*
-- **Grave Formation *(1 hour, 8 CP, 24 hours, Control Load 3)*:** Fuse battlefield remains into a Large/Huge undead formation (**AC `12 + PB`**, **HP `10 × CL`**, Speed 20 ft; **Grave Assault:** Reach 10 ft, **`4d8 + key mod`** Bludgeoning/Slashing/Necrotic, two attacks at CL 15).
+- **Grave Formation *(1 hour, 8 CP, 24 hours, Control Load 3)*:** Fuse battlefield remains into a Large/Huge undead formation (**AC `12 + PB`**, **HP `10 × CL`**, Speed 20 ft; **Grave Assault:** Reach 10 ft, **`4d8 + key mod`** (`5d8` CL 15) Bludgeoning/Slashing/Necrotic, two attacks at CL 15).
 - **Bone General:** Grant each *Corpse Servant* two upgrades (`+2 AC`, `+3 × CL` HP, Climb/Swim Speed, `+5 ft` reach, Large size, or `+1d8` Necrotic damage).
 
 ### Mortality Seal, Soul Funeral & Command the Unquiet

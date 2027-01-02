@@ -100,7 +100,7 @@ Use *Read the Pulse* on the ally and move up to half your Speed toward them with
 ### Bitter Medicine Breath
 **Action** | **Range:** 5 ft | **Cost:** 2 CP
 
-Exhale bitter heat at one creature with a melee Cultivation Attack. On a hit, deal 3d8 Fire damage and give it Disadvantage on its next attack roll before the end of its next turn. If you treat a patient as part of this hit, you may push the target 10 feet away from that patient after treatment.
+Exhale bitter heat at one creature with a melee Cultivation Attack. On a hit, deal 3d8 Fire damage (`5d8` CL 5, `6d8` CL 10, `8d8` CL 15) and give it Disadvantage on its next attack roll before the end of its next turn. If you treat a patient as part of this hit, you may push the target 10 feet away from that patient after treatment.
 
 ---
 
@@ -124,7 +124,7 @@ Clap the rhythm for up to three patients within range who can hear you. Use *Sti
 ### Living Poultice Mark
 **Reaction** | **Range:** 30 ft | **Cost:** 2 CP | **Trigger:** A patient under your Stir the Living Wheel would take damage
 
-Close your fist and reduce the damage by 3d10 + key mod, to a minimum of 0. You or the patient may spend one Hit Die to add its roll to the reduction. If you spend your die for another patient, give them a Next beat after the damage.
+Close your fist and reduce the damage by 3d10 + key mod (`4d10` CL 10, `5d10` CL 15), to a minimum of 0. You or the patient may spend one Hit Die to add its roll to the reduction. If you spend your die for another patient, give them a Next beat after the damage.
 
 ### Medicine Bath Circuit
 **Short Rest** | **Range:** 10 ft | **Cost:** 3 CP | **Use Limit:** Once per Long Rest

@@ -622,6 +622,26 @@
       "damage_types": [
        "psychic",
        "thunder"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
       ]
      },
      {
@@ -2436,6 +2456,26 @@
       "damage_types": [
        "thunder",
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        6
+       ],
+       [
+        10,
+        14,
+        2,
+        6
+       ],
+       [
+        15,
+        40,
+        3,
+        6
+       ]
       ]
      }
     ],
@@ -2525,7 +2565,33 @@
      "count": 1,
      "sides": 8
     },
-    "formula": "key_ability_modifier"
+    "formula": "key_ability_modifier",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ]
    },
    {
     "roll_target": {
@@ -2709,7 +2775,33 @@
            "count": 1,
            "sides": 8
           },
-          "formula": "key_ability_modifier"
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
          },
          {
           "type": "remove_condition",
@@ -2797,7 +2889,33 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
+      ]
      }
     ]
    }
@@ -3857,7 +3975,33 @@
       "dice": {
        "count": 1,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      }
     ]
    }

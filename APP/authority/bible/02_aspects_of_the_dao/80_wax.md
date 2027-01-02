@@ -207,7 +207,7 @@ Turn your own body into cultivated wax. Pick one stance on activation (switch st
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 10 minutes *(or 1 hour outside combat)* | **Cost:** 3 CP
 Shape **3 Small combat-capable wax attendants** (act immediately after your turn; one Bonus Action commands all three to Attack, Help, Dash, Disengage, place a seal, or carry objects).
 - **Stats (each):** AC `13 + PB` · HP `3 × CL` · Speed `30 ft`.
-- **Wax Grasp:** Cultivation Attack; Hit deals `1d10 + key mod` Fire or Bludgeoning damage and applies **Impressed**.
+- **Wax Grasp:** Cultivation Attack; Hit deals `1d10 + key mod` (`2d10` CL 15) Fire or Bludgeoning damage and applies **Impressed**.
 - **Molten Burst:** When destroyed or kindled, explodes in a 10-foot radius (`5d8` Fire, `7d8` CL 15, Dex save half).
 
 ### Palace Raised From One Drip, Effigy of the Absent, Unmelting Scripture & Sealed Archive

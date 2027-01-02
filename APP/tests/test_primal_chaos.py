@@ -284,14 +284,14 @@ def test_cloud_and_swallow_whole():
     e, o, t = table("a_hundred_small_nothings", "swallow_whole")
     shape(e, o, "swarm", "cloud")
     _turn_of(e, FOE)
-    assert t.current_hp == 998
+    assert t.current_hp == 997
     b = shape(e, o, "swallower")
     assert held(b, t)
     hit(e, b, t, ".attack0")
     assert bond(o)["inside"] == FOE
     before = t.current_hp
     _turn_of(e, FOE)
-    assert t.current_hp == before - 3
+    assert t.current_hp == before - 4
     shape(e, o, "hunter")
     assert not held(b, t) and any(c.condition_id.endswith(".prone") for c in t.conditions.values())
 

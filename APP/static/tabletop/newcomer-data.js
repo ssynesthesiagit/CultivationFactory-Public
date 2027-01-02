@@ -211,7 +211,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "BLOOD_BASE_BLOOD_THREAD",
       "name": "Blood Thread",
-      "text": "Blood Thread\nAction\nRange: 60 ft\n- Willing Creature: Automatically apply Blood Thread (1 minute).\n- Unwilling Creature: Make a ranged Cultivation Attack. On a hit, apply Blood Thread (until the start of your next turn) and deal Piercing or Necrotic damage (+1d8 if the target is Bloodied):\n - Mortal (CL 1–4): 1d8 + key mod\n - Foundation (CL 5–9): 2d8 + key mod\n - Core Formation (CL 10–14): 3d8 + key mod\n - Nascent Soul (CL 15–19): 4d8 + key mod"
+      "text": "Blood Thread\nAction\nRange: 60 ft\n- Willing Creature: Automatically apply Blood Thread (1 minute).\n- Unwilling Creature: Make a ranged Cultivation Attack. On a hit, apply Blood Thread (until the end of your next turn) and deal Piercing or Necrotic damage (+1d8 if the target is Bloodied):\n - Mortal (CL 1–4): 1d8 + key mod\n - Foundation (CL 5–9): 2d8 + key mod\n - Core Formation (CL 10–14): 3d8 + key mod\n - Nascent Soul (CL 15–19): 4d8 + key mod"
     }
   ],
   "Blood-Moon Mark": [
@@ -522,12 +522,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture",
       "name": "Dawnmark Scripture",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean)."
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean)."
     },
     {
       "source": "printed_option:Burning Purification",
       "name": "Dawnmark Scripture & Purifying Radiance",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 10, 8d8 CL 15) and imposing Disadvantage on the target's attacks until the start of your next turn."
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage (2d8 CL 10, 3d8 CL 15), and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 10, 8d8 CL 15) and imposing Disadvantage on the target's attacks until the start of your next turn."
     }
   ],
   "Debt Imprint": [
@@ -1062,7 +1062,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
       "name": "Disruptive Harmony",
-      "text": "Choruses, Echoes & Counter-Harmonies\nRequires: CL 5+\n- Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP): Force a Con or Wis save (target's choice) or suffer 3d8 Psychic/Thunder and Disadvantage on its attack/Concentration roll (or allies gain Advantage on saves vs that technique)."
+      "text": "Choruses, Echoes & Counter-Harmonies\nRequires: CL 5+\n- Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP): Force a Con or Wis save (target's choice) or suffer 3d8 Psychic/Thunder (5d8 CL 10, 6d8 CL 15) and Disadvantage on its attack/Concentration roll (or allies gain Advantage on saves vs that technique)."
     },
     {
       "source": "tianxia.talent.drain.capacity_without_harmony",
@@ -2219,7 +2219,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark",
       "name": "Stable Stellar Mark",
-      "text": "- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 1-minute Stellar Mark (Cha save, even on save lasts 1 round) granting +1d6 bonus starlight damage on your first hit each turn."
+      "text": "- Stable Stellar Mark (Bonus Action, 120 ft, 2 CP): Long-range 1-minute Stellar Mark (Cha save, even on save lasts 1 round) granting +1d6 bonus starlight damage (2d6 CL 10, 3d6 CL 15) on your first hit each turn."
     },
     {
       "source": "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",

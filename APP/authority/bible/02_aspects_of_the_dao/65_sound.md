@@ -18,7 +18,7 @@
 ## Core Sound Rules
 
 - **Sound Expression:** Manifest through voice, bronze bell, war drum, guqin, flute, gong, claps, bone-vibration, or silent sub-audible pulse.
-- **Resonance:** Lasts until the start of your next turn (1 per target). Fuels sonic locks, extra damage, structural shattering, and silence interrupts.
+- **Resonance:** Lasts until the end of your next turn (1 per target). Fuels sonic locks, extra damage, structural shattering, and silence interrupts.
 - **Structural Shatter:** Sound talents deal **double damage** (or bonus Resonance dice) to glass, crystal, bells, locks, temporary Barriers, Constructs, and Formation anchors.
 - **Silence & Deafened:** Audible Voice talents fail inside magical Silence, whereas bone-vibration, contact-resonance, and Soul-Sound effects still transmit through solid touch or spirit. **Note:** True Silence fields (*True Silence*, *Forbidden Silence Field*, *Silence That Swallows Thunder*) suppress sound for **everyone** inside the area—allies and enemies alike.
 
@@ -39,7 +39,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Foundation (CL 5–9):** `2d8 + key mod` Thunder
 - **Core Formation (CL 10–14):** `3d8 + key mod` Thunder
 - **Nascent Soul (CL 15–19):** `4d8 + key mod` Thunder
-- **Resonant Ring:** On a hit, apply **Resonance** until the start of your next turn; against an unattended object, brittle structure, ordinary Barrier, or Construct, add **`+PB` bonus Thunder damage**. If the target already bears your Resonance, choose one: **Deafened**, **Disadvantage on its next Concentration save**, **cannot benefit from sound-based hiding**, or (on an object or Barrier) the next damage it takes before the start of your next turn **ignores ordinary Resistance to Thunder damage**.
+- **Resonant Ring:** On a hit, apply **Resonance** until the end of your next turn; against an unattended object, brittle structure, ordinary Barrier, or Construct, add **`+PB` bonus Thunder damage**. If the target already bears your Resonance, choose one: **Deafened**, **Disadvantage on its next Concentration save**, **cannot benefit from sound-based hiding**, or (on an object or Barrier) the next damage it takes before the start of your next turn **ignores ordinary Resistance to Thunder damage**.
 
 ---
 
@@ -74,7 +74,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Harmonic Healing Tone *(Action, 30 ft, 3 CP)*:** Restore **`2d8 + key mod` HP** (`4d8` CL 10, `6d8` CL 15) and end Deafened or sonic trauma.
 - **Stone-Bell Propagation:** Connected stone/metal surfaces add **`+30 ft` Sound range**.
 - **Thousand-Pace Call *(1-min Ritual, 2 CP)*:** Send a 25-word chime/message up to **10 miles**.
-- **Thunder-Meridian Strike *(Prereq: Body Resonance Strike, 2 Stamina/CP on melee hit)*:** Add **`+2d8` Thunder** + Con save or **no Reactions**, `-10 ft` Speed, or Disadvantage on Concentration.
+- **Thunder-Meridian Strike *(Prereq: Body Resonance Strike, 2 Stamina/CP on melee hit)*:** Add **`+2d8` Thunder** (`3d8` CL 10, `4d8` CL 15) + Con save or **no Reactions**, `-10 ft` Speed, or Disadvantage on Concentration.
 
 ---
 
