@@ -362,6 +362,7 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         allow_decline=decline, preferred=preferred_effects(ctx, chooser, subject, entries, count),
         name=name, target_id=subject.entity_id,
         labels={label: str(row["display_label"]) for label, row in entries.items() if row.get("display_label")},
+        space_cells={label: row["cell"] for label, row in entries.items() if row.get("cell")},
         prompt=f"{heading}{against}{moment}. {pick}")
     used, rows = set(), []
     for label in picked:
