@@ -140,6 +140,23 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
     assert found == set(beast.TEMPLATES)
 
 
+def test_only_the_hardest_watch_has_a_leader_from_the_next_realm():
+    from random import Random
+    from dungeons import foes
+
+    over = set()
+    for difficulty in ("standard", "hard", "dire"):
+        for level in (3, 4, 9):
+            edge = 4 if level < 5 else 9
+            for seed in range(20):
+                group, _ = foes.group(Random(seed), STYLES["kiln"], "forge_brothers", level, difficulty, "lord")
+                assert all(f["level"] <= edge for f in group[1:])
+                assert group[0]["level"] <= edge + (difficulty != "standard")
+                if group[0]["level"] > edge:
+                    over.add((difficulty, level))
+    assert over == {(d, n) for d in ("hard", "dire") for n in (3, 4, 9)}
+
+
 def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environment):
     from random import Random
     from combat import creatures

@@ -4731,7 +4731,7 @@ Black lacquer, rather low, and the seat is always warm.
 
 Nine rungs, and the top one is worn.
 
-**One Rung Up.** As a Bonus Action you set it up and step on. At the start of each later turn you climb a rung, up to the ninth, and for each rung you count as one Cultivation Level higher in the Gap of Cultivation. From the third on, your damage against your equals is doubled, and those three levels above you no longer double theirs.
+**One Rung Up.** As a Bonus Action you set it up and step on. At the start of each later turn you climb a rung, up to the ninth, and for each rung you count as one Cultivation Level higher in the Gap of Cultivation. Where that lifts you into a higher realm, your damage against your equals is doubled, and the realm above yours no longer doubles its own.
 
 **Everybody Can See You.** You can't move otherwise, or have cover. If you are moved, knocked Prone or Stunned, you fall the whole way, and for the rest of the fight you count as that many levels lower. Nobody climbs it twice in one fight.
 

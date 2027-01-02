@@ -57,7 +57,7 @@ def test_sweep_hits_both_edges_once_and_halves_the_blow_against_a_peer():
     script(f.e, [1]*40)
     before = f.me.current_hp
     use(f.e, "Sweep at 7,6")
-    assert f.ally.current_hp == 2000 - 13 and f.foe.current_hp == 2000 - 52
+    assert f.ally.current_hp == 2000 - 13 and f.foe.current_hp == 2000 - 78
     assert f.me.current_hp == before
     assert sum(c.condition_id.startswith("condition:typed.mark.") for a in [f.ally, f.foe] for c in a.conditions.values()) == 1
     assert all(any(c.condition_id == "condition:typed.prone" for c in a.conditions.values()) for a in [f.ally, f.foe])

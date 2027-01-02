@@ -47,7 +47,7 @@ def test_the_body_keeps_its_level_and_the_blow_uses_its_size():
     actor = turn(e, ME)
     assert effective_level(e, actor) == 6
     events = use(e, "Great Fist", FOE)
-    assert next(ev.payload for ev in events if ev.event_type == "DAMAGE_COMMITTED")["level_doubled"]
+    assert next(ev.payload for ev in events if ev.event_type == "DAMAGE_COMMITTED")["realm_factor"] == 2
     assert any(ev.event_type == "SAVE_AUTO_FAILED" for ev in events)
     assert any(ev.payload.get("held") for ev in events)
 

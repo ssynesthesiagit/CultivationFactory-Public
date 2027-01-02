@@ -63,7 +63,7 @@ A Gift does not ask how strong you are. Its size decides everything.
 | **Mouthful** | CL 25 | 23 | 16d10 | 19 |
 | **Marrow** | CL 35 | 28 | 28d10 | 24 |
 
-"Acts as" counts wherever the game compares levels for what the Gift does, so the Blow is doubled against anybody three or more levels below the size. Everything else about you keeps your own level. A fisherman with a Crumb can flatten a sect elder, and a dog can bite the fisherman to death.
+"Acts as" counts wherever the game compares levels for what the Gift does, so the Blow is doubled against anybody one realm below the size, tripled two realms below, and so on. Everything else about you keeps your own level. A fisherman with a Crumb can flatten a sect elder, and a dog can bite the fisherman to death.
 
 ### What the Body Answers
 When you eat a piece, roll `d20 + your Constitution modifier`. Subtract 3 for each piece you have eaten before, 3 for a Mouthful and 6 for Marrow.

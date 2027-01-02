@@ -665,10 +665,11 @@ class TabletopService:
                                         'text': 'Roll mode preview unavailable. The action will validate its effects before rolling.'}
                             preview = roll_preview_cache[key]
                             from .source_authority import damage_multiplier, effective_level
-                            if expected and damage_multiplier(effective_level(engine, actor), effective_level(engine, target)) == 2:
-                                text = f"About {2 * expected} damage (doubled for cultivation level)."
+                            factor = damage_multiplier(effective_level(engine, actor), effective_level(engine, target))
+                            if expected and factor > 1:
+                                text = f"About {factor * expected} damage ({factor} times, for the higher realm)."
                                 preview = {**(preview or {}), "text": f"{preview['text']} {text}" if preview else text,
-                                           "expected_damage": 2 * expected}
+                                           "expected_damage": factor * expected}
                             if preview is not None:
                                 previews[target_id] = preview
             group["options"].append({

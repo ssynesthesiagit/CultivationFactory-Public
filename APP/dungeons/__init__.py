@@ -39,9 +39,9 @@ DIFFICULTIES = {
     "easy": ("Easy", "A light watch. An occasional Dire hunter.", 1, {None: 9, "dire": 1}),
     "standard": ("Standard", "Bands with Dire, Elder or rare Ancient leaders.", 2,
                  {None: 6, "dire": 3, "elder": 2, "ancient": 1}),
-    "hard": ("Hard", "A stronger watch. Ancient and Desolate beasts lead the hunt.", 3,
+    "hard": ("Hard", "A stronger watch. Ancient and Desolate beasts lead the hunt, and a leader may stand one step into the realm above yours.", 3,
              {None: 3, "dire": 1, "elder": 2, "ancient": 4, "desolate": 4}),
-    "dire": ("Dire", "A full war band. Even a Primordial beast can hold the last room.", 4,
+    "dire": ("Dire", "A full war band. Even a Primordial beast can hold the last room, and leaders may stand one step into the realm above yours.", 4,
              {None: 1, "elder": 1, "ancient": 2, "desolate": 2, "ancient-desolate": 4, "sacred": 4, "imperial": 4, "primordial": 1}),
 }
 
