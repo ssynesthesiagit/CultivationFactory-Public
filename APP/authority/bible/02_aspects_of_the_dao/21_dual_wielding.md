@@ -85,13 +85,13 @@ Catch the blow between twin guards: reduce incoming damage by **`2d8 + ability m
 **Prerequisite:** CL 10+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** Expend Martial Focus + 5 CP | **Use Limit:** Once per Short Rest
 Establish a synchronized killing rhythm:
 - *Balanced Defense* increases by **`+1 AC`**; add your ability modifier to **all** Paired Strikes automatically; apply **two Pair talents** per turn.
-- Every weapon hit in your Qualifying Pair adds **`+1d8` Force or weapon damage** once per turn per weapon (`+2d8` total if both hit).
+- Every weapon hit in your Qualifying Pair adds **`+2d8` Force or weapon damage** once per turn per weapon (`+2d8` total if both hit).
 - When *Paired Rhythm* restores Focus, shift **10 feet** freely without Opportunity Attacks.
 
 ### Twin-Blade Cross Slash
 **Prerequisite:** CL 10+ | **Action** | **Range:** Melee reach (or 30-ft crossed wave) | **Cost:** Expend Martial Focus + 4 CP
 Sweep both weapons in an X-shaped cutting shockwave against one target (or a 30-ft × 10-ft line, enemies only; Dexterity save):
-- **Hit / Fail Save:** Deal both weapons' combined damage **`+ 6d8` Slashing/Force** (`8d8` at CL 15) and inflict **Bleeding (`2d8` at start of target's next turn)** while stripping Reactions.
+- **Hit / Fail Save:** Deal both weapons' combined damage **`+ 8d8` Slashing/Force** (`11d8` at CL 15) and inflict **Bleeding (`3d8` at start of target's next turn)** while stripping Reactions.
 - **Success:** Half damage only.
 
 ### Sovereign Twin Flow
@@ -106,13 +106,13 @@ When you take the Attack action while wielding a Qualifying Pair, you may make *
 **Prerequisite:** CL 15+, *Court of Twin Moons* | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** Expend Martial Focus + 10 CP | **Use Limit:** Once per Long Rest
 Move as two mirrored shadows sharing one blade-heart (pure grounded twin-blade velocity—no flight):
 - **`+25 ft` Speed**, **immune to Opportunity Attacks**, **`+3 AC`** (replaces *Balanced Defense*), **Resistance** to Bludgeoning, Piercing, and Slashing, and melee reach **`+5 feet`**.
-- Every weapon attack adds **`+3d8` Force/weapon damage**; *Paired Rhythm* triggers on **any** hit, keeping Martial Focus permanently refreshed while striking.
+- Every weapon attack adds **`+5d8` Force/weapon damage**; *Paired Rhythm* triggers on **any** hit, keeping Martial Focus permanently refreshed while striking.
 - Once per turn, launch *Cyclone Cut* (20-ft radius, enemies only) as a **Bonus Action** without expending Focus.
 
 ### Ten-Thousand Paired Cuts
 **Prerequisite:** CL 15+ | **Action** | **Area:** 30-ft cone or 20-ft radius around you (enemies only) | **Cost:** Expend Martial Focus + 10 CP | **Use Limit:** Once per Long Rest
 Unleash an uninterrupted storm of alternating cuts. Enemies in the area make a Dexterity save:
-- **Fail:** Take **`14d10` Slashing/Piercing/Force damage**, lose Reactions, and suffer **Disadvantage** on attacks until the end of your next turn.
+- **Fail:** Take **`20d10` Slashing/Piercing/Force damage**, lose Reactions, and suffer **Disadvantage** on attacks until the end of your next turn.
 - **Success:** Half damage only.
 
 ---

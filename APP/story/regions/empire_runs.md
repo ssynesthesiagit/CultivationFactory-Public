@@ -158,7 +158,7 @@ Looks: Fire patrols cut samples on the lamp road and time them at the gate. The 
 
 ## The Goose That Died in Bed
 Luoyan | Vulaho | one whole white goose skin | 3 | 73
-Who: Gu Nan | A hunter of 64 has down caught in his beard. | He sat up nine nights nursing the goose.
+Who: Gun Nan | A hunter of 64 has down caught in his beard. | He sat up nine nights nursing the goose.
 To: An Yue | An interpreter of 37 wears a mare's tooth on a cord. | She needs a mare to buy her way out of a debt.
 What: {who} tells {name}, "A goose that dies in its sleep leaves the whole flight south in its wings. The bay guild taxes every feather separately. Yue has a rider ready to trade a mare for the skin if it can lead his flock through fog."
 Hide: The skin lines a drover's coat with the down turned in. Both sleeves point south when hung up.

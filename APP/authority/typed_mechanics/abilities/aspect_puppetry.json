@@ -371,6 +371,129 @@
    }
   ]
  },
+ "tianxia.talent.puppetry.borrowed_legs": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Tension Mark"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "threads_just_drawn",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "worth": {
+     "tenths": 6,
+     "each": true,
+     "foe_within_ft": 60
+    }
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "harmful": true,
+    "on_fail": [
+     {
+      "type": "rider_repeat_group",
+      "name": "Borrowed Legs",
+      "duration": "concentration",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "borrowed_legs",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        },
+        "condition_data": {
+         "rule": {
+          "speed_zero": true
+         },
+         "label": "Borrowed Legs: it can't move by its own will; the puppeteer walks it and turns its blows on others"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Borrowed Legs",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "to_strike": true
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Walk the Borrowed Legs",
+    "unless_state": "threads_just_drawn",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_mark": "Borrowed Legs"
+    },
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "to_strike": true,
+      "worth": {
+       "tenths": 8,
+       "each": true,
+       "foe_within_ft": 60
+      }
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target"
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.puppetry.control_grapple_swarms": {
   "activation": {
    "economy": "passive",
@@ -3276,6 +3399,294 @@
    "Nascent Soul"
   ]
  },
+ "tianxia.talent.puppetry.the_tall_one": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "with command puppet_vessel",
+    "not the_tall_one"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "the_tall_one",
+    "label": "The Tall One",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "threads_just_drawn",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_summon",
+    "summon": "puppet_vessel",
+    "all": true,
+    "effects": [
+     {
+      "type": "state",
+      "name": "climbed_up",
+      "label": "Climbed onto the others' shoulders",
+      "applies_to": "target",
+      "duration": "concentration"
+     }
+    ],
+    "for_target": [
+     {
+      "type": "state",
+      "name": "on_their_shoulders",
+      "applies_to": "self",
+      "label": "HP of the vessels",
+      "holds": {
+       "dice": {
+        "count": 0,
+        "sides": 8
+       },
+       "formula": "hp_of_puppet_vessel"
+      },
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_summon",
+    "summon": "puppet_vessel",
+    "effects": [
+     {
+      "type": "summon",
+      "group": "the_tall_one",
+      "within_ft_of_target": 15
+     }
+    ]
+   },
+   {
+    "type": "on_summon",
+    "summon": "puppet_vessel",
+    "all": true,
+    "where": "climbed_up",
+    "effects": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "label": "Part of the Tall One",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "type": "on_summon",
+    "summon": "the_tall_one",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "held_in_on_their_shoulders",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "own_summon": "the_tall_one",
+    "while": "the_tall_one",
+    "effects": [
+     {
+      "type": "end_concentration"
+     }
+    ]
+   },
+   {
+    "type": "on_summon",
+    "summon": "the_tall_one",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "to_strike": true
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "prefer": "all_hostile",
+    "choose": false,
+    "near_summon": {
+     "summon": "the_tall_one",
+     "within_ft": 10
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Tension Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "The Tall One Walks",
+    "state": "the_tall_one",
+    "unless_state": "threads_just_drawn",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "the_tall_one",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "to_strike": true
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "prefer": "all_hostile",
+      "choose": false,
+      "near_summon": {
+       "summon": "the_tall_one",
+       "within_ft": 10
+      },
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "harmful": true,
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            6,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Tension Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.puppetry.the_understudy_takes_the_stage": {
   "activation": {
    "economy": "bonus_action",
@@ -3588,7 +3999,7 @@
          {
           "type": "damage",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [

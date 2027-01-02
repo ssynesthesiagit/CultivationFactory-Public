@@ -161,7 +161,7 @@ The target becomes Battered and has Advantage on attacks against you until your 
 
 ### Blood Runs Hotter in Company *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Area:** 60-foot radius | **Cost:** 10 CP | **Duration:** 1 minute
-While Bloodied and in Adrenaline, you may grant each willing ally in the area one Adrenaline talent you have active, including its normal AC penalty. Whenever an affected ally takes damage from a Battered enemy, that ally regains `4d10` HP after the hit and may stand from Prone for free.
+While Bloodied and in Adrenaline, you may grant each willing ally in the area one Adrenaline talent you have active, including its normal AC penalty. Whenever an affected ally takes damage from a Battered enemy, that ally regains `6d10` HP after the hit and may stand from Prone for free.
 
 ---
 

@@ -3961,7 +3961,7 @@
               "condition_data": {
                "label": "Cut from its weapon: it cannot attack with one",
                "rule": {
-                "no_weapon_attacks": true
+                "no_attacks": "weapon"
                }
               },
               "banded": true
@@ -4145,7 +4145,7 @@
                 "condition_data": {
                  "label": "Cut from its weapon: it cannot attack with one",
                  "rule": {
-                  "no_weapon_attacks": true
+                  "no_attacks": "weapon"
                  }
                 },
                 "banded": true
@@ -4355,7 +4355,7 @@
               "condition_data": {
                "label": "Cut from its weapon: it cannot attack with one",
                "rule": {
-                "no_weapon_attacks": true
+                "no_attacks": "weapon"
                }
               },
               "banded": true
@@ -4539,7 +4539,7 @@
                 "condition_data": {
                  "label": "Cut from its weapon: it cannot attack with one",
                  "rule": {
-                  "no_weapon_attacks": true
+                  "no_attacks": "weapon"
                  }
                 },
                 "banded": true
@@ -13803,7 +13803,8 @@
       "type": "condition",
       "condition": "hollowed",
       "applies_to": "target",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "deep": 2
      }
     ],
     "optional": true,
@@ -16585,33 +16586,6 @@
    "concentration": false
   },
   "effects": [],
-  "modifier": {
-   "targets": [
-    "Domain Pressure"
-   ],
-   "scope": "named",
-   "when": "on_fail",
-   "optional": true,
-   "limit": "none",
-   "group": "",
-   "precondition": "",
-   "effects": [
-    {
-     "type": "if_failed_by",
-     "min": 5,
-     "effects": [
-      {
-       "type": "condition",
-       "condition": "stunned",
-       "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
-      }
-     ]
-    }
-   ],
-   "cost": [],
-   "extra_cp": 3
-  },
   "upgrades": [
    {
     "of": [
@@ -16619,21 +16593,139 @@
     ],
     "set": {
      "area": {
-      "shape": "cone",
+      "shape": "emanation",
+      "centered_on_self": true,
       "size_ft": 30,
       "size_ft_by_cl": [
        [
         5,
-        14,
+        9,
         30
+       ],
+       [
+        10,
+        14,
+        35
        ],
        [
         15,
         40,
-        60
+        45
        ]
       ]
-     }
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "self",
+       "name": "Domain Pressure",
+       "distance_ft": 30,
+       "distance_ft_by_cl": [
+        [
+         5,
+         9,
+         30
+        ],
+        [
+         10,
+         14,
+         35
+        ],
+        [
+         15,
+         40,
+         45
+        ]
+       ],
+       "duration": "one_minute",
+       "follows_owner": true,
+       "triggers": [
+        {
+         "on": [
+          "created",
+          "enter",
+          "end"
+         ],
+         "who": "hostile",
+         "name": "Domain Pressure",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "wis",
+           "dc": "technique_save_dc",
+           "save_categories": [
+            "spirit_feature"
+           ],
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "mark",
+             "mark": "Resonance",
+             "applies_to": "target",
+             "duration": {
+              "kind": "one_minute"
+             }
+            },
+            {
+             "type": "if_failed_by",
+             "min": 5,
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Resonance",
+               "applies_to": "target",
+               "duration": {
+                "kind": "one_minute"
+               },
+               "count": 1
+              }
+             ]
+            },
+            {
+             "type": "if_target_state",
+             "applies_to": "target",
+             "immune_to": "frightened",
+             "effects": [
+              {
+               "type": "disadvantage",
+               "applies_to": "target",
+               "on": "its attack rolls",
+               "roll_target": {
+                "kind": "attack"
+               },
+               "duration": "until_end_of_next_turn"
+              }
+             ],
+             "otherwise": [
+              {
+               "type": "condition",
+               "condition": "frightened",
+               "applies_to": "target",
+               "duration": "until_end_of_next_turn"
+              }
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "speed",
+             "applies_to": "target",
+             "flat": -10,
+             "formula": "none",
+             "on": "walk",
+             "duration": "one_minute"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "ends_if_incapacitated",
+       "applies_to": "self"
+      }
+     ]
     }
    }
   ]

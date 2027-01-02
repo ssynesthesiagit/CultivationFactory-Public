@@ -400,13 +400,13 @@
      [
       5,
       9,
-      2,
+      3,
       8
      ],
      [
       10,
       40,
-      3,
+      4,
       8
      ]
     ],
@@ -645,7 +645,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -657,13 +657,13 @@
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -1079,7 +1079,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 7,
+         "count": 10,
          "sides": 8
         },
         "damage_types": [
@@ -1091,13 +1091,13 @@
          [
           1,
           14,
-          7,
+          10,
           8
          ],
          [
           15,
           40,
-          9,
+          13,
           8
          ]
         ]
@@ -1174,13 +1174,27 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 9,
            "sides": 6
           },
           "damage_types": [
            "necrotic",
            "poison",
            "psychic"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            9,
+            6
+           ],
+           [
+            15,
+            40,
+            10,
+            6
+           ]
           ]
          },
          {
@@ -1213,13 +1227,27 @@
                 "type": "damage",
                 "applies_to": "target",
                 "dice": {
-                 "count": 3,
+                 "count": 4,
                  "sides": 6
                 },
                 "damage_types": [
                  "necrotic",
                  "poison",
                  "psychic"
+                ],
+                "dice_by_cl": [
+                 [
+                  1,
+                  14,
+                  4,
+                  6
+                 ],
+                 [
+                  15,
+                  40,
+                  5,
+                  6
+                 ]
                 ]
                }
               ]
@@ -1297,7 +1325,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "damage_types": [
@@ -1310,13 +1338,13 @@
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        14,
         8
        ]
       ]
@@ -2727,7 +2755,7 @@
            "psychic"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           }
          },
@@ -3305,7 +3333,7 @@
        "psychic"
       ],
       "dice": {
-       "count": 12,
+       "count": 20,
        "sides": 10
       }
      },
@@ -3461,7 +3489,7 @@
            "psychic"
           ],
           "dice": {
-           "count": 8,
+           "count": 10,
            "sides": 8
           }
          },
@@ -3563,7 +3591,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -3575,19 +3603,19 @@
          [
           1,
           9,
-          4,
+          5,
           8
          ],
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -3611,7 +3639,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [
@@ -3623,19 +3651,19 @@
        [
         1,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        6,
+        8,
         8
        ],
        [
         15,
         40,
-        8,
+        11,
         8
        ]
       ]
@@ -3695,7 +3723,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
@@ -3708,19 +3736,19 @@
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]

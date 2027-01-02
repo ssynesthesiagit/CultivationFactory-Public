@@ -84,6 +84,10 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 - **Terraced Ascent (Action, 60 ft, 10 min, 1 CP):** Shape stairs or ramps up/down 30 feet across eight 5-ft spaces.
 - **Doorstone Seal (Action, Touch, 1 hour, 1 CP):** Seal any door, gate, or chest with earthen pressure (Strength vs Save DC to force; Disadvantage to pick).
 
+### The Ground Makes a Fist *(Foundation)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Choose any number of your **Foundation Spaces** in range. They rise and close. Each enemy on one or within 5 feet of one makes a single Strength save. On a failure it takes **`6d8` Bludgeoning damage** (`7d8` CL 10, `9d8` CL 15) and is **Restrained** in stone, bearing your **Burden Mark** for as long as the stone holds it. It saves again at the end of each of its turns. On a success it takes half damage and is free. The chosen spaces crumble.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -91,7 +95,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 ### Earth Domain: Court of Bearing Ground *(Earth Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura | **Duration:** 1 minute (no Concentration) | **Cost:** 5 CP | **Use Limit:** Once per Short Rest
 - The entire 30-ft aura counts as your **Foundation**; enemy difficult terrain; allies gain Advantage vs forced movement/Prone and `+1 AC` while grounded.
-- Enemies starting their turn grounded inside save (Strength) or take **`5d8` Bludgeoning** (`7d8` CL 15), gain a **Burden Mark**, and cannot Dash (half damage on success).
+- Enemies starting their turn grounded inside save (Strength) or take **`6d8` Bludgeoning** (`8d8` CL 15), gain a **Burden Mark**, and cannot Dash (half damage on success).
 - You may trigger **two** Earth Responses per round instead of one.
 
 ### Landslide Argument & Burden the Flying Thing *(Burden)*
@@ -102,7 +106,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 ### Raise the Load-Bearing Wall & The Grave Refuses the Step
 **Prerequisite:** CL 10+
 - **Raise the Load-Bearing Wall (*Humble Wall*, Action, 60 ft, 1 min, 3 CP):** Raise **six** connected 10-ft-high × 5-ft stone walls (AC 16, HP `30 + 2 × CL` each, Immune to Poison and Psychic damage).
-- **The Grave Refuses the Step (Reaction, CL 12+, 2 CP):** When a foe on your Foundation tries to teleport, burrow, or phase out, force a Charisma save: **Fail** = movement fails (resource still spent) and target takes **`4d8` Force**.
+- **The Grave Refuses the Step (Reaction, CL 12+, 2 CP):** When a foe on your Foundation tries to teleport, burrow, or phase out, force a Charisma save: **Fail** = movement fails (resource still spent) and target takes **`5d8` Force** (`6d8` CL 15).
 
 ### Mountain-Root Body, Province Road, Tremor Court & Buried Foundation
 **Prerequisite:** CL 10+
@@ -110,6 +114,10 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 - **Province Road Scripture (*Patient Roadmaker*):** Out-of-combat roads cover `20 × CL` spaces for 24 hours; in combat (Action, 2 CP) raise a 60-ft × 10-ft highway granting allies `+10 ft` Speed and ignoring difficult terrain.
 - **Tremor Court Hearing (*Tremor-Listening Palm*):** Sense exact posture, weight, burrowing, and concentration across all connected Foundation Spaces.
 - **Buried Foundation Remembers (CL 12+):** Auto-mark any foe re-entering a Foundation Space within 24 hours; spend 10 minutes reading a site's recent heavy traffic/battle history.
+
+### The Whole Hill, Once *(Burden)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Up to 1 minute | **Cost:** 5 CP
+The weight of a hill comes down on one creature that stands on the ground. It makes a Strength save. On a failure it takes **`11d8` Bludgeoning damage** (`14d8` CL 15) and is driven into the earth, **Restrained** until it succeeds on a save at the end of one of its turns. On a success it takes half damage. If it stands on one of your **Foundation Spaces**, the ground can't give way beneath it, and the damage is `14d8` (`17d8` CL 15).
 
 ---
 
@@ -126,11 +134,11 @@ Become an unyielding living mountain:
 **Prerequisite:** CL 15+, *Court of Bearing Ground* | **Action** | **Area:** 60-ft-radius sphere *(120-ft for terrain control)* | **Duration:** Concentration, up to 1 minute | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Reshape an entire battlefield under sovereign weight:
 - Allies ignore all difficult terrain, gain Half Cover from rising ridges, and reduce incoming physical damage by **`PB`** once per round.
-- Enemies entering or starting their turn grounded inside save (Strength) or take **`8d8` Bludgeoning**, become **Restrained** by rising stone until their next turn, and gain a **Burden Mark** (half damage on success).
+- Enemies entering or starting their turn grounded inside save (Strength) or take **`10d8` Bludgeoning**, become **Restrained** by rising stone until their next turn, and gain a **Burden Mark** (half damage on success).
 
 ### Burden of Ten Thousand Steps, Earth Carries the Fallen & Seal the Fault Below
 **Prerequisite:** CL 15+
-- **The Burden of Ten Thousand Steps (Reaction, 120 ft, 5 CP):** Trigger: Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations. Constitution save: **Fail** = **`8d10` Bludgeoning/Force**, Speed drops to **0** until end of its next turn, falls **Prone**, and suffers **1 temporary Exhaustion** for the encounter; **Success** = half damage and Speed halved.
+- **The Burden of Ten Thousand Steps (Reaction, 120 ft, 5 CP):** Trigger: Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations. Constitution save: **Fail** = **`12d10` Bludgeoning/Force**, Speed drops to **0** until end of its next turn, falls **Prone**, and suffers **1 temporary Exhaustion** for the encounter; **Success** = half damage and Speed halved.
 - **Earth Carries the Fallen (Reaction, 30 ft, 5 CP, 1/LR):** When a grounded ally (or you) would drop to 0 HP, drop to **`4 × CL` HP** instead, slide 15 ft safely along the ground, and create a Foundation Space beneath them.
 - **Seal the Fault Below (*Doorstone Seal*, Action, Touch, 24 hours, 8 CP, 1/LR):** Permanently-grade seal over any 20-ft-cube tunnel, gate, fissure, or planar tear (blocks mundane travel, burrowing, and teleportation vs Save DC).
 

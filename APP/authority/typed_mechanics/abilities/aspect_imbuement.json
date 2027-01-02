@@ -479,7 +479,7 @@
          {
           "type": "damage",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -489,13 +489,13 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -892,7 +892,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "count_formula": null,
              "sides": 8,
              "bonus": null,
@@ -907,7 +907,21 @@
             "condition": "none",
             "distance_ft": 0,
             "on": "",
-            "duration": "instant"
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
+            ]
            },
            {
             "type": "condition",
@@ -3586,7 +3600,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 11,
        "sides": 10
       },
       "damage_types": [
@@ -3670,7 +3684,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 14,
        "sides": 10
       },
       "damage_types": [
@@ -4801,7 +4815,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 10
       },
       "damage_types": [
@@ -5120,5 +5134,536 @@
     }
    ]
   }
+ },
+ "tianxia.talent.imbuement.the_sword_changes_sides_fray_awakening": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "armed|disarmed"
+   ]
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "states": [
+     "armed"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "rider_repeat_group",
+        "name": "The Sword Changes Sides",
+        "duration": "concentration",
+        "ends_concentration": true,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "disarmed",
+          "applies_to": "target",
+          "duration": "concentration"
+         },
+         {
+          "type": "ongoing",
+          "condition": "weapon_gone",
+          "condition_label": "Its own weapon fights against it",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "no_pick_up": true
+          },
+          "repeat_save": {
+           "ability": "wis",
+           "when": "end"
+          }
+         }
+        ]
+       },
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Turned Weapon",
+        "duration": "concentration",
+        "at_once": 1,
+        "area": {
+         "shape": "cube",
+         "size_ft": 5
+        },
+        "centered_on_target": true,
+        "visual": {
+         "material": "metal"
+        }
+       },
+       {
+        "type": "state",
+        "name": "turned_weapon",
+        "label": "A turned weapon fights for you",
+        "applies_to": "self",
+        "duration": "concentration"
+       },
+       {
+        "type": "state",
+        "name": "just_turned",
+        "label": "The weapon has just torn free",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "disarmed"
+     },
+     {
+      "type": "rider_repeat_group",
+      "name": "The Sword Changes Sides",
+      "duration": "concentration",
+      "ends_concentration": true,
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "ongoing",
+        "condition": "weapon_gone",
+        "condition_label": "Its own weapon fights against it",
+        "applies_to": "target",
+        "duration": "concentration",
+        "rule": {
+         "no_pick_up": true
+        },
+        "repeat_save": {
+         "ability": "wis",
+         "when": "end"
+        }
+       }
+      ]
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Turned Weapon",
+      "duration": "concentration",
+      "at_once": 1,
+      "area": {
+       "shape": "cube",
+       "size_ft": 5
+      },
+      "centered_on_target": true,
+      "visual": {
+       "material": "metal"
+      }
+     },
+     {
+      "type": "state",
+      "name": "turned_weapon",
+      "label": "A turned weapon fights for you",
+      "applies_to": "self",
+      "duration": "concentration"
+     },
+     {
+      "type": "state",
+      "name": "just_turned",
+      "label": "The weapon has just torn free",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "The Turned Weapon strikes at once",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "enemy",
+     "text": "One creature the weapon reaches"
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.imbuement.the_sword_changes_sides_fray_awakening",
+      "only": true,
+      "moves_ft": 30
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "weapon_gone"
+      ],
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_miss": [],
+        "advantage": true
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    ],
+    "state": "just_turned",
+    "use_limit": "once_per_turn"
+   },
+   {
+    "name": "Send the Turned Weapon",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "enemy",
+     "text": "One creature the weapon reaches"
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.imbuement.the_sword_changes_sides_fray_awakening",
+      "only": true,
+      "moves_ft": 30
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "weapon_gone"
+      ],
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_miss": [],
+        "advantage": true
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    ],
+    "state": "turned_weapon",
+    "unless_state": "just_turned"
+   }
+  ]
+ },
+ "tianxia.talent.imbuement.wake_the_whole_rack": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "each": true,
+    "exclude_self": false,
+    "range_ft": 60,
+    "prefer": "all",
+    "requires_state": "armed",
+    "effects": [
+     {
+      "type": "state",
+      "name": "woken_weapon",
+      "label": "Woken weapon: once per turn a hit with it deals more Force damage; its bearer may let it go",
+      "applies_to": "target",
+      "duration": "concentration"
+     },
+     {
+      "type": "rider_damage_state",
+      "applies_to": "target",
+      "name": "Woken Weapon",
+      "duration": "concentration",
+      "once_per_turn": true,
+      "dealt_weapon_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          2,
+          8
+         ],
+         [
+          15,
+          40,
+          3,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Let the Woken Weapon Go",
+    "economy": "bonus_action",
+    "state": "woken_weapon",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "enemy",
+     "lent": true
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "of": [
+       "tianxia.talent.imbuement.wake_the_whole_rack"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ]
+   }
+  ]
  }
 }

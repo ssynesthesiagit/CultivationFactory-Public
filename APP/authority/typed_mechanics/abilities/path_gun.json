@@ -1,0 +1,625 @@
+{
+  "tianxia.path.gun.feature.the_open_dantian": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "opening": true
+    }
+  },
+  "tianxia.path.gun.feature.heart_gun": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "free": 1
+    }
+  },
+  "tianxia.path.gun.feature.shed_husk": {
+    "activation": {
+      "economy": "reaction",
+      "trigger": "You fail a save"
+    },
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "once": "round",
+    "blocks": [
+      {
+        "block": "save_rescue",
+        "resource": "nectar",
+        "cost": 1,
+        "bonus": "pb",
+        "unless_proficient": true,
+        "once": "round",
+        "abilities": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+        ]
+      }
+    ]
+  },
+  "tianxia.path.gun.feature.keepers_ear": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [
+      {
+        "type": "read_creature",
+        "facts": [
+          "ailments",
+          "awake"
+        ],
+        "applies_to": "target"
+      }
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "target": {
+      "kind": "any_creature"
+    },
+    "stock_rule": {
+      "hearing_ft": 30
+    }
+  },
+  "tianxia.path.gun.feature.quick_jar": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [
+      {
+        "type": "exchange_stock",
+        "applies_to": "self",
+        "count": [
+          [
+            2,
+            8,
+            1
+          ],
+          [
+            9,
+            40,
+            2
+          ]
+        ]
+      }
+    ],
+    "range": {
+      "kind": "self",
+      "feet": 0
+    },
+    "use_limit": "once per scene"
+  },
+  "tianxia.path.gun.feature.gun_subpath": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": []
+  },
+  "tianxia.path.gun.feature.ability_score_improvement_or_cultivation_insight": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": []
+  },
+  "tianxia.path.gun.feature.second_call": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "second": 1
+    }
+  },
+  "tianxia.path.gun.feature.burn_bright": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "sacrifice": "Burn Bright"
+    }
+  },
+  "tianxia.path.gun.feature.subpath_feature": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": []
+  },
+  "tianxia.path.gun.feature.joined_moves": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "supporters": {
+        "7": 1,
+        "12": 2,
+        "15": 3,
+        "20": 4
+      }
+    }
+  },
+  "tianxia.path.gun.feature.brood_jar": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "breed": "Spent"
+    }
+  },
+  "tianxia.path.gun.feature.crowned_heart": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "choose_crown": {
+      "hunger": {
+        "stock_rule": {
+          "hunger": true
+        }
+      },
+      "shells": {
+        "stock_rule": {
+          "shells": true
+        }
+      },
+      "voices": {
+        "activation": {
+          "economy": "bonus_action"
+        },
+        "effects": [
+          {
+            "type": "restore_use",
+            "applies_to": "self"
+          },
+          {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:core.nectar",
+            "formula": "key_ability_modifier+pb"
+          }
+        ],
+        "cost": [],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "act_name": "Crown of Voices"
+      }
+    }
+  },
+  "tianxia.path.gun.feature.third_call": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "third": 2
+    }
+  },
+  "tianxia.path.gun.feature.far_mouth": {
+    "activation": {
+      "economy": "passive"
+    },
+    "cost": [],
+    "duration": {
+      "kind": "instant"
+    },
+    "effects": [],
+    "stock_rule": {
+      "origin_ft": 60
+    }
+  },
+  "tianxia.path.gun.feature.two_hearts": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "choose_crown": {
+      "hunger": {
+        "stock_rule": {
+          "hunger": true
+        }
+      },
+      "shells": {
+        "stock_rule": {
+          "shells": true
+        }
+      },
+      "voices": {
+        "activation": {
+          "economy": "bonus_action"
+        },
+        "effects": [
+          {
+            "type": "restore_use",
+            "applies_to": "self"
+          },
+          {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:core.nectar",
+            "formula": "key_ability_modifier+pb"
+          }
+        ],
+        "cost": [],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "kind": "instant"
+        },
+        "act_name": "Crown of Voices"
+      }
+    },
+    "stock_rule": {
+      "first_light": true
+    },
+    "blocks": [
+      {
+        "block": "save_rescue",
+        "resource": "nectar",
+        "cost": 0,
+        "success": true,
+        "reaction": false,
+        "abilities": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+        ],
+        "sleeps": true
+      }
+    ]
+  },
+  "tianxia.path.gun.feature.perfected_heart_old_companions": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "free_follow": 2,
+      "perfected": true,
+      "heart_dice_percent": 150
+    }
+  },
+  "tianxia.path.gun.feature.immortal_of_the_wilds": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [
+      {
+        "type": "on_event",
+        "applies_to": "self",
+        "event": "turn_start",
+        "by": "self",
+        "effects": [
+          {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:core.nectar",
+            "flat": 5
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "stock_rule": {
+      "second": 0,
+      "many_pay": true
+    }
+  },
+  "tianxia.path.gun.feature.amber": {
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:core.nectar",
+        "formula": "pb"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self",
+      "feet": 0
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per short rest"
+  },
+  "tianxia.path.gun.feature.family_ties": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true,
+    "stock_rule": {
+      "family": [
+        6,
+        12,
+        20
+      ]
+    }
+  },
+  "tianxia.path.gun.feature.the_inner_land": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.honey": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.grain": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.undying_gun": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.the_closed_valley": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.back_door": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.step_inside": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.another_hand": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.the_valley_obeys": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.rooted_grain": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  },
+  "tianxia.path.gun.feature.the_only_one": {
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "compiled_by_plugin": true
+  }
+}

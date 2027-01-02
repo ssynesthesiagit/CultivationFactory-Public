@@ -1,58 +1,58 @@
 ## Written Moves
 
-Some moves are older than any keeper alive. Whoever owns the Gu that such a move names, all awake, may set it among their Joined Moves. It takes one place there and works once per scene. Nobody has to invent it, and nobody can change it.
+Some moves are older than any keeper alive. Whoever owns the Gun that such a move names, all awake, may set it among their Joined Moves. It takes one place there and works once per scene. Nobody has to invent it, and nobody can change it.
 
 ### Wildfire Weather   *(rank 2)*
 One keeper sets the grass alight. The same keeper tells the wind which way to run.
-**Needs:** any Fire Gu and any Wind Gu.
+**Needs:** any Fire Gun and any Wind Gun.
 
 **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. Fill a 10-foot radius in range for 1 minute. It is Difficult Terrain. An enemy that enters it or starts its turn there takes 2d6 Fire damage and is pushed 10 feet away from you. Once per scene.
 
 ### The Gathered Hand   *(rank 3)*
 The beasts of pale force run into one another like water into a bowl. What rises from the bowl is a hand, as tall as a gate.
-**Needs:** two different phantom Gu.
+**Needs:** two different phantom Gun.
 
-**Action** | **Range:** 60 ft | **Cost:** 5 Nectar. Every phantom your Gu have called within 120 feet of you comes together and is used up. Roll all dice of this move once for each of them. One enemy makes a Strength save. On a failure it takes 6d8 + your key ability modifier Force damage, is Restrained until the end of its next turn and falls Prone. On a success it takes half damage only. Once per scene.
+**Action** | **Range:** 60 ft | **Cost:** 5 Nectar. Every phantom your Gun have called within 120 feet of you comes together and is used up. Roll all dice of this move once for each of them. One enemy makes a Strength save. On a failure it takes 6d8 + your key ability modifier Force damage, is Restrained until the end of its next turn and falls Prone. On a success it takes half damage only. Once per scene.
 
 ### Glass Harvest   *(rank 3)*
 Cold first, then the note that cold things cannot bear.
-**Needs:** any Water & Ice Gu and any Sound Gu.
+**Needs:** any Water & Ice Gun and any Sound Gun.
 
 **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. Each enemy in a 15-foot radius makes a Constitution save. On a failure it takes 8d8 Cold damage, loses 15 feet of Speed and is attacked with Advantage until the start of your next turn. On a success it takes half damage only. Once per scene.
 
 ### The Thief Was Never Here   *(rank 3)*
 A step that leaves the footprint behind in the wrong place.
-**Needs:** any Space Gu and any Moon & Stars Gu.
+**Needs:** any Space Gun and any Moon & Stars Gun.
 
 **Bonus Action** | **Range:** Self | **Cost:** 2 Nectar. You teleport up to 35 feet, are attacked with Disadvantage until the start of your next turn and are Invisible until the end of your next turn. Once per scene.
 
 ### Last Supper   *(rank 3)*
 It smells wonderful. That is how you know.
-**Needs:** any Poison Gu and any Food Gu.
+**Needs:** any Poison Gun and any Food Gun.
 
 **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. One enemy makes a Constitution save. On a failure it is Poisoned for 1 minute (it repeats the save at the end of each of its turns), takes 3d8 Poison damage at the start of each of its turns and cannot regain Hit Points for 1 minute. Once per scene.
 
 ### Thunder in a Jar   *(rank 4)*
 A storm, folded small, and the sound of somebody lifting the lid.
-**Needs:** any Lightning Gu, any Sound Gu and any Seals Gu.
+**Needs:** any Lightning Gun, any Sound Gun and any Seals Gun.
 
 **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. Each enemy in a 20-foot radius makes a Constitution save. On a failure it takes 12d10 Lightning damage and is Stunned until the end of its next turn. On a success it takes half damage only. Once per scene.
 
 ### Rings of the Old Tree   *(rank 4)*
 A tree grows, blossoms and sheds its leaves within three breaths. Every leaf finds a wound.
-**Needs:** two different Wood Gu and any Time Gu.
+**Needs:** two different Wood Gun and any Time Gun.
 
 **Action** | **Range:** Self | **Cost:** 8 Nectar. Everyone on your side within 20 feet of you regains 8d8 + your key ability modifier Hit Points, regains 2d8 Hit Points at the start of each of its turns for 1 minute and is no longer Poisoned or Blinded. Once per scene.
 
 ### The Wall That Walks   *(rank 4)*
 Earth stands up between you and them. When you go forward, so does it.
-**Needs:** two different Earth Gu and any Metal Gu.
+**Needs:** two different Earth Gun and any Metal Gun.
 
 **Action** | **Range:** Self | **Cost:** 5 Nectar. Everyone on your side within 20 feet of you gains +2 Armor Class, takes 6d10 less damage from the next harm and is immune to Prone for 1 minute. Once per scene.
 
 ### A Hundred Strings   *(rank 4)*
 You move your little finger, and somebody across the field bows.
-**Needs:** any Silk Gu and any Will Gu.
+**Needs:** any Silk Gun and any Will Gun.
 
 **Action** | **Range:** 90 ft | **Cost:** 7 Nectar. One enemy makes a Wisdom save. On a failure it is Restrained, is Silenced and has Disadvantage on attack rolls for 1 minute (it repeats the save at the end of each of its turns). Once per scene.
 
@@ -70,37 +70,37 @@ Three faces, and none of them is angry any more. They have all won.
 
 ### Red Moon Rising   *(rank 5)*
 The moon bends down over one person and turns red.
-**Needs:** two different Blood Gu and any Moon & Stars Gu.
+**Needs:** two different Blood Gun and any Moon & Stars Gun.
 
 **Action** | **Range:** 120 ft | **Cost:** 12 Nectar. One enemy makes a Constitution save. On a failure it takes 20d10 Necrotic damage and takes 7d10 Necrotic damage at the start of each of its turns for 1 minute. On a success it takes half damage only. You regain 12d8 + your key ability modifier Hit Points. Once per scene.
 
 ### The Sleeping House   *(rank 5)*
 Every lamp goes out. Somebody hums.
-**Needs:** two different Dreams Gu and any Soul Gu.
+**Needs:** two different Dreams Gun and any Soul Gun.
 
 **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. Each enemy in a 30-foot radius makes a Wisdom save. On a failure it takes 15d10 Psychic damage, is Incapacitated until the end of its next turn and has Disadvantage on Wisdom saves for 1 minute. On a success it takes half damage only. Once per scene.
 
 ### Heaven of Blades   *(rank 5)*
 The rain stops halfway down and turns its points toward the enemy.
-**Needs:** two different Blades Gu and any Metal Gu.
+**Needs:** two different Blades Gun and any Metal Gun.
 
 **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. Each enemy in a 30-foot radius makes a Dexterity save. On a failure it takes 15d10 Slashing damage, takes 7d10 Slashing damage at the start of each of its turns until the end of its next turn and loses 30 feet of Speed until the start of your next turn. On a success it takes half damage only. Once per scene.
 
 ### Day Without Shadow   *(rank 5)*
 Noon, everywhere, from every side.
-**Needs:** two different Light Gu and any Fire Gu.
+**Needs:** two different Light Gun and any Fire Gun.
 
 **Action** | **Range:** Self | **Cost:** 11 Nectar. Each enemy within 30 feet of you makes a Constitution save. On a failure it takes 15d10 Radiant damage, is Blinded until the end of its next turn and cannot hide or be Invisible for 1 minute. On a success it takes half damage only. Once per scene.
 
 ### Army of One   *(rank 6)*
 You step aside, and you are standing there. So does that one, and the next, and every beast that ever lent you its strength walks between them.
-**Needs:** one of Own Shape or Ten Thousand of Me and three different phantom Gu.
+**Needs:** one of Own Shape or Ten Thousand of Me and three different phantom Gun.
 
-**Action** | **Range:** Self | **Cost:** 2 Honey. Everyone on your side within 80 feet of you has Advantage on attack rolls until the start of your next turn and deals 5d8 Force damage more with its first hit each turn until the end of the scene. You may let up to ten of your other Gu that call a phantom do it at once, each for its own price. Once per scene.
+**Action** | **Range:** Self | **Cost:** 2 Honey. Everyone on your side within 80 feet of you has Advantage on attack rolls until the start of your next turn and deals 5d8 Force damage more with its first hit each turn until the end of the scene. You may let up to ten of your other Gun that call a phantom do it at once, each for its own price. Once per scene.
 
 ### Nobody Remembers the Valley   *(rank 7)*
 Three days are taken out of the world and sewn shut behind.
-**Needs:** two different Time Gu, two different Space Gu and any Wisdom Gu.
+**Needs:** two different Time Gun, two different Space Gun and any Wisdom Gun.
 
 **Action** | **Range:** 300 ft | **Cost:** 2 Honey. Each enemy in a 50-foot radius makes a Charisma save. On a failure it is gone from the world and can do nothing, cannot take Reactions until the end of its next turn and has Disadvantage on saves for 1 minute. Once per scene.
 
@@ -192,7 +192,7 @@ Clench your teeth, use your own two hands, hold nothing back. Nobody ever found 
 There is no such animal. It does not mind.
 **Needs:** Wyrm Chest, Thunder Paw and Tusk and Scale.
 
-**Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Drake-Elephant Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Force damage. On a hit the target is pushed 20 feet away from you and falls Prone. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Drake-Elephant Phantom**, Armor Class 12 + your PB, 140 Hit Points, Speed 30 feet. It strikes twice a turn for 3d10 Force damage. On a hit the target is pushed 20 feet away from you and falls Prone. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Every Bean a Soldier   *(rank 3)*
 A whistle, a drum, a banner no bigger than a hand. The beans fall into step.

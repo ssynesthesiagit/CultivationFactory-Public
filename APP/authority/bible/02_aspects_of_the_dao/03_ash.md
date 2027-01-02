@@ -69,9 +69,9 @@ Blast a choking wave of hot soot. Creatures in the cone make a Constitution save
 | Realm (CL) | Damage |
 |---|---|
 | Mortal (1–4) | `3d6` |
-| Foundation (5–9) | `5d6` |
-| Core Formation (10–14) | `7d6` |
-| Nascent Soul (15–19) | `9d6` |
+| Foundation (5–9) | `6d6` |
+| Core Formation (10–14) | `8d6` |
+| Nascent Soul (15–19) | `10d6` |
 
 ### Ash Ward
 **Reaction** | **Trigger:** You or an ally within 30 ft takes damage | **Cost:** 1 CP
@@ -80,9 +80,9 @@ Snap a shell of compacted cinders around the target, reducing the incoming damag
 | Realm (CL) | Damage Reduction |
 |---|---|
 | Mortal (1–4) | `1d10 + key mod` |
-| Foundation (5–9) | `2d10 + key mod` |
-| Core Formation (10–14) | `3d10 + key mod` |
-| Nascent Soul (15–19) | `4d10 + key mod` |
+| Foundation (5–9) | `3d10 + key mod` |
+| Core Formation (10–14) | `4d10 + key mod` |
+| Nascent Soul (15–19) | `5d10 + key mod` |
 
 ### Rolling Ashfall *(Ashfall Augment)*
 **Bonus Action** | **Cost:** 1 CP
@@ -137,8 +137,8 @@ When *Cinder Brand* or any Ash talent damages a creature, deal extra **Fire, Nec
 | Realm (CL) | Extra Damage |
 |---|---|
 | Foundation (5–9) | `2d6` |
-| Core Formation (10–14) | `3d6` |
-| Nascent Soul (15–19) | `4d6` |
+| Core Formation (10–14) | `4d6` |
+| Nascent Soul (15–19) | `5d6` |
 
 ### Ash Form
 **Prerequisite:** CL 5+ | **Bonus Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
@@ -146,19 +146,19 @@ Shift into a swirling cinder body:
 - Gain **Fly Speed 40 feet (Hover)**.
 - Gain **Resistance to Bludgeoning, Piercing, Slashing, Fire, and Necrotic damage**.
 - Move through occupied spaces and openings as narrow as 1 inch (not solid barriers).
-- Once per turn when you pass through an enemy's space, deal **`3d8` Fire or Necrotic damage** (`4d8` CL 10, `5d8` CL 15) and apply **Ashen Brand**.
+- Once per turn when you pass through an enemy's space, deal **`4d8` Fire or Necrotic damage** (`6d8` CL 10, `7d8` CL 15) and apply **Ashen Brand**.
 
 ### Ruinous Ash
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 3 CP
 Unravel one object, Barrier, structure section, Formation Anchor, or Construct (ranged Cultivation Attack if defended or mobile; automatic hit on unattended objects).
-- **Hit:** Deal **Fire or Necrotic** damage: `6d8` (Foundation), `8d8` (Core Formation), or `10d8` (Nascent Soul).
+- **Hit:** Deal **Fire or Necrotic** damage: `7d8` (Foundation), `9d8` (Core Formation), or `12d8` (Nascent Soul).
 - Ignores an ordinary object's Damage Threshold and deals **double damage** to wood, cloth, paper, brittle stone, and burned structures.
 - Destroying the target creates **1 Remnant** in its space (or two if Large or larger).
 
 ### Ashen Burial
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Swarm a creature in crushing funeral ash. The target makes a Strength save:
-- **Fail:** **Restrained** and **Smothered**, taking **Fire, Necrotic, or Psychic** damage immediately and at the start of each of its turns (`4d8` Foundation, `6d8` Core Formation, `8d8` Nascent Soul). It repeats the save at the end of each of its turns to break free.
+- **Fail:** **Restrained** and **Smothered**, taking **Fire, Necrotic, or Psychic** damage immediately and at the start of each of its turns (`5d8` Foundation, `8d8` Core Formation, `11d8` Nascent Soul). It repeats the save at the end of each of its turns to break free.
 - **Success:** Half initial damage and Speed reduced by 15 feet until the start of its next turn.
 
 ### Remnant Harvest
@@ -186,7 +186,7 @@ When you cast *Ashfall*, consume up to **your PB** Remnants inside or within 15 
 Declare an Ash Domain around yourself. The entire aura is **Ash Terrain** and moves with you.
 - **You and Allies:** Ignore Ash Terrain, gain **Resistance to Fire and Necrotic damage**, have Advantage on Stealth checks in ash or smoke, and may glide **10 feet** without provoking Opportunity Attacks whenever an enemy misses them.
 - **Enemies:** Cannot gain Temporary HP and cannot Hide unless behind Total Cover. When an enemy starts its turn inside, it makes a Constitution save:
-  - **Fail:** Take **`5d8` Fire, Necrotic, or Psychic damage** (`7d8` CL 15), become **Smothered** until the start of its next turn, and choose one: **Speed halved** or **healing received is 0** until the start of its next turn.
+  - **Fail:** Take **`7d8` Fire, Necrotic, or Psychic damage** (`9d8` CL 15), become **Smothered** until the start of its next turn, and choose one: **Speed halved** or **healing received is 0** until the start of its next turn.
   - **Success:** Half damage and healing reduced by `2 × PB` until the start of its next turn.
 
 ### Ash Clone
@@ -194,18 +194,18 @@ Declare an Ash Domain around yourself. The entire aura is **Ash Terrain** and mo
 Shape a burning humanoid double of ash. It acts immediately after your turn; use a **Bonus Action** to command it to Attack, Dash, Disengage, Dodge, Help, or Hide (without a command, it Dodges).
 - **Stats:** AC `13 + PB` · HP `6 × CL` · Speed `30 ft`, Fly `40 ft (Hover)` · Immune to Fire and Poison.
 - **Cinder Strike (Melee or Ranged 30 ft):** Cultivation Attack; Hit deals `3d10 + key mod` (`4d10` CL 15) Fire, Necrotic, or Psychic damage and applies **Ashen Brand**.
-- **Final Collapse:** When destroyed, it explodes in a 15-foot-radius burst (`6d8` Fire or Necrotic, `8d8` CL 15, Dex save half) and leaves **Ash Terrain** for 1 minute.
+- **Final Collapse:** When destroyed, it explodes in a 15-foot-radius burst (`9d8` Fire or Necrotic, `12d8` CL 15, Dex save half) and leaves **Ash Terrain** for 1 minute.
 
 ### Ashen Wasteland *(Ashfall Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 25-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Drop a massive storm of ruinous ash that creates **Ash Terrain**. Once per turn when an enemy enters or starts its turn inside, it makes a Constitution save:
-- **Fail:** Take **`6d6` Fire, Necrotic, or Psychic damage** (`8d6` at CL 15) and become **Smothered** until the start of its next turn.
+- **Fail:** Take **`9d6` Fire, Necrotic, or Psychic damage** (`10d6` at CL 15) and become **Smothered** until the start of its next turn.
 - **Success:** Half damage.
 
 ### Ashes of the Fallen
 **Prerequisite:** CL 10+ | **Reaction** | **Trigger:** A creature within 60 ft drops to 0 HP or a Construct/Barrier is destroyed | **Cost:** 1 CP | **Use Limit:** Once per round
 Create **1 Remnant** in the triggering space, then choose one:
-- Erupt a **15-foot-radius Ashfall** there until the end of your next turn, dealing **`4d8` Fire or Necrotic damage** to enemies inside (Con save half).
+- Erupt a **15-foot-radius Ashfall** there until the end of your next turn, dealing **`5d8` Fire or Necrotic damage** (`7d8` CL 15) to enemies inside (Con save half).
 - Gain **Temporary HP** equal to `3 × PB + key mod`.
 - Move up to **20 feet** without provoking Opportunity Attacks.
 - Reduce the CP cost of your next Ash talent before the end of your next turn by **3 CP** (minimum 1).
@@ -213,8 +213,8 @@ Create **1 Remnant** in the triggering space, then choose one:
 ### Cremation Prison
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Lock one creature inside a blazing kiln of ash. The target makes a Constitution save:
-- **Fail:** **Restrained** and **Smothered**, healing received is **0**, and it takes **`3d8` Fire + `3d8` Necrotic damage** immediately and at the start of each of its turns. Repeats the save at the end of each turn to escape.
-- **Success:** Takes `3d8` Fire or Necrotic damage and becomes **Smothered** until the start of its next turn.
+- **Fail:** **Restrained** and **Smothered**, healing received is **0**, and it takes **`5d8` Fire (`6d8` CL 15) + `5d8` Necrotic damage** (`6d8` CL 15) immediately and at the start of each of its turns. Repeats the save at the end of each turn to escape.
+- **Success:** Takes `5d8` Fire or Necrotic damage (`6d8` CL 15) and becomes **Smothered** until the start of its next turn.
 
 ---
 
@@ -233,12 +233,12 @@ Ascend into a sovereign body of living cinders:
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Turn the battlefield into a dead ash plain (**Ash Terrain**).
 - **Allies:** Ignore Ash Terrain, gain **Resistance to Fire and Necrotic damage**, and may Hide while Lightly Obscured.
-- **Enemies:** Cannot Dash, cannot gain Temporary HP, have Disadvantage on Concentration saves, and reduce healing by `2 × PB`. Once per turn on entry or turn start, each enemy makes a Constitution save: **Fail** = `8d8` Fire, Necrotic, or Psychic damage and **Smothered**; **Success** = half damage.
+- **Enemies:** Cannot Dash, cannot gain Temporary HP, have Disadvantage on Concentration saves, and reduce healing by `2 × PB`. Once per turn on entry or turn start, each enemy makes a Constitution save: **Fail** = `10d8` Fire, Necrotic, or Psychic damage and **Smothered**; **Success** = half damage.
 
 ### Heaven-Cremating Ashstorm
 **Prerequisite:** CL 15+ | **Action** | **Area:** 120-ft cone | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Unleash a sky-blackening wave of cinders. Creatures in the cone make a Constitution save:
-- **Fail:** Take **`12d10` Fire, Necrotic, or Psychic damage**, become **Smothered** until the end of your next turn, and cannot regain Hit Points until the start of your next turn.
+- **Fail:** Take **`20d10` Fire, Necrotic, or Psychic damage**, become **Smothered** until the end of your next turn, and cannot regain Hit Points until the start of your next turn.
 - **Success:** Half damage and cannot take Reactions until the start of your next turn.
 - The entire cone becomes **Ash Terrain** for 1 minute and spawns up to **3 Remnants** in spaces you choose.
 

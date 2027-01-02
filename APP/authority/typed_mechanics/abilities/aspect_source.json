@@ -165,7 +165,10 @@
        "prefer": "hostile"
       }
      }
-    ]
+    ],
+    "profile": {
+     "counts_as": "source seal"
+    }
    }
   ]
  },
@@ -363,7 +366,7 @@
       "applies_to": "target",
       "inherit_damage_type": true,
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "formula": "none",
@@ -443,7 +446,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -909,6 +912,221 @@
    }
   ]
  },
+ "tianxia.talent.source.drink_from_the_vein": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "target": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "zone_spec": {
+     "name": "Source Seal",
+     "shape": "square",
+     "size_ft": 5,
+     "ask_place": 60,
+     "count": 2,
+     "at_once": "pb",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     },
+     "visual": {
+      "material": "glyphs"
+     },
+     "under": "ally"
+    }
+   },
+   {
+    "type": "state",
+    "name": "drink_from_the_vein",
+    "label": "Your Seals are open",
+    "applies_to": "self",
+    "duration": "concentration",
+    "also_on_removal": true,
+    "on_expire": [
+     {
+      "type": "end_areas",
+      "own": "Open Seal"
+     }
+    ],
+    "worth": {
+     "tenths": 15,
+     "while": [
+      "1 of not holds 13 cp|not any_enemy within 60"
+     ]
+    }
+   },
+   {
+    "type": "each_area",
+    "area": "source seal without open seal",
+    "within_ft": 60,
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "zone_spec": {
+       "name": "Open Seal",
+       "shape": "square",
+       "size_ft": 5,
+       "part_of_area": "here",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       },
+       "visual": {
+        "material": "light"
+       },
+       "inside": [
+        {
+         "id": "open_seal",
+         "who": "ally",
+         "name": "Open Seal",
+         "reading": "The vein pays for your next technique here.",
+         "rule": {
+          "cost_cut": {
+           "aspect": "any",
+           "amount_by_cl": [
+            [
+             1,
+             14,
+             2
+            ],
+            [
+             15,
+             40,
+             4
+            ]
+           ],
+           "minimum": 0,
+           "ends_area": true
+          }
+         }
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "end"
+         ],
+         "who": "enemy",
+         "name": "Open Seal",
+         "spend_area": true,
+         "effects": []
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Open a Dark Seal",
+    "state": "drink_from_the_vein",
+    "economy": "bonus_action",
+    "activation": {
+     "needs": [
+      "standing source seal without open seal"
+     ]
+    },
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "each_area",
+      "area": "source seal without open seal",
+      "choose": true,
+      "count": 1,
+      "worth": {
+       "tenths": 3
+      },
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "Open Seal",
+         "shape": "square",
+         "size_ft": 5,
+         "part_of_area": "here",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1,
+          "concentration": false
+         },
+         "visual": {
+          "material": "light"
+         },
+         "inside": [
+          {
+           "id": "open_seal",
+           "who": "ally",
+           "name": "Open Seal",
+           "reading": "The vein pays for your next technique here.",
+           "rule": {
+            "cost_cut": {
+             "aspect": "any",
+             "amount_by_cl": [
+              [
+               1,
+               14,
+               2
+              ],
+              [
+               15,
+               40,
+               4
+              ]
+             ],
+             "minimum": 0,
+             "ends_area": true
+            }
+           }
+          }
+         ],
+         "triggers": [
+          {
+           "on": [
+            "end"
+           ],
+           "who": "enemy",
+           "name": "Open Seal",
+           "spend_area": true,
+           "effects": []
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.source.fault_finding_pulse": {
   "activation": {
    "economy": "passive",
@@ -1173,6 +1391,150 @@
     "distance_ft": 0,
     "on": "",
     "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.source.light_between_the_seals": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "target": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "zone_spec": {
+     "name": "Source Seal",
+     "shape": "square",
+     "size_ft": 5,
+     "ask_place": 60,
+     "count": 2,
+     "at_once": "pb",
+     "joins": {
+      "feet": 120
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": false
+     },
+     "visual": {
+      "material": "glyphs"
+     }
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Light Between the Seals",
+    "along": "source seal",
+    "along_ft": 120,
+    "visual": {
+     "material": "light"
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "enemy",
+      "is": [
+       "mineral_surface"
+      ],
+      "name": "Light Between the Seals",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            5,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "light_between_the_seals",
+    "label": "Light runs between your Seals",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Slide a Seal",
+    "state": "light_between_the_seals",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "move_typed_area",
+      "area": "source seal",
+      "distance_ft": 20,
+      "sweeps": "light between the seals"
+     }
+    ]
    }
   ]
  },
@@ -1520,6 +1882,87 @@
    }
   ]
  },
+ "tianxia.talent.source.the_dragon_turns_over": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    },
+    "visual": {
+     "material": "cracked"
+    },
+    "triggers": [
+     {
+      "on": [
+       "owner_start"
+      ],
+      "who": "any",
+      "is": [
+       "mineral_surface",
+       "not near 5 source seal"
+      ],
+      "name": "The Dragon Turns Over",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 18,
+           "sides": 8
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "until_removed"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.source.the_mountain_in_a_pebble": {
   "activation": {
    "economy": "bonus_action",
@@ -1737,7 +2180,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "flat": 0,
@@ -1755,7 +2198,7 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
@@ -2091,10 +2534,10 @@
   "effects": [
    {
     "type": "origin_choice",
-    "area_source": "SOURCE_BASE_SOURCE_SEAL",
     "only": true,
     "within_ft": 150,
-    "applies_to": "area"
+    "applies_to": "area",
+    "area": "source seal"
    },
    {
     "type": "through_ground",
@@ -2140,7 +2583,7 @@
    },
    {
     "type": "each_area",
-    "area": "Fetter Seal",
+    "area": "source seal",
     "on_path": true,
     "choose": true,
     "count": 1,
@@ -2292,8 +2735,11 @@
      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#seal_holding_breath",
      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_lock",
      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#vein_draw",
+     "tianxia.talent.source.drink_from_the_vein",
      "tianxia.talent.source.forbidden_source_branches_gm_approval_draws_campaign_land_consequences",
      "tianxia.talent.source.grounded_guard_reaction_when_taking_b_p_s_damage_on_a_mineral_surface_1_cp",
+     "tianxia.talent.source.light_between_the_seals",
+     "tianxia.talent.source.the_dragon_turns_over",
      "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#closing_the_forbidden_door_seal_reclosing_hand",
      "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#dragon_pin",
      "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex",

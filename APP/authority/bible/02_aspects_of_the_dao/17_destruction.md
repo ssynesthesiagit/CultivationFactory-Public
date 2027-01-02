@@ -92,7 +92,7 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 ### Destructive Domain: Field of Falling Forms *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - *Destructive Blast* range increases by **`+30 feet`**; objects, Barriers, and Constructs inside **lose Resistance** to your Blast Type.
-- Enemies starting their turn inside take **`4` Destruction Dice** of your Blast Type (`6` CL 15; Constitution save for half) and suffer **`−1 AC`** until leaving.
+- Enemies starting their turn inside take **`6` Destruction Dice** of your Blast Type (`8` CL 15; Constitution save for half) and suffer **`−1 AC`** until leaving.
 
 ### Unmaking Pressure *(Blast Type)*
 **Prerequisite:** CL 10+ | **Die:** `d6` · **Type:** Force
@@ -104,7 +104,7 @@ Constitution save: **Fail** = strip **one temporary defensive buff** (AC bonus, 
 - **Ruin That Remembers (+2 CP):** Leave a 1-minute *Ruin Trace* on a damaged foe; your next *Destructive Blast* consumes it for **`+3` Destruction Dice**.
 - **Calamity Without Mercy:** Even when a foe passes a save against a 1+ CP blast, still inflict a minor breakage (crack shield, drop cover, scatter footing, or chip Barrier).
 - **Break the Formation Anchor (*Breaching Proof*, +1 CP):** Win a Cultivation Check vs a Formation/Barrier DC to **suppress** its anchor until your next turn.
-- **Calamity Chain Reaction (+1 CP) & Collapsing Aftermath:** Drop a foe with Destruction to leave hazardous rubble in its space (*Collapsing Aftermath*). *Chain Reaction* also blasts a foe within 10 ft for **`3` Destruction Dice**.
+- **Calamity Chain Reaction (+1 CP) & Collapsing Aftermath:** Drop a foe with Destruction to leave hazardous rubble in its space (*Collapsing Aftermath*). *Chain Reaction* also blasts a foe within 10 ft for **`5` Destruction Dice**.
 
 ---
 
@@ -114,7 +114,7 @@ Constitution save: **Fail** = strip **one temporary defensive buff** (AC bonus, 
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 5 CP
 Become an unstoppable storm of collapse:
 - **Fly Speed 60 feet (Hover)**; **Resistance** to Force, Thunder, Bludgeoning, Piercing, and Slashing.
-- Every *Destructive Blast* adds **`+2` Destruction Dice**, ignores Half/Three-Quarters Cover and non-artifact Resistance to your Blast Type, and reduces one Destruction augment cost per turn by **2 CP** (min 0).
+- Every *Destructive Blast* adds **`+3` Destruction Dice**, ignores Half/Three-Quarters Cover and non-artifact Resistance to your Blast Type, and reduces one Destruction augment cost per turn by **2 CP** (min 0).
 - Objects, Barriers, and Constructs take **double damage** from your blasts.
 
 ### Heaven-Cracking Release & World-Ending Line
@@ -124,7 +124,7 @@ Become an unstoppable storm of collapse:
 
 ### Destructive Domain: Court of the Last Impact & The Mountain Admits It Can Break
 **Prerequisite:** CL 15+
-- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents and take **`7` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
+- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents and take **`9` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
 - **The Mountain Admits It Can Break *(Siege Rite, 10 minutes)*:** Bombard a fortress wall, ship hull, mountain face, or sect Barrier to win a Cultivation Check and open a permanent structural breach.
 - **Calamity Without Ornament *(Blast Type Refinement, Prereq: Breaching Proof)*:** Increase the maximum permitted number of additional Destruction Dice on *Unadorned Ruin* by **`+1`**, and once per turn when *Unadorned Ruin* damages an object, structure, barrier, formation anchor, or constructed defense, ignore Resistance to Force damage from non-artifact sources.
 

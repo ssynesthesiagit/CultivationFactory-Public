@@ -398,7 +398,7 @@
     "type": "damage_modifier",
     "applies_to": "ally",
     "dice": {
-     "count": 10,
+     "count": 11,
      "sides": 10
     }
    },
@@ -523,7 +523,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -534,13 +534,13 @@
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -730,26 +730,26 @@
            "psychic"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           },
           "dice_by_cl": [
            [
             1,
             9,
-            4,
+            6,
             8
            ],
            [
             10,
             14,
-            6,
+            8,
             8
            ],
            [
             15,
             40,
-            8,
+            11,
             8
            ]
           ]
@@ -901,7 +901,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "damage_types": [
@@ -911,13 +911,13 @@
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        13,
         8
        ]
       ]
@@ -1655,7 +1655,7 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 2,
+            "count": 3,
             "count_formula": null,
             "sides": 8,
             "bonus": null,
@@ -1675,19 +1675,19 @@
             [
              1,
              9,
-             2,
+             3,
              8
             ],
             [
              10,
              14,
-             3,
+             4,
              8
             ],
             [
              15,
              40,
-             4,
+             6,
              8
             ]
            ]
@@ -1779,7 +1779,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -1789,19 +1789,19 @@
          [
           1,
           9,
-          4,
+          5,
           8
          ],
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -1842,7 +1842,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -1852,19 +1852,19 @@
          [
           1,
           9,
-          4,
+          5,
           8
          ],
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -2075,7 +2075,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -2095,19 +2095,19 @@
        [
         1,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        7,
         8
        ],
        [
         15,
         40,
-        7,
+        10,
         8
        ]
       ]
@@ -2469,7 +2469,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 8,
+           "count": 10,
            "sides": 8
           },
           "damage_types": [
@@ -2608,5 +2608,129 @@
     }
    ]
   }
+ },
+ "tianxia.talent.dreams.yawning_is_catching_slumber": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Dream Seed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "duration": "concentration",
+      "condition_data": {
+       "speed_delta": -10
+      }
+     },
+     {
+      "type": "ongoing",
+      "condition": "yawning",
+      "condition_label": "Yawning: at the end of its turn it saves again or falls into Dream Sleep",
+      "applies_to": "target",
+      "duration": "concentration"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "actor": "yawning",
+    "to": "actor",
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "dream_sleep",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "wis",
+         "when": "end"
+        },
+        "condition_data": {
+         "rule": {
+          "no_actions": true,
+          "no_reactions": true,
+          "speed_zero": true,
+          "attacked_with": "ADVANTAGE",
+          "save_mode": {
+           "STR": "AUTO_FAIL",
+           "DEX": "AUTO_FAIL"
+          }
+         },
+         "label": "Dream Sleep: Unconscious; damage or another creature’s Action within reach awakens you.",
+         "awaken_action": 1
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": [],
+      "disadvantage_if_state": "crowded 10 drowsy|crowded 10 dream_sleep|crowded 10 unconscious",
+      "skip_if_immune": "unconscious"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "drowsy"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "yawning"
+     }
+    ]
+   }
+  ]
  }
 }

@@ -240,3 +240,17 @@ def test_adjacent_source_keeps_the_bonus_and_can_trade_places(monkeypatch):
     with picking("Pull the source"):
         f.me_hits()
     assert (f.foe.position, f.me.position) == before
+
+
+def test_every_bearer_releases_at_once_besides_its_own_release(monkeypatch):
+    """Catches: a Release out of turn that uses up the one of the turn, or a shield that is emptied for nothing."""
+    f = duel(monkeypatch, 10, "chakra_imbuement.all_hands_on_the_beat_release")
+    for item, who in [("Shield", ME), ("Dao", ALLY)]:
+        with picking(item):
+            f.me_uses("Saturate Vessel: Action ×2", who)
+    f.foe.position = Position(x=f.ally.position.x + 1, y=f.ally.position.y)
+    h.script(f.e, [15] * 9)
+    f.me_uses("All Hands on the Beat")
+    left = {item.data["kinds"][0]: (item.data["charges"], item.data["brim"]) for item in item_charges.stores(f.e, f.me)}
+    assert left == {"shield": (2, True), "weapon": (1, False)}
+    assert f.foe.current_hp < f.foe.maximum_hp and not f.ally.turn_flags.get("released")

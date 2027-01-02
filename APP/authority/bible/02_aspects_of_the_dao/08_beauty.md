@@ -57,12 +57,12 @@ Wisdom save: **Fail** = target **cannot take Reactions** and loses **10 ft Speed
 ### Envious Glance
 **Action** | **Range:** 60 ft | **Target:** One marked creature | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
 Twist admiration into bitter focus (Wisdom save):
-- **Fail:** Takes **`2d8` Psychic damage** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) and is **Captivated** for the duration, with **Disadvantage** on its first attack each turn against anyone other than you (repeats save at end of each turn).
+- **Fail:** Takes **`2d8` Psychic damage** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and is **Captivated** for the duration, with **Disadvantage** on its first attack each turn against anyone other than you (repeats save at end of each turn).
 
 ### Red Lip Command
 **Action** | **Range:** 30 ft | **Target:** One Charmed or marked creature | **Cost:** 1 CP
 Issue a crisp non-suicidal command (*Stop, Kneel, Drop, Wait, Look at Me*) (Wisdom save):
-- **Fail:** Target obeys on its next turn (forfeiting normal hostile action if commanded to stop/kneel) and takes **`2d8 + key mod` Psychic** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) if it resists your poise.
+- **Fail:** Target obeys on its next turn (forfeiting normal hostile action if commanded to stop/kneel) and takes **`2d8 + key mod` Psychic** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) if it resists your poise.
 
 ### Tears Like Pearls
 **Action** | **Range:** 60 ft | **Cost:** 1 CP
@@ -92,13 +92,13 @@ Show tragic or devastating sincerity (Wisdom save): **Fail** = **Charmed** for 1
 ### Captive Audience
 **Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Cost:** 2 CP
 Seize the eyes of an entire line. Enemies in the cone make a Wisdom save:
-- **Fail:** Take **`5d6` Psychic damage** (`7d6` CL 10, `9d6` CL 15), become **Captivated** until the end of your next turn, and gain your **Beauty Mark** (1 minute).
+- **Fail:** Take **`6d6` Psychic damage** (`8d6` CL 10, `10d6` CL 15), become **Captivated** until the end of your next turn, and gain your **Beauty Mark** (1 minute).
 - **Success:** Half damage only.
 
 ### Grace That Shames the Cruel
 **Prerequisite:** CL 5+ | **Reaction** | **Range:** 60 ft | **Trigger:** A marked creature damages someone other than you | **Cost:** 2 CP
 Wisdom save:
-- **Fail:** Takes **`4d8 + key mod` Psychic damage** (`6d8` CL 10, `8d8` CL 15) and has **Disadvantage** on all attacks until the end of its next turn.
+- **Fail:** Takes **`5d8 + key mod` Psychic damage** (`8d8` CL 10, `10d8` CL 15) and has **Disadvantage** on all attacks until the end of its next turn.
 - **Success:** Half damage only.
 
 ### Awe Before Violence & Beauty in Motion
@@ -108,7 +108,7 @@ Wisdom save:
 
 ### Court of One & Lotus Gaze Pacification
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 2 CP
-- **Court of One (Conc, 1 min):** Marked target makes a Wisdom save or takes **`4d8` Psychic** (`6d8` CL 10, `8d8` CL 15), becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
+- **Court of One (Conc, 1 min):** Marked target makes a Wisdom save or takes **`5d8` Psychic** (`8d8` CL 10, `10d8` CL 15), becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
 - **Lotus Gaze Pacification (1 min):** Target makes a Wisdom save or becomes **Charmed** and **cannot attack** unless it or an ally was damaged since its last turn (repeats save end of turn).
 
 ### Beloved Voice, Perfect Entrance, Imperial Face & Unforgettable Face
@@ -118,6 +118,10 @@ Wisdom save:
 - **Imperial Face Method (1 CP, 10 min):** Elevate social stakes so insulting or interrupting you openly risks public loss of face unless the speaker holds higher rank.
 - **Unforgettable Face:** Any creature failing a Beauty save clearly remembers you (or the emotion you choose) for **1 year**.
 
+### The Whole Street Turns Around *(Charm)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 30-ft Emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Each enemy in range that can see or hear you makes a Wisdom save. On a failure it is **Charmed** and **Incapacitated** and can't move by itself, and it saves again at the end of each of its turns. Damage wakes the creature that took it. Whenever you end your turn somewhere other than where you began it, everyone still held walks after you by the shortest way, up to its normal Speed, through whatever lies between. A creature that wakes bears your **Beauty Mark**.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -125,25 +129,25 @@ Wisdom save:
 ### Lotus Court Aura *(Beauty Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 Turn the space around you into a luminous court where violence falters:
-- Enemies starting their turn in the aura make a Wisdom save: **Fail** = **`4d8` Psychic damage** (`6d8` CL 15), **Beauty Mark**, and **Disadvantage** on their first attack unless it targets you (and attacking you triggers *Turn the Blade Aside* for **0 CP** once per round).
+- Enemies starting their turn in the aura make a Wisdom save: **Fail** = **`5d8` Psychic damage** (`7d8` CL 15), **Beauty Mark**, and **Disadvantage** on their first attack unless it targets you (and attacking you triggers *Turn the Blade Aside* for **0 CP** once per round).
 - Allies in the aura gain **`+2` to saving throws** against Charmed, Frightened, and humiliation effects, and **Advantage** on Performance/Acrobatics/Persuasion.
 
 ### Beauty That Judges
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One marked creature | **Duration:** 1 minute | **Cost:** 3 CP
 Hold up a spiritual mirror to the target's cruelty (Wisdom save):
-- **Fail:** Takes **`6d8` Psychic damage**, is **Charmed** and **Judged** for 1 minute. Each time it damages a creature other than you, it takes **`3d8 + PB` Psychic damage** (no save) and loses its Reaction (repeats save end of turn).
+- **Fail:** Takes **`8d8` Psychic damage** (`11d8` CL 15), is **Charmed** and **Judged** for 1 minute. Each time it damages a creature other than you, it takes **`3d8 + PB` Psychic damage** (no save) and loses its Reaction (repeats save end of turn).
 - **Success:** Half initial damage only.
 
 ### Face That Halts the Army
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Targets:** Up to `PB` enemies | **Cost:** 3 CP
 Wisdom save:
-- **Fail:** Take **`7d8` Psychic damage**, become **Captivated**, **Speed halved**, and **cannot take Reactions** until the end of your next turn.
+- **Fail:** Take **`9d8` Psychic damage** (`12d8` CL 15), become **Captivated**, **Speed halved**, and **cannot take Reactions** until the end of your next turn.
 - **Success:** Half damage only.
 
 ### Aura of Unapproachable Elegance & Jewel-Mind Reflection
 **Prerequisite:** CL 10+
-- **Aura of Unapproachable Elegance (Bonus Action, 1 min, 3 CP):** Spaces within 10 feet are difficult terrain for marked foes; entering or starting there forces a Wisdom save or they cannot willingly attack you and take **`4d8` Psychic** (`6d8` CL 15).
-- **Jewel-Mind Reflection (Reaction, 2 CP):** When you succeed on a save vs Charmed, Frightened, possession, or mental compulsion, force the source to save (Wisdom) or take **`4d8` Psychic**, gain your **Beauty Mark**, and become **Captivated**.
+- **Aura of Unapproachable Elegance (Bonus Action, 1 min, 3 CP):** Spaces within 10 feet are difficult terrain for marked foes; entering or starting there forces a Wisdom save or they cannot willingly attack you and take **`5d8` Psychic** (`7d8` CL 15).
+- **Jewel-Mind Reflection (Reaction, 2 CP):** When you succeed on a save vs Charmed, Frightened, possession, or mental compulsion, force the source to save (Wisdom) or take **`5d8` Psychic** (`6d8` CL 15), gain your **Beauty Mark**, and become **Captivated**.
 
 ### World-Adorning Gesture, Radiant Rivalry & Name Written in Silk
 **Prerequisite:** CL 10+
@@ -165,7 +169,7 @@ Walk with such composed spiritual perfection that every blade hesitates before t
 ### Domain of the Perfect Moment
 **Prerequisite:** CL 15+ | **Action** | **Area:** 60-ft emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
 Arrange every breath, petal, and drop of blood around your presence:
-- On activation and at the start of each enemy's turn inside, enemies make a Wisdom save: **Fail** = **`7d8` Psychic damage**, **Captivated**, and **Beauty Mark**. **Success** = half damage only.
+- On activation and at the start of each enemy's turn inside, enemies make a Wisdom save: **Fail** = **`9d8` Psychic damage**, **Captivated**, and **Beauty Mark**. **Success** = half damage only.
 - Allies in the domain gain **Advantage** on saves against mental effects and regain **`PB` HP** at the start of their turn.
 
 ### Heaven Cannot Look Away & Thousand Faces of the Heart

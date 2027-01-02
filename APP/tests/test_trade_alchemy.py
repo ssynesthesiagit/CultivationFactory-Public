@@ -214,9 +214,9 @@ def test_prisoner_burns_and_repeats():
     e.state.current_slot_index = e.state.initiative_order.index(s.FOE)
     e.state.current_actor_id = s.FOE
     before = foe.current_hp
-    script(e, [2, 3, 4, 5, 6])
+    script(e, [2, 3, 4, 5, 6, 7, 8, 1])
     e._system_start_turn()
-    assert foe.current_hp == before - 20, (before, foe.current_hp)
+    assert foe.current_hp == before - 36, (before, foe.current_hp)
     script(e, [20])
     e._expire_typed_for_checkpoint("END_OF_TURN", s.FOE)
     assert not furnace._inside(e, foe)

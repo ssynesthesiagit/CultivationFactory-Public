@@ -41,7 +41,7 @@ import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLa
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
-import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=gu1";
+import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=gun1";
 import {openNewMap} from "./new-map.js";
 import {showSavedFights} from "./saved-fights.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
@@ -4058,11 +4058,11 @@ async function buildFightBuilder() {
       api("/api/combat/factory-matches/prepare", {body: {project_ids: picked.flat()}}).catch(() => {});  // Start builds them itself
     }, 700);
   };
-  const makeCreature = async (kind, {template, core, divine, cl, labyrinth, gu, mountain}) => {
+  const makeCreature = async (kind, {template, core, divine, cl, labyrinth, gun, mountain}) => {
     const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
-    const words = [gu && gu[0].toUpperCase() + gu.slice(1), template && bestiary.bodies[template], kind.display_name].filter(Boolean).join(" ");
+    const words = [gun && gun[0].toUpperCase() + gun.slice(1), template && bestiary.bodies[template], kind.display_name].filter(Boolean).join(" ");
     try {
-      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl, labyrinth, gu, mountain,
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl, labyrinth, gun, mountain,
         name: divine ? creatureName(`${words} of ${bestiary.divinities[divine]}`, lineup) : core === "base" && !cl ? creatureName(words, lineup) : null}});
       if (!characters.some(known => known.project_id === row.project_id)) {
         characters.push(row);

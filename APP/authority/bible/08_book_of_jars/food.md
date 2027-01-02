@@ -1,8 +1,8 @@
 ## Food
 
-Its Gu cook, brew, keep and devour. They feed a camp, and they eat what was meant to kill you.
+Its Gun cook, brew, keep and devour. They feed a camp, and they eat what was meant to kill you.
 
-## Single Gu
+## Single Gun
 
 ### Dew Sipper   *(Food, rank 1)*
 A thin green gnat with a very long straw.
@@ -110,7 +110,7 @@ A mouth, and a little beetle around it.
 **Waiting.** **Reaction** | **Range:** Self | **Cost:** 2 Honey. When an enemy attacks you, before the roll counts: You are missed by that attack, gain 7 Nectar and regain 10d10 Hit Points. Once per scene.
 
 ### Head Cook   *(Food, rank 7)*
-A stout white beetle with a tall crest. It hits other Gu with a spoon.
+A stout white beetle with a tall crest. It hits other Gun with a spoon.
 **Eats:** Only what it has seasoned itself.
 **Part:** You regain 10d6 Hit Points.
 

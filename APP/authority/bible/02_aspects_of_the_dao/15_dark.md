@@ -105,7 +105,7 @@ Opaque cloak blocks all sunlight vulnerabilities, grants **Advantage** vs Light/
 ### Umbral Rupture
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (inside or creating Darkness) | **Cost:** 4 CP
 Collapse shadow inward with freezing Yin force. Enemies in the sphere make a Constitution save:
-- **Fail:** Take **`6d8` Cold or Necrotic damage** (`8d8` CL 10, `10d8` CL 15) and become **Blinded** until the start of your next turn.
+- **Fail:** Take **`8d8` Cold or Necrotic damage** (`9d8` CL 10, `12d8` CL 15) and become **Blinded** until the start of your next turn.
 - **Success:** Half damage only.
 
 ---
@@ -118,7 +118,7 @@ Once per Short Rest, activate **Meld** as a **Bonus Action** instead of an Actio
 ### Court of Endless Night *(Darkness Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura of *Pure Darkness* | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 - **Allies:** Gain *Clearsight* and *Step Through Darkness* (free 15-ft shadow step once per turn).
-- **Enemies:** Starting turn inside make a Constitution save or take **`5d8` Cold/Necrotic damage** (`7d8` CL 15) and suffer **Disadvantage** on attacks against targets more than 10 feet away (half damage on success).
+- **Enemies:** Starting turn inside make a Constitution save or take **`7d8` Cold/Necrotic damage** (`8d8` CL 15) and suffer **Disadvantage** on attacks against targets more than 10 feet away (half damage on success).
 
 ### One With The Night
 **Prerequisite:** CL 10+, *Step Through Darkness* | **Action** | **Duration:** Concentration, up to 10 minutes | **Cost:** 2 CP
@@ -142,7 +142,7 @@ Become the night that answers no lantern:
 
 ### Eclipse of the Black Sun & Midnight
 **Prerequisite:** CL 15+
-- **Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR):** Plunge the area into *Pure Darkness* for 1 minute (no Concentration) as frozen night crushes enemies inside (Constitution save): **Fail** = **`12d10` Cold or Necrotic damage** and **Blinded** + **Restrained** until the end of your next turn; **Success** = half damage only.
+- **Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR):** Plunge the area into *Pure Darkness* for 1 minute (no Concentration) as frozen night crushes enemies inside (Constitution save): **Fail** = **`20d10` Cold or Necrotic damage** and **Blinded** + **Restrained** until the end of your next turn; **Success** = half damage only.
 - **Midnight *(Augment, Greater Darkness, +2 CP)*:** Expand a *Darkness* zone to a **2-mile radius** (cannot carry damaging Darkness talents).
 
 ---

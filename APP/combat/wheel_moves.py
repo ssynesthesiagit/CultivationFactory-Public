@@ -25,16 +25,16 @@ def rank_values(rank):
     return {"$rank": rank, "$reach": rank * 10, "$length": rank * 5, "$less": rank - 1, "$twice": 2 * (rank - 1), "$distance": 20 * (rank - 1)}
 
 
-def gu_values(level):
-    """What a keeper's own features print at this Gu level."""
+def gun_values(level):
+    """What a keeper's own features print at this Gun level."""
     claw = next((dice for low, dice in ((15, "2d10"), (10, "2d8"), (5, "1d10"), (3, "1d8")) if level >= low), None)
     return {"$cloud": 20 if level >= 14 else 10, "$claw": claw, "$shell": 3 * level, "$cloud_dice": min(4, 1 + level // 5)}
 
 
 def read_values(cl, pb):
-    """For an ability read without a fighter's own Wheels or Gu: the owner's level stands in for all of them."""
+    """For an ability read without a fighter's own Wheels or Gun: the owner's level stands in for all of them."""
     values = form_values(cl, pb)
-    return {**values, **rank_values(min(4, values["$N"])), **gu_values(cl)}
+    return {**values, **rank_values(min(4, values["$N"])), **gun_values(cl)}
 
 
 def fill_form(value, values):

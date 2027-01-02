@@ -35,7 +35,7 @@ def cancel_to_normal(e):
 # Every engine writer of an incoming next-attack Advantage, with the lifetime it is created with.
 WRITER_SHAPES = [
     pytest.param('action:core.break_guard_advantage', 'CONSUMED', id='gate2_engine-break-guard'),
-    pytest.param('TAL_BRUTE_BRUTAL_SHOVE', 'CONSUMED', id='gu_brute-brutal-shove'),
+    pytest.param('TAL_BRUTE_BRUTAL_SHOVE', 'CONSUMED', id='gun_brute-brutal-shove'),
     pytest.param('exploit:test', 'START_OF_SOURCE_NEXT_TURN', id='tabik-exploited-opening'),
     pytest.param('tianxia.talent.water.living_current_water_pressure#mirror_water_reply', 'START_OF_SOURCE_NEXT_TURN', id='water-reply-opening'),
 ]

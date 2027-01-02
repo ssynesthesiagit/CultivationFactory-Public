@@ -1,8 +1,8 @@
 ## Luck
 
-These Gu turn a missed blow into an opening and let good or bad fortune travel between people.
+These Gun turn a missed blow into an opening and let good or bad fortune travel between people.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Loaded Weevil   *(Luck, rank 2)*
 It bores five holes in a grain of rice and sleeps against the heavy side. It likes a crooked throw and will climb into a dice cup of its own accord.
@@ -69,7 +69,7 @@ See the last attack, save or check d20 of each creature within 30 feet that roll
 - **Refuse the Answer** *(rank 3)* **Action** | **Range:** 30 ft | **Cost:** 5 Nectar. See each creature's last attack, save or check d20 within 30 feet. Choose one. Its next such roll within 1 minute uses 21 minus its old number. A repeated number never counts as a natural 1 or 20.
 - **All Around the Well** *(rank 4)* **Action** | **Range:** 30 ft | **Cost:** 10 Nectar. Each creature within 30 feet repeats its own last attack, save or check d20 on its next such roll before your next turn. Skip anyone without an answer. A repeated number never counts as a natural 1 or 20. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Penny Eye   *(Luck, rank 1)*
 A round copper mite that balances on the rim of a coin.
@@ -279,7 +279,7 @@ A black bee that caps bright coins in opaque wax.
 **Eats:** Wax from a shrine to chance.
 **Part:** The target has Disadvantage on its next attack roll until the start of your next turn.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Once a month press its seal onto a person's shadow. For seven days no Gu can change that person's luck or spend any luck they have stored.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Once a month press its seal onto a person's shadow. For seven days no Gun can change that person's luck or spend any luck they have stored.
 
 ### Windfall Jar   *(Luck, rank 7)*
 A hollow amber beetle that catches falling seeds before they touch ground.

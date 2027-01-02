@@ -2413,8 +2413,8 @@ def collapse_weapon_copies(buttons: list[dict[str, Any]]) -> list[dict[str, Any]
 def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
     """The order every window shows: the weapon in hand, the character's own abilities, then what every creature can
     do. ``ready`` holds the weapons it starts a fight with in hand; the others must be drawn first."""
-    if "gu_rank" in button:
-        return button["gu_rank"]
+    if "gun_rank" in button:
+        return button["gun_rank"]
     source = str((button.get("combat") or {}).get("source_definition_id") or "")
     copy = button.get("weapon_copy")
     if ".improvised." in source:
@@ -2509,15 +2509,15 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             description = f"{head}\n\n{description}" if description else head
         label, order = row["display_name"], {}
         params = row.get("parameters") or {}
-        if gu := stock.get(params.get("stock")):
+        if gun := stock.get(params.get("stock")):
             group = _economy_group(row.get("economy"))
             if params.get("joined"):
-                order["gu_rank"] = -11
+                order["gun_rank"] = -11
             else:
-                if sum(g["kind"] == gu["kind"] for g in stock.values()) > 1:
+                if sum(g["kind"] == gun["kind"] for g in stock.values()) > 1:
                     label += f" · {int(params['stock']) + 1}"
-                detail["rank"] = f"rank {gu['rank']}"
-                order["gu_rank"] = -10 if gu.get("heart") else -gu["rank"] + 10 * (not gu["awake"])  # those asleep come last
+                detail["rank"] = f"rank {gun['rank']}"
+                order["gun_rank"] = -10 if gun.get("heart") else -gun["rank"] + 10 * (not gun["awake"])  # those asleep come last
         buttons.append({
             "id": f"act:{row['source_definition_id']}", "label": label, "group": group, "kind": "combat", **order,
             "economy": row.get("economy"), "combat": {"source_definition_id": row["source_definition_id"], "target_kind": row.get("target_kind")},

@@ -1,8 +1,8 @@
 ## Time
 
-Its Gu store days, take them from others, and give back what an hour ago was still whole.
+Its Gun store days, take them from others, and give back what an hour ago was still whole.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Second Pulse   *(Time, rank 2)*
 This pale tick has two hearts, one always a beat behind. It wants to hear the beat you missed and presses itself to the inside of your wrist.
@@ -69,7 +69,7 @@ Make a ranged Cultivation Attack against one enemy. On a hit deal 4d8 / 5d8 Thun
 - **Burial Detail** *(rank 5)* **Action** | **Range:** 90 ft | **Cost:** 11 Nectar. At the start of one enemy's next turn it makes a Constitution save. On failure it takes 10d10 Thunder damage. If two of its enemies stand beside it, it also falls Prone and loses Reactions until the start of your next turn. On success it takes half damage only.
 - **Bury the Hour** *(rank 5)* **Action** | **Range:** 90 ft | **Cost:** 15 Nectar. Choose one enemy with at least two of its enemies beside it. It makes a Charisma save. On a failure it takes 16d10 Thunder damage and is Stunned until the end of its next turn. On a success it takes half damage only. You are Stunned until the end of your next turn. Once per Long Rest.
 
-## Single Gu
+## Single Gun
 
 ### Loose Day   *(Time, rank 1)*
 A mayfly that has not died yet. It looks surprised each evening.
@@ -153,7 +153,7 @@ A grey moth with one spark in its chest. The spark is not its own.
 **Eats:** The last oil of a lamp.
 **Part:** You regain 6d6 Hit Points.
 
-**Spent.** **Reaction** | **Range:** Self | **Cost:** 10 Nectar. The Gu dies. When you would drop to 0 Hit Points: You stay at 1 Hit Point instead and regain 12d8 + your key ability modifier Hit Points. Once per scene.
+**Spent.** **Reaction** | **Range:** Self | **Cost:** 10 Nectar. The Gun dies. When you would drop to 0 Hit Points: You stay at 1 Hit Point instead and regain 12d8 + your key ability modifier Hit Points. Once per scene.
 
 ### Loose Year   *(Time, rank 5)*
 A mayfly with four seasons on its four wings.
@@ -293,7 +293,7 @@ A golden beetle that sleeps from dusk to dawn and cannot be woken.
 **Eats:** Sunflower seeds.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Noon Child**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 10d8 Radiant damage. On a hit the target is Blinded until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Noon Child**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 10d8 Radiant damage. On a hit the target is Blinded until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Not Now   *(Time, rank 7)*
 A grey snail that arrives after everything is over.
@@ -314,7 +314,7 @@ A silver beetle that grows for two weeks and shrinks for two.
 **Eats:** White rice by moonlight.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Waxing Sister**, Armor Class 12 + your PB, 160 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes twice a turn for 8d10 Cold damage. On a hit the target is pulled 30 feet toward you and loses 50 feet of Speed until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Waxing Sister**, Armor Class 12 + your PB, 160 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes twice a turn for 8d10 Cold damage. On a hit the target is pulled 30 feet toward you and loses 50 feet of Speed until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Between Ticks   *(Time, rank 8)*
 A flea that has been everywhere in the room already.

@@ -5,20 +5,20 @@ from combat import flight, typed_reactions
 from combat.factory_compiler import _every_row
 from combat.living_sources import PATH, POOL
 from combat.spiritual_bodies import BODIES, options
-from creation import gu
+from creation import gun
 from creation.menus import Menus
 from creation.rows import being
 from creation.walk import Walk
 from tests import h1_support as h
-from tests.test_gu import HEART, bout, insect, keeper, names
+from tests.test_gun import HEART, bout, insect, keeper, names
 
 
 def fight(key, cl=10):
     sheet = keeper(cl)
     choices = {"spiritual_body": [key]}
     sheet["being"] = being(choices)
-    sheet["gu"].append(insect("kiln_grub.open_the_flue", 2))
-    sheet["path_and_subpath"].update(gu.birth({"choices": choices}))
+    sheet["gun"].append(insect("kiln_grub.open_the_flue", 2))
+    sheet["path_and_subpath"].update(gun.birth({"choices": choices}))
     engine, me = bout(sheet)
     return engine, me, engine.state.actors[h.FOE]
 

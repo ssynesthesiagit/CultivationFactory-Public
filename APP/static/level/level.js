@@ -219,7 +219,7 @@ async function begin() {
   document.title = `Level up ${look.name}`;
   put($("who"), look.name);
   $("home").href = sheetPage;
-  if (look.from >= look.top) return page.replaceChildren(h("div", {class: "finish"}, h("h1", null, `${look.name} stands at level ${look.top}.`), h("p", null, look.top < 40 ? "The tide in this body decides when the next level comes. See the Gu page." : "There is no level above it."), h("a", {class: "btn btn-accent", href: sheetPage}, "Back to the sheet")));
+  if (look.from >= look.top) return page.replaceChildren(h("div", {class: "finish"}, h("h1", null, `${look.name} stands at level ${look.top}.`), h("p", null, look.top < 40 ? "The tide in this body decides when the next level comes. See the Gun page." : "There is no level above it."), h("a", {class: "btn btn-accent", href: sheetPage}, "Back to the sheet")));
   ({choices, designs} = look);
   addEventListener("popstate", route);
   route();

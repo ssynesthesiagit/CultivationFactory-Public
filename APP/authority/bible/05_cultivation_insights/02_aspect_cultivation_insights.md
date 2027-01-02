@@ -3937,7 +3937,7 @@ This Insight does not waive Secret, Forbidden, lineage, ethical, or story access
 
 When you teach, copy, seal, or defend a Void scripture during downtime, gain Advantage on one relevant Cultivation Check.
 
-Once between Full Cultivation Sessions, when a creature fails a saving throw against one of your Void talents, you may extend Hollowed on that creature until the end of your next turn.
+Once between Full Cultivation Sessions, when a creature fails a saving throw against one of your Void talents, you may leave it Hollowed twice at once.
 
 
 ---

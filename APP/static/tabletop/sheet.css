@@ -108,8 +108,8 @@ a.btn { text-decoration: none; }
 /* ---------- Abilities ---------- */
 #panel-abilities > .tools-row { padding-top: 0; }
 #panel-abilities > .tools-row .input { flex: 1; width: auto; }
-#panel-gu .tools-row { justify-content: start; }
-#panel-gu .tools-row > select { width: auto; min-width: 0; }
+#panel-gun .tools-row { justify-content: start; }
+#panel-gun .tools-row > select { width: auto; min-width: 0; }
 #panel-abilities section { margin-top: var(--space-5); }
 #panel-abilities h2 { margin-bottom: var(--space-1); }
 .ability { border-top: 1px solid var(--cf-line); }

@@ -201,7 +201,7 @@ function render(inPlace = false) {
     $("grow-root").replaceChildren(h("div", {class: "def-block"}, h("p", null, data.recovery_error)));
     return;
   }
-  const gmOn = gm(), alone = deps.sheet().gu && !data.immortal; // Gu and no other Path
+  const gmOn = gm(), alone = deps.sheet().gun && !data.immortal; // Gun and no other Path
   const added = data.added || { aspects: [], talents: [] };
   const addedRows = [
     ...added.aspects.map((row) => ["aspect", row.id, `${row.name} (Aspect)`, row.gm, false]),
@@ -213,7 +213,7 @@ function render(inPlace = false) {
       h("span", null, `CL ${data.cl} · ${data.realm} · ${(data.paths || []).map((p) => p.split(".").pop().replace(/_/g, " ")).join(" + ")}`),
       h("label", { class: "grow-gm", title: "Add what the rules don't allow; it is marked as a GM grant" },
         h("input", { type: "checkbox", id: "grow-gm", checked: gmOn || null }), " GM override")),
-    h("p", { class: "def-note" }, alone ? "What you add here counts at the table and in every new fight. Gu are added on the Gu page." : "What you add here counts at the table and in every new fight. The character you built in the " +
+    h("p", { class: "def-note" }, alone ? "What you add here counts at the table and in every new fight. Gun are added on the Gun page." : "What you add here counts at the table and in every new fight. The character you built in the " +
       "Factory stays as it was. An Aspect is open when one of your Paths can learn it; a talent is legal when you know its " +
       "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
@@ -320,7 +320,7 @@ function levelBlock() {
     ...review);
 }
 
-/** For practice: what three nights in the spring would bring, without the nights (creation/gu.py come_late). */
+/** For practice: what three nights in the spring would bring, without the nights (creation/gun.py come_late). */
 function springBlock() {
   const {h} = deps, {spring} = data;
   if (!spring) return null;
@@ -328,9 +328,9 @@ function springBlock() {
   const guest = pick("Guest", spring.guests), heart = pick("Heart from", spring.hearts), key = pick("Key ability", [{id: "WIS", name: "Wisdom"}, {id: "INT", name: "Intelligence"}]);
   const chosen = label => label.querySelector("select").value;
   const open = (label, road) => h("button", {type: "button", class: "btn", disabled: busy || null, onclick: () => run("The spring stayed shut",
-    () => post("advancement/gu", {do: "spring", road, guest: chosen(guest), base: chosen(heart), key: chosen(key)}), async () => { await deps.reloadSheet(); await loadGrow(); })}, label);
-  return h("section", {id: "grow-spring", class: "def-block"}, h("h3", null, "Open the dantian to Gu"),
-    h("p", {class: "def-note"}, "Begins at Gu level 1. In the game this takes a spring in the Gu Wilds and three nights that can kill you."),
+    () => post("advancement/gun", {do: "spring", road, guest: chosen(guest), base: chosen(heart), key: chosen(key)}), async () => { await deps.reloadSheet(); await loadGrow(); })}, label);
+  return h("section", {id: "grow-spring", class: "def-block"}, h("h3", null, "Open the dantian to Gun"),
+    h("p", {class: "def-note"}, "Begins at Gun level 1. In the game this takes a spring in the Gun Wilds and three nights that can kill you."),
     h("div", {class: "powering-row"}, guest, key, open("Keep Both Fires", "keep")),
     h("div", {class: "powering-row"}, heart, open("Pour It Out", "pour")));
 }

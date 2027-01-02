@@ -177,7 +177,7 @@ def test_only_the_hardest_watch_has_a_leader_from_the_next_realm():
 
 
 def test_a_beast_fights_in_the_realm_the_watch_paid_for():
-    """Dire leaders once counted a realm too low and nests in a low Gu mountain one too high: the doubled damage turned around."""
+    """Dire leaders once counted a realm too low and nests in a low Gun mountain one too high: the doubled damage turned around."""
     from random import Random
     from combat import creatures
     from combat.realm_bands import rank
@@ -192,15 +192,15 @@ def test_a_beast_fights_in_the_realm_the_watch_paid_for():
                 if build := foe.get("build"):
                     card = creatures._built_card(beast.build(**build))
                     assert rank(card["cultivation_level"]) == rank(foe["level"]), (key, level, build)
-                    kinds.add("nest" if build.get("gu") else "leader" if build.get("template") else "plain")
+                    kinds.add("nest" if build.get("gun") else "leader" if build.get("template") else "plain")
     assert kinds == {"nest", "leader", "plain"}
 
 
-def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environment):
+def test_gun_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environment):
     from random import Random
     from combat import creatures
     from app.api import create_app
-    from creation import gu, sheet
+    from creation import gun, sheet
     from creatures import beast
 
     nests, keeper = set(), None
@@ -210,20 +210,20 @@ def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environmen
                 group, _ = foes.group(Random(seed), style, band, 12, "dire", "fight")
                 for foe in group:
                     build = foe.get("build", {})
-                    if build.get("animal") in beast.GU_WILDS:
-                        assert beast.GU_WILDS[build["animal"]]["mountain"] == style["mountain"]
-                    elif "gu" in build and build["gu"] not in nests:
-                        nests.add(build["gu"])
+                    if build.get("animal") in beast.GUN_WILDS:
+                        assert beast.GUN_WILDS[build["animal"]]["mountain"] == style["mountain"]
+                    elif "gun" in build and build["gun"] not in nests:
+                        nests.add(build["gun"])
                         page = creatures.sheet(build)
-                        assert len(page["gu"]) == gu.INDEX["stages"][build["gu"]]["count"]
+                        assert len(page["gun"]) == gun.INDEX["stages"][build["gun"]]["count"]
                         assert page["identity"]["cultivation_level"] <= foe["level"]
-                    elif foe.get("path") == "Gu":
+                    elif foe.get("path") == "Gun":
                         keeper = keeper or foe
     assert nests == set(foes.NESTS["dire"])
-    home = gu.INDEX["mountains"][keeper["mountain"].lower()]
+    home = gun.INDEX["mountains"][keeper["mountain"].lower()]
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
     page = sheet.grown(rules, foes.draft(rules, keeper), "actor:factory.guest-1")[0]
-    own = [gu.KINDS[row["kind"]]["family"] in home for row in page["gu"]]
+    own = [gun.KINDS[row["kind"]]["family"] in home for row in page["gun"]]
     assert sum(own) * 2 > len(own)  # most of them were bred at home
 
 
@@ -278,15 +278,15 @@ def test_finds_reach_the_heros_sheet_and_go_down_with_the_party(tmp_path, monkey
     assert not owned() and saved["bag"]["coin"] == 0 and saved["status"] == "lost"
 
 
-def test_living_gu_of_the_fallen_go_home_with_a_keeper():
-    from creation.gu import KINDS
+def test_living_gun_of_the_fallen_go_home_with_a_keeper():
+    from creation.gun import KINDS
     ranks = [[key for key, row in KINDS.items() if row["rank"] == rank][0] for rank in (1, 2, 3, 4)]
-    stock = {str(i): dict(kind=key) for i, key in enumerate([*ranks, "a Gu from before the book changed"])}
+    stock = {str(i): dict(kind=key) for i, key in enumerate([*ranks, "a Gun from before the book changed"])}
     beast = SimpleNamespace(entity_id="beast", team_id=run.arena.TEAMS[1], current_hp=0)
     engine = SimpleNamespace(state=SimpleNamespace(actors={"beast": beast}), typed_passive_rows={"beast": [dict(block="living_sources", stock=stock)]})
     given = []
     state = SimpleNamespace(combat=SimpleNamespace(_factory_owner_sheet=lambda pid: {}),
-                            agent_seats=SimpleNamespace(table=SimpleNamespace(give_gu=lambda pid, body: given.extend(body["ids"]))))
+                            agent_seats=SimpleNamespace(table=SimpleNamespace(give_gun=lambda pid, body: given.extend(body["ids"]))))
     keeper = dict(id="k", name="Keeper", data={}, body=dict(level=9, pb=3, key="WIS", skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 30), paths={jars.PATH: {}}))
     saved = dict(party=[keeper], bag={})
     everyone_lives = SimpleNamespace(randrange=lambda n: 0)
@@ -298,9 +298,9 @@ def test_living_gu_of_the_fallen_go_home_with_a_keeper():
 
 def test_an_awake_lotus_fills_its_keeper_again():
     """Nectar that a fight has used was gone until the next camp, whatever lotus the keeper bore."""
-    from creation.gu import KINDS
+    from creation.gun import KINDS
     lotus = {row["refills"]: dict(kind=key, rank=row["rank"], awake=True, heart=False) for key, row in KINDS.items() if "refills" in row}
-    sheet = dict(gu=[lotus[2]], identity=dict(cultivation_level=17))
+    sheet = dict(gun=[lotus[2]], identity=dict(cultivation_level=17))
     state = SimpleNamespace(combat=SimpleNamespace(_factory_owner_sheet=lambda pid: sheet))
     keeper = dict(id="k", name="Keeper", data={}, body=dict(level=17, paths={jars.PATH: {}}))
 
@@ -308,7 +308,7 @@ def test_an_awake_lotus_fills_its_keeper_again():
         keeper["data"]["spent"] = {"Nectar": 9}
         return bool(jars.lotus(state, dict(party=[keeper]), rest)) and not keeper["data"]["spent"]
     assert [filled(False), filled(True), filled(True), filled(True)] == [False, True, True, False]  # twice a day, in a rest
-    sheet.update(gu=[lotus["scene"]], identity=dict(cultivation_level=25))
+    sheet.update(gun=[lotus["scene"]], identity=dict(cultivation_level=25))
     assert filled(False)  # the greatest, after every fight
 
 

@@ -571,6 +571,209 @@
    }
   ]
  },
+ "tianxia.talent.shadow.a_knife_in_every_shadow": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "marked shadow mark|obscured|inside shadow anchor"
+  },
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Shadow Mark",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "vs": true,
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        11,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Shadow Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Out of Its Shadow",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_turn"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "pb-1",
+    "range_ft": 60,
+    "range_from_user": true,
+    "exclude_first": true,
+    "requires_state": [
+     "marked shadow mark|obscured|inside shadow anchor"
+    ],
+    "prefer": "all_hostile",
+    "choice_name": "Whose shadow next?",
+    "allow_decline": true,
+    "each": true,
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Shadow Mark",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack",
+         "vs": true,
+         "next": true
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          11,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Shadow Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Out of Its Shadow",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "range_ft": 60,
+    "range_from_user": true,
+    "requires_mark": "Out of Its Shadow",
+    "choice_name": "Beside whom do you end?",
+    "allow_decline": true,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 60,
+      "within_ft_of_target": 5,
+      "sight": false,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.shadow.clinging_silhouette_imprint_1_cp": {
   "activation": {
    "economy": "passive",
@@ -841,7 +1044,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 7,
+         "count": 10,
          "sides": 8
         },
         "flat": 0,
@@ -859,13 +1062,13 @@
          [
           1,
           14,
-          7,
+          10,
           8
          ],
          [
           15,
           40,
-          9,
+          13,
           8
          ]
         ]
@@ -973,7 +1176,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "flat": 0,
@@ -986,7 +1189,21 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
          }
         ],
         "on_success": [
@@ -1093,7 +1310,7 @@
               "type": "damage",
               "applies_to": "target",
               "dice": {
-               "count": 5,
+               "count": 7,
                "sides": 8
               },
               "damage_types": [
@@ -1105,13 +1322,13 @@
                [
                 1,
                 14,
-                5,
+                7,
                 8
                ],
                [
                 15,
                 40,
-                7,
+                8,
                 8
                ]
               ]
@@ -1638,24 +1855,24 @@
        [
         5,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        7,
         8
        ],
        [
         15,
         40,
-        7,
+        9,
         8
        ]
       ],
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       }
      },
@@ -2562,7 +2779,7 @@
        "slashing"
       ],
       "dice": {
-       "count": 12,
+       "count": 25,
        "sides": 10
       }
      },
@@ -2668,7 +2885,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 10,
            "count_formula": null,
            "sides": 8,
            "bonus": null,

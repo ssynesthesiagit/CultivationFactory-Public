@@ -632,6 +632,10 @@ def observation_frame(engine, viewer, candidates, policy):
     prior = known_before.get(viewer.entity_id, NOTHING)
     memory = personal_creatures(engine, viewer, prior['creatures'], since)
     harms = attributed_harms(engine, viewer, prior['harms'], since)
+    from .zones import coming_harm
+    here = point(viewer.position)
+    for zone, damage, cells in coming_harm(engine, viewer):  # the ground tells whoever stands on it
+        harms[zone.zone_id] = {'position': list(here), 'damage': damage, 'sequence': 0, 'cells': [list(point(cell)) for cell in cells], 'complete_boundary': 1}
     # Recheck current visibility after reload; old DIRECT receipts are memories.
     creatures = tuple(KnownCreature(**row) for _, row in sorted(memory.items()))
     from .lighting import declared, seen_level
@@ -651,7 +655,6 @@ def observation_frame(engine, viewer, candidates, policy):
         cover, hazard = engine.grid.terrain_at(position, 'SIMPLE_COVER'), not xyz[2] and xyz[:2] in hazards
         if (lit or cover or hazard) and perceives_cell(engine, viewer, position):
             squares.append(KnownSquare(position=xyz, cover=cover, hazard=hazard, light=seen_level(engine, viewer, position) if lit else None))
-    here = point(viewer.position)
     return OwnKnowledgeFrame(position=here, creatures=creatures, squares=tuple(squares),
                              harms=tuple(ObservedHarm(**h) for _, h in sorted(harms.items())),
                              footprint_offsets=tuple(tuple(cell[i] - here[i] for i in range(3)) for cell in engine._actor_volume(viewer)))

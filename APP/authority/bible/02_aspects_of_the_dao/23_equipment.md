@@ -54,7 +54,7 @@ Designate **Fitted Armor** and choose **1 Mortal Way of Armaments talent** free 
 
 ### Lamellar Flow *(Guard)*
 **Prerequisite:** CL 5+ | **Reaction** | **Trigger:** Take Bludgeoning, Piercing, or Slashing damage in Fitted Armor | **Cost:** 1 CP
-Shift interlocking scales to disperse impact, reducing damage by **`2d8 + PB`** (`3d8 + PB` CL 10, `4d8 + PB` CL 15).
+Shift interlocking scales to disperse impact, reducing damage by **`3d8 + PB`** (`4d8 + PB` CL 10, `5d8 + PB` CL 15).
 
 ### Mirror-Bright Armor *(Guard)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Range:** 30 ft | **Cost:** 1 CP
@@ -74,12 +74,12 @@ Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fa
 **Prerequisite:** CL 10+, *Qi-Conductive Lacing* | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 2 CP
 Awaken Qi channels throughout your Fitted Armor:
 - Once per round when you take **any** damage, reduce it by **`key mod + PB`**.
-- Once per round when a melee attacker hits you, discharge stored kinetic force back for **`3d8 + key mod` Force damage** (`5d8` CL 15) (Constitution save for half).
+- Once per round when a melee attacker hits you, discharge stored kinetic force back for **`4d8 + key mod` Force damage** (`6d8` CL 15) (Constitution save for half).
 
 ### Mountain-Pattern Shell & Iron Rain Readiness *(Guard)*
 **Prerequisite:** CL 10+
 - **Mountain-Pattern Shell:** Medium or Heavy Fitted Armor grants **`+2 AC`** (non-stacking with other persistent Way of Armaments AC bonuses) and **Advantage** vs forced movement and Prone.
-- **Iron Rain Readiness (Reaction, 2 CP):** Trigger: Hit by a ranged attack or fail a Dexterity save against an area effect. Reduce damage by **`3d10 + PB`** (`4d10 + PB` CL 15).
+- **Iron Rain Readiness (Reaction, 2 CP):** Trigger: Hit by a ranged attack or fail a Dexterity save against an area effect. Reduce damage by **`4d10 + PB`** (`5d10 + PB` CL 15).
 
 ### Instant Harness & Underplate Channels
 **Prerequisite:** CL 10+
@@ -94,7 +94,7 @@ Awaken Qi channels throughout your Fitted Armor:
 **Prerequisite:** CL 15+, *Circuit Armor* or *Mountain-Pattern Shell* | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 4 CP
 Lock your Fitted Armor into an immovable immortal citadel:
 - **`+2 AC`**; **Resistance to all Bludgeoning, Piercing, and Slashing damage** (magical and nonmagical) plus **one chosen elemental damage type**; **Immunity** to Prone, forced movement, and critical hits.
-- Once per round when hit in melee, unleash a concussive plate-rebound dealing **`4d10` Force damage** (Strength save for half and pushed 15 feet).
+- Once per round when hit in melee, unleash a concussive plate-rebound dealing **`6d10` Force damage** (Strength save for half and pushed 15 feet).
 
 ### Soul-Sealed Armor, Ancestral Battle Dress & Armor Answers the Soul
 **Prerequisite:** CL 15+
@@ -127,7 +127,7 @@ Lock your Fitted Armor into an immovable immortal citadel:
 
 ### Draw the Laces Tight *(Void Realm, CL 21+)*
 **Bonus Action** | **Requirement:** Fitted Armor | **Cost:** 5 CP | **Duration:** 1 minute
-Choose a willing armored ally within 60 feet. A second set of laces runs from your armor to theirs. While they remain within range, you may use your Armaments Guard Reactions for them as if you wore their armor. Each time you do, both of you gain `4d10` Temporary HP.
+Choose a willing armored ally within 60 feet. A second set of laces runs from your armor to theirs. While they remain within range, you may use your Armaments Guard Reactions for them as if you wore their armor. Each time you do, both of you gain `5d10` Temporary HP.
 
 ---
 

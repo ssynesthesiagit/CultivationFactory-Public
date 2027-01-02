@@ -72,7 +72,7 @@ Crystallize your body, gear, or a touched 5-ft surface into a **Glass Surface**�
 ### Shattering Prism Volley
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Area:** 20-ft cone or 15-ft sphere around a Glass Surface | **Cost:** 4 CP
 Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dexterity save):
-- **Fail:** **`6d8` Slashing/Piercing** (`8d8` CL 10, `10d8` CL 15), **Faultline Mark**, and the area becomes *Shattered Glass Terrain*.
+- **Fail:** **`8d8` Slashing/Piercing** (`9d8` CL 10, `12d8` CL 15), **Faultline Mark**, and the area becomes *Shattered Glass Terrain*.
 - **Success:** Half damage only.
 
 ### Walking Pane Body, Lens of Stored Pressure & Refraction of the Obvious Blow
@@ -84,13 +84,13 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 ### Projected Panes, Mobility & Study
 **Prerequisite:** CL 5+
 - **Pane-Step Projection *(Projected, Raised Pane)*:** Float an unanchored pane within 10 feet (lasts until end of next turn unless anchored).
-- **Glass Road *(Projected, CL 7+, Action, 30 ft, Conc 1 min, 2 CP)*:** Lay a **30×5-ft** road of glass. Crossing enemies save (Dexterity) or take `3d8` Slashing (`5d8` CL 10, `7d8` CL 15) and fall Prone.
+- **Glass Road *(Projected, CL 7+, Action, 30 ft, Conc 1 min, 2 CP)*:** Lay a **30×5-ft** road of glass. Crossing enemies save (Dexterity) or take `4d8` Slashing (`5d8` CL 10, `7d8` CL 15) and fall Prone.
 - **Faultline Transfer & Prism Step:** Bounce another Faultline Mark 5 ft when spending a mark (*Faultline Transfer*); move through allies/panes during *Refracted Step* imposing Disadvantage on the foe's next Opportunity Attack (*Prism Step*).
 - **Wall-Touch Scripture (*Contact Pane*) & Hidden Crack Study (CL 7+):** Expand *Contact Pane* to 2/3/4 squares by Realm; Study through glass adds `+PB` and marks the target.
 
 ### Silver in the Cut
 **Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Duration:** Until the end of your next turn | **Cost:** 4 CP
-You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, taking **6d8 Slashing damage** (`8d8` CL 10, `10d8` CL 15) on a failure or half as much on a success. On a failure, splinters shine through its skin. It sheds Bright Light for 5 feet and gains no benefit from being Hidden or Invisible for the duration. Magical darkness can smother the light.
+You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, taking **8d8 Slashing damage** (`9d8` CL 10, `12d8` CL 15) on a failure or half as much on a success. On a failure, splinters shine through its skin. It sheds Bright Light for 5 feet and gains no benefit from being Hidden or Invisible for the duration. Magical darkness can smother the light.
 
 ---
 
@@ -99,7 +99,7 @@ You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, t
 ### Glass Domain: Court of Visible Faults *(Glass Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP | **Use Limit:** Once per Short Rest
 - Your body and allies' worn gear count as **Glass Surfaces**; allies gain **`+1 AC`** and see through optical illusions inside.
-- Enemies starting their turn inside save (Dexterity) or take **`5d8` Slashing** (`7d8` CL 15), gain a **Faultline Mark**, and suffer **Disadvantage** on Stealth/Hide (half damage on success).
+- Enemies starting their turn inside save (Dexterity) or take **`6d8` Slashing** (`7d8` CL 15), gain a **Faultline Mark**, and suffer **Disadvantage** on Stealth/Hide (half damage on success).
 
 ### Living Pane Sutra & Spell-Line Crack
 **Prerequisite:** CL 10+
@@ -121,7 +121,7 @@ You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, t
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 6 CP | **Use Limit:** Once per Long Rest
 Become a prism of pure cutting clarity (step through reflections rather than flying):
 - **Mirror-Step (Bonus Action, 0 CP):** Teleport up to **60 feet** between any two Glass Surfaces or reflective panes; **Immunity** to Blinded and Slashing; **Resistance** to Radiant, Piercing, and Force; maintain **+2 extra Glass Surfaces**.
-- *Glass Shard* deals **`5d10 + key mod` Slashing/Force**, ignores Half/Three-Quarters Cover, and ricochets off one Glass Surface to strike a second enemy.
+- *Glass Shard* deals **`7d10 + key mod` Slashing/Force**, ignores Half/Three-Quarters Cover, and ricochets off one Glass Surface to strike a second enemy.
 - Enemies within 30 feet that hit you or an ally automatically gain a **Faultline Mark**; whenever you spend a Faultline Mark, one creature within 30 feet either gains **`PB` Temporary HP** or takes **`+PB` bonus Slashing damage**; and trigger **one more Refraction Response per round**, beyond your usual one.
 
 ### Thousand-Pane Palace, Flaw Within the Golden Technique & Glass Coffin

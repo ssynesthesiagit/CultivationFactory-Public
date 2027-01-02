@@ -1,8 +1,8 @@
 ## Seals
 
-Its Gu bind: promises, arrays, locks and laws. What they close stays closed, and what they write is kept.
+Its Gun bind: promises, arrays, locks and laws. What they close stays closed, and what they write is kept.
 
-## Single Gu
+## Single Gun
 
 ### Array Seed   *(Seals, rank 1)*
 A black seed on six legs. It always walks to the middle of a room.
@@ -37,14 +37,14 @@ A pink slug that can say one thing and mean another.
 **Eats:** Honey.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. For one day no oath, contract or vow made with a Gu of rank 3 or lower binds you. You may speak of it and act against it, and nothing happens. Afterwards it binds you again.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. For one day no oath, contract or vow made with a Gun of rank 3 or lower binds you. You may speak of it and act against it, and nothing happens. Afterwards it binds you again.
 
 ### White on Black   *(Seals, rank 3)*
 A black moth that giggles over contracts.
 **Eats:** Ink blots.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. Let it sit overnight on a written agreement that a Gu of rank 3 or lower guards. In the morning one sentence in it reads the other way round, and that is what binds now. It can be done once to each agreement.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. Let it sit overnight on a written agreement that a Gun of rank 3 or lower guards. In the morning one sentence in it reads the other way round, and that is what binds now. It can be done once to each agreement.
 
 ### Array Scroll   *(Seals, rank 4)*
 A brown scroll beetle. It unrolls when you tickle it.
@@ -72,7 +72,7 @@ A white dove as small as a bee. It sits on your lip.
 **Eats:** Nothing but the truth.
 **Part:** You gain 8d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. Promise one thing aloud. Until you have done it, you need no sleep or food for its sake, and once a day you have Advantage on any roll that serves it. If you break the promise, the Gu leaves and takes your voice with it for a year.
+**Called.** *Outside fights.* **Cost:** 1 Honey. Promise one thing aloud. Until you have done it, you need no sleep or food for its sake, and once a day you have Advantage on any roll that serves it. If you break the promise, the Gun leaves and takes your voice with it for a year.
 
 ### Mountain Oath   *(Seals, rank 6)*
 A grey stone with a face. It nods once.
@@ -100,7 +100,7 @@ An amber beetle. It has sat on the same twig since the twig was a tree.
 **Eats:** Resin.
 **Part:** You gain 8d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. Once a month, one thing that a Gu or an art has made and that would pass stays for good: a wall, a light, a disguise, a bridge of ice in summer. It can hold seven such things. Nobody living can be one of them.
+**Called.** *Outside fights.* **Cost:** 1 Honey. Once a month, one thing that a Gun or an art has made and that would pass stays for good: a wall, a light, a disguise, a bridge of ice in summer. It can hold seven such things. Nobody living can be one of them.
 
 ### Thousand Answers   *(Seals, rank 6)*
 A louse in the shape of a key. Next time it is another key.
@@ -114,7 +114,7 @@ A white moth that flies only along lines you drew.
 **Eats:** Chalk from a broken array.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Array Ghost**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 10d8 Force damage. On a hit the target loses 20 feet of Speed until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Array Ghost**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 40 feet. It strikes twice a turn for 10d8 Force damage. On a hit the target loses 20 feet of Speed until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Because   *(Seals, rank 7)*
 A seed that is a tree that is a seed.
@@ -191,7 +191,7 @@ A white moth with a human frown. It has opinions about your drawing.
 **Eats:** Chalk, and being asked first.
 **Part:** The target takes 12d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 500 ft | **Cost:** 4 Honey. It appears in a free space in range for 1 minute: **Array Warden**, Armor Class 12 + your PB, 600 Hit Points, Speed 30 feet. It strikes twice a turn for 10d10 Force damage. On a hit the target has a Speed of 0 and cannot teleport until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 500 ft | **Cost:** 4 Honey. It appears in a free space in range for 1 minute: **Array Warden**, Armor Class 12 + your PB, 600 Hit Points, Speed 30 feet. It strikes twice a turn for 10d10 Force damage. On a hit the target has a Speed of 0 and cannot teleport until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Flat Hand   *(Seals, rank 8)*
 A grey crab, flat as a plate. It presses its claws on things until they stop.

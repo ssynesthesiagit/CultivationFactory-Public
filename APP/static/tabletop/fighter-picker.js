@@ -204,7 +204,7 @@ function neighbour(cards, from, key) {
 
 /**
  * Open the picker.  options: {characters, creatures, credit (whose work the list of creatures builds on), teamName, mode ("MANUAL"|"LOCAL_AUTO"), taken: Set of project ids
- * already on a side, formsOf(kind) -> what each template makes of it, makeCreature(kind, {template, core, divine, cl, labyrinth, gu, mountain}) -> the project id of a new creature, onPick({pid, mode}) -> true when
+ * already on a side, formsOf(kind) -> what each template makes of it, makeCreature(kind, {template, core, divine, cl, labyrinth, gun, mountain}) -> the project id of a new creature, onPick({pid, mode}) -> true when
  * more can be added, onCancel()}.  Nothing is added until a card is picked.
  */
 function open({characters, creatures = [], divinities = {}, parts = [], nests = {}, mountains = [], credit = "", teamName, mode = "MANUAL", taken = new Set(), formsOf, makeCreature, onPick, onCancel}) {
@@ -401,10 +401,10 @@ function open({characters, creatures = [], divinities = {}, parts = [], nests = 
     layer.onchange = () => { part.disabled = !layer.value; };
     if (parts.length) rare.append(layer, part);
     const nest = el("select"), mountain = el("select");
-    nest.replaceChildren(new Option("No Gu in it", ""), ...Object.entries(nests).map(([stage, count]) => new Option(`${stage[0].toUpperCase()}${stage.slice(1)}: ${count} Gu in it`, stage)));
-    mountain.replaceChildren(new Option("Gu of any mountain", ""), ...mountains.map(name => new Option(`Gu of ${name} Mountain`, name)));
-    nest.setAttribute("aria-label", "Gu in this creature");
-    mountain.setAttribute("aria-label", "Mountain the Gu come from");
+    nest.replaceChildren(new Option("No Gun in it", ""), ...Object.entries(nests).map(([stage, count]) => new Option(`${stage[0].toUpperCase()}${stage.slice(1)}: ${count} Gun in it`, stage)));
+    mountain.replaceChildren(new Option("Gun of any mountain", ""), ...mountains.map(name => new Option(`Gun of ${name} Mountain`, name)));
+    nest.setAttribute("aria-label", "Gun in this creature");
+    mountain.setAttribute("aria-label", "Mountain the Gun come from");
     mountain.disabled = true;
     nest.onchange = () => { mountain.disabled = !nest.value; };
     if (mountains.length) rare.append(nest, mountain);
@@ -416,7 +416,7 @@ function open({characters, creatures = [], divinities = {}, parts = [], nests = 
       const [grown, divine] = core.value.split(".");
       step.inert = true;  // one press makes one creature
       const build = kind.great ? {core: "base"} : {template: remembered.template, core: divine ? "base" : grown, divine, cl: Number(practice.value) || 0};
-      const pid = await makeCreature(kind, {...build, gu: nest.value || undefined, mountain: nest.value && mountain.value || undefined,
+      const pid = await makeCreature(kind, {...build, gun: nest.value || undefined, mountain: nest.value && mountain.value || undefined,
         labyrinth: layer.value ? {state: layer.value, part: part.value || null} : undefined});
       step.inert = false;
       if (pid) { turnTo(false); take(pid); }

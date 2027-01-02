@@ -87,7 +87,7 @@ Flash-ignite that wax. The triggering creature makes a Dexterity save:
 
 ### Seal Wound
 **Bonus Action** | **Range:** Touch | **Cost:** 1 CP
-Coat a wound in warm medicinal wax. The target gains **Temporary HP** equal to `1d8 + PB + key mod` (scales to `2d8` at CL 5, `3d8` at CL 10, `4d8` at CL 15) and immediately gets a new save with Advantage to end any bleeding or ongoing wound damage.
+Coat a wound in warm medicinal wax. The target gains **Temporary HP** equal to `1d8 + PB + key mod` (scales to `3d8` at CL 5, `4d8` at CL 10, `5d8` at CL 15) and immediately gets a new save with Advantage to end any bleeding or ongoing wound damage.
 
 ### Waxen Shell
 **Bonus Action** | **Range:** Touch | **Duration:** 1 minute | **Cost:** 1 CP
@@ -128,7 +128,7 @@ Sculpt a physical wax mask or scar prosthetic. The wearer gains **Advantage** on
 ### Wax Cage *(Mold Talent)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Snap scalding bars of Set Wax around one Huge or smaller creature. The target makes a Dexterity save:
-- **Fail:** Take **`4d8` Fire or Bludgeoning damage** (`6d8` at CL 10, `8d8` at CL 15) and become **Restrained** inside the cage (also **Impressed**). The target can spend an Action to break free (Strength or Dexterity check vs DC) or smash the cage (Set Wax HP).
+- **Fail:** Take **`5d8` Fire or Bludgeoning damage** (`8d8` at CL 10, `10d8` at CL 15) and become **Restrained** inside the cage (also **Impressed**). The target can spend an Action to break free (Strength or Dexterity check vs DC) or smash the cage (Set Wax HP).
 - **Success:** Half damage and pushed 5 feet clear of the cage.
 
 ### Searing Seal *(Wick Talent)*
@@ -139,7 +139,7 @@ Detonate a Wax Seal on an enemy with focused heat. The target makes a Constituti
 
 ### Molten Snare *(Mold Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +1 CP *(paid when casting Mold Wax — Soft Spread)*
-Heat your Soft Spread (or a failed *Adhesive Pool* / *Wax Cage* snare) to a rolling boil. Once per turn when an enemy enters, moves inside, or starts its turn in the area, it makes a Dexterity save: **Fail** = **`3d8` Fire damage** (`5d8` at CL 10, `7d8` at CL 15) and Speed halved until the start of its next turn; **Success** = half damage. In addition, until the start of your next turn, any affected creature takes **`PB` Fire damage** every time it moves willingly or is moved through the wax.
+Heat your Soft Spread (or a failed *Adhesive Pool* / *Wax Cage* snare) to a rolling boil. Once per turn when an enemy enters, moves inside, or starts its turn in the area, it makes a Dexterity save: **Fail** = **`4d8` Fire damage** (`6d8` at CL 10, `8d8` at CL 15) and Speed halved until the start of its next turn; **Success** = half damage. In addition, until the start of your next turn, any affected creature takes **`PB` Fire damage** every time it moves willingly or is moved through the wax.
 
 ### Tempered Sealant *(Temper Talent)*
 **Prerequisite:** CL 5+ | **Passive**
@@ -180,20 +180,20 @@ Summon **6 floating candles** you can move 30 feet each as a Bonus Action. Allie
 Fill the battlefield with floating wax seals, candlelight, and shifting pools of molten wax.
 - **You and Allies:** Ignore Wax difficult terrain, reduce forced movement by **15 feet**, and start each turn inside with **Temporary HP equal to `2 × PB`**.
 - **Enemies:** Treat the area as **Soft Wax** (difficult terrain; automatically **Impressed**). When an enemy starts its turn inside, it makes a Dexterity save:
-  - **Fail:** Take **`5d8` Fire damage** (`7d8` CL 15), receive an automatic **Clinging Seal** (0 CP), and have **Speed reduced by 15 feet** until the start of its next turn.
+  - **Fail:** Take **`6d8` Fire damage** (`7d8` CL 15), receive an automatic **Clinging Seal** (0 CP), and have **Speed reduced by 15 feet** until the start of its next turn.
   - **Success:** Half damage only.
 
 ### Wax Tomb *(Seal Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 Entomb one Huge or smaller creature in a thick wax sarcophagus. The target makes a Dexterity save:
-- **Fail:** Take **`6d8` Fire or Bludgeoning damage**, become **Restrained and Blinded**, and take `3d8` Fire damage at the start of each of its turns. It may use its Action to make a Strength save to shatter out (or the tomb can be broken as Tempered Set Wax). You may **Kindle** the tomb as a Bonus Action to end it early in an `8d8` Fire burst (Dex save half).
+- **Fail:** Take **`8d8` Fire or Bludgeoning damage** (`11d8` CL 15), become **Restrained and Blinded**, and take `3d8` Fire damage (`4d8` CL 15) at the start of each of its turns. It may use its Action to make a Strength save to shatter out (or the tomb can be broken as Tempered Set Wax). You may **Kindle** the tomb as a Bonus Action to end it early in an `8d8` Fire burst (Dex save half).
 - **Success:** Half initial damage and its space becomes **Soft Wax**.
 - *(Mercy: A creature dropped to 0 HP by the first blow is stable.)*
 
 ### Hundred-Seal Conflagration *(Wick Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 3 CP
 Ignite all your Wax Seals in range, all your Candles and Wax forms, or both. Every enemy within 15 feet of one of them saves once (Dexterity):
-- **Fail:** Take **`8d8` Fire damage** (`10d8` at CL 15), are pushed **15 feet**, and become **Impressed** (if bearing a seal that detonated, they have **Disadvantage** on the save).
+- **Fail:** Take **`9d8` Fire damage** (`12d8` at CL 15), are pushed **15 feet**, and become **Impressed** (if bearing a seal that detonated, they have **Disadvantage** on the save).
 - **Success:** Half damage only.
 
 ### Living Wax Form
@@ -201,14 +201,14 @@ Ignite all your Wax Seals in range, all your Candles and Wax forms, or both. Eve
 Turn your own body into cultivated wax. Pick one stance on activation (switch stance as a Bonus Action for 0 CP):
 - **Soft Body:** Pass through 1-inch gaps, **Immunity to Grappled and Restrained**, and **Resistance to Bludgeoning and Piercing damage**.
 - **Set Body:** Gain **`3 × CL` Temporary HP** (refreshes `PB` at start of each turn), **+2 AC**, and **Immunity to forced movement and Prone**.
-- **Wick Body:** Enemies hitting you in melee take **`3d8 + key mod` Fire damage** (`4d8` CL 15) and become **Impressed**; your *Scalding Wax* adds `+3d8` Fire damage (`+4d8` CL 15).
+- **Wick Body:** Enemies hitting you in melee take **`4d8 + key mod` Fire damage** (`5d8` CL 15) and become **Impressed**; your *Scalding Wax* adds `+4d8` Fire damage (`+5d8` CL 15).
 
 ### Procession of Wax Attendants *(Effigy Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 10 minutes *(or 1 hour outside combat)* | **Cost:** 3 CP
 Shape **3 Small combat-capable wax attendants** (act immediately after your turn; one Bonus Action commands all three to Attack, Help, Dash, Disengage, place a seal, or carry objects).
 - **Stats (each):** AC `13 + PB` · HP `3 × CL` · Speed `30 ft`.
 - **Wax Grasp:** Cultivation Attack; Hit deals `1d10 + key mod` (`2d10` CL 15) Fire or Bludgeoning damage and applies **Impressed**.
-- **Molten Burst:** When destroyed or kindled, explodes in a 10-foot radius (`5d8` Fire, `7d8` CL 15, Dex save half).
+- **Molten Burst:** When destroyed or kindled, explodes in a 10-foot radius (`6d8` Fire, `9d8` CL 15, Dex save half).
 
 ### Palace Raised From One Drip, Effigy of the Absent, Unmelting Scripture & Sealed Archive
 **Prerequisite:** CL 10+
@@ -225,14 +225,14 @@ Shape **3 Small combat-capable wax attendants** (act immediately after your turn
 **Prerequisite:** CL 15+ | **Action or Bonus Action** | **Duration:** 10 minutes *(or 1 hour out of combat, no Concentration)* | **Cost:** 4 CP
 Surround yourself with orbiting wax masks, legal name-plaques, and living sealing molds (grounded master of form and evidence—no flight):
 - **Immunity to Fire, Grappled, Restrained, and Prone**; **Resistance to Bludgeoning, Piercing, and Slashing**; all your wax is automatically **Unmelting**.
-- **False-Face Counter *(Reaction when hit)*:** Shatter one orbiting wax mask to reduce the incoming damage by **`4d10 + key mod`** and render the attacker **Impressed** until the end of your next turn.
+- **False-Face Counter *(Reaction when hit)*:** Shatter one orbiting wax mask to reduce the incoming damage by **`5d10 + key mod`** and render the attacker **Impressed** until the end of your next turn.
 - **Instant Seal & Mask:** Create a *Wax Mask* as an **Action**; once per turn use **Press Seal** (no Action) or **Kindle Wax** (Bonus Action) for **0 CP**, and gain Advantage on all disguise, seal-analysis, and identity checks (reroll 1 failed social/ceremonial Charisma check during the duration).
 
 ### Waxen City of One Breath *(Sovereign Mold)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 10 minutes | **Cost:** 5 CP
 Exhale a tidal wave of living wax that sculpts the battlefield into a sealed district. Choose up to **four architectural features** (ramparts with Three-Quarters Cover, elevated bridges, sealed gates, healing alcoves granting `3 × PB` Temp HP on entry, or Witness-sealed walls).
 - **Allies** move freely across candle roads and gain **+2 AC** while adjacent to your wax structures.
-- **Enemies** treat the district as difficult terrain and are automatically **Impressed**. Once per turn on entry or turn start, enemies make a Dexterity save: **Fail** = **`7d8` Fire or Bludgeoning damage** and **Restrained** until the start of their next turn; **Success** = half damage.
+- **Enemies** treat the district as difficult terrain and are automatically **Impressed**. Once per turn on entry or turn start, enemies make a Dexterity save: **Fail** = **`8d8` Fire or Bludgeoning damage** and **Restrained** until the start of their next turn; **Success** = half damage.
 
 ### Sovereign Seal of the Chosen Shape *(Seal Talent)*
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP

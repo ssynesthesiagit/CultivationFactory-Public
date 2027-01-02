@@ -3963,7 +3963,7 @@
     "applies_to": "self",
     "duration": "one_minute",
     "rule": {
-     "no_weapon_attacks": true,
+     "no_attacks": "weapon",
      "bars_damage_types": [
       "acid",
       "bludgeoning",

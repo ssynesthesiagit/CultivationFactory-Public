@@ -76,6 +76,22 @@ def _scale(rows: Any, sides: int, extra: int) -> None:
             _scale(row.get(key), sides, extra)
 
 
+def per_unit_rows(row: dict[str, Any], total: int, numbers: dict[str, int]) -> list[dict[str, Any]]:
+    """The ``effects`` of a row, grown by its ``per_unit`` dice for every unit spent."""
+    from .typed_amounts import by_cl
+
+    per, rows = row.get("per_unit") or {}, copy.deepcopy(row.get("effects") or [])
+    _scale(rows, int(per.get("sides") or 0), min(total, per.get("most", total)) * by_cl(per.get("count_by_cl"), numbers, per.get("count", 1)))
+    return rows
+
+
+def scaled(ctx: Any, row: dict[str, Any], total: int) -> None:
+    """Run ``per_unit_rows``; they read the number as ``pool_spent``."""
+    from .typed_executor import run_effects
+
+    run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": total}}), per_unit_rows(row, total, ctx.numbers))
+
+
 def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
     """How many units beyond the counted cost this use spends: the player's answer through the shared
     choice transport, the largest amount for an automated actor, and never above the cap."""
@@ -100,7 +116,7 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies.
     A resource_id of "held_in_<state>" spends a stored amount instead of pool points. ``choose`` False: as much as it can, nobody is asked.
     "reserve": {"amount": 2, "on_fail": [...]} spends those extra units on a replacement for the save's damage."""
-    from .typed_executor import active, pool_of, run_effects
+    from .typed_executor import active, pool_of
     from .save_context import pick
 
     holder = ctx.targets[0] if row.get("from") == "target" and ctx.targets else ctx.actor
@@ -129,16 +145,12 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     elif extra > 0:
         ctx.engine._spend_resource(holder, resource, extra, ctx.source)
     spent = counted + extra
-    per = row.get("per_unit") or {}
-    rows = copy.deepcopy(row.get("effects") or [])
     reserve = row.get("reserve")
     if reserve and extra >= reserve["amount"] and pick(ctx.engine, holder, "reserve", ctx.action.display_name, [reserve["label"]], subject=holder):
-        rows[0]["on_fail"][:1] = reserve["on_fail"]
-    else:
-        _scale(rows, int(per.get("sides") or 0), int(per.get("count") or 1) * spent)
-    # Publish the total to the nested effects as the formula variable ``pool_spent`` in their context
-    # numbers (a child context, so the caller's numbers and any later effects keep their own values).
-    run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spent}}), rows)
+        effects = copy.deepcopy(row["effects"])
+        effects[0]["on_fail"][:1] = reserve["on_fail"]
+        row = {"effects": effects}
+    scaled(ctx, row, spent)
 
 
 # Temporary represented-pool capacity, bound to an explicit condition anchor.

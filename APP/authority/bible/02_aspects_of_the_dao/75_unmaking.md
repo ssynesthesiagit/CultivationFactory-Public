@@ -68,7 +68,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 
 ### First & Second Ruin Forms
 **Prerequisite:** CL 5+
-- **First Ruin Form: External Vessel Mandate *(Bonus Action, 1 min, 1 CP)*:** Add **`+2d8` Ruin** on a weapon hit 1/turn. Whenever your vessel would gain Crack, roll a d6: `5–6` negates it.
+- **First Ruin Form: External Vessel Mandate *(Bonus Action, 1 min, 1 CP)*:** Add **`+3d8` Ruin** on a weapon hit 1/turn. Whenever your vessel would gain Crack, roll a d6: `5–6` negates it.
 - **Second Ruin Form: Black Palm Vessel *(Prereq: Black-Vein Palm, Bonus Action, 1 min, 1 CP)*:** Your Unarmed Strikes deal **Ruin damage**, add **`+2d10` Ruin** (1/turn), and Internal *Ruin Channel* adds **`+PB`**.
 
 ### Foundation Ruin & Anti-Structure Arts
@@ -87,14 +87,14 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 
 ### Third & Fourth Ruin Forms
 **Prerequisite:** CL 10+
-- **Third Ruin Form: Severing Wave *(Prereq: Ruin Wave, Action, 60-ft line × 10 ft wide, 2 CP)*:** Dex save (`12d8` Ruin, half on save) + **cannot regain HP or CP** until end of next turn (no HP recovery for 1 round on save); objects, Barriers, constructs, and temporary qi structures in the line take **`24d8` Ruin** automatically (double damage).
+- **Third Ruin Form: Severing Wave *(Prereq: Ruin Wave, Action, 60-ft line × 10 ft wide, 2 CP)*:** Dex save (`12d8` Ruin, `15d8` CL 15, half on save) + **cannot regain HP or CP** until end of next turn (no HP recovery for 1 round on save); objects, Barriers, constructs, and temporary qi structures in the line take **`24d8` Ruin** automatically (double damage).
 - **Fourth Ruin Form: Black-Vein Body *(Prereq: Second Ruin Form, Bonus Action, 1 min, 2 CP)*:** Gain **Resistance to Necrotic and Force**, melee/unarmed attacks deal Ruin damage and add **`+4d10` Ruin** (1/turn), and melee attackers take **`PB` Ruin** recoil.
 
 ### Core Unraveling & Execution
 **Prerequisite:** CL 10+
-- **Lattice Unraveling *(Action, 90 ft, 2 CP)*:** Unmaking Check vs a Formation node, ward, Barrier, or non-Secret ongoing effect to **suppress it** until your next turn (on a failed check, the effect is not suppressed but still takes **`4d10` Ruin damage** if it has HP or structure, and you gain **1 Black Vein Strain**)—or blast a Construct/creature directly for **`8d10` Ruin** + Disadvantage on its next check.
-- **Hollowing Field *(Action, 90 ft, 20-ft radius, Conc 1 min, 2 CP)*:** Enemies entering/starting turn make a Con save or take **`5d8` Ruin** (half on save) and **cannot regain HP** until your next turn. Objects, Barriers, temporary qi structures, and summoned constructs inside have **Vulnerability to your Ruin damage**.
-- **Unmake the Answer *(Reaction, 60 ft, 2 CP)*:** When a foe raises a Barrier, shield, summon or defensive buff, make an Unmaking Check. On success the defense **Cracks** and breaks on its first hit. Beat the DC by **5** to shatter it at once or deal **`5d10` Ruin** to its creator.
+- **Lattice Unraveling *(Action, 90 ft, 2 CP)*:** Unmaking Check vs a Formation node, ward, Barrier, or non-Secret ongoing effect to **suppress it** until your next turn (on a failed check, the effect is not suppressed but still takes **`4d10` Ruin damage** if it has HP or structure, and you gain **1 Black Vein Strain**)—or blast a Construct/creature directly for **`8d10` Ruin** (`10d10` CL 15) + Disadvantage on its next check.
+- **Hollowing Field *(Action, 90 ft, 20-ft radius, Conc 1 min, 2 CP)*:** Enemies entering/starting turn make a Con save or take **`5d8` Ruin** (`6d8` CL 15) (half on save) and **cannot regain HP** until your next turn. Objects, Barriers, temporary qi structures, and summoned constructs inside have **Vulnerability to your Ruin damage**.
+- **Unmake the Answer *(Reaction, 60 ft, 2 CP)*:** When a foe raises a Barrier, shield, summon or defensive buff, make an Unmaking Check. On success the defense **Cracks** and breaks on its first hit. Beat the DC by **5** to shatter it at once or deal **`7d10` Ruin** (`9d10` CL 15) to its creator.
 - **Execution Through the Fault *(2 CP + Overdraw vs Bloodied foe)*:** Replace normal Overdraw with **`+10d8` Ruin**, then suffer **Ruin Backlash**. If this drops the target to **0 HP**, clear **2 Black Vein Strain** (otherwise you cannot heal until end of next turn).
 - **Crack the Name of the Tool *(Spirit Awakening or GM permission)*:** Damaging a summon, puppet, clone, or spirit vessel forces a Wis save or Disadvantage on attacks, form-maintenance saves, and command checks until end of next turn.
 
@@ -104,7 +104,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 
 ### Fifth & Sixth Ruin Forms
 **Prerequisite:** CL 15+
-- **Fifth Ruin Form: Domain of Collapse *(Prereq: Hollowing Field, Action, 60-ft Emanation, Conc 1 min, 4 CP)*:** Enemies inside cannot heal on any turn they take Ruin damage from you; temporary qi structures, summoned constructs, Barriers, wards, and non-Secret defensive effects inside take **`4d10` Ruin** (minimum your **CL**) automatically at the start of each of your turns; once per turn when you deal Ruin damage to a creature in the area, add **`+4d10` Ruin damage**; and whenever a hostile creature casts, activates a cultivated technique, or sustains Concentration inside, it must make a Constitution save or take **`PB`d10 Ruin damage** (half on success).
+- **Fifth Ruin Form: Domain of Collapse *(Prereq: Hollowing Field, Action, 60-ft Emanation, Conc 1 min, 4 CP)*:** Enemies inside cannot heal on any turn they take Ruin damage from you; temporary qi structures, summoned constructs, Barriers, wards, and non-Secret defensive effects inside take **`5d10` Ruin** (minimum your **CL**) automatically at the start of each of your turns; once per turn when you deal Ruin damage to a creature in the area, add **`+5d10` Ruin damage**; and whenever a hostile creature casts, activates a cultivated technique, or sustains Concentration inside, it must make a Constitution save or take **`PB`d10 Ruin damage** (half on success).
 - **Sixth Ruin Form: Star-Sundering Cut *(Prereq: Third Ruin Form, Action, 300-ft line × 10 ft wide, 5 CP, 1/LR)*:** Dex save (`24d10` Ruin, half on save, plus **`+8d10` bonus Ruin damage** against summoned constructs, puppet bodies, temporary clones, projected vessels, and non-true bodies) + **cannot regain HP or CP** until end of next turn; objects, Barriers, doors, siege engines, temporary qi structures, and non-Secret constructs in the line take **`24d10` Ruin damage automatically (no save)**, and summons, clones, puppets, and temporary Barriers reduced to 0 HP are **erased cleanly**. *(Inflicts 2 Black Vein Strain on release.)*
 
 ### Sovereign Ruin Arts
@@ -130,7 +130,7 @@ Point at one creature, Barrier, Construct, Formation node, or vessel—for one t
 
 ### Pay with the Hilt *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** a melee attack hits you while you hold an External Channel with at least 1 Crack | **Cost:** 5 CP
-Take the blow on the fault. Your Channel gains 1 Crack and you reduce the damage by `6d10`. If the Channel breaks from that Crack, negate the hit entirely and immediately charge one fist with *Ruin Channel* for free.
+Take the blow on the fault. Your Channel gains 1 Crack and you reduce the damage by `9d10`. If the Channel breaks from that Crack, negate the hit entirely and immediately charge one fist with *Ruin Channel* for free.
 
 ---
 

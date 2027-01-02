@@ -1,8 +1,9 @@
 """Bounded compiler hints for executable typed riders, in policy points.
 
 This is deliberately not damage or an expected-value calculation. It considers
-one recipient and one forthcoming opportunity, never multiplies by duration,
-attack count or repeat count, and keeps the strongest contribution per family.
+one recipient and one forthcoming opportunity, never multiplies by attack count or
+repeat count, and keeps the strongest contribution per family. What weakens an
+enemy for a minute counts twice (STAYS): a fight still has about that many turns.
 The controller must still establish whether a particular recipient needs the
 benefit. No engine state or typed data is changed.
 
@@ -44,6 +45,7 @@ controller's own context does not yet carry.
 """
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from typing import Any
 
@@ -55,7 +57,7 @@ MAX_EFFECT_DEPTH = 12
 MAX_EFFECT_ROWS = 256
 # Distinct complete outcomes kept while reading gates; see bounded() below.
 MAX_MOVEMENT_OUTCOMES = 16
-FAMILY_CAPS = {"condition_or_mode": 8, "next_bonus": 6, "movement": 4,
+FAMILY_CAPS = {"condition_or_mode": 8, "weakness": 4, "next_bonus": 6, "movement": 4,
                "reaction_setup": 4}
 # Admission estimates, not measured hit/save/trigger probabilities.
 BRANCH_CHANCE = Fraction(1, 2)
@@ -71,6 +73,17 @@ LASTING_KINDS = frozenset({
     "healing_reduction", "immunity", "mark", "on_event", "ongoing", "path_passive", "reaction_denied", "resistance",
     "rider_damage_state", "roll_modifier", "singleton_benefit", "speed", "stance", "state", "summon", "temp_hp", "zone"})
 FREE_GIFTS = frozenset({"extra_targets", "general_flight", "zone"})  # the free buttons worth pressing for themselves; the others switch something over
+# What a rule costs the creature that bears it in one turn, whichever row carries it: a condition (Silenced, Disarmed by name),
+# a state, an ongoing effect or a mark.
+RULE_HARM = {
+    "no_actions": 8, "no_attacks": 6, "speed_zero": 4, "no_cp_spend": 4, "items_suppressed": 4, "deepens": 4, "one_act": 4, "disarmed": 4, "weapon_damage_halved": 4,
+    "bars_system": 4, "no_reactions": 3, "no_bonus_actions": 3, "silenced": 3, "healing_denied": 3, "suppresses": 3, "cp_cap": 3,
+    "no_concentration": 3, "no_cp_regain": 2, "healing_halved": 2, "speed_halved": 2, "cost_plus": 2, "bars_techniques": 2, "bars_features": 2,
+    "flight_disabled": 2, "no_approach": 2, "held_to_nearest_foe": 2, "immunity_as_resistance": 2, "shield_useless": 2, "ranged_attacks_have": 2,
+    "healing_minus_source_pb": 1, "temp_hp_denied": 1, "no_ally_help": 1, "no_benefit_from": 1, "no_invisible": 1, "no_teleport": 1, "no_dash": 1,
+    "no_opportunity_attacks": 1, "cant_hear": 1}
+WEAKENS = {"ability_lockout": 4, "suppress_system": 4, "healing_reduction": 2, "suppress_resistance": 2, "held_at_distance": 2, "mark": 2}
+STAYS = 2  # a weakness that lasts a minute, against one that is gone with the next turn; halfway between with a save each turn
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")
 _NO_STOP: frozenset[str] = frozenset()
 _FRIENDLY_TARGETS = {"SELF", "ALLY_OR_SELF"}
@@ -131,9 +144,11 @@ def _useful(effect: dict[str, Any], target_kind: str, *, harmful: bool,
 def _condition_rule(effect: dict[str, Any]) -> dict[str, Any]:
     from .typed_executor import rules
 
-    name = effect.get("condition")
+    name = effect.get("condition") or effect.get("base_condition")
     table = rules().get("conditions") or {}
     rule = table.get(name.lower()) if isinstance(name, str) else None
+    if effect["type"] == "ongoing":  # it carries its own rule, on top of the condition it goes by
+        return {**(rule or {}), **(effect.get("rule") or {})}
     if not isinstance(rule, dict):
         return {}
     own = effect.get("condition_data")
@@ -146,14 +161,22 @@ def _condition_rule(effect: dict[str, Any]) -> dict[str, Any]:
     return rule
 
 
-def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, Any]) -> int:
+def stays(effect: dict[str, Any]) -> Fraction:
+    """How much more a weakness is worth than one for a single turn, by the time its row states."""
+    clock = str(effect.get("expires_on") or effect.get("duration") or "turn").lower()
+    if re.search("turn|round|instant|special|attack|standing|escape", clock):
+        return Fraction(1)
+    return Fraction(1 + STAYS, 2) if effect.get("repeat_save") else Fraction(STAYS)
 
+
+def _rule_points(rule: dict[str, Any]) -> tuple[int, int]:
+    """(harm, benefit) of a rule to the creature that bears it: its strongest clause of each kind."""
     # These are executable flags. Presentation-only pill_tone/effect_kind and
     # the prose _rule do not demonstrate an implemented combat benefit.
-    harm = max((points for key, points in (("no_actions", 8), ("speed_zero", 4), ("no_reactions", 3),
-                ("no_dash", 1), ("no_teleport", 1), ("cant_hear", 1), ("no_cp_regain", 2), ("no_cp_spend", 4),
-                ("healing_halved", 2)) if rule.get(key) is True), default=0)
-    harm = max(harm, 4 if rule.get("items_suppressed") else 0)
+    harm = max((points for key, points in RULE_HARM.items() if rule.get(key)), default=0)
+    harm = max(harm, *(-_integer(rule.get(key)) for key in ("attack_penalty", "save_penalty")))
+    if (rule.get("save_against") or {}).get("mode") == "DISADVANTAGE":
+        harm = max(harm, 2)
     benefit = 1 if rule.get("ignore_difficult") is True else 0
     # attacks_others_have is read from the base table only; arbitrary condition
     # data does not implement it. Leave that narrower rule unvalued here.
@@ -177,6 +200,11 @@ def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, A
         harm = max(harm, 2)
     elif rule.get("concentration_mode") == "ADVANTAGE":
         benefit = max(benefit, 2)
+    return harm, benefit
+
+
+def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, Any]) -> int:
+    harm, benefit = _rule_points({str(effect.get("condition") or effect.get("base_condition")).lower(): True, **rule})
     # Mixed harmful/beneficial conditions are not a self-buff opportunity. The
     # strongest adverse flag sets the value when imposed on an enemy.
     if harm:
@@ -187,6 +215,21 @@ def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, A
             return 0
         return benefit
     return 0
+
+
+def _weakness(effect: dict[str, Any], target_kind: str) -> tuple[str, int, bool]:
+    """(family, points, whether it waits for one roll) of any other row that weakens whom it is laid on."""
+    kind = effect["type"]
+    if kind in ("state", "mark") and isinstance(effect.get("rule"), dict) and (harm := _rule_points(effect["rule"])[0]):
+        family, points, waits = "condition_or_mode", harm, False
+    elif kind == "ac_bonus":
+        family, points, waits = "weakness", -_integer(effect.get("flat") or effect.get("amount")), False
+    elif kind in ("roll_modifier", "next_d20_mode"):
+        less = effect.get("mode") == "DISADVANTAGE" or str(effect.get("amount")).startswith("-")
+        family, points, waits = "weakness", 4 * less, kind == "next_d20_mode" or effect.get("consume") == "next"
+    else:
+        family, points, waits = "weakness", WEAKENS.get(kind, 0), False
+    return family, points if _useful(effect, target_kind, harmful=True, defaults_to_target=kind != "state") else 0, waits
 
 
 def _mode_value(effect: dict[str, Any], target_kind: str, source_id: str | None) -> int:
@@ -261,7 +304,8 @@ def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy
     if any((row.get("rule") or {}).get("speed_zero") and row.get("applies_to") == "self" and not str(row.get("duration")).endswith("next_turn")
            for row in typed.get("effects") or ()):
         return 0
-    rows = [row for row in typed.get("effects") or () if not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
+    rows = [row for row in typed.get("effects") or () if "records" not in row  # taking note of something changes nothing yet
+            and not (target_kind == "HOSTILE_ENTITY" and row.get("type") == "choose_willing")]
     if not typed.get("zone_spec") and not effect_kinds(rows) & (FREE_GIFTS if economy == "none" else LASTING_KINDS):
         return 0
     paid = LASTING_WORTH_PER_POINT * sum(int(cost) for _pool, cost in costs)
@@ -269,8 +313,9 @@ def lasting_worth(typed: dict[str, Any], costs: Any, damage: int = 0, *, economy
 
 
 def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "action",
-                           setting_only: bool = False, source_id: str | None = None) -> int:
+                           setting_only: bool = False, source_id: str | None = None, lasting: bool = True) -> int:
     """Return 0..MAX_RIDER_UTILITY using only supported compiled typed semantics.
+    ``lasting``: False where the caller prices the time itself (the makers of techniques and Immortal Arts).
 
     Call after action/weapon/augment transforms. Pass the action's target_kind
     and economy; never send setting/manual/inert rows to the controller. This
@@ -524,12 +569,24 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                 gate = alternatives(walk(effect.get("effects"), depth + 1, nested), Bundle())
                 families, moves = fold(gate, families, moves)
                 continue
-            if kind == "weapon_method":
+            if kind == "choose_effects":  # whichever of them does the most
+                options = [walk(option.get("effects"), depth + 1, aimed) for option in effect.get("options") or () if isinstance(option, dict)]
+                if options:
+                    families, moves = fold(max(options, key=lambda one: sum(one.families.values())), families, moves)
+                continue
+            if kind == "if_target_state":  # one side of the coin or the other
+                gate = alternatives(walk(effect.get("effects"), depth + 1, aimed), walk(effect.get("otherwise"), depth + 1, aimed))
+                families, moves = fold(gate, families, moves)
+                continue
+            if kind == "extra_targets" and effect.get("who") == "hostile" or kind == "each_area" and effect.get("occupants") == "enemy":
+                families, moves = fold(walk(effect.get("effects"), depth + 1, "HOSTILE_ENTITY"), families, moves)
+                continue
+            if kind in ("weapon_method", "rider_repeat_group"):
                 families, moves = fold(walk(effect.get("effects"), depth + 1, aimed),
                                        families, moves)
                 continue
             family, value, opportunity, who = "", 0, False, ""
-            if kind == "condition":
+            if kind in ("condition", "ongoing"):
                 if isinstance(effect.get("condition"), str) and effect["condition"].lower() in removed_conditions:
                     continue
                 rule = _condition_rule(effect)
@@ -538,6 +595,10 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                     who = _recipient(effect, aimed, defaults_to_target=True)
                     if who:
                         moves = stop(moves, who)
+            elif kind in ("state", "ongoing") and isinstance(effect.get("rule"), dict) and _useful(effect, aimed, harmful=True):
+                family, value = "condition_or_mode", _condition_value(effect, aimed, effect["rule"])  # a hold with a name of its own
+                if effect["rule"].get("speed_zero") is True:
+                    moves = stop(moves, "foe")
             elif kind in ("advantage", "disadvantage"):
                 if len(modes.get(_mode_signature(effect, aimed, source_id), ())) > 1:
                     continue  # opposing modes for this same forthcoming roll cancel
@@ -586,8 +647,12 @@ def estimate_rider_utility(typed: Any, *, target_kind: str, economy: str = "acti
                 family, value = "condition_or_mode", 6 if effect.get("applies_to") != "self" else 0
             elif kind == "prepare_attack":
                 family, value, opportunity = "reaction_setup", 4, True
+            elif kind in WEAKENS or kind in ("state", "ac_bonus", "roll_modifier", "next_d20_mode"):
+                family, value, opportunity = _weakness(effect, aimed)
             if family and value > 0:
                 points = Fraction(min(value, FAMILY_CAPS[family]))
+                if lasting and _recipient(effect, aimed, defaults_to_target=True) == "foe":
+                    points *= stays(effect)
                 if opportunity:
                     points *= NEXT_OPPORTUNITY
                 if family == "reaction_setup" and economy == "action":

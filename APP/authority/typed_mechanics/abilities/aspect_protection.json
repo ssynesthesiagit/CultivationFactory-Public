@@ -2612,7 +2612,7 @@
        "force"
       ],
       "dice": {
-       "count": 4,
+       "count": 10,
        "sides": 10
       }
      }
@@ -3340,6 +3340,170 @@
     "applies_to": "ally",
     "flat": 5,
     "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.protection.every_crack_is_signed": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "target": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "every_crack_is_signed",
+    "label": "Every Crack Is Signed",
+    "applies_to": "self",
+    "duration": "concentration",
+    "worth": {
+     "tenths": 5,
+     "each": true,
+     "foe_within_ft": 60
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An attack hits a bearer of your Aegis",
+     "trigger_reading": {
+      "kind": "ally_hit",
+      "includes_self": true,
+      "range_ft": 60,
+      "where": {
+       "while": "every_crack_is_signed",
+       "subject": "marked Aegis"
+      }
+     }
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "ally",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ],
+      "formula": "pb"
+     },
+     {
+      "type": "mark",
+      "mark": "Signed Crack",
+      "applies_to": "attacker",
+      "stacking": "PB",
+      "duration": "concentration"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Let the Cracks Burst",
+    "state": "every_crack_is_signed",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "activation": {
+     "needs": [
+      "foe 120 marked Signed Crack"
+     ]
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "each": true,
+      "prefer": "all_hostile",
+      "choose": false,
+      "range_ft": 120,
+      "requires_mark": "Signed Crack",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Signed Crack",
+        "applies_to": "target",
+        "all": true,
+        "harmful": true,
+        "per_unit": {
+         "count": 3,
+         "sides": 8
+        },
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "cha",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force"
+            ],
+            "dice": {
+             "count": 0,
+             "sides": 8
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_concentration"
+     }
+    ]
    }
   ]
  }

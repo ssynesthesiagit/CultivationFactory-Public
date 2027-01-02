@@ -65,7 +65,7 @@ THOUSAND_SPARK_SECONDARY = {
     "effects": [{
         "type": "save", "ability": "dex", "dc": "technique_save_dc",
         "on_fail": [
-            {"type": "damage", "applies_to": "target", "dice": {"count": 2, "sides": 8}, "flat": 0,
+            {"type": "damage", "applies_to": "target", "dice": {"count": 3, "sides": 8}, "flat": 0,
              "formula": "none", "damage_types": ["lightning"], "duration": "instant"},
             {"type": "reaction_denied", "applies_to": "target", "duration": "until_start_of_next_turn"},
         ],
@@ -155,7 +155,7 @@ def _damage_events(engine: Gate2Engine, actor_id: str) -> list:
 
 def test_thousand_spark_volley_secondary_target_uses_extra_targets_once():
     line = _bible_line("02_aspects_of_the_dao/44_lightning.md", "Thousand-Spark Volley")
-    # The hit's own +3d8 Lightning comes first; the secondary clause is the one this row carries.
+    # The hit's own Lightning dice comes first; the secondary clause is the one this row carries.
     secondary = line.split("secondary enemies", 1)[1]
     printed_range = int(re.search(r"within (\d+) feet", secondary).group(1))
     printed_dice = re.search(r"(\d+)d(\d+)`?\s*Lightning", secondary)

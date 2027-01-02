@@ -539,7 +539,7 @@ def _why() -> dict[str, Any]:
         "divisions.candidate_allowed": "A dividing barrier is between you and that target.",
         "effect_eligibility.candidate_allowed": "Something on you denies this kind of effect.",
         "effect_eligibility.open_to": "That creature's protection is closed to you.",
-        "effect_eligibility.fresh": lambda e, a, c, x: f"{_held(a, 'no_repeats')} stops you repeating what you did last turn.",
+        "effect_eligibility.fresh": lambda e, a, c, x: f"{_held(a, 'no_repeats')} allows no repeats.",
         "effect_eligibility.offered": "The target is immune to this.",
         "carry.require_free_hands": "Your hands are not free for this.",
         "action_text._allowed": _escape,

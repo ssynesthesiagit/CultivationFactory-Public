@@ -1368,7 +1368,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 15,
        "sides": 10
       },
       "damage_types": [
@@ -1387,7 +1387,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 15,
          "sides": 10
         },
         "damage_types": [
@@ -1836,6 +1836,20 @@
         },
         "damage_types": [
          "bludgeoning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
         ]
        },
        {
@@ -1890,6 +1904,20 @@
         },
         "damage_types": [
          "bludgeoning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
         ]
        },
        {
@@ -2102,11 +2130,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "bludgeoning"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
           ]
          }
         ],
@@ -2225,7 +2267,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -2236,13 +2278,13 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -3518,26 +3560,26 @@
     "type": "healing",
     "applies_to": "ally",
     "dice": {
-     "count": 3,
+     "count": 4,
      "sides": 8
     },
     "dice_by_cl": [
      [
       1,
       9,
-      3,
+      4,
       8
      ],
      [
       10,
       14,
-      5,
+      6,
       8
      ],
      [
       15,
       40,
-      7,
+      8,
       8
      ]
     ],
@@ -3649,26 +3691,26 @@
     "type": "damage_modifier",
     "applies_to": "ally",
     "dice": {
-     "count": 2,
+     "count": 3,
      "sides": 8
     },
     "dice_by_cl": [
      [
       1,
       9,
-      2,
+      3,
       8
      ],
      [
       10,
       14,
-      3,
+      4,
       8
      ],
      [
       15,
       40,
-      4,
+      5,
       8
      ]
     ],
@@ -3732,7 +3774,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 6
       },
       "formula": "key_ability_modifier",
@@ -3744,19 +3786,19 @@
        [
         1,
         9,
-        3,
+        4,
         6
        ],
        [
         10,
         14,
-        5,
+        6,
         6
        ],
        [
         15,
         40,
-        7,
+        8,
         6
        ]
       ]
@@ -4301,7 +4343,7 @@
     "type": "object_damage",
     "attack_roll": false,
     "dice": {
-     "count": 9,
+     "count": 12,
      "sides": 10
     },
     "damage_types": [
@@ -4329,7 +4371,7 @@
     "formula": "none",
     "flat": 0,
     "dice": {
-     "count": 9,
+     "count": 12,
      "count_formula": null,
      "sides": 10,
      "bonus": null,
@@ -4407,7 +4449,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -5396,5 +5438,182 @@
    "shape": "sphere",
    "centered_on_self": false
   }
+ },
+ "tianxia.talent.water.the_wave_comes_home": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "name": "The Wave Comes Home",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ],
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Soaked",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "toward_area",
+      "area": "The Wave Comes Home",
+      "far_end": true,
+      "distance_ft": 30
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "the wave is out",
+    "label": "The wave comes back at the start of this turn",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN",
+    "on_expire": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside the wave comes home",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            5,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
+          ],
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Soaked",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 30
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_areas",
+      "own": "The Wave Comes Home"
+     }
+    ]
+   }
+  ]
  }
 }

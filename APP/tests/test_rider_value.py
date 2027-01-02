@@ -188,13 +188,24 @@ def test_known_level_limits_and_unresolved_menu_alternatives_do_not_leak():
                  {**push, "menu": "choices", "option": "B"}) == 0
 
 
-def test_repeat_counts_durations_and_duplicate_effects_never_multiply_value():
+def test_repeat_counts_and_duplicate_effects_never_multiply_value():
     condition = {"type": "condition", "condition": "incapacitated"}
     assert value(condition) == value(condition, deepcopy(condition), {**condition, "source_modifier": "different", "evidence": "different"}) == 8
     one = {"type": "attack", "count": 1, "on_hit": [condition]}
     many = {**one, "count": 10000, "count_by_cl": [[1, 20, 10000]]}
     assert value(one) == value(many) == 4
-    assert value({**condition, "duration": "until_start_of_next_turn"}) == value({**condition, "duration": "permanent", "rounds": 10000})
+
+
+def test_a_weakness_that_lasts_a_minute_is_worth_more_than_one_for_a_turn():
+    """Silenced, a state, an ongoing effect, a mark or a lower AC: each counts, twice when it stays and halfway with a save each turn."""
+    turn, minute, saved = {"duration": "until_end_of_its_next_turn"}, {"duration": "one_minute"}, {"duration": "one_minute", "repeat_save": {"ability": "CON", "when": "end"}}
+    aimed = {"applies_to": "target"}
+    for row, points in (({"type": "condition", "condition": "silenced"}, 3), ({"type": "state", "name": "Dry", "rule": {"healing_denied": True}}, 3),
+                        ({"type": "ongoing", "condition": "rot", "rule": {"no_cp_regain": True}}, 2), ({"type": "mark", "mark": "Seed"}, 2),
+                        ({"type": "ac_bonus", "flat": -2}, 2), ({"type": "healing_reduction", "amount": "half"}, 2)):
+        assert [value({**row, **aimed, **clock}) for clock in (turn, saved, minute)] == [points, int(points * 1.5), 2 * points], row
+    assert value({"type": "ac_bonus", "flat": 2, **aimed, **minute}) == 0
+    assert value({"type": "choose_effects", "options": [{"label": "a", "effects": [{"type": "condition", "condition": "silenced", **aimed}]}, {"label": "b", "effects": []}]}) == 3
 
 
 def test_unknown_manual_and_deferred_containers_do_not_leak_child_value():

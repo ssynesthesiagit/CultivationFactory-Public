@@ -271,7 +271,7 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 1,
+       "count": 2,
        "sides": 8
       },
       "damage_types": [
@@ -1361,7 +1361,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 14,
+         "count": 20,
          "sides": 10
         },
         "damage_types": [
@@ -1416,7 +1416,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 14,
+         "count": 20,
          "sides": 10
         },
         "damage_types": [
@@ -1613,7 +1613,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         },
         "damage_types": [
@@ -1624,13 +1624,13 @@
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -1645,7 +1645,7 @@
         "applies_to": "target",
         "name": "Bleeding",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "damage_type": "slashing",
@@ -1697,7 +1697,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         },
         "damage_types": [
@@ -1708,13 +1708,13 @@
          [
           10,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -1729,7 +1729,7 @@
         "applies_to": "target",
         "name": "Bleeding",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "damage_type": "slashing",
@@ -1836,7 +1836,7 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [

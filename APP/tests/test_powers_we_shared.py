@@ -39,13 +39,13 @@ def press(f, name, at=None, target=None, dice=()):
 
 # ------------------------------------------------------------------------------------------------ raised walls
 @pytest.mark.parametrize("ability, button, near, dealt", [
-    (T + "sound.sovereign_sound_cataclysms#mountain_cracking_bell", "Mountain-Cracking Bell", False, 11 * 3),
-    (T + "lightning.core_circuit_storm_techniques#formation_splitting_bolt", "Formation-Splitting Bolt", False, 8 * 3),
+    (T + "sound.sovereign_sound_cataclysms#mountain_cracking_bell", "Mountain-Cracking Bell", False, 20 * 3),
+    (T + "lightning.core_circuit_storm_techniques#formation_splitting_bolt", "Formation-Splitting Bolt", False, 10 * 3),
     (T + "axes.falling_mountain_judgment_hew", "Falling Mountain Judgment: 90-foot line", False, 14 * 2),
     (GREATBOW + "fortress_piercing_shot", "Fortress-Piercing Shot", False, 10 * 3),
     (T + "lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward", "Overload Ward: A Barrier or object (at a wall)", False, None),
     (T + "void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier", "Unmake Barrier (at a wall)", False, None),
-    (T + "magma.lava_spit_action_15_ft_cone_1_cp", "Lava Spit", False, 7 * 2),
+    (T + "magma.lava_spit_action_15_ft_cone_1_cp", "Lava Spit", False, 8 * 2),
     (B + "stone_fist.feature.breaking_fist", "Attack a wall section", True, None),
 ])
 def test_a_raised_wall_takes_the_printed_damage(ability, button, near, dealt):

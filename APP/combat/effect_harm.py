@@ -15,7 +15,8 @@ CHILD_KEYS = ('effects', 'on_hit', 'on_miss', 'on_fail', 'on_success', 'triggers
 def children(row):
     """Immediate typed payloads, including zone triggers/inside rows and branches."""
     for key in CHILD_KEYS:
-        for child in row.get(key) or ():
+        nested = row.get(key)
+        for child in nested if isinstance(nested, (list, tuple)) else ():  # "inside" of a creature that goes away is a place, no rows
             if isinstance(child, dict):
                 yield child
 

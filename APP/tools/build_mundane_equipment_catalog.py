@@ -61,7 +61,7 @@ WEAPON_PROFICIENCY = {
     "tianxia.mortal.weapon.ge": ("martial", "Martial melee"),
     "tianxia.mortal.weapon.gong_jian": ("martial", "Martial ranged"),
     "tianxia.mortal.weapon.gou_shuang_gou": ("exotic", "Exotic martial melee"),
-    "tianxia.mortal.weapon.gu_duo": ("simple", None),
+    "tianxia.mortal.weapon.gun_duo": ("simple", None),
     "tianxia.mortal.weapon.guandao_yanyuedao": ("martial", "Martial melee"),
     "tianxia.mortal.weapon.gun": ("simple", "Simple melee"),
     "tianxia.mortal.weapon.hu_die_dao": ("martial", "Martial melee"),

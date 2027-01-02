@@ -1,8 +1,8 @@
 ## Feelings
 
-These Gu carry feelings between people, from the first stir of alarm to the joy that brings a traveller home.
+These Gun carry feelings between people, from the first stir of alarm to the joy that brings a traveller home.
 
-## Single Gu
+## Single Gun
 
 ### Fallen Petals   *(Feelings, rank 2)*
 A drooping pink moth pulls the last petal off a flower.
@@ -37,7 +37,7 @@ A round white bug bursts into sharp lemon mist when squeezed.
 **Eats:** Lemon rind.
 **Part:** You regain 4d6 Hit Points.
 
-**Spent.** **Action** | **Range:** Self | **Cost:** 8 Nectar. The Gu dies. Everyone on your side within 20 feet of you is no longer Unconscious, Stunned or Charmed and regains 8d8 + your key ability modifier Hit Points.
+**Spent.** **Action** | **Range:** Self | **Cost:** 8 Nectar. The Gun dies. Everyone on your side within 20 feet of you is no longer Unconscious, Stunned or Charmed and regains 8d8 + your key ability modifier Hit Points.
 
 ### Dry Eye   *(Feelings, rank 4)*
 A chalky fly rubs its eyes dry after every meal.
@@ -114,7 +114,7 @@ A velvet moth rests on the shadow of someone its keeper loves.
 **Eats:** Honey from paired blossoms.
 **Part:** The target takes 10d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Faithful Thought**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 30 feet. It strikes twice a turn for 10d8 Psychic damage. On a hit the target is Charmed until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 300 ft | **Cost:** 3 Honey. It appears in a free space in range for 1 minute: **Faithful Thought**, Armor Class 11 + your PB, 240 Hit Points, Speed 30 feet, Fly Speed 30 feet. It strikes twice a turn for 10d8 Psychic damage. On a hit the target is Charmed until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Gentle Clause   *(Feelings, rank 7)*
 A paper louse folds a soft corner over the seal of a pact.
@@ -170,7 +170,7 @@ A silver beetle scoops spilled metal back into the mould with its horns.
 **Eats:** Slag from failed castings.
 **Part:** You gain 12d6 Temporary Hit Points for 1 minute.
 
-**Set out.** *Outside fights.* **Cost:** 2 Honey. Once a month set it under a vessel before refining a Gu. If a stage fails, it returns the contents to the start of that stage and lets you try it once more.
+**Set out.** *Outside fights.* **Cost:** 2 Honey. Once a month set it under a vessel before refining a Gun. If a stage fails, it returns the contents to the start of that stage and lets you try it once more.
 
 ### Alarm Brood   *(Feelings, rank 9)*
 A pale flea shakes until its spots seem to jump off its back.

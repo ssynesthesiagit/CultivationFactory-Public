@@ -2,7 +2,7 @@
 
 These insects send bolts along chosen paths, carry riders through the air and shake the ground with thunder.
 
-## Single Gu
+## Single Gun
 
 ### Blue Marble   *(Lightning, rank 2)*
 A cobalt pill bug that rolls into a ball and hums.

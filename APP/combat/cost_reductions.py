@@ -32,8 +32,12 @@ PAID_THIS_TURN = "paid_cp_this_turn"  # a turn flag: the Cultivation Points its 
 
 
 def seal_cap(rule: dict[str, Any] | None, numbers: dict[str, Any]) -> None:
-    """A "cp_cap" of the user's "pb" becomes that number as the rule is laid on a creature."""
-    cap = (rule or {}).get("cp_cap")
+    """A "cp_cap" of the user's "pb", or a "cost_cut" with "amount_by_cl", becomes that number as the rule is laid on a creature."""
+    from .typed_amounts import by_cl
+
+    cap, cut = (rule or {}).get("cp_cap"), (rule or {}).get("cost_cut")
+    if cut and "amount_by_cl" in cut:
+        cut["amount"] = by_cl(cut.pop("amount_by_cl"), numbers, 0)
     if cap and cap["most"] == "pb":
         cap["most"] = int(numbers["pb"])
 
@@ -226,6 +230,10 @@ def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> 
         return
     held = actor.conditions[iid]
     cut = held.data["rule"]["cost_cut"]
+    if cut.get("ends_area"):  # the area that gives it is used up
+        from .zones import remove
+        remove(engine, engine.state.zones[held.data["zone_id"]], "SPENT")
+        return
     if cut.get("hp_each"):
         lost = lose_hp(engine, actor, points * cut["hp_each"], f"{source_id}.hp_cost", floor=1)
         on_amount(engine, {"kind": "hp_paid", "actor": actor, "subject": actor, "amount": lost, "source_id": held.source_definition_id})

@@ -54,6 +54,13 @@ def test_the_ai_picks_two_different_buffs_without_concentration():
         ["Meld: Darkvision, 120 feet (2 CP) + Persistent Meld", "Meld: Clearsight + Persistent Meld"]
 
 
+def test_the_ai_does_not_begin_a_fight_in_a_form_that_cannot_attack():
+    walker = _sheet([*DARK, "tianxia.subpath.qi.cloud_walker.feature.wind_walk"], aspects=["tianxia.aspect.dark"])
+    bundle = compile_character(walker, actor_id=ME)["prefight"]
+    mist = next(o for o in bundle["options"] if o["name"] == "Wind Walk")  # still there for whoever wants to travel in it
+    assert prefight.choose([mist], {QI: 20}) == []
+
+
 @pytest.mark.parametrize("names, why", [
     (["Meld: Clearsight + Persistent Meld", "Night-Sight Meridian", "Karmic Sight"], "At most 2"),
     (["Meld: Clearsight", "Karmic Sight"], "Concentration"),

@@ -2,6 +2,7 @@
 import pytest
 
 from combat import needle, zones
+from combat.dynamic_size import apply_growth
 from combat.gate2_runtime_models import Position, RuntimeObjectState
 from tests.foundation_fight import *
 from tests.h1_support import ready
@@ -241,6 +242,17 @@ def test_a_swap_and_a_mark():
     press(f, "Eye of")
     f.me_hits(), f.me_hits()
     assert [e.payload["mode"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"] == ["ADVANTAGE", "NORMAL", "NORMAL"]  # the second is Rapid Pincer's
+
+
+def test_a_big_one_and_a_small_one_change_places():
+    """Each ends up on the other's squares and neither stands in the other, whichever of the two is the big one."""
+    for big in (ME, FOE):
+        f = owns("shinobi")
+        apply_growth(f.e, f.e.state.actors[big], "Large", "action:test.growth", source_actor_id=ME, expires_on="START_OF_SOURCE_NEXT_TURN")
+        mine, theirs = set(f.e._actor_volume(f.me)), set(f.e._actor_volume(f.foe))
+        f._give(FOE, {"type": "swap_places", "applies_to": "target"})
+        here, there = set(f.e._actor_volume(f.me)), set(f.e._actor_volume(f.foe))
+        assert here & theirs and there & mine and not here & there
 
 
 def test_an_elephant_king_strikes_with_a_larger_die():

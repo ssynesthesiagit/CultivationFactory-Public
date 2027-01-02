@@ -149,7 +149,7 @@ def test_lash_of_wind_augments():
 
 
 def test_shatter_bloom_needs_my_ice():
-    for lattice, lost in [(True, 7 * 3 + 4), (False, 0)]:  # CL 10: 7d6 + twice the key modifier
+    for lattice, lost in [(True, 9 * 3 + 4), (False, 0)]:  # CL 10: 9d6 + twice the key modifier
         f = Fight(["ICE_BASE_CRYSTALLIZE_PATH", BLOOM], cl=10, qi=10)
         if lattice:
             press(f, "Crystallize Path", at=f.foe.position)

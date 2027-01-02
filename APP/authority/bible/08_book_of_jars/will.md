@@ -2,7 +2,7 @@
 
 These insects give a thought legs, hold a keeper to a promise or bend a crowd to a single purpose.
 
-## Single Gu
+## Single Gun
 
 ### Loose Knot   *(Will, rank 1)*
 A limp brown inchworm. It hangs by one foot in a breeze.
@@ -177,7 +177,7 @@ A silver cicada sings one note in its keeper's voice and splits open.
 **Eats:** Salt from your skin.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Spent.** **Reaction** | **Range:** Self | **Cost:** 7 Nectar. The Gu dies. When you fail a save: You succeed after all and are immune to Charmed until the end of the scene.
+**Spent.** **Reaction** | **Range:** Self | **Cost:** 7 Nectar. The Gun dies. When you fail a save: You succeed after all and are immune to Charmed until the end of the scene.
 
 ### Proud Breath   *(Will, rank 5)*
 A plump silkworm blows its long brows straight up.
@@ -338,7 +338,7 @@ A mirror beetle shows its keeper even when nobody looks into it.
 **Eats:** Silver from old mirrors.
 **Part:** The target takes 14d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 1000 ft | **Cost:** 5 Honey. It appears in a free space in range for 1 minute: **Walking Portrait**, Armor Class 12 + your PB, 800 Hit Points, Speed 30 feet. It strikes twice a turn for 12d10 Force damage. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 1000 ft | **Cost:** 5 Honey. It appears in a free space in range for 1 minute: **Walking Portrait**, Armor Class 12 + your PB, 800 Hit Points, Speed 30 feet. It strikes twice a turn for 12d10 Force damage. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Open Palm   *(Will, rank 9)*
 A soft crab unfolds its claws when a hand closes around it.

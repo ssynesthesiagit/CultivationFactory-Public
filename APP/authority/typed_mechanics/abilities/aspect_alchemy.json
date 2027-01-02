@@ -1094,7 +1094,7 @@
     "type": "damage_modifier",
     "applies_to": "target",
     "dice": {
-     "count": 10,
+     "count": 12,
      "sides": 10
     }
    },
@@ -1190,19 +1190,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ],
@@ -1706,7 +1706,7 @@
          "type": "temp_hp",
          "applies_to": "target",
          "dice": {
-          "count": 5,
+          "count": 7,
           "sides": 10
          },
          "formula": "key_ability_modifier"
@@ -1747,7 +1747,7 @@
             "poison"
            ],
            "dice": {
-            "count": 5,
+            "count": 7,
             "sides": 10
            },
            "formula": "key_ability_modifier"
@@ -1785,7 +1785,7 @@
             "acid"
            ],
            "dice": {
-            "count": 5,
+            "count": 7,
             "sides": 10
            },
            "formula": "key_ability_modifier"
@@ -1828,7 +1828,7 @@
             "acid"
            ],
            "dice": {
-            "count": 5,
+            "count": 7,
             "sides": 10
            },
            "formula": "key_ability_modifier"
@@ -1879,7 +1879,7 @@
           "poison"
          ],
          "dice": {
-          "count": 5,
+          "count": 7,
           "sides": 10
          },
          "formula": "key_ability_modifier"
@@ -1949,7 +1949,7 @@
       "type": "damage",
       "applies_to": "attacker",
       "dice": {
-       "count": 4,
+       "count": 5,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -1970,19 +1970,19 @@
        [
         1,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        5,
+        6,
         8
        ],
        [
         15,
         40,
-        7,
+        8,
         8
        ]
       ]
@@ -3077,26 +3077,26 @@
        "poison"
       ],
       "dice": {
-       "count": 6,
+       "count": 9,
        "sides": 6
       },
       "dice_by_cl": [
        [
         5,
         9,
-        6,
+        9,
         6
        ],
        [
         10,
         14,
-        8,
+        10,
         6
        ],
        [
         15,
         40,
-        10,
+        13,
         6
        ]
       ]
@@ -3229,19 +3229,19 @@
        [
         5,
         9,
-        5,
+        6,
         6
        ],
        [
         10,
         14,
-        7,
+        8,
         6
        ],
        [
         15,
         40,
-        9,
+        10,
         6
        ]
       ]
@@ -3478,26 +3478,26 @@
        "poison"
       ],
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]
@@ -4234,26 +4234,26 @@
          "necrotic"
         ],
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 8
         },
         "dice_by_cl": [
          [
           5,
           9,
-          6,
+          7,
           8
          ],
          [
           10,
           14,
-          8,
+          9,
           8
          ],
          [
           15,
           40,
-          10,
+          12,
           8
          ]
         ]
@@ -4294,26 +4294,26 @@
          "necrotic"
         ],
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 8
         },
         "dice_by_cl": [
          [
           5,
           9,
-          6,
+          7,
           8
          ],
          [
           10,
           14,
-          8,
+          9,
           8
          ],
          [
           15,
           40,
-          10,
+          12,
           8
          ]
         ]
@@ -4362,26 +4362,26 @@
          "necrotic"
         ],
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 8
         },
         "dice_by_cl": [
          [
           5,
           9,
-          6,
+          7,
           8
          ],
          [
           10,
           14,
-          8,
+          9,
           8
          ],
          [
           15,
           40,
-          10,
+          12,
           8
          ]
         ]
@@ -5071,6 +5071,20 @@
           "damage_types": [
            "acid",
            "poison"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          },
          {
@@ -5179,7 +5193,7 @@
           "type": "healing",
           "applies_to": "target",
           "dice": {
-           "count": 12,
+           "count": 25,
            "sides": 10
           }
          },
@@ -5247,7 +5261,7 @@
           "type": "healing",
           "applies_to": "allies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           }
          }
@@ -5278,7 +5292,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 8,
+             "count": 10,
              "sides": 8
             },
             "damage_types": [
@@ -5349,7 +5363,7 @@
           "type": "healing",
           "applies_to": "allies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           }
          }
@@ -5380,7 +5394,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 8,
+             "count": 10,
              "sides": 8
             },
             "damage_types": [
@@ -5451,7 +5465,7 @@
           "type": "healing",
           "applies_to": "allies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           }
          }
@@ -5482,7 +5496,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 8,
+             "count": 10,
              "sides": 8
             },
             "damage_types": [
@@ -5834,11 +5848,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
        "fire"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
       ]
      }
     ]
@@ -5864,20 +5892,20 @@
      "acid"
     ],
     "dice": {
-     "count": 5,
+     "count": 8,
      "sides": 8
     },
     "dice_by_cl": [
      [
       1,
       14,
-      5,
+      8,
       8
      ],
      [
       15,
       40,
-      7,
+      10,
       8
      ]
     ]
@@ -6017,7 +6045,7 @@
      "poison"
     ],
     "dice": {
-     "count": 15,
+     "count": 16,
      "sides": 10
     }
    }
@@ -6226,19 +6254,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ],
@@ -6695,7 +6723,7 @@
         "on_expire": [
          {
           "dice": {
-           "count": 13,
+           "count": 25,
            "sides": 10
           },
           "damage_types": [
@@ -6748,7 +6776,7 @@
           "effects": [
            {
             "dice": {
-             "count": 13,
+             "count": 25,
              "sides": 10
             },
             "damage_types": [
@@ -6830,7 +6858,7 @@
             "effects": [
              {
               "dice": {
-               "count": 13,
+               "count": 25,
                "sides": 10
               },
               "damage_types": [
@@ -6914,7 +6942,7 @@
             "effects": [
              {
               "dice": {
-               "count": 13,
+               "count": 25,
                "sides": 10
               },
               "damage_types": [
@@ -7148,7 +7176,7 @@
         "type": "healing",
         "applies_to": "target",
         "dice": {
-         "count": 20,
+         "count": 25,
          "sides": 10
         }
        },
@@ -7171,7 +7199,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 10,
+           "count": 25,
            "sides": 10
           },
           "damage_types": [
@@ -7184,7 +7212,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 10,
+           "count": 25,
            "sides": 10
           },
           "damage_types": [

@@ -90,7 +90,7 @@ export const CONDITION_READINGS = {
     "A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other than you, and takes 1d8 Psychic damage (2d8 CL 10, 3d8 CL 15) the first time each turn it targets anyone other than you."
   ],
   "chain_of_misfortune": [
-    "Chain of Misfortune (Curse, Action, 60 ft, Conc 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 5d8 Psychic (7d8 CL 15), strip Reactions, or knock Prone."
+    "Chain of Misfortune (Curse, Action, 60 ft, Conc 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 8d8 Psychic (10d8 CL 15), strip Reactions, or knock Prone."
   ],
   "charmed": [
     "The target cannot willingly attack the charmer or target the charmer with harmful abilities or effects, and the charmer has Advantage on social checks against it.",
@@ -345,11 +345,16 @@ export const CONDITION_READINGS = {
     "Its attack rolls have Disadvantage."
   ],
   "hollowed": [
-    "Lasts until the end of your next turn unless extended.",
+    "Lasts 1 minute.",
     "A Hollowed creature: - Cannot reduce CP, Stamina, or technique costs below their printed cost.",
     "- Cannot regain CP or Stamina from ordinary temporary effects.",
     "- Cannot gain Temporary HP.",
-    "- Cannot turn Invisible through ordinary temporary effects."
+    "- Cannot turn Invisible through ordinary temporary effects.",
+    "- The Hollow Deepens: Whatever of yours would make a creature Hollowed that already is, and every hit with your Void Needle on it, takes the hollow one step deeper instead, at most one step a turn.",
+    "Its minute starts again.",
+    "Each step keeps the ones before: - Twice Hollowed: what it holds up no longer quite holds.",
+    "It has −2 to AC and saving throws, and healing gives it only half as much.",
+    "- Three times Hollowed: it can't take Reactions, and the last technique it paid for is gone from it for as long as it is Hollowed."
   ],
   "hymn_of_stillness": [
     "CL6 — Hymn of Stillness.",
@@ -401,7 +406,7 @@ export const CONDITION_READINGS = {
     "Use Limit: Once per Long Rest.",
     "Stand as the immovable witness of Heaven's ledger (grounded judicial authority—no flight): - +3 AC against any creature holding a Debt Imprint; Immunity to Charmed, Frightened, and Psychic; Resistance to Radiant and Necrotic; Truesight 60 ft to read oaths, curses, and blood-debts.",
     "- Record the Deed range jumps to 300 feet (working through allied/Red Thread senses), triggers twice per round without a Reaction, and max Imprints per creature increases by +2.",
-    "- Settle Minor Account deals 5d10 + key mod Psychic/Radiant (or restores 5d10 + key mod HP on Grace)."
+    "- Settle Minor Account deals 7d10 + key mod Psychic/Radiant (or restores 7d10 + key mod HP on Grace)."
   ],
   "kindled": [
     "A creature, object, or space is Kindled if it is Burning, standing in Fire Terrain, coated in oil/flammables, or took Fire damage since the start of your last turn."
@@ -630,7 +635,7 @@ export const CONDITION_READINGS = {
     "Violence Word (Curse, Action): Charisma save: Fail = on its next turn must make 1 melee/basic attack against the nearest creature other than itself."
   ],
   "void_prison": [
-    "Void Prison (Action, 90 ft, Conc 1 min, 6 CP/Stamina): Cha save or lock target in a cage of absence (speed 0, cannot affect outside, takes 3d8 Void damage at start of turn, repeat Cha save at end of turn, Hollowed 1 round on initial save)."
+    "Void Prison (Action, 90 ft, Conc 1 min, 6 CP/Stamina): Cha save or lock target in a cage of absence (speed 0, cannot affect outside, takes 3d8 Void damage at start of turn, repeat Cha save at end of turn, Hollowed even if the first save succeeds)."
   ],
   "winter_crucible": [
     "The World Becomes a Single Crystal.",

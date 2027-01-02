@@ -63,7 +63,7 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 
 ### Toxic Cloud, Paralytic Dose & Corrosive Dose
 **Prerequisite:** CL 5+
-- **Toxic Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 3 CP):** Enemies entering or starting their turn inside make a Con save or take **`3d8` Poison/Acid** (`5d8` CL 10, `7d8` CL 15) and become **Poisoned** until the start of their next turn (half damage on save).
+- **Toxic Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 3 CP):** Enemies entering or starting their turn inside make a Con save or take **`4d8` Poison/Acid** (`5d8` CL 10, `7d8` CL 15) and become **Poisoned** until the start of their next turn (half damage on save).
 - **Paralytic Dose (2 CP on failed save vs *Deliver the Dose*):** Target's **Speed becomes 0**, it **cannot take Reactions**, and it has **Disadvantage on Dexterity saves** until the start of your next turn (1 CP if the hit already spent CP).
 - **Corrosive Dose (2 CP on a Poison/Acid technique hit or coated weapon hit):** **`+2d6` Acid** (`3d6` CL 10, `4d6` CL 15); Con save or **−2 AC** and no Poison/Acid Resistance until your next turn (save: −1 AC).
 
@@ -75,6 +75,10 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 - **Black Antidote Method:** When *Antidote Art* purges a toxin, bank its residue until Long Rest—release it on *Deliver the Dose* for **`+PB + key mod` Poison/Acid** (`+2d8`, `3d8` CL 10, `4d8` CL 15, if you held its Antidote Profile).
 - **Venom Body Method:** Permanent **Resistance to Poison**, Advantage vs Poisoned, and 1/round gain **`PB` Temp HP** when succeeding on a poison save. *(Unlocks Body Refining access via your Body Refining key ability & Stamina.)*
 - **Hidden Toxin Hand (1 CP):** Conceal poison delivery via weapon, food, touch, or needle—witnesses must beat your Save DC with Perception/Insight to spot the poisoning.
+
+### Now It Has Reached the Heart *(Dose Mark)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 3 CP
+Close your hand. One creature that bears your **Dose Marks** makes a Constitution save, and you spend as many of those marks as you like. It takes **`4d8` Poison damage** (`5d8` CL 10, `6d8` CL 15) plus **`2d8`** for each mark spent, or half on a success. If you spent three or more and it failed, its heart stops for a breath: it is **Paralyzed** until the end of your next turn.
 
 ---
 
@@ -90,11 +94,15 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 - **Perfected Counterdose (3 CP with Antidote Profile):** Brew a stored counterdose (hold up to `PB`, lasts until Long Rest); Action to consume ends Poisoned + 1 Toxin Effect + all Dose Marks + 1 Burden and grants Poison/Acid Resistance for 1 hour.
 - **Cultivation-Severing Toxin (Prereq: *Lingering Meridian Venom*; 10-min Ritual, Touch on target with 2+ Burden, 8 CP + 50 GT rare toxins):** Implant a **4-Stage Serious Ingrained Toxin** (daily Long Rest Con save drops 1 stage on success or rises 1 stage on fail): *Stage 1* (Disadvantage on first Concentration/cultivation check each scene), *Stage 2* (`-2` CP recovery per rest & Speed `-10 ft`), *Stage 3* (cannot spend more than `PB` CP per technique, Disadvantage on saves vs Poison), *Stage 4* (cultivation sealed—cannot regain CP/Stamina until cured by Core+ Life, Alchemy antidote, Poison master with Antidote Profile, or 50 GT detox ritual).
 
+### The Antidote Is in My Sleeve
+**Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
+Each enemy in a 20-foot radius makes a Constitution save, with Disadvantage if it bears your **Dose Mark**. On a failure your poison is in its blood. At the start of each of its turns it chooses. It kneels: it falls **Prone** and is **Incapacitated** until its next turn, and your poison waits. Or it stands, and takes **`6d8` Poison damage** (`8d8` CL 15). It saves again at the end of each of its turns.
+
 ---
 
 ### Poison Domain: Court of the Thousand Toxins *(CL 10+)*
 **Action** | **Area:** 20-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`5d8` Poison or Acid damage** (`7d8` CL 15) and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
+Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`6d8` Poison or Acid damage** (`8d8` CL 15) and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
 
 ### Serious Ingrained Toxin Stages & Treating Serious Ingrained Toxin
 - **Serious Ingrained Toxin Stages:** At the end of each Long Rest, an afflicted target makes a Constitution save vs your Save DC (**Success:** stage drops by 1, ending below Stage 1; **Fail:** stage rises by 1, max Stage 4; max 1 active at a time). Stages progress from **Stage 1 (Biting Fatigue)** -> **Stage 2 (Weakened Meridians)** -> **Stage 3 (Organ Rot)** -> **Stage 4 (Lethal Decline)**.
@@ -111,7 +119,7 @@ Your blood turns emerald-black and a crown of iridescent spores blankets the gro
 
 ### Sovereign Venom Arts
 **Prerequisite:** CL 15+
-- **Ten Thousand Poison Wind (Action, 120 ft, 60-ft radius, Conc 1 min, 8 CP, 1/LR):** Unleash a valley-choking miasma storm: enemies entering or starting their turn inside make a Con save or take **`8d8` Poison, Acid, or Necrotic** + **Poisoned** + 1 Dose Mark (half damage on save).
+- **Ten Thousand Poison Wind (Action, 120 ft, 60-ft radius, Conc 1 min, 8 CP, 1/LR):** Unleash a valley-choking miasma storm: enemies entering or starting their turn inside make a Con save or take **`10d8` Poison, Acid, or Necrotic** + **Poisoned** + 1 Dose Mark (half damage on save).
 - **Perfect Antidote (10-min Ritual, 6 CP):** Distill one supreme antidote matching your Antidote Profile—ends Poisoned, Toxin Effects, all Dose Marks, all Toxin Burden, and removes 1 stage of Serious Ingrained Toxin while granting 8-hour Poison/Acid Resistance.
 - **Valley of Poisonous Immortals *(Strategic Project)*:** Commit **10 CP** and **2,500 GT (25 LSS)** in spirit-venoms and alchemy basins to cultivate a permanent poison valley—producing `50 GT/month` in rare venoms, boosting sect Poison/Alchemy projects, and deterring intruders with natural miasma wards.
 - **Thousand-Day Dao Venom *(Strategic Project)*:** Commit **12 CP**, **5,000 GT (50 LSS)**, and a personal link to refine a campaign-scale venom threatening a rival's Realm foundation over months (Con save: on a success, suffers *Lingering Meridian Venom* for 7 days; on a fail, repeats save every 10 days—1 success makes it dormant for 10 days, 2 consecutive successes end it; answerable by Nascent+ Life/Alchemy/Poison quests). Choose one Dao Venom effect: **Closed Breath Venom** (cannot regain CP above three-quarters of max CP), **Bitter Breakthrough Venom** (Disadvantage on breakthrough Cultivation Checks), **Meridian Rot Venom** (max CP reduced by `2 × PB`), **Medicine-Rejecting Venom** (healing and antidote treatment require passing a Cultivation Check vs your Save DC first), or **Life-Gate Venom** (dropping to 0 HP automatically inflicts one failed death save).
@@ -132,7 +140,7 @@ Target one creature carrying your Dose Mark, Toxin Burden, or Ingrained Toxin. I
 
 ### A Cure in Every Drop *(Void Realm, CL 21+)*
 **Bonus Action** | **Range:** 60 ft | **Cost:** 4 CP
-Spend up to three of your Dose Marks on one enemy. For each mark, choose a different ally in range. Each regains `5d10` HP and ends **Poisoned**. If you hold the Antidote Profile for a poison ended this way, that ally also ends all its Toxin Effects.
+Spend up to three of your Dose Marks on one enemy. For each mark, choose a different ally in range. Each regains `7d10` HP and ends **Poisoned**. If you hold the Antidote Profile for a poison ended this way, that ally also ends all its Toxin Effects.
 
 ---
 

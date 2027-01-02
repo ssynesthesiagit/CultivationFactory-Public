@@ -23,7 +23,7 @@ CONDUCTIVE = "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_o
 
 def mantle_rolls(engine):
     return [e for e in events(engine, "DAMAGE_ROLLED")
-            if e.payload["expression"].startswith("1d8") and "True Lightning-God Mantle" in
+            if e.payload["expression"].startswith("2d8") and "True Lightning-God Mantle" in
             engine.action_catalog[e.source_definition_id].display_name]
 
 
@@ -57,7 +57,7 @@ def method_hit(combat, table, mid, tmp_path):
 
 @pytest.mark.parametrize("strike", ["Conductive Strike"])
 def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike):
-    # The first melee or Lightning Lash hit of each turn adds the Mantle's 1d8 Lightning.
+    # The first melee or Lightning Lash hit of each turn adds the Mantle's 2d8 Lightning.
     combat, table, mid = fixture(tmp_path, [BODY, MANTLE, CONDUCTIVE], owner_kit={"starting_kit": {
         "items": [{"item_id": "tianxia.mortal.weapon.dao"}]}},
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MANTLE-" + strike)

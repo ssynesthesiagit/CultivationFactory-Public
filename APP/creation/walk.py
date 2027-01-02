@@ -21,7 +21,7 @@ from non_aspect_authority.foundation_mechanics import verified_foundation_record
 from proficiency_bonus import ability_cap, proficiency_bonus
 from stage2.ability_changes import ability_change_rule, published_path_records
 
-from . import gu
+from . import gun
 from .dice import Dice
 from .menus import SCORE_RISES, gold, kit_label, treasure_rows, weapon_line
 from .rows import ABILITIES, numbers, path_level
@@ -100,7 +100,7 @@ class Walk:
 
     @property
     def keeper(self):
-        return path_access.gu_only(self.have["paths"])
+        return path_access.gun_only(self.have["paths"])
 
     def steps(self) -> None:
         """The whole life of a new character. A level-up walks only the end of it (climb.py)."""
@@ -112,7 +112,7 @@ class Walk:
             self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
         self.walk_paths(1)
         if self.keeper:
-            gu.first(self)
+            gun.first(self)
         else:
             self.dao()
             self.library()
@@ -189,7 +189,7 @@ class Walk:
 
     def path(self) -> None:
         wanted = self.wanted.get("path", [])
-        available = [row for row in self.menus.paths if row["id"] != gu.PATH or len(wanted) <= 1]
+        available = [row for row in self.menus.paths if row["id"] != gun.PATH or len(wanted) <= 1]
         paths = self.slot("path", "path", "Path", available, needs=max(1, len(wanted)), most=len(self.menus.paths))
         paths.sort(key=[row["id"] for row in self.menus.paths].index)
         self.have["paths"] = paths
@@ -300,11 +300,11 @@ class Walk:
         self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
 
     def keep(self) -> None:
-        """A level of Gu brings Gu, and from 21 on something for the Inner Land."""
-        level = self.stood[gu.PATH]
-        gu.teach(self, level)
+        """A level of Gun brings Gun, and from 21 on something for the Inner Land."""
+        level = self.stood[gun.PATH]
+        gun.teach(self, level)
         if level >= 21:
-            gu.land_choices(self, level)
+            gun.land_choices(self, level)
 
     def walk_paths(self, cl: int, climbs: bool = True) -> None:
         """What each Path brings on the levels it passes now."""
@@ -524,7 +524,7 @@ class Walk:
     def craft(self) -> None:
         """What the finished character makes of its arts: Forged Techniques from level 5, one Immortal Art with each level from 15 on."""
         if self.keeper:
-            if places := gu.capacity(self.stood[gu.PATH]):
+            if places := gun.capacity(self.stood[gun.PATH]):
                 self.makes("joined", "Joined Moves", places, optional=True)
             return
         if self.level >= 5:
@@ -834,9 +834,9 @@ class Walk:
             lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, stands)) for key in self.menus.insights},
                                  **{row["id"]: state(row["id"], self.why_inheritance) for row in self.menus.inheritances}}
         if self.keeper:
-            for name in ("gu", "immortal_gu"):
+            for name in ("gun", "immortal_gun"):
                 lists[name] = {row["id"]: {"legal": False, "why_not": f"Needs level {row['cl']}."} for row in self.menus.lists[name] if row["cl"] > self.level}
-            lists["backgrounds"] = {row["id"]: {"line": row["line"].split("Teaches ")[0] + "Brings one Gu."} for row in self.menus.backgrounds}
+            lists["backgrounds"] = {row["id"]: {"line": row["line"].split("Teaches ")[0] + "Brings one Gun."} for row in self.menus.backgrounds}
             for key in ("aspects", "talents", "manuals", "techniques"):
                 del lists[key]
         elif self.have["paths"]:

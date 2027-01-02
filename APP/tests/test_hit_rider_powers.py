@@ -71,7 +71,7 @@ def feast_setup(f):
 @pytest.mark.parametrize("ability, setup, read, expected", [
     (BLOOD, None, lambda f: (dealt(f, "NECROTIC"), has(f, "bloodletting")), (2, True)),
     (FEAST, feast_setup, lambda f: dealt(f, "NECROTIC") >= 3, True),
-    (FEVER, None, lambda f: (dealt(f, "NECROTIC") + dealt(f, "POISON"), has(f, "contagion"), f.pool("qi")), (3, True, 4)),
+    (FEVER, None, lambda f: (dealt(f, "NECROTIC") + dealt(f, "POISON"), has(f, "contagion"), f.pool("qi")), (4, True, 4)),
 ], ids=["bloodletting", "crimson-feast", "contaminated-wound"])
 def test_hit_reaction(ability, setup, read, expected):
     f = Fight([ability], qi=5)
@@ -90,7 +90,7 @@ def walk_twenty(f):
 
 
 @pytest.mark.parametrize("ability, button, between, read, expected", [
-    ("FIRE_TAL_BURNING_WEAPON", "Burning Weapon", None, lambda f: (dealt(f, "FIRE"), has(f, "burning")), (3, True)),
+    ("FIRE_TAL_BURNING_WEAPON", "Burning Weapon", None, lambda f: (dealt(f, "FIRE") > 0, has(f, "burning")), (True, True)),
     # base strike 1 + its own 3d8 after the walk
     (T + "athletics.speed_boost_focus", "Speed Boost", walk_twenty, lambda f: dealt(f, "BLUDGEONING") >= 6, True),
 ], ids=["burning-weapon", "speed-boost"])

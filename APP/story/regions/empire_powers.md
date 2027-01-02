@@ -241,8 +241,8 @@ Friend: Lean-To | The prefect opened the canal infirmary to the Winery's bearers
 ## Change of Shoes
 Lives: Goose pond mud on a runner's heels proves he took the short road with a sealed letter. Granny Last fits shoes for the descent and sells a little cake of the mud for sore feet.
 Under: The Rest Heel | A square patch inside the heel covers a coin. Runners who find one know they can earn its fellow by resting at the bend until the imperial rider passes. A pardon once arrived a day late. | Cobbler Mo Zhilan learnt the trade from the man who delayed the pardon for Granny Last's father. The imperial stable master pays her to make the horses win whenever a minister comes to watch the race.
-Office: the post | Running Post | Under its marsh charter the house carries a sealed letter for a copper and asks no questions. Imperial riders still carry prison bags. Families walk to the first bend to watch the exchange. | Zhai Gu bought the riders' captain a fresh horse for every mile he ceded. He uses the exchange to count how many prison letters come back with the family seal broken.
-Foe: Luoyan | The marsh wardens cut open a sealed bag after a goose went missing. They found feathers sold by licence. Zhai Gu has stopped carrying their pay until they replace every seal.
+Office: the post | Running Post | Under its marsh charter the house carries a sealed letter for a copper and asks no questions. Imperial riders still carry prison bags. Families walk to the first bend to watch the exchange. | Zhai Gun bought the riders' captain a fresh horse for every mile he ceded. He uses the exchange to count how many prison letters come back with the family seal broken.
+Foe: Luoyan | The marsh wardens cut open a sealed bag after a goose went missing. They found feathers sold by licence. Zhai Gun has stopped carrying their pay until they replace every seal.
 Friend: Sparks Lane | The Geng shoe the runners bound for the forts. The Post brings home each driver's last letter at its own expense.
 
 ## Sparks Lane

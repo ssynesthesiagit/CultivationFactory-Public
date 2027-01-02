@@ -58,7 +58,7 @@ Fling razor petals or condensed floral Qi. Make a ranged **Cultivation Attack**:
 - **Calming Perfume (1 CP):** Allies starting turn inside gain an immediate repeat save vs **Frightened** and gain **`PB` Temp HP** (1/turn); enemies inside have Disadvantage on Intimidation.
 
 ### Defensive & Mobility Talents
-- **Petal Ward (Reaction, 30 ft, 1 CP):** Trigger: You or an ally takes damage. Reduce damage by **`1d10 + key mod`** (`2d10` Foundation, `3d10` Core, `4d10` Nascent) and grant Advantage on the next Poison save.
+- **Petal Ward (Reaction, 30 ft, 1 CP):** Trigger: You or an ally takes damage. Reduce damage by **`1d10 + key mod`** (`3d10` Foundation, `4d10` Core, `5d10` Nascent) and grant Advantage on the next Poison save.
 - **Lotus Step (Bonus Action, 1 CP):** Until end of turn, step across water and fragile surfaces, ignore nonmagical difficult terrain, and provoke **no Opportunity Attacks**.
 
 ---
@@ -68,12 +68,12 @@ Fling razor petals or condensed floral Qi. Make a ranged **Cultivation Attack**:
 ### Exploding Seed *(Blossom)*
 **Prerequisite:** CL 5+ | **Cost:** 3 CP
 Swell a Blossom and detonate it immediately (or at end of your next turn) in a **15-ft-radius sphere** (Dexterity save):
-- **Fail:** **`5d8` Piercing or Poison damage** (`7d8` CL 10, `9d8` CL 15) and **Poisoned** until your next turn.
+- **Fail:** **`7d8` Piercing or Poison damage** (`8d8` CL 10, `10d8` CL 15) and **Poisoned** until your next turn.
 - **Success:** Half damage only.
 
 ### Poison Blossom & Beguiling Perfume *(Fragrances)*
 **Prerequisite:** CL 5+ | **Cost:** 4 CP
-- **Poison Blossom:** Enemies entering or starting turn inside save (Constitution): **Fail** = **`4d6` Poison** (`6d6` CL 10, `8d6` CL 15) and **Poisoned** until next turn; **Success** = half damage.
+- **Poison Blossom:** Enemies entering or starting turn inside save (Constitution): **Fail** = **`5d6` Poison** (`8d6` CL 10, `11d6` CL 15) and **Poisoned** until next turn; **Success** = half damage.
 - **Beguiling Perfume:** Enemies entering or starting turn inside save (Wisdom): **Fail** = **Charmed** until next turn (cannot attack you; Disadvantage attacking allies); **Success** = Disadvantage on next attack.
 
 ### Fragrant Mirage, Layered Bouquet & Traveling Garden
@@ -89,12 +89,12 @@ Swell a Blossom and detonate it immediately (or at end of your next turn) in a *
 ### Garden of the Hundred Blossoms *(Flower Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies (start of turn inside):** Gain **`PB` Temp HP**, end **Poisoned**, or gain **`+10 ft` Speed**.
-- **Enemies (start of turn inside):** Constitution save: **Fail** = **`5d8` Slashing or Poison damage** (`7d8` CL 15), gain a dormant **Blossom**, and become **Drowsy** (half damage on success).
+- **Enemies (start of turn inside):** Constitution save: **Fail** = **`7d8` Slashing or Poison damage** (`9d8` CL 15), gain a dormant **Blossom**, and become **Drowsy** (half damage on success).
 
 ### Thousand-Petal Storm
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (enemies only) | **Cost:** 6 CP
 Dexterity save:
-- **Fail:** **`8d8` Slashing damage** (`10d8` CL 15) and **Blinded** until the start of your next turn.
+- **Fail:** **`11d8` Slashing damage** (`13d8` CL 15) and **Blinded** until the start of your next turn.
 - **Success:** Half damage and no Reactions until your next turn.
 
 ### Spirit Lotus *(Blossom)*
@@ -106,7 +106,7 @@ Bloom into a floating Spirit Lotus (**AC `13 + PB`**, **HP `6 × CL`**, Fly 30 f
 ### Flower of False Death & Corpse-Blooming Flower *(Blossoms)*
 **Prerequisite:** CL 10+ | **Reaction**
 - **Flower of False Death (Trigger: You or a bud-bearing ally within 30 ft drops to 0 HP, 6 CP, 1/LR per creature):** Drop to **`2 × CL` HP** instead, turn **Invisible** until attacking, and move through hostile spaces until your next turn.
-- **Corpse-Blooming Flower *(Forbidden, Reaction: a creature drops to 0 HP within 60 ft, 4 CP, 1 min)*:** A grave-flower opens there. Allies starting within 15 ft heal **`2d8 + key mod` HP**; enemies starting there save Con or take **`4d8` Necrotic/Poison** (half on success).
+- **Corpse-Blooming Flower *(Forbidden, Reaction: a creature drops to 0 HP within 60 ft, 4 CP, 1 min)*:** A grave-flower opens there. Allies starting within 15 ft heal **`2d8 + key mod` HP**; enemies starting there save Con or take **`5d8` Necrotic/Poison** (half on success).
 
 ---
 
@@ -116,7 +116,7 @@ Bloom into a floating Spirit Lotus (**AC `13 + PB`**, **HP `6 × CL`**, Fly 30 f
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Walk wrapped in an endless living garden *(incorporating Ten-Thousand Bloom Scripture — grounded petal-stride, no flight)*:
 - **`+20 ft` Speed** (ignore Difficult Terrain; walk lightly over water, thorns, and petals); **Immunity** to Poison, Poisoned, and Charmed; **Resistance** to Slashing and Psychic; allies within 20 feet regain **`PB` HP** at the start of their turn.
-- Double max dormant Blossoms (`2 × PB`); *Petal Dart* deals **`5d10 + key mod` Slashing/Poison**, plants **2 Blossoms** on a hit, and heals one ally within 15 feet of the target for `2d8` HP.
+- Double max dormant Blossoms (`2 × PB`); *Petal Dart* deals **`5d10 + key mod` Slashing/Poison**, plants **2 Blossoms** on a hit, and heals one ally within 15 feet of the target for `3d8` HP.
 - Once per turn, bloom a dormant Blossom **without spending a Bonus Action** and reduce its CP cost by **2 CP** (min 1); when any Blossom withers, gain **`PB` Temp HP**.
 
 ### Garden of Infinite Blossoms & Immortal Lotus Seed
@@ -148,7 +148,7 @@ Burst that bud in the attacker's or plucker's hand. It makes a **Dexterity save*
 
 ### The Garden Changes Places *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 120 ft | **Cost:** 10 CP
-Choose up to your PB willing allies inside your Fragrances. Each may teleport to a different dormant Blossom in range, appearing in the nearest open space. Those buds bloom and vanish, restoring `10d10` HP to each arriving ally. Plant a fresh dormant Blossom in each space they left.
+Choose up to your PB willing allies inside your Fragrances. Each may teleport to a different dormant Blossom in range, appearing in the nearest open space. Those buds bloom and vanish, restoring `25d10` HP to each arriving ally. Plant a fresh dormant Blossom in each space they left.
 
 ---
 

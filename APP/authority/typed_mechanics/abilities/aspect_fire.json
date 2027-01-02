@@ -662,19 +662,19 @@
          [
           5,
           9,
-          2,
+          3,
           6
          ],
          [
           10,
           14,
-          3,
+          4,
           6
          ],
          [
           15,
           40,
-          4,
+          5,
           6
          ]
         ],
@@ -965,7 +965,7 @@
           "type": "damage",
           "applies_to": "creatures_in_area",
           "dice": {
-           "count": 6,
+           "count": 8,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -985,13 +985,13 @@
            [
             1,
             14,
-            6,
+            8,
             8
            ],
            [
             15,
             40,
-            8,
+            10,
             8
            ]
           ]
@@ -1093,7 +1093,7 @@
       "type": "damage",
       "applies_to": "creatures_in_area",
       "dice": {
-       "count": 7,
+       "count": 9,
        "sides": 8
       },
       "damage_types": [
@@ -1103,19 +1103,19 @@
        [
         1,
         9,
-        7,
+        9,
         8
        ],
        [
         10,
         14,
-        9,
+        10,
         8
        ],
        [
         15,
         40,
-        11,
+        13,
         8
        ]
       ]
@@ -1150,7 +1150,7 @@
      "type": "damage",
      "applies_to": "target",
      "dice": {
-      "count": 2,
+      "count": 3,
       "sides": 6
      },
      "damage_types": [
@@ -1160,19 +1160,19 @@
       [
        1,
        9,
-       2,
+       3,
        6
       ],
       [
        10,
        14,
-       3,
+       4,
        6
       ],
       [
        15,
        40,
-       4,
+       5,
        6
       ]
      ]
@@ -1373,7 +1373,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 8,
+       "count": 11,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -1393,13 +1393,13 @@
        [
         10,
         14,
-        8,
+        11,
         8
        ],
        [
         15,
         40,
-        10,
+        13,
         8
        ]
       ]
@@ -1449,7 +1449,7 @@
      "type": "damage",
      "applies_to": "target",
      "dice": {
-      "count": 3,
+      "count": 4,
       "sides": 8
      },
      "damage_types": [
@@ -1459,13 +1459,13 @@
       [
        1,
        14,
-       3,
+       4,
        8
       ],
       [
        15,
        40,
-       4,
+       5,
        8
       ]
      ]
@@ -1514,7 +1514,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -1856,7 +1856,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -1875,19 +1875,19 @@
        [
         1,
         9,
-        2,
+        3,
         8
        ],
        [
         10,
         14,
-        3,
+        4,
         8
        ],
        [
         15,
         40,
-        4,
+        5,
         8
        ]
       ]
@@ -2096,7 +2096,7 @@
           "on": "",
           "duration": "instant",
           "dice": {
-           "count": 5,
+           "count": 7,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2106,13 +2106,13 @@
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -2611,7 +2611,7 @@
     "while": "fire_sovereign_form",
     "strike": {
      "dice": [
-      6,
+      7,
       12
      ]
     }
@@ -2648,7 +2648,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 12
         },
         "damage_types": [
@@ -2706,19 +2706,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ],
@@ -2811,7 +2811,7 @@
            "fire"
           ],
           "dice": {
-           "count": 6,
+           "count": 10,
            "sides": 8
           },
           "duration": "instant",
@@ -2819,13 +2819,13 @@
            [
             1,
             14,
-            6,
+            10,
             8
            ],
            [
             15,
             40,
-            8,
+            12,
             8
            ]
           ]
@@ -3220,7 +3220,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 16,
+         "count": 20,
          "count_formula": null,
          "sides": 10,
          "bonus": null,
@@ -3345,19 +3345,19 @@
          [
           5,
           9,
-          2,
+          3,
           6
          ],
          [
           10,
           14,
-          3,
+          4,
           6
          ],
          [
           15,
           40,
-          4,
+          5,
           6
          ]
         ],
@@ -3520,7 +3520,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         },
         "damage_types": [
@@ -3530,13 +3530,13 @@
          [
           1,
           14,
-          6,
+          8,
           8
          ],
          [
           15,
           40,
-          8,
+          11,
           8
          ]
         ]
@@ -3689,7 +3689,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 14,
+       "count": 20,
        "sides": 10
       },
       "damage_types": [

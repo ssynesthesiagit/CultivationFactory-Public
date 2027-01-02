@@ -824,7 +824,7 @@ function byItself() {
 function prose(text) {
   const { names, parts } = known();
   const words = new Set(text.match(/\p{L}+/gu));
-  const find = names.size && new RegExp(`(?<![\\p{L}\\p{N}])(${[...names.keys()].sort((a, b) => b.length - a.length).map(one => one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
+  const find = names.size && new RegExp(`(?<![\\p{L}\\p{N}])(${[...names.keys()].sort((a, b) => b.length - a.length).map(one => one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gun");
   return text.split(/\n\s*\n|\n/).filter(part => part.trim()).map(part => {
     if (part.startsWith("◇ ")) return el("p", { className: "arrive" }, part.slice(2)); // the story has gone on to another day or place
     const line = el("p");

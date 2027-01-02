@@ -321,10 +321,10 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
     for _ in range(3):
         seen = push()
     assert not seen["fight"] and seen["standing"]["merit"] == 105 and f"At {seen['place']['name']}, forty rogue cultivators had to give way to {my} and twenty outer disciples." in said()
-    play.act(who, "Elder Gu steps out.", "TIME | 1 minute\nPERSON | Elder Gu | an elder of the sect, sixty | | here")
-    seen = play.act(who, "BLOWS", "Answer: me | Elder Gu, seven rogue cultivators | blood", "Seven of them turn.", text="I charge at the seven on the road.")  # alone, and there are only so many of them
-    assert "They are the first of Elder Gu and seven rogue cultivators" in play.tellings[-1] and "is still on the way when it ends" in play.tellings[-1] and seen["great"]["strong"] == [1, 8]
-    assert push()["great"]["left"] == [1, 5] and "Elder Gu" not in str((last := push())["fight"]["names"]) and last["great"]["left"] == [1, 2] and not push()["fight"]  # an elder has his like to look for
+    play.act(who, "Elder Gun steps out.", "TIME | 1 minute\nPERSON | Elder Gun | an elder of the sect, sixty | | here")
+    seen = play.act(who, "BLOWS", "Answer: me | Elder Gun, seven rogue cultivators | blood", "Seven of them turn.", text="I charge at the seven on the road.")  # alone, and there are only so many of them
+    assert "They are the first of Elder Gun and seven rogue cultivators" in play.tellings[-1] and "is still on the way when it ends" in play.tellings[-1] and seen["great"]["strong"] == [1, 8]
+    assert push()["great"]["left"] == [1, 5] and "Elder Gun" not in str((last := push())["fight"]["names"]) and last["great"]["left"] == [1, 2] and not push()["fight"]  # an elder has his like to look for
 
 
 def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(play, monkeypatch):

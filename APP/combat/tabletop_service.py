@@ -2695,7 +2695,7 @@ class TabletopService:
 
     def sheet(self, project_id: str) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
-        from creation import gu, tide
+        from creation import gun, tide
         from .settings_service import sheet_rows
         from .trades.workshop import owned
         from .display_values import armor_class_display
@@ -2768,7 +2768,7 @@ class TabletopService:
         return {
             "schema": "TianxiaTabletopSheet.v1",
             "lifetime_marks": _sheet.get("lifetime_marks", []),
-            **({"gu": {**gu.jars(_sheet), "tide": tide.page(_sheet)}} if "gu" in _sheet and not creature else {}),
+            **({"gun": {**gun.jars(_sheet), "tide": tide.page(_sheet)}} if "gun" in _sheet and not creature else {}),
             "trades": [] if creature else owned(_sheet),
             "library": library,
             "choices": feature_choices.shown(_sheet),
@@ -2806,44 +2806,44 @@ class TabletopService:
         }
 
     @serialized_write
-    def gu(self, project_id, body):
-        from creation import gu
+    def gun(self, project_id, body):
+        from creation import gun
         from . import table_advance
         sheet = self.combat._factory_owner_sheet(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         level = sheet["identity"]["cultivation_level"]
         action = body["do"]
         if action == "bench":
-            bench = gu.Joined(gu.level_of(sheet), sheet["gu"], gu.inner_land.opened(sheet), sheet.get("joined_moves", 0))
+            bench = gun.Joined(gun.level_of(sheet), sheet["gun"], gun.inner_land.opened(sheet), sheet.get("joined_moves", 0))
             return bench.answer(body.get("design"), job=body.get("job"), have=sheet["path_and_subpath"].get("joined_moves", []))
         if action in ("field", "law", "open"):
-            saved["land"] = gu.alter(sheet, action, body)
+            saved["land"] = gun.alter(sheet, action, body)
         elif action == "joined":
             saved["joined_moves"] = body["designs"]
         else:
-            saved["gu"], saved["joined_moves"] = gu.change(sheet, action, body["ids"])
+            saved["gun"], saved["joined_moves"] = gun.change(sheet, action, body["ids"])
         self._save_campaign_growth(project_id, saved)
         return self.sheet(project_id)
 
     @serialized_write
-    def give_gu(self, project_id, body):
-        """For practice: a Gu or a higher rank for nothing, and a rare body's time. The phone relay does not pass its address."""
-        from creation import gu, tide
+    def give_gun(self, project_id, body):
+        """For practice: a Gun or a higher rank for nothing, and a rare body's time. The phone relay does not pass its address."""
+        from creation import gun, tide
         from . import table_advance
         if body["do"] == "shelf":
-            return {"shelf": gu.shelf()}
+            return {"shelf": gun.shelf()}
         sheet = self.combat._factory_owner_sheet(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         if body["do"] == "spring":
-            saved = gu.come_late(sheet, body["road"], body["guest"], saved=saved, base=body.get("base"),
+            saved = gun.come_late(sheet, body["road"], body["guest"], saved=saved, base=body.get("base"),
                                  key=body.get("key", "WIS"), talents=body.get("talents"))
         elif body["do"] == "tide":
             told, rises = tide.act(sheet, saved, body["way"], body.get("pick"))
             self._save_campaign_growth(project_id, saved)
             return {**self.sheet(project_id), "told": told, "rises": rises}
         else:
-            saved["gu"], saved["joined_moves"] = gu.change(sheet, body["do"], body["ids"], body.get("temper"))
-            owned = {row["kind"] for row in saved["gu"] if not row.get("aspect")} - {*sheet["aspects_and_talents"]["learned_talent_record_ids"]}
+            saved["gun"], saved["joined_moves"] = gun.change(sheet, body["do"], body["ids"], body.get("temper"))
+            owned = {row["kind"] for row in saved["gun"] if not row.get("aspect")} - {*sheet["aspects_and_talents"]["learned_talent_record_ids"]}
             saved["talents"] += [{"id": kind, "cl": sheet["identity"]["cultivation_level"], "source": "campaign", "gm": False, "at": table_advance.now()} for kind in sorted(owned)]
         self._save_campaign_growth(project_id, saved)
         return self.sheet(project_id)
@@ -3010,11 +3010,11 @@ class TabletopService:
         names = self._aspect_names()
         talents = self._catalog_talents()
         by_id = {row.get("canonical_talent_id"): row for row in talents}
-        gu_only = "gu" in sheet and len(have["paths"]) == 1
-        if "gu" in sheet:
-            from creation.gu import KINDS
+        gun_only = "gun" in sheet and len(have["paths"]) == 1
+        if "gun" in sheet:
+            from creation.gun import KINDS
             by_id.update({key: {"display_name": row["name"]} for key, row in KINDS.items()})
-            if gu_only:
+            if gun_only:
                 names = {}
         from . import table_growth
         stands = table_growth.standing(sheet)
@@ -3066,7 +3066,7 @@ class TabletopService:
                          "history": table_levelup.gained_levels(saved), "built": table_levelup.built_levels(base)},
             "method_change": table_method.menu(sheet, saved, primary_method_id),
             "sources": ["campaign", "manual", "jade tablet"],
-            "insights": insights, "immortal": None if gu_only else self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
+            "insights": insights, "immortal": None if gun_only else self._immortal(sheet, [row["design"] for row in saved["immortal_arts"]]),
             "ability_panel": {"scores": scores, "key_ability": key_ability, "default_spread": table_advance.default_spread(key_ability),
                               "respec_bonuses": history["bonuses"],
                               "point_buy_budget": table_advance.POINT_BUY_BUDGET, "point_buy_cost": table_advance.POINT_BUY_COST,
@@ -3085,8 +3085,8 @@ class TabletopService:
             "forge": {"minimum_cl": 5, "places": forge.places,
                       "designs": [{**forge.shown(design, forged), "gm": row["gm"], "source": row["source"]} for design, row in zip(forged, saved["forged"])]},
         }
-        if "gu" not in sheet and len(have["paths"]) == 1 and have["cl"] >= 2 and not sheet.get("creature"):
-            from creation.gu import roads
+        if "gun" not in sheet and len(have["paths"]) == 1 and have["cl"] >= 2 and not sheet.get("creature"):
+            from creation.gun import roads
             result["spring"] = roads(sheet)
         return result
 

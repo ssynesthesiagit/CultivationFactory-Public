@@ -5666,7 +5666,7 @@
         "condition_data": {
          "label": "Forbidden Weapon",
          "rule": {
-          "no_weapon_attacks": true
+          "no_attacks": "weapon"
          }
         }
        },
@@ -5734,7 +5734,7 @@
         "condition_data": {
          "label": "Forbidden Weapon",
          "rule": {
-          "no_weapon_attacks": true
+          "no_attacks": "weapon"
          }
         }
        }

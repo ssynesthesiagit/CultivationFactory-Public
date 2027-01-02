@@ -30982,6 +30982,7 @@
     ],
     "by": "self",
     "on": "enemy",
+    "subject": "not down",
     "own_turn": true,
     "of": [
      "unarmed"

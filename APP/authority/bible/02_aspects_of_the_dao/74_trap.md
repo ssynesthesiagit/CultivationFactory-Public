@@ -72,6 +72,10 @@
 - **Layered Mechanism *(CL 7+, expend Focus)*:** Stack **+1 extra compatible Dart, Snare, or Trigger talent** onto the same trap.
 - **Chained Mechanism *(CL 7+)*:** When one trap triggers, immediately snap **1 other trap within 30 feet** in sequence.
 
+### You Already Stepped on It *(Trigger)*
+**Prerequisite:** CL 5+ | **Reaction** | **Range:** 60 ft | **Trigger:** An enemy you can see moves along a surface | **Cost:** 3 CP
+You put it there this morning. One trap pattern you know was waiting in the space the enemy has just entered, and it springs now by its own rules. Everyone it catches takes **`5d8`** more Piercing damage (`6d8` CL 10, `8d8` CL 15), or half if it succeeds on the trap's save or the dart misses it. A trap that asks for no save asks for one on Dexterity against this damage. The enemy that stepped on it moves no farther this turn. The trap is used up.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -90,6 +94,10 @@ Every shadow, crack, and floorboard inside 30 feet hides a gleaming wire:
 - **Falling-Sky Mechanism *(Prereq: Aerial Rigging)*:** Angle *Dart Mechanism* vertically/diagonally—hitting a flying foe forces a Str save or drops its **Fly Speed to 0**.
 - **Prepared Escape Route *(Reaction)*:** Whenever any trap triggers within 30 feet, move **half your Speed** without Opportunity Attacks from the victim.
 
+### The Floor Tilts *(Deployment)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 5 CP
+The ground in a 20-foot radius is a lid on a hinge. Each enemy standing on it makes a Dexterity save. On a failure it takes **`5d8` Bludgeoning damage** (`7d8` CL 15), falls **Prone** and slides 20 feet, all of them in one direction that you choose. On a success it takes half damage and stays. Every trap of yours that lies in a sliding creature's way springs on it and is not used up by it.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)
@@ -100,6 +108,10 @@ Every shadow, crack, and floorboard inside 30 feet hides a gleaming wire:
 - **Heaven-Net Battlefield *(Prereq: Aerial Rigging)*:** Extend *Net* or *Terrain Trap* across full aerial height (`30 ft`)—flying foes treat it as Difficult Terrain and Restrained flyers stay hoisted in the lattice.
 - **Trap Within the Trap *(Prereq: False Trigger)*:** When *False Trigger* clicks, immediately deploy **1 bonus trap** within 5 feet of it.
 - **The Route Was Chosen Already *(CL 17+)*:** On **Initiative**, reveal up to **`PB` pre-rigged traps** anywhere within 60 feet that you could plausibly have reached during the last hour.
+
+### The Walls Were Also a Trap
+**Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
+A 40-foot-radius circle turns out to be one machine. The first time each turn an enemy inside moves or is moved, it makes a Dexterity save, taking **`6d8` Piercing or Slashing damage**, your choice, or half on a success. On a failure it moves no farther this turn. Whoever stands still is safe. As a Bonus Action on each of your later turns, the walls push every enemy inside 10 feet toward the middle, without a save.
 
 ---
 
@@ -125,7 +137,7 @@ Snap the wire under the ally’s heels. Launch the ally up to 40 feet to an open
 
 ### Every Dart Has a String *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 120 ft | **Duration:** 1 minute | **Cost:** 9 CP
-Fit up to five of your Dart Mechanisms with retrieval cords. A dart that misses reels back and rearms its trap. A dart that hits deals `6d10` extra Piercing damage. The victim makes a **Strength save**. On a failure pull it up to 60 feet toward any one of your Snares in range. On a success it stays put.
+Fit up to five of your Dart Mechanisms with retrieval cords. A dart that misses reels back and rearms its trap. A dart that hits deals `7d10` extra Piercing damage. The victim makes a **Strength save**. On a failure pull it up to 60 feet toward any one of your Snares in range. On a success it stays put.
 
 ---
 

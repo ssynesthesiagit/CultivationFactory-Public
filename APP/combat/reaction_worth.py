@@ -8,8 +8,6 @@ Only what the fighter perceives counts.
 """
 from __future__ import annotations
 
-from types import SimpleNamespace
-
 from .ai_worth import CALLED_HIT, CONTROL, FOE_TURN, LIFE, Worth, effect_worth
 from .relations import ALLY, ENEMY, relation
 from .typed_amounts import average_amount
@@ -118,11 +116,11 @@ def _forms(effects):
 def worth(engine, actor, row, foe, friend, blow):
     """What the answer is worth against ``foe`` (None: nobody known) for ``friend``, who is about to take ``blow``."""
     from .ai_tactics import renewing
-    from .typed_reactions import _listed_costs, _takes_the_attack
+    from .effect_kinds import blow_rolls, fell_short
+    from .typed_reactions import _listed_costs, _takes_the_attack, generic_reaction_context
     costs = [(row["resource_id"], _points(row, blow) if "max_spend" in row else row["cost"])] if row.get("resource_id") else [
         (pool, amount) for pool, amount in _listed_costs(row) if pool != "movement"]
-    numbers = row.get("numbers") or {}
-    ctx = SimpleNamespace(engine=engine, actor=actor, numbers=numbers, source=row["feature_id"], typed={})
+    ctx = generic_reaction_context(engine, actor, friend, row, engine._active_intent)
     value = -Worth._cost(actor, costs, actor.resource_maximums, renewing(engine, actor)) if costs else 0
     if _kind(row).endswith("condition_gained"):
         blow = min(blow, _life(friend) - 1)  # a state fells nobody
@@ -137,6 +135,9 @@ def worth(engine, actor, row, foe, friend, blow):
     if foe and (damage := _strike(engine, actor, row) + turned):
         value += CALLED_HIT * Worth._share(damage, _life(foe), foe.maximum_hp)
     effects = [e for e in row.get("effects") or () if e["type"] not in _WHOLE and e["type"] != "hold_at_1hp"]
+    if fuller := next((e for e in effects if e["type"] == "maximize"), None):  # what the dice of the blow that landed fell short of
+        short = fell_short(blow_rolls(engine, foe), fuller["of_the_blow"])
+        return value + _loss(foe, short) + LIFE * (short >= _life(foe))
     ours = [e for e in effects if e.get("applies_to") in ("ally", "allies_in_area")]
     theirs = [e for e in effects if e not in ours]
     does = effect_worth(ctx, actor, friend, {"effects": ours}) if ours else 0

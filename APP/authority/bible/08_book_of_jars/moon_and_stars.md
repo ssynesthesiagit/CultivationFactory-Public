@@ -2,7 +2,7 @@
 
 These insects cut with crescents of moonlight and use the stars to guide arrows, travellers and distant eyes.
 
-## Single Gu
+## Single Gun
 
 ### Blue Sickle   *(Moon & Stars, rank 1)*
 A blue moth whose folded wings make a thin crescent.

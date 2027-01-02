@@ -136,7 +136,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "beset 2 <group>" (that many of them threaten it), "with 30 <group>" (one of them is within
                   that many feet of it), unmounted, under_mount (smaller than the owner's mount), people for a ring (two who have drilled with who),
                   unsighted (it cannot see the owner), unseen and unheard (the owner cannot see or hear it, respectively), "feet 5" (it has that much of its movement left this turn),
-                  unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
+                  unacted (its first turn has not come), "used a technique" (with an Action this turn), "failed its save" (against what the owner did this turn), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
                   "charged 20" (its latest walk this turn had a straight stretch that long), "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
                   "descended 10" (that many feet down since then, falling or not),
                   commanding (a war standard's aura is up around it, or a creature it called fights for it),
@@ -206,7 +206,7 @@ from __future__ import annotations
 
 import itertools
 from typing import Any
-from path_keys import QI_CULTIVATION
+from path_keys import CP_POOLS, QI_CULTIVATION
 from .relation_models import is_foe, is_friend, opposed
 from .source_expressions import is_path_or_subpath_feature
 from .mark_limits import count
@@ -649,16 +649,28 @@ def _short(engine: Any, who: Any, less: int) -> bool:
                if foe.active and opposed(foe, who))
 
 
-def last_turn(engine: Any, actor: Any) -> set[str]:
-    """The buttons the creature pressed on its previous turn."""
+def last_turn(engine: Any, actor: Any, ago: int = 1) -> set[str]:
+    """The buttons the creature pressed on its previous turn (``ago`` 0: on its latest one)."""
     turns, pressed = 0, set()
     for one in reversed(engine.events):
         turns += one.event_type == "TURN_STARTED" and one.actor_id == actor.entity_id
-        if turns == 2:
+        if turns > ago:
             break
-        if turns == 1 and one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id:
+        if turns == ago and one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id:
             pressed.add(one.source_definition_id)
     return pressed
+
+
+def technique(action: Any) -> str | None:
+    """The technique this button uses, in any of its forms; None for a plain attack or an everyday action."""
+    typed = (action.parameters or {}).get("typed") or {}
+    return None if typed.get("weapon") and not typed.get("delivered_by") else typed.get("option_of") or typed.get("source")
+
+
+def techniques_used(engine: Any, actor: Any) -> set[str]:
+    """The techniques its Actions were on this turn."""
+    used = (engine.action_catalog.get(key) for key in last_turn(engine, actor, 0))
+    return {technique(action) for action in used if action is not None and action.economy == "ACTION"} - {None}
 
 
 def _repeats(engine: Any, actor: Any, name: str | bool, event: dict[str, Any]) -> bool:
@@ -712,8 +724,6 @@ def _names(typed: dict[str, Any]) -> set[Any]:
 
 
 def _cp_cost(engine: Any, source_id: Any) -> int:
-    from .typed_executor import CP_POOLS
-
     action = engine.action_catalog.get(source_id)
     return sum(amount for resource, amount in (action.costs if action else ()) if resource in CP_POOLS)
 
@@ -989,6 +999,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return bool(openable(engine, owner, who))
     if state == "unacted":
         return not who.turns_started
+    if state == "used a technique":
+        return bool(techniques_used(engine, who))
+    if state == "failed its save":
+        from itertools import takewhile
+        pressed = last_turn(engine, owner, 0)
+        turn = takewhile(lambda e: not (e.event_type == "TURN_STARTED" and e.actor_id == owner.entity_id), reversed(engine.events))
+        return any(e.event_type == "SAVE_ROLLED" and e.actor_id == who.entity_id and e.source_definition_id in pressed and not e.payload["success"] for e in turn)
     if state == "damaged this turn":
         return who.entity_id in _foes_damaged(engine, owner)
     if state == "hit this turn" or state.startswith("hit this turn with "):
@@ -1096,8 +1113,6 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .carry import occupancy
         return any(item.startswith(("weapon:", "shield:")) for hand in occupancy(engine, who).values() for item in hand) or _in_state(engine, owner, who, "in_water")
     if state == "no_cp":  # it has no Cultivation Points left
-        from .typed_executor import CP_POOLS
-
         return not any(who.resources.get(pool) for pool in CP_POOLS)
     if state == "can_react":  # it still has its Reaction
         from .typed_executor import condition_rules
@@ -1205,8 +1220,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         around = [other for other in engine.state.actors.values() if other.active and engine._distance_actor_to_actor(owner, other) <= int(state[8:])]
         height = lambda other: (other.position.z, not _in_state(engine, owner, other, "prone"), CATEGORIES.index(current_category(engine, other)))  # noqa: E731
         return who in around and height(who) == max(map(height, around))
-    if state.startswith("at most "):  # "at most 50 hp"
-        return who.current_hp <= int(state.split()[2])
+    if state.startswith("at most "):  # "at most 50 hp"; "at most 6*cl hp": six for each of the owner's levels
+        from .unmaking import cultivation_level
+
+        number, _, each_level = state.split()[2].partition("*")
+        return who.current_hp <= int(number) * (cultivation_level(engine, owner) if each_level else 1)
     if state == "breath_dependent":
         from .physiology import trait
         return trait(who, state)
@@ -1235,7 +1253,6 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         pool = "resource:core." + state.split()[1]
         return 2 * who.resources[pool] < who.resource_maximums[pool]
     if state == "spent_half":
-        from .typed_executor import CP_POOLS
         return any(2 * who.resources[pool] < who.resource_maximums[pool] for pool in CP_POOLS if pool in who.resources)
     if state == "focused":
         return int(who.resources.get("resource:core.martial_focus") or 0) > 0
@@ -1305,6 +1322,14 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
                 break
             if event.event_type == "SAVE_ROLLED" and event.actor_id == who.entity_id and event.payload.get("success") and event.payload["reason"].endswith(":" + state[6:]):
                 return True
+        return False
+    if state == "drew blood":  # it has taken Hit Points from somebody else since its latest turn began
+        for event in reversed(engine.events):
+            if event.actor_id == who.entity_id:
+                if event.event_type == "TURN_STARTED":
+                    break
+                if event.event_type == "DAMAGE_COMMITTED" and event.payload.get("hp_damage") and {*event.target_ids} - {who.entity_id}:
+                    return True
         return False
     if state == "before attacks":
         for event in reversed(engine.events):
@@ -1386,7 +1411,7 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .effect_endings import found
 
         return bool(found(engine, who, {"select": "any", "kinds": [state[13:]], "spares_secret": True}))
-    if state == "carries_gu":
+    if state == "carries_gun":
         from .living_sources import roster
         return bool(roster(engine, who))
     if state == "temp_hp":
@@ -1856,9 +1881,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
                    for other in engine.state.actors.values())
     if state.startswith("through "):  # "through 2": two creatures stand between the owner and it, each within 5 feet of the next
         return _bodies_between(engine, owner, who) == int(state[8:])
-    if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it
-        return any(other.active and other is not who and opposed(other, owner) and engine._distance_actor_to_actor(other, who) <= int(state[8:])
-                   for other in engine.state.actors.values())
+    if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it; "crowded 10 drowsy": one in that state
+        feet, _, wanted = state[8:].partition(" ")
+        return any(other.active and other is not who and opposed(other, owner) and engine._distance_actor_to_actor(other, who) <= int(feet)
+                   and (not wanted or _in_state(engine, owner, other, wanted)) for other in engine.state.actors.values())
     if state == "beside_wall":  # "within reach of a solid surface": a face it could hold (combat/roof_movement.faces)
         from .roof_movement import faces
 
@@ -2108,8 +2134,6 @@ def touches(engine: Any, who: Any, areas: list[Any], feet: int = 5, cells: list[
 
 
 def _costs_cp(engine: Any, event: dict[str, Any]) -> bool:
-    from .typed_executor import CP_POOLS
-
     action = engine.action_catalog.get(event.get("source_id"))
     paid = ((event.get("typed") or {}).get("numbers") or {}).get("_cp_cost")  # a menu's own button is known by its ability's id
     return bool(paid) or any(resource in CP_POOLS for resource, _amount in getattr(action, "costs", ()))
@@ -2278,7 +2302,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("opened") and not is_opened(actor, str(typed.get("source") or event.get("source_id")), aspect) \
                 or line.get("scoped") and not in_scope(engine, owner, {**typed, "aspect": aspect}):
             return False
-        if line.get("paid") and not _cp_cost(engine, event.get("via") or event.get("source_id")):
+        if line.get("paid") and not (any(pool in CP_POOLS for pool in event["paid"]) if "paid" in event else _cp_cost(engine, event.get("via") or event.get("source_id"))):
             return False
     if line.get("seen_target") and (not event.get("first") or event["first"] is actor or not event["typed"].get("requires_seen_target")):
         return False

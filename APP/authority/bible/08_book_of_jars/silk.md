@@ -1,8 +1,8 @@
 ## Silk
 
-These Gu weave coats to soften blows, string up enemies and follow the threads people leave behind.
+These Gun weave coats to soften blows, string up enemies and follow the threads people leave behind.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Hem Moth   *(Silk, rank 1)*
 This stout little moth with a fringe of brass hooks wants every loose edge turned under. Sleep with your shoes on and you will wake with the laces sewn to your trousers.
@@ -126,7 +126,7 @@ The grub drags a coat made of little overlapping sleeves. After the first cut, o
 - **Worn Thin** *(rank 4)* **Bonus Action** | **Range:** Self | **Cost:** 5 Nectar. Pay 8 Hit Points, bypassing Temporary Hit Points. Your next hit taken within 1 minute lets you move up to 30 feet without provoking Opportunity Attacks and turn Invisible until the start of your next turn.
 - **A Whole Day** *(rank 5)* **Action** | **Range:** Self | **Cost:** 12 Nectar. You and each ally within 30 feet remember the first attack to hit each of you within 1 minute. Each wearer reduces all later hits from that attack by 20 damage for the following minute. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Grass Floss   *(Silk, rank 1)*
 A green caterpillar that combs its long hairs into a thick pad.
@@ -168,7 +168,7 @@ A white grub the length of a forearm. It folds a floating flower around itself a
 **Eats:** Water lily buds.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. Once a week it sheds a skin lined with red sap. The skin yields one ration for a Gu that feeds on flesh and blood, or one sheet of silk for a refining frame.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. Once a week it sheds a skin lined with red sap. The skin yields one ration for a Gun that feeds on flesh and blood, or one sheet of silk for a refining frame.
 
 ### Joint Strings   *(Silk, rank 4)*
 A spindly stick insect that ties a thread to each knuckle and walks the fingers about.

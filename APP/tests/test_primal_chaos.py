@@ -263,7 +263,7 @@ def test_fused_hands_and_first_free_change(cl):
     e, o, t = table("forget_your_shape", "clay_remembers_a_thumb", cl=cl)
     shape(e, o, "hunter")
     _use(e, OWNER, "forget_your_shape")
-    assert t.current_hp == (994 if cl < 10 else 990), t.current_hp
+    assert t.current_hp == (992 if cl < 10 else 986), t.current_hp
     pool = dict(o.resources)
     shape(e, o, "wing")
     assert o.resources == pool
@@ -333,15 +333,15 @@ def test_domain_bolt_origin_and_gate_to_clay():
     )
     _use(e, OWNER, "before_heaven_and_earth")
     _turn_of(e, FOE)
-    assert t.current_hp == 995
+    assert t.current_hp == 991
     _turn_of(e, OWNER)
     _use(e, OWNER, "the_faceless_emperor")
     hit(e, o, t, "unformed_bolt")
-    assert t.current_hp == 987, t.current_hp
+    assert t.current_hp == 983, t.current_hp
     _turn_of(e, OWNER)
     script(e, [1] * 100)
     _use(e, OWNER, "return_to_clay")
-    assert t.current_hp == 975 and any(c.condition_id.endswith(".incapacitated") for c in t.conditions.values())
+    assert t.current_hp == 958 and any(c.condition_id.endswith(".incapacitated") for c in t.conditions.values())
 
 
 def test_three_friends():
@@ -351,7 +351,7 @@ def test_three_friends():
     assert len(next(c.data["known_forms"] for c in o.conditions.values() if "known_forms" in c.data)) == 3
 
 
-@pytest.mark.parametrize("cl,talent,n", [(12, "unfinished_ground", 9), (31, "the_first_flood_had_no_water_in_it", 30)])
+@pytest.mark.parametrize("cl,talent,n", [(12, "unfinished_ground", 11), (31, "the_first_flood_had_no_water_in_it", 30)])
 def test_ground_and_flood(cl, talent, n):
     e, o, t = table(talent, cl=cl)
     choose(e, "chaos_hunter")

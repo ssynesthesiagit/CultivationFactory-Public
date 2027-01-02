@@ -8,6 +8,7 @@ from tests.foundation_fight import *
 P = "tianxia.path.spirit_awakening.feature."
 IDS = [P + name for name in ("soulward_response", "spiritual_sense", "mind_spike", "soul_gaze", "domain_pressure", "astral_projection",
                              "soul_vessel", "soul_armor", "spiritual_exorcism", "domain_manifestation", "soul_splitting", "immortal_spirit")]
+DEEPER = [P + name for name in ("the_mark_goes_deeper", "slip_the_flesh", "the_soul_leaves_last", "half_out_of_the_world")]
 FRAGMENT = " from Soul Fragment (10 ft east of you)"
 MARK = mark_condition_id("Resonance", ME)
 
@@ -113,7 +114,7 @@ def test_domain():
             assert (zone.radius_cells, points - f.me.resources["resource:core.resonance"]) == (cells, price), cl
             assert not can_dispel(f.e, {"source_cl": 14}, zone) and can_dispel(f.e, {"source_cl": cl}, zone)  # a lower Realm cannot undo it
         spike(f)
-        for _ in range(8):
+        for _ in range(33):  # eleven rounds
             use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)
         assert has(f, FOE, MARK) == held, (cl, held)
         if held:
@@ -178,16 +179,25 @@ def test_astral_projection():
         assert me.position == body and hp - me.current_hp <= (5 if back == "hit" else 0), back
 
 
+def pressed(f):
+    return [m.target_field for m in f.foe.modifiers.values()] + [
+        c.condition_id for c in f.foe.conditions.values() if c.condition_id == "condition:typed.reaction_denied"]
+
+
 def test_spiritual_pressure():
-    """A Frightened-immune foe takes two pressures from Domain Pressure; Opened Spirit hinders its next save against you."""
+    """Pressures stay a minute and add up; Domain Pressure frightens, or hinders a Frightened-immune foe's attacks; Opened Spirit hinders its next save."""
+    f = spirit()
+    for name, held in (("Heavy Soul", 1), ("Stilled Intent", 2), ("Heavy Soul", 2)):  # the same one again is only renewed
+        press(f, "Choose Spiritual Pressure: " + name)
+        spike(f); spike(f)
+        assert len(pressed(f)) == held, name
     real = typed_executor.condition_immune
     try:
-        for immune, frightened, pressures in ((False, True, 0), (True, False, 2)):
+        for immune in (False, True):
             typed_executor.condition_immune = lambda e, a, name, cl=None, on=immune, **kw: (on and name == "frightened") or real(e, a, name, cl, **kw)
             f = spirit()
-            press(f, "Domain Pressure at 5,6", dice=(2, 2))
-            assert has(f, FOE, "condition:typed.frightened") == frightened, immune
-            assert len(f.foe.modifiers) == pressures, immune
+            press(f, "Domain Pressure", dice=(2, 2))
+            assert has(f, FOE, "condition:typed.frightened") != immune and has(f, FOE, MARK) and bool(pressed(f)) == immune, immune
     finally:
         typed_executor.condition_immune = real
     f = spirit()
@@ -196,6 +206,45 @@ def test_spiritual_pressure():
     mark_event = len(f.e.events)
     spike(f)
     assert next(e for e in f.e.events[mark_event:] if e.event_type == "SAVE_ROLLED").payload["mode"] == "DISADVANTAGE"
+
+
+def test_the_mark_goes_deeper():
+    """A mark a turn: two take the Reactions and silence one system, the third knocks the soul out for a turn; at CL 17 a badly hurt body stays empty."""
+    from combat.chosen_system import barred
+    for cl, hp, dead in ((11, 50, False), (17, 90, True), (17, 400, False)):
+        f = spirit(cl, IDS + DEEPER)
+        for count in (1, 2):
+            spike(f); spike(f)  # the second one in the same turn leaves no mark
+            assert next(c for c in f.foe.conditions.values() if c.condition_id == MARK).data.get("count", 1) == count
+            assert typed_reactions.can_react(f.e, f.foe) == (count < 2)
+            turns(f)
+        f.foe.current_hp = hp
+        spike(f)
+        assert has(f, FOE, "condition:typed.state.soul_adrift") and (f.foe.current_hp == 0) == dead, (cl, hp)
+
+
+def test_slip_the_flesh():
+    """Slip the Flesh: a failed save and the blow meets nobody, leaves a mark, and nothing more of this turn can be aimed at you; half out of the world it is free."""
+    for free, points in ((False, 1), (True, 0)):
+        f = spirit(11, IDS + DEEPER)
+        if free:
+            press(f, "Half Out of the World")
+        before, held = f.me.current_hp, f.me.resources["resource:core.resonance"]
+        f.e.state.current_actor_id = FOE
+        f.foe_hits(30, die=19)
+        assert has(f, FOE, MARK), free
+
+
+def test_the_soul_leaves_last():
+    """You act on at 0 Hit Points until the end of your next turn; from CL 11 whoever brought you down has its soul knocked loose."""
+    f = spirit(11, IDS + DEEPER)
+    f.me.reaction_available = False
+    f.foe_hits(f.me.current_hp + 3)
+    assert f.me.active and f.me.current_hp == 0 and has(f, FOE, "condition:typed.state.soul_adrift")
+    turns(f)
+    assert f.me.active
+    use(f.e, "End turn", None, actor_id=ME)
+    assert has(f, ME, "condition:core.unconscious") or not f.me.active
 
 
 def test_chronicle_separates_afflictions_and_rerolls_the_recorded_save():

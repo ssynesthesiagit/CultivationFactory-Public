@@ -1578,6 +1578,34 @@
    {
     "type": "ends_if_incapacitated",
     "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "enemy",
+    "actor": "inside personal domain",
+    "to": "actor",
+    "once": "round",
+    "each_target": true,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "save_categories": [
+       "spirit_feature"
+      ],
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "fail_act"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "applies_to": "area"
    }
   ],
   "modifier": {
@@ -1613,16 +1641,16 @@
      "flat": -10,
      "formula": "none",
      "on": "walk",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN",
      "option": "Heavy Soul",
-     "menu": "spiritual_pressure"
+     "menu": "spiritual_pressure",
+     "duration": "one_minute"
     },
     {
      "type": "reaction_denied",
      "applies_to": "target",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN",
      "option": "Stilled Intent",
-     "menu": "spiritual_pressure"
+     "menu": "spiritual_pressure",
+     "duration": "one_minute"
     },
     {
      "roll_target": {
@@ -1635,9 +1663,9 @@
      "type": "disadvantage",
      "applies_to": "target",
      "on": "its next attack roll",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN",
      "option": "Shaken Purpose",
-     "menu": "spiritual_pressure"
+     "menu": "spiritual_pressure",
+     "duration": "one_minute"
     },
     {
      "type": "held_at_distance",
@@ -1663,9 +1691,9 @@
       ]
      },
      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-     "expires_on": "START_OF_SOURCE_NEXT_TURN",
      "option": "Opened Spirit",
-     "menu": "spiritual_pressure"
+     "menu": "spiritual_pressure",
+     "duration": "one_minute"
     }
    ]
   },
@@ -1739,6 +1767,34 @@
       {
        "type": "ends_if_incapacitated",
        "applies_to": "self"
+      },
+      {
+       "type": "on_event",
+       "event": "technique_used",
+       "by": "enemy",
+       "actor": "inside personal domain",
+       "to": "actor",
+       "once": "round",
+       "each_target": true,
+       "limit": "once_per_round",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "save_categories": [
+          "spirit_feature"
+         ],
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "fail_act"
+          }
+         ],
+         "on_success": []
+        }
+       ],
+       "applies_to": "area"
       }
      ]
     }
@@ -1747,14 +1803,14 @@
  },
  "tianxia.path.spirit_awakening.feature.domain_pressure": {
   "activation": {
-   "economy": "action",
+   "economy": "bonus_action",
    "requirement": null,
    "trigger": null
   },
   "cost": [
    [
     {
-     "amount": 2,
+     "amount": 3,
      "amount_formula": null,
      "resource": "resonance"
     }
@@ -1763,7 +1819,8 @@
   "use_limit": null,
   "range": null,
   "area": {
-   "shape": "cone",
+   "shape": "emanation",
+   "centered_on_self": true,
    "size_ft": 15,
    "size_ft_by_cl": [
     [
@@ -1774,226 +1831,118 @@
     [
      10,
      14,
-     30
+     20
     ],
     [
      15,
      40,
-     60
+     30
     ]
    ]
   },
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "instant"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": null,
   "effects": [
    {
-    "type": "rider_choose_area_recipients",
-    "automatic_side": "ENEMY",
-    "automatic_perceived_only": true,
-    "applies_to": "area"
-   },
-   {
-    "type": "save",
-    "ability": "wis",
-    "dc": "technique_save_dc",
-    "on_fail": [
+    "type": "zone",
+    "applies_to": "self",
+    "name": "Domain Pressure",
+    "distance_ft": 15,
+    "distance_ft_by_cl": [
+     [
+      5,
+      9,
+      15
+     ],
+     [
+      10,
+      14,
+      20
+     ],
+     [
+      15,
+      40,
+      30
+     ]
+    ],
+    "duration": "one_minute",
+    "follows_owner": true,
+    "triggers": [
      {
-      "type": "condition",
-      "condition": "frightened",
-      "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
-     },
-     {
-      "type": "mark",
-      "mark": "Resonance",
-      "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
-     },
-     {
-      "type": "if_target_state",
-      "applies_to": "target",
-      "immune_to": "frightened",
+      "on": [
+       "created",
+       "enter",
+       "end"
+      ],
+      "who": "hostile",
+      "name": "Domain Pressure",
       "effects": [
        {
-        "type": "menu",
-        "id": "spiritual_pressure_pair",
-        "name": "Two Spiritual Pressures",
-        "label": "Choose two different Spiritual Pressures",
-        "count": 2,
-        "cast_only": true,
-        "options": [
-         "Heavy Soul",
-         "Stilled Intent",
-         "Shaken Purpose",
-         "Repelled Heart",
-         "Opened Spirit"
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
         ],
-        "default": [
-         "Heavy Soul",
-         "Shaken Purpose"
-        ]
-       },
-       {
-        "type": "speed",
         "applies_to": "target",
-        "flat": -10,
-        "formula": "none",
-        "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
-       },
-       {
-        "roll_target": {
-         "kind": "attack",
-         "preview": {
-          "kind": "attack",
-          "group": "attack"
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Resonance",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         },
+         {
+          "type": "if_target_state",
+          "applies_to": "target",
+          "immune_to": "frightened",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "its attack rolls",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "condition",
+            "condition": "frightened",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ]
          }
-        },
-        "type": "disadvantage",
-        "applies_to": "target",
-        "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
-       },
-       {
-        "type": "held_at_distance",
-        "applies_to": "target",
-        "mode": "closer",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "option": "Repelled Heart",
-        "menu": "spiritual_pressure_pair"
-       },
-       {
-        "type": "disadvantage",
-        "applies_to": "target",
-        "roll_target": {
-         "kind": "save",
-         "next": true,
-         "abilities": [
-          "INT",
-          "WIS",
-          "CHA"
-         ],
-         "against": [
-          "category:spirit_feature"
-         ]
-        },
-        "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        ],
+        "on_success": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "formula": "none",
+          "on": "walk",
+          "duration": "one_minute"
+         }
+        ]
        }
       ]
      }
-    ],
-    "on_success": [
-     {
-      "type": "menu",
-      "id": "spiritual_pressure",
-      "name": "Spiritual Pressure",
-      "label": "Choose one Spiritual Pressure effect",
-      "count": 1,
-      "cast_only": true,
-      "options": [
-       "Heavy Soul",
-       "Stilled Intent",
-       "Shaken Purpose",
-       "Repelled Heart",
-       "Opened Spirit"
-      ],
-      "default": [
-       "Heavy Soul"
-      ]
-     },
-     {
-      "type": "speed",
-      "applies_to": "target",
-      "flat": -10,
-      "formula": "none",
-      "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
-     },
-     {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
-     },
-     {
-      "roll_target": {
-       "kind": "attack",
-       "preview": {
-        "kind": "attack",
-        "group": "attack"
-       }
-      },
-      "type": "disadvantage",
-      "applies_to": "target",
-      "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
-     },
-     {
-      "type": "held_at_distance",
-      "applies_to": "target",
-      "mode": "closer",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Repelled Heart",
-      "menu": "spiritual_pressure"
-     },
-     {
-      "type": "disadvantage",
-      "applies_to": "target",
-      "roll_target": {
-       "kind": "save",
-       "next": true,
-       "abilities": [
-        "INT",
-        "WIS",
-        "CHA"
-       ],
-       "against": [
-        "category:spirit_feature"
-       ]
-      },
-      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
-     }
-    ],
-    "save_categories": [
-     "spirit_feature"
-    ],
-    "applies_to": "enemies_in_area"
+    ]
    },
    {
-    "type": "origin_choice",
-    "summon": "soul_fragment",
-    "applies_to": "area"
+    "type": "ends_if_incapacitated",
+    "applies_to": "self"
    }
-  ],
-  "min_cl": 5
+  ]
  },
  "tianxia.path.spirit_awakening.feature.every_name_in_the_world": {
   "activation": {
@@ -2207,18 +2156,18 @@
         "flat": -10,
         "formula": "none",
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
         "menu": "spiritual_pressure",
-        "min_cl": 5
+        "min_cl": 5,
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
         "menu": "spiritual_pressure",
-        "min_cl": 5
+        "min_cl": 5,
+        "duration": "one_minute"
        },
        {
         "roll_target": {
@@ -2231,10 +2180,10 @@
         "type": "disadvantage",
         "applies_to": "target",
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
         "menu": "spiritual_pressure",
-        "min_cl": 5
+        "min_cl": 5,
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -2261,9 +2210,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      },
@@ -2272,7 +2221,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -2615,16 +2564,16 @@
       "flat": -10,
       "formula": "none",
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "roll_target": {
@@ -2637,9 +2586,9 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -2665,9 +2614,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "end_effect",
@@ -2895,16 +2844,16 @@
         "flat": -10,
         "formula": "none",
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "roll_target": {
@@ -2917,9 +2866,9 @@
         "type": "disadvantage",
         "applies_to": "target",
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -2945,9 +2894,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      },
@@ -3414,16 +3363,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -3436,9 +3385,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -3464,9 +3413,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "requires_mark": "Resonance",
@@ -3514,16 +3463,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -3536,9 +3485,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -3564,9 +3513,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "requires_mark": "Resonance",
@@ -5558,7 +5507,7 @@
             "type": "mark",
             "mark": "Resonance",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             },
             "applies_to": "target"
            },
@@ -5964,7 +5913,7 @@
                "type": "mark",
                "mark": "Resonance",
                "duration": {
-                "kind": "until_end_of_your_next_turn"
+                "kind": "one_minute"
                },
                "applies_to": "target"
               },
@@ -6475,7 +6424,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          },
@@ -6637,7 +6586,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        },
@@ -7103,16 +7052,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -7125,9 +7074,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -7153,9 +7102,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -7251,16 +7200,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -7273,9 +7222,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -7301,9 +7250,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        }
@@ -7347,16 +7296,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -7369,9 +7318,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -7397,9 +7346,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        }
@@ -7463,16 +7412,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -7485,9 +7434,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -7513,9 +7462,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "applies_to": "target"
@@ -7588,7 +7537,7 @@
             "mark": "Resonance",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            }
           ]
@@ -9191,16 +9140,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -9213,9 +9162,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -9241,9 +9190,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "limit": "once_per_round",
@@ -9389,16 +9338,16 @@
                   "applies_to": "target",
                   "flat": -10,
                   "on": "walk",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
                   "option": "Heavy Soul",
-                  "menu": "spiritual_pressure"
+                  "menu": "spiritual_pressure",
+                  "duration": "one_minute"
                  },
                  {
                   "type": "reaction_denied",
                   "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
                   "option": "Stilled Intent",
-                  "menu": "spiritual_pressure"
+                  "menu": "spiritual_pressure",
+                  "duration": "one_minute"
                  },
                  {
                   "type": "disadvantage",
@@ -9411,9 +9360,9 @@
                    }
                   },
                   "on": "its next attack roll",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
                   "option": "Shaken Purpose",
-                  "menu": "spiritual_pressure"
+                  "menu": "spiritual_pressure",
+                  "duration": "one_minute"
                  },
                  {
                   "type": "held_at_distance",
@@ -9439,9 +9388,9 @@
                    ]
                   },
                   "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN",
                   "option": "Opened Spirit",
-                  "menu": "spiritual_pressure"
+                  "menu": "spiritual_pressure",
+                  "duration": "one_minute"
                  }
                 ],
                 "applies_to": "target"
@@ -9589,16 +9538,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure_pair"
+      "menu": "spiritual_pressure_pair",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure_pair"
+      "menu": "spiritual_pressure_pair",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -9611,9 +9560,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure_pair"
+      "menu": "spiritual_pressure_pair",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -9639,9 +9588,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure_pair"
+      "menu": "spiritual_pressure_pair",
+      "duration": "one_minute"
      }
     ],
     "applies_to": "target"
@@ -9679,16 +9628,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -9701,9 +9650,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -9729,9 +9678,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ]
    },
@@ -10019,16 +9968,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -10041,9 +9990,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -10069,9 +10018,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      },
@@ -10733,7 +10682,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -11650,7 +11599,7 @@
             "type": "mark",
             "mark": "Resonance",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             },
             "applies_to": "target"
            }
@@ -12212,7 +12161,7 @@
              "type": "mark",
              "mark": "Resonance",
              "duration": {
-              "kind": "until_end_of_your_next_turn"
+              "kind": "one_minute"
              },
              "applies_to": "target"
             }
@@ -12380,16 +12329,16 @@
            "applies_to": "target",
            "flat": -10,
            "on": "walk",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Heavy Soul",
-           "menu": "spiritual_pressure"
+           "menu": "spiritual_pressure",
+           "duration": "one_minute"
           },
           {
            "type": "reaction_denied",
            "applies_to": "target",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Stilled Intent",
-           "menu": "spiritual_pressure"
+           "menu": "spiritual_pressure",
+           "duration": "one_minute"
           },
           {
            "type": "disadvantage",
@@ -12402,9 +12351,9 @@
             }
            },
            "on": "its next attack roll",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Shaken Purpose",
-           "menu": "spiritual_pressure"
+           "menu": "spiritual_pressure",
+           "duration": "one_minute"
           },
           {
            "type": "held_at_distance",
@@ -12430,9 +12379,9 @@
             ]
            },
            "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-           "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "option": "Opened Spirit",
-           "menu": "spiritual_pressure"
+           "menu": "spiritual_pressure",
+           "duration": "one_minute"
           }
          ]
         }
@@ -13949,16 +13898,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -13971,9 +13920,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -13999,9 +13948,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "state",
@@ -14314,16 +14263,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -14336,9 +14285,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -14364,9 +14313,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            }
           ]
          }
@@ -14495,16 +14444,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -14517,9 +14466,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -14545,9 +14494,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            }
           ]
          }
@@ -14676,16 +14625,16 @@
       "flat": -10,
       "formula": "none",
       "on": "walk",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "roll_target": {
@@ -14698,9 +14647,9 @@
       "type": "disadvantage",
       "applies_to": "target",
       "on": "its next attack roll",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -14726,9 +14675,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ]
    },
@@ -15678,7 +15627,10 @@
      {
       "type": "mark",
       "mark": "Resonance",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
      },
      {
       "type": "mark",
@@ -15711,16 +15663,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -15733,9 +15685,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -15761,9 +15713,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -16026,16 +15978,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -16048,9 +16000,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -16076,9 +16028,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "disadvantage_if_marked": "Dream Thread"
@@ -17181,7 +17133,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -17279,16 +17231,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -17301,9 +17253,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -17329,9 +17281,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -17396,16 +17348,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -17418,9 +17370,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -17446,9 +17398,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -17514,16 +17466,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -17536,9 +17488,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -17564,9 +17516,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -17631,16 +17583,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -17653,9 +17605,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -17681,9 +17633,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "name_pressure"
+          "menu": "name_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -17949,7 +17901,7 @@
             "mark": "Resonance",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            }
           ],
@@ -18310,7 +18262,7 @@
             "type": "mark",
             "mark": "Resonance",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             },
             "applies_to": "target"
            }
@@ -20704,16 +20656,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "court_pressure"
+          "menu": "court_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "court_pressure"
+          "menu": "court_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -20726,9 +20678,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "court_pressure"
+          "menu": "court_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -20754,9 +20706,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "court_pressure"
+          "menu": "court_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "on_doer",
@@ -21156,16 +21108,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -21178,9 +21130,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -21206,9 +21158,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        },
@@ -21673,16 +21625,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -21695,9 +21647,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -21723,9 +21675,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        },
@@ -21904,7 +21856,7 @@
       "applies_to": "attacker",
       "only_if_zero": true,
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -21982,7 +21934,7 @@
       "applies_to": "attacker",
       "only_if_zero": true,
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -22568,16 +22520,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -22590,9 +22542,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -22618,9 +22570,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "mark",
@@ -22733,16 +22685,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -22755,9 +22707,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -22783,9 +22735,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "mark",
@@ -23262,7 +23214,7 @@
           "mark": "Resonance",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -23288,16 +23240,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -23310,9 +23262,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -23338,9 +23290,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "end_effect",
@@ -23530,7 +23482,7 @@
           "mark": "Resonance",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -23556,16 +23508,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -23578,9 +23530,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -23606,9 +23558,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "end_effect",
@@ -24030,7 +23982,7 @@
       "applies_to": "attacker",
       "only_if_zero": true,
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -24570,16 +24522,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -24592,9 +24544,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -24620,9 +24572,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "counter_pressure"
+        "menu": "counter_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "mark",
@@ -25144,16 +25096,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -25166,9 +25118,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -25194,9 +25146,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        }
@@ -25482,16 +25434,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -25504,9 +25456,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -25532,9 +25484,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        }
@@ -25745,16 +25697,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -25767,9 +25719,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -25795,9 +25747,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "ongoing",
@@ -26138,7 +26090,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -26164,16 +26116,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -26186,9 +26138,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -26214,9 +26166,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "only_kind": [
@@ -26374,7 +26326,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -26658,7 +26610,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -27423,7 +27375,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -28061,7 +28013,7 @@
             "mark": "Resonance",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -28102,7 +28054,7 @@
             "mark": "Resonance",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -28267,7 +28219,7 @@
               "type": "mark",
               "mark": "Resonance",
               "duration": {
-               "kind": "until_end_of_your_next_turn"
+               "kind": "one_minute"
               },
               "applies_to": "target"
              }
@@ -28285,7 +28237,7 @@
                 "type": "mark",
                 "mark": "Resonance",
                 "duration": {
-                 "kind": "until_end_of_your_next_turn"
+                 "kind": "one_minute"
                 },
                 "applies_to": "target"
                }
@@ -28343,7 +28295,7 @@
               "type": "mark",
               "mark": "Resonance",
               "duration": {
-               "kind": "until_end_of_your_next_turn"
+               "kind": "one_minute"
               },
               "applies_to": "target"
              }
@@ -28361,7 +28313,7 @@
                 "type": "mark",
                 "mark": "Resonance",
                 "duration": {
-                 "kind": "until_end_of_your_next_turn"
+                 "kind": "one_minute"
                 },
                 "applies_to": "target"
                }
@@ -28414,7 +28366,7 @@
               "type": "mark",
               "mark": "Resonance",
               "duration": {
-               "kind": "until_end_of_your_next_turn"
+               "kind": "one_minute"
               },
               "applies_to": "target"
              }
@@ -28432,7 +28384,7 @@
                 "type": "mark",
                 "mark": "Resonance",
                 "duration": {
-                 "kind": "until_end_of_your_next_turn"
+                 "kind": "one_minute"
                 },
                 "applies_to": "target"
                }
@@ -28627,7 +28579,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -28849,16 +28801,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure_pair"
+            "menu": "spiritual_pressure_pair",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure_pair"
+            "menu": "spiritual_pressure_pair",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -28871,9 +28823,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure_pair"
+            "menu": "spiritual_pressure_pair",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -28899,9 +28851,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure_pair"
+            "menu": "spiritual_pressure_pair",
+            "duration": "one_minute"
            }
           ]
          },
@@ -28983,16 +28935,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -29005,9 +28957,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -29033,9 +28985,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -29169,16 +29121,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -29191,9 +29143,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -29219,9 +29171,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ]
    },
@@ -29591,16 +29543,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -29613,9 +29565,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -29641,9 +29593,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -33411,9 +33363,9 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "solar_pressure"
+      "menu": "solar_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -34281,16 +34233,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -34303,9 +34255,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -34331,9 +34283,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ],
         "applies_to": "target"
@@ -34483,16 +34435,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -34505,9 +34457,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -34533,9 +34485,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -34866,16 +34818,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -34888,9 +34840,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -34916,9 +34868,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -35240,16 +35192,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -35262,9 +35214,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -35290,9 +35242,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -35624,16 +35576,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -35646,9 +35598,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -35674,9 +35626,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -36002,16 +35954,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -36024,9 +35976,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -36052,9 +36004,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -37026,16 +36978,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -37048,9 +37000,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -37076,9 +37028,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -37549,16 +37501,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -37571,9 +37523,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -37599,9 +37551,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            }
           ]
          }
@@ -37791,16 +37743,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -37813,9 +37765,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -37841,9 +37793,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -39570,7 +39522,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -39665,7 +39617,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -41039,16 +40991,16 @@
               "applies_to": "target",
               "flat": -10,
               "on": "walk",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
               "option": "Heavy Soul",
-              "menu": "spiritual_pressure"
+              "menu": "spiritual_pressure",
+              "duration": "one_minute"
              },
              {
               "type": "reaction_denied",
               "applies_to": "target",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
               "option": "Stilled Intent",
-              "menu": "spiritual_pressure"
+              "menu": "spiritual_pressure",
+              "duration": "one_minute"
              },
              {
               "type": "disadvantage",
@@ -41061,9 +41013,9 @@
                }
               },
               "on": "its next attack roll",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
               "option": "Shaken Purpose",
-              "menu": "spiritual_pressure"
+              "menu": "spiritual_pressure",
+              "duration": "one_minute"
              },
              {
               "type": "held_at_distance",
@@ -41089,9 +41041,9 @@
                ]
               },
               "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-              "expires_on": "START_OF_TARGET_NEXT_TURN",
               "option": "Opened Spirit",
-              "menu": "spiritual_pressure"
+              "menu": "spiritual_pressure",
+              "duration": "one_minute"
              }
             ]
            },
@@ -41203,16 +41155,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -41225,9 +41177,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -41253,9 +41205,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -43844,16 +43796,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -43866,9 +43818,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -43894,9 +43846,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      },
@@ -45123,16 +45075,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -45145,9 +45097,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -45173,9 +45125,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "end_effect",
@@ -45231,16 +45183,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -45253,9 +45205,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -45281,9 +45233,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ]
              }
@@ -45806,7 +45758,10 @@
          {
           "type": "mark",
           "mark": "Resonance",
-          "applies_to": "target"
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
          },
          {
           "type": "menu",
@@ -45831,16 +45786,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -45853,9 +45808,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -45881,9 +45836,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          }
         ],
         "disadvantage_if_marked": "Resonance"
@@ -46244,7 +46199,10 @@
          {
           "type": "mark",
           "mark": "Resonance",
-          "applies_to": "target"
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
          },
          {
           "type": "menu",
@@ -46269,16 +46227,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -46291,9 +46249,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -46319,9 +46277,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          }
         ]
        }
@@ -46751,16 +46709,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -46773,9 +46731,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -46801,9 +46759,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "only_kind": [
@@ -49143,7 +49101,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -49241,7 +49202,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -49339,7 +49303,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -50989,16 +50956,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -51011,9 +50978,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -51039,9 +51006,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "mark",
@@ -51763,16 +51730,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -51785,9 +51752,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -51813,9 +51780,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -51887,16 +51854,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -51909,9 +51876,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -51937,9 +51904,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -52003,16 +51970,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -52025,9 +51992,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -52053,9 +52020,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -52128,7 +52095,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -52235,7 +52205,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -52342,7 +52315,10 @@
        {
         "type": "mark",
         "mark": "Resonance",
-        "applies_to": "target"
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        },
        {
         "type": "creature_bar",
@@ -53540,16 +53516,16 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "disadvantage",
@@ -53562,9 +53538,9 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -53590,9 +53566,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure_pair"
+          "menu": "spiritual_pressure_pair",
+          "duration": "one_minute"
          }
         ]
        },
@@ -53720,16 +53696,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -53742,9 +53718,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -53770,9 +53746,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ]
      }
@@ -53851,16 +53827,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -53873,9 +53849,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -53901,9 +53877,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "on_fail": [
@@ -55727,16 +55703,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -55749,9 +55725,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -55777,9 +55753,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "by_within_ft": 60
@@ -55816,16 +55792,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -55838,9 +55814,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -55866,9 +55842,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "within_ft": 60
@@ -56386,7 +56362,10 @@
      {
       "type": "mark",
       "mark": "Resonance",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
      }
     ]
    },
@@ -56424,16 +56403,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -56446,9 +56425,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -56474,9 +56453,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "on": "any",
@@ -56577,16 +56556,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -56599,9 +56578,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -56627,9 +56606,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ],
     "limit": "once_per_turn",
@@ -57236,16 +57215,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -57258,9 +57237,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -57286,9 +57265,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            }
           ]
          }
@@ -58724,16 +58703,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -58746,9 +58725,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -58774,9 +58753,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ]
    },
@@ -59979,16 +59958,16 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Heavy Soul",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Stilled Intent",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "disadvantage",
@@ -60001,9 +59980,9 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Shaken Purpose",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            },
            {
             "type": "held_at_distance",
@@ -60029,9 +60008,9 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
-            "menu": "spiritual_pressure"
+            "menu": "spiritual_pressure",
+            "duration": "one_minute"
            }
           ]
          }
@@ -60068,16 +60047,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -60090,9 +60069,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -60118,9 +60097,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure_pair"
+        "menu": "spiritual_pressure_pair",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -60554,16 +60533,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -60576,9 +60555,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -60604,9 +60583,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -60911,7 +60890,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -60940,16 +60919,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -60962,9 +60941,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -60990,9 +60969,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61022,7 +61001,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61051,16 +61030,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61073,9 +61052,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61101,9 +61080,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61133,7 +61112,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61162,16 +61141,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61184,9 +61163,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61212,9 +61191,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61244,7 +61223,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61273,16 +61252,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61295,9 +61274,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61323,9 +61302,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61355,7 +61334,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61384,16 +61363,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61406,9 +61385,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61434,9 +61413,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61466,7 +61445,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61495,16 +61474,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61517,9 +61496,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61545,9 +61524,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61577,7 +61556,7 @@
         "type": "mark",
         "mark": "Resonance",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         },
         "applies_to": "target"
        }
@@ -61606,16 +61585,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61628,9 +61607,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61656,9 +61635,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -61756,16 +61735,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61778,9 +61757,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61806,9 +61785,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -61864,16 +61843,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61886,9 +61865,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -61914,9 +61893,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -61970,16 +61949,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -61992,9 +61971,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62020,9 +61999,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62081,16 +62060,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62103,9 +62082,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62131,9 +62110,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62188,16 +62167,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62210,9 +62189,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62238,9 +62217,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62300,16 +62279,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62322,9 +62301,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62350,9 +62329,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62424,16 +62403,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62446,9 +62425,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62474,9 +62453,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62765,16 +62744,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62787,9 +62766,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62815,9 +62794,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -62893,16 +62872,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -62915,9 +62894,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -62943,9 +62922,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -63019,16 +62998,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -63041,9 +63020,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -63069,9 +63048,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -63150,16 +63129,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -63172,9 +63151,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -63200,9 +63179,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -63277,16 +63256,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -63299,9 +63278,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -63327,9 +63306,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -63409,16 +63388,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -63431,9 +63410,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -63459,9 +63438,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -63553,16 +63532,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -63575,9 +63554,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -63603,9 +63582,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "creatures_in_area"
@@ -67172,18 +67151,18 @@
           "flat": -10,
           "formula": "none",
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "spiritual_pressure",
-          "min_cl": 5
+          "min_cl": 5,
+          "duration": "one_minute"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "spiritual_pressure",
-          "min_cl": 5
+          "min_cl": 5,
+          "duration": "one_minute"
          },
          {
           "roll_target": {
@@ -67196,10 +67175,10 @@
           "type": "disadvantage",
           "applies_to": "target",
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Shaken Purpose",
           "menu": "spiritual_pressure",
-          "min_cl": 5
+          "min_cl": 5,
+          "duration": "one_minute"
          },
          {
           "type": "held_at_distance",
@@ -67226,9 +67205,9 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
           "option": "Opened Spirit",
-          "menu": "spiritual_pressure"
+          "menu": "spiritual_pressure",
+          "duration": "one_minute"
          }
         ]
        },
@@ -67237,7 +67216,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        },
        {
@@ -68649,16 +68628,16 @@
       "applies_to": "target",
       "flat": -10,
       "on": "walk",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Stilled Intent",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "disadvantage",
@@ -68671,9 +68650,9 @@
        }
       },
       "on": "its next attack roll",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      },
      {
       "type": "held_at_distance",
@@ -68699,9 +68678,9 @@
        ]
       },
       "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Opened Spirit",
-      "menu": "spiritual_pressure"
+      "menu": "spiritual_pressure",
+      "duration": "one_minute"
      }
     ]
    },
@@ -69561,7 +69540,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -69641,7 +69620,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -69721,7 +69700,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -69801,7 +69780,7 @@
           "type": "mark",
           "mark": "Resonance",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           },
           "applies_to": "target"
          }
@@ -72765,16 +72744,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -72787,9 +72766,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -72815,9 +72794,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -72998,16 +72977,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -73020,9 +72999,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -73048,9 +73027,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -73230,16 +73209,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -73252,9 +73231,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -73280,9 +73259,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -73462,16 +73441,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -73484,9 +73463,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -73512,9 +73491,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -73704,16 +73683,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -73726,9 +73705,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -73754,9 +73733,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -73946,16 +73925,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -73968,9 +73947,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -73996,9 +73975,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -74179,16 +74158,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -74201,9 +74180,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -74229,9 +74208,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -74412,16 +74391,16 @@
                 "applies_to": "target",
                 "flat": -10,
                 "on": "walk",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Heavy Soul",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Stilled Intent",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "disadvantage",
@@ -74434,9 +74413,9 @@
                  }
                 },
                 "on": "its next attack roll",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Shaken Purpose",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                },
                {
                 "type": "held_at_distance",
@@ -74462,9 +74441,9 @@
                  ]
                 },
                 "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN",
                 "option": "Opened Spirit",
-                "menu": "spiritual_pressure"
+                "menu": "spiritual_pressure",
+                "duration": "one_minute"
                }
               ],
               "applies_to": "target"
@@ -74604,16 +74583,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -74626,9 +74605,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -74654,9 +74633,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -74758,16 +74737,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -74780,9 +74759,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -74808,9 +74787,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -74912,16 +74891,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -74934,9 +74913,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -74962,9 +74941,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -75066,16 +75045,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -75088,9 +75067,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -75116,9 +75095,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -75220,16 +75199,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -75242,9 +75221,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -75270,9 +75249,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -75374,16 +75353,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -75396,9 +75375,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -75424,9 +75403,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -75528,16 +75507,16 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Heavy Soul",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Stilled Intent",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "disadvantage",
@@ -75550,9 +75529,9 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Shaken Purpose",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        },
        {
         "type": "held_at_distance",
@@ -75578,9 +75557,9 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
         "option": "Opened Spirit",
-        "menu": "spiritual_pressure"
+        "menu": "spiritual_pressure",
+        "duration": "one_minute"
        }
       ],
       "applies_to": "target"
@@ -76669,6 +76648,414 @@
        "kind": "until_removed"
       },
       "harmful": true,
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "self",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Resonance",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "path_feature"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Resonance",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "creature_save_failed",
+     "own_hit"
+    ],
+    "by": "self",
+    "on": "enemy",
+    "spent": "resource:core.resonance",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Resonance",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "answers_own": true,
+    "mark": "Resonance",
+    "mark_count": 3,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Resonance",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "state",
+      "name": "soul_adrift",
+      "label": "Soul adrift: it cannot act, react or move",
+      "applies_to": "target",
+      "harmful": true,
+      "duration": "until_end_of_next_turn",
+      "rule": {
+       "no_actions": true,
+       "no_bonus_actions": true,
+       "no_reactions": true,
+       "speed_zero": true
+      }
+     },
+     {
+      "type": "if_target_state",
+      "applies_to": "target",
+      "min_cl": 17,
+      "states": [
+       "at most 6*cl hp"
+      ],
+      "effects": [
+       {
+        "type": "reduce_to_zero",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "answers_own": true,
+    "mark": "Resonance",
+    "mark_count": 2,
+    "min_cl": 5,
+    "effects": [
+     {
+      "type": "choose_system",
+      "applies_to": "target",
+      "name": "The system that falls silent",
+      "effects": [
+       {
+        "type": "state",
+        "name": "soul_silence_$system",
+        "label": "Silent: $label",
+        "applies_to": "target",
+        "harmful": true,
+        "rule": {
+         "bars_system": [
+          "$system"
+         ]
+        },
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
+       }
+      ],
+      "max_cl": 10
+     },
+     {
+      "type": "choose_system",
+      "applies_to": "target",
+      "name": "The system that falls silent",
+      "effects": [
+       {
+        "type": "state",
+        "name": "soul_silence_$system",
+        "label": "Silent: $label",
+        "applies_to": "target",
+        "harmful": true,
+        "rule": {
+         "bars_system": [
+          "$system"
+         ]
+        },
+        "duration": "one_minute"
+       }
+      ],
+      "min_cl": 11
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "subject": "soul_adrift",
+    "min_cl": 5,
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "melee": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.path.spirit_awakening.feature.slip_the_flesh": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature attacks you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "attacked"
+   },
+   "needs": [
+    "not half_out"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "resonance"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "save_categories": [
+     "spirit_feature"
+    ],
+    "on_fail": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "mark",
+      "mark": "Resonance",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Nobody There",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "slipped",
+      "label": "Out of the flesh: whoever it slipped from cannot aim at it",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "closed_to": [
+        "marked Nobody There"
+       ]
+      }
+     }
+    ],
+    "on_success": [],
+    "applies_to": "attacker"
+   }
+  ]
+ },
+ "tianxia.path.spirit_awakening.feature.the_soul_leaves_last": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You are reduced to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "free": true,
+  "effects": [
+   {
+    "type": "state",
+    "name": "soul_leaves_last",
+    "label": "The soul leaves last: acts on at 0 Hit Points",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "fights_at_zero": true
+    },
+    "on_expire": [
+     {
+      "type": "fall_at_zero",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Resonance",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "one_minute"
+    },
+    "min_cl": 11,
+    "count": "max"
+   }
+  ]
+ },
+ "tianxia.path.spirit_awakening.feature.half_out_of_the_world": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "resonance"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "half_out",
+    "label": "Half out of the world",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "ends_if_incapacitated": true,
+    "rule": {
+     "free_passage": true,
+     "phases": true,
+     "no_attacks": true
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": "walk",
+    "hover": true,
+    "duration": "one_minute",
+    "while": "half_out"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "self",
+    "to": "actor",
+    "while": "half_out",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "save_categories": [
+       "spirit_feature"
+      ],
+      "on_fail": [
+       {
+        "type": "negate_attack"
+       },
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Nobody There",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "state",
+        "name": "slipped",
+        "label": "Out of the flesh: whoever it slipped from cannot aim at it",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "closed_to": [
+          "marked Nobody There"
+         ]
+        }
+       }
+      ],
+      "on_success": [],
       "applies_to": "target"
      }
     ]

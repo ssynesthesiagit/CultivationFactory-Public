@@ -45,7 +45,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Thundering Voice *(Action, 15-ft cone, 1 CP)*:** Con save (`3d6` Thunder, `5d6` CL 5, `7d6` CL 10, `9d6` CL 15; half on save) + **Deafened** until your next turn on fail.
+- **Thundering Voice *(Action, 15-ft cone, 1 CP)*:** Con save (`3d6` Thunder, `6d6` CL 5, `8d6` CL 10, `10d6` CL 15; half on save) + **Deafened** until your next turn on fail.
 - **Dissonant Pulse *(1/turn when dealing Sound damage, 1 CP)*:** Con save or choose: **Disadvantage on next Concentration save**, **no Reactions**, **`-10 ft` Speed**, or extend **Resonance** through end of next turn.
 - **Harmonic Weakness:** Damaging an object, Construct, Barrier, or structure marks it—the next hit it takes before your next turn adds **`+1d6`** (`1d8` CL 5, `1d10` CL 10, `2d8` CL 15) Thunder damage.
 - **Muffle Footfall *(Bonus Action, 30 ft, 10 min, 1 CP)*:** Target's steps, breath, and armor go silent (Advantage on Stealth vs hearing).
@@ -64,14 +64,14 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 
 ### Resonant Shatter, True Silence & Sonic Mobility
 **Prerequisite:** CL 5+
-- **Resonant Shatter *(Action, 90 ft, 30-ft line or 10-ft radius, 3 CP)*:** Con save (`5d8` Thunder, `7d8` CL 10, `9d8` CL 15; half on save) + **Resonance**; adds `+1` bonus die against objects, Constructs, Barriers, and Formation anchors.
+- **Resonant Shatter *(Action, 90 ft, 30-ft line or 10-ft radius, 3 CP)*:** Con save (`7d8` Thunder, `8d8` CL 10, `10d8` CL 15; half on save) + **Resonance**; adds `+1` bonus die against objects, Constructs, Barriers, and Formation anchors.
 - **True Silence *(Prereq: Dampen Sound, Action, 60 ft, 15-ft radius, Conc 1 min, 4 CP)*:** Affects **all creatures inside**—everyone inside is **Deafened**, audible sound and Verbal components fail, and Thunder damage inside is halved.
 - **Soundwalk Step *(Bonus Action, 30 ft, 2 CP)*:** Blink along an active sound, bell tone, or vibration line to an unoccupied space within 30 feet (no Opportunity Attacks).
 - **Echo Decoy *(Prereq: Echo Position, Action, 60 ft, Conc 1 min, 3 CP)*:** Create a phantom audio-double (`AC 10`, `1 HP`, Speed 0 unless repositioned by an effect; footsteps, breathing, speech fragments; Investigation/Perception vs Save DC to disbelieve).
 - **Bell of Clarity *(Action, 30 ft, 3 CP)*:** Up to **`PB` allies** immediately repeat a save vs **Charmed, Frightened, Deafened, confusion, possession, or sonic compulsion** (with Advantage if you beat the caster's Realm).
 - **Steal Voice *(Prereq: Counter-Chant, Action, 60 ft, 3 CP)*:** Con save or target **cannot speak above a whisper or use Verbal/Voice abilities** until the end of its next turn (Disadvantage on next vocal check on save).
-- **Resonance Field *(Bonus Action, 15-ft Emanation, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Con save or take **`PB` Thunder** (`2d6` CL 10) and gain **Resonance**.
-- **Harmonic Healing Tone *(Action, 30 ft, 3 CP)*:** Restore **`2d8 + key mod` HP** (`4d8` CL 10, `6d8` CL 15) and end Deafened or sonic trauma.
+- **Resonance Field *(Bonus Action, 15-ft Emanation, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Con save or take **`PB` Thunder** (`3d6` CL 10) and gain **Resonance**.
+- **Harmonic Healing Tone *(Action, 30 ft, 3 CP)*:** Restore **`3d8 + key mod` HP** (`5d8` CL 10, `8d8` CL 15) and end Deafened or sonic trauma.
 - **Stone-Bell Propagation:** Connected stone/metal surfaces add **`+30 ft` Sound range**.
 - **Thousand-Pace Call *(1-min Ritual, 2 CP)*:** Send a 25-word chime/message up to **10 miles**.
 - **Thunder-Meridian Strike *(Prereq: Body Resonance Strike, 2 Stamina/CP on melee hit)*:** Add **`+2d8` Thunder** (`3d8` CL 10, `4d8` CL 15) + Con save or **no Reactions**, `-10 ft` Speed, or Disadvantage on Concentration.
@@ -83,19 +83,19 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 ### Court of the World-Ringing Bell *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **60-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 Choose **Ringing Court** or **Silent Court** when raised:
-- **Ringing Court:** Allies gain **Thunder Resistance** and whisper across 60 ft; enemies starting turn inside make a Con save or gain **Resonance**, take **`5d8` Thunder** (`7d8` CL 15), and lose Reactions.
-- **Silent Court:** Hostile sound is crushed—enemies inside have **Disadvantage on Verbal casts and sonic Perception**, cannot issue audible battle commands, and take **`5d8` Psychic/Thunder** (`7d8` CL 15) bone-vibration if they fail a Con save when attempting to speak.
+- **Ringing Court:** Allies gain **Thunder Resistance** and whisper across 60 ft; enemies starting turn inside make a Con save or gain **Resonance**, take **`7d8` Thunder** (`9d8` CL 15), and lose Reactions.
+- **Silent Court:** Hostile sound is crushed—enemies inside have **Disadvantage on Verbal casts and sonic Perception**, cannot issue audible battle commands, and take **`7d8` Psychic/Thunder** (`9d8` CL 15) bone-vibration if they fail a Con save when attempting to speak.
 
 ### Core Sonic Devastation & Forbidden Silence
 **Prerequisite:** CL 10+
-- **World-Ringing Note *(Prereq: Resonant Shatter, Action, 120 ft, 60-ft line × 10 ft wide or 20-ft radius, 6 CP)*:** Con save (`9d8` Thunder, half on save) + **Resonance** + **no Reactions**; **double damage** to Barriers, Constructs, and Formations.
+- **World-Ringing Note *(Prereq: Resonant Shatter, Action, 120 ft, 60-ft line × 10 ft wide or 20-ft radius, 6 CP)*:** Con save (`11d8` Thunder, `14d8` CL 15, half on save) + **Resonance** + **no Reactions**; **double damage** to Barriers, Constructs, and Formations.
 - **Forbidden Silence Field *(Prereq: True Silence, Action, 90 ft, 20-ft radius, Conc 1 min, 6 CP)*:** Affects **all creatures inside (including allies and yourself)**—total sound annihilation. Everyone inside is **Deafened**, all Verbal components and voice talents fail automatically, hearing-based Blindsight fails, and all Thunder damage is negated.
-- **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`5d8` Thunder** (`7d8` CL 15) at start of each turn; `-10 ft` Speed on save).
+- **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`8d8` Thunder** (`10d8` CL 15) at start of each turn; `-10 ft` Speed on save).
 - **Soul-Echo Hearing *(0 CP)*:** Hear possession, lies under coercion, and spiritual strain in a creature's voice or heartbeat.
-- **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`7d8` Psychic/Thunder** (`9d8` CL 15) (Wis save for half) + **Frightened** or **no Reactions**.
+- **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`11d8` Psychic/Thunder** (`14d8` CL 15) (Wis save for half) + **Frightened** or **no Reactions**.
 - **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 60 ft, 4 CP)*:** When an enemy attacks you or an ally, it saves (Wisdom) or strikes an echo instead and **misses**.
 - **Shatter the Chant *(Prereq: Counter-Chant, Reaction, 90 ft, 5 CP)*:** Beat a vocal technique with a Sound Check to cancel it or give saves Advantage and allies in range Resistance this turn.
-- **Bell That Breaks the Formation *(Prereq: Harmonic Weakness, Action, 120 ft, 6 CP)*:** Deal **`8d10` Thunder** (ignoring Resistance/hardness) to a Barrier, Formation Anchor, or gate-bell—destroying ordinary temporary Barriers outright.
+- **Bell That Breaks the Formation *(Prereq: Harmonic Weakness, Action, 120 ft, 6 CP)*:** Deal **`11d10` Thunder** (ignoring Resistance/hardness) to a Barrier, Formation Anchor, or gate-bell—destroying ordinary temporary Barriers outright.
 
 ---
 
@@ -106,14 +106,14 @@ Choose **Ringing Court** or **Silent Court** when raised:
 Rings of golden bronze-bell Qi hum invisibly around your frame (grounded shockwave resonance—no flight):
 - **`+20 ft` Speed**, **`+3 AC`**, **Immunity to Thunder and Deafened**, **Resistance to Psychic and Force**, **90-ft Vibration Blindsight**, and your Sound talents **ignore ordinary Thunder Resistance**.
 - *Resonant Note* deals **`5d10 + key mod` Thunder** and strikes **two enemies** per Action.
-- Once per turn when an enemy fails a save vs your Sound talent, shatter its balance for **`+3d10` Thunder** and knock it **Prone** or push **15 feet**.
+- Once per turn when an enemy fails a save vs your Sound talent, shatter its balance for **`+8d10` Thunder** and knock it **Prone** or push **15 feet**.
 
 ### Sovereign Sound Cataclysms
 **Prerequisite:** CL 15+
-- **Mountain-Cracking Bell *(Prereq: Bell That Breaks the Formation, Action, 300 ft, 60-ft radius, 10 CP, 1/LR)*:** Toll a heaven-shaking bell—Con save (`11d10` Thunder, half on save) + knocked **Prone** + **Deafened 1 min**; deals **triple damage** to objects, structures, fortifications, walls, siege engines, constructs, brittle terrain, and non-Secret Barriers.
+- **Mountain-Cracking Bell *(Prereq: Bell That Breaks the Formation, Action, 300 ft, 60-ft radius, 10 CP, 1/LR)*:** Toll a heaven-shaking bell—Con save (`20d10` Thunder, half on save) + knocked **Prone** + **Deafened 1 min**; deals **triple damage** to objects, structures, fortifications, walls, siege engines, constructs, brittle terrain, and non-Secret Barriers.
 - **Ten-Thousand Echoes Field *(Prereq: Echo Decoy, Court of the World-Ringing Bell, Action, 120-ft Emanation, Conc 1 min, 10 CP, 1/LR)*:** Allies gain Stealth Advantage and `+2 AC` against ranged attacks; enemies inside suffer Disadvantage on Perception/Opportunity Attacks and must pass a Wis save or attack phantom echoes when targeting obscured foes.
-- **Silence That Swallows Thunder *(Prereq: Forbidden Silence Field, Action, 120 ft, 30-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Affects **all creatures inside (including allies and yourself)**—absolute primordial silence. No sound can exist, everyone inside is **Deafened**, all Verbal/voice/Music/sonic abilities fail automatically, hostile Thunder damage becomes **0**, and hostile creatures starting their turn inside make a Con save or take **`6d10` Force pressure** and lose Concentration.
-- **World-Splitting Scream *(Prereq: World-Ringing Note, Action, 120-ft line × 10 ft wide, 10 CP, 1/LR)*:** Con save (`13d10` Thunder, half on save; **double damage** to objects and ordinary barriers) + **Deafened 1 min** + **Stunned 1 round** on fail (no Reactions on save).
+- **Silence That Swallows Thunder *(Prereq: Forbidden Silence Field, Action, 120 ft, 30-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Affects **all creatures inside (including allies and yourself)**—absolute primordial silence. No sound can exist, everyone inside is **Deafened**, all Verbal/voice/Music/sonic abilities fail automatically, hostile Thunder damage becomes **0**, and hostile creatures starting their turn inside make a Con save or take **`8d10` Force pressure** and lose Concentration.
+- **World-Splitting Scream *(Prereq: World-Ringing Note, Action, 120-ft line × 10 ft wide, 10 CP, 1/LR)*:** Con save (`20d10` Thunder, half on save; **double damage** to objects and ordinary barriers) + **Deafened 1 min** + **Stunned 1 round** on fail (no Reactions on save).
 - **Voice Heard Across the Mountain Sea *(10-min Ritual, 6 CP)*:** Transmit up to 1 minute of voice, music, or warning tone across **100 miles** to any prepared bell, shrine, or familiar ally.
 
 ---
@@ -132,7 +132,7 @@ You ring the primordial first note that made Heaven take shape—forcing everyth
 
 ### A Bell for the Wounded *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** a creature bearing your Resonance damages an ally within 90 feet of you | **Cost:** 5 CP
-End the Resonance to send a healing vibration through the blow. The ally regains `6d10` HP. Each other ally within 15 feet of the attacker regains half as much. This bone vibration works inside *True Silence*.
+End the Resonance to send a healing vibration through the blow. The ally regains `9d10` HP. Each other ally within 15 feet of the attacker regains half as much. This bone vibration works inside *True Silence*.
 
 ---
 

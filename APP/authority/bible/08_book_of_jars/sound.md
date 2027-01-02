@@ -1,8 +1,8 @@
 ## Sound
 
-These Gu keep voices for later, lend courage with music and stop a charge with a roar.
+These Gun keep voices for later, lend courage with music and stop a charge with a roar.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Kennel Cricket   *(Sound, rank 1)*
 This brown cricket has a dog's split lip. It wants to be obeyed and tries out its smallest whistles on the fleas.
@@ -150,7 +150,7 @@ Choose a point. Keep half the Hit Points lost this round within 10 feet of it, r
 - **Just in Time** *(rank 3)* **Reaction** | **Range:** 30 ft | **Cost:** 5 Nectar. When an ally takes damage, reduce it by 4d8. They teleport back to the start of their last move if open and within 30 feet.
 - **A Whole Round** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 12 Nectar. Choose a point. Keep all Hit Points lost there within 15 feet in the previous round, up to 60. At the end of your next turn each enemy there takes that much Thunder damage. This replaces your waiting Echo. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Town Crier   *(Sound, rank 1)*
 A brass coloured cicada with a flared throat. It perches on the lower lip.
@@ -284,7 +284,7 @@ A golden booklouse that chews a page down to a single sentence.
 **Eats:** A master's handwritten lesson.
 **Part:** The target cannot take Reactions until the start of your next turn.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. Once a day choose one working of a Gu you witnessed in the last hour. It explains the rule behind that working and one limit in words every listener within a mile understands. Hearing the lesson grants no power to perform it.
+**Called.** *Outside fights.* **Cost:** 1 Honey. Once a day choose one working of a Gun you witnessed in the last hour. It explains the rule behind that working and one limit in words every listener within a mile understands. Hearing the lesson grants no power to perform it.
 
 ### The Name You Had First   *(Sound, rank 6)*
 A small grey cricket. It says one word, and it is never the same word twice.

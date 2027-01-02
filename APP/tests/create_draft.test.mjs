@@ -34,7 +34,7 @@ test("where the places an art fits are full, arts already taken move down to mak
 test("the AI and the dice change nothing the player chose since they were asked, and fill up what was kept", () => {
   const asked = {name: "", title: "", kept: ["skills"], choices: {skills: ["Insight"], weapon: ["bow"]}, story: {looks: "", past: ""}};
   const draft = {...asked, name: "Shen", kept: ["skills", "path", "name", "looks"], choices: {...asked.choices, path: ["body"]}, story: {looks: "Grey silk", past: ""}};
-  const made = withKept(asked, draft, {name: "Gu", title: "the Reed", choices: {skills: ["Insight", "Nature"], path: ["qi"], weapon: ["sword"], kit: ["a"]}, story: {looks: "Red", past: "A shrine"}});
+  const made = withKept(asked, draft, {name: "Gun", title: "the Reed", choices: {skills: ["Insight", "Nature"], path: ["qi"], weapon: ["sword"], kit: ["a"]}, story: {looks: "Red", past: "A shrine"}});
   assert.deepEqual(made.choices, {skills: ["Insight", "Nature"], path: ["body"], weapon: ["sword"], kit: ["a"]});
   assert.deepEqual([made.name, made.title, made.story], ["Shen", "the Reed", {looks: "Grey silk", past: "A shrine"}]);
 });

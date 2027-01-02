@@ -2,38 +2,38 @@ Each teacher has a life, a class and a plan for the year, in three steps.
 The lessons follow in order: what is true, how the pupils see it, what to bring next time and what they can do now.
 
 # Nine Spans Temple
-## Sister Gu Jinlu
+## Sister Gun Jinlu
 Manner: She speaks through the chain with little tugs. Two pupils pull on opposite ends of a chain while she opens the middle link with her fingers. The slowest of the morning gets a turn on the safe end and the best hangs beside her beneath the span.
 Before: She tested bridge anchors until she felt the weight of an extra man hanging beneath the boards every night. The pupils still ask for the longer account.
 Holds: A link should stay shut until somebody has agreed to carry its load. Master Xiang Red Coal has twice refused to let pupils work on those terms.
 Of others: She says Master Xiang Red Coal can weld two ends in his palm. About the purse from the choirmaster she says nothing. Sister Dai Round Step can teach iron to dance, by all accounts. Ask about the couple who married twice and she sends you to ask in person.
-Class: Fan Iron Skirt keeps a loose middle link ready for Sister Gu Jinlu. It used to be the privilege of Hu Dingbao, who now finds a different fault with it every morning before breakfast.
+Class: Fan Iron Skirt keeps a loose middle link ready for Sister Gun Jinlu. It used to be the privilege of Hu Dingbao, who now finds a different fault with it every morning before breakfast.
 Year: A hidden lodger refuses to leave the underside of a span. She sends the beginners out with a loose middle link to tie a swinging plank to the rail. When they can catch a volunteer dropping into a net, she brings in the older hands to show them how to hold a rescuer beneath the boards in front of the people concerned.
 ### A Chain Between Palms
 Truth: A short tether can join an object to a sound point nearby. The soundest chain is of little use on a loose rail.
-Lesson: Sister Gu Jinlu stands well back and lets Fan Iron Skirt show the others how to tie a swinging plank to the rail. This time the rail swings with it. Sister Gu Jinlu refuses to say a word until the other pair have tried. Both see a way to choose the stone socket instead.
+Lesson: Sister Gun Jinlu stands well back and lets Fan Iron Skirt show the others how to tie a swinging plank to the rail. This time the rail swings with it. Sister Gun Jinlu refuses to say a word until the other pair have tried. Both see a way to choose the stone socket instead.
 Set: Show a later arrival how to tie a swinging plank to the rail and let them choose where you stand to help.
 Gives: to tie a swinging plank to the rail
 ### The Catch Below
 Truth: Anchoring a link can catch a falling companion before the drop is complete. The catch has to come while the companion is still in reach.
-Lesson: “Catch a volunteer dropping into a net,” says Sister Gu Jinlu. Hu Dingbao gets the first turn. On the first try the chain runs through an open hand. Sister Gu Jinlu calls the others round to hear what Fan Iron Skirt would do. They agree to close the grip before the volunteer steps off.
+Lesson: “Catch a volunteer dropping into a net,” says Sister Gun Jinlu. Hu Dingbao gets the first turn. On the first try the chain runs through an open hand. Sister Gun Jinlu calls the others round to hear what Fan Iron Skirt would do. They agree to close the grip before the volunteer steps off.
 Set: Find a partner who can catch a volunteer dropping into a net and bring back an account of the first mistake you spot.
 Gives: to catch a volunteer dropping into a net
 ### One Pull Too Far
 Truth: A chain lash can draw a struck target a short way towards the wielder. The last part of the journey may bring it against your knees.
-Lesson: Sister Gu Jinlu takes the party to the Southern Sockets to bring a weighted sack within reach. This time the sack knocks the catcher backwards. From the other side Hu Dingbao can see what went wrong. The next pair stand to one side of its path. This works. Sister Gu Jinlu lets the successful pair choose who has to put everything back.
+Lesson: Sister Gun Jinlu takes the party to the Southern Sockets to bring a weighted sack within reach. This time the sack knocks the catcher backwards. From the other side Hu Dingbao can see what went wrong. The next pair stand to one side of its path. This works. Sister Gun Jinlu lets the successful pair choose who has to put everything back.
 Set: Arrange a second chance to bring a weighted sack within reach. Bring somebody who saw what happened the first time.
 Gives: to bring a weighted sack within reach
 ### Weight of a Lodger
 Truth: An anchored companion resists being hauled away until the hold expires. A lasting rope should take the weight before the hold ends.
-Lesson: At the Southern Sockets Sister Gu Jinlu asks Fan Iron Skirt to hold a rescuer beneath the boards. The hold ends while the lodger packs. Sister Gu Jinlu takes the same place and makes the very same mistake. It takes Duan Little Apron to suggest they pass a permanent sling down before opening the link.
+Lesson: At the Southern Sockets Sister Gun Jinlu asks Fan Iron Skirt to hold a rescuer beneath the boards. The hold ends while the lodger packs. Sister Gun Jinlu takes the same place and makes the very same mistake. It takes Duan Little Apron to suggest they pass a permanent sling down before opening the link.
 Set: Find a partner who can hold a rescuer beneath the boards and bring back an account of the first mistake you spot.
 Gives: to hold a rescuer beneath the boards
 ## Master Xiang Red Coal
 Manner: He speaks with both fists shut on iron. He slips two pieces of iron into the pupil's closed fist. They have to bring them to welding heat where they touch and leave both outer ends cold enough for him to take hold. Anyone who misses gets a cold rivet. The quickest pupil must open a hot join for inspection.
 Before: He made marriage locks for the temple until a choirmaster offered him a purse for pins that would jump under a cart. By morning the offer to teach looked generous.
 Holds: A smith should make every joining easy for another smith to undo. Sister Dai Round Step insists on hearing the other side before agreeing to any such thing.
-Of others: According to Master Xiang Red Coal, Sister Gu Jinlu can feel one extra man on a bridge. There is no mention of when the extra weight first came. He will tell anybody that Sister Dai Round Step can teach iron to dance and very little about the couple who married twice.
+Of others: According to Master Xiang Red Coal, Sister Gun Jinlu can feel one extra man on a bridge. There is no mention of when the extra weight first came. He will tell anybody that Sister Dai Round Step can teach iron to dance and very little about the couple who married twice.
 Class: Hu Dingbao keeps a cold iron rivet ready for Master Xiang Red Coal. It used to be the privilege of Duan Little Apron, who now finds a different fault with it every morning before breakfast.
 Year: A bridge pin has worked loose beneath a wedding cart. First the pupils must find a hollow rivet by touch. Then Master Xiang Red Coal asks each pair to heat the meeting ends of two rods while the others watch for mistakes. Before the year is out they must quench a replacement pin under strain without waiting for a word of help.
 ### The Hollow Ring
@@ -59,8 +59,8 @@ Gives: to quench a replacement pin under strain
 ## Sister Dai Round Step
 Manner: She counts in the steps of a wedding dance. She takes one handle of the iron landlord and gives the other to the pupil. The slowest of the morning gets a chair beside the musicians and the best must let the landlord lead. By breakfast everybody knows which end of the line to avoid.
 Before: She sang at divorces until a couple hired her for a second wedding and asked for exactly the same dance. That was the last day on wages.
-Holds: A pair who can still dance together deserve another hearing. Sister Gu Jinlu has twice refused to let pupils work on those terms.
-Of others: She tells beginners that Master Xiang Red Coal can weld two ends in his palm and leaves them to find out about the purse from the choirmaster. Sister Gu Jinlu can feel one extra man on a bridge, she says, usually when somebody brings up when the extra weight first came.
+Holds: A pair who can still dance together deserve another hearing. Sister Gun Jinlu has twice refused to let pupils work on those terms.
+Of others: She tells beginners that Master Xiang Red Coal can weld two ends in his palm and leaves them to find out about the purse from the choirmaster. Sister Gun Jinlu can feel one extra man on a bridge, she says, usually when somebody brings up when the extra weight first came.
 Class: Sister Dai Round Step trusts Duan Little Apron with a pair of iron handles and makes Fan Iron Skirt ask for it each morning. They have agreed to change places as soon as either can help the shorter dancer lift a handle.
 Year: The iron landlord has begun leading couples towards different exits. First the pupils must walk the landlord across the floor. Then Sister Dai Round Step asks each pair to break a charging dancer’s stride while the others watch for mistakes. Before the year is out they must invite the iron landlord to lead without waiting for a word of help.
 ### One Foot Heard

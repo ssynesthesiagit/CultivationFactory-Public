@@ -1152,7 +1152,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "damage_types": [
@@ -1162,13 +1162,13 @@
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        14,
         8
        ]
       ]
@@ -1234,7 +1234,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 5,
+         "count": 8,
          "sides": 8
         },
         "damage_types": [
@@ -1246,13 +1246,13 @@
          [
           1,
           14,
-          5,
+          8,
           8
          ],
          [
           15,
           40,
-          7,
+          10,
           8
          ]
         ]
@@ -1332,7 +1332,7 @@
        "radiant"
       ],
       "dice": {
-       "count": 6,
+       "count": 9,
        "sides": 8
       },
       "duration": "instant",
@@ -1340,13 +1340,13 @@
        [
         1,
         14,
-        6,
+        9,
         8
        ],
        [
         15,
         40,
-        8,
+        13,
         8
        ]
       ]
@@ -1580,7 +1580,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -1591,13 +1591,13 @@
          [
           1,
           14,
-          4,
+          5,
           8
          ],
          [
           15,
           40,
-          6,
+          8,
           8
          ]
         ]
@@ -2232,7 +2232,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
@@ -2242,19 +2242,19 @@
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]
@@ -2359,7 +2359,7 @@
            "psychic"
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "formula": "key_ability_modifier",
@@ -2367,19 +2367,19 @@
            [
             1,
             9,
-            5,
+            7,
             8
            ],
            [
             10,
             14,
-            7,
+            9,
             8
            ],
            [
             15,
             40,
-            9,
+            12,
             8
            ]
           ]
@@ -2544,26 +2544,26 @@
        "psychic"
       ],
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        4,
+        6,
         8
        ],
        [
         15,
         40,
-        5,
+        7,
         8
        ]
       ]
@@ -2636,26 +2636,26 @@
          "psychic"
         ],
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "dice_by_cl": [
          [
           1,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          4,
+          6,
           8
          ],
          [
           15,
           40,
-          5,
+          7,
           8
          ]
         ]
@@ -2735,7 +2735,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 12,
+         "count": 18,
          "sides": 10
         }
        },
@@ -2799,7 +2799,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 16,
+         "count": 24,
          "sides": 10
         }
        },
@@ -2870,7 +2870,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 16,
+         "count": 24,
          "sides": 10
         }
        },
@@ -2948,7 +2948,7 @@
          "radiant"
         ],
         "dice": {
-         "count": 16,
+         "count": 24,
          "sides": 10
         }
        },
@@ -3050,7 +3050,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 25,
        "sides": 10
       },
       "damage_types": [
@@ -3228,7 +3228,7 @@
            "on": "",
            "duration": "instant",
            "dice": {
-            "count": 5,
+            "count": 7,
             "sides": 10
            }
           },
@@ -3300,7 +3300,7 @@
          "type": "healing",
          "applies_to": "target",
          "dice": {
-          "count": 5,
+          "count": 7,
           "sides": 10
          },
          "formula": "key_ability_modifier"

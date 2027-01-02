@@ -39,6 +39,7 @@ from . import (
 
 
 import copy
+import itertools
 import re
 
 PREFIX = "condition:typed.after_technique."
@@ -221,7 +222,8 @@ def snapshot(ctx: Any) -> None:
     ctx.damage_cache[SNAPSHOT] = {target.entity_id: int(target.current_hp) for target in ctx.targets}
 
 
-def if_dropped_by_attack(ctx: Any, row: dict[str, Any]) -> None:
+def if_dropped(ctx: Any, row: dict[str, Any]) -> None:
+    """``effects`` for each target that this attack, or this saving throw's damage, brought to 0 Hit Points."""
     before = ctx.damage_cache.get(SNAPSHOT) or {}
     for subject in list(ctx.targets):
         if before.get(subject.entity_id, 0) > 0 and int(subject.current_hp) <= 0:
@@ -768,6 +770,7 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     "uses_up": the mark or area the strike came from (e.g. a footprint).
     "from_state": spend the state's ``keep_place`` origin ("origin <state>"); after spending a ``mark``,
     the user can keep that place instead when another of the marks could have paid.
+    "its_whole_action": as many attacks as its Attack action or its Multiattack makes, each at whom is picked for it.
     """
     from .event_filters import _in_state
     from .typed_executor import block_attack
@@ -802,6 +805,11 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("by") == "protected":
         actor = engine.state.actors[ctx.typed["protects"]]
     if eff.get("commanded") and not can_react(engine, actor):
+        return
+    if eff.get("its_whole_action"):
+        from .action_variants import blows_of
+        for _ in range(blows_of(engine, actor)):
+            granted_weapon_attack(ctx, {**eff, "its_whole_action": False})
         return
     only = engine.state.actors[ctx.damage_cache["_first_target"]] if eff.get("at") == "first" else ctx.target if eff.get("at") == "target" else None
     if eff.get("at") == "user":  # a foe strikes the user
@@ -1202,6 +1210,7 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
     inside the user's area it stands in, each one once. ``area`` / ``area_source``: with one of the user's own areas (own_areas),
     which then stands where the user stood, or is gone (``ends``). ``from``: "$event": the user is walking
     through its target, which goes to the space the user came from. ``object``: the subject swaps with its bound object."""
+    from .dynamic_size import exchanged
     from .gate2_engine import AREA_QUESTION, _area_label, put_area
     from .save_context import pick
     from .summons import nearest
@@ -1258,7 +1267,10 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         other = next((who for who in effect_subjects(ctx, eff, harmful=False) if who is not me), None)
     if other is None:
         return
-    there, here = other.position, type(me.position).model_validate(eff["from"]) if eff.get("from") else me.position
+    places = exchanged(ctx.engine, me, other, other.position, type(me.position).model_validate(eff["from"]) if eff.get("from") else me.position)
+    if places is None:
+        return
+    there, here = places
     if not teleport_refused(ctx, other, here, past=(me.entity_id,)) and (me.position == there or not teleport_refused(ctx, me, there, past=(other.entity_id,))):
         if me.position != there:
             land(ctx, me, there)
@@ -1619,16 +1631,19 @@ def replace_conditions(ctx, row):
 
 def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     """The effects once from each of the user's own areas of this name ("each Shield protects one creature within 5 feet");
-    "here": only from the one that just struck. "count": at most this many areas (e.g. 3).
+    "here": only from the one that just struck. "count": at most this many areas (e.g. 3; without it any number).
     "choose": pick up to count in range; "centre_object": give each a breakable center (e.g. a tree).
     "trigger_effects": replace what each trigger does, preserving its timing and receipts.
     "enclosing": start from the target inside a ring, with its original occupants as recipients.
     "point_inside": pick the origin inside that area.
-    "sequence_ft": choose from these and your space in order, up to e.g. 30 feet apart; "uses_up" spends each area used."""
+    "occupants": the effects on each "enemy", "ally" or "any" creature in it, or within "beside_ft" of it.
+    "sequence_ft": choose from these and your space in order, up to e.g. 30 feet apart; "uses_up" spends each area used.
+    "suppresses": each area used stays, but is nothing until then ("start_of_your_next_turn")."""
     from .action_geometry import _area_origin, activate, here, record_for
+    from .event_filters import touches
     from .gate2_engine import AREA_QUESTION, _area_label
 
-    areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else own_areas(ctx.engine, ctx.actor, eff)
+    areas = here(ctx.engine, ctx.actor) if eff.get("area") == "here" else own_areas(ctx.engine, ctx.actor, eff)
     if eff.get("persist_duration"):
         areas = [z for z in areas if z.concentration_link]
     if eff.get("flip"):
@@ -1637,10 +1652,17 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
         areas = [a for a in areas if a.center in ctx.damage_cache["_path_cells"]]
     if eff.get("enclosing"):
         areas = [area for area in areas if ctx.engine._distance_actor_to_cell(ctx.target, area.center) <= zones.spec_size_ft(area.trigger_profile)]
+    side = eff.get("occupants")
+
+    def caught(zone):
+        return [a for a in ctx.engine.state.actors.values() if a.active and (side == "any" or (a.team_id == ctx.actor.team_id) == (side == "ally"))
+                and touches(ctx.engine, a, [zone], eff.get("beside_ft", 0))]
     if eff.get("choose"):
         labels = {area.zone_id: _area_label(area, ctx.actor) for area in areas}
+        most = eff.get("count", len(areas))  # without a count, any number of them
         chosen = save_context.pick(ctx.engine, ctx.actor, AREA_QUESTION + eff["area"], ctx.action.display_name, list(labels), subject=ctx.actor,
-                      labels=labels, maximum=eff["count"], preferred=list(labels)[:eff["count"]])
+                      labels=labels, maximum=most, preferred=list(labels)[:most],
+                      automatic_options=[area.zone_id for area in areas if caught(area)] if side else None)
         areas = [ctx.engine.state.zones[key] for key in chosen]
     if gap := eff.get("sequence_ft"):
         first = record_for(ctx.engine, ctx.actor)
@@ -1706,11 +1728,8 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
                 origin["fixed"] = 1
         missed = len(ctx.damage_cache.get("missed_foes", ()))
         with activate(ctx.engine, ctx.actor, ctx.source, origin, action=ctx.action):
-            if side := eff.get("occupants"):
-                occupants = [a for a in ctx.engine.state.actors.values() if a.active
-                             and (side == "any" or (a.team_id == ctx.actor.team_id) == (side == "ally"))
-                             and zones.actor_inside_zone(ctx.engine, a, zone)]
-                for creature in occupants:
+            if side:
+                for creature in caught(zone):
                     typed_executor.run_effects(ctx.on_hit_context(creature), eff["effects"])
             else:
                 typed_executor.run_effects(ctx, eff["effects"])
@@ -1719,6 +1738,8 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
                 continue
         if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:
             zones.remove(ctx.engine, ctx.engine.state.zones[origin["id"]], "USED")
+        if until := eff.get("suppresses"):
+            area_safety.suppress(ctx.engine, ctx.actor, zone, area_safety._until(ctx.engine, ctx.actor, until)[0], ctx.source)
 
 
 def sever_calls(ctx: Any, eff: dict[str, Any]) -> None:
@@ -1763,15 +1784,30 @@ def origin_choice(ctx: Any, row: dict[str, Any]) -> None:
         travel(ctx.engine, ctx.actor, ctx.target, ctx.source)
 
 
-def maximize(ctx: Any, row: dict[str, Any]) -> None:
-    """The dice this ability just rolled for damage count as their highest: what they fell short of is dealt too."""
-    from .typed_executor import _deal
+def blow_rolls(engine: Any, struck: Any) -> list[dict[str, Any]]:
+    """The damage rolls of the blow that just landed on that creature: all that its doer rolled since the attack roll or the art began."""
+    blow = list(itertools.takewhile(lambda event: event.event_type not in ("ATTACK_ROLLED", "INTENT_ACCEPTED", "TURN_STARTED"), reversed(engine.events)))
+    doer = next((event.actor_id for event in blow if event.event_type == "DAMAGE_COMMITTED" and struck.entity_id in event.target_ids), None)
+    return [event.payload for event in blow if event.event_type == "DAMAGE_ROLLED" and event.actor_id == doer]
 
-    roll = next(event.payload for event in reversed(ctx.engine.events) if event.event_type == "DAMAGE_ROLLED"
-                and event.actor_id == ctx.actor.entity_id and event.source_definition_id == ctx.damage_source)
-    short = len(roll["dice"]) * int(re.search(r"d(\d+)", roll["expression"])[1]) - sum(roll["dice"])
-    if short:
-        _deal(ctx, ctx.target, short, row["damage_types"][0].upper())
+
+def fell_short(rolls: list[dict[str, Any]], most: int | None = None) -> int:
+    """What the dice of these rolls fell short of their highest number, the ``most`` lowest of them."""
+    return sum(sorted((int(re.search(r"d(\d+)", roll["expression"])[1]) - die for roll in rolls for die in roll["dice"]), reverse=True)[:most])
+
+
+def maximize(ctx: Any, row: dict[str, Any]) -> None:
+    """The dice this ability just rolled for damage count as their highest: what they fell short of is dealt too.
+    ``of_the_blow``: those of the blow that is answered, at ``most`` so many."""
+    from .typed_executor import _deal, _inherited_damage_type
+
+    if most := row.get("of_the_blow"):
+        rolls, kind = blow_rolls(ctx.engine, ctx.target), _inherited_damage_type(ctx)
+    else:
+        rolls, kind, most = [next(event.payload for event in reversed(ctx.engine.events) if event.event_type == "DAMAGE_ROLLED"
+                                  and event.actor_id == ctx.actor.entity_id and event.source_definition_id == ctx.damage_source)], row["damage_types"][0].upper(), None
+    if short := fell_short(rolls, most):
+        _deal(ctx, ctx.target, short, kind)
 
 
 def on_doer(ctx: Any, row: dict[str, Any]) -> None:
@@ -2649,6 +2685,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "restore_maximum": maximum_hp.restore,
     "max_hp": maximum_hp.max_hp,
     "reduce_to_zero": life_state.reduce_to_zero,
+    "leaves_no_body": life_state.leaves_no_body,
     "fall_at_zero": lambda ctx, eff: life_state.fall_unconscious(ctx.engine, ctx.actor if eff["applies_to"] == "self" else ctx.target, ctx.source),
     "reserve_held_harm": deferred_damage.reserve,
     "linger_area": lingering_areas.linger,
@@ -2702,7 +2739,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_lower_cl": if_lower_cl,
     "lasts": lasts,
     "if_size_larger": if_size_larger,
-    "if_dropped_by_attack": if_dropped_by_attack,
+    "if_dropped": if_dropped,
     "paid_option": run,
     "per_miss": per_miss,
     "move_to_aim": granted_movement.move_to_aim,
@@ -2771,6 +2808,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "transfer_speed": pulses.transfer_speed,
     "intercept_gain": pulses.intercept_gain,
     "refill_items": item_charges.refill_items,
+    "release_now": item_charges.release_now,
     "empty_item": item_charges.empty_item,
     "prepare_items": item_charges.prepare,
     "stamp_item": item_charges.stamp,
@@ -3001,6 +3039,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
 }
 
 HARMFUL: dict[str, bool] = {
+    "maximize": True,
+    "set_traps": True,
     "choose_system": True,
     "recovery_bonus": False,
     "answer_harm": True,
