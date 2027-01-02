@@ -363,12 +363,10 @@ def area_destinations(engine: Any, zone: Any, feet: int) -> tuple[list[Any], dic
 def _best_destination(engine: Any, owner: Any, zone: Any, cells: list[Any], *, perceived_only: bool = False) -> Any:
     """Where an unanswered area move puts the area: over as many enemies as the printed reach
     allows, otherwise the nearest legal square. An AI's standing preference, never a rule."""
-    from . import zones, senses
+    from . import senses
 
     def enemies(cell: Any) -> int:
-        covered = {(c.x, c.y) for c in zones._cells(engine, cell, {"size_ft": zone.trigger_profile.get("size_ft"),
-                                                                   "shape": zone.trigger_profile.get("shape"),
-                                                                   "spreads": zone.trigger_profile.get("spreads")})}
+        covered = covered_from(engine, zone, cell)
         return sum(1 for other in engine.state.actors.values()
                    if other.active and opposed(other, owner)
                    and (not perceived_only or senses.perceives(engine, owner, other))
@@ -405,20 +403,36 @@ def put_area(engine: Any, zone: Any, cell: Any, source: str) -> None:
         zones.sync_walls(engine)
 
 
+def areas_meant(engine: Any, owner: Any, eff: dict[str, Any]) -> list[Any]:
+    """The areas of this owner that such a row may move."""
+    from . import zones
+    from .action_geometry import here
+
+    if eff.get("area") == "here":
+        return here(engine, owner)
+    return zones.owned(engine, owner, eff["area"]) if eff.get("area") else _areas_of(engine, owner, str(eff.get("area_source") or ""))
+
+
+def covered_from(engine: Any, zone: Any, cell: Any) -> set[tuple[int, int]]:
+    """The squares this area would cover if it stood around that one."""
+    from . import zones
+
+    return {(c.x, c.y) for c in zones._cells(engine, cell, {key: zone.trigger_profile.get(key) for key in ("size_ft", "shape", "spreads")})}
+
+
 def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     """"As a Bonus Action, move one of your <areas> up to N feet." Either question may be declined, and
     declining either one leaves the area where it is. "area": "here" is the one the effects start from (action_geometry.here).
     ``each``: every one of them once ("your Armaments"); ``beside``: "target": it goes to the nearest square next to the creature the row is about.
-    ``toward``: "target": by itself, see _seek."""
-    from . import zones
+    ``toward``: "target": by itself, see _seek. ``sweeps``: whoever its lines go over on the way suffers what entering the area of this name does."""
+    from . import joined_areas, zones
     from . import needle
-    from .action_geometry import here
     from .event_filters import ARMAMENT
     from .save_context import pick
     from .typed_executor import shortened
 
     engine, owner = ctx.engine, ctx.target if eff.get("applies_to") == "target" else ctx.actor
-    mine = here(engine, owner) if eff.get("area") == "here" else zones.owned(engine, owner, eff["area"]) if eff.get("area") else _areas_of(engine, owner, str(eff.get("area_source") or ""))
+    mine = areas_meant(engine, owner, eff)
     moved = ctx.damage_cache.setdefault("areas_moved", [])
     if eff.get("another"):  # "move up to three Stones": each of them once
         mine = [area for area in mine if area.zone_id not in moved]
@@ -433,18 +447,21 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         for _ in mine:
             move_typed_area(ctx, {**eff, "each": False, "another": True})
         return
-    zone = mine[0]
+    zone, best = mine[0], None
+    if eff.get("sweeps"):
+        zone, best, _ = joined_areas.best_sweep(engine, owner, eff, [foe for foe in engine.state.actors.values() if foe.active and opposed(foe, owner)])
     key = MOVE_QUESTION + str(eff.get("choice") or "area")
     if len(mine) > 1:  # more than one area of that kind: which one moves is the owner's first choice
         named = {area.zone_id: _area_label(area, owner) for area in mine}
         chosen_area = pick(engine, owner, AREA_QUESTION + str(eff.get("choice") or "area"),
                            str(eff.get("label") or ctx.action.display_name), list(named), subject=owner,
-                           labels=named, preferred=list(named)[:1], optional=True,
+                           labels=named, preferred=[zone.zone_id], optional=True,
                            prompt=f"{ctx.action.display_name}: which of your areas moves up to {feet} feet?")
         if not chosen_area:
             ctx.rider(f"{ctx.action.display_name}: you leave your {_area_label(mine[0])} areas where they are.")
             return
-        zone = next(area for area in mine if area.zone_id == chosen_area[0])
+        if chosen_area[0] != zone.zone_id:
+            zone, best = next(area for area in mine if area.zone_id == chosen_area[0]), None
     if eff.get("stretch_ft"):
         return _move_stretch(ctx, eff, zone, feet)
     if eff.get("toward"):
@@ -467,7 +484,7 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     name = _area_label(zone)
     label = _area_label(zone, owner)
     labels = {needle.cell_id(cell): f"Move {name} to {whereabouts(owner, cell)} ({distances[cell]} feet)" for cell in cells}
-    best = _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
+    best = best or _best_destination(engine, owner, zone, cells, perceived_only=bool(eff.get("perceived_aim")))
     chosen = options if eff.get("beside") else pick(
                   engine, owner, key, str(eff.get("label") or ctx.action.display_name),
                   options, subject=owner, labels=labels,
@@ -479,7 +496,11 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         return
     cell = next(one for one in cells if needle.cell_id(one) == chosen[0])
     moved.append(zone.zone_id)
+    crossed = joined_areas.swept(engine, owner, eff, zone, cell, [who for who in engine.state.actors.values() if who.active]) if eff.get("sweeps") else ()
     put_area(engine, zone, cell, ctx.source)
+    for creature in crossed:
+        for area in zones.owned(engine, owner, eff["sweeps"]):
+            zones.fire_trigger(engine, area, engine.state.actors[creature], "enter")
     from .history_feed import note
 
     note(engine, ctx.source, owner, f"{owner.display_name} moves {name} {distances[cell]} feet.")
@@ -682,7 +703,7 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     the failed branch just dealt this creature (after its save roll); a success regains nothing
     (the row sits in on_fail only). ``as``: "temp_hp" gives it as Temporary HP; ``since``: "use" counts the damage of
     this whole use, for an ability without a save; ``cap: half_hp`` limits healing to half the user’s maximum;
-    ``own``: half of what this ability itself added to the hit; ``who`` "ally": it goes to one of its side the user names, itself too."""
+    ``own``: half of what this ability itself added to the hit; ``who`` "ally": it goes to one of its side the user names, itself too (``within_ft``: of the creature that lost it)."""
     from .typed_executor import BLOCKS, run_effects
 
     target = ctx.target
@@ -700,7 +721,7 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
         from .typed_reactions import on_event
         on_event(ctx.engine, {"kind": "drained", "actor": ctx.actor, "subject": target, "source_id": ctx.source, "amount": amount})
     if amount > 0 and eff.get("who"):
-        run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": amount}]}])
+        run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "prefer": "wounded", **({"within_ft_of_first": eff["within_ft"], "range_from_user": False} if "within_ft" in eff else {"range_ft": 60}), "effects": [{"type": eff["as"], "applies_to": "target", "flat": amount}]}])
     elif amount > 0:
         BLOCKS[eff.get("as") or "healing"](ctx, {"type": "healing", "applies_to": "self", "flat": amount, "evidence": "you regain HP from the damage dealt"})
 
@@ -3699,8 +3720,8 @@ class Gate2Engine:
             components = tuple((factor * n, kind) for n, kind in components)
         if self.labyrinth:
             pending = self.protected_damage(target, pending, source_definition_id)
-        if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
-                and typed_reactions._typed(self, source_definition_id).get("weapon"):
+        if striker is not None and any(rule.get("damage_halved") or rule.get("weapon_damage_halved")
+                                       and typed_reactions._typed(self, source_definition_id).get("weapon") for rule in condition_rules(striker)):
             pending //= 2
         if striker is not None and any(rule.get("no_weapon_damage") for rule in condition_rules(striker)) \
                 and typed_reactions._typed(self, source_definition_id).get("weapon"):
@@ -5122,6 +5143,7 @@ class Gate2Engine:
         and identify the grant in the log. Save-bonus statuses apply to the roll
         (combat/save_adjustments.py); the last success removes the exact instance and reports ``ended_on_save: true``.
         ``ends_if`` ("not inside Mist") ends it instead of repeating the save at the turn checkpoint.
+        ``waits_while`` (the same words) leaves the save out for as long as that is so.
         """
         from .save_adjustments import native_repeat_scope
         dc = int(repeat.get("dc") or 10)
@@ -5139,6 +5161,10 @@ class Gate2Engine:
             from .event_filters import _in_state
             if _in_state(self, self.state.actors[c.source_actor_id], holder, repeat["ends_if"]):
                 self._remove_condition_instance(holder, iid, c.source_definition_id, actor_id=holder.entity_id, expected=c)
+                return
+        if repeat.get("waits_while"):  # "it gets no save while it stands in your Cloud"
+            from .event_filters import _in_state
+            if _in_state(self, self.state.actors[c.source_actor_id], holder, repeat["waits_while"]):
                 return
         if repeat.get("disadvantage_while"):  # "with Disadvantage while three of the Stones remain"
             from .event_filters import _in_state

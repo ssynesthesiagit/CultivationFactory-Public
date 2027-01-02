@@ -784,11 +784,11 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
     side = target.get("kind") if isinstance(target, dict) else None
     if side == "object":
         return "OBJECT", feet
-    # "Every enemy that ...", unasked: it finds them by itself, wherever they stand and whether they are seen, and is aimed at nobody.
-    # An attack or gift beside them still needs its target, unless the trigger event names it.
+    # "Every enemy that ...", unasked, or "each of your areas": it finds them by itself, wherever they are and whether they are seen, and is
+    # aimed at nobody. An attack or gift beside them still needs its target, unless the trigger event names it.
     rows = mechanic.get("effects") or []
-    finds = any(effect.get("type") == "extra_targets" and effect.get("choose") is False for effect in rows) and not (unwrap_gates and any(
-        effect.get("type") != "extra_targets" and (effect.get("applies_to") in ("target", "ally") or _aims_at_a_foe(effect, feet, True))
+    finds = any(effect.get("type") == "extra_targets" and effect.get("choose") is False or effect.get("type") == "each_area" for effect in rows) and not (unwrap_gates and any(
+        effect.get("type") not in ("extra_targets", "each_area") and (effect.get("applies_to") in ("target", "ally") or _aims_at_a_foe(effect, feet, True))
         for effect in rows))
     harmful = side == "enemy" or side not in ("ally", "ally_or_self") and not finds and any(
         _aims_at_a_foe(effect, feet, unwrap_gates) for effect in mechanic.get("effects") or [])
@@ -2578,7 +2578,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         from .divinity import project
         owner_sheet = project(owner_sheet, div)
     authority = typed_authority or rule_json(TYPED_AUTHORITY)
-    if "gu" in owner_sheet and "creature" not in owner_sheet:
+    if "gun" in owner_sheet and "creature" not in owner_sheet:
         from .living_sources import active_sheet
         owner_sheet = active_sheet(owner_sheet, authority["mechanics"])
     typed_resources = authority.get("resources") or {}
@@ -2619,7 +2619,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .spiritual_bodies import abilities
     being = owner_sheet.get("being") or {}
     body_powers = abilities(being, int(identity["cultivation_level"]), _require_maximum_hp(stats),
-                            gu_cl=identity.get("path_levels", {}).get(path_keys.BY_SHORT_NAME["Gu"], identity["cultivation_level"]),
+                            gun_cl=identity.get("path_levels", {}).get(path_keys.BY_SHORT_NAME["Gun"], identity["cultivation_level"]),
                             pb=pb) if being.get("spiritual_body") else {}
     body_powers.update(lifetime.powers(owner_sheet, owner_items))
     for power in body_powers.values():
@@ -2648,17 +2648,17 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             if pool in pools:
                 pools[pool] += pb
     living_hp = 0
-    if "gu" in owner_sheet and "creature" not in owner_sheet:
+    if "gun" in owner_sheet and "creature" not in owner_sheet:
         from .living_sources import INDEX, PATH, deep
         level = identity["path_levels"][PATH] if "path_levels" in identity else identity["cultivation_level"]
         depth = owner_sheet["path_and_subpath"].get("depth", "Middling")
         bonus = next(units for _, _, name, units in INDEX["depths"] if name == depth)
         from .inner_land import opened, honey
         from .mythic import realm
-        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level) + deep(owner_sheet, level, authority["gu"])
-        living_hp = deep(owner_sheet, level, authority["gu"], "hp")
+        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level) + deep(owner_sheet, level, authority["gun"])
+        living_hp = deep(owner_sheet, level, authority["gun"], "hp")
         if land := opened(owner_sheet):
-            pools["honey"] = honey(land, pb) + deep(owner_sheet, level, authority["gu"], "honey")
+            pools["honey"] = honey(land, pb) + deep(owner_sheet, level, authority["gun"], "honey")
     resources = [
         ResourceDefinition(resource_id=RESOURCE_IDS[name], initial=maximum, maximum=maximum) for name, maximum in pools.items()
     ] + [
@@ -2843,21 +2843,21 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                         block["cost"] = 0
             circuit = compile_circuit(path_keys.PATHS[path]["index"]["wheels"], ranks, ids, mechanics, stats)
     else:
-        # A standalone ability has the owner's level but no Wheel circuit, and no Gu that calls it.
-        keeps = "gu" in owner_sheet
+        # A standalone ability has the owner's level but no Wheel circuit, and no Gun that calls it.
+        keeps = "gun" in owner_sheet
         values = {**(form_values if keeps else read_values)(numbers["cl"], pb), **forms}
         for source in ids:
             feature = mechanics.get(source, {})
-            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and (feature.get("kind") == "gu" or feature.get("subpath_id")):
+            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and (feature.get("kind") == "gun" or feature.get("subpath_id")):
                 mechanics[source] = fill_form(feature, values)
     for key in ids:
         if cap := mechanics.get(key, {}).get("extra_per_strain"):
             mechanics[key] = copy.deepcopy(mechanics[key])
             mechanics[key]["effects"][0]["on_fail"][0]["dice"]["count"] += min(cap, len(trades.get("harvest", {}).get("named", {})))
     roster = None
-    if "gu" in owner_sheet:
+    if "gun" in owner_sheet:
         from . import living_sources
-        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["gu"], authority["moves"])
+        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["gun"], authority["moves"])
     mechanics = with_picks(ids, mechanics, owner_sheet)
     # What a technique is made of, forged or out of a manual: the art itself, not what else its owner has built into it.
     as_printed = {**mechanics, **{key: fill_form(with_parts(mechanics[key], mechanics), values) for key in used if key in mechanics}}
@@ -3925,11 +3925,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     if not creature:  # a beast has no hands for them
         actions.extend(_improvised_weapon(short, actor_id, numbers, pb, mods, attacks, proficient=_improvised_proficient(owner_sheet, owned_ids), trainings=trainings))
     # What an Action ends on an adjacent creature: a Burn (also one's own), an ally's Dream Sleep.
-    for name, label, ends, kind in (("extinguish", "Extinguish flames", "burning", "ALLY_OR_SELF"),
-                                    ("shake_awake", "Shake awake", "dream_sleep", "ALLY")):
+    for name, label, ends in (("extinguish", "Extinguish flames", "burning"), ("shake_awake", "Shake awake", "dream_sleep")):
         actions.append(ActionDefinition(
             source_definition_id=f"action:typed.{short}.{name}", display_name=label, owner_id=actor_id,
-            economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind=kind, range_ft=5,
+            economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="ALLY_OR_SELF", range_ft=5,
             parameters={"typed": {"effects": [{"type": "remove_condition", "condition": ends, "applies_to": "target_or_self"}],
                                   "numbers": numbers, "duration": {"kind": "instant"}},
                         "expected_damage": 0, "target_requires_condition": f"condition:typed.{ends}", "basic": True}))
@@ -4635,8 +4634,9 @@ def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[di
             # "1d4 + ability modifier bludgeoning", not the weapon's own dice) means the printed text is not
             # "normal weapon damage, then X": drop the weapon's own flat damage hit so the two don't both land
             # (owner martial 2026-09-28; the weapon's other on-hit effects -- enchantments, mastery -- still ride).
-            if not conducted and any(isinstance(hit, dict) and hit.get("type") == "damage" and (hit.get("dice") or hit.get("dice_by_cl") or hit.get("flat"))
-                                     for hit in own):
+            # Where its own rows name the weapon's damage beside those dice, both land ("normal hit +9d8").
+            if not conducted and not any(isinstance(hit, dict) and hit.get("weapon_damage") for hit in effect.get("on_hit") or []) and any(
+                    isinstance(hit, dict) and hit.get("type") == "damage" and (hit.get("dice") or hit.get("dice_by_cl") or hit.get("flat")) for hit in own):
                 weapon_hits = [hit for hit in weapon_hits if not (isinstance(hit, dict) and hit.get("type") == "damage" and hit.get("weapon_damage"))]
             if special:
                 own = [{**hit, "first_hit_only": True} for hit in own]
@@ -4823,7 +4823,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
                      "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "deals", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
-                     "centre_object", "shots", "shot_cover", "overlap", "lift", "ask_place", "count", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "around", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
+                     "centre_object", "shots", "shot_cover", "overlap", "lift", "ask_place", "count", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "along_ft", "around", "facets", "replaces", "keeps_objects", "divides", "line", "sections", "under")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
                          r"\bstarts? (?:its|their) turn (?:in|inside|within)", re.I)
@@ -5956,7 +5956,8 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
         if rule.get("zone") == family and rule.get("while"):
             any_pair_while = str(rule["while"])
             continue
-        if (linked.get("activation") or {}).get("economy") in ("action", "bonus_action", "reaction"):
+        used = linked.get("activation") or {}
+        if used.get("economy") in ("action", "bonus_action", "reaction") or used.get("button"):  # used for itself
             continue
         if rule.get("zone") == family:
             costs = [list(cost) for cost in _talent_costs(linked_id, linked, row, cost_of, pool)]
@@ -6572,6 +6573,8 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
             continue
         if effect.get("event") == "own_hit" or effect.get("event") == "damaged" and effect.get("by") == "self" or effect.get("type") == "damage" and effect.get("applies_to") == "self":
             continue  # what it costs its user in life is no harm to anybody else
+        if effect.get("type") == "bearer_action":
+            continue  # a button that its bearer may press later
         if effect.get("deferred") and not (effect.get("type") == "extra_damage" and require_on_hit(effect, source) is not None):
             continue  # a later trigger deals nothing on use; a "when you hit" bonus counts as one use (owner 2026-09-26)
         if weapon and effect.get("attack_kind") == "unarmed" and any(hit.get("weapon_damage") for hit in effect.get("on_hit", ())):
@@ -8249,7 +8252,7 @@ RULES = Path(__file__).resolve().parent / "rules" / "weapon_specials.json"
 FORMS = {
     **dict.fromkeys(("bi_shou", "dao", "duan_dao", "duan_jian", "emei_ci", "gou_shuang_gou", "hu_die_dao", "jian", "lian", "liu_ye_dao",
                      "xi_jian", "zhan_ma_dao", "zi_wu"), "Blade"),
-    **dict.fromkeys(("bang", "chui", "da_chui", "gan_bang", "gu_duo", "lang_ya_bang", "shou_chui", "tie_bian", "tie_chi", "tie_jian",
+    **dict.fromkeys(("bang", "chui", "da_chui", "gan_bang", "gun_duo", "lang_ya_bang", "shou_chui", "tie_bian", "tie_chi", "tie_jian",
                      "zhan_chui", "zhan_gao", "fu", "shou_fu", "yue", "zhan_fu"), "Hafted"),
     **dict.fromkeys(("biao_qiang", "cha_hu_cha", "chang_qiang", "duan_cha", "duan_qiang", "gang_cha", "ge", "guandao_yanyuedao", "gun", "ji",
                      "mao", "mei_jian_dao", "qiang", "yue_ya_chan"), "Polearm"),

@@ -162,7 +162,7 @@ def test_the_cutting_ground_covers_the_whole_canvas_and_saves_an_enemy_entering_
     assert save["type"] == "save" and save["ability"] == "dex" and save["dc"] == "technique_save_dc" and save["on_success"] == []
     [cut] = save["on_fail"]
     assert cut["type"] == "damage" and cut["damage_types"] == ["slashing", "psychic"]
-    assert (cut["dice"]["count"], cut["dice"]["sides"]) == (7, 8)
+    assert (cut["dice"]["count"], cut["dice"]["sides"]) == (10, 8)
 
 
 def test_casting_world_as_canvas_saves_nobody():

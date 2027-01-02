@@ -3,7 +3,7 @@ it bursts them or they live past the last gate and have tamed it. Here is its cl
 
 It stands with what the person is (``being``): ``tide`` holds the months ``until`` the next level, the levels let ``out`` and the
 months still ``sealed``. A body that sleeps is kept there, and the sheet has none of its powers meanwhile. The Story moves the
-clock with ``passes`` and asks ``rising`` before a level of GATES; the Gu page does the same with ``act``."""
+clock with ``passes`` and asks ``rising`` before a level of GATES; the Gun page does the same with ``act``."""
 from random import randint
 
 from combat.inner_land import DEPTHS
@@ -12,15 +12,15 @@ from combat.spiritual_bodies import BODIES
 from combat.table_advance import ability_modifier, current_scores
 from proficiency_bonus import proficiency_bonus
 
-from . import gu
+from . import gun
 
 GATES = (5, 10, 15, 21)
 PUSH, SEAL = 6, 12  # months
-CLASPS = {"tianxia.gu.dusk_clasp": [], "tianxia.gu.dawn_clasp": [], "tianxia.gu.double_clasp": ["tianxia.gu.dawn_clasp"]}  # what turns a body, and what is left of it
+CLASPS = {"tianxia.gun.dusk_clasp": [], "tianxia.gun.dawn_clasp": [], "tianxia.gun.double_clasp": ["tianxia.gun.dawn_clasp"]}  # what turns a body, and what is left of it
 
 
 def of(being):
-    """The tide of this person, or None for everybody without a rare body of the Gu."""
+    """The tide of this person, or None for everybody without a rare body of the Gun."""
     body = being.get("spiritual_body") or being.get("tide", {}).get("body")
     return {"until": PUSH, "out": 0, "sealed": 0, **being.get("tide", {}), "body": body} if body and BODIES[body].get("kin") else None
 
@@ -62,7 +62,7 @@ def rising(sheet, level, helped=False):
     """The night before a gate. ``helped``: a keeper of a higher realm holds the wrists."""
     kin = BODIES[sheet["being"]["spiritual_body"]]["kin"]
     dc = 10 + (level + 1) // 2
-    helped = helped or any(row["heart"] and not row.get("aspect") and gu.KINDS[row["kind"]]["family"] == kin for row in sheet["gu"])
+    helped = helped or any(row["heart"] and not row.get("aspect") and gun.KINDS[row["kind"]]["family"] == kin for row in sheet["gun"])
     save = saving_throw_totals(sheet["ability_scores_and_statistics"], {key: ability_modifier(score) for key, score in current_scores(sheet).items()},
                                proficiency_bonus(sheet["identity"]["cultivation_level"]))["CON"]
     totals = [max(randint(1, 20) for _ in range(1 + helped)) + save for _ in range(3)]
@@ -74,15 +74,15 @@ def years(months):
 
 
 def page(sheet):
-    """What the Gu page says about the tide, and what can be done about it now."""
-    being, level = sheet.get("being", {}), gu.level_of(sheet)
+    """What the Gun page says about the tide, and what can be done about it now."""
+    being, level = sheet.get("being", {}), gun.level_of(sheet)
     if not (tide := of(being)):
         return None
     shown = {"name": BODIES[tide["body"]]["name"], "ways": []}
     if level >= GATES[-1]:
         return {**shown, "line": "You lived past the last gate. The tide is yours now."}
     turn = {"do": "turn", "label": "Turn the body", "line": "With a Dusk Clasp, a Dawn Clasp or both in a Double Clasp: a man wakes as a woman, a woman as a man. The tide lies still for good, your "
-            "dantian is a step shallower, and the rare body sleeps.", "of": [{"id": i, "name": gu.KINDS[row["kind"]]["name"]} for i, row in enumerate(sheet["gu"]) if row["kind"] in CLASPS]}
+            "dantian is a step shallower, and the rare body sleeps.", "of": [{"id": i, "name": gun.KINDS[row["kind"]]["name"]} for i, row in enumerate(sheet["gun"]) if row["kind"] in CLASPS]}
     if not moves(being):
         return {**shown, "line": "The body was turned. It sleeps, and the tide lies still.", "ways": [turn]}
     gate = next(at for at in GATES if at > level)
@@ -92,11 +92,11 @@ def page(sheet):
         line += f" Levels let out: {tide['out']}."
     if tide["sealed"]:
         return {**shown, "line": f"Sealed for {years(tide['sealed'])} more: the body sleeps, and you cannot grow. {line}", "ways": [WAIT]}
-    feed = [{"id": i, "name": f"{gu.KINDS[row['kind']]['name']}, rank {row['rank']}"} for i, row in enumerate(sheet["gu"])
-            if not row["heart"] and row["rank"] >= min(gu.rank_at(level), gu.MORTAL) and gu.KINDS[row["kind"]]["manner"] != "Grown in"]
+    feed = [{"id": i, "name": f"{gun.KINDS[row['kind']]['name']}, rank {row['rank']}"} for i, row in enumerate(sheet["gun"])
+            if not row["heart"] and row["rank"] >= min(gun.rank_at(level), gun.MORTAL) and gun.KINDS[row["kind"]]["manner"] != "Grown in"]
     return {**shown, "line": line, "ways": [
-        *([{"do": "out", "label": "Let a level out", "line": "A month of work at a spirit spring. You lose a level, and Gu too strong for you sleep. It comes back in half a year."}] if level > 1 else []),
-        {"do": "feed", "label": "Feed it a Gu", "line": "A Gu of your own rank or above, for good. The next level comes half a year later.", "of": feed},
+        *([{"do": "out", "label": "Let a level out", "line": "A month of work at a spirit spring. You lose a level, and Gun too strong for you sleep. It comes back in half a year."}] if level > 1 else []),
+        {"do": "feed", "label": "Feed it a Gun", "line": "A Gun of your own rank or above, for good. The next level comes half a year later.", "of": feed},
         turn,
         {"do": "seal", "label": "Have it sealed", "line": "A keeper a whole realm above you holds it down for a year. The rare body sleeps, and you cannot grow."}, WAIT]}
 
@@ -113,16 +113,16 @@ def act(sheet, saved, way, pick=None):
     elif way == "seal":
         being = asleep(being, SEAL)
     elif way in ("feed", "turn"):
-        kind = sheet["gu"][pick]["kind"]
-        saved["gu"], saved["joined_moves"] = gu.change(sheet, "spend", [pick])
+        kind = sheet["gun"][pick]["kind"]
+        saved["gun"], saved["joined_moves"] = gun.change(sheet, "spend", [pick])
         if way == "feed":
             tide["until"] += PUSH
         else:
-            saved["gu"] += [gu.jar(key, gu.choice) for key in CLASPS[kind]]
+            saved["gun"] += [gun.jar(key, gun.choice) for key in CLASPS[kind]]
             being = asleep(being)
     else:
         being, pushes = passes(being, PUSH)
-        level = gu.level_of(sheet) + 1
+        level = gun.level_of(sheet) + 1
         if pushes and level in GATES:
             night = rising(sheet, level)
             told = f"The Rising of level {level}: {', '.join(map(str, night['totals']))} against DC {night['dc']}. "

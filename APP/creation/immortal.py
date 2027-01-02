@@ -83,7 +83,7 @@ class Workshop:
         self.main = self.aspects[0] if self.aspects else ""
         self.weapon = 5 + self.who["mod"] + (4 if self.who["cl"] >= 11 else 0)
         self.swing = 5 + self.who["cl"] + self.who["mod"]  # the damage of one good action: the measure of everything that is not damage
-        self.sources = {key: source for mechanic in self.mechanics.values() if "stock" not in mechanic for key in immortal.source_ways(mechanic)  # a Gu teaches no Art
+        self.sources = {key: source for mechanic in self.mechanics.values() if "stock" not in mechanic for key in immortal.source_ways(mechanic)  # a Gun teaches no Art
                         if immortal.carries(source := immortal.source_of(key, self.mechanics))}
         self.marks = {row["mark"].replace("_", " ") for mechanic in self.mechanics.values() for row in immortal._walk([*mechanic.values()]) if row.get("type") == "mark"}
         self._made: dict[str, Any] = {}
@@ -300,9 +300,9 @@ class Workshop:
             elif row.get("effects"):  # few foes are of the one kind that it is good against
                 self._add(sums, row["effects"], odds * (0.15 if kind == "if_creature_kind" else 0.5), foes)
             elif mine:
-                sums["help"] += odds * point * (rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="SELF") or 3)
+                sums["help"] += odds * point * (rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="SELF", lasting=False) or 3)
             else:
-                sums["control"] += odds * foes * point * (rider_value.estimate_rider_utility({"effects": [{**row, "applies_to": "target"}], "numbers": self.numbers}, target_kind="HOSTILE_ENTITY") or 3)
+                sums["control"] += odds * foes * point * (rider_value.estimate_rider_utility({"effects": [{**row, "applies_to": "target"}], "numbers": self.numbers}, target_kind="HOSTILE_ENTITY", lasting=False) or 3)
 
     def serves(self, design: Design) -> float:
         """How well the Art does its job; 0 when it does not."""

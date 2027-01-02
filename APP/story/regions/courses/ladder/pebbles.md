@@ -2,38 +2,38 @@ Each teacher has a life, a class and a plan for the year, in three steps.
 The lessons follow in order: what is true, how the pupils see it, what to bring next time and what they can do now.
 
 # Pebble Court
-## Second Mayor Gu Fen
+## Second Mayor Gun Fen
 Manner: She sets a green head of barley between two ripe ones and has the pupil pass a hand over them. She speaks in the voice she uses for boundary disputes. A beginner who goes wrong gets the gleanings to sort. Anyone who gets it right must choose seed for both wards.
 Before: She valued crops for two quarrelling wards until both mayors asked her to value a field that had already been eaten. By morning the offer to teach looked generous.
 Holds: A lender deserves to lose seed whenever a boundary ruling ruins the harvest. He Rootless calls that an expensive way to learn and makes beginners promise otherwise.
 Of others: She says Mistress Pu Night Sower knows the sky above every orchard. About the date on her own lease she says nothing. He Rootless can make a cutting live on an island, by all accounts. Ask about the guards who eat the turnips and she sends you to ask in person.
-Class: Fan Luqun keeps a green barley head ready for Second Mayor Gu Fen. It used to be the privilege of Meng Two Lunches, who now finds a different fault with it every morning before breakfast.
+Class: Fan Luqun keeps a green barley head ready for Second Mayor Gun Fen. It used to be the privilege of Meng Two Lunches, who now finds a different fault with it every morning before breakfast.
 Year: Two tenants each claim the first ripe barley. She sends the beginners out with a green barley head to choose the ripe head between two green ones. When they can cut barley without scattering grain, she brings in the older hands to show them how to preserve samples until both tenants arrive in front of the people concerned.
 ### Three Ears Together
 Truth: Reading a growing plant tells a gatherer how near it is to ripeness. The colour of the husk can be a day ahead of the grain.
-Lesson: Fan Luqun offers to choose the ripe head between two green ones before the others have finished breakfast. A yellow husk hides milk inside. “Open a grain after giving the verdict,” calls Second Mayor Gu Fen. This time Meng Two Lunches takes the near side and Tao Chunpei watches from behind.
+Lesson: Fan Luqun offers to choose the ripe head between two green ones before the others have finished breakfast. A yellow husk hides milk inside. “Open a grain after giving the verdict,” calls Second Mayor Gun Fen. This time Meng Two Lunches takes the near side and Tao Chunpei watches from behind.
 Set: Show a later arrival how to choose the ripe head between two green ones and let them choose where you stand to help.
 Gives: to choose the ripe head between two green ones
 ### The Borrowed Sickle
 Truth: A clean harvest requires a tool suited to the part being taken. A blunt edge shakes grain out before the stalk parts.
-Lesson: At the Turnip Press Second Mayor Gu Fen asks Meng Two Lunches to cut barley without scattering grain. On the first try a blunt sickle shakes half the head loose. From the other side Fan Luqun can see what went wrong. The next pair hone the inner curve before cutting.
+Lesson: At the Turnip Press Second Mayor Gun Fen asks Meng Two Lunches to cut barley without scattering grain. On the first try a blunt sickle shakes half the head loose. From the other side Fan Luqun can see what went wrong. The next pair hone the inner curve before cutting.
 Set: Work out how to hone the inner curve before cutting with one fewer pair of hands and demonstrate it tomorrow.
 Gives: to cut barley without scattering grain
 ### Another Spring Here
 Truth: An especially clean harvest can leave the living source fit to grow again. The living crown must stay in the ground for another season.
-Lesson: Tao Chunpei offers to take leaves from a boundary herb before the others have finished breakfast. On the first try the crown comes up with them. Second Mayor Gu Fen calls the others round to hear what Meng Two Lunches would do. They agree to cut the outer leaves against a thumb.
+Lesson: Tao Chunpei offers to take leaves from a boundary herb before the others have finished breakfast. On the first try the crown comes up with them. Second Mayor Gun Fen calls the others round to hear what Meng Two Lunches would do. They agree to cut the outer leaves against a thumb.
 Set: Arrange a second chance to take leaves from a boundary herb. Bring somebody who saw what happened the first time.
 Gives: to take leaves from a boundary herb
 ### Seven Days of Seed
 Truth: Sealing the essence keeps a beginner’s harvest sound for a week. The day spent carrying it to court counts towards that week.
-Lesson: The morning’s work at the Turnip Press is to preserve samples until both tenants arrive. Fan Luqun goes first. The trouble starts when the hearing slips into the eighth day. “Seal a second sample from the later crop,” calls Second Mayor Gu Fen. This time Meng Two Lunches takes the near side and Tao Chunpei watches from behind.
+Lesson: The morning’s work at the Turnip Press is to preserve samples until both tenants arrive. Fan Luqun goes first. The trouble starts when the hearing slips into the eighth day. “Seal a second sample from the later crop,” calls Second Mayor Gun Fen. This time Meng Two Lunches takes the near side and Tao Chunpei watches from behind.
 Set: Show a later arrival how to preserve samples until both tenants arrive and let them choose where you stand to help.
 Gives: to preserve samples until both tenants arrive
 ## Mistress Pu Night Sower
 Manner: She has the pupil pick out the star above their own roof in the water at noon. She asks for directions with her eyes shut. A beginner who goes wrong gets the long path home. Anyone who gets it right leads her back through the fields.
 Before: She read dates from stars on leases until her own landlord showed her a lease signed under a sky that never happened. That winter the first three pupils came looking for lessons.
 Holds: A date no farmer can check ought to carry no interest. He Rootless insists on hearing the other side before agreeing to any such thing.
-Of others: “He Rootless can make a cutting live on an island.” That is as close as she comes to discussing the guards who eat the turnips. She credits Second Mayor Gu Fen with a steadier hand than most and keeps quiet about the crop both wards claimed.
+Of others: “He Rootless can make a cutting live on an island.” That is as close as she comes to discussing the guards who eat the turnips. She credits Second Mayor Gun Fen with a steadier hand than most and keeps quiet about the crop both wards claimed.
 Class: Meng Two Lunches has borrowed a dish of well water from Mistress Pu Night Sower for practice after supper. Tao Chunpei stood surety and now comes along every evening to see it put away.
 Year: A lender has dated a lease before the orchard was planted. Mistress Pu Night Sower wants a pair who can follow a surveyor through tall barley. They start with a dish of well water, learning to test the stars in well water, then take turns trying to find a buried boundary stone before the whole party goes out to do the work for real.
 ### Noon in the Well
@@ -59,8 +59,8 @@ Gives: to follow a surveyor through tall barley
 ## He Rootless
 Manner: He speaks into the soil beside the seed. He and the pupil lie nose to nose on either side of a seed. Anyone who misses gets the broken shoot to nurse. The quickest pupil must grow a row for the gleaners. By breakfast everybody knows which end of the line to avoid.
 Before: He grew turnips on a new island until the guards began pulling them daily to see whether they were worth stealing. There was no going back after that.
-Holds: A planted root belongs to whoever keeps it alive through the dry days. Second Mayor Gu Fen has twice refused to let pupils work on those terms.
-Of others: “Second Mayor Gu Fen can tell ripe grain through a husk.” That is as close as he comes to discussing the crop both wards claimed. He credits Mistress Pu Night Sower with a steadier hand than most and keeps quiet about the date on her own lease.
+Holds: A planted root belongs to whoever keeps it alive through the dry days. Second Mayor Gun Fen has twice refused to let pupils work on those terms.
+Of others: “Second Mayor Gun Fen can tell ripe grain through a husk.” That is as close as he comes to discussing the crop both wards claimed. He credits Mistress Pu Night Sower with a steadier hand than most and keeps quiet about the date on her own lease.
 Class: Tao Chunpei keeps a plum twig ready for He Rootless. It used to be the privilege of Fan Luqun, who now finds a different fault with it every morning before breakfast.
 Year: A sold orchard must yield cuttings before the buyer comes. First the pupils must start a shoot between two faces. Then He Rootless asks each pair to feed the cutting from a straw target while the others watch for mistakes. Before the year is out they must keep goats out of the nursery without waiting for a word of help.
 ### The Greening Mouth

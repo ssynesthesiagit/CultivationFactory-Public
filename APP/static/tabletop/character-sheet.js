@@ -401,7 +401,7 @@ export function createFight(sheet, {press, presets, saveReactions, savePools, op
     return !refusal;
   }
 
-  // The calls of a Gu that are not open now lie behind one line that says why.
+  // The calls of a Gun that are not open now lie behind one line that says why.
   function setAside({ways, open, rest}) {
     const away = refuse.waiting ? [] : ways.filter(way => way.now.refusal), drawn = away.map(way => way.now.row.id + way.now.refusal).join();
     if (rest.drawn === (rest.drawn = drawn)) return;

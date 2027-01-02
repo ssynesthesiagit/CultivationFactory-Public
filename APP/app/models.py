@@ -42,7 +42,7 @@ class CombatCreatureRequest(StrictModel):
     """A creature of the bestiary for a fight (creatures/beast.py build)."""
 
     animal: str
-    gu: str | None = None
+    gun: str | None = None
     mountain: str | None = None
     great: str | None = None
     adult: bool = False

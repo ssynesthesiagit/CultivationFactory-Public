@@ -174,7 +174,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert back.actor["data"]["deeds"][-1] == {"text": finish, "way": "DARE"}
     assert pace.free(back) and "the headman lays" not in back.seen()
     assert (seen["standing"]["merit"], gathered(seen), seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
-    seen = play.act(who, "Gu asks for two merit.", text="I go to Weigh-Lock Market.")
+    seen = play.act(who, "Gun asks for two merit.", text="I go to Weigh-Lock Market.")
     assert seen["standing"]["merit"] == merit and seen["place"]["in"] == "Baizha"
     assert (duty := seen["standing"]["board"][0]["title"]) in nearby.Picture(gm.Scene(world, who["party"], who["player"])).page(action="I check the board.")
     assert play.act(who, "The way there.", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty

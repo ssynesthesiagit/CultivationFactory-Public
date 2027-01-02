@@ -1692,7 +1692,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [
@@ -1703,13 +1703,13 @@
        [
         1,
         14,
-        4,
+        5,
         8
        ],
        [
         15,
         40,
-        6,
+        8,
         8
        ]
       ]
@@ -2097,7 +2097,7 @@
         "type": "damage",
         "applies_to": "enemies_in_area",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "damage_types": [
@@ -2107,13 +2107,13 @@
          [
           1,
           9,
-          2,
+          3,
           8
          ],
          [
           10,
           14,
-          4,
+          5,
           8
          ],
          [
@@ -2870,7 +2870,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 7,
+         "count": 11,
          "sides": 8
         },
         "damage_types": [
@@ -2932,7 +2932,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 10
       },
       "damage_types": [
@@ -2969,7 +2969,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 10
       },
       "damage_types": [
@@ -3060,7 +3060,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 8,
            "sides": 8
           },
           "damage_types": [
@@ -3786,5 +3786,371 @@
     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": 5
    }
   }
+ },
+ "tianxia.talent.verdant_growth.let_it_ripen": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "ripening",
+      "label": "A plant ripens in it",
+      "rule": {},
+      "harmful": true,
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      },
+      "stacking": "PB",
+      "lasts_while": "ripening"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "on": "enemy",
+    "subject": "ripening",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      },
+      "stacking": "PB",
+      "lasts_while": "ripening"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Harvest",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_state": "ripening",
+     "requires_mark": "Growth Mark"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "all": true,
+      "per_unit": {
+       "count": 3,
+       "count_by_cl": [
+        [
+         15,
+         40,
+         4
+        ]
+       ],
+       "sides": 8
+      },
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 0,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "regain_half_dealt",
+      "since": "use",
+      "who": "ally",
+      "within_ft": 30,
+      "as": "healing"
+     },
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.a_forest_where_they_stood": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 7,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        7,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
+      ],
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "in_the_branches",
+      "label": "Held 30 feet up in the branches",
+      "rule": {
+       "flight_suspended": true
+      },
+      "harmful": true,
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "up",
+      "distance_ft": 30
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "parent_condition": "state.in_the_branches"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "enemies_in_area",
+    "name": "met_the_forest",
+    "label": "The forest has reached for it",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "extra_targets",
+    "applies_to": "enemies_in_area",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 100,
+    "requires_state": [
+     [
+      "near 10 sow living claim",
+      "not met_the_forest"
+     ]
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          7,
+          8
+         ],
+         [
+          10,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
+        ],
+        "damage_types": [
+         "piercing"
+        ]
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "in_the_branches",
+        "label": "Held 30 feet up in the branches",
+        "rule": {
+         "flight_suspended": true
+        },
+        "harmful": true,
+        "duration": "concentration",
+        "expires_on": "CONCENTRATION_END",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "up",
+        "distance_ft": 30
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "concentration",
+        "parent_condition": "state.in_the_branches"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

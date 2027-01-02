@@ -57,7 +57,7 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing 
 - **Orbiting Guard (Bonus Action, 1 min, 1 CP):** **`+1 AC`** (`+2 AC` CL 5); once per round when missed in melee, shift 5 ft freely.
 
 ### Field Arts
-- **Falling Line (Action, 60 ft, 30-ft line, 1 CP):** Dexterity save: **Fail** = **`2d8 + key mod` Force** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) and pulled **10 feet** along the line; **Success** = half damage. *(Against one foe only it can instead be a 0-CP gravitic bolt: `1d8 + key mod`, `2d8` CL 5, `3d8` CL 10, `4d8` CL 15.)*
+- **Falling Line (Action, 60 ft, 30-ft line, 1 CP):** Dexterity save: **Fail** = **`2d8 + key mod` Force** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and pulled **10 feet** along the line; **Success** = half damage. *(Against one foe only it can instead be a 0-CP gravitic bolt: `1d8 + key mod`, `2d8` CL 5, `3d8` CL 10, `4d8` CL 15.)*
 - **Gravitic Pull & Gravitic Push (Action, 60 ft, 1 CP):** Target (Large -> Huge CL 5 -> Gargantuan CL 10) saves (Strength): **Fail** = pull/push **15 feet** (`20 ft` CL 10); **Success** = 5 feet.
 - **Gravity Sense:** Sense supernatural weight shifts, flight, orbits, and Gravity Domains within **120 feet** (`+2` on Gravity Cultivation Checks).
 
@@ -67,9 +67,9 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing 
 
 ### Crushing Field, Gravity Well & Weight of the Mountain *(Field Arts)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Crushing Field (15-ft sphere, Conc 1 min, 4 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`4d8` Force** (`6d8` CL 10, `8d8` CL 15) and fall **Prone** (half damage on success).
-- **Gravity Well (20-ft sphere, enemies only, 3 CP):** Strength save: **Fail** = pulled **20 feet** to center, take **`5d8` Force** (`7d8` CL 10, `9d8` CL 15), and Dexterity save or fall **Prone**; **Success** = pulled 5 ft and half damage.
-- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`5d8` Force** (`7d8` CL 10, `9d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Crushing Field (15-ft sphere, Conc 1 min, 4 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` CL 10, `8d8` CL 15) and fall **Prone** (half damage on success).
+- **Gravity Well (20-ft sphere, enemies only, 3 CP):** Strength save: **Fail** = pulled **20 feet** to center, take **`7d8` Force** (`8d8` CL 10, `10d8` CL 15), and Dexterity save or fall **Prone**; **Success** = pulled 5 ft and half damage.
+- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
 - **Flight Suppression (120 ft, 30-ft sphere, Conc 1 min, 5 CP):** Flying foes starting turn inside save (Strength): **Fail** = **Fly Speed 0** (falls immediately); **Success** = Fly Speed halved.
 
 ### Weight Arts & Counters
@@ -87,18 +87,18 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing 
 
 ### Gravity Domain — Sovereign Weight *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
-- **Enemies:** Difficult terrain, **cannot fly** unless able to Hover, Disadvantage on STR/DEX saves vs Gravity, and starting turn inside saves (Strength) or takes **`5d8` Force** (`7d8` CL 15) and falls **Prone** (half damage on success).
+- **Enemies:** Difficult terrain, **cannot fly** unless able to Hover, Disadvantage on STR/DEX saves vs Gravity, and starting turn inside saves (Strength) or takes **`7d8` Force** (`9d8` CL 15) and falls **Prone** (half damage on success).
 - **Allies:** Excluded from penalties; gain `+10 ft` Speed and ignore fall damage inside.
 
 ### Singularity Seed, Local Down & Black-Star Grip *(Field Arts)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60–90 ft | **Cost:** 6 CP
-- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`8d8` Force** (`10d8` CL 15), and **Restrained** until your next turn; **Success** = half damage and pulled 10 ft.
+- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`11d8` Force** (`13d8` CL 15), and **Restrained** until your next turn; **Success** = half damage and pulled 10 ft.
 - **Local Down (90 ft, 20-ft sphere, Conc 1 min):** Redefine "down" inside the sphere; chosen targets entering/starting turn save (Strength) or fall in that direction (taking collision/fall damage).
-- **Black-Star Grip (60 ft, Conc 1 min):** Strength save: **Fail** = Grappled by crushing gravity (`5d8 + PB` Force (`7d8` CL 15) at start of each turn, cannot move away; Athletics/Acrobatics vs Save DC to escape).
+- **Black-Star Grip (60 ft, Conc 1 min):** Strength save: **Fail** = Grappled by crushing gravity (`8d8 + PB` Force (`10d8` CL 15) at start of each turn, cannot move away; Athletics/Acrobatics vs Save DC to escape).
 
 ### Meteoric Descent, Gravitic Armor & Orbit-Breaking Guard *(Weight Arts)*
 **Prerequisite:** CL 10+
-- **Meteoric Descent (Special Trigger on descending 20+ ft, 5 CP):** Slam the landing point (15-ft radius, enemies only; Dexterity save): **Fail** = **`8d8` Force** (`+1d8` per extra 10 ft fallen, max `+4d8`) and **Prone**; **Success** = half damage. You take 0 falling damage.
+- **Meteoric Descent (Special Trigger on descending 20+ ft, 5 CP):** Slam the landing point (15-ft radius, enemies only; Dexterity save): **Fail** = **`12d8` Force** (`15d8` CL 15) (`+1d8` per extra 10 ft fallen, max `+4d8`) and **Prone**; **Success** = half damage. You take 0 falling damage.
 - **Gravitic Armor (Bonus Action, Conc 1 min, 5 CP):** **`+2 AC`**, **Resistance** to Bludgeoning/Piercing/Slashing, Advantage vs Grapple/Prone/forced movement, and immunity to ordinary fall damage.
 - **Orbit-Breaking Guard (*Orbiting Guard*, Reaction on melee miss):** Slide attacker 10 ft around you, shift 10 ft freely, or force Dexterity save or **Prone** (plus **`2d8` Force** if *Gravitic Armor* is active).
 
@@ -115,14 +115,14 @@ You feel the pull of every airborne enemy within 30 feet of a point in range. Yo
 Embody moon-lightness and mountain-mass simultaneously:
 - Benefit from **both *Body Lightening* and *Body Heavying*** at once with **no Speed penalty** (`+20 ft` Speed and **Fly Speed 60 ft Hover**).
 - Count as **two sizes larger** vs forced movement/Grapple/Shove; **Resistance** to Bludgeoning, Piercing, Slashing, and Force; immunity to fall damage.
-- *Weighted Strike* adds **`+3d10` Force** (applying **both** Heavying and Lightening secondary effects on the same hit) and costs **0 CP** once per turn.
+- *Weighted Strike* adds **`+4d10` Force** (applying **both** Heavying and Lightening secondary effects on the same hit) and costs **0 CP** once per turn.
 
 ### World-Crushing Pressure, Event Horizon Prison & Ten-Thousand-Weight Body
 **Prerequisite:** CL 15+
-- **World-Crushing Pressure (Action, 120 ft, 30-ft sphere, Conc 1 min, 12 CP, 1/LR):** Enemies entering or starting turn inside save (Strength) or take **`9d8` Force**, fall **Prone**, and have Speed reduced to **0** (half damage on success); objects, structures, and Barriers inside take **double damage** from Gravity and crushing/falling effects.
+- **World-Crushing Pressure (Action, 120 ft, 30-ft sphere, Conc 1 min, 12 CP, 1/LR):** Enemies entering or starting turn inside save (Strength) or take **`10d8` Force**, fall **Prone**, and have Speed reduced to **0** (half damage on success); objects, structures, and Barriers inside take **double damage** from Gravity and crushing/falling effects.
 - **Event Horizon Prison (Action, 90 ft, 20-ft sphere, Conc 1 min, 12 CP/Stamina, 1/LR):** Enemies must pass a Strength save to cross out of the boundary (teleporting out requires a Charisma save) and at the start of each turn inside must make a **Constitution save** or take **`6d10` Force damage** (half on success).
 - **Ten-Thousand-Weight Body (*Mountain Body*, Start of turn, 5 CP):** Until your next turn, immovable by non-Secret Core-or-lower effects, melee attackers take **`2d8 + PB` Force**, and your melee hits add **`+2d10` Force** and deal **double damage** to objects, structures, and Barriers.
-- **Falling Star Calamity *(Siege Ritual, 1 minute, Range 1 mile, 60-ft sphere, 15 CP, 1/Week)*:** Call down a compressed meteor (Dexterity save): **Fail** = **`16d10` Bludgeoning + Fire** (split evenly; double vs structures and Barriers) and knocked **Prone**; **Success** = half damage.
+- **Falling Star Calamity *(Siege Ritual, 1 minute, Range 1 mile, 60-ft sphere, 15 CP, 1/Week)*:** Call down a compressed meteor (Dexterity save): **Fail** = **`24d10` Bludgeoning + Fire** (split evenly; double vs structures and Barriers) and knocked **Prone**; **Success** = half damage.
 
 ---
 

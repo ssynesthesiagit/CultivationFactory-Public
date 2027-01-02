@@ -1167,6 +1167,13 @@ def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
             reduce_to_dying(ctx.engine, subject, ctx.source, ctx.actor.entity_id, failures=int(eff.get("failures") or 0))
 
 
+def leaves_no_body(ctx: Any, eff: dict[str, Any]) -> None:
+    """Nothing is left of the target that has just fallen: no death saving throws, and no corpse that could be raised or carried home."""
+    die(ctx.engine, ctx.target, ctx.action.display_name, ctx.source)
+    if not ctx.target.active:
+        ctx.target.turn_flags["_round_body_spent"] = True
+
+
 def give_death_save_mode(ctx: Any, effect_row: dict[str, Any], mode: str, first: bool) -> None:
     """typed_executor.block_advantage's branch for "Advantage/Disadvantage on death saving throws": the subjects hold the rule for
     as long as the ability says ("the first"/"the next" one is used up by the roll it changes)."""

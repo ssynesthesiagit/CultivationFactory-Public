@@ -177,10 +177,10 @@ def test_cremation_touch_adds_fire_to_a_qi_hit():
 
 @pytest.mark.parametrize("part", range(4))
 def test_whoever_has_an_ability_can_enter_a_fight(part):
-    """One row the compiler cannot read, or the fight store cannot keep, keeps its owner out of every fight. A realm gift's "$reach" is filled in when it is taken, a Gu's calls by the Gu that is called (the test below)."""
+    """One row the compiler cannot read, or the fight store cannot keep, keeps its owner out of every fight. A realm gift's "$reach" is filled in when it is taken, a Gun's calls by the Gun that is called (the test below)."""
     chapters = {}
     for key, row in mechanics().items():
-        if "$reach" not in str(row) and ".gu." not in key:
+        if "$reach" not in str(row) and ".gun." not in key:
             chapters.setdefault(row.get("aspect_id") or key.rpartition(".")[0], []).append(key)
     seen = set()
     for ids in list(chapters.values())[part::4]:
@@ -189,12 +189,12 @@ def test_whoever_has_an_ability_can_enter_a_fight(part):
         assert not _wordless_choices(made, seen)  # every button that picks something says what it picks
 
 
-def test_whoever_owns_a_gu_can_enter_a_fight():
-    from tests.test_gu import insect, keeper
-    shelf, seen = json.loads(TYPED_AUTHORITY.read_bytes())["gu"], set()
+def test_whoever_owns_a_gun_can_enter_a_fight():
+    from tests.test_gun import insect, keeper
+    shelf, seen = json.loads(TYPED_AUTHORITY.read_bytes())["gun"], set()
     kinds, sheet = list(shelf), keeper(40)
     for start in range(0, len(kinds), 60):
-        sheet["gu"] = [insect(key.removeprefix("tianxia.gu."), shelf[key]["rank"]) for key in kinds[start:start + 60]]
+        sheet["gun"] = [insect(key.removeprefix("tianxia.gun."), shelf[key]["rank"]) for key in kinds[start:start + 60]]
         made = compile_character(sheet, actor_id="keeper")
         assert canonical_bytes(made)
         assert not _wordless_choices(made, seen)

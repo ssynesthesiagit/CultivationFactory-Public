@@ -193,7 +193,7 @@ def test_a_mark_stops_at_a_printed_number():
 
 def test_a_domain_marks_whoever_is_inside_from_the_cast_on():
     """Enemies inside bear the mark at once and keep it; what they take waits for the start of their turn, and allies get their own line."""
-    for power, name, at, mark, dice, dealt in ((MOON, "Court of the Half-Waking Moon", None, "dream_seed", 7, 14), (SKY, "World Beneath the Constellations", (4, 6), "stellar_mark", 7, 14),
+    for power, name, at, mark, dice, dealt in ((MOON, "Court of the Half-Waking Moon", None, "dream_seed", 9, 18), (SKY, "World Beneath the Constellations", (4, 6), "stellar_mark", 10, 20),
                                                (CANDLES, "Court of Ten Thousand Candles", (4, 6), "impressed", 7, 14)):
         f = fight(power)
         assert lost(f, name, at=at, target=None) == 0 and bears(f.foe, "mark." + mark) and not bears(f.ally, "mark." + mark)
@@ -206,13 +206,13 @@ def test_a_domain_marks_whoever_is_inside_from_the_cast_on():
 
 def test_an_areas_light_tells_the_hidden_from_the_seen():
     """Allies are Kindled at the start of their turn; an enemy is burned at the start of its own only while it is Hidden, Invisible or obscured."""
-    for state, dealt in ((None, 0), ("invisible", 14), ("hidden", 14)):
+    for state, dealt in ((None, 0), ("invisible", 20), ("hidden", 20)):
         f = fight(MOTIONS)
         if state:
             give(f, f.foe, state)
         cast(f, "Ten-Thousand Motions Become Noon", at=(4, 6))
         before = f.foe.current_hp
-        turn_of(f, FOE, *[2] * 7)
+        turn_of(f, FOE, *[2] * 10)
         assert before - f.foe.current_hp == dealt and bool(bears(f.foe, "mark.overkindled_mark")) is bool(state), state
         assert bears(f.ally, "mark.kindled_mark") and not bears(f.foe, "mark.kindled_mark")
 

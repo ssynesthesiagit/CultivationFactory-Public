@@ -42,6 +42,7 @@ or two with a line ``area`` (``along`` and ``midpoint`` place zone specs on the 
 ``covering_origins``: aim an area from each of "targets", or from "first" (with ``behind_first``, add an optional aim if
 ``extra_if`` holds there); take their union once, with ``overlap_disadvantage`` on saves where two origins cover the creature.
 ``pair`` ({"area": "beacon", "within_ft": 60}) spends one area per creature, as its center ("leave": 1 keeps one standing);
+``deal`` ("pool_spent"): so many pieces are shared out among the chosen, one or more each, as the user likes; to the effects ``pool_spent`` is how many this one got;
 ``one_hand: true`` takes one gripping hand's occupants; with ``fewest`` nothing happens below that number; ``after_protected``: the ally this Reaction shields is the first of the ``count``;
 and ``requires_state`` (a state of event_filters, or any of several; one that is a list needs all of its states) are checked per creature in ``eligible`` below.
 """
@@ -149,6 +150,19 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
             cast.target = cast.targets[0] if len(cast.targets) == 1 else None
         return
     _chain(ctx, row)
+
+
+def _shares(ctx: Any, row: dict[str, Any], chosen: list[Any]) -> dict[str, int]:
+    """How many of the pieces to ``deal`` each of them gets: one at least, the last whatever is left. The computer deals evenly."""
+    from .save_context import pick
+
+    left, shares = ctx.formula(row["deal"]), {}
+    for waiting, other in zip(range(len(chosen) - 1, -1, -1), chosen):
+        most = left - waiting
+        shares[other.entity_id] = int(pick(ctx.engine, ctx.actor, "deal", ctx.action.display_name, [str(n) for n in range(1, most + 1)], subject=other, optional=False,
+                                           preferred=[str(-(-left // (waiting + 1)))], prompt=f"{ctx.action.display_name}: how many of {left} for {other.display_name}?")[0]) if waiting and most > 1 else most
+        left -= shares[other.entity_id]
+    return shares
 
 
 def _chain(ctx, row, preview=None):
@@ -527,7 +541,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                 return False
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
-        return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach
+        # An enemy just struck down stays active until its fall is told to the end.
+        return other.active and not (other.current_hp <= 0 and opposed(actor, other)) and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach
                 or row.get("or_near_first") and engine._distance_actor_to_actor(first, other) <= reach) and (
             not near_first or (first is not None and (other is not first or not row.get("exclude_first", True)) and (
                 engine._distance_actor_to_actor(first, other) <= jump(other) or row.get("or_near_summon") and any(
@@ -703,7 +718,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                 if labels and (recipient := pick(engine, giver, "pass_on", ctx.action.display_name, list(labels), subject=giver,
                                                   labels=labels, prompt="Give your benefit to another member?", automatic=False)):
                     chosen[index] = engine.state.actors[recipient[0]]
-        for group in ([[other] for other in chosen] if row.get("each") or row.get("pass_on") else [chosen]):
+        if "deal" in row:
+            shares = _shares(ctx, row, chosen)
+        for group in ([[other] for other in chosen] if row.get("each") or row.get("pass_on") or "deal" in row else [chosen]):
             if mark := row.get("current_mark"):
                 from .typed_executor import bears_mark
                 from .stealth import sees
@@ -713,6 +730,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                 if not sees(engine, group[0], quarry):
                     continue
                 ctx.damage_cache["_first_target"] = quarry.entity_id
+            if "deal" in row:
+                ctx = replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": shares[group[0].entity_id]}})
             effects = row["overlap"] if row.get("overlap") and shape[group[0].position.x, group[0].position.y] > 1 else row.get("effects")
             run_effects(replace(ctx, targets=group, target=group[0] if len(group) == 1 else None,
                                 damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(effects or []))

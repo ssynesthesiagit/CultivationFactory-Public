@@ -70,7 +70,7 @@ Wisdom save: **Fail** = target bears a **False Premise**. Once per round (no Act
 ### Potent Phantasm *(Phantasm)*
 **Prerequisite:** CL 5+ | **Augment (+3 CP on *Create Figment* or *False Obstruction*)**
 Give an illusion lethal psychic weight: enemies entering or starting their turn inside make an Intelligence save:
-- **Fail:** Take **`4d6` Psychic damage** (`6d6` CL 10, `8d6` CL 15) and gain a **False Premise** (still applies even if they suspect it is an illusion).
+- **Fail:** Take **`5d6` Psychic damage** (`6d6` CL 10, `9d6` CL 15) and gain a **False Premise** (still applies even if they suspect it is an illusion).
 - **Success:** Half damage only.
 
 ### Sensory, Aura & Tactical Illusions
@@ -82,6 +82,10 @@ Give an illusion lethal psychic weight: enemies entering or starting their turn 
 - **Control Figment (Action, 60 ft, 1 CP):** Win a Cultivation Check vs another illusionist's Save DC to hijack their figment.
 - **Premise Transfer (Reaction, 30 ft, 1 CP) & Premise Chain (+1 CP):** Bounce an unspent False Premise to a nearby foe (*Transfer*); keep a False Premise active after triggering a Misdirection Response (*Chain*).
 
+### The Floor Was Never There *(Phantasm, Obstruction)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Each enemy in a 20-foot radius makes an Intelligence save, with Disadvantage if it bears your **False Premise**. On a failure it believes it is hanging by its fingers from a ledge: it is **Prone** and **Incapacitated** with Speed 0, and damage does not end this. At the start of each of its turns it chooses. It may let go, taking **`6d8` Psychic damage** (`8d8` CL 10, `11d8` CL 15) as it lands, and is free to rise. Or it holds on and saves at the end of that turn.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -89,13 +93,13 @@ Give an illusion lethal psychic weight: enemies entering or starting their turn 
 ### Illusion Domain: Court of False Premises *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
 - Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain **`+2 AC`** from shifting afterimages and Advantage on Stealth/Deception.
-- Enemies starting their turn inside save (Wisdom) or take **`5d8` Psychic damage** (`7d8` CL 15), gain a **False Premise**, and suffer **Disadvantage** on Investigation/Perception inside (half damage on success).
+- Enemies starting their turn inside save (Wisdom) or take **`6d8` Psychic damage** (`8d8` CL 15), gain a **False Premise**, and suffer **Disadvantage** on Investigation/Perception inside (half damage on success).
 
 ### Phantom Prison, Illusory Army & Consensus Lie
 **Prerequisite:** CL 10+ | **Action** | **Duration:** Concentration, up to 1 minute
-- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`7d8` Psychic** (`9d8` CL 15), Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `3d8` Psychic). **Success** = half initial damage.
-- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`5d8` Psychic** (`7d8` CL 15) and suffer **Disadvantage** on attacks until leaving (half damage on success).
-- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`7d8` Psychic** (`9d8` CL 15), share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
+- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`10d8` Psychic** (`13d8` CL 15), Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `4d8` Psychic, `5d8` CL 15). **Success** = half initial damage.
+- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`6d8` Psychic** (`7d8` CL 15) and suffer **Disadvantage** on attacks until leaving (half damage on success).
+- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`9d8` Psychic** (`12d8` CL 15), share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
 
 ### High-Tier Glamers & Control
 **Prerequisite:** CL 10+
@@ -117,8 +121,8 @@ Step between what is seen and what is real (phantom swaps and false doubles—no
 
 ### Impossible Premise, World of False Premises & Grand Illusions
 **Prerequisite:** CL 15+
-- **Impossible Premise (*Potent Phantasm*, Action, 60 ft, 7 CP):** Force one foe to perceive a mind-breaking impossibility (Intelligence save): **Fail** = **`12d10` Psychic damage**, **Stunned** until the end of its next turn, and forced to treat one ally or hazard as an illusion for 1 minute (repeat save end of turn); **Success** = half damage and Disadvantage on attacks until its next turn.
-- **World of False Premises (*Illusion Domain*, Action, 60-ft aura, Conc 1 min, 8 CP):** Enemies inside have Disadvantage Studying your illusions and take **`7d8` Psychic** + **False Premise** at the start of each turn (Wisdom save for half).
+- **Impossible Premise (*Potent Phantasm*, Action, 60 ft, 7 CP):** Force one foe to perceive a mind-breaking impossibility (Intelligence save): **Fail** = **`15d10` Psychic damage**, **Stunned** until the end of its next turn, and forced to treat one ally or hazard as an illusion for 1 minute (repeat save end of turn); **Success** = half damage and Disadvantage on attacks until its next turn.
+- **World of False Premises (*Illusion Domain*, Action, 60-ft aura, Conc 1 min, 8 CP):** Enemies inside have Disadvantage Studying your illusions and take **`10d8` Psychic** + **False Premise** at the start of each turn (Wisdom save for half).
 - **Mirage City (*Mirage*, Rite, 1 mile, 7 days, 10 CP):** Veil an entire fortress, town, or sect mountain.
 - **Thousand-Face Procession (*Illusory Disguise + Veiled Illusion*, Action, 60 ft, 8 hours, 8 CP):** Disguise up to **12 allies** as a unified social retinue (Advantage on Deception/Performance).
 - **Permanent Illusion (+8 CP):** Make one anchored Figment or Glamer **permanent** until dispelled (no Concentration).

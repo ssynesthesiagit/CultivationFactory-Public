@@ -65,20 +65,20 @@ Whip a crackling arc of Lightning Qi at one creature or object (melee or ranged 
 ### Current Beyond the Skin & Chain Bolt
 **Prerequisite:** CL 5+
 - **Current Beyond the Skin:** Gain Resistance to **Lightning and Thunder** damage; your Walking Speed increases by **+10 feet** while holding at least 1 Charge.
-- **Chain Bolt (Action, 90 ft, 1 CP):** Primary target makes a Dex save (`4d8 + key mod` Lightning, half damage [minimum `PB`] on a successful save; `6d8` CL 10, `8d8` CL 15). The bolt then **Arcs** to up to **`PB` enemies** within your Arc Distance of the previous target (prioritizing Conductive foes), each making a Dex save for full damage on fail or half damage (minimum `PB`) on success.
+- **Chain Bolt (Action, 90 ft, 1 CP):** Primary target makes a Dex save (`5d8 + key mod` Lightning, half damage [minimum `PB`] on a successful save; `6d8` CL 10, `8d8` CL 15). The bolt then **Arcs** to up to **`PB` enemies** within your Arc Distance of the previous target (prioritizing Conductive foes), each making a Dex save for full damage on fail or half damage (minimum `PB`) on success.
 
 ### Lightning-God Body & Flash Step
 **Prerequisite:** CL 5+
 - **Lightning-God Body (Bonus Action, Conc 1 min, 1 CP):** Cloak yourself in storm-nerve lightning: **+15 ft Speed**, **+2 AC**, Advantage on Dex saves, and once per turn when you hit with an unarmed strike, melee weapon attack, or *Lightning Lash*, add **`+PB` Lightning damage** to the target and arc **`1d8 + PB` Lightning** (`2d8` CL 10, `3d8` CL 15) to an enemy within Arc Distance.
-- **Flash Step (Bonus Action, 1 CP):** Teleport up to **40 feet** in a bolt of lightning to a space you can see; enemies within 5 feet of either endpoint take **`3d6` Thunder** (`5d6` CL 10, `7d6` CL 15) (Dex save for half).
+- **Flash Step (Bonus Action, 1 CP):** Teleport up to **40 feet** in a bolt of lightning to a space you can see; enemies within 5 feet of either endpoint take **`4d6` Thunder** (`6d6` CL 10, `8d6` CL 15) (Dex save for half).
 
 ### Meridian-Stopping Spark, Overload Ward & Control Arts
 **Prerequisite:** CL 5+
 - **Meridian-Stopping Spark (1 CP on Lightning hit):** Con save or target cannot take Reactions, has Speed halved, and rolls Concentration saves with Disadvantage until the start of your next turn.
 - **Overload Ward (Action, 30 ft, 1 CP):** Target a Barrier, Ward, or active Formation; deal **`6d8` Lightning** (double damage to Barriers/constructs) and force a Cultivation Check against your DC or suppress a non-Secret Ward for 1 round.
-- **Thunder Arrow & Conductive Field (Action, 60 ft, 1 CP):** Fire a thunder-bolt (`4d8` Lightning or Thunder, `6d8` CL 10, `8d8` CL 15 + pushed 15 ft on failed Str save) **or** electrify a **20-ft radius** for 1 min (Conc) where enemies starting their turn inside make a Dex save or become **Conductive** and take **`2d6 + key mod` Lightning** (`3d6` CL 10, `4d6` CL 15) (half damage on save).
-- **Talisman Burnout & Thunder Breaks Command (Reaction, 1 CP):** When a creature within 60 feet activates a talisman, verbal command, or spell, force a Con save or take **`3d8` Thunder** (`4d8` CL 10, `5d8` CL 15) and suffer Disadvantage on its attack/Concentration roll (or waste a single-use mundane talisman).
-- **Lightning Chains (Action, 60 ft, 1 CP):** Target **1 creature** (or **2 creatures within 20 feet of each other** to link them with an arc chain)—Dexterity save: **Fail** = **`3d8 + key mod` Lightning damage** (`5d8` CL 10, `7d8` CL 15) and **Restrained** for 1 min (repeat Str/Dex save at end of turn), taking **`2d6` Lightning** (`3d6` CL 10, `4d6` CL 15) at the start of each turn; if two linked targets move more than 20 feet apart, the moving creature immediately takes **`PB` Lightning damage** (1/turn). **Success** = half initial damage.
+- **Thunder Arrow & Conductive Field (Action, 60 ft, 1 CP):** Fire a thunder-bolt (`5d8` Lightning or Thunder, `6d8` CL 10, `8d8` CL 15 + pushed 15 ft on failed Str save) **or** electrify a **20-ft radius** for 1 min (Conc) where enemies starting their turn inside make a Dex save or become **Conductive** and take **`3d6 + key mod` Lightning** (`4d6` CL 10, `5d6` CL 15) (half damage on save).
+- **Talisman Burnout & Thunder Breaks Command (Reaction, 1 CP):** When a creature within 60 feet activates a talisman, verbal command, or spell, force a Con save or take **`4d8` Thunder** (`5d8` CL 10, `6d8` CL 15) and suffer Disadvantage on its attack/Concentration roll (or waste a single-use mundane talisman).
+- **Lightning Chains (Action, 60 ft, 1 CP):** Target **1 creature** (or **2 creatures within 20 feet of each other** to link them with an arc chain)—Dexterity save: **Fail** = **`4d8 + key mod` Lightning damage** (`6d8` CL 10, `8d8` CL 15) and **Restrained** for 1 min (repeat Str/Dex save at end of turn), taking **`3d6` Lightning** (`4d6` CL 10, `5d6` CL 15) at the start of each turn; if two linked targets move more than 20 feet apart, the moving creature immediately takes **`PB` Lightning damage** (1/turn). **Success** = half initial damage.
 - **Lightning Wings Burst & Charged Countermeasure (1 CP):** Fly **40 feet** as part of your Move (landing at turn end), or spend **2 Charge** as a Reaction when targeted by a spell/ranged attack to deflect it with a counter-bolt (`3d8` Lightning to the attacker).
 
 ---
@@ -89,20 +89,20 @@ Whip a crackling arc of Lightning Qi at one creature or object (melee or ranged 
 **Action** | **30-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP | **1/Short Rest**
 The battlefield becomes a live circuit of ionized air and dancing arcs:
 - At the start of each of your turns, gain **1 Charge** and mark all enemies in the Domain **Conductive**.
-- Whenever you deal Lightning damage inside the Domain, it automatically **Arcs** **`2d6` Lightning** to one additional Conductive enemy inside the Domain.
+- Whenever you deal Lightning damage inside the Domain, it automatically **Arcs** **`2d6` Lightning** (`3d6` CL 15) to one additional Conductive enemy inside the Domain.
 - You and chosen allies ignore Difficult Terrain and gain **+15 ft Speed** while inside.
 
 ### Core Circuit & Storm Techniques
 **Prerequisite:** CL 10+
-- **Fivefold Thunder Circuit (Action, 120 ft, 2 CP):** Fire **5 simultaneous arcs** (ranged Cultivation Attack or Dexterity save for half, **`4d8` Lightning** each; may hit different targets or stack up to 2 arcs on one Conductive target).
-- **Formation-Splitting Bolt (Action, 120-ft line, 10 ft wide, 2 CP):** Dex save (`8d8` Lightning + Thunder, half on save). Deals **triple damage** to Barriers, Formations, and Constructs; breaks ordinary Wards on a successful Cultivation Check.
-- **True Lightning-God Mantle (Bonus Action, Conc 1 min, 2 CP):** Upgrades *Lightning-God Body*: **Fly 45 ft (Hover)**, **+2 AC**, Resistance to Lightning/Thunder/nonmagical B/P/S, your first melee or *Lightning Lash* hit each turn adds **`+1d8` Lightning damage**, and enemies starting their turn within 10 feet take **`2d8` Lightning**.
+- **Fivefold Thunder Circuit (Action, 120 ft, 2 CP):** Fire **5 simultaneous arcs** (ranged Cultivation Attack or Dexterity save for half, **`5d8` Lightning**, `6d8` CL 15, each; may hit different targets or stack up to 2 arcs on one Conductive target).
+- **Formation-Splitting Bolt (Action, 120-ft line, 10 ft wide, 2 CP):** Dex save (`8d8` Lightning + Thunder, `10d8` CL 15, half on save). Deals **triple damage** to Barriers, Formations, and Constructs; breaks ordinary Wards on a successful Cultivation Check.
+- **True Lightning-God Mantle (Bonus Action, Conc 1 min, 2 CP):** Upgrades *Lightning-God Body*: **Fly 45 ft (Hover)**, **+2 AC**, Resistance to Lightning/Thunder/nonmagical B/P/S, your first melee or *Lightning Lash* hit each turn adds **`+2d8` Lightning damage**, and enemies starting their turn within 10 feet take **`3d8` Lightning** (`4d8` CL 15).
 - **Ride the Return Stroke (Reaction, 1 CP):** When a Conductive enemy within 90 feet deals damage to you or an ally, teleport adjacent to that enemy and make one free melee or *Lightning Lash* attack against it with Advantage (adding **`+PB` Lightning damage** on a hit).
-- **Lightning Prison Bars (Action, 60 ft, 2 CP, Conc 1 min):** Erect a 15-ft-radius cage of lethal arcs; crossing it forces a Dex save (`5d8` Lightning + pushed back inside on fail).
+- **Lightning Prison Bars (Action, 60 ft, 2 CP, Conc 1 min):** Erect a 15-ft-radius cage of lethal arcs; crossing it forces a Dex save (`5d8` Lightning, `6d8` CL 15, + pushed back inside on fail).
 - **Storm-Heart Engine *(Passive, 0 CP)*:** Convert all stored Charge (`+2d8` Lightning per Charge spent) into a single devastating strike.
-- **Spirit-Circuit Shock *(Action, 60 ft, 1 CP)*:** Jolt a spirit/possessor within 60 feet with Psychic-Lightning (`6d8` + Wis save or ejected/Stunned 1 round).
+- **Spirit-Circuit Shock *(Action, 60 ft, 1 CP)*:** Jolt a spirit/possessor within 60 feet with Psychic-Lightning (`6d8`, `8d8` CL 15, + Wis save or ejected/Stunned 1 round).
 - **Thunderhead Lattice (Action, 60 ft, 30-ft radius, Conc 1 min, 0 CP):** Fill the sky with sparks. Enemies moving over 5 ft inside save (Dexterity) or take **`6d8` Lightning** (half on success).
-- **Thousand-Spark Volley (Action, weapon range or 120 ft [whichever is lower] for 2 CP, or 30-ft cone for 5 CP):** Make one ranged weapon attack or ranged Cultivation Attack against a target (**Hit:** attack's normal damage **`+3d8` Lightning** and target becomes Conductive, then up to **`PB`** secondary enemies within 20 feet make a Dexterity save or take **`2d8` Lightning** and lose Reactions until start of next turn [half damage on save]; **Miss:** choose one secondary enemy within 20 feet to take **`PB` Lightning**)—or spend **5 CP** to blast a **30-ft cone** of conductive darts (Dexterity save for **`8d8` Piercing + Lightning** (`10d8` CL 15), half on save).
+- **Thousand-Spark Volley (Action, weapon range or 120 ft [whichever is lower] for 2 CP, or 30-ft cone for 5 CP):** Make one ranged weapon attack or ranged Cultivation Attack against a target (**Hit:** attack's normal damage **`+4d8` Lightning** and target becomes Conductive, then up to **`PB`** secondary enemies within 20 feet make a Dexterity save or take **`3d8` Lightning**, `4d8` CL 15, and lose Reactions until start of next turn [half damage on save]; **Miss:** choose one secondary enemy within 20 feet to take **`PB` Lightning**)—or spend **5 CP** to blast a **30-ft cone** of conductive darts (Dexterity save for **`10d8` Piercing + Lightning** (`13d8` CL 15), half on save).
 - **Sky-Fire Nerve Net (Bonus Action, 60 ft, Conc 1 min, 0 CP):** Link up to **`PB`** willing allies so each can share a 15-foot lightning teleport step once per round at the start of its turn.
 
 ---
@@ -124,7 +124,7 @@ Become living heavenly lightning—your hair floats in ozone coronas and your ve
 - **Formation-Extinguishing Edict (Action, 120 ft, 3 CP):** Shatter a Formation, Ward or Barrier. All within 30 ft of its core save (Constitution) or take **`10d10` Thunder**, half on success. You may arc **`4d8 + key mod` Lightning** to up to three foes within 180 ft of you.
 - **Lightning Wings of the Heavenly Body (Passive):** Gain **+15 ft Speed** and Immunity to Paralyzed. Fly **60 ft (Hover)** during *Lightning-God Body*, *True Lightning-God Mantle* or *Lightning Sovereign Incarnation*. Once a turn move at least 30 ft then hit with Lightning for **`+2d8` Lightning**.
 - **World-Nerve Judgment (Action, 150 ft, 3 CP):** Call a vertical heavenly pillar (`20-ft radius, 120-ft tall`): Dex save or **`15d10` Lightning/Thunder** + Paralyzed 1 round (half damage, no Paralyzed on save).
-- **Return Stroke Through the Void (Reaction, 2 CP):** Teleport up to **120 feet** to intercept a ranged attack or technique aimed at an ally, absorbing it with Resistance and returning **`6d10` Lightning** to the caster.
+- **Return Stroke Through the Void (Reaction, 2 CP):** Teleport up to **120 feet** to intercept a ranged attack or technique aimed at an ally, absorbing it with Resistance and returning **`8d10` Lightning** to the caster.
 
 ---
 
@@ -149,7 +149,7 @@ The sky and earth snap into one instantaneous circuit. Choose up to **`PB` point
 
 ### Catch the Loose End *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy passes its save against one of your Lightning arcs | **Cost:** 4 CP
-Catch the arc in your palm. Gain 2 Charge and fire *Lightning Lash* at that enemy. On a hit apply both Circuit Secondary Effects and add `4d10` Lightning.
+Catch the arc in your palm. Gain 2 Charge and fire *Lightning Lash* at that enemy. On a hit apply both Circuit Secondary Effects and add `5d10` Lightning.
 
 ---
 

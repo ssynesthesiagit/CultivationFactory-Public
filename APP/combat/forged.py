@@ -128,8 +128,8 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     rest = [copy.deepcopy(effect) for effect in effects if effect.get("type") not in _NOT_PAYLOAD and effect.get("applies_to") != "self"]
     rest = [effect for effect in rest if effect["type"] != "on_event"] or rest
     if rest and (inside := _inside(rest[0])) is not None:
-        own_states = rest[0].get("actor") or []
-        ends = {"state." * dotted + state for state in ([own_states] if isinstance(own_states, str) else own_states) for dotted in (False, True)}
+        either = lambda states: [states] if isinstance(states, str) else states or []
+        ends = {"state." * dotted + state for one in either(rest[0].get("actor")) for state in either(one) for dotted in (False, True)}
         # the source's own state coming to its end is no gift
         carried = payload({"effects": [row for row in inside if row.get("type") != "remove_condition" or not ends.issuperset(row.get("conditions") or [row.get("condition")])]})
         return {**carried, "own": [*own, *carried["own"]]}
@@ -429,8 +429,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     if form.get("follows"):
         text.append("It moves with you.")
     economy = str(technique.get("action_type") or "action").lower().replace(" ", "_")
-    # A reaction Forged Technique ("Counter" base form) "expresses" its Primary Aspect Effect's own trigger (gu
-    # Gu's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
+    # A reaction Forged Technique ("Counter" base form) "expresses" its Primary Aspect Effect's own trigger (gun
+    # Gun's own Brute-Gravity Counter/Berserker-Sand Counter, built to trigger exactly when Break
     # Defenses/Bone-Breaker do) -- this was hardcoded to None, so classify_trigger (combat/reaction_triggers.py)
     # could never recognize any reaction Forged Technique's trigger at all, for any character.
     trigger = primary.get("activation", {}).get("trigger") if economy == "reaction" else None
@@ -489,7 +489,7 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
     reading = rules()["triggers"].get(trigger)
     # A Counter elevates ANY Primary Aspect Effect into a reaction (that is what choosing the "counter" Base Form, or
     # a Reaction Activation augment, means) -- the technique's own activation is already "reaction" by then
-    # (mechanic_for's ``economy``), whatever the primary talent's own printed economy is. Gu's Brute-Gravity Counter
+    # (mechanic_for's ``economy``), whatever the primary talent's own printed economy is. Gun's Brute-Gravity Counter
     # borrows Break Defenses' printed "Whenever you successfully shove a creature" even though Break Defenses itself
     # is a passive; only a Counter that borrows an already-Reaction primary (Arrow-Turning Breath) also borrows that
     # primary's own effects (below) instead of the save wrapped around its payload by mechanic_for.

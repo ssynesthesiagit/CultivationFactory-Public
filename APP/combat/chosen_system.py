@@ -39,7 +39,7 @@ def _used(engine: Any, actor: Any, named: Any = system_of) -> Counter:
 
 def _choices(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
     if "of" not in row:
-        return {system: label(system) for system, _count in _used(engine, actor).most_common()}
+        return {system: label(system) for system, _count in _used(engine, actor).most_common() if system not in barred(actor)}
     if row["of"] == "creatures":
         return {other.entity_id: other.display_name for other in engine.state.actors.values() if other.active and other is not actor}
     if row["of"] == "immunities":

@@ -26,13 +26,13 @@ def mechanic(talent_id: str) -> dict[str, Any] | None:
     return _mechanics().get(talent_id)
 
 
-def gu_only(paths):
-    return bool(paths) and all(PATHS[p]["index"]["path_profile"].get("gu_only") for p in paths)
+def gun_only(paths):
+    return bool(paths) and all(PATHS[p]["index"]["path_profile"].get("gun_only") for p in paths)
 
 
 def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = (), *, taught: bool = False) -> bool:
     paths = set(paths)
-    if gu_only(paths):
+    if gun_only(paths):
         return False
     if aspect_id not in ASPECTS or not paths:
         return True

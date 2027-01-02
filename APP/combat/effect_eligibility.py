@@ -11,7 +11,7 @@ import re
 from contextlib import contextmanager
 from dataclasses import replace
 from typing import Any
-from .event_filters import _in_state, last_turn
+from .event_filters import _in_state, last_turn, technique, techniques_used
 from .typed_executor import condition_rules
 
 
@@ -257,11 +257,14 @@ def shut_out(engine: Any, actor: Any, target: Any) -> bool:
 
 
 def fresh(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    """A rule's ``no_repeats``: no action, attack or technique that the creature used on its previous turn."""
-    if action is None or action.economy == "NONE" or (action.parameters or {}).get("blessing") or not any(
-            rule.get("no_repeats") for rule in condition_rules(actor)):
+    """A rule's ``no_repeats``: no action, attack or technique that the creature used on its previous turn; "technique": an
+    Action only for a technique it has not used on this one."""
+    if action is None or action.economy == "NONE" or (action.parameters or {}).get("blessing"):
         return None
-    return False if action.source_definition_id in last_turn(engine, actor) else None
+    rules = {rule["no_repeats"] for rule in condition_rules(actor) if rule.get("no_repeats")}
+    if "technique" in rules and action.economy == "ACTION" and technique(action) in {None, *techniques_used(engine, actor)}:
+        return False
+    return False if True in rules and action.source_definition_id in last_turn(engine, actor) else None
 
 
 def reaction_allowed(engine: Any, reactor: Any, other: Any, row: dict) -> bool | None:

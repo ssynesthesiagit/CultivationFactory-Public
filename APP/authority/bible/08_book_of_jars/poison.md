@@ -2,7 +2,7 @@
 
 Keepers sting foes, foul the ground and draw poisons out of the sick.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Bitter Gnat   *(Poison, rank 1)*
 The green belly shines through a closed fist. It wants the first sip of everything you drink, and leaves the rest tasting of copper.
@@ -58,15 +58,15 @@ One blue spider hatches inside the last living snake in a flooded viper pit. It 
 **Part:** You gain Resistance to Poison damage until the start of your next turn.
 
 **Lay the Clutch.** *(Spent)* **Action** | **Range:** 30 ft
-The Gu dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 Poison damage + your key ability modifier. It cannot take Reactions until the start of your next turn.
+The Gun dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 Poison damage + your key ability modifier. It cannot take Reactions until the start of your next turn.
 
 **Breeds**
-- **False Nest** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 3 Nectar. The Gu dies. Set a nest within range for 1 minute. The first enemy to enter or start a turn within 5 feet of it must pass a Dexterity save or be Restrained until the end of its next turn.
-- **Bite Down** *(rank 2)* **Action** | **Range:** 5 ft | **Cost:** 3 Nectar. The Gu dies. End Grappled on yourself. Make a melee Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 Poison damage + your key ability modifier.
-- **Hatch Inside** *(rank 3)* **Action** | **Range:** 30 ft | **Cost:** 6 Nectar. The Gu dies. At the start of its next turn one enemy makes a Constitution save. On failure it takes 8d8 Poison damage and is Poisoned until the end of that turn. On success it takes half damage only.
-- **Cut the Sack** *(rank 3)* **Action** | **Range:** 5 ft | **Cost:** 5 Nectar. The Gu dies. Choose yourself or one ally. End Poisoned on the target and give it Resistance to Poison damage for 1 minute.
-- **Pit Full of Teeth** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 12 Nectar. The Gu dies. Leave a pit within range for 1 minute. The first enemy to enter or start a turn within 15 feet of its center makes a Constitution save. On failure it takes 9d10 Poison damage and falls Prone. On success it takes half damage only.
-- **Only Daughter** *(rank 5)* **Action** | **Range:** 30 ft | **Cost:** 14 Nectar. The Gu dies. One enemy makes a Constitution save. On a failure, it takes 15d10 Poison damage and is Paralyzed until the start of your next turn. On a success it takes half damage only. Once per Long Rest.
+- **False Nest** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 3 Nectar. The Gun dies. Set a nest within range for 1 minute. The first enemy to enter or start a turn within 5 feet of it must pass a Dexterity save or be Restrained until the end of its next turn.
+- **Bite Down** *(rank 2)* **Action** | **Range:** 5 ft | **Cost:** 3 Nectar. The Gun dies. End Grappled on yourself. Make a melee Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 Poison damage + your key ability modifier.
+- **Hatch Inside** *(rank 3)* **Action** | **Range:** 30 ft | **Cost:** 6 Nectar. The Gun dies. At the start of its next turn one enemy makes a Constitution save. On failure it takes 8d8 Poison damage and is Poisoned until the end of that turn. On success it takes half damage only.
+- **Cut the Sack** *(rank 3)* **Action** | **Range:** 5 ft | **Cost:** 5 Nectar. The Gun dies. Choose yourself or one ally. End Poisoned on the target and give it Resistance to Poison damage for 1 minute.
+- **Pit Full of Teeth** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 12 Nectar. The Gun dies. Leave a pit within range for 1 minute. The first enemy to enter or start a turn within 15 feet of its center makes a Constitution save. On failure it takes 9d10 Poison damage and falls Prone. On success it takes half damage only.
+- **Only Daughter** *(rank 5)* **Action** | **Range:** 30 ft | **Cost:** 14 Nectar. The Gun dies. One enemy makes a Constitution save. On a failure, it takes 15d10 Poison damage and is Paralyzed until the start of your next turn. On a success it takes half damage only. Once per Long Rest.
 
 ### Pickle Louse   *(Poison, rank 3)*
 A green louse with a cork on its back wants to put everything sour away for winter. If you let it near a sickbed, label the jars before lunch.
@@ -118,7 +118,7 @@ Choose up to three enemies. The first to start a turn within 1 minute takes 1d6 
 - **Pass the Plate** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. One enemy takes 4d8 Poison damage. Move your Poisoned conditions from other creatures to it for their remaining time.
 - **The Whole Pot** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 11 Nectar. Choose up to four enemies. The first to start a turn within 1 minute takes 4d8 Poison damage per guest and is Poisoned for 1 minute. The others get none. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Bog Sausage   *(Poison, rank 1)*
 A plump black grub with two false tusks. It leaks green bubbles in water.
@@ -329,14 +329,14 @@ A copper ant whose feet leave six hot dots on stone.
 **Eats:** Ore from a volcanic vent.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. 5 bodies appear in free spaces in range for 1 minute: **Furnace Ant**, Armor Class 12 + your PB, 75 Hit Points each, Speed 40 feet, immunity to Fire and Poison damage. Each strikes once a turn for 3d10 Fire damage. On a hit the target takes 10d10 Poison damage at the start of each of its turns for 1 minute. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. 5 bodies appear in free spaces in range for 1 minute: **Furnace Ant**, Armor Class 12 + your PB, 75 Hit Points each, Speed 40 feet, immunity to Fire and Poison damage. Each strikes once a turn for 3d10 Fire damage. On a hit the target takes 10d10 Poison damage at the start of each of its turns for 1 minute. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### The Patient Guest   *(Poison, rank 6)*
 A thin green worm with good manners. It waits until the meal is over.
 **Eats:** A meal cooked for somebody you mean to kill.
 **Part:** The target takes 4d10 Poison at the end of its next turn.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 2 Honey. One enemy carries the Guest. At the end of its third turn from now it makes a Constitution save and takes 44d10 Poison damage, or half on a success. Only your death or another immortal Gu removes it. Once per scene.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 2 Honey. One enemy carries the Guest. At the end of its third turn from now it makes a Constitution save and takes 44d10 Poison damage, or half on a success. Only your death or another immortal Gun removes it. Once per scene.
 
 ### Heart of Gall   *(Poison, rank 7)*
 A purple beetle with a pulsing heart visible through its shell. Flowers wilt in its tracks.

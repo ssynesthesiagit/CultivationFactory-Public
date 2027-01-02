@@ -108,10 +108,10 @@ Ground: mountain hills | Level: 8 15 | Days: 56
 Seats: mountain court, rope walk, upper quarry, stone camp, mule station, terrace village
 Seen: The sect rules twelve thousand farmers. Its master has refused the quarry hands a rest day. At supper eight hundred of them sing the lifting song above the ruins of {age} at {quarry}. Three miles below, the sect gate comes off its hinges. It goes up the hill and settles on the foreman's house. Nine overseers die under it.
 Truth A: Six disciples usually share a load through the sect's ropes. Deacon Shi has tied all six ropes to his own back. The song names the load. Shi chooses where it lands. He chose the foreman's house to win the gangs. He needs them to force a vote before his knee gives out.
-Truth B: Master Gu lent {house} the use of her six disciples to lift a fort over the pass. The disciples still wear the sect ropes that bind them to the home gang. Yu named the gate to see if the ropes still held. Six backs bent at the pass. The foreman taught the hands to name his roof as the place to put down a load. He took a free stone from every shift to build a second house. The gang sang the usual ending.
+Truth B: Master Gun lent {house} the use of her six disciples to lift a fort over the pass. The disciples still wear the sect ropes that bind them to the home gang. Yu named the gate to see if the ropes still held. Six backs bent at the pass. The foreman taught the hands to name his roof as the place to put down a load. He took a free stone from every shift to build a second house. The gang sang the usual ending.
 Truth C: A disciple lies in a cleft below {camp}. For nineteen years his mother has brought him hot food and sung him out of the pit. At last the dead man has followed her home. At supper he will lift anything his old gang names. Yu called for the gate. He took it to the foreman who left him in the cleft. Now he wants his gang to carry him.
 People:
-### Gu Shuang
+### Gun Shuang
 master of the branch | court | 21 body | she, 78
 Wants: The pass open and her teaching kept inside the sect. Knows: Striking a singer in mid lift can drop the whole load. Hides: She took silver from {house} to excuse six disciples from their duties here. Their parents paid for the new lintel. Holding it up in public calls in the debt. Says to a stranger: "Put your hand under that lintel. Now tell me when I can let go." If pressed: She holds up the broken gatehouse for a hearing. She will kill anyone who starts a second verse beneath it.
 ### Shi Pei
@@ -125,7 +125,7 @@ rope maker | walk | 0 none | she, 71
 Wants: Her son's remains brought out for burial. Knows: Which end of every rope went round a disciple. Hides: She kept the frayed end the sect gave her silver to burn after her son's death. Says to a stranger: "You can come down with me. Bring another bowl." If pressed: She ties a stranger into the spare loop to feel who is taking the strain.
 ### Pei Chun
 mule driver | station | 0 none | he, 34
-Wants: The lifting stopped before the carriers lose their living. Knows: Where six missing disciples went. Hides: He carries reports on Gu's health for the Back Stairs inside his saddle pads. Says to a stranger: "A mule will stop when you pull." If pressed: He hides a passenger in the litter going up to the fort.
+Wants: The lifting stopped before the carriers lose their living. Knows: Where six missing disciples went. Hides: He carries reports on Gun's health for the Back Stairs inside his saddle pads. Says to a stranger: "A mule will stop when you pull." If pressed: He hides a passenger in the litter going up to the fort.
 ### Han Kuo
 foreman's tally man | camp | 0 none | he, 43
 Wants: The gang cleared of murder before the sect tries all eight hundred together. Knows: Every order called on the fatal shift. Hides: He collected the foreman's extra stones and kept one in ten. Says to a stranger: "The man had two kitchens. I can show you both." If pressed: He gives up the foreman's practice yard and the listening hole behind it.
@@ -138,14 +138,14 @@ Strands:
 - village | The singers take turns sleeping in Yu's kitchen. | A: Two heard Shi give the address. His servant brings them silver to say it was Han. B: Pull the kitchen practice rope. The six men at the pass pull back in their own order of seniority. C: In their sleep the old gang answer roll call. Gao's son answers. He names the man who left him and asks to come up feet first. | station, quarry
 Clock:
 - 6 | The gangs put down their baskets. A mule load of charcoal fetches twice the old price. | price charcoal 2
-- 8 | Gu orders silence on the mountain. The disciples turn away even the post horses. | shut
+- 8 | Gun orders silence on the mountain. The disciples turn away even the post horses. | shut
 - 12 | The night gang lifts the treasury roof. The lamps tip over into the ropes at {walk}. | burnt walk
 - 10 | The people of two villages leave before the elders sit in judgement. | empty 2
-- 20 | Gu gives {house} the quarry courts and the right to collect every day of labour owing. Mounted men come up with lists. | ruler
+- 20 | Gun gives {house} the quarry courts and the right to collect every day of labour owing. Mounted men come up with lists. | ruler
 Ends:
-- The hands get their winter. | Find the bearer. Release the living or bury the dead. Learn the short verse and take the bearer's place under the damaged gatehouse for a winter while the gangs rebuild it for wages. | Your back still bends at a supper bell. The terraces hold water again. Gu keeps one singer as a pupil and a pledge. | Porters at {town} ask for the same terms on the stairs.
-- A new master takes the chair. | Seize the treasury for Shi. Bring the gang leaders to block the pass until the elders vote Gu out. | Each fifth day is free. On the other days Shi chooses what the gangs must carry. His chair goes up without bearers. | Another branch sends a singer to learn how to move a fort.
-- A mountain without a song. | Show Gu how the lifting works and help her break the link. Give up the six voices Yu trusts. | The sect feeds the families of six prisoners. The charcoal comes down on human backs again. | A prisoner teaches the setting verse to the men in the next cell.
+- The hands get their winter. | Find the bearer. Release the living or bury the dead. Learn the short verse and take the bearer's place under the damaged gatehouse for a winter while the gangs rebuild it for wages. | Your back still bends at a supper bell. The terraces hold water again. Gun keeps one singer as a pupil and a pledge. | Porters at {town} ask for the same terms on the stairs.
+- A new master takes the chair. | Seize the treasury for Shi. Bring the gang leaders to block the pass until the elders vote Gun out. | Each fifth day is free. On the other days Shi chooses what the gangs must carry. His chair goes up without bearers. | Another branch sends a singer to learn how to move a fort.
+- A mountain without a song. | Show Gun how the lifting works and help her break the link. Give up the six voices Yu trusts. | The sect feeds the families of six prisoners. The charcoal comes down on human backs again. | A prisoner teaches the setting verse to the men in the next cell.
 - The riding court. | Let the elders try the gangs in their absence. | A day's flight counts as two days owing. Empty terraces fall across the lower road. | At the next pass the runaways pull the toll posts out by hand.
 
 ## Let Her Through the Pines

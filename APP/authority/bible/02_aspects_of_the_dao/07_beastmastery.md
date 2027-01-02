@@ -99,6 +99,10 @@ Negotiate a mutual covenant with a willing sapient spirit beast or demon beast t
 - **Trampling Line (*Run Down*):** When your mount succeeds on Overrun (1/turn), deal **`2d8 + mount STR` Bludgeoning** (`3d8` CL 10, `4d8` CL 15) and either knock the foe **Prone**, push it **10 feet**, or let the mount move **10 extra feet**.
 - **Shared Saddle Rhythm (*Focus*):** Once per round when your mount takes Dash, Disengage, or Dodge, **regain Martial Focus**, shift 5 feet freely, or grant the mount **`2 × PB` Temporary HP**.
 
+### Two Jaws, One Bone *(Pack, Joint Action)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 5 ft | **Duration:** Up to 1 minute | **Cost:** 3 CP
+You and a Beast Ally within 5 feet of the same enemy seize it together. It makes a Strength save, taking **`6d8` Piercing damage** (`8d8` CL 10, `11d8` CL 15), or half on a success. On a failure it is also **Restrained** for as long as both of you stay within 5 feet of it, and at the start of each of your turns you pull in opposite directions for another **`3d8`** (`4d8` CL 10, `5d8` CL 15). It saves again at the end of each of its turns to tear loose.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -125,6 +129,10 @@ Move up to your mount's Speed (ignoring difficult terrain and Opportunity Attack
 **Prerequisite:** CL 10+, *Beast Tamer*
 - **Mass Tame:** Target up to `PB` eligible creatures at once with *Beast Tamer*.
 - **Permanent Control *(Forbidden Ritual, 8 hours, Enduring Control)*:** Target one creature under *Beast Tamer* (Charisma save with Advantage): on a failure, dominance becomes permanent until broken. Carries severe karmic and sect consequences if abused.
+
+### Every Hoof in the Valley *(Pack)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** 120-ft line, 20 ft wide | **Cost:** 5 CP
+You call, and the herd comes through. Each enemy in the line makes a Strength save, taking **`9d8` Bludgeoning damage** (`12d8` CL 15) and falling **Prone** on a failure, or half damage on a success. Each Beast Ally within 30 feet of you may run with the herd: it moves up to 120 feet without provoking Opportunity Attacks, carrying its rider if it has one, to a space beside an enemy the herd ran over, and makes one attack against it.
 
 ---
 

@@ -1199,7 +1199,7 @@
     "type": "extra_damage",
     "applies_to": "ally",
     "dice": {
-     "count": 2,
+     "count": 3,
      "sides": 8
     },
     "damage_types": [
@@ -1269,7 +1269,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 5,
+          "count": 7,
           "sides": 8
          },
          "damage_types": [
@@ -1873,7 +1873,7 @@
     "type": "healing",
     "applies_to": "target",
     "dice": {
-     "count": 1,
+     "count": 2,
      "count_formula": null,
      "sides": 8,
      "bonus": null,
@@ -1891,19 +1891,19 @@
      [
       1,
       9,
-      1,
+      2,
       8
      ],
      [
       10,
       14,
-      2,
+      3,
       8
      ],
      [
       15,
       40,
-      3,
+      4,
       8
      ]
     ]
@@ -2145,7 +2145,7 @@
     "type": "extra_damage",
     "applies_to": "ally",
     "dice": {
-     "count": 4,
+     "count": 7,
      "sides": 10
     },
     "damage_types": [
@@ -2241,7 +2241,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 8,
+         "count": 12,
          "sides": 10
         },
         "damage_types": [
@@ -2345,7 +2345,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 10,
            "sides": 8
           },
           "damage_types": [
@@ -2419,7 +2419,7 @@
        "radiant"
       ],
       "dice": {
-       "count": 8,
+       "count": 12,
        "sides": 10
       }
      },
@@ -3538,7 +3538,7 @@
           "type": "damage",
           "applies_to": "enemies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           },
           "flat": 0,
@@ -3551,7 +3551,7 @@
            [
             1,
             9,
-            3,
+            4,
             8
            ],
            [
@@ -3667,7 +3667,7 @@
         "type": "damage",
         "applies_to": "enemies_in_area",
         "dice": {
-         "count": 4,
+         "count": 6,
          "sides": 8
         },
         "damage_types": [
@@ -3678,13 +3678,13 @@
          [
           1,
           14,
-          4,
+          6,
           8
          ],
          [
           15,
           40,
-          6,
+          8,
           8
          ]
         ]
@@ -3930,5 +3930,284 @@
    }
   ],
   "version": {}
+ },
+ "tianxia.talent.yang.twice_before_noon": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "willing",
+   "text": "You or a willing creature",
+   "includes_self": true
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "doubled": true,
+    "duration": "concentration",
+    "expires_on": "CONCENTRATION_END"
+   },
+   {
+    "type": "state",
+    "applies_to": "target",
+    "name": "two_days_in_one",
+    "label": "Burns two days in one",
+    "duration": "concentration",
+    "expires_on": "CONCENTRATION_END",
+    "also_on_removal": true,
+    "on_expire": [
+     {
+      "type": "in_place_of",
+      "actor": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count_formula": "held_in_its_heat",
+         "sides": 8
+        }
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.its_heat"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "applies_to": "target",
+    "state": "two_days_in_one",
+    "name": "Second Day: Attack",
+    "economy": "no_action",
+    "needs": "not second_day_used",
+    "computer": true,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "second_day_used",
+      "label": "The second day is spent for this turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "applies_to": "self",
+      "unarmed": "too",
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count_formula": "held_in_its_heat",
+         "sides": 8
+        }
+       }
+      ]
+     },
+     {
+      "type": "granted_weapon_attack",
+      "applies_to": "self",
+      "unarmed": "too",
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count_formula": "held_in_its_heat",
+         "sides": 8
+        }
+       }
+      ],
+      "min_cl": 10
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "its_heat",
+      "label": "Heat",
+      "holds": "1",
+      "most": 4,
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "applies_to": "target",
+    "state": "two_days_in_one",
+    "name": "Second Day: Dash",
+    "economy": "no_action",
+    "needs": "not second_day_used",
+    "computer": true,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "second_day_used",
+      "label": "The second day is spent for this turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "basic_action",
+      "applies_to": "self",
+      "action": "dash"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "its_heat",
+      "label": "Heat",
+      "holds": "1",
+      "most": 4,
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "applies_to": "target",
+    "state": "two_days_in_one",
+    "name": "Second Day: Disengage",
+    "economy": "no_action",
+    "needs": "not second_day_used",
+    "computer": true,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "second_day_used",
+      "label": "The second day is spent for this turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "basic_action",
+      "applies_to": "self",
+      "action": "disengage"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "its_heat",
+      "label": "Heat",
+      "holds": "1",
+      "most": 4,
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "applies_to": "target",
+    "state": "two_days_in_one",
+    "name": "Second Day: Hide",
+    "economy": "no_action",
+    "needs": "not second_day_used",
+    "computer": true,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "second_day_used",
+      "label": "The second day is spent for this turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "basic_action",
+      "applies_to": "self",
+      "action": "hide"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "its_heat",
+      "label": "Heat",
+      "holds": "1",
+      "most": 4,
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.nothing_half_done": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally that bears your Kindled Mark damages a creature",
+   "trigger_reading": {
+    "kind": "damage_landed",
+    "range_ft": 60,
+    "where": {
+     "by": "team",
+     "on": "enemy",
+     "actor": "marked Kindled Mark"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "maximize",
+    "applies_to": "target",
+    "of_the_blow": 10,
+    "max_cl": 14
+   },
+   {
+    "type": "maximize",
+    "applies_to": "target",
+    "of_the_blow": 15,
+    "min_cl": 15
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Kindled Mark",
+    "applies_to": "ally"
+   }
+  ]
  }
 }

@@ -347,7 +347,33 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        }
       ]
      }
@@ -521,7 +547,33 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        }
       ]
      }
@@ -762,6 +814,193 @@
    "Nascent Soul"
   ]
  },
+ "tianxia.talent.sand.bring_down_the_dune": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "terrain": [
+    "storming sand terrain"
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "follows_owner": true,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            4,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "the_dune_stands",
+    "label": "The dune stands around you",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Let the Dune Fall",
+    "state": "the_dune_stands",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 15,
+     "centered_on_self": true
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          11,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "ongoing",
+        "condition": "buried",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "base_condition": "restrained",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        },
+        "speed_delta": -10,
+        "rule": {
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "against": [
+           "forced_movement",
+           "prone"
+          ],
+          "abilities": [
+           "DEX"
+          ]
+         }
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.sand.core_dune_glass_arts": {
   "activation": {
    "economy": "passive",
@@ -866,7 +1105,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -877,7 +1116,21 @@
           "damage_types": [
            "bludgeoning"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          }
         ],
         "on_success": [],
@@ -994,7 +1247,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
@@ -1005,13 +1258,13 @@
          [
           1,
           14,
-          4,
+          5,
           8
          ],
          [
           15,
           40,
-          6,
+          7,
           8
          ]
         ]
@@ -1086,7 +1339,7 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
@@ -1266,14 +1519,28 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
          "piercing"
         ],
         "duration": "instant",
-        "at_least": "cl"
+        "at_least": "cl",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
        }
       ]
      },
@@ -1316,13 +1583,27 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "damage_types": [
        "piercing"
       ],
-      "at_least": "cl"
+      "at_least": "cl",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
+      ]
      }
     ],
     "once_group": "glass_prison",
@@ -1341,13 +1622,27 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "damage_types": [
        "piercing"
       ],
-      "at_least": "cl"
+      "at_least": "cl",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
+      ]
      }
     ],
     "once_group": "glass_prison",
@@ -1571,7 +1866,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -1581,13 +1876,13 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -1614,7 +1909,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -1624,13 +1919,13 @@
            [
             1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -2152,26 +2447,26 @@
        "bludgeoning"
       ],
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        6,
         8
        ],
        [
         15,
         40,
-        7,
+        8,
         8
        ]
       ]
@@ -2285,26 +2580,26 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        6,
         8
        ],
        [
         15,
         40,
-        7,
+        8,
         8
        ]
       ],
@@ -2343,26 +2638,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "dice_by_cl": [
          [
           1,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          5,
+          6,
           8
          ],
          [
           15,
           40,
-          7,
+          8,
           8
          ]
         ],
@@ -2861,7 +3156,7 @@
         "type": "damage",
         "applies_to": "enemies_in_area",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
@@ -3189,7 +3484,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 10,
            "sides": 8
           },
           "damage_types": [
@@ -3208,7 +3503,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -3272,7 +3567,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 10,
+         "count": 14,
          "count_formula": null,
          "sides": 8,
          "bonus": null,
@@ -3302,7 +3597,7 @@
         "type": "half_damage",
         "applies_to": "target",
         "dice": {
-         "count": 10,
+         "count": 14,
          "count_formula": null,
          "sides": 8,
          "bonus": null,
@@ -3373,7 +3668,7 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
@@ -3467,7 +3762,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
@@ -3656,7 +3951,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 7,
            "count_formula": null,
            "sides": 8,
            "bonus": null,

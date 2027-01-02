@@ -1,8 +1,8 @@
 ## Space
 
-Its Gu carry, hide and move things: pockets, doors, short leaps, long roads, and places nobody can leave.
+Its Gun carry, hide and move things: pockets, doors, short leaps, long roads, and places nobody can leave.
 
-## Single Gu
+## Single Gun
 
 ### Door Post   *(Space, rank 1)*
 A brown woodlouse that sleeps in the hole where a hinge used to be.
@@ -16,7 +16,7 @@ A green frog with a belly like a full sack. It blinks when something lands in it
 **Eats:** Slugs.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Nectar. It swallows up to 300 pounds of ordinary things and gives back what you ask for. Each time it does, it croaks loudly enough for the whole street. Gu die in its belly.
+**Called.** *Outside fights.* **Cost:** 1 Nectar. It swallows up to 300 pounds of ordinary things and gives back what you ask for. Each time it does, it croaks loudly enough for the whole street. Gun die in its belly.
 
 ### Glass Bud   *(Space, rank 2)*
 A clear bud with six root legs. It opens only in your hand.
@@ -51,7 +51,7 @@ A flat square mite. Seen from the side it is not there.
 **Eats:** Dust from a cleared room.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Nectar. It keeps a space as large as a wardrobe open behind your back. What lies in it weighs nothing, but the space closes and drops everything at your feet when the Gu falls asleep.
+**Called.** *Outside fights.* **Cost:** 2 Nectar. It keeps a space as large as a wardrobe open behind your back. What lies in it weighs nothing, but the space closes and drops everything at your feet when the Gun falls asleep.
 
 ### Ferry Clam   *(Space, rank 3)*
 A thumbnail clam with a row of tiny portholes.
@@ -121,7 +121,7 @@ A blue bead with a cloud in it and eight legs under it.
 **Eats:** Morning air from a mountain.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 3 Nectar. A hall 100 feet across lies inside it, under a small blue sky. It holds up to 100 tons. You can walk in yourself for an hour a day. Gu sleep there unharmed.
+**Called.** *Outside fights.* **Cost:** 3 Nectar. A hall 100 feet across lies inside it, under a small blue sky. It holds up to 100 tons. You can walk in yourself for an hour a day. Gun sleep there unharmed.
 
 ### Six Locks   *(Space, rank 4)*
 A black box beetle. Every leg has its own lock.

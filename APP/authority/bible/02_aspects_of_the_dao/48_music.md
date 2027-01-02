@@ -45,14 +45,14 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 
 - **Battle Cadence (While Keeping the Measure, 0 CP):** Allies inside your Measure gain **`+10 ft` Speed** and add **`+PB` damage** to their first melee or ranged hit before your next turn.
 - **Rallying Song (Bonus Action, 1 CP or Expend Focus):** Up to **`PB` allies** within 30 feet immediately end **Frightened** or gain **`1d8 + key mod` Temporary HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and may stand from Prone for free.
-- **Dissonant Note (Action, 60 ft, 1 CP):** Wis save or **`2d8` Psychic/Thunder** (`4d8` CL 5, `5d8` CL 10, `6d8` CL 15), pushed 10 ft and no Reactions until its turn (half damage only on a success).
+- **Dissonant Note (Action, 60 ft, 1 CP):** Wis save or **`2d8` Psychic/Thunder** (`5d8` CL 5, `6d8` CL 10, `7d8` CL 15), pushed 10 ft and no Reactions until its turn (half damage only on a success).
 - **Rhythmic Guard (Reaction when ally within 30 ft is hit, 1 CP or Expend Focus):** Strike a jarring chord—grant the ally **+3 AC** against the triggering attack (`+4` CL 10) or reduce damage taken by **`3d8 + key mod`** (`4d8` CL 5, `5d8` CL 10, `6d8` CL 15).
 - **Echoing Step (Bonus Action, 1 CP):** Step on a ringing echo—move **20 feet** without provoking Opportunity Attacks; one ally within 15 feet may also shift **10 feet** freely.
 - **Captivating Melody (Action, 30 ft, Conc 1 min, 1 CP):** Up to `PB` creatures make a Wis save or are **Charmed** (or distracted with Disadvantage on Perception/Initiative) while you keep playing; ends if harmed.
 - **Harmonizing Breath (Action or Short Rest):** During a Short Rest, play a soothing piece so all resting allies regain **`+key mod + PB` extra HP** per Hit Die spent (or spend **1 CP** as an Action to stabilize a 0-HP ally at 30 ft).
 - **Weapon Hymn (Bonus Action, Touch or 30 ft, 1 min, 1 CP):** Tune up to **`PB` weapons, unarmed strikes, or natural weapons** (including your own or allies') so they hum with harmonic Qi—dealing **`+1d6` Thunder or Psychic** (`+1d8` CL 5, `+2d6` CL 10) and counting as magical.
 - **Bell of Warning:** You cannot be Surprised while conscious; as a Reaction when Initiative is rolled, grant up to `PB` allies **`+PB` to Initiative**.
-- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and impose **Disadvantage** on its next attack roll before the end of its next turn.
+- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and impose **Disadvantage** on its next attack roll before the end of its next turn.
 
 ---
 
@@ -65,9 +65,9 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 
 ### Choruses, Echoes & Counter-Harmonies
 **Prerequisite:** CL 5+
-- **Shattering Chorus (Action, 30-ft cone or 20-ft radius within 60 ft, 3 CP):** Con save (`5d8` Thunder, half on save; `7d8` CL 10, `9d8` CL 15) + knocked **Prone** and **Deafened** 1 round; double damage to glass/brittle Barriers.
-- **Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP):** Force a Con or Wis save (target's choice) or suffer **`3d8` Psychic/Thunder** (`5d8` CL 10, `6d8` CL 15) and **Disadvantage** on its attack/Concentration roll (or allies gain Advantage on saves vs that technique).
-- **Healing Hymn (Action, 30-ft radius, 3 CP):** Up to **`PB` allies** regain **`3d8 + key mod` HP** (`5d8` CL 10, `7d8` CL 15) and end one Frightened, Charmed, or Deafened condition.
+- **Shattering Chorus (Action, 30-ft cone or 20-ft radius within 60 ft, 3 CP):** Con save (`7d8` Thunder, half on save; `8d8` CL 10, `10d8` CL 15) + knocked **Prone** and **Deafened** 1 round; double damage to glass/brittle Barriers.
+- **Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP):** Force a Con or Wis save (target's choice) or suffer **`4d8` Psychic/Thunder** (`7d8` CL 10, `8d8` CL 15) and **Disadvantage** on its attack/Concentration roll (or allies gain Advantage on saves vs that technique).
+- **Healing Hymn (Action, 30-ft radius, 3 CP):** Up to **`PB` allies** regain **`4d8 + key mod` HP** (`7d8` CL 10, `9d8` CL 15) and end one Frightened, Charmed, or Deafened condition.
 - **Unbroken Rhythm (Passive):** Gain **Advantage on Concentration saves** to maintain Music talents; taking damage never stops your song unless you fail the save or are Incapacitated.
 - **Spirit-Calling Tune (Action, 60 ft, 2 CP):** Invisible spirits, ghosts and illusions save Wis or show themselves and gain Vulnerability to the next Thunder or Psychic blow.
 - **Echo Performer (Bonus Action, Conc 1 min, 2 CP):** Project a translucent musical echo (`AC 14`, `1 HP`, Speed 30 ft; cannot make attacks) up to 60 feet away—originate your Measure, *Resonant Notes*, and cones from either yourself or the echo.
@@ -83,14 +83,14 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 Golden musical notation and rippling air-waves turn the battlefield into a grand recital hall:
 - You may run **both** *March* and *Calm* Measures simultaneously with doubled bonuses (`+15 ft` Speed, `+2` attack/saves).
 - Once per turn as a **free action**, launch a *Resonant Note* at an enemy inside the Domain.
-- Enemies inside have **Disadvantage on Concentration saves** and take **`4d8` Thunder/Psychic** (`6d8` CL 15) whenever they fail a saving throw.
+- Enemies inside have **Disadvantage on Concentration saves** and take **`5d8` Thunder/Psychic** (`8d8` CL 15) whenever they fail a saving throw.
 
 ### Core Concertos & Heart-Sound Palace
 **Prerequisite:** CL 10+
 - **Heart-Sound Palace (Action, 60 ft, Conc 1 min, 5 CP):** Anchor an ethereal sanctuary of harmony around your party (`30-ft radius`): allies inside gain **Resistance to Psychic and Thunder**, Immunity to Charmed/Frightened, and regain **`PB` HP** at the start of each turn.
 - **Soul-Stirring Refrain (Bonus Action, 60 ft, 4 CP):** Up to **`PB` allies** immediately spend their Reaction to make **1 weapon/Aspect attack** with Advantage or move half their Speed freely.
 - **March of the Immortal Host (Action, 60 ft, Conc 10 min, 5 CP or Expend Focus):** Up to 10 allies gain **+20 ft Speed**, ignore Difficult Terrain, gain **`20` Temp HP**, and automatically pass mundane Exhaustion/morale checks.
-- **Concerto of Broken Breath (Action, 60 ft, 20-ft radius, 5 CP):** Con save (`8d8` Thunder or Psychic, half on save) + **Incapacitated** until the start of your next turn (only loses Reactions on save).
+- **Concerto of Broken Breath (Action, 60 ft, 20-ft radius, 5 CP):** Con save (`10d8` Thunder or Psychic, `13d8` CL 15, half on save) + **Incapacitated** until the start of your next turn (only loses Reactions on save).
 - **Bell That Reveals False Notes (Action, 60-ft radius, 4 CP):** One crystal chime exposes all illusions, disguises, lies, and concealed Qi patterns (Cultivation Check to dispel non-Secret illusions and reveal hidden foes for 1 minute).
 - **Choir of the Split Spirit (Action, Conc 1 min, 0 CP):** Summon **2 Echo Performers** simultaneously; you may apply two different Music buffs or fire two *Resonant Notes* on different enemies each turn.
 - **Festival of Ten Thousand Listeners (10-min Ritual, 5 CP):** Project your music clearly across a **1-mile radius**—rallying a city/sect (`+2` morale/checks for 8 hours) or broadcasting an unmistakable spiritual signal.
@@ -103,16 +103,16 @@ Golden musical notation and rippling air-waves turn the battlefield into a grand
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP *(or Expend Focus + 8 CP)* | **1/Long Rest**
 Conduct the battlefield as a **Living Celestial Instrument** (grounded resonant authority—no flight):
 - **`+20 ft` Speed**, **`+3 AC`**, and **Immunity to Thunder, Psychic, Deafened, and Charmed**; allies within 90 feet cannot be Silenced or have Concentration broken by Thunder/Psychic damage.
-- Your **Measure** expands to **90 feet**, applying **two Movements** at once—granting allies **`+2` AC, `+2` attack rolls, `+20 ft` Speed, and `+2d6` Thunder/Psychic damage** once per turn, while **Movement of Ruin** forces enemies starting their turn inside to make a Constitution save or take **`5d8` Thunder or Psychic damage** (half on success).
+- Your **Measure** expands to **90 feet**, applying **two Movements** at once—granting allies **`+2` AC, `+2` attack rolls, `+20 ft` Speed, and `+2d6` Thunder/Psychic damage** once per turn, while **Movement of Ruin** forces enemies starting their turn inside to make a Constitution save or take **`7d8` Thunder or Psychic damage** (half on success).
 - **Resonant Note** deals **`5d10 + key mod` Thunder or Psychic**, strikes **two enemies** per Action, and grants one ally within 30 feet `PB` Temporary HP.
 - Once per round as a **Reaction**, negate one hostile spell/technique's Verbal/Sonic trigger or grant an ally an automatic reroll on a failed save with `+PB`.
 
 ### Sovereign Compositions
 **Prerequisite:** CL 15+
-- **Soul-Sundering Note (Action, 120 ft, 10 CP):** Strike one impossible chord aimed at a single enemy: Wis save (`13d10` Psychic or Thunder, half on save) + **Stunned** + **Silenced** for 1 round until the end of your next turn (and loses Concentration automatically).
-- **Song Carried Across Mountains (1-min Performance, 8 CP):** Transmit a full Healing Hymn, Rallying Song, or message across up to **10 miles** to all attuned allies, restoring `6d8 + key mod` HP to up to 12 allies.
-- **Heartstring Severing Prelude (Action, 90 ft, 9 CP):** Sever the emotional/spiritual coordination of up to **`PB` enemies**: Cha save or take **`10d10` Psychic** and for 1 minute (repeat save at end of turn) cannot benefit from ally buffs, telepathy, Pack Tactics, or shared Formations.
-- **Immortal Funeral Bell (Action, 90 ft, 30-ft radius, 10 CP):** Foes save Con against `10d10` Thunder/Necrotic/Psychic (half on save). Undead and corrupted foes roll with Disadvantage and take `+3d10` on failure. Those felled cannot revive for 24 hours.
+- **Soul-Sundering Note (Action, 120 ft, 10 CP):** Strike one impossible chord aimed at a single enemy: Wis save (`25d10` Psychic or Thunder, half on save) + **Stunned** + **Silenced** for 1 round until the end of your next turn (and loses Concentration automatically).
+- **Song Carried Across Mountains (1-min Performance, 8 CP):** Transmit a full Healing Hymn, Rallying Song, or message across up to **10 miles** to all attuned allies, restoring `9d8 + key mod` HP to up to 12 allies.
+- **Heartstring Severing Prelude (Action, 90 ft, 9 CP):** Sever the emotional/spiritual coordination of up to **`PB` enemies**: Cha save or take **`16d10` Psychic** and for 1 minute (repeat save at end of turn) cannot benefit from ally buffs, telepathy, Pack Tactics, or shared Formations.
+- **Immortal Funeral Bell (Action, 90 ft, 30-ft radius, 10 CP):** Foes save Con against `20d10` Thunder/Necrotic/Psychic (half on save). Undead and corrupted foes roll with Disadvantage and take `+6d10` on failure. Those felled cannot revive for 24 hours.
 
 ---
 

@@ -1464,7 +1464,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 7,
          "sides": 10
         },
         "damage_types": [
@@ -1645,7 +1645,8 @@
           "on_success": []
          }
         ],
-        "applies_to": "enemies_in_area"
+        "applies_to": "enemies_in_area",
+        "range_from_user": false
        }
       ]
      }
@@ -2908,5 +2909,311 @@
     }
    ]
   }
+ },
+ "tianxia.talent.trap.you_already_stepped_on_it": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy you can see moves along a surface",
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "range_ft": 60,
+    "requires_sight": true,
+    "where": {
+     "by": "enemy",
+     "subject": "grounded"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "effects": [
+   {
+    "type": "set_traps",
+    "applies_to": "target",
+    "under_target": true,
+    "beyond_limit": true,
+    "caught": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ],
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "timed_trait",
+    "applies_to": "target",
+    "condition_data": {
+     "label": "It moves no farther this turn",
+     "rule": {
+      "speed_zero": true
+     }
+    },
+    "expires_on": "END_OF_CURRENT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.trap.the_floor_tilts": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "the_floor_tilts",
+    "label": "The floor tilts",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "sliding",
+      "label": "Sliding",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "shared_direction",
+    "applies_to": "enemies_in_area",
+    "distance_ft": 20,
+    "direction": "horizontal",
+    "only_state": "sliding"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.the_floor_tilts"
+   }
+  ]
+ },
+ "tianxia.talent.trap.the_walls_were_also_a_trap": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Walls Were Also a Trap",
+    "triggers": [
+     {
+      "id": "machine",
+      "name": "The Walls Were Also a Trap",
+      "on": [
+       "traverse"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "piercing",
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "timed_trait",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "It moves no farther this turn",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "expires_on": "END_OF_CURRENT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "the_walls",
+    "label": "The Walls Were Also a Trap",
+    "duration": "concentration",
+    "expires_on": "CONCENTRATION_END"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "freshly_the_walls",
+    "label": "The walls can push from the next turn on",
+    "expires_on": "END_OF_CURRENT_TURN"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "The Walls Push",
+    "economy": "bonus_action",
+    "state": "the_walls",
+    "unless_state": "freshly_the_walls",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "inside the walls were also a trap",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_area",
+        "area": "The Walls Were Also a Trap",
+        "distance_ft": 10
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

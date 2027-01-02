@@ -92,6 +92,25 @@ def _fit(engine, actor, wanted):
     return CATEGORIES[floor], actor.position  # a swarm that ends among others: creature_passage.emerge finds it a space
 
 
+def exchanged(engine, one, other, there, here):
+    """Where two stand who change places, ``one`` there and ``other`` here: each on the other's squares, clear of each other. A bigger
+    creature covers all the smaller one left, and the smaller keeps to what the bigger one left. None: there is no room for that."""
+    gap = engine._footprint(one).width_cells - engine._footprint(other).width_cells
+    if not gap:
+        return there, here
+    steps = [(x, y) for x in range(abs(gap) + 1) for y in range(abs(gap) + 1)]
+
+    def landings(who, partner, place, way):  # a creature's place is its lowest corner: the bigger one may stand further back, the smaller further in
+        taken, body = engine._occupied_volumes_except(who.entity_id, ignore_actor_ids=(partner.entity_id,)), engine._footprint(who)
+        places = [place.model_copy(update={"x": place.x + way * x, "y": place.y + way * y}) for x, y in steps]
+        return [cell for cell in places if engine.grid.volume_legal(cell, footprint=body, occupied_cells=taken)]
+
+    way = 1 if gap > 0 else -1
+    others = landings(other, one, here, way)
+    return next(((mine, theirs) for mine in landings(one, other, there, -way) for theirs in others
+                 if set(engine._actor_volume(one, mine)).isdisjoint(engine._actor_volume(other, theirs))), None)
+
+
 def apply_growth(engine, actor, wanted, source, *, source_actor_id, expires_on, functional_steps=0):
     """Apply/refresh one source's growth, clamped to the nearest fitting size.
 

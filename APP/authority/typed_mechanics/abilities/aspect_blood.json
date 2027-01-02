@@ -936,7 +936,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 6,
              "count_formula": null,
              "sides": 8,
              "bonus": null,
@@ -1013,7 +1013,7 @@
       "type": "healing",
       "applies_to": "self",
       "dice": {
-       "count": 3,
+       "count": 6,
        "sides": 8
       }
      }
@@ -1045,7 +1045,7 @@
           "piercing"
          ],
          "dice": {
-          "count": 6,
+          "count": 8,
           "sides": 10
          },
          "distance_ft": 0,
@@ -1075,7 +1075,7 @@
            "on_hit_bonus": null,
            "type": "extra_damage",
            "dice": {
-            "count": 2,
+            "count": 3,
             "sides": 12
            }
           }
@@ -1145,7 +1145,7 @@
     "type": "healing",
     "applies_to": "target",
     "dice": {
-     "count": 4,
+     "count": 6,
      "count_formula": null,
      "sides": 8,
      "bonus": null,
@@ -1163,19 +1163,19 @@
      [
       5,
       9,
-      4,
+      6,
       8
      ],
      [
       10,
       14,
-      6,
+      8,
       8
      ],
      [
       15,
       40,
-      8,
+      11,
       8
      ]
     ]
@@ -1372,19 +1372,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ]
@@ -1787,7 +1787,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 7,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -1803,13 +1803,13 @@
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -1924,26 +1924,26 @@
      "necrotic"
     ],
     "dice": {
-     "count": 3,
+     "count": 4,
      "sides": 6
     },
     "dice_by_cl": [
      [
       5,
       9,
-      3,
+      4,
       6
      ],
      [
       10,
       14,
-      4,
+      5,
       6
      ],
      [
       15,
       40,
-      5,
+      6,
       6
      ]
     ],
@@ -2126,7 +2126,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 9,
        "count_formula": null,
        "sides": 6,
        "bonus": null,
@@ -2147,19 +2147,19 @@
        [
         5,
         9,
-        6,
+        9,
         6
        ],
        [
         10,
         14,
-        8,
+        10,
         6
        ],
        [
         15,
         40,
-        10,
+        13,
         6
        ]
       ]
@@ -2234,7 +2234,7 @@
        "necrotic"
       ],
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "duration": "instant",
@@ -2242,13 +2242,13 @@
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        13,
         8
        ]
       ]
@@ -2279,7 +2279,7 @@
         "applies_to": "target",
         "duration": "concentration",
         "dice": {
-         "count": 5,
+         "count": 8,
          "sides": 8
         },
         "damage_type": "necrotic",
@@ -2287,13 +2287,13 @@
          [
           1,
           14,
-          5,
+          8,
           8
          ],
          [
           15,
           40,
-          7,
+          10,
           8
          ]
         ]
@@ -2656,7 +2656,7 @@
          "necrotic"
         ],
         "dice": {
-         "count": 6,
+         "count": 15,
          "sides": 8
         }
        }

@@ -2,7 +2,7 @@ Each teacher has a life, a class and a plan for the year, in three steps.
 The lessons follow in order: what is true, how the pupils see it, what to bring next time and what they can do now.
 
 # Running Post
-## Postmaster Zhai Gu
+## Postmaster Zhai Gun
 Manner: He calls the roll in one breath and expects every answer on the next. A late voice gets his company for the first mile and all the time it needs to explain. The first runner home goes straight out again with a pair of shoes for the last one.
 Before: He ran spare shoes beside an Imperial horse until he picked up a discarded peace letter and carried it to the archers in time to stop a battle.
 Holds: A cultivator owes the slowest person on the road exactly as much breath as the fastest. The copper buys the whole journey.
@@ -33,7 +33,7 @@ Gives: to spoil a marksman's aim without losing sight of the road
 Manner: She tips the washing basin down the Switchback and follows it talking affectionately to whichever ankle is taking too much weight. The last home gets a long rub with hot salt. Whoever beats the water has to go back up with her and clear the drains that made it possible.
 Before: She carried salt across a toll road until she led a river out to wash the toll house away. The river kept following her home.
 Holds: A road belongs to whatever moves along it most easily. She would have the runners yield to water and the riders yield to both.
-Of others: She says Postmaster Zhai Gu could run a mile on a sigh and declines to say whose. Hou Over the Gate lands beautifully. She has paid three roofers to keep their opinions of him private.
+Of others: She says Postmaster Zhai Gun could run a mile on a sigh and declines to say whose. Hou Over the Gate lands beautifully. She has paid three roofers to keep their opinions of him private.
 Class: Pan Yuefen takes the left bends quicker than Shou can and gets private work on the right. Little E Qiu has promised a hundred left shoes for a bag and keeps looking at her paving.
 Year: Her river has reached the last bend above the cobblers. Pupils must trace the old bed under the paving, then run water down it by the basin to find the blocked turns. At flood time she needs somebody to run beside her and turn her bodily towards the marsh if she tires.
 ### Basin Against Hip
@@ -60,7 +60,7 @@ Gives: to catch a falling partner out of a missed grab
 Manner: He speaks into his armpit until a runner comes close enough to hear. Then he is on their shoulders giving wonderfully clear directions. He lets a frightened jumper choose the height of the next obstacle. A bold one has to ride him all the way home and report every jolt to the cook.
 Before: He turned somersaults beside the Imperial relay for tips until he overtook a horse and found brown fur growing through the patches on his elbows.
 Holds: A body ought to change with the work it does. He would believe this more easily if the changes stopped below the collar.
-Of others: He calls Sister Bend Shou the safest back to fall on and never mentions her price for a roof tile. Postmaster Zhai Gu has given him a man's wage every season. He stops there and rubs his elbows.
+Of others: He calls Sister Bend Shou the safest back to fall on and never mentions her price for a roof tile. Postmaster Zhai Gun has given him a man's wage every season. He stops there and rubs his elbows.
 Class: Gan Go Easy measures the fur after each practice and has agreed to say when it reaches the shoulder. Little E Qiu feeds Hou eggs on the run because both hands are busy covering the patches.
 Year: He has promised to beat the relay to Luoyan. First the class learns to change places on a single stone, then to exchange a bag above a moving saddle. He wants one runner at the last gate who can pass the horse for him while his face is still his own.
 ### Through a Red Vest

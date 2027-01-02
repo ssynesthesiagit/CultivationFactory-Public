@@ -1,15 +1,15 @@
 ## Beasts
 
-Beast Gu are the leash and the whistle: they bring a keeper's own animals into the fight, make them braver than they were, and put a mark on wild ones.
+Beast Gun are the leash and the whistle: they bring a keeper's own animals into the fight, make them braver than they were, and put a mark on wild ones.
 
-## Single Gu
+## Single Gun
 
 ### Dog Whistle   *(Beasts, rank 1)*
 A brown flea that makes a sound only dogs hear.
 **Eats:** A dog's dream.
 **Part:** The target takes 1d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Hound**, Armor Class 12 + your PB, 5 Hit Points each, Speed 40 feet. Each strikes once a turn for 1d4 Piercing damage. On a hit the target loses 10 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 1 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Hound**, Armor Class 12 + your PB, 5 Hit Points each, Speed 40 feet. Each strikes once a turn for 1d4 Piercing damage. On a hit the target loses 10 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Angry Onion   *(Beasts, rank 2)*
 A green stink bug in seven skins.
@@ -30,7 +30,7 @@ A yellow worm, sticky at both ends.
 **Eats:** Honeycomb.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Bear**, Armor Class 12 + your PB, 40 Hit Points, Speed 30 feet. It strikes once a turn for 2d8 Slashing damage. On a hit the target is pushed 10 feet away from you. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Bear**, Armor Class 12 + your PB, 40 Hit Points, Speed 30 feet. It strikes once a turn for 2d8 Slashing damage. On a hit the target is pushed 10 feet away from you. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Spring Fever   *(Beasts, rank 2)*
 A pink moth that sheds far too much dust.
@@ -51,7 +51,7 @@ A silver louse with a hook for a tail.
 **Eats:** Bait.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **River Pike**, Armor Class 13 + your PB, 60 Hit Points, Speed 40 feet, Swim Speed 60 feet. It strikes once a turn for 3d8 Piercing damage. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. It appears in a free space in range for 1 minute: **River Pike**, Armor Class 13 + your PB, 60 Hit Points, Speed 40 feet, Swim Speed 60 feet. It strikes once a turn for 3d8 Piercing damage. On a hit the target is Restrained until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Mountain Heart   *(Beasts, rank 3)*
 A tick as big as a walnut. Its heartbeat shakes cups.
@@ -100,7 +100,7 @@ A round furry egg that twitches in its sleep.
 **Eats:** Milk.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Called.** **Bonus Action** | **Range:** Self. You may let up to two of your other Gu that call bodies do it at once, each for its own price. Carry it as an egg and two Gu that call beasts, soldiers or phantoms: when it hatches, both answer. Once per scene.
+**Called.** **Bonus Action** | **Range:** Self. You may let up to two of your other Gun that call bodies do it at once, each for its own price. Carry it as an egg and two Gun that call beasts, soldiers or phantoms: when it hatches, both answer. Once per scene.
 
 ### Sea Heart   *(Beasts, rank 4)*
 A blue tick. Put it to your ear and you hear surf.
@@ -114,21 +114,21 @@ A red scorpion, hot at one end.
 **Eats:** Iron and obedience.
 **Part:** The target loses 10 feet of Speed until the start of your next turn.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 10 Nectar. One enemy makes a Charisma save. On a failure it takes 7d10 Psychic damage, is Charmed and has Disadvantage on attack rolls for 1 minute (it repeats the save at the end of each of its turns). On a success it takes half damage only. An animal of your Gu CL or lower that is still marked when the fight ends is yours for good. Your PB is the most you can keep. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 10 Nectar. One enemy makes a Charisma save. On a failure it takes 7d10 Psychic damage, is Charmed and has Disadvantage on attack rolls for 1 minute (it repeats the save at the end of each of its turns). On a success it takes half damage only. An animal of your Gun CL or lower that is still marked when the fight ends is yours for good. Your PB is the most you can keep. Once per scene.
 
 ### Crane Leash   *(Beasts, rank 5)*
 A white thread with a feather at the end. It points north in autumn.
 **Eats:** Frogs.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Gray Crane**, Armor Class 13 + your PB, 160 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes twice a turn for 4d10 Piercing damage. On a hit the target is Blinded until the end of its next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Gray Crane**, Armor Class 13 + your PB, 160 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes twice a turn for 4d10 Piercing damage. On a hit the target is Blinded until the end of its next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Fox Leash   *(Beasts, rank 5)*
 A red thread that is never where you put it.
 **Eats:** Stolen eggs.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 4 bodies appear in free spaces in range for 1 minute: **Red Fox**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet. Each strikes once a turn for 2d8 Fire damage within 60 feet. On a hit the target has Disadvantage on its next attack roll until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 4 bodies appear in free spaces in range for 1 minute: **Red Fox**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet. Each strikes once a turn for 2d8 Fire damage within 60 feet. On a hit the target has Disadvantage on its next attack roll until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Map of Paws   *(Beasts, rank 5)*
 A flat grey moth. Small dots move on its wings.
@@ -156,7 +156,7 @@ A grey thread with many ends. All of them pull the same way.
 **Eats:** A share of every kill.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 6 bodies appear in free spaces in range for 1 minute: **Gray Wolf**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet. Each strikes once a turn for 2d8 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 6 bodies appear in free spaces in range for 1 minute: **Gray Wolf**, Armor Class 12 + your PB, 45 Hit Points each, Speed 40 feet. Each strikes once a turn for 2d8 Piercing damage. On a hit the target falls Prone. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Borrowed Tongue   *(Beasts, rank 6)*
 A pink beetle that repeats your last word.
@@ -184,7 +184,7 @@ A white ant as long as a thumb. She is carried everywhere.
 **Eats:** Sugar, and one egg of her own.
 **Part:** The target takes 8d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. 8 bodies appear in free spaces in range for 1 minute: **Pale Ant**, Armor Class 12 + your PB, 75 Hit Points each, Speed 40 feet. Each strikes once a turn for 3d10 Acid damage. On a hit the target takes 8d10 Acid damage at the start of each of its turns until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 200 ft | **Cost:** 2 Honey. 8 bodies appear in free spaces in range for 1 minute: **Pale Ant**, Armor Class 12 + your PB, 75 Hit Points each, Speed 40 feet. Each strikes once a turn for 3d10 Acid damage. On a hit the target takes 8d10 Acid damage at the start of each of its turns until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### King over Beasts   *(Beasts, rank 7)*
 A lion-headed beetle with a black chain in its jaws.
@@ -198,4 +198,4 @@ A small brown hill with a door. The traffic never stops.
 **Eats:** A granary a year.
 **Part:** The target takes 12d6 Bludgeoning damage.
 
-**Set out.** **Action** | **Range:** 500 ft | **Cost:** 4 Honey. 12 bodies appear in free spaces in range for 1 minute: **Hill Ant**, Armor Class 12 + your PB, 120 Hit Points each, Speed 40 feet. Each strikes once a turn for 4d10 Piercing damage. On a hit the target loses 60 feet of Speed until the start of your next turn and cannot fly for 1 minute. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Set out.** **Action** | **Range:** 500 ft | **Cost:** 4 Honey. 12 bodies appear in free spaces in range for 1 minute: **Hill Ant**, Armor Class 12 + your PB, 120 Hit Points each, Speed 40 feet. Each strikes once a turn for 4d10 Piercing damage. On a hit the target loses 60 feet of Speed until the start of your next turn and cannot fly for 1 minute. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.

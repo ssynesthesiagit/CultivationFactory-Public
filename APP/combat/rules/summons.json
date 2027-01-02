@@ -1100,6 +1100,17 @@
       "concentration": true,
       "range_ft": 60
     },
+    "tianxia.talent.puppetry.the_tall_one#body": {
+      "ability": "tianxia.talent.puppetry.the_tall_one",
+      "creature": "the_tall_one",
+      "arrives": "action",
+      "count": 1,
+      "command": "none",
+      "command_range_ft": 60,
+      "range_ft": 60,
+      "concentration": true,
+      "kin": "puppet_vessel"
+    },
     "PUPPETRY_BASE_RAISE_THE_VESSEL": {
       "creature": "puppet_vessel",
       "choose_visible_space": true,
@@ -3922,6 +3933,29 @@
         "PSYCHIC"
       ],
       "attacks": []
+    },
+    "the_tall_one": {
+      "name": "The Tall One",
+      "ac": 17,
+      "hp": "5*cl",
+      "speed": 30,
+      "size": "large",
+      "size_category": "large",
+      "moves_only": true,
+      "immune_damage": [
+        "POISON",
+        "PSYCHIC"
+      ],
+      "immune_conditions": [
+        "charmed",
+        "frightened",
+        "exhaustion"
+      ],
+      "saves_from_owner": [
+        "STR",
+        "DEX"
+      ],
+      "creature_type": "Construct"
     },
     "puppet_vessel": {
       "name": "Puppet Vessel",

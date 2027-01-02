@@ -69,6 +69,10 @@
 - **Grave-Quiet Archivist:** *Moonlit Preservation* also preserves 1 scent, poison taste, Qi color, or wound-pattern trace (Advantage examining it).
 - **No Dawn in the Wound *(Action, 60 ft on Marked foe, Conc 1 min, 4 CP)*:** Con save or target's healing, Temp HP, CP recovery, and regeneration are **halved** (`-PB` on save) for 1 minute.
 
+### Everything a Little Later *(Waning)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Each enemy in a 20-foot radius makes a Wisdom save. On a failure it runs behind its own time: its Speed is halved, its AC is 2 lower, it has no Reactions, and on its turn it takes an Action or a Bonus Action but not both, with one attack at most. It saves at the end of each of its turns. Until then it bears your **Waning Mark**, which doesn't count against your limit. If you spend that mark, it is back at the start of your next turn.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -77,7 +81,7 @@
 **Prerequisite:** CL 10+ | **Action** | **30-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - Your Mark Limit increases by **`+key mod`** (min 1).
 - 1/round when an enemy attacks, casts, or spends CP inside the Domain, automatically apply a free **Waning Mark**; 1/round spend a **second Waning Mark** inside the Domain.
-- Enemies starting turn inside with a Waning Mark lose **10 ft Speed** and take **`4d8` Cold/Necrotic** (`6d8` CL 15).
+- Enemies starting turn inside with a Waning Mark lose **10 ft Speed** and take **`6d8` Cold/Necrotic** (`8d8` CL 15).
 
 ### Core Receptive Suppression
 **Prerequisite:** CL 10+
@@ -86,6 +90,10 @@
 - **Preserve the Unfinished State *(Reaction, 60 ft, 1 hour, 5 CP)*:** Freeze a corpse, wound, spell residue, or Formation trace in stasis before it decays or vanishes.
 - **Incomplete Departure *(Reaction within 90 ft when Marked foe teleports or phases, 6 CP)*:** Spend Mark—Wis save or its teleport **cuts in half** (forcing it to appear early in a visible space and lose Reactions).
 - **Black Moon Reads the Flame:** Marking an enemy that dealt Fire, Radiant, Lightning, Thunder, or Yang damage reveals its ability type, resource spent, or remaining charges.
+
+### Half Now, Half Later *(Waning Mark)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
+One creature that bears your **Waning Mark** makes a Charisma save, taking `5d8` Cold or Necrotic damage (`7d8` CL 15) on a success. On a failure only half of any damage it deals arrives, and you keep the other half. It saves at the end of each of its turns. When the art ends, all that you kept falls on it at once as Cold or Necrotic damage, up to `5 × CL`.
 
 ---
 
@@ -101,7 +109,7 @@ Moonlit hush cloaks your body as every loud act falters before reaching you:
 ### Sovereign Stillness Arts
 **Prerequisite:** CL 15+
 - **The Action Arrives Incomplete *(Reaction within 90 ft, spend Mark, 9 CP, 1/SR)*:** Wis save when a marked foe completes ANY Action, Spell, or Technique—on a fail, **halve its damage/healing**, **cancel its bonus condition/debuff**, **drop its duration to 1 round**, or **reclaim half its movement**.
-- **The World Receives the Blow *(Reaction within 120 ft when a foe damages 2+ creatures with one effect, 11 CP, 1/LR)*:** Reduce the damage taken by up to **`key mod` (min 1) allies** by **`4d10 + CL` each**, and brand the attacker with a Waning Mark (dealing `4d10` Cold/Necrotic backlash if it used Fire/Radiant/Yang).
+- **The World Receives the Blow *(Reaction within 120 ft when a foe damages 2+ creatures with one effect, 11 CP, 1/LR)*:** Reduce the damage taken by up to **`key mod` (min 1) allies** by **`10d10 + CL` each**, and brand the attacker with a Waning Mark (dealing `10d10` Cold/Necrotic backlash if it used Fire/Radiant/Yang).
 - **No Dawn Repeats Itself *(8 CP when marked foe or enemy in Domain repeats any named spell/talent/action on consecutive turns)*:** Wis save or the repeated ability **fails to activate** (no resource wasted, Action lost).
 - **The Still Corpse Remembers *(10-min Ritual, Touch, 8 CP)*:** Interrogate a corpse, broken weapon, or collapsed Formation node for 1 clear truth about its final hour, killer, or technique.
 

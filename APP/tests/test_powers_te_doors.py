@@ -79,7 +79,7 @@ def test_overheat_burns_its_user(monkeypatch, name):
         me = f.me.current_hp
         press(f, button, dice=ONES, target=None, at=(6, 6))
         lost.append((f.foe.maximum_hp - f.foe.current_hp, me - f.me.current_hp))
-    assert lost[1][0] == lost[0][0] + 4
+    assert lost[1][0] == lost[0][0] + 5
     # The caster is inside the Fireball, but not in their own line.
     for overheat, (foe, caster) in enumerate(lost):
         blast = foe if name == "Fireball Art" else 0
@@ -101,8 +101,8 @@ def test_a_strike_on_everyone_in_the_area(monkeypatch, ability, button, at, foll
     assert hp - f.foe.current_hp >= taken and f.ally.current_hp == ally
 
 
-# Burial: 6d8 each turn while Restrained, half of it while only Buried.
-@pytest.mark.parametrize("die, taken", [(1, 6), (20, 3)])
+# Burial: 10d8 each turn while Restrained, half of it while only Buried.
+@pytest.mark.parametrize("die, taken", [(1, 10), (20, 5)])
 def test_burial_of_the_nameless_army(monkeypatch, die, taken):
     pick(monkeypatch, "Foe")
     f = fight([T + "sand.sovereign_desert_cataclysms#burial_of_the_nameless_army"])

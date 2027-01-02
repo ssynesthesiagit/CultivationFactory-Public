@@ -159,7 +159,7 @@ Looks: Stable patrols unbuckle collars to look for sores. The Second Voice feel 
 ## Sleep for the Swinging Basket
 Guaya | Lingjiao | twenty dried sleeping mushrooms | 3 | 56
 Who: Sha Rong | A kitchen hand of 41 has a grey quilted sleeve rolled high. | She grew the caps in soil stolen from new disciples.
-To: Gu Wei | A physician of 62 has a lamp tied to his wrist. | He plans to accompany the magistrate up the ladder.
+To: Gun Wei | A physician of 62 has a lamp tied to his wrist. | He plans to accompany the magistrate up the ladder.
 What: "The magistrate's hands go stiff on the basket rim. Last time the men had to bring him down again still holding it," says {who}. "His doctor wants him asleep before they lift, {name}. Get these caps out before the Mushroom-Mother counts. I'll lose my mat if she misses them."
 Hide: Tuck a cap behind each quilt button. Rain brings a brown circle through every layer.
 Looks: Grey sleeves get sniffed at the kitchen door. Guards squeeze the seams for blades. A disciple due to sleep beside the Counting Shaft wants one quiet night.

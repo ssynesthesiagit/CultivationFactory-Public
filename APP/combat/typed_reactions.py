@@ -495,7 +495,7 @@ def _rows(engine: Any, actor_id: str, block: str) -> list[dict[str, Any]]:
     who = engine.state.actors.get(actor_id)
     sealed = who is not None and any("system_sealed_" in c.condition_id for c in who.conditions.values())
     rows = sorted((row for row in rows if row.get("block") == block and not off(engine, actor_id, row)
-                   and not ("stock" in row and who and not engine._has_condition(who, AWAKE + row["stock"]))  # a Gu that sleeps
+                   and not ("stock" in row and who and not engine._has_condition(who, AWAKE + row["stock"]))  # a Gun that sleeps
                    and not (sealed and is_sealed(who, str(row.get("feature_id") or "")))),
                   key=lambda row: row.get("priority", 0))
     if closed := chosen_system.barred(engine.state.actors[actor_id]) if actor_id in engine.state.actors else ():
@@ -1857,7 +1857,7 @@ def _notify_reaction_committed(engine: Any, actor: Any, row: dict[str, Any]) -> 
     if not frame.get("begun") and not reaction_allowed(engine, actor):
         interrupt_reaction(engine, actor)
         return False
-    if frame.get("begun") or act_begins(engine, actor, "REACTION", row["feature_id"]):
+    if frame.get("begun") or act_begins(engine, actor, "REACTION", row["feature_id"], typed=_typed(engine, row.get("action_id")) or row):
         frame["begun"] = True  # its limit and its Reaction are paid one after the other: it begins once
         return True
     interrupt_reaction(engine, actor)

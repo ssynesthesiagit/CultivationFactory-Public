@@ -3530,7 +3530,7 @@ Name up to your Wisdom modifier in creatures, lineages, offices, spiritual signa
 Choose one spiritually coherent category such as possessing spirits, undead, creatures bearing a named curse, one known individual, or creatures carrying a specific Resonance Mark. The first qualifying creature each round that attempts to cross must make a Charisma saving throw.
 
 **Failed Save:** Its movement ends immediately before crossing.  
-**Successful Save:** It crosses but becomes Resonance Marked by you until the end of your next turn.
+**Successful Save:** It crosses but becomes Resonance Marked by you.
 
 A Refusing Mark does not stop substantially higher-authority creatures automatically. It alerts you and forces a Source CL contest instead.
 
@@ -3624,7 +3624,7 @@ At the end of each of its turns, the exiled creature repeats the save.
 
 While exiled, the creature can perceive a symbolic border-prison and can attack the Anchor spiritually using its normal attack or Cultivation Attack Modifier. It cannot target other battlefield creatures, receive ordinary healing from them, or use the border-realm as a legal destination for unrelated teleportation.
 
-When the creature returns, place it in the nearest unoccupied space of your choice within 30 feet of the Anchor. It suffers two different Spiritual Pressure effects until the start of its next turn.
+When the creature returns, place it in the nearest unoccupied space of your choice within 30 feet of the Anchor. It suffers two different Spiritual Pressure effects.
 
 **Successful Save:** It remains, but until the end of its next turn it cannot teleport, become incorporeal, enter a creature or object, or cross planar or spiritual boundaries. It also suffers one Spiritual Pressure effect.
 
@@ -3956,7 +3956,7 @@ Once during the activation, choose one creature in the field bearing three Strin
 - **Broken Formation:** Move it up to half its Speed along a legal route, and it cannot take Reactions until the end of its next turn.
 - **Kneeling Beat:** It falls Prone, its Speed becomes 0 until the end of its next turn, and it suffers one Spiritual Pressure effect.
 
-**Successful Save:** It removes one String and suffers two different Spiritual Pressure effects until the start of its next turn.
+**Successful Save:** It removes one String and suffers two different Spiritual Pressure effects.
 
 Equal- and higher-Source-CL targets can contest forced movement or target redirection through a Cultivation Check after the save. Theater of Strings controls motion; it does not erase agency, create an additional sustained puppet-control system, or create a permanent puppet.
 
@@ -4002,7 +4002,7 @@ Carrying Burdens leaves visible traces to Spiritual Sense: dark flowers, funeral
 **Reaction**  
 **Trigger:** A meaningful creature within 60 feet becomes Bloodied, Frightened, Charmed, possessed, reduced to 0 Hit Points, dies, or experiences a major emotional break
 
-Gain 1 Sorrow Burden and choose the triggering creature. If it is willing or fails a Wisdom saving throw, it becomes Resonance Marked by you until the end of your next turn.
+Gain 1 Sorrow Burden and choose the triggering creature. If it is willing or fails a Wisdom saving throw, it becomes Resonance Marked by you.
 
 You learn the dominant emotional category around it: fear, grief, rage, guilt, love, emptiness, despair, relief, using the fixed Emotion Categories in this Tradition's Execution Notes.
 
@@ -4152,7 +4152,7 @@ When the Mourning Field ends, make a Wisdom saving throw against your own Cultiv
 **Failure:** Gain a Burden Scar and one level of Exhaustion. The Burden Scar cannot be removed by a short rest or ordinary healing; it requires one Burden Scar treatment procedure.
 
 ### CL23 — Sorrow Comes to Supper
-When **Taste of Sorrow** marks a willing ally, you may use **Eat the Bitter Memory** on that ally as part of the same Reaction at its usual cost, regardless of distance. If you **Consume** or **Suppress** the triggering effect, its source becomes Resonance Marked by you until the end of your next turn. During that time, **Weight of Mourning** against that source costs no Sorrow Burden.
+When **Taste of Sorrow** marks a willing ally, you may use **Eat the Bitter Memory** on that ally as part of the same Reaction at its usual cost, regardless of distance. If you **Consume** or **Suppress** the triggering effect, its source becomes Resonance Marked by you. Until the end of your next turn, **Weight of Mourning** against that source costs no Sorrow Burden.
 
 ### CL33 — Let the Empty Chairs Speak
 When an ally drops to 0 Hit Points inside your **Mourning Field**, you may spend 2 Sorrow Burdens to manifest its empty chair in its space until the start of its next turn. While the chair stands, enemies bearing **Mourning Weight** anywhere in the field are **Frightened** of it. The fallen ally regains `6d10` Hit Points each time one of those enemies fails its repeat save.
@@ -4255,7 +4255,7 @@ The triggering creature then takes `2d8 + Wisdom modifier` Psychic damage if it 
 
 #### Reflected Consequence
 
-If Inverted Glance causes the triggering attack to miss or the saving throw to succeed, you may spend 1 additional Resonance to place a Reflection Trace on the triggering creature. If it already bears your trace, choose one ordinary Spiritual Pressure effect for it until the start of its next turn.
+If Inverted Glance causes the triggering attack to miss or the saving throw to succeed, you may spend 1 additional Resonance to place a Reflection Trace on the triggering creature. If it already bears your trace, choose one ordinary Spiritual Pressure effect for it.
 
 Inverted Glance can affect one triggering attack or saving throw only once. A reflected reroll, reaction, or correction cannot recursively trigger another Inverted Glance from you on the same roll.
 
@@ -4729,7 +4729,7 @@ The target makes a Charisma saving throw.
 - you know when the recorded subject knowingly acts in direct contradiction to the recorded name, title, office, or epithet;
 - the first time each round it contradicts that recorded identity while within 60 feet, it takes Psychic damage equal to `2 × Proficiency Bonus` or suffers one ordinary Spiritual Pressure effect, your choice.
 
-**Successful Save:** It is Resonance Marked until the end of your next turn, and the Name Entry records only the subject’s current appearance and spiritual pressure category.
+**Successful Save:** It is Resonance Marked, and the Name Entry records only the subject’s current appearance and spiritual pressure category.
 
 #### Correcting the Name
 
@@ -5424,7 +5424,7 @@ Choose one creature you can perceive. It makes a Wisdom saving throw.
 
 **Failed Save:** The creature gains your **Hourglass Mark**. This is a special Resonance Mark. At the end of each of its turns, it repeats the save, ending the mark on a success.
 
-**Successful Save:** It suffers one ordinary Spiritual Pressure effect until the start of your next turn.
+**Successful Save:** It suffers one ordinary Spiritual Pressure effect.
 
 You can maintain only one Hourglass Mark. Because it is one of your Resonance Marks, applying it replaces another Resonance Mark you placed on that creature, and applying an ordinary Resonance Mark to that creature replaces the Hourglass Mark unless this feature expressly says otherwise. Creating a new Hourglass Mark ends the previous one.
 
@@ -5549,7 +5549,7 @@ Each willing creature you choose that starts its turn in the field chooses one b
 
 The first time each round a hostile creature in the field voluntarily moves, makes an attack, activates a technique, or takes a Reaction, it makes a Wisdom saving throw.
 
-**Failed Save:** Apply Delayed Movement, Delayed Strike, Delayed Technique, or Delayed Reaction without spending Resonance or gaining Time Debt. The creature also becomes Resonance Marked until the end of its next turn.
+**Failed Save:** Apply Delayed Movement, Delayed Strike, Delayed Technique, or Delayed Reaction without spending Resonance or gaining Time Debt. The creature also becomes Resonance Marked.
 
 **Successful Save:** Choose one:
 
@@ -5659,7 +5659,7 @@ This is a spiritual step. It does not grant a swim Speed, flight, or the ability
 
 When you pass through a hostile creature’s space using a Black Current feature, you may spend 1 Resonance. It makes a Wisdom saving throw.
 
-**Failed Save:** It becomes Resonance Marked until the end of your next turn and cannot take opportunity attacks against you during that duration.
+**Failed Save:** It becomes Resonance Marked and cannot take opportunity attacks against you until the end of your next turn.
 
 **Successful Save:** Its Speed is reduced by 5 feet until the start of your next turn.
 
@@ -5702,7 +5702,7 @@ Move up to your Speed by spiritual step. During this movement:
 
 Choose up to your Proficiency Bonus creatures whose spaces you entered or passed adjacent to. Each chosen creature makes a Dexterity saving throw.
 
-**Failed Save:** It takes `5d8` Psychic, Slashing, or Cold damage, becomes Resonance Marked until the end of your next turn, and is moved 5 feet to either side of your route if a legal space exists.
+**Failed Save:** It takes `5d8` Psychic, Slashing, or Cold damage, becomes Resonance Marked, and is moved 5 feet to either side of your route if a legal space exists.
 
 **Successful Save:** It takes half damage and is not moved.
 
@@ -6082,7 +6082,7 @@ If the attack misses, choose one:
 
 When a hostile creature moves through or ends movement in one of your Echo Positions, you may consume that Echo Position without using a Reaction. The creature makes a Wisdom saving throw.
 
-**Failed Save:** Its Speed becomes 0 for the rest of the turn and it becomes Resonance Marked until the end of your next turn.
+**Failed Save:** Its Speed becomes 0 for the rest of the turn and it becomes Resonance Marked.
 
 **Successful Save:** Its Speed is reduced by 10 feet for the rest of the turn.
 
@@ -6297,7 +6297,7 @@ If the protected creature is Near to you, you may move it 10 feet to a legal spa
 
 If Make the Blow Far causes the attack to miss or the target to succeed on the save, choose one:
 
-- the attacker becomes Resonance Marked until the end of your next turn;
+- the attacker becomes Resonance Marked;
 - move yourself 10 feet toward a Near relation;
 - move the protected creature 5 additional feet;
 - the attacker cannot take Reactions until the start of its next turn.
@@ -6580,7 +6580,7 @@ After the movement, make one cultivation attack against the Pole through an unar
 
 **Hit:** The attack deals its normal damage plus `2d8 + 1d8 for each Bearing spent` Psychic or Force damage. Apply each matching secondary effect:
 
-- **Approach:** Move the Pole up to 10 feet toward you and Resonance Mark it until the end of your next turn. A creature at least two size categories larger than you or a creature protected by equal-or-higher bodily, gravity, Space, or anchoring authority can make a Strength saving throw to prevent the movement.
+- **Approach:** Move the Pole up to 10 feet toward you and Resonance Mark it. A creature at least two size categories larger than you or a creature protected by equal-or-higher bodily, gravity, Space, or anchoring authority can make a Strength saving throw to prevent the movement.
 - **Orbit:** The Pole cannot take Reactions and has Disadvantage on its next attack roll before the end of its next turn.
 - **Depart:** Move the Pole up to 15 feet away from you on a failed Strength or Wisdom saving throw. You may then move 10 feet away from it without provoking opportunity attacks from it.
 
@@ -6621,7 +6621,7 @@ While your Soul Fragment is within 60 feet of your Pole:
 - you remain the only attacker and mover unless the feature expressly moves the fragment;
 - after you spend a Bearing token, the fragment may move 10 feet without an action at the end of the activation.
 
-Once per turn after that movement, if the fragment ends within 10 feet of your Resonance Marked Pole, impose one ordinary Spiritual Pressure effect on the Pole until the start of your next turn.
+Once per turn after that movement, if the fragment ends within 10 feet of your Resonance Marked Pole, impose one ordinary Spiritual Pressure effect on the Pole.
 
 The fragment cannot generate Bearing tokens, complete Bearings for you, or use Break the Four Directions independently.
 
@@ -6739,7 +6739,7 @@ If you use Mind Spike, the expression occurs on a failed save. On a successful s
 
 - **Impact — Weight for Weight:** Deal an additional `1d8` Psychic or Force damage. You gain Temporary Hit Points equal to your Wisdom modifier + Proficiency Bonus.
 - **Motion — Step for Step:** Move yourself up to 10 feet without provoking opportunity attacks from the target, or require the target to make a Strength or Wisdom saving throw. On a failure, move it up to 10 feet. On a success, move it 5 feet if a legal space exists.
-- **Intent — Will for Will:** Resonance Mark the target until the end of your next turn and impose one ordinary Spiritual Pressure effect on it.
+- **Intent — Will for Will:** Resonance Mark the target and impose one ordinary Spiritual Pressure effect on it.
 
 Measured Return cannot spend more than one Measure on the same Martial Strike.
 
@@ -6767,7 +6767,7 @@ Choose the corresponding procedure.
 
 Reduce one instance of triggering damage by `3d8 + Wisdom modifier` after Resistance and before Temporary Hit Points.
 
-If this reduces the damage to 0, the source takes Psychic damage equal to your Wisdom modifier + Proficiency Bonus and becomes Resonance Marked until the end of your next turn, provided it is a creature within 60 feet that you can perceive or spiritually locate through your mark.
+If this reduces the damage to 0, the source takes Psychic damage equal to your Wisdom modifier + Proficiency Bonus and becomes Resonance Marked, provided it is a creature within 60 feet that you can perceive or spiritually locate through your mark.
 
 Impact Counterweight does not reduce Hit Point costs, self-inflicted sacrifice, maximum-Hit-Point reduction, Exhaustion, cultivation harm, or damage that expressly cannot be reduced unless you win the relevant authority contest.
 
@@ -6788,7 +6788,7 @@ If the trigger allows an Intelligence, Wisdom, or Charisma saving throw, add `1d
 
 If the trigger imposed an ordinary lower-Source-CL effect without a save, make a Cultivation Check against its Source Rule. On a success, suppress one mental, emotional, spiritual, possession, command, or identity expression until the start of the protected creature's next turn.
 
-If the added die changes a failure into a success or the suppression succeeds, impose one ordinary Spiritual Pressure effect on the source until the start of your next turn if it is within 60 feet and can be affected by spiritual authority.
+If the added die changes a failure into a success or the suppression succeeds, impose one ordinary Spiritual Pressure effect on the source if it is within 60 feet and can be affected by spiritual authority.
 
 #### No Borrowing from the Same Blow
 
@@ -6824,7 +6824,7 @@ Move yourself to a legal space adjacent to the target before damage is applied, 
 
 #### Intent Recompense
 
-Impose an exceptional pressure package consisting of two different ordinary Spiritual Pressure effects until the start of your next turn.
+Impose an exceptional pressure package consisting of two different ordinary Spiritual Pressure effects.
 
 Threefold Recompense is one activation and cannot generate a new Measure from its own damage, movement, or Pressure.
 
@@ -7021,7 +7021,7 @@ You force a hostile creature to make the broad shape of its next deed spirituall
 
 The target makes a Wisdom saving throw.
 
-**Successful Save:** Learn whether the first significant thing it presently intends is primarily an attack, movement, technique or Asset activation, defense or recovery, or escape. It may change its plan freely. Impose one ordinary Spiritual Pressure effect until the start of its next turn.
+**Successful Save:** Learn whether the first significant thing it presently intends is primarily an attack, movement, technique or Asset activation, defense or recovery, or escape. It may change its plan freely. Impose one ordinary Spiritual Pressure effect.
 
 **Failed Save:** Before taking further actions, the target chooses one Intent below that it is presently capable of attempting. It may choose to take no Action and make no voluntary movement instead.
 
@@ -7143,7 +7143,7 @@ Once per round when a creature suffers Contradiction from Unspoken Intention, ch
 - move up to half your Speed toward it without provoking opportunity attacks from it;
 - use Mind Spike against it, reducing the damage by one die, minimum one die;
 - make one weapon or unarmed attack against it if it is within normal reach or range;
-- impose two different ordinary Spiritual Pressure effects as one exceptional package until the start of its next turn.
+- impose two different ordinary Spiritual Pressure effects as one exceptional package.
 
 This requires no additional Reaction because Unspoken Intention already used it. It cannot activate Truth-Forged Strike, Deed Follows Word, or another feature that grants an attack.
 
@@ -7188,7 +7188,7 @@ A creature gains one benefit per turn. Its declaration does not create your Cred
 At the start of each hostile creature's turn in the Hall, it makes a Wisdom saving throw.
 
 - **Failed Save:** It chooses an Intent from Unspoken Intention and is subject to Contradiction until the turn ends.
-- **Successful Save:** It is not bound, but you learn the broad category of its first present intention and may impose one ordinary Spiritual Pressure effect until the start of its next turn.
+- **Successful Save:** It is not bound, but you learn the broad category of its first present intention and may impose one ordinary Spiritual Pressure effect.
 
 A creature that succeeded on two saves against Hostile Intention during the same activation becomes immune to automatic binding by this Domain for the remainder of the activation, though Unspoken Intention can still target it normally.
 
@@ -7217,7 +7217,7 @@ Once during the activation, choose one Resonance Marked hostile creature in the 
 The target makes a Charisma saving throw.
 
 - **Failed Save:** The pronouncement lasts until the start of your next turn.
-- **Successful Save:** It suffers one ordinary Spiritual Pressure effect until the start of your next turn.
+- **Successful Save:** It suffers one ordinary Spiritual Pressure effect.
 
 Final Pronouncement cannot force self-harm, reveal a protected secret name or complete technique text, end a willing bond, release a higher-authority possession automatically, or override a Secret, divine, artifact, or equal-or-higher conceptual law without a Cultivation Check.
 
@@ -7303,7 +7303,7 @@ Move 5 feet to a legal space without provoking opportunity attacks from the subj
 - remain adjacent to it if a legal space exists;
 - increase your distance from it by 5 feet;
 - exchange which side of it you occupy without entering its space;
-- impose Heavy Soul or Stilled Intent as Spiritual Pressure until the start of its next turn if it bears your Resonance Mark.
+- impose Heavy Soul or Stilled Intent as Spiritual Pressure if it bears your Resonance Mark.
 
 Last-Inch Step cannot escape an existing Grapple or Restrained effect and cannot cross a barrier.
 
@@ -7339,7 +7339,7 @@ If Nothing Crosses Unanswered causes the trigger to fail, miss, or be resisted s
 - make one Spirit-Touch Unarmed Strike against the subject if it is within your Last-Inch reach;
 - use Mind Spike against it, reducing the damage by one die, minimum one die;
 - move it 5 feet on a failed Strength or Wisdom saving throw;
-- impose one ordinary Spiritual Pressure effect until the start of its next turn.
+- impose one ordinary Spiritual Pressure effect.
 
 This counter is part of the same Reaction. It cannot activate Truth-Forged Strike, Measured Return, Compass Strike, or another feature that grants an attack.
 

@@ -119,7 +119,7 @@ Slam the sky downward. Creatures in the cylinder make a Strength save:
 
 ### Updraft Gate *(Current, Sky-Step)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Area:** 15-ft-radius, 40-ft-high cylinder | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
-Willing creatures inside may rise **30 feet** freely. Enemies entering or starting their turn inside make a Strength save or are flung **30 feet upward** and take **`3d6` Bludgeoning damage** (`5d6` CL 10, `7d6` CL 15) (plus falling damage if they can't fly).
+Willing creatures inside may rise **30 feet** freely. Enemies entering or starting their turn inside make a Strength save or are flung **30 feet upward** and take **`4d6` Bludgeoning damage** (`5d6` CL 10, `7d6` CL 15) (plus falling damage if they can't fly).
 
 ### Breath-Stealing Palm & Vacuum Needle *(Breath / Cutting)*
 **Prerequisite:** CL 5+ | **Cost:** 0 CP *(Wind Lash Augment)*
@@ -135,6 +135,10 @@ On a *Wind Lash* hit, target makes a Strength save: **Fail** = hurled **25 feet*
 **Prerequisite:** CL 5+ | **Reaction** | **Trigger:** You are targeted by an attack while maintaining an Air Current | **Cost:** 0 CP
 Subtract **`1d8 + PB`** from the attack roll (`1d10 + PB` at CL 10). If this turns a hit into a miss, glide **10 feet** without provoking Opportunity Attacks.
 
+### Nothing Underfoot *(Vector, Storm)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+Each enemy in a 20-foot-radius, 60-foot-high column makes a Strength save. On a failure it is lifted 20 feet and hangs there, **Restrained**. It saves again at the end of each of its turns and drifts down unharmed on a success. As a Bonus Action on a later turn, lift everyone still held another 20 feet (once), or drop them all: each takes **`4d8` Bludgeoning damage** (`4d10` CL 10, `6d8` CL 15) in place of falling damage, twice that if it hung higher than 20 feet, and lands **Prone**. Dropping them ends the art.
+
 ---
 
 ### Wind-Script Delivery *(Current, CL 5+)*
@@ -146,18 +150,18 @@ When you use *Gather Current*, carry a Tiny talisman, paper script, incense spar
 **Prerequisite:** CL 10+, *Breath Beyond the Skin* | **Bonus Action** | **Area:** 40-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Summon the Four Winds around yourself. Assign four distinct Vectors (*Lift, Press, Cut, Carry, Turn, Scatter*) to your aura:
 - **You and Allies:** Gain **+15 feet Speed**, **Fly Speed 30 feet**, Three-Quarters Cover against mundane projectiles, and immunity to your Air difficult terrain.
-- **Enemies:** Treat the air as Difficult Terrain and suffer **Disadvantage** on ranged attacks. When an enemy starts its turn inside, it makes a Strength save: **Fail** = **`4d8` Slashing damage** (`6d8` CL 15), pushed **15 feet**, and **cannot take Reactions** until the start of its next turn; **Success** = half damage.
+- **Enemies:** Treat the air as Difficult Terrain and suffer **Disadvantage** on ranged attacks. When an enemy starts its turn inside, it makes a Strength save: **Fail** = **`5d8` Slashing damage** (`6d8` CL 15), pushed **15 feet**, and **cannot take Reactions** until the start of its next turn; **Success** = half damage.
 
 ### Cyclone Prison *(Storm)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius, 50-ft-high cylinder | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Spin a howling vortex. When the vortex appears, and once per turn when an enemy enters or starts its turn inside, it makes a Strength save:
-- **Fail:** Take **`5d8` Slashing damage** (`7d8` at CL 15), dragged **15 feet** toward the center, lifted **15 feet**, and **Restrained** until the start of your next turn.
+- **Fail:** Take **`6d8` Slashing damage** (`8d8` at CL 15), dragged **15 feet** toward the center, lifted **15 feet**, and **Restrained** until the start of your next turn.
 - **Success:** Half damage only.
 
 ### Breathless Chamber *(Breath)*
 **Prerequisite:** CL 10+, *Breath-Stealing Palm* | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Strip breathable air from the sphere. Enemies entering or starting their turn inside make a Constitution save:
-- **Fail:** Take **`4d8` Force damage**, are **Silenced**, cannot take Reactions, and have **Disadvantage on Concentration saves and attacks** until the start of their next turn.
+- **Fail:** Take **`5d8` Force damage** (`6d8` CL 15), are **Silenced**, cannot take Reactions, and have **Disadvantage on Concentration saves and attacks** until the start of their next turn.
 - **Success:** Half damage and Disadvantage on Concentration saves.
 
 ### Sky Road & Wind Gate Geometry *(Current / Sky-Step)*

@@ -74,6 +74,10 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 - **Source Skin:** Advantage vs **Petrified** + Reaction to reduce mineral-hazard damage by `PB`.
 - **Seal-Holding Breath *(1 CP)*:** Spend **1 CP** before rolling a save vs a source hazard or cursed stone to add **`+PB`**.
 
+### Light Between the Seals *(Source Seal)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Self (60-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Place up to two **Source Seals** in range (these take no mode), then wake what is buried between them. Light runs along the **Mineral Surface** in a straight line between every two of your Seals that stand within 120 feet of each other with nothing solid in the way. The first time each turn an enemy crosses a line or starts its turn on one, it makes a Dexterity save, taking **`5d8` Radiant damage** (`6d8` CL 10, `7d8` CL 15), or half on a success. As a Bonus Action, slide one Seal up to 20 feet: its lines catch every enemy they sweep over.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -81,12 +85,16 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 ### Vein Circuits, Dragon Pins & Anti-Teleportation
 **Prerequisite:** CL 10+
 - **Source Circuit (Bonus Action on Mineral Surface, 1 min, 2 CP):** While touching stone, 1/turn *Source Pulse* adds **`+PB` damage** and reduces target Speed by **20 feet**.
-- **Dragon Pin *(Prereq: Earth-Line Snare, Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP)*:** Enemies treat the mineral area as Difficult Terrain and make a Dex save on entry/turn start or take **`4d8` Radiant/Bludgeoning** (`6d8` CL 15) and have **Speed set to 0**.
+- **Dragon Pin *(Prereq: Earth-Line Snare, Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP)*:** Enemies treat the mineral area as Difficult Terrain and make a Dex save on entry/turn start or take **`5d8` Radiant/Bludgeoning** (`6d8` CL 15) and have **Speed set to 0**.
 - **Source-Seal Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot teleport** until the start of your next turn.
 - **Root-Cutting Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot regain Hit Points** until the start of your next turn.
 - **Stone-Within-Stone (10-min Reading):** X-ray a sealed stone, jade, or coffin-stone to confirm whether it holds a living creature, corpse, curse, spirit, weapon, or prison mark inside.
 - **Closing the Forbidden Door & Seal-Reclosing Hand (Reaction, 2 CP):** Halve damage to an ally within 30 ft from terrain, hazards, objects or a fall. In a tomb rite, a Source Check recloses a seal.
 - **Mine-Shelter Reflex (Reaction on Mineral Surface, 2 CP):** Gain **Resistance** to triggering damage from traps, cave-ins, falling rock, or source-stone discharges.
+
+### Drink from the Vein *(Source Seal)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** Self (60-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+Place up to two **Source Seals** in range (these take no mode) and open every Seal you have there. When a willing creature standing on an open Seal uses a technique that costs CP, the vein pays up to **2 CP** of it (`4 CP` at CL 15) and that Seal goes dark. An enemy that ends its turn on an open Seal puts it out. As a Bonus Action, open one dark Seal again.
 
 ---
 
@@ -94,11 +102,15 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 
 ### Dragon-Vein Mantle & World-Nailing Seals
 **Prerequisite:** CL 15+
-- **Dragon-Vein Mantle *(Prereq: Source Circuit, Bonus Action on Mineral Surface, 1 min, 4 CP)*:** Gain **30-ft Tremorsense**, **+2 AC**, Resistance to Bludgeoning/Radiant, and 1/turn add **`+2d8` Radiant/Bludgeoning** to *Source Pulse*.
-- **Heaven-Sealing Source Pin *(Prereq: Dragon Pin, Action, 60 ft, 10-ft radius, Conc 1 min, 4 CP)*:** Area nailed by absolute vein-gravity—enemies starting/entering must pass a Con save before **teleporting out** (failed save cancels teleport and deals **`6d8` Radiant/Force**).
+- **Dragon-Vein Mantle *(Prereq: Source Circuit, Bonus Action on Mineral Surface, 1 min, 4 CP)*:** Gain **30-ft Tremorsense**, **+2 AC**, Resistance to Bludgeoning/Radiant, and 1/turn add **`+3d8` Radiant/Bludgeoning** to *Source Pulse*.
+- **Heaven-Sealing Source Pin *(Prereq: Dragon Pin, Action, 60 ft, 10-ft radius, Conc 1 min, 4 CP)*:** Area nailed by absolute vein-gravity—enemies starting/entering must pass a Con save before **teleporting out** (failed save cancels teleport and deals **`7d8` Radiant/Force**).
 - **Earth Remembers the Cut *(Prereq: Dragon-Vein Glimpse, 10-min Reading)*:** Ask the GM **3 questions** about mineral memory in a cave, ruin, mine, or battlefield (recent digging, hidden chambers, strongest vein, ancient burials).
 - **Stone Womb Preservation (Action Touch, 4 CP):** Encase a willing 0-HP or Incapacitated ally in translucent source-stone until your next turn—stabilizes them and grants **Resistance to all damage**.
 - **World-Nail Source Seal *(Prereq: Source Lock, Action, 30 ft, 1 min, 4 CP)*:** Lock a stone gate, coffin-stone, or 5-ft mineral threshold against even high-realm intruders (requires beating your Save DC + 2 on Athletics or an opposed Cultivation Check to breach).
+
+### The Dragon Turns Over
+**Prerequisite:** CL 15+ | **Action** | **Range:** 150 ft | **Cost:** 8 CP
+Under a 60-foot-radius circle of **Mineral Surface**, the vein stirs, and everyone standing there feels it. At the start of your next turn it turns over. Every creature on that ground, friend or enemy, makes a Dexterity save, taking **`18d8` Force damage** and falling **Prone** on a failure, or half damage on a success. Within 5 feet of one of your **Source Seals** the ground holds still, and nobody there takes anything.
 
 ---
 

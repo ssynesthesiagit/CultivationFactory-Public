@@ -124,10 +124,10 @@ def _techniques(realms, max_cp=None):
 def fill(row, pick, grants=None):
     """What an ability says once the character has chosen: "$pick" ("$PICK" in capitals) is the choice, "$pick_1", "$pick_2" the
     parts of one made of several ("fire+water"), "$<name>" what the choice ``grants``, and anything that carries a ``pick`` (one or
-    several words) stays only when the choice has or grants one of them; a word "a+b" needs both."""
+    several words) stays only when the choice has or grants one of them; a word "a+b" needs both, "alone" that nothing else was chosen."""
     parts = pick.split("+")
     grants = {name: value for name, value in (grants or {}).items() if isinstance(value, str)}
-    made = {pick, *parts, *grants.values()}
+    made = {pick, *parts, *grants.values(), *(["alone"] if len(parts) == 1 else [])}
     text = json.dumps(row)
     for index, part in enumerate(parts, 1):
         text = text.replace(f"$pick_{index}", part)

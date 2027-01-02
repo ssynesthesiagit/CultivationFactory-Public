@@ -1,8 +1,8 @@
 ## War
 
-War Gu belong to people who stand together: they raise soldiers out of beans and paper, give ranks and trades, and turn a crowd into an army.
+War Gun belong to people who stand together: they raise soldiers out of beans and paper, give ranks and trades, and turn a crowd into an army.
 
-## Single Gu
+## Single Gun
 
 ### First Furrow   *(War, rank 1)*
 A brown cricket in a straw hat of its own making.
@@ -23,7 +23,7 @@ A dried bean with legs and a very small spear.
 **Eats:** Beans.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Bean Soldier**, Armor Class 14 + your PB, 16 Hit Points each, Speed 30 feet, immunity to Poison damage. Each strikes once a turn for 1d8 Piercing damage within 10 feet. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. 2 bodies appear in free spaces in range for 1 minute: **Bean Soldier**, Armor Class 14 + your PB, 16 Hit Points each, Speed 30 feet, immunity to Poison damage. Each strikes once a turn for 1d8 Piercing damage within 10 feet. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Leader of Ten   *(War, rank 2)*
 A red ant with a feather on its head.
@@ -37,7 +37,7 @@ A tan beetle that smells good to everything on four legs.
 **Eats:** Sugar.
 **Part:** You gain 2d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Nectar. Spend an hour a day for a week near one wild animal of your Gu CL or lower, and it trusts you. It lets you touch, ride or lead it, learns three commands, and stays as long as you treat it well. You can keep as many as your PB.
+**Called.** *Outside fights.* **Cost:** 1 Nectar. Spend an hour a day for a week near one wild animal of your Gun CL or lower, and it trusts you. It lets you touch, ride or lead it, learns three commands, and stays as long as you treat it well. You can keep as many as your PB.
 
 ### Weighing Hand   *(War, rank 2)*
 A beetle with one small pan on each foreleg.
@@ -51,7 +51,7 @@ Six beans in a row. The first one shouts.
 **Eats:** Beans, in even numbers.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 5 bodies appear in free spaces in range for 1 minute: **Bean Soldier**, Armor Class 14 + your PB, 24 Hit Points each, Speed 30 feet, immunity to Poison damage. Each strikes once a turn for 1d10 Piercing damage within 10 feet. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 5 bodies appear in free spaces in range for 1 minute: **Bean Soldier**, Armor Class 14 + your PB, 24 Hit Points each, Speed 30 feet, immunity to Poison damage. Each strikes once a turn for 1d10 Piercing damage within 10 feet. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Begging Bowl   *(War, rank 3)*
 A cracked brown shell with something alive under it.
@@ -72,7 +72,7 @@ A paper crane that grew legs. There is writing on the inside.
 **Eats:** Wishes, read aloud.
 **Part:** You gain 3d6 Temporary Hit Points for 1 minute.
 
-**Spent.** *Outside fights.* **Cost:** 2 Nectar. Let it go above a settlement whose people wished for the same thing. For a month every Gu that is set out there reaches twice as far, and no wall, well or field of theirs fails.
+**Spent.** *Outside fights.* **Cost:** 2 Nectar. Let it go above a settlement whose people wished for the same thing. For a month every Gun that is set out there reaches twice as far, and no wall, well or field of theirs fails.
 
 ### Arrowhead Order   *(War, rank 4)*
 Seven black ants that always walk in the shape of an arrow.
@@ -149,14 +149,14 @@ A white bookworm with ink on its feet.
 **Eats:** Footnotes.
 **Part:** You gain 6d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 4 Nectar. You read a book in a minute and never forget a line of it. Once a day, ask what the written word knows about one person, place, law or Gu: you recall it, if it stood in any book you have read.
+**Called.** *Outside fights.* **Cost:** 4 Nectar. You read a book in a minute and never forget a line of it. Once a day, ask what the written word knows about one person, place, law or Gun: you recall it, if it stood in any book you have read.
 
 ### Thousand Bean Host   *(War, rank 5)*
 A sack that marches.
 **Eats:** A bushel of beans.
 **Part:** The target takes 6d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 8 bodies appear in free spaces in range for 1 minute: **Armored Bean Soldier**, Armor Class 14 + your PB, 55 Hit Points each, Speed 30 feet, Resistance to Piercing and Slashing damage, immunity to Poison damage. Each strikes once a turn for 2d10 Piercing damage within 10 feet. On a hit the target loses 30 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 120 ft | **Cost:** 11 Nectar. 8 bodies appear in free spaces in range for 1 minute: **Armored Bean Soldier**, Armor Class 14 + your PB, 55 Hit Points each, Speed 30 feet, Resistance to Piercing and Slashing damage, immunity to Poison damage. Each strikes once a turn for 2d10 Piercing damage within 10 feet. On a hit the target loses 30 feet of Speed until the start of your next turn. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### First String   *(War, rank 6)*
 A green katydid with a belly like a lute.

@@ -93,12 +93,12 @@ def test_nightmare_chain_ticks_at_turn_start_and_stops_on_repeat_save():
     _cast(e,'Nightmare Chain')
     assert foe.current_hp==2000 and not _expressions(e)
     e.end_turn()
-    assert _expressions(e)==['8d8']
+    assert _expressions(e)==['11d8']
     assert _condition(foe,'drowsy')
     foe.saving_throws['WIS']=100
     e.end_turn()
     e.end_turn()
-    assert _expressions(e)==['8d8']
+    assert _expressions(e)==['11d8']
 
 
 def test_nightmare_chains_success_makes_the_target_drowsy_for_half_of_one_tick():
@@ -110,7 +110,7 @@ def test_nightmare_chains_success_makes_the_target_drowsy_for_half_of_one_tick()
     assert _condition(foe,'drowsy')
     assert not _condition(foe,'nightmare_chain')
     e.end_turn()
-    assert _expressions(e)==['8d8']
+    assert _expressions(e)==['11d8']
 
 
 def test_nightmare_glimpse_does_not_add_cultivation_level_to_damage():

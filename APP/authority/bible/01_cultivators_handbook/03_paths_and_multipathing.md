@@ -136,12 +136,12 @@ Full feature rules are in Chapters 4, 5, 6, and 6A. Character-level ASI/Insight 
 
 | Path Level | Body Refining | Qi Cultivation | Spirit Awakening | Chakra |
 |---:|---|---|---|---|
-| **1** | Tempered Response, Unarmored Defense (`10 + key mod + PB`), Iron Fist (`STR/DEX/CON`), Stomping Step | Cultivated Response, Qi Sensing, Qi Technique Potency | Soul Anchor, Soulward Response, Spiritual Sense, Mind Spike | Chakra Awakening, Open Palm, Chakra Response, Primary Wheel, First Breath, Pulse Reading, Embodied Chakra Practice |
-| **2** | Stamina Guard | Meridian Regulation | Soul Gaze | Vital Assimilation |
+| **1** | Tempered Response, Unarmored Defense (`10 + key mod + PB`), Iron Fist (`STR/DEX/CON`), Stomping Step | Cultivated Response, Qi Sensing, Qi Technique Potency | Soul Anchor, Soulward Response, Spiritual Sense, Mind Spike, The Mark Goes Deeper | Chakra Awakening, Open Palm, Chakra Response, Primary Wheel, First Breath, Pulse Reading, Embodied Chakra Practice |
+| **2** | Stamina Guard | Meridian Regulation | Soul Gaze, Slip the Flesh | Vital Assimilation |
 | **3** | **Body Subpath** | **Qi Subpath** | **Spirit Awakening Subpath** *(Spirit Tradition)* | **Deepen your Primary Wheel** |
-| **5** | Extra Attack, Body Tempering, Refined Iron Fist | Qi Armor (`+5 AC`) | Domain Pressure | Second Wheel, Retained Wheel Foundation, Rising and Falling, Extra Attack (2), Chakra Forging |
+| **5** | Extra Attack, Body Tempering, Refined Iron Fist | Qi Armor (`+5 AC`) | Domain Pressure, The Soul Leaves Last | Second Wheel, Retained Wheel Foundation, Rising and Falling, Extra Attack (2), Chakra Forging |
 | **6** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** | **Deepen your Foundation Wheel** (or your other Wheel if the first is already Deepened) |
-| **7** | Meridian Reinforcement | Featherfall | Astral Projection | Vital Grounding |
+| **7** | Meridian Reinforcement | Featherfall | Astral Projection, Half Out of the World | Vital Grounding |
 | **9** | Iron Voice | Domain Armament | Soul Vessel | Deep Pulse Reading |
 | **10** | Core Tempering Expression, **Subpath Feature** | Golden Core Form, **Subpath Feature** | **Tradition Feature** | Third Wheel, Living Circuit |
 | **11** | Extra Attack Improvement | Golden Core Efficiency | Soul Armor | Stable Wheel Circuit |

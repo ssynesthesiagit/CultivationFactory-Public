@@ -327,8 +327,8 @@ def test_the_printed_fragrance_options_are_buttons_not_reminder_lines():
 
 # ================================================================================================================ the printed CL table, and two lines that are never the GM's
 def test_thousand_petal_storm_deals_its_cultivation_level_damage(tmp_path, monkeypatch):
-    """| Cultivation Level | Damage | 10-14 | 8d8; 15-20 | 10d8." The CL table is the engine's own dice_by_cl, which is
-    why the printed restatement of it is no longer a GM line: at CL 17 the storm rolls 10d8."""
+    """| Cultivation Level | Damage | 10-14 | 10d8; 15-20 | 13d8." The CL table is the engine's own dice_by_cl, which is
+    why the printed restatement of it is no longer a GM line: at CL 17 the storm rolls 13d8."""
     combat, table, mid = flowers_fight(tmp_path, [STORM], dc=18, cl=17)
     failing_save(monkeypatch)
     foe = _engine(combat, mid).state.actors[FOE]
@@ -337,7 +337,7 @@ def test_thousand_petal_storm_deals_its_cultivation_level_damage(tmp_path, monke
     assert send(combat, table, mid, chosen)["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     rolled = [e.payload.get("expression") for e in engine.events if e.event_type == "DAMAGE_ROLLED"]
-    assert [text for text in rolled if text and "10d8" in text], rolled
+    assert [text for text in rolled if text and "13d8" in text], rolled
 
 
 

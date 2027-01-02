@@ -63,7 +63,7 @@ Snap a target's own silhouette upward into razor jaws (ranged **Cultivation Atta
 
 ### Shadow Ambush, Binding & Lurks
 **Prerequisite:** CL 5+
-- **Ambush From Below *(Imprint, Reaction when marked foe moves, attacks, or ends turn within 60 ft, 2 CP)*:** Dex save (`3d8 + key mod` Psychic/Necrotic/Slashing, half on save; `5d8` CL 10, `7d8` CL 15) + **no Reactions** until your next turn on a fail.
+- **Ambush From Below *(Imprint, Reaction when marked foe moves, attacks, or ends turn within 60 ft, 2 CP)*:** Dex save (`4d8 + key mod` Psychic/Necrotic/Slashing, half on save; `7d8` CL 10, `9d8` CL 15) + **no Reactions** until your next turn on a fail.
 - **Shadow Bind *(Imprint, Action, 60 ft, Conc 1 min, 3 CP)*:** Marked foe or enemy in Shadowed Space makes a Dex save or is **Restrained** (repeat Str/Dex save at end of turn; `-10 ft` Speed on save).
 - **Step Behind the Body *(Step, +1 CP)*:** Any Shadow-Marked creature's silhouette counts as a legal *Shadow Step* destination—blink straight behind them within 5 feet (granting **Advantage** on your next melee attack against them this turn).
 - **Two Shadows Crossing *(Step, CL 7+, +2 CP)*:** Bring **1 willing adjacent ally** along through *Shadow Step*.
@@ -72,6 +72,10 @@ Snap a target's own silhouette upward into razor jaws (ranged **Cultivation Atta
 - **Animated Shadow *(Prereq: Shadow Lurk, CL 7+)*:** Your Shadow Lurk upgrades to **`2 × CL` HP** and can make **1 weapon/unarmed attack** on your Bonus Action (using your attack mod, dealing `1d8 + key mod` Necrotic/Slashing).
 - **Shadow Mantle *(Bonus Action, Conc 1 min, 3 CP)*:** Gain **`+2 AC`**, **Resistance to Psychic and Necrotic**, Advantage on Stealth, Disadvantage on Opportunity Attacks against you, and clear sight through ordinary Darkness.
 - **Borrowed Silhouette *(Action, 60 ft, Conc 10 min, 3 CP)*:** Mimic another creature's shadow and silhouette outline (unwilling: Cha save)—Advantage on distant impersonation and misdirection.
+
+### A Knife in Every Shadow *(Step, Imprint)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Instantaneous | **Cost:** 4 CP
+Choose up to `PB` enemies in range that bear your **Shadow Mark** or stand in a **Shadowed Space**. You step out of each one's shadow in turn and make one **Cultivation Attack** against it, with Advantage if it bore your Shadow Mark. Each hit deals **`6d8` Necrotic damage** (`8d8` CL 10, `11d8` CL 15) and leaves your Shadow Mark. You provoke no Opportunity Attacks, and can end beside any of them that still stands.
 
 ---
 
@@ -82,14 +86,14 @@ Snap a target's own silhouette upward into razor jaws (ranged **Cultivation Atta
 Every cast shadow inside your Domain awakens as a living blade and doorway:
 - Every visible shadow inside counts as your **Shadow Anchor**.
 - **You & Allies:** Gain **`+1 AC`**, Advantage on Stealth, move through ally spaces, and shift **5 feet** freely whenever an enemy misses you.
-- **Enemies:** Cannot benefit from invisibility against you, have Disadvantage to Hide, and starting their turn inside forces a Dex save—on fail, choose: **Shadow Mark**, **`5d8` Psychic/Necrotic/Slashing** (`7d8` CL 15), `-10 ft` Speed, or **no Reactions**.
+- **Enemies:** Cannot benefit from invisibility against you, have Disadvantage to Hide, and starting their turn inside forces a Dex save—on fail, choose: **Shadow Mark**, **`7d8` Psychic/Necrotic/Slashing** (`8d8` CL 15), `-10 ft` Speed, or **no Reactions**.
 
 ### Core Shadow Arts
 **Prerequisite:** CL 10+
 - **Long Road Between Lanterns *(Step, Action, 1 mile, 5 CP)*:** Teleport from one of your Shadow Anchors to another up to **1 mile** away, bringing up to **`PB` willing allies**.
-- **Seize the Second Body *(Imprint, Action, 60 ft, 4 CP)*:** Target 1 Shadow-Marked foe—Dex save or either yank it **20 feet** via its shadow, set its **Speed to 0** + **no Reactions**, or force it **Prone** and deal **`7d8` Psychic/Necrotic** (`9d8` CL 15).
+- **Seize the Second Body *(Imprint, Action, 60 ft, 4 CP)*:** Target 1 Shadow-Marked foe—Dex save or either yank it **20 feet** via its shadow, set its **Speed to 0** + **no Reactions**, or force it **Prone** and deal **`10d8` Psychic/Necrotic** (`13d8` CL 15).
 - **Shadow Doppelganger *(Prereq: Animated Shadow, Action, 30 ft, Conc 1 min, 5 CP)*:** Summon a combat-ready shadow twin (`AC 15`, `5 × CL` HP, Speed 35 ft; Bonus Action to Attack for **`5d8 + key mod` (`6d8` CL 15) Psychic/Necrotic/Slashing**, Dash, Disengage, or Dodge—counts as your Shadow Anchor).
-- **Shadowless Reversal *(Step, CL 12+, Reaction when hit, 4 CP, 1/round)*:** Leave a hollow decoy silhouette behind and **Shadow Step** away—if out of reach/area, the attack **misses** and the first enemy entering/starting in your abandoned shadow takes **`4d8` Psychic/Necrotic** (Dex save for half).
+- **Shadowless Reversal *(Step, CL 12+, Reaction when hit, 4 CP, 1/round)*:** Leave a hollow decoy silhouette behind and **Shadow Step** away—if out of reach/area, the attack **misses** and the first enemy entering/starting in your abandoned shadow takes **`5d8` Psychic/Necrotic** (`6d8` CL 15) (Dex save for half).
 
 ---
 
@@ -105,8 +109,8 @@ Stand half in daylight and half in the living silhouette behind the world (insta
 
 ### Sovereign Silhouette Techniques
 **Prerequisite:** CL 15+
-- **World of Living Shadows *(Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Every shadow in 60 feet obeys you—allies gain `+2 AC`, Stealth Advantage, and 1 free **Shadow Step** per turn; enemies treat it as Difficult Terrain, cannot turn invisible, and take **`7d8` Psychic/Necrotic/Slashing** + **Restrained** on entry/turn start (Dex save for half, not Restrained).
-- **Sever the Second Silhouette *(Action, 120 ft, 10 CP, 1/LR)*:** Target 1 Shadow-Marked creature and shear its living shadow clean off its heels: Dex save (`12d10` Psychic/Necrotic/Slashing, half on save) + **Speed 0**, **no Reactions**, and spawns a Shadow Double beside it until the end of your next turn (no Reactions for 1 round even on save).
+- **World of Living Shadows *(Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Every shadow in 60 feet obeys you—allies gain `+2 AC`, Stealth Advantage, and 1 free **Shadow Step** per turn; enemies treat it as Difficult Terrain, cannot turn invisible, and take **`10d8` Psychic/Necrotic/Slashing** + **Restrained** on entry/turn start (Dex save for half, not Restrained).
+- **Sever the Second Silhouette *(Action, 120 ft, 10 CP, 1/LR)*:** Target 1 Shadow-Marked creature and shear its living shadow clean off its heels: Dex save (`25d10` Psychic/Necrotic/Slashing, half on save) + **Speed 0**, **no Reactions**, and spawns a Shadow Double beside it until the end of your next turn (no Reactions for 1 round even on save).
 
 ---
 

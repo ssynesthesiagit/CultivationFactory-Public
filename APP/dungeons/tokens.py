@@ -49,7 +49,7 @@ def prompt(state, place, foe, variant):
         element = made.get("cultivation", {}).get("dao", {}).get("verb", "").partition(".")[0]
         mark = portraits.LOOKS["templates"].get(foe["build"].get("template"), COATS[variant % len(COATS)])
         pose = POSES[variant % len(POSES)]
-        if "gu" in foe["build"]:
+        if "gun" in foe["build"]:
             mark += ", glowing insects crawling in and out of its coat"
         if "Fly " in body["speed"]:
             pose += ", flying with both wings spread wide"

@@ -3535,7 +3535,7 @@
       "count": 1,
       "choose_instance": true,
       "on_success": "suppress",
-      "success_rounds": 1
+      "success_rounds": 10
      }
     ]
    }
@@ -147727,7 +147727,7 @@
               "base_condition": "charmed",
               "repeat_save": {
                "ability": "CHA",
-               "when": "end_of_turn"
+               "when": "end"
               }
              }
             ]
@@ -147749,7 +147749,7 @@
               "base_condition": "frightened",
               "repeat_save": {
                "ability": "CHA",
-               "when": "end_of_turn"
+               "when": "end"
               }
              }
             ]
@@ -149380,7 +149380,7 @@
         "base_condition": "charmed",
         "repeat_save": {
          "ability": "CHA",
-         "when": "end_of_turn"
+         "when": "end"
         }
        }
       ]
@@ -149402,7 +149402,7 @@
         "base_condition": "frightened",
         "repeat_save": {
          "ability": "CHA",
-         "when": "end_of_turn"
+         "when": "end"
         }
        }
       ]

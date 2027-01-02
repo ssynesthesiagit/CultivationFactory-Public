@@ -52,7 +52,7 @@ Add **`+1d8` Necrotic damage** (`+2d8` CL 10), and the target makes a Constituti
 
 ### Blood Ward
 **Reaction** | **Range:** 30 ft | **Trigger:** You or an ally takes damage | **Cost:** 1 CP
-Harden a veil of crimson qi, reducing the damage by **`1d10 + key mod`** (**`2d10`** Foundation, **`3d10`** Core, **`4d10`** Nascent Soul). If the protected target is Bloodied, add **`+PB`** to the reduction.
+Harden a veil of crimson qi, reducing the damage by **`1d10 + key mod`** (**`3d10`** Foundation, **`4d10`** Core, **`5d10`** Nascent Soul). If the protected target is Bloodied, add **`+PB`** to the reduction.
 
 ### Blood Armament
 **Bonus Action** | **Duration:** 1 hour | **Cost:** 1 CP + 1 HP
@@ -74,12 +74,12 @@ Roll up to `1d8 + key mod` (`2d8` Foundation, `3d8` Core, `4d8` Nascent) unpreve
 ### Crimson Wave
 **Prerequisite:** CL 5+ | **Action** | **Area:** 20-ft cone (enemies only) | **Cost:** 3 CP
 Unleash a roaring surge of iron-scented pressure. Enemies in the cone make a Constitution save:
-- **Fail:** Take **`6d6` Necrotic or Piercing damage** (`8d6` CL 10, `10d6` CL 15) and gain your **Blood Thread** until the end of your next turn.
+- **Fail:** Take **`9d6` Necrotic or Piercing damage** (`10d6` CL 10, `13d6` CL 15) and gain your **Blood Thread** until the end of your next turn.
 - **Success:** Half damage only.
 
 ### Crimson Feast *(Thread)*
 **Prerequisite:** CL 5+ | **Trigger:** You damage a Bloodied Threaded foe (1/turn) | **Cost:** 2 CP
-Deal **`+3d6` Necrotic damage** (`4d6` CL 10, `5d6` CL 15) and **regain HP equal to half the extra damage dealt** (up to your max HP).
+Deal **`+4d6` Necrotic damage** (`5d6` CL 10, `6d6` CL 15) and **regain HP equal to half the extra damage dealt** (up to your max HP).
 
 ### Blood Armor
 **Prerequisite:** CL 5+ | **Bonus Action** | **Duration:** 1 minute | **Cost:** 3 CP + 4 HP
@@ -87,7 +87,7 @@ Sheathe your body in hardened crimson plates: **`+2 AC`**, **Resistance to Slash
 
 ### Blood Mending
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Cost:** 3 CP
-Restore **`4d8 + key mod` HP** (`6d8` CL 10, `8d8` CL 15) and end bleeding effects.
+Restore **`6d8 + key mod` HP** (`8d8` CL 10, `11d8` CL 15) and end bleeding effects.
 
 ### Blood Puppet *(Forbidden Thread)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Target:** One Bloodied Threaded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
@@ -105,12 +105,12 @@ Constitution save: **Fail** = at the start of each of its turns, you choose to m
 ### Crimson Court *(Blood Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft-radius aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage on death saves, Resistance to Necrotic damage, **`+PB` bonus healing** (1/turn), and instant awareness of Bloodied creatures.
-- **Enemies:** Count as bearing your **Blood Thread** while inside; enemies starting their turn inside make a Constitution save or take **`5d8` Necrotic damage** (`7d8` CL 15) (`1d8` more if Bloodied) and **cannot regain HP** until their next turn (half damage on success).
+- **Enemies:** Count as bearing your **Blood Thread** while inside; enemies starting their turn inside make a Constitution save or take **`7d8` Necrotic damage** (`9d8` CL 15) (`1d8` more if Bloodied) and **cannot regain HP** until their next turn (half damage on success).
 
 ### Heart-Seizing Grip *(Forbidden Thread)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One Threaded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Clench the target's circulation (Constitution save):
-- **Fail:** Takes **`7d8` Necrotic damage** (`9d8` CL 15), becomes **Restrained** and **cannot take Reactions**, and takes **`5d8` Necrotic** (`7d8` CL 15) at the start of each of its turns (repeats save end of turn).
+- **Fail:** Takes **`11d8` Necrotic damage** (`13d8` CL 15), becomes **Restrained** and **cannot take Reactions**, and takes **`8d8` Necrotic** (`10d8` CL 15) at the start of each of its turns (repeats save end of turn).
 - **Success:** Half initial damage only.
 
 ### Scarlet Mist Form & Blood River Passage
@@ -132,8 +132,8 @@ Clench the target's circulation (Constitution save):
 Command every pulse and spill on the field (stepping directly through living veins and spilled blood):
 - **Blood-Pool Step (Bonus Action, 0 CP):** Gain *Bloodsense* **120 ft**. Teleport up to **60 ft** beside a visible Bloodied, Bleeding or Threaded creature.
 - **Resistance** to Bludgeoning, Piercing, Slashing, and Necrotic damage; **Immunity** to bleeding and Poisoned.
-- **Crimson Aura (20 ft):** When a Bloodied enemy starts its turn within 20 feet of you, it is automatically **Threaded** and makes a Constitution save: **Fail** = **`4d8` Necrotic damage** and you regain HP equal to half the damage dealt; **Success** = half damage (no HP regained).
-- *Blood Thread* deals **`6d10 + key mod` Necrotic or Piercing** (`+2d12` vs Bloodied); once per turn when you damage a Bloodied foe, regain **`3d8` HP**.
+- **Crimson Aura (20 ft):** When a Bloodied enemy starts its turn within 20 feet of you, it is automatically **Threaded** and makes a Constitution save: **Fail** = **`6d8` Necrotic damage** and you regain HP equal to half the damage dealt; **Success** = half damage (no HP regained).
+- *Blood Thread* deals **`8d10 + key mod` Necrotic or Piercing** (`+3d12` vs Bloodied); once per turn when you damage a Bloodied foe, regain **`6d8` HP**.
 
 ### Rivers Run Red
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 30-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
@@ -143,7 +143,7 @@ Summon a violent storm of boiling blood and iron pressure. Enemies entering or s
 
 ### Heartblood Rebirth & Bloodline Ascension
 **Prerequisite:** CL 15+
-- **Heartblood Rebirth (Reaction, Trigger: You would die or drop to 0 HP, 10 CP, 1/LR):** Condense into an armored blood cocoon until the start of your next turn (Incapacitated, Resistance to all except Radiant/Psychic), then burst free with **`5 × CL` HP**, regain **`2 × PB` CP**, and deal **`6d8` Necrotic damage** to adjacent enemies.
+- **Heartblood Rebirth (Reaction, Trigger: You would die or drop to 0 HP, 10 CP, 1/LR):** Condense into an armored blood cocoon until the start of your next turn (Incapacitated, Resistance to all except Radiant/Psychic), then burst free with **`5 × CL` HP**, regain **`2 × PB` CP**, and deal **`15d8` Necrotic damage** to adjacent enemies.
 - **Bloodline Ascension *(Rite, 8 hours, 12 CP, 1/Realm per creature)*:** Permanently awaken one latent bloodline trait (Darkvision 120 ft, Climb/Swim/Fly 30 ft, a **`1d10` natural weapon**, elemental resistance, or GM-approved lineage trait).
 
 ---

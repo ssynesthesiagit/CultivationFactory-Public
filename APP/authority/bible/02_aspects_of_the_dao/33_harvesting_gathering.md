@@ -571,7 +571,7 @@ Choose one creature you have Read. It **hangs**. You keep it Read for the durati
 
 ### Everything Here Bites
 **Action** | **Range:** 60 ft | **Area:** 15-ft radius | **Cost:** 4 CP | **Prerequisite:** CL 5+, *Three Things Grow Here*
-One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `6d8` Phase damage (`8d8` at CL 10, `10d8` at CL 15), half on a success. Those who fail also suffer, until the start of your next turn: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. The sprig is used up.
+One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `8d8` Phase damage (`9d8` at CL 10, `12d8` at CL 15), half on a success. Those who fail also suffer, until the start of your next turn: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. The sprig is used up.
 
 ### Lie to It About the Time
 **Procedure (10 minutes)** | **Prerequisite:** CL 5+
@@ -621,7 +621,7 @@ Living beasts give to you twice a year. Call in a promise, and the beast steps o
 
 ### Court of the Ripe Harvest *(Domain)*
 **Bonus Action** | **Area:** 30-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP | **Prerequisite:** CL 10+
-Around you it is the last warm week of autumn. (From CL 26 on this is the Domain of your Dao Territory. It then costs nothing and uses the numbers printed there.) You have Read every enemy inside. At the start of each of your turns a new sprig stands in an empty square of your choice inside. *Warm Off the Bone* costs you nothing here. An enemy that starts its turn inside makes a Constitution save, and takes `5d8` Slashing or Poison damage (`7d8` at CL 15) on a failure and half on a success.
+Around you it is the last warm week of autumn. (From CL 26 on this is the Domain of your Dao Territory. It then costs nothing and uses the numbers printed there.) You have Read every enemy inside. At the start of each of your turns a new sprig stands in an empty square of your choice inside. *Warm Off the Bone* costs you nothing here. An enemy that starts its turn inside makes a Constitution save, and takes `7d8` Slashing or Poison damage (`8d8` at CL 15) on a failure and half on a success.
 
 ### Wear What You Took
 **Augment on Warm Off the Bone** | **Cost:** +2 CP | **Prerequisite:** CL 10+, *Warm Off the Bone*
@@ -633,7 +633,7 @@ It sowed and you bring in. It makes a Constitution save. On a failure it gains n
 
 ### What the Hill Was Holding
 **Action** | **Area:** 60-ft line, 10 ft wide | **Duration:** 1 minute | **Cost:** 7 CP | **Prerequisite:** CL 10+
-You strike the ground where it is thinnest, and stone that has been growing upward for ages arrives. Enemies in the line make a Dexterity save and take `9d8` Piercing damage (`12d8` at CL 15), half on a success. A creature that fails can't leave its square until the end of its next turn. For the duration the line is a hedge of crystal: Difficult Terrain for enemies, and Half Cover for anybody standing in it or behind it.
+You strike the ground where it is thinnest, and stone that has been growing upward for ages arrives. Enemies in the line make a Dexterity save and take `12d8` Piercing damage (`15d8` at CL 15), half on a success. A creature that fails can't leave its square until the end of its next turn. For the duration the line is a hedge of crystal: Difficult Terrain for enemies, and Half Cover for anybody standing in it or behind it.
 
 ### The Garden Folds
 **Procedure (1 hour)** | **Prerequisite:** CL 10+, a Ground of Depth 3 or deeper
@@ -648,7 +648,7 @@ Roll up your Ground like a mat, with beds, fence and guardian, and put it in a s
 - **Heavenly Material Recognition:** Identify Legendary and Secret materials (dragon blood jade, phoenix ash, star dew, tribulation wood) and read the exact karmic or guardian price required to claim them.
 - **Sovereign Clean Cut (*Jade Knife*, 8 CP):** On Very Rare/Legendary harvests, success creates a **Pure Lot**, beat-by-5 creates a **Perfect Lot**, fail by ≤ 5 still yields a **Normal Lot**, and deep failure lets you spare the source unharmed.
 - **Sovereign Beast Dressing (*Beast-Core Dressing*):** Safely carve Very Rare/Legendary beast cores, dragon scales, and spirit marrow (DC 22+, Pure on beat-by-5).
-- **Sovereign Harvester's Focus (Bonus Action, 8 CP, 1 min, 1/LR):** Gain **+20 ft Speed**, Climb and Swim at full Speed, ignore Difficult Terrain and resist Acid, Cold, Fire, Lightning, Necrotic and Poison. Against foes within 60 ft, deal `+4d8` on your first hit each turn and use *Harvester's Anatomical Cut* for **1 CP**.
+- **Sovereign Harvester's Focus (Bonus Action, 8 CP, 1 min, 1/LR):** Gain **+20 ft Speed**, Climb and Swim at full Speed, ignore Difficult Terrain and resist Acid, Cold, Fire, Lightning, Necrotic and Poison. Against foes within 60 ft, deal `+6d8` on your first hit each turn and use *Harvester's Anatomical Cut* for **1 CP**.
 
 ### Secret-Realm Expeditions & Grand Preservation
 **Prerequisite:** CL 15+
@@ -671,11 +671,11 @@ Roll up your Ground like a mat, with beds, fence and guardian, and put it in a s
 
 ### Nothing Left but the Pit
 **Action** | **Range:** 10 ft | **Cost:** 12 CP | **Prerequisite:** CL 15+
-Seven cuts, and they look like one. Make a melee Cultivation Attack against a creature you have Read. On a hit it takes `13d10` Slashing damage and makes a Constitution save. On a failure it loses the use of one thing of your choice for 1 minute: its **wings** (it can't fly), its **hand** (it is Disarmed and can't hold a weapon), or its **tongue** (it is Silenced). It repeats the save at the end of each of its turns. If the hit drops it, one Pure Lot of its Grade is in your basket, without a check.
+Seven cuts, and they look like one. Make a melee Cultivation Attack against a creature you have Read. On a hit it takes `25d10` Slashing damage and makes a Constitution save. On a failure it loses the use of one thing of your choice for 1 minute: its **wings** (it can't fly), its **hand** (it is Disarmed and can't hold a weapon), or its **tongue** (it is Silenced). It repeats the save at the end of each of its turns. If the hit drops it, one Pure Lot of its Grade is in your basket, without a check.
 
 ### A Hundred Summers at Once
 **Action** | **Range:** 90 ft | **Area:** 20-ft radius | **Cost:** 11 CP | **Use Limit:** Once per Short Rest | **Prerequisite:** CL 15+
-A hundred years go by in there. Enemies make a Constitution save and take `10d10` Necrotic damage, half on a success. On a failure the two newest effects with a duration that help the creature have also run out, unless they come from a Secret Inheritance or a Mythic gift. Your sprigs inside go over into a second flush: each now works twice.
+A hundred years go by in there. Enemies make a Constitution save and take `20d10` Necrotic damage, half on a success. On a failure the two newest effects with a duration that help the creature have also run out, unless they come from a Secret Inheritance or a Mythic gift. Your sprigs inside go over into a second flush: each now works twice.
 
 ### A Vein in the Third Bed
 **Procedure (one season)** | **Prerequisite:** CL 15+, a Ground of Depth 5 or deeper
@@ -696,7 +696,7 @@ Harvest a **Secret-grade** material *without* destroying its living source (even
 
 ### Even the Weather Has a Stem *(Immortal Realm, CL 20+)*
 **Reaction** | **Trigger:** You would take Cold, Fire, Lightning or Thunder damage | **Cost:** 5 CP
-You find where it is attached. Reduce the damage by `8d10`. What you cut off stays on your blade, and your next hit before the end of your next turn deals that much more damage of the same type.
+You find where it is attached. Reduce the damage by `12d10`. What you cut off stays on your blade, and your next hit before the end of your next turn deals that much more damage of the same type.
 In a Taking, weather is always at its Hour for you.
 
 ---
@@ -717,7 +717,7 @@ Let it happen. Then, while it is still attached, pull. The creature makes a Char
 
 ### Everyone Here Has an Hour *(Dao Lord Realm, CL 26+)*
 **Bonus Action** | **Range:** Your Dao Territory | **Duration:** 1 minute | **Cost:** 10 CP | **Use Limit:** Once per Short Rest | **Prerequisite:** *Let It Hang*
-Every enemy in your Territory hangs, and one that enters later begins to. You need not have Read them. They ripen together as *Let It Hang* does. Once, when you hit any of them, cut the whole orchard: each enemy hanging in your Territory makes a Constitution save and takes `10d10` Slashing damage at 1, `20d10` at 2 or `30d10` at 3, half on a success. Cut or overripe, the talent then ends. These dice take the place of those of *Let It Hang*.
+Every enemy in your Territory hangs, and one that enters later begins to. You need not have Read them. They ripen together as *Let It Hang* does. Once, when you hit any of them, cut the whole orchard: each enemy hanging in your Territory makes a Constitution save and takes `10d10` Slashing damage at 1, `25d10` at 2 or `30d10` at 3, half on a success. Cut or overripe, the talent then ends. These dice take the place of those of *Let It Hang*.
 
 ---
 
@@ -725,13 +725,13 @@ Every enemy in your Territory hangs, and one that enters later begins to. You ne
 
 ### Keep the Root Alive *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP | **Duration:** 1 minute
-Open one sealed Pure or Perfect Lot. Place three sprigs from it on different willing allies in range. Each sprig dissolves when its bearer becomes Bloodied or starts a turn Bloodied, restoring `14d10` HP and ending Bleeding. A Perfect Lot also ends Poisoned and grants `6d10` Temporary HP. The Lot is consumed when opened.
+Open one sealed Pure or Perfect Lot. Place three sprigs from it on different willing allies in range. Each sprig dissolves when its bearer becomes Bloodied or starts a turn Bloodied, restoring `25d10` HP and ending Bleeding. A Perfect Lot also ends Poisoned and grants `15d10` Temporary HP. The Lot is consumed when opened.
 
 ### It Is Not Time *(Heavenly Emperor Realm, CL 31+)*
 **Reaction** | **Range:** 120 ft | **Trigger:** A creature you can see drops to 0 Hit Points | **Cost:** 12 CP
 You are the one who says when.
-- **An ally** stays at 1 Hit Point instead. Nothing can bring it lower until the start of its next turn, when it regains `14d10` Hit Points. Once per Long Rest for each ally.
-- **An enemy** falls like fruit. Up to three allies within 60 feet of it each gain `12d10` Temporary Hit Points, and you have one Pure Lot of its Grade without a check.
+- **An ally** stays at 1 Hit Point instead. Nothing can bring it lower until the start of its next turn, when it regains `25d10` Hit Points. Once per Long Rest for each ally.
+- **An enemy** falls like fruit. Up to three allies within 60 feet of it each gain `25d10` Temporary Hit Points, and you have one Pure Lot of its Grade without a check.
 
 ---
 

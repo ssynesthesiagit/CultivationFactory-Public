@@ -1,0 +1,2304 @@
+{
+  "tianxia.gun.kiln_grub": {
+    "name": "Break the Brick",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "name": "Hot Ash",
+            "difficult_terrain": true,
+            "area": {
+              "shape": "sphere",
+              "size_ft": 5
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.kiln_grub.open_the_flue": {
+    "name": "Open the Flue",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gun.kiln_grub.bake_shut": {
+    "name": "Bake Shut",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "restrained",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.kiln_grub.bad_batch": {
+    "name": "Bad Batch",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Bad Batch",
+        "triggers": [
+          {
+            "on": [
+              "enter"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "dex",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 9,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "fire"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ],
+            "first_entrant": true,
+            "spend_area": true
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 15
+    }
+  },
+  "tianxia.gun.kiln_grub.white_heart": {
+    "name": "White Heart",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ignore_resistance",
+        "applies_to": "self",
+        "damage_types": [
+          "fire"
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 7
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.kiln_grub.burst_kiln": {
+    "name": "Burst Kiln",
+    "rank": 5,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "wounded"
+      ]
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 15,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": null
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 13
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "area": {
+      "shape": "sphere",
+      "size_ft": 25
+    }
+  },
+  "tianxia.gun.kiln_grub.one_perfect_bowl": {
+    "name": "One Perfect Bowl",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 16,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 14
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "target": {
+      "kind": "enemy",
+      "requires_state": "wounded"
+    }
+  },
+  "tianxia.gun.thirst_tick": {
+    "name": "Dry Mouth",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "formula": "pb",
+            "next": true,
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.thirst_tick.cracked_lips": {
+    "name": "Cracked Lips",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Cracked Lips",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "temp_hp_denied": true
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.thirst_tick.water_finder": {
+    "name": "Water Finder",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.thirst_tick.drink_deep": {
+    "name": "Drink Deep",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "state",
+            "applies_to": "target",
+            "name": "Drink Deep",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+              "healing_denied": true
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.thirst_tick.salt_lick": {
+    "name": "Salt Lick",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Salt Lick",
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "wis",
+                "on_fail": [
+                  {
+                    "type": "forced_movement",
+                    "applies_to": "target",
+                    "direction": "toward_center",
+                    "distance_ft": 10
+                  }
+                ],
+                "on_success": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.gun.thirst_tick.swallow_dust": {
+    "name": "Swallow Dust",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "on_fail": [
+          {
+            "type": "if_target_state",
+            "states": [
+              "wounded"
+            ],
+            "effects": [
+              {
+                "type": "healing",
+                "applies_to": "self",
+                "dice": {
+                  "count": 2,
+                  "sides": 8
+                }
+              }
+            ]
+          },
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 7,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "silenced",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.thirst_tick.dry_well": {
+    "name": "Dry Well",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Dry Well",
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "con",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 5,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "fire"
+                    ]
+                  },
+                  {
+                    "type": "state",
+                    "applies_to": "target",
+                    "name": "Drink Deep",
+                    "duration": "until_start_of_your_next_turn",
+                    "rule": {
+                      "healing_denied": true
+                    }
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "concentration": true,
+    "area": {
+      "shape": "sphere",
+      "size_ft": 20
+    }
+  },
+  "tianxia.gun.hearth_cricket": {
+    "name": "Keep the Coals",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "dice": {
+          "count": "$rank",
+          "sides": 6
+        },
+        "duration": "one_minute",
+        "next": true,
+        "damage_types": [
+          "fire",
+          "cold"
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.hand_warmer": {
+    "name": "Hand Warmer",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+      },
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "cold"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.tongs": {
+    "name": "Tongs",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "fire"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.hot_handle": {
+    "name": "Hot Handle",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Hot Handle",
+        "duration": "one_minute",
+        "once": true,
+        "received_melee_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.pass_the_coal": {
+    "name": "Pass the Coal",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "flat": 3,
+        "duration": "until_start_of_your_next_turn"
+      },
+      {
+        "type": "speed",
+        "applies_to": "self",
+        "amount": -5,
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.sweat_it_out": {
+    "name": "Sweat It Out",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "poisoned"
+      },
+      {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+          "count": 5,
+          "sides": 8
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.hearth_cricket.winter_kitchen": {
+    "name": "Winter Kitchen",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "resistance",
+        "applies_to": "allies_in_area",
+        "damage_types": [
+          "fire",
+          "cold"
+        ],
+        "duration": "one_minute"
+      },
+      {
+        "type": "temp_hp",
+        "applies_to": "allies_in_area",
+        "dice": {
+          "count": 2,
+          "sides": 8
+        },
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gun.ash_weevil": {
+    "name": "Dust the Trail",
+    "rank": 1,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Dust the Trail",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+          "ranged_attacked_with": "DISADVANTAGE"
+        }
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 5
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.ash_weevil.backtrack": {
+    "name": "Backtrack",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.ash_weevil.cold_bed": {
+    "name": "Cold Bed",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ]
+  },
+  "tianxia.gun.ash_weevil.grey_coat": {
+    "name": "Grey Coat",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "invisible",
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.ash_weevil.dust_print": {
+    "name": "Dust Print",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 3,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "read_creature",
+            "applies_to": "target",
+            "facts": [
+              "size",
+              "speeds"
+            ]
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Ash Print",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.ash_weevil.hot_pursuit": {
+    "name": "Hot Pursuit",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 30,
+        "now": true,
+        "no_oa": true,
+        "prefer_distance": true,
+        "closer": true
+      },
+      {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "invisible",
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Ash Print"
+    }
+  },
+  "tianxia.gun.ash_weevil.cold_caravan": {
+    "name": "Cold Caravan",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "condition",
+        "applies_to": "allies_in_area",
+        "condition": "invisible",
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "emanation",
+      "size_ft": 30
+    }
+  },
+  "tianxia.gun.brand_ant": {
+    "name": "Warm Grip",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+          "resistances",
+          "hp"
+        ]
+      },
+      {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Iron Brand",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 3
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.brand_ant.other_end": {
+    "name": "Other End",
+    "rank": 2,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$less",
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Iron Brand",
+            "duration": "one_minute"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.brand_ant.still_smoking": {
+    "name": "Still Smoking",
+    "rank": 2,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    }
+  },
+  "tianxia.gun.brand_ant.red_handle": {
+    "name": "Red Handle",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": []
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Iron Brand"
+    }
+  },
+  "tianxia.gun.brand_ant.hot_trail": {
+    "name": "Hot Trail",
+    "rank": 3,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 6,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Iron Brand"
+    }
+  },
+  "tianxia.gun.brand_ant.pass_the_iron": {
+    "name": "Pass the Iron",
+    "rank": 4,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": []
+  },
+  "tianxia.gun.brand_ant.caught_red_handed": {
+    "name": "Caught Red-Handed",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 10,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+              "kind": "attack",
+              "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy",
+      "requires_mark": "Iron Brand"
+    }
+  },
+  "tianxia.gun.mourning_match": {
+    "name": "Strike Both Ends",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "attack",
+        "applies_to": "target",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ],
+            "formula": "key_ability_modifier"
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          },
+          {
+            "type": "condition",
+            "applies_to": "self",
+            "condition": "blinded",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 90
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.mourning_match.next_of_kin": {
+    "name": "Next of Kin",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "rider_damage_state",
+        "applies_to": "target",
+        "name": "Next of Kin",
+        "duration": "one_minute",
+        "once": true,
+        "received_damage": [
+          {
+            "type": "healing",
+            "applies_to": "target",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            }
+          },
+          {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+              "count": 2,
+              "sides": 8
+            }
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally",
+      "other_ally": true
+    }
+  },
+  "tianxia.gun.mourning_match.pinch_out": {
+    "name": "Pinch Out",
+    "rank": 4,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+          "fire"
+        ],
+        "duration": "until_start_of_your_next_turn"
+      },
+      {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "dice": {
+          "count": 4,
+          "sides": 8
+        },
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 6
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self"
+    }
+  },
+  "tianxia.gun.mourning_match.wake_lights": {
+    "name": "Wake Lights",
+    "rank": 4,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "healing",
+        "applies_to": "allies_in_area",
+        "dice": {
+          "count": 6,
+          "sides": 8
+        }
+      },
+      {
+        "type": "remove_condition",
+        "applies_to": "allies_in_area",
+        "condition": "prone"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 10
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per scene",
+    "area": {
+      "shape": "emanation",
+      "size_ft": 60
+    }
+  },
+  "tianxia.gun.mourning_match.funeral_walk": {
+    "name": "Funeral Walk",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Funeral Walk",
+        "triggers": [
+          {
+            "on": [
+              "start"
+            ],
+            "who": "any",
+            "effects": [
+              {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "dex",
+                "on_fail": [
+                  {
+                    "type": "damage",
+                    "applies_to": "target",
+                    "dice": {
+                      "count": 7,
+                      "sides": 8
+                    },
+                    "damage_types": [
+                      "fire"
+                    ]
+                  }
+                ],
+                "on_success": [
+                  {
+                    "type": "half_damage",
+                    "applies_to": "target"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 11
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "minutes",
+      "amount": 1
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": 90
+    },
+    "concentration": true
+  },
+  "tianxia.gun.mourning_match.share_a_pyre": {
+    "name": "Share a Pyre",
+    "rank": 5,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "bloodied"
+      ]
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "con",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 14,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 14
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "area": {
+      "shape": "sphere",
+      "size_ft": 10
+    }
+  },
+  "tianxia.gun.mourning_match.last_mourner": {
+    "name": "Last Mourner",
+    "rank": 5,
+    "activation": {
+      "economy": "action"
+    },
+    "effects": [
+      {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 16,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+              "count": 4,
+              "sides": 8
+            }
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 15
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "use_limit": "once per long rest",
+    "target": {
+      "kind": "enemy",
+      "requires_state": "hurt_team"
+    }
+  },
+  "tianxia.gun.tongs_crab": {
+    "name": "Between the Claws",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "hp_cost",
+        "applies_to": "self",
+        "amount": 2,
+        "unreducible": true
+      },
+      {
+        "type": "mark",
+        "applies_to": "self",
+        "mark": "Heat",
+        "duration": "one_minute"
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Between the Claws",
+        "duration": "one_minute",
+        "once": true,
+        "requires_mark": "Heat",
+        "dealt_melee_hit": [
+          {
+            "type": "spend_mark",
+            "applies_to": "self",
+            "mark": "Heat"
+          },
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": "$rank",
+              "sides": 6
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.tongs_crab.cold_end": {
+    "name": "Cold End",
+    "rank": 1,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "marked Heat"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Heat"
+      },
+      {
+        "type": "speed",
+        "applies_to": "target",
+        "amount": -15,
+        "duration": "until_start_of_your_next_turn"
+      },
+      {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 1
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "enemy"
+    }
+  },
+  "tianxia.gun.tongs_crab.temper": {
+    "name": "Temper",
+    "rank": 1,
+    "activation": {
+      "economy": "passive"
+    },
+    "effects": [],
+    "cost": []
+  },
+  "tianxia.gun.tongs_crab.quench": {
+    "name": "Quench",
+    "rank": 2,
+    "activation": {
+      "economy": "bonus_action"
+    },
+    "effects": [
+      {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "burning"
+      },
+      {
+        "type": "mark",
+        "applies_to": "self",
+        "mark": "Heat",
+        "duration": "one_minute"
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 2
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 30
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "ally_or_self",
+      "requires_state": "burning"
+    }
+  },
+  "tianxia.gun.tongs_crab.pass_it_down": {
+    "name": "Pass It Down",
+    "rank": 2,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "marked Heat"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Heat"
+      },
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 5,
+              "sides": 8
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "burning",
+            "duration": "until_start_of_your_next_turn"
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 4
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "line",
+      "size_ft": 40
+    }
+  },
+  "tianxia.gun.tongs_crab.too_hot_to_hold": {
+    "name": "Too Hot to Hold",
+    "rank": 3,
+    "activation": {
+      "economy": "bonus_action",
+      "needs": [
+        "marked Heat"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Heat"
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Too Hot to Hold",
+        "duration": "one_minute",
+        "once": true,
+        "dealt_melee_hit": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 7,
+              "sides": 6
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "rider_damage_state",
+        "applies_to": "self",
+        "name": "Scald",
+        "duration": "one_minute",
+        "once": true,
+        "own_turn_start": [
+          {
+            "type": "damage",
+            "applies_to": "self",
+            "dice": {
+              "count": 2,
+              "sides": 6
+            },
+            "damage_types": [
+              "fire"
+            ]
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 5
+        }
+      ]
+    ],
+    "range": {
+      "kind": "self"
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "target": {
+      "kind": "self"
+    }
+  },
+  "tianxia.gun.tongs_crab.a_whole_fire": {
+    "name": "A Whole Fire",
+    "rank": 5,
+    "activation": {
+      "economy": "action",
+      "needs": [
+        "marked Heat"
+      ]
+    },
+    "effects": [
+      {
+        "type": "spend_mark",
+        "applies_to": "self",
+        "mark": "Heat"
+      },
+      {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "on_fail": [
+          {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+              "count": 11,
+              "sides": 10
+            },
+            "damage_types": [
+              "fire"
+            ]
+          },
+          {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 20
+          }
+        ],
+        "on_success": [
+          {
+            "type": "half_damage",
+            "applies_to": "target"
+          }
+        ]
+      }
+    ],
+    "cost": [
+      [
+        {
+          "resource": "nectar",
+          "amount": 12
+        }
+      ]
+    ],
+    "range": {
+      "kind": "feet",
+      "feet": 60
+    },
+    "duration": {
+      "kind": "instant"
+    },
+    "area": {
+      "shape": "sphere",
+      "size_ft": 20
+    },
+    "use_limit": "once per scene"
+  }
+}

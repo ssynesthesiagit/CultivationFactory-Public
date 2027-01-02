@@ -784,26 +784,26 @@
          "force"
         ],
         "dice": {
-         "count": 5,
+         "count": 7,
          "sides": 8
         },
         "dice_by_cl": [
          [
           1,
           9,
-          5,
+          7,
           8
          ],
          [
           10,
           14,
-          7,
+          9,
           8
          ],
          [
           15,
           40,
-          9,
+          12,
           8
          ]
         ]
@@ -844,26 +844,26 @@
            "force"
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "dice_by_cl": [
            [
             1,
             9,
-            5,
+            7,
             8
            ],
            [
             10,
             14,
-            7,
+            9,
             8
            ],
            [
             15,
             40,
-            9,
+            12,
             8
            ]
           ]
@@ -1902,7 +1902,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 6,
              "sides": 8
             },
             "damage_types": [
@@ -1913,7 +1913,7 @@
              [
               1,
               14,
-              5,
+              6,
               8
              ],
              [
@@ -4085,7 +4085,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 5,
+         "count": 13,
          "sides": 10
         },
         "damage_types": [
@@ -4306,9 +4306,23 @@
            "force"
           ],
           "dice": {
-           "count": 7,
+           "count": 8,
            "sides": 8
-          }
+          },
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ]
          }
         ]
        },
@@ -4337,11 +4351,25 @@
      {
       "type": "object_damage",
       "dice": {
-       "count": 7,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
        "force"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
       ]
      }
     ]

@@ -4113,7 +4113,7 @@
       },
       "repeat_save": {
        "ability": "cha",
-       "when": "end_of_turn"
+       "when": "end"
       }
      }
     ],
@@ -7732,7 +7732,7 @@
       "speed_delta": -15,
       "repeat_save": {
        "ability": "con",
-       "when": "end_of_turn"
+       "when": "end"
       }
      }
     ],
@@ -7794,7 +7794,7 @@
             "speed_delta": -15,
             "repeat_save": {
              "ability": "con",
-             "when": "end_of_turn"
+             "when": "end"
             }
            }
           ],
@@ -7845,7 +7845,7 @@
         "speed_delta": -15,
         "repeat_save": {
          "ability": "con",
-         "when": "end_of_turn"
+         "when": "end"
         }
        }
       ],
@@ -8243,7 +8243,7 @@
           },
           "repeat_save": {
            "ability": "con",
-           "when": "end_of_turn"
+           "when": "end"
           }
          }
         ],

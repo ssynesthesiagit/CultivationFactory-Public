@@ -48,7 +48,7 @@ Place **1 external Pressure Anchor** (`2` with *Anchored Passage*) on a willing 
 ## Mortal Realm Talents (CL 1+)
 
 ### Impact & Anchor Talents
-- **Shockwave (Action, Origin: Self or Anchor within 60 ft, 10-ft sphere, enemies only, 2 CP):** Strength save: **Fail** = **`3d8` Force/Bludgeoning** (`5d8` CL 5, `7d8` CL 10, `9d8` CL 15) and pushed **10 feet**; **Success** = half damage only.
+- **Shockwave (Action, Origin: Self or Anchor within 60 ft, 10-ft sphere, enemies only, 2 CP):** Strength save: **Fail** = **`3d8` Force/Bludgeoning** (`6d8` CL 5, `7d8` CL 10, `9d8` CL 15) and pushed **10 feet**; **Success** = half damage only.
 - **Hammerfall *(Impact Augment, +1 CP)*:** `+5 ft` push on *Impact*, `+PB` Bludgeoning on wall collision, and Strength save or fall **Prone**.
 - **Sundering Pressure *(Impact Augment, +1 CP)*:** Deal **`+2` extra damage dice** vs objects, structures, Barriers, and Constructs, ignoring mundane hardness and ordinary Resistance on objects and structures.
 - **Body-Conducted Impact (1/turn on melee hit, 1 CP):** Push 5 ft, add **`+PB` Force or Bludgeoning**, or deal double damage to an object/Barrier.
@@ -73,13 +73,13 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 
 ### Ground-Answering Palm & Cascading Collision *(Impact)*
 **Prerequisite:** CL 5+
-- **Ground-Answering Palm (Action, CL 7+, 30-ft × 5-ft line along connected surface from Self/Anchor, 3 CP):** Dexterity save: **Fail** = **`5d8` Force/Bludgeoning** (`7d8` CL 10, `9d8` CL 15) and fall **Prone**; **Success** = half damage.
+- **Ground-Answering Palm (Action, CL 7+, 30-ft × 5-ft line along connected surface from Self/Anchor, 3 CP):** Dexterity save: **Fail** = **`7d8` Force/Bludgeoning** (`8d8` CL 10, `10d8` CL 15) and fall **Prone**; **Success** = half damage.
 - **Cascading Collision (*Hammerfall*, CL 7+, +2 CP):** Slamming a pushed foe into another creature deals **`3d8 + key mod` Bludgeoning** (`4d8` CL 10, `5d8` CL 15) and knocks both **Prone** on failed Strength saves (half damage on pass).
 
 ### Compression Field, Pressure Pin & Force Wall
 **Prerequisite:** CL 5+ | **Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
-- **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`4d8` Force** (`6d8` CL 10, `8d8` CL 15) and lose 10 ft Speed (half damage on success).
-- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`5d8` Force** (`7d8` CL 10, `9d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` CL 10, `8d8` CL 15) and lose 10 ft Speed (half damage on success).
+- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
 - **Force Wall (Origin: Self/Anchor):** Raise up to **30 ft long × 10 ft high** contiguous 5-ft Force panels (`AC 15 + PB`, `HP 6 × CL` per panel, Immune to Poison and Psychic damage).
 
 ### Force Mantle, Anchored Passage & Rising Step
@@ -96,13 +96,13 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **You:** Every solid surface in the aura acts as your **Pressure Anchor**; use *Pressure Step* for **0 CP** once per turn.
 - **Allies:** Advantage vs forced movement/Prone, reduce fall/collision damage by `PB`, and step 5 ft freely when missed in melee.
-- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`5d8` Force or Bludgeoning** (`7d8` CL 15) plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success).
+- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`7d8` Force or Bludgeoning** (`9d8` CL 15) plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success).
 
 ### Invisible Mountain, Rampart of Still Air & Meridian of Impact
 **Prerequisite:** CL 10+ | **Action** | **Origin:** Self or Anchor within 90–120 ft
-- **Invisible Mountain (*Compression Field*, centered on self or a Pressure Anchor within 90 ft, 20-ft sphere, Conc 1 min, 7 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` at CL 15–20), fall **Prone**, and cannot fly higher (half damage on success).
+- **Invisible Mountain (*Compression Field*, centered on self or a Pressure Anchor within 90 ft, 20-ft sphere, Conc 1 min, 7 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`7d8` Force** (`8d8` at CL 15–20), fall **Prone**, and cannot fly higher (half damage on success).
 - **Rampart of Still Air (*Force Wall*, Conc 1 min, 7 CP):** Hemispherical dome or sphere up to **15-ft radius** (`AC 16 + PB`, `HP 8 × CL`, Resistance to all damage except Force/Void).
-- **Meridian of Impact (*Ground-Answering Palm*, 60-ft × 10-ft line, 6 CP):** Dexterity save: **Fail** = **`8d8` Force/Bludgeoning** and **Prone** (double vs structures/Barriers); **Success** = half damage.
+- **Meridian of Impact (*Ground-Answering Palm*, 60-ft × 10-ft line, 6 CP):** Dexterity save: **Fail** = **`11d8` Force/Bludgeoning** (`14d8` CL 15) and **Prone** (double vs structures/Barriers); **Success** = half damage.
 
 ### Kinetic Reservoir, Unbroken Brace & Rebounding Passage
 **Prerequisite:** CL 10+
@@ -118,11 +118,11 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Become the immovable answer to all physical pressure:
 - **Fly Speed 60 feet (Hover)** via directional pressure; **`+3 AC`**; **Resistance** to Bludgeoning, Piercing, Slashing, and Force; **Advantage** vs forced movement and Prone.
-- *Impact* deals **`6d10 + key mod` Force or Bludgeoning** and pushes **15 feet** automatically; *Counterpressure* costs **0 CP** once per round and grants **`2 × PB` Temp HP** when cushioning damage.
+- *Impact* deals **`8d10 + key mod` Force or Bludgeoning** and pushes **15 feet** automatically; *Counterpressure* costs **0 CP** once per round and grants **`2 × PB` Temp HP** when cushioning damage.
 
 ### Heaven-Crushing Palm, Unanswerable Rampart & Ten Thousand Rebounds
 **Prerequisite:** CL 15+
-- **Heaven-Crushing Palm (*Hammerfall*, Action, 120 ft, 30-ft sphere, 12 CP, 1/LR):** Enemies, objects, structures, and Barriers make Strength saves (or take direct impact): **Fail** = **`15d10` Force/Bludgeoning**, pushed **25 feet**, and knocked **Prone**; **Success** = half damage only. Objects, structures, and Barriers take **double damage**.
+- **Heaven-Crushing Palm (*Hammerfall*, Action, 120 ft, 30-ft sphere, 12 CP, 1/LR):** Enemies, objects, structures, and Barriers make Strength saves (or take direct impact): **Fail** = **`20d10` Force/Bludgeoning**, pushed **25 feet**, and knocked **Prone**; **Success** = half damage only. Objects, structures, and Barriers take **double damage**.
 - **Unanswerable Rampart (*Rampart of Still Air*, Reaction, 120 ft, 10 CP, 1/SR):** Instantly erect a **60-ft × 30-ft** sovereign Barrier (`AC 18 + PB`, `HP 12 × CL`) before an incoming attack, breath weapon, or cone resolves—blocking it outright if the wall survives.
 - **Ten Thousand Rebounds (*Kinetic Reservoir*, +6 CP when activating *Counterpressure*, 1/LR — rides the same Reaction):** Until the start of your next turn, the first time **each** enemy deals physical damage to you or any ally within 30 feet, it saves (Strength) or takes **`6d8` Force** and is blasted **15 feet** away (half damage on success).
 

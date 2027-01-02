@@ -713,6 +713,24 @@ def unweave_patterns(ctx: Any, row: dict[str, Any]) -> None:
     _sweep(ctx, row, cell)
 
 
+PIECES = {"select": "any", "kinds": ["any"], "spares_secret": True}
+
+
+def patterns_on(engine: Any, holder: Any) -> list[tuple[str, Any]]:
+    """(kind, item) for each pattern on that creature, one for everything the same use of a technique put there."""
+    from .effect_endings import found
+
+    every: dict[Any, tuple[str, Any]] = {}
+    for kind, _, item in found(engine, holder, PIECES):
+        every.setdefault((item.source_definition_id, item.source_actor_id), (kind, item))
+    return list(every.values())
+
+
+def given_up(actor: Any, maker: Any, item: Any) -> bool:
+    """What the computer lets go of: all that a foe made, and its own side's marks, but not its side's other holds."""
+    return maker is None or maker.team_id != actor.team_id or ".mark." in str(getattr(item, "condition_id", ""))
+
+
 def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     """Every area within the ability's radius of the aimed square at once, and with ``creatures`` every effect a technique
     left on those standing there. A printed check is rolled once and measured against each one's own DC (``each``: rolled
@@ -720,16 +738,18 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
     this many; ``on_failure`` "suppress": what holds is quiet for 1 round; ``feedback``: {"dice", "most", "ability",
     "on_fail", "on_success"}: what a maker suffers for each of its patterns undone; ``steps`` lowers the Severity of weather by
     that many and ends what has none left; ``severity``: only weather of that Severity or worse.
-    ``area_name`` restricts the sweep to the user's own areas of that name, e.g. "fog"."""
-    from . import effect_endings, typed_executor
+    ``area_name`` restricts the sweep to the user's own areas of that name, e.g. "fog". ``creatures`` "target": only what
+    hangs on the ability's target, no areas. ``own_side`` "free": what the user's side made comes loose without a check.
+    ``per_unit`` and ``effects``: what follows, with more dice for each pattern undone."""
+    from . import effect_endings, resource_costs, typed_executor
     from .on_hit_data import roll_aspect
 
     engine, actor, check = ctx.engine, ctx.actor, row.get("check") or {}
     radius = int(row.get("radius_ft") or (ctx.typed.get("area") or {}).get("size_ft") or 0) // engine.grid.square_size_ft
     near = lambda c: max(abs(c.x - cell.x), abs(c.y - cell.y)) <= radius
-    pieces = {"select": "any", "kinds": ["any"], "spares_secret": True}
     patterns: dict[str, dict[str, Any]] = {}
-    for zone in zones.owned(engine, actor, row["area_name"]) if row.get("area_name") else zones.typed_zones(engine):
+    on_target = row.get("creatures") == "target"
+    for zone in () if on_target else zones.owned(engine, actor, row["area_name"]) if row.get("area_name") else zones.typed_zones(engine):
         if _stored(engine, zone) and zone.active and zone.owner_id != zones.MAP_OWNER and any(near(c) for c in zone.affected_cells) \
                 and (not row.get("aspect") or row["aspect"] in _aspect(engine, zone)) \
                 and ((zone.trigger_profile.get("profile") or {}).get("severity") or 0) >= (row.get("severity") or 0):
@@ -738,25 +758,25 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
                 dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
                                                int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), dc)
             patterns[zone.zone_id] = {"zone": zone, "maker": zone.owner_id, "dc": dc, "label": _label(engine, zone)}
-    for holder in engine.state.actors.values() if row.get("creatures") else ():
-        if holder.active and near(holder.position):
-            for kind, _, item in effect_endings.found(engine, holder, pieces):
-                patterns.setdefault(f"{holder.entity_id}:{item.source_definition_id}:{item.source_actor_id}", {
+    for holder in [ctx.target] if on_target else engine.state.actors.values() if row.get("creatures") else ():
+        if on_target or holder.active and near(holder.position):
+            for kind, item in patterns_on(engine, holder):
+                patterns[f"{holder.entity_id}:{item.source_definition_id}:{item.source_actor_id}"] = {
                     "holder": holder, "item": item, "maker": item.source_actor_id, "dc": effect_endings._dc(ctx, item, check),
-                    "label": f"{effect_endings.name(item, kind)} on {holder.display_name}"})
+                    "label": f"{effect_endings.name(item, kind)} on {holder.display_name}"}
     makers = {key: engine.state.actors.get(str(found["maker"])) for key, found in patterns.items()}
     if row.get("hostile"):
         patterns = {key: found for key, found in patterns.items() if makers[key] is not None and opposed(makers[key], actor)}
     if not patterns:
         ctx.rider(f"{ctx.action.display_name}: nothing there that it can end.")
-        return
-    if row.get("count"):
+    if row.get("count") and patterns:
         from .needle import CHOICE, ask, checkpoint_id
         from .target_selection import target_count
 
         most = min(target_count(ctx, row), len(patterns))
         chosen = ask(engine, ctx.intent, checkpoint_id(engine, "unweave", ctx.source), actor, CHOICE + "unweave", list(patterns),
-                     labels={key: found["label"] for key, found in patterns.items()}, maximum=most, default_count=most,
+                     labels={key: found["label"] for key, found in patterns.items()}, maximum=most, default_count=most, allow_decline=True,
+                     automatic_options=[key for key, found in patterns.items() if given_up(actor, makers[key], found.get("item"))],
                      name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: choose up to {most} patterns to unravel.")
         patterns = {key: patterns[key] for key in chosen}
     shared = None if row.get("each") else {}
@@ -765,12 +785,13 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
         foe = found.get("zone") or found["item"]
         if not can_dispel(engine, ctx.numbers, foe):
             continue
-        beaten = not check or roll_aspect(ctx, check["name"], found["dc"], check, foe=foe, shared=shared).total >= found["dc"]
         zone, maker = found.get("zone"), makers[key]
+        beaten = not check or row.get("own_side") == "free" and maker is not None and maker.team_id == actor.team_id \
+            or roll_aspect(ctx, check["name"], found["dc"], check, foe=foe, shared=shared).total >= found["dc"]
         if not beaten and row.get("on_failure") != "suppress":
             continue
         if zone is None:
-            effect_endings.end_pattern(ctx, found["holder"], pieces, found["item"], beaten)
+            effect_endings.end_pattern(ctx, found["holder"], PIECES, found["item"], beaten)
         elif beaten:
             profile = zone.trigger_profile.get("profile") or {}
             left = (profile.get("severity") or 0) - row["steps"] if row.get("steps") else 0
@@ -796,6 +817,8 @@ def _sweep(ctx: Any, row: dict[str, Any], cell: Any) -> None:
             typed_executor.run_effects(replace(ctx, targets=[maker], target=maker), [{
                 "type": "save", "ability": back["ability"], "dc": "technique_save_dc", "on_success": [{"type": "half_damage"}, *copy.deepcopy(back.get("on_success") or [])],
                 "on_fail": [{"type": "damage", "dice": dice, "damage_types": back["damage_types"]}, *copy.deepcopy(back.get("on_fail") or [])]}])
+    if row.get("per_unit"):
+        resource_costs.scaled(ctx, row, sum(undone.values()))
 
 
 def suppress_area_apply(ctx: Any, row: dict[str, Any]) -> None:

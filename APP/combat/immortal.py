@@ -52,10 +52,10 @@ def divinities() -> dict[str, dict[str, Any]]:
 
 
 def art_slots(sheet):
-    from factory_authoring.path_access import gu_only
+    from factory_authoring.path_access import gun_only
     identity = sheet["identity"]
     places = max(0, identity["cultivation_level"] - 14)
-    return (0, places) if gu_only(identity.get("path_ids")) else (places + sheet.get("immortal_art_slots", 0), 0)
+    return (0, places) if gun_only(identity.get("path_ids")) else (places + sheet.get("immortal_art_slots", 0), 0)
 
 
 def partners(key: str, cl: int) -> set[str]:

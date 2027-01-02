@@ -80,7 +80,7 @@ def _damage_rows(node):
             yield from _damage_rows(value)
 
 
-def test_meridian_nail_prints_four_d8_plus_key_modifier():
+def test_meridian_nail_prints_five_d8_plus_key_modifier():
     """The printed hit the Metal talent promises: `4d8 + key mod` Piercing (bible 46_metal.md line 66).
 
     The engine test above only watches the seal choices, so a silent edit to the damage
@@ -89,16 +89,16 @@ def test_meridian_nail_prints_four_d8_plus_key_modifier():
     hits = list(_damage_rows({'e': AUTH[N]['effects']}))
     hit, pulled_out = hits  # pulling the nail out costs 1d8
     assert pulled_out['applies_to'] == 'self' and pulled_out['dice']['sides'] == 8
-    assert hit['dice']['count'] == 4 and hit['dice']['sides'] == 8
+    assert hit['dice']['count'] == 5 and hit['dice']['sides'] == 8
     assert hit['dice']['bonus_formula'] == 'key_ability_modifier'
     assert hit['damage_types'] == ['piercing']
 
 
-def test_iron_filings_cloud_prints_three_d8_slashing_in_a_fifteen_foot_aspect():
-    """`3d8` Slashing, 15-ft radius, 60 ft (bible 46_metal.md line 65)."""
+def test_iron_filings_cloud_prints_four_d8_slashing_in_a_fifteen_foot_aspect():
+    """`4d8` Slashing, 15-ft radius, 60 ft (bible 46_metal.md line 65)."""
     cloud = AUTH[C]
     assert cloud['area']['shape'] == 'sphere' and cloud['area']['size_ft'] == 15
     assert cloud['area']['centered_on_self'] is False and cloud['range'] == {'kind': 'feet', 'feet': 60}
     (damage,) = list(_damage_rows(cloud['effects']))
     assert damage['damage_types'] == ['slashing']
-    assert damage['dice']['count'] == 3 and damage['dice']['sides'] == 8
+    assert damage['dice']['count'] == 4 and damage['dice']['sides'] == 8

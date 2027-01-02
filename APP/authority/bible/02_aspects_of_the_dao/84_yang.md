@@ -59,7 +59,7 @@ When a marked subject acts, spend its mark for one response:
 - **Sunlit Opening:** When *Complete Aim* brings a hit or failed save, the next attack against that foe has **Advantage**.
 - **Overbright Trail:** *Overexpose* / *Overcommit Step* leaves glowing dust so the foe cannot benefit from nonmagical concealment within 60 ft until your next turn.
 - **Furnace Backlash *(1 CP on Overheat Force)*:** Con save or target loses **Reactions** until its next turn.
-- **Kindle the Wounded Breath *(Bonus Action, 60 ft, 2 CP, 1/SR per ally)*:** Ally with ≥1 HP gains a **Kindled Mark** and heals **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15).
+- **Kindle the Wounded Breath *(Bonus Action, 60 ft, 2 CP, 1/SR per ally)*:** Ally with ≥1 HP gains a **Kindled Mark** and heals **`2d8 + key mod`** (`3d8` CL 10, `4d8` CL 15).
 - **Summer Pressure & No Shelter for Stagnation:** Spend your own Kindled Mark for Bright Light and Cold Resistance until your turn. Against an unmoved foe add `PB` to *Overheat Force* or `−10 ft` Speed to *Overcommit Step*.
 
 ---
@@ -72,9 +72,13 @@ When a marked subject acts, spend its mark for one response:
 - **Seal-Breaking Warmth *(2 CP on Complete Resolve/Step)*:** Ally immediately repeats a save to end **Restrained, Paralyzed, Stunned, Speed-reduction, or Reaction-lock** (`+PB` Temp HP even on fail).
 - **Radiant Overpressure *(2 CP on spending Overkindled Mark)*:** Target glows with 10-ft Bright Light—cannot benefit from **Invisibility** until your next turn.
 - **Force Completion *(2 CP on Complete Force)*:** Push 1 damaged foe **10 feet** away from the attacker (Str save if >1 size larger).
-- **Unfinished Bloom *(Action, 60 ft, 10-ft radius, Conc 1 min, 3 CP)*:** Swell living ground with summer Qi—either **Grasping Bloom** (Difficult Terrain + `3d8` Radiant/Piercing (`5d8` CL 10, `7d8` CL 15) to foes starting turn inside) or **Ripening Bloom** (allies starting inside gain `PB` Temp HP and `+5 ft` Speed).
+- **Unfinished Bloom *(Action, 60 ft, 10-ft radius, Conc 1 min, 3 CP)*:** Swell living ground with summer Qi—either **Grasping Bloom** (Difficult Terrain + `4d8` Radiant/Piercing (`5d8` CL 10, `7d8` CL 15) to foes starting turn inside) or **Ripening Bloom** (allies starting inside gain `PB` Temp HP and `+5 ft` Speed).
 - **Solar Pursuit *(2 CP on Overexpose)*:** Track the target's exact direction within **300 feet** even through Invisibility or Stealth until end of next turn.
 - **Completing Flame Mantle *(Bonus Action, Conc 1 min, 4 CP)*:** Self-Kindling also Kindles 1 ally within 10 ft; *Complete Force* deals Fire/Radiant/Force; melee attackers hitting you and creatures starting their turn Grappling you take **`PB + key mod` Fire or Radiant** damage.
+
+### Twice Before Noon *(Kindled)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+You or a willing creature burns two days in one. Its Speed is doubled, and on each of its turns it has one more Action, for a single weapon or unarmed attack (two at CL 10) or to Dash, Disengage or Hide. Each turn it uses that Action, its heat rises by one, up to four. The attacks of that Action deal **`1d8`** more Fire damage for each heat it already carried. When the art ends, for whatever reason, it takes `1d8` Fire damage for each heat.
 
 ---
 
@@ -84,15 +88,19 @@ When a marked subject acts, spend its mark for one response:
 **Prerequisite:** CL 10+ | **Action** | **30-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - Your Mark Limit increases by **`+key mod`** (min 1).
 - 1/round when an ally hits inside the Domain, grant it a free **Kindled Mark**; 1/round spend a **second Rising Mark** inside the Domain.
-- Enemies starting turn inside take **`4d8` Fire/Radiant** (`6d8` CL 15) if bearing an Overkindled Mark.
+- Enemies starting turn inside take **`6d8` Fire/Radiant** (`8d8` CL 15) if bearing an Overkindled Mark.
 
 ### Core Noon Supremacy
 **Prerequisite:** CL 10+
 - **The Action Becomes More Real *(3 CP on spending Kindled Mark)*:** **Maximize** *Complete Force* damage dice, **maximize** *Complete Aim* die, extend *Complete Step* through start of next turn, or **maximize** *Complete Breath* healing.
-- **Meridian Overcompletion *(4 CP when spending Overkindled Mark on a foe that spent CP/slots/limited feature)*:** Con save or **`5d8` Fire/Radiant/Force** + **no Reactions** until its next turn (half damage on save).
-- **Life Refuses Closure *(Reaction within 60 ft when willing ally drops to 0 HP, 6 CP, 1/LR per ally)*:** Ally drops to **1 HP**, gains a **Kindled Mark**, `+10 ft` Speed, Advantage vs Frightened, and **`+2d8` Radiant** on its next hit.
+- **Meridian Overcompletion *(4 CP when spending Overkindled Mark on a foe that spent CP/slots/limited feature)*:** Con save or **`7d8` Fire/Radiant/Force** + **no Reactions** until its next turn (half damage on save).
+- **Life Refuses Closure *(Reaction within 60 ft when willing ally drops to 0 HP, 6 CP, 1/LR per ally)*:** Ally drops to **1 HP**, gains a **Kindled Mark**, `+10 ft` Speed, Advantage vs Frightened, and **`+3d8` Radiant** on its next hit.
 - **Noon Reveals the Hidden Work *(Action, 60-ft Emanation, Conc 1 min, 6 CP)*:** Flood 60 feet in bright magical light—any enemy Hiding, turning Invisible, or casting illusions/darkness automatically takes an **Overkindled Mark** and rolls saves against your Yang at Disadvantage.
 - **Summer Orders the Seed *(10-min Ritual, 24 hours, 5 CP)*:** Protect a seed, egg, wound, dormant talisman, or Formation node from rot/stagnation and learn what it needs to ripen.
+
+### Nothing Half Done *(Completion)*
+**Prerequisite:** CL 10+ | **Reaction** | **Range:** 60 ft | **Trigger:** You or an ally who bears your Kindled Mark damages a creature | **Cost:** 4 CP
+Spend that **Kindled Mark**. Against this creature the blow lands the way it was meant: up to ten of its damage dice, the lowest first, count as their highest number (fifteen dice at CL 15). What this adds is dealt in full, even if the blow was halved.
 
 ---
 
@@ -107,10 +115,10 @@ A blinding solar wheel blazes behind your head as unfinished motion snaps to glo
 
 ### Sovereign Completion Arts
 **Prerequisite:** CL 15+
-- **The Action Cannot Stay Small *(Reaction within 90 ft, spend Rising Mark, 9 CP, 1/SR)*:** On a **willing ally**, **double one damage/healing roll** (minimum **`+4d10` bonus Fire, Radiant, or Force damage** or `+4d10` HP) or add **`+5`** to an attack/save. On an **unwilling foe** (Con save), make its own attack/spell overextend—dealing **`8d10` Fire/Radiant** recoil, ending its turn's remaining movement, and giving any created/summoned effect from that action **Vulnerability to damage** until your next turn.
-- **No Seal Holds the Sun *(Action, 90 ft on Marked target, 9 CP, 1/LR)*:** Wis save or **shatter 1 non-Secret Barrier, prison, curse, lock, or suppressive effect** (`+8d10` Radiant burst to enemies within 15 ft).
-- **Dawn Commands the Fallen Breath *(Reaction within 60 ft when you/ally would die, 11 CP, 1/LR)*:** Drop to **1 HP** (`+30` Temp HP), stand free, gain a 1-min Kindled Mark, **`+20 ft` Speed**, Disadvantage on Opportunity Attacks, and **Advantage + `+4d10` Radiant** on next strike.
-- **Ten-Thousand Motions Become Noon *(Action, 120 ft, 60-ft radius, Conc 1 min, 11 CP, 1/LR)*:** Every ally starting turn inside gains a **Kindled Mark**; every Hidden/Invisible/obscured enemy gains an **Overkindled Mark** and takes **`7d8` Radiant** on turn start.
+- **The Action Cannot Stay Small *(Reaction within 90 ft, spend Rising Mark, 9 CP, 1/SR)*:** On a **willing ally**, **double one damage/healing roll** (minimum **`+4d10` bonus Fire, Radiant, or Force damage** or `+4d10` HP) or add **`+5`** to an attack/save. On an **unwilling foe** (Con save), make its own attack/spell overextend—dealing **`12d10` Fire/Radiant** recoil, ending its turn's remaining movement, and giving any created/summoned effect from that action **Vulnerability to damage** until your next turn.
+- **No Seal Holds the Sun *(Action, 90 ft on Marked target, 9 CP, 1/LR)*:** Wis save or **shatter 1 non-Secret Barrier, prison, curse, lock, or suppressive effect** (`+12d10` Radiant burst to enemies within 15 ft).
+- **Dawn Commands the Fallen Breath *(Reaction within 60 ft when you/ally would die, 11 CP, 1/LR)*:** Drop to **1 HP** (`+30` Temp HP), stand free, gain a 1-min Kindled Mark, **`+20 ft` Speed**, Disadvantage on Opportunity Attacks, and **Advantage + `+7d10` Radiant** on next strike.
+- **Ten-Thousand Motions Become Noon *(Action, 120 ft, 60-ft radius, Conc 1 min, 11 CP, 1/LR)*:** Every ally starting turn inside gains a **Kindled Mark**; every Hidden/Invisible/obscured enemy gains an **Overkindled Mark** and takes **`10d8` Radiant** on turn start.
 
 ---
 

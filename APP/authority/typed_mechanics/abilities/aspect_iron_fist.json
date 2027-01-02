@@ -1465,10 +1465,24 @@
        "bludgeoning"
       ],
       "dice": {
-       "count": 8,
+       "count": 10,
        "sides": 10
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        10,
+        10
+       ],
+       [
+        15,
+        40,
+        12,
+        10
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -4172,7 +4186,7 @@
            "bludgeoning"
           ],
           "dice": {
-           "count": 15,
+           "count": 25,
            "sides": 10
           },
           "formula": "key*2"
@@ -4210,7 +4224,7 @@
            "bludgeoning"
           ],
           "dice": {
-           "count": 10,
+           "count": 18,
            "sides": 10
           }
          },
@@ -4248,7 +4262,7 @@
              "bludgeoning"
             ],
             "dice": {
-             "count": 10,
+             "count": 18,
              "sides": 10
             }
            },

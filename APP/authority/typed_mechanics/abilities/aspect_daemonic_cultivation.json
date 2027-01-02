@@ -488,7 +488,7 @@
     "type": "damage_modifier",
     "applies_to": "self",
     "dice": {
-     "count": 4,
+     "count": 6,
      "sides": 10
     }
    }
@@ -4863,6 +4863,364 @@
       "count": 2
      }
     }
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.eat_the_good_arm_first_hunger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Eat the Good Arm First",
+      "count": 1,
+      "options": [
+       {
+        "label": "Eat its good arm",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "arm_eaten",
+          "condition_label": "The good arm is eaten: its weapon damage is halved",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "weapon_damage_halved": true
+          },
+          "repeat_save": {
+           "ability": "con",
+           "when": "end"
+          }
+         },
+         {
+          "type": "state",
+          "name": "eat_the_good_arm_first_arm",
+          "label": "You wear its arm: your hits deal 1d8 more Necrotic",
+          "applies_to": "self",
+          "duration": "concentration"
+         }
+        ]
+       },
+       {
+        "label": "Eat its legs",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "legs_eaten",
+          "condition_label": "The legs are eaten: its Speed is halved",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "speed_halved": true
+          },
+          "repeat_save": {
+           "ability": "con",
+           "when": "end"
+          }
+         },
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 15,
+          "duration": "concentration"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "eat_the_good_arm_first_new",
+    "label": "Eat the Good Arm First: swallow from your next turn on",
+    "applies_to": "self",
+    "duration": "turn"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "eat_the_good_arm_first_arm",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "condition": "arm_eaten",
+    "effects": [
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "condition": "legs_eaten",
+    "effects": [
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Eat the Good Arm First: Swallow",
+    "unless_state": "eat_the_good_arm_first_new",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "activation": {
+     "needs": [
+      "any_enemy arm_eaten|legs_eaten"
+     ]
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 500,
+      "requires_state": [
+       "arm_eaten|legs_eaten"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.devoured_essence"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.corruption"
+     },
+     {
+      "type": "end_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.it_has_to_eat_something_seed_hunger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 9,
+       "sides": 8,
+       "plus_formula": "points_6_corruption"
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        9,
+        8
+       ],
+       [
+        15,
+        40,
+        12,
+        8
+       ]
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "The Seed is loose",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "any_enemy marked The Seed is loose",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.corruption"
+     }
+    ]
    }
   ]
  }

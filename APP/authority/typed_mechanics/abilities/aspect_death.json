@@ -174,7 +174,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 13,
+       "count": 25,
        "count_formula": null,
        "sides": 10,
        "bonus": null,
@@ -819,7 +819,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "flat": 0,
@@ -831,19 +831,19 @@
        [
         1,
         9,
-        6,
+        8,
         8
        ],
        [
         10,
         14,
-        8,
+        11,
         8
        ],
        [
         15,
         40,
-        10,
+        14,
         8
        ]
       ]
@@ -933,19 +933,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ],
@@ -1072,7 +1072,7 @@
            "necrotic"
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "duration": "instant",
@@ -1080,13 +1080,13 @@
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -1174,7 +1174,7 @@
        "necrotic"
       ],
       "dice": {
-       "count": 1,
+       "count": 2,
        "sides": 8
       }
      }
@@ -1265,7 +1265,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           },
           "damage_types": [
@@ -1339,7 +1339,7 @@
        "necrotic"
       ],
       "dice": {
-       "count": 2,
+       "count": 4,
        "sides": 8
       }
      }
@@ -1396,7 +1396,7 @@
        "type": "damage",
        "applies_to": "target",
        "dice": {
-        "count": 3,
+        "count": 4,
         "sides": 8
        },
        "damage_types": [
@@ -1487,32 +1487,32 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         4,
-        3,
+        4,
         8
        ],
        [
         5,
         9,
-        5,
+        6,
         8
        ],
        [
         10,
         14,
-        7,
+        8,
         8
        ],
        [
         15,
         40,
-        9,
+        10,
         8
        ]
       ],
@@ -1952,7 +1952,7 @@
        "necrotic"
       ],
       "dice": {
-       "count": 1,
+       "count": 2,
        "sides": 8
       }
      }
@@ -2104,7 +2104,7 @@
     "type": "damage_modifier",
     "applies_to": "target",
     "dice": {
-     "count": 3,
+     "count": 4,
      "count_formula": null,
      "sides": 8,
      "bonus": null,
@@ -2413,7 +2413,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "flat": 0,
@@ -2425,13 +2425,13 @@
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        13,
         8
        ]
       ]
@@ -2501,7 +2501,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 8,
+       "count": 12,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -2522,7 +2522,7 @@
        [
         1,
         40,
-        8,
+        12,
         8
        ]
       ]
@@ -2747,19 +2747,19 @@
      [
       5,
       9,
-      3,
+      4,
       8
      ],
      [
       10,
       14,
-      5,
+      6,
       8
      ],
      [
       15,
       40,
-      7,
+      8,
       8
      ]
     ]
@@ -3311,26 +3311,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 9,
          "sides": 6
         },
         "dice_by_cl": [
          [
           1,
           9,
-          6,
+          9,
           6
          ],
          [
           10,
           14,
-          8,
+          10,
           6
          ],
          [
           15,
           40,
-          10,
+          13,
           6
          ]
         ],
@@ -3371,26 +3371,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 9,
          "sides": 6
         },
         "dice_by_cl": [
          [
           1,
           9,
-          6,
+          9,
           6
          ],
          [
           10,
           14,
-          8,
+          10,
           6
          ],
          [
           15,
           40,
-          10,
+          13,
           6
          ]
         ],
@@ -3472,7 +3472,7 @@
            "necrotic"
           ],
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "duration": "instant",
@@ -3480,7 +3480,7 @@
            [
             1,
             9,
-            4,
+            5,
             8
            ],
            [

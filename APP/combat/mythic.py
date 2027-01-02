@@ -74,7 +74,7 @@ def weights(sheet, mechanics):
 def daos(sheet: dict[str, Any], mechanics: dict[str, Any], cl: int) -> dict[str, tuple[str, ...]]:
     """The gifts each Aspect brings, the leading one first: all of the realm for it, one realm less for an Aspect with a quarter of
     the talents, the Mark alone for one with a tenth. A creature has the practice of its body instead of talents."""
-    if "gu" in sheet:
+    if "gun" in sheet:
         from .living_sources import PATH
         if sheet.get("land", {}).get("open") != "Dao" or not any(
                 k != PATH and v >= 21 for k, v in sheet["identity"].get("path_levels", {}).items()):
@@ -137,7 +137,7 @@ class Dao:
         self.ids, self.mechanics, self.cl, self.names, self.daos = ids, mechanics, cl, names, daos(sheet, mechanics, cl)
         self.paths = set((sheet.get("identity") or {}).get("path_ids") or [])
         ways = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids", [])
-        self.travel = ("gu" not in sheet or bool(self.daos)) and cl >= 21 and (bool({"tianxia.aspect.space", "tianxia.aspect.stars"}.intersection(ways))
+        self.travel = ("gun" not in sheet or bool(self.daos)) and cl >= 21 and (bool({"tianxia.aspect.space", "tianxia.aspect.stars"}.intersection(ways))
                                     or any("TRANSPORT" in (art["dao"], art["second_dao"]) for art in designs(sheet)))
         self.texts = {}
         aspects = list(self.daos)

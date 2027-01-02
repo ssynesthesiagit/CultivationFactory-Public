@@ -599,7 +599,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 8,
+       "count": 11,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -619,13 +619,13 @@
        [
         1,
         14,
-        8,
+        11,
         8
        ],
        [
         15,
         40,
-        10,
+        13,
         8
        ]
       ]
@@ -1163,24 +1163,24 @@
          [
           1,
           9,
-          5,
+          7,
           8
          ],
          [
           10,
           14,
-          7,
+          8,
           8
          ],
          [
           15,
           40,
-          9,
+          10,
           8
          ]
         ],
         "dice": {
-         "count": 5,
+         "count": 7,
          "sides": 8
         }
        },
@@ -1267,24 +1267,24 @@
            [
             1,
             9,
-            5,
+            7,
             8
            ],
            [
             10,
             14,
-            7,
+            8,
             8
            ],
            [
             15,
             40,
-            9,
+            10,
             8
            ]
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           }
          },
@@ -1352,24 +1352,24 @@
          [
           1,
           9,
-          5,
+          7,
           8
          ],
          [
           10,
           14,
-          7,
+          8,
           8
          ],
          [
           15,
           40,
-          9,
+          10,
           8
          ]
         ],
         "dice": {
-         "count": 5,
+         "count": 7,
          "sides": 8
         }
        },
@@ -1611,7 +1611,7 @@
              "type": "damage",
              "applies_to": "target",
              "dice": {
-              "count": 4,
+              "count": 5,
               "sides": 8
              },
              "damage_types": [
@@ -2400,20 +2400,20 @@
            "poison"
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "dice_by_cl": [
            [
             1,
             14,
-            5,
+            7,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -2623,7 +2623,7 @@
          "type": "healing",
          "applies_to": "target",
          "dice": {
-          "count": 2,
+          "count": 3,
           "sides": 8
          }
         }
@@ -2796,19 +2796,19 @@
      [
       5,
       9,
-      2,
+      3,
       10
      ],
      [
       10,
       14,
-      3,
+      4,
       10
      ],
      [
       15,
       40,
-      4,
+      5,
       10
      ]
     ]
@@ -2944,7 +2944,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "count_formula": null,
        "sides": 6,
        "bonus": null,
@@ -2964,19 +2964,19 @@
        [
         1,
         9,
-        4,
+        5,
         6
        ],
        [
         10,
         14,
-        6,
+        8,
         6
        ],
        [
         15,
         40,
-        8,
+        11,
         6
        ]
       ]
@@ -3190,7 +3190,7 @@
       "type": "healing",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 25,
        "sides": 10
       }
      }

@@ -4,7 +4,7 @@ import pytest
 
 from combat import life_state, needle, objects, typed_reactions
 from combat.effect_cover import WallSection
-from combat.typed_executor import reaction_walks
+from combat.typed_executor import absent, reaction_walks
 from tests.foundation_fight import *
 from tests.test_cost_alternatives import SWORD_KIT
 
@@ -258,3 +258,27 @@ def test_the_unnoticed_guest_is_seen_once_nobody_is_captivated():
     assert hidden(f)
     f.e._remove_condition(f.foe, "condition:typed.captivated", "test")
     assert not hidden(f)
+
+
+def test_what_a_techniques_button_leaves_ends_with_its_concentration():
+    """Catches: "they hang 40 feet up" staying on the user after the technique it came from is over."""
+    f = fight("nothing_underfoot_vector_storm")
+    states = lambda: " ".join(c.condition_id for c in f.me.conditions.values())
+    press(f, "Nothing Underfoot at 4,6", dice=(1,))
+    f.e._remove_condition(f.me, next(c.condition_id for c in f.me.conditions.values() if c.condition_id.endswith("nothing_underfoot_new")), "test")
+    press(f, "Nothing Underfoot: Lift")
+    assert "nothing_underfoot_high" in states()
+    f.e._end_concentration(f.me, "FAILED_DAMAGE_CHECK")
+    assert "nothing_underfoot" not in states()
+
+
+def test_a_swallowed_creature_comes_out_beside_the_one_who_falls():
+    """Catches: a fight that stops, or a creature that stays away or comes out elsewhere, when the one who holds it inside falls."""
+    f = fight("down_in_one_piece_mantle")
+    f.e._apply_condition(f.me, "condition:typed.state.digestive_mantle", "test", ME, expires_on="CONCENTRATION_END")
+    press(f, "Down in One Piece", FOE, dice=(1,))
+    assert absent(f.foe)
+    f.me.position = f.me.position.model_copy(update={"x": 12, "y": 9})
+    f.me.current_hp, f.me.temporary_hp = 1, 0
+    f._give(ME, {"type": "damage", "damage_type": "fire", "flat": 50, "applies_to": "target"})
+    assert not f.me.active and not absent(f.foe) and f.e._distance_actor_to_actor(f.foe, f.me) == 5

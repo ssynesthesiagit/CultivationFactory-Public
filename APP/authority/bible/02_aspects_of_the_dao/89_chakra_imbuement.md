@@ -123,6 +123,10 @@ When you or an ally within range would take Acid, Cold, Fire, Lightning or Poiso
 
 Answer the Release with a sharp exhalation. The ally gains PB + your key modifier in Temporary HP and may move up to half their Speed without provoking Opportunity Attacks. They can *Pass the Beat* from either end of that move.
 
+### All Hands on the Beat *(Release)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 4 CP
+Clap once. Every ally in range who bears one of your charged vessels makes a Release from it at once, without an action and on top of the one it may make each turn. Each of these Releases counts as Brimming. A bearer whose vessel is a weapon or wraps makes one attack with it first, and the charge goes off in that blow if it lands. If it misses, the charge stays in the vessel. A shield, armor or tool waits for its moment instead and becomes Brimming.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)

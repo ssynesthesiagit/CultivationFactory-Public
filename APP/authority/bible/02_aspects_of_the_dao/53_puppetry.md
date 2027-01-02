@@ -85,6 +85,10 @@ Drive your vessel to slash, slam, or skewer a foe (**Cultivation Attack** from t
 - **Voice Through the Doll *(Thread, CL 7+)*:** Speak and make Influence checks (using your Puppetry ability) through your active vessel.
 - **Knot the Knee *(Tension, CL 7+, Reaction)*:** Spend a Tension Mark when a marked foe moves 10+ feet: Dex save or it falls **Prone** after 5 feet (`-10 ft` Speed on save).
 
+### Borrowed Legs *(Thread, Tension)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+One creature that bears your **Tension Mark** makes a Strength save. On a failure your threads have its joints, and it can't move by its own will. At once, and as a Bonus Action on each of your later turns, you walk it up to 30 feet and it makes one of its own weapon attacks or an Unarmed Strike against an enemy of yours that you choose. It still acts on its own turn, from wherever you left it, and saves at the end of that turn to cut itself loose.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -106,6 +110,10 @@ Glowing red silk lines descend from the sky, turning the battlefield into your s
 - **Red Thread Command Seat *(Vessel, Thread, CL 12+)*:** Meditate inside a suspended palanquin/rig—gain **`+120 ft` control range** and **`+1` active vessel** while seated.
 - **Borrowed Body Performance *(Thread, Substitute, CL 12+, Action)*:** Help against a foe beside your vessel and gain `PB` Temp HP. Speak and see through it.
 
+### The Tall One *(Vessel)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** Control Range | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
+Your active vessels climb onto each other's shoulders and become one Large vessel with AC 17, `5 × CL` HP and all their HP together as Temporary HP. At once, and as a Bonus Action on each of your later turns, it walks up to 30 feet and sweeps its arms: each enemy within 10 feet of it makes a Dexterity save, taking **`6d8` Bludgeoning damage** (`8d8` CL 15) and your **Tension Mark**, or only half the damage on a success. Afterward the vessels stand again where they climbed up, with the HP they had.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)
@@ -115,7 +123,7 @@ Glowing red silk lines descend from the sky, turning the battlefield into your s
 Your fingertips trail golden-crimson threads and discarded frames snap to attention:
 - Maintain up to **5 active Puppet Vessels** simultaneously; your Bonus Action moves **all** active vessels up to their full Speed (vessels gain **Climb 40 ft** and vault effortlessly across walls, pillars, and taut silk lines without Opportunity Attacks).
 - Once per turn, make **two free *Puppet Strikes*** (`5d10 + key mod` damage each, or spread across vessels) as your Action.
-- Trigger up to **3 Tension Responses** per round, your vessels gain **+3 AC** and Resistance to B/P/S damage, and when a puppet vessel drops to **0 HP**, it explodes into shards—hostile creatures within 5 feet make a Dexterity save or gain a **Tension Mark** and take **`3d8` Piercing or Force damage**.
+- Trigger up to **3 Tension Responses** per round, your vessels gain **+3 AC** and Resistance to B/P/S damage, and when a puppet vessel drops to **0 HP**, it explodes into shards—hostile creatures within 5 feet make a Dexterity save or gain a **Tension Mark** and take **`5d8` Piercing or Force damage**.
 
 ### Sovereign Marionette Arts
 **Prerequisite:** CL 15+

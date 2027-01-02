@@ -62,9 +62,9 @@ def ac_change(who):
 
 # Why: a failed save takes the printed number of dice (all 1s here, so the count) and a pass takes half, by Cultivation Level.
 @pytest.mark.parametrize("ability,button,bears,cl,failed,passed", [
-    (T + "dark.umbral_rupture", "Umbral Rupture", None, 7, 6, 3),
-    (T + "dark.umbral_rupture", "Umbral Rupture", None, 17, 10, 5),
-    (INK + "combat_strokes_mobility#binding_script", "Binding Script", None, 7, 5, 2),
+    (T + "dark.umbral_rupture", "Umbral Rupture", None, 7, 8, 4),
+    (T + "dark.umbral_rupture", "Umbral Rupture", None, 17, 12, 6),
+    (INK + "combat_strokes_mobility#binding_script", "Binding Script", None, 7, 6, 3),
     (SMITH + "strike_the_hidden_flaw_in_heaven_s_tool", "Strike the Hidden Flaw in Heaven's Tool: It makes a Constitution save", None, 17, 12, 6),
     (T + "blood.bloodline_usurpation_forbidden", "Bloodline Usurpation", "Blood Thread", 17, 16, 8),
     ("TAL_KARMA_SETTLE_MINOR_ACCOUNT", "Settle Minor Account: Debt: spend an Imprint", "Debt Imprint", 17, 7, 3),
@@ -115,7 +115,7 @@ def test_what_lasts_until_leaving_ends_on_leaving(ability, button, held):
 
 
 # Why: a judged creature pays when it harms anyone on the judge's side, itself and not the ally it struck, once a turn.
-@pytest.mark.parametrize("die,first,second", [(1, 8, 0), (20, 6, 0)])
+@pytest.mark.parametrize("die,first,second", [(1, 13, 0), (20, 6, 0)])
 def test_the_one_who_does_the_harm_pays_for_it(die, first, second):
     f = fight(T + "karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger")
     for _ in range(2):  # only a foe with two Imprints can be judged
@@ -149,7 +149,7 @@ def test_a_destroyed_firebird_burns_everyone_near_it():
     place(bird, 4, 7)
     script(f.e, [1] * 40)
     f._give(bird.entity_id, {"type": "damage", "applies_to": "target", "flat": 500, "damage_types": ["cold"]})
-    assert [300 - who.current_hp for who in (f.me, f.ally, f.foe)] == [8, 8, 8]
+    assert [300 - who.current_hp for who in (f.me, f.ally, f.foe)] == [12, 12, 12]
 
 
 # Why: a creature that dies under the curse heals the user's side, and only the user's side.

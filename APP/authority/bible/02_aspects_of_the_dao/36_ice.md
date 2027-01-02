@@ -63,8 +63,8 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 
 ### Shatter Bloom & Ice Coffin
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Shatter Bloom (2 CP):** Shatter the Lattice beneath or beside enemies in range. Each such enemy saves once (Dexterity): **Fail** = **`5d6 + 2 × key mod` Cold or Piercing** (`7d6` CL 10, `9d6` CL 15, same bonus) and fall **Prone**; **Success** = half damage only.
-- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`5d8` Cold** (`7d8` CL 10, `9d8` CL 15) and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
+- **Shatter Bloom (2 CP):** Shatter the Lattice beneath or beside enemies in range. Each such enemy saves once (Dexterity): **Fail** = **`6d6 + 2 × key mod` Cold or Piercing** (`9d6` CL 10, `11d6` CL 15, same bonus) and fall **Prone**; **Success** = half damage only.
+- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`7d8` Cold** (`9d8` CL 10, `12d8` CL 15) and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
 
 ### Glacier Wall, Frozen Meridian Bind & Crystal Step
 **Prerequisite:** CL 5+
@@ -82,20 +82,20 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 ### Ice Domain: Palace of Written Winter *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - Every surface in the 30-ft aura becomes your **Frost Lattice** (outside your limit).
-- Allies ignore ice difficult terrain and gain Resistance to Cold; enemies starting their turn inside save (Constitution) or take **`5d8` Cold** (`7d8` CL 15), lose **10 ft Speed**, and gain a **Fracture Mark** (half damage on success).
+- Allies ignore ice difficult terrain and gain Resistance to Cold; enemies starting their turn inside save (Constitution) or take **`6d8` Cold** (`7d8` CL 15), lose **10 ft Speed**, and gain a **Fracture Mark** (half damage on success).
 - You may trigger **two Fracture Responses per round** against marked foes inside.
 
 ### Thousand-Facet Prison, Crystal Weather Script & Diamond Rime Body
 **Prerequisite:** CL 10+
-- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`7d8` Cold** (`9d8` CL 15), **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved.
-- **Crystal Weather Script (Action, 120 ft, 20-ft sphere, Conc 1 min, 4 CP):** Lightly Obscured enemy difficult terrain; enemies entering/starting turn save (Constitution) or take **`5d8 + key mod` Cold** and gain a **Fracture Mark** (half damage on success).
+- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`11d8` Cold** (`14d8` CL 15), **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved.
+- **Crystal Weather Script (Action, 120 ft, 20-ft sphere, Conc 1 min, 4 CP):** Lightly Obscured enemy difficult terrain; enemies entering/starting turn save (Constitution) or take **`6d8 + key mod` Cold** (`7d8` CL 15) and gain a **Fracture Mark** (half damage on success).
 - **Diamond Rime Body (Bonus Action, 1 min, 3 CP):** **Resistance to Cold**, **`+2 AC`**, Advantage vs Prone/forced movement, and melee attackers hitting you drop a free Lattice Space beneath them and gain a Fracture Mark.
 
 ### Tactical Reactions & Lattice Manipulation
 **Prerequisite:** CL 10+
 - **Ninefold Crack Calculation (+1 CP):** Apply **two different Fracture Responses** to the same trigger.
 - **Living Glacier Advance (Bonus Action, 120 ft, 2 CP):** Slide any number of Lattice Spaces 10 feet, pushing enemies 5 feet (Dexterity save) and marking them.
-- **Frozen River Reversal (Reaction, 120 ft, 3 CP):** When a marked foe moves or teleports off your Lattice, STR (or CHA vs teleport) save or snap it **back to its starting space** taking **`3d8` Cold**.
+- **Frozen River Reversal (Reaction, 120 ft, 3 CP):** When a marked foe moves or teleports off your Lattice, STR (or CHA vs teleport) save or snap it **back to its starting space** taking **`4d8` Cold** (`5d8` CL 15).
 - **Heaven-Sealing Ice Script (Reaction, 60 ft, 3 CP):** When a marked foe activates a spell/talent, Constitution save or cut its range by 30 ft, halve its area, or delay its effect until its next turn.
 
 ---
@@ -110,7 +110,7 @@ Lattice Limit **`+PB`**, **`+1`** max Fracture Mark, and **Tremorsense 120 ft** 
 Become the sovereign axis of absolute winter (gliding across instant crystal bridges rather than wizard flight):
 - **Glacial Stride (`50 ft` Speed):** Walk effortlessly over ice, water, snow, and self-forming crystal ramps up to 20 feet high; **Immunity to Cold**; **Resistance** to Piercing, Slashing, and Fire.
 - *Shard Needle* deals **`5d10 + key mod` Cold/Piercing** and automatically drops a Lattice Space beneath the target; create `+2` bonus Lattice Spaces whenever you make any.
-- Spend **one extra Fracture Mark per turn** beyond your round limit, and whenever any Lattice Space is destroyed/shattered, deal **`3d8` Cold/Piercing** to adjacent enemies.
+- Spend **one extra Fracture Mark per turn** beyond your round limit, and whenever any Lattice Space is destroyed/shattered, deal **`4d8` Cold/Piercing** to adjacent enemies.
 
 ### World-Fang Icefall, Palace Walls & Frozen Trajectory
 **Prerequisite:** CL 15+

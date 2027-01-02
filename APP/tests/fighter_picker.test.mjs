@@ -266,8 +266,8 @@ test("a creature is made on the server when it is picked, and fights like any ot
   await second.makeCreature(WOLF, {core: "tennin", cl: 7});
   await second.makeCreature(WOLF, {core: "base", divine: "fire", cl: 0});
   await second.makeCreature(WOLF, {template: "ancient", core: "base", cl: 0});
-  await second.makeCreature(WOLF, {core: "base", cl: 0, gu: "riddled", mountain: "Ash"});
-  assert.deepEqual([made.at(-1).name, made.at(-1).gu, made.at(-1).mountain], ["Riddled Wolf", "riddled", "Ash"]);
+  await second.makeCreature(WOLF, {core: "base", cl: 0, gun: "riddled", mountain: "Ash"});
+  assert.deepEqual([made.at(-1).name, made.at(-1).gun, made.at(-1).mountain], ["Riddled Wolf", "riddled", "Ash"]);
   assert.deepEqual(made.map(({name, core, cl}) => [name, core, cl]), [["Wolf", "base", 0], ["Wolf 2", "base", 0], [null, "tennin", 7], ["Wolf of Fire", "base", 0], ["Ancient Wolf", "base", 0], ["Riddled Wolf", "base", 0]],
     "a second one is told apart, a Divine beast is named for its Aspect; one with a Core or a Path of its own gets its name from the server");
   await create.click();

@@ -211,7 +211,7 @@ Changes: When Old Knees gives up the bride's pan, Zhi hangs it between the two d
 Marks: quiet manual
 Ways: Pawn Hill: carry a pledge or the receipt. | Fifth Street: lift the cloth. | Sixth Street: walk the line of posts. | Old Knees: borrow the stamp keeper's lamp for the steep stair.
 See: Black cloth stretches from post to post. Behind it a row of men and women with their eyes shut pass little pieces of iron along a bench. Now and then somebody spits on one.
-Goes on: Qiu An's wife, Gu Wen, 29, teaches the difference between a cut made by hand and a print taken off a living face. An has asked her to fail every bride after the first.
+Goes on: Qiu An's wife, Gun Wen, 29, teaches the difference between a cut made by hand and a print taken off a living face. An has asked her to fail every bride after the first.
 Rule: The potter worked from the corners of the eyes out. A nail drawn back towards the nose catches at the start of each stroke. A pressed face lets it slide.
 Under it: The stamp rack holds the first ten lessons on little clay squares, from a closed eye to a face running with tears. A pupil can learn the strokes by making them backwards.
 Worth: Wen lends her stamps for a day's teaching at Model Yard. The lenders pay a gold tael for the cloth bearing the prints of the last ten faces passed.

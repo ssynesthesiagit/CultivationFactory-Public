@@ -87,9 +87,11 @@ def _paid(spec: dict[str, Any]) -> dict[str, Any] | None:
     return spec["count"]["paid"] if "paid" in spec["count"] else None
 
 
-def _paid_amount(paid: dict[str, Any]) -> tuple[str, int, int, int]:
-    """(resource, per_extra, maximum, base) of a paid count. Every key is printed; none is defaulted."""
-    return paid["resource"], int(paid["per_extra"]), int(paid["maximum"]), int(paid["base"])
+def _paid_amount(ctx: Any, paid: dict[str, Any]) -> tuple[str, int, int, int]:
+    """(resource, per_extra, maximum, base) of a paid count. Every key is printed; none is defaulted. The maximum may be a formula ("pb-1")."""
+    from .typed_amounts import formula_value
+
+    return paid["resource"], int(paid["per_extra"]), formula_value(paid["maximum"], ctx.numbers)[0], int(paid["base"])
 
 
 def target_count(ctx: Any, spec: dict[str, Any]) -> int | None:
@@ -104,7 +106,7 @@ def target_count(ctx: Any, spec: dict[str, Any]) -> int | None:
         return None
     value = spec["count"]
     if isinstance(value, dict):
-        resource, per_extra, maximum, base = _paid_amount(value["paid"])
+        resource, per_extra, maximum, base = _paid_amount(ctx, value["paid"])
         held = int(ctx.actor.resources.get(resource, 0))
         affordable = (held // per_extra) if per_extra else maximum
         return base + min(maximum, affordable)
@@ -133,7 +135,7 @@ def spend_extras(ctx: Any, spec: dict[str, Any], taken: int) -> int:
     paid = _paid(spec)
     if paid is None:
         return 0
-    resource, per_extra, maximum, base = _paid_amount(paid)
+    resource, per_extra, maximum, base = _paid_amount(ctx, paid)
     extras = min(maximum, max(0, int(taken) - base))
     if not per_extra or extras <= 0:
         return 0

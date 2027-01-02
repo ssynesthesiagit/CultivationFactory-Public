@@ -15,12 +15,12 @@ def options():
                    "line": f"{row['kin']}. {row['gift']}" if row.get("kin") else row["always"] + " " + row["price"]}
 
 
-def abilities(being, cl, hp, *, gu_cl=None, pb=None):
+def abilities(being, cl, hp, *, gun_cl=None, pb=None):
     """Resolve the rows at the current level before the fight is sealed."""
     key = being["spiritual_body"]
     row = BODIES[key]
     if row.get("kin"):
-        cl = gu_cl
+        cl = gun_cl
     realm = sum(cl >= level for _, level in REALMS)
     mastered = being["mastered"]
     price = 1 if mastered else realm

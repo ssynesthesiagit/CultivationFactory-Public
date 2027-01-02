@@ -682,9 +682,12 @@ def engine_due(engine: Any, name: Any, checkpoint: str, *, source_id: str | None
 
 def sweep(engine: Any, actor: Any, checkpoint: str, ending_id: str | None = None) -> None:
     """Take off every condition and modifier whose name has come due, as the engine's own expiry does (same events)."""
+    from .typed_executor import mark_held
+
     for holder in list(engine.state.actors.values()):
         for iid, condition in list(holder.conditions.items()):
-            if due(engine, condition.expires_on, ending_id, skipped=skipped_expiry_slots(holder, condition)):
+            if due(engine, condition.expires_on, ending_id, skipped=skipped_expiry_slots(holder, condition)) \
+                    and not mark_held(engine, holder, condition):
                 engine._remove_condition_instance(holder, iid, _EXPIRATION, actor_id=actor.entity_id,
                     payload={"instance_id": iid, "condition_id": condition.condition_id, "checkpoint": checkpoint},
                     expected=condition, expiring=True)

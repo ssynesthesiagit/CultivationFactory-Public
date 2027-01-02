@@ -1719,6 +1719,92 @@
    }
   ]
  },
+ "tianxia.talent.qiweaving.pull_one_lose_all": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "unweave_patterns",
+    "creatures": "target",
+    "own_side": "free",
+    "count": "pb",
+    "check": {
+     "name": "Qiweaving Check",
+     "pattern": true
+    },
+    "harmful": true,
+    "per_unit": {
+     "count": 2,
+     "sides": 8
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.qiweaving.quiet_modulation_1_cp": {
   "activation": {
    "economy": "passive",
@@ -1859,7 +1945,7 @@
      {
       "type": "damage",
       "dice": {
-       "count": 5,
+       "count": 8,
        "sides": 10
       },
       "damage_types": [
@@ -2439,6 +2525,62 @@
    }
   ],
   "options": []
+ },
+ "tianxia.talent.qiweaving.two_patterns_one_breath": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs": [
+    "used a technique"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "use_limit": "once_per_scene",
+  "effects": [
+   {
+    "type": "state",
+    "name": "second_pattern",
+    "label": "One more Action, for a different technique",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "extra_actions": 1,
+     "no_repeats": "technique"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": "any",
+    "exclude_self": true,
+    "choose": false,
+    "requires_state": "failed its save",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
  },
  "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn": {
   "activation": {

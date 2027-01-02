@@ -146,7 +146,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "damage_types": [
@@ -157,13 +157,13 @@
        [
         1,
         14,
-        3,
+        4,
         8
        ],
        [
         15,
         40,
-        4,
+        5,
         8
        ]
       ]
@@ -191,7 +191,7 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "damage_types": [
@@ -202,13 +202,13 @@
        [
         1,
         14,
-        3,
+        4,
         8
        ],
        [
         15,
         40,
-        4,
+        5,
         8
        ]
       ]
@@ -827,19 +827,19 @@
      [
       5,
       9,
-      2,
+      3,
       8
      ],
      [
       10,
       14,
-      3,
+      4,
       8
      ],
      [
       15,
       40,
-      4,
+      5,
       8
      ]
     ]
@@ -1094,6 +1094,32 @@
         },
         "damage_types": [
          "fire"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          99,
+          4,
+          8
+         ]
         ]
        }
       ]
@@ -1159,6 +1185,32 @@
           },
           "damage_types": [
            "fire"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            99,
+            4,
+            8
+           ]
           ]
          }
         ]
@@ -1882,7 +1934,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 6,
            "sides": 8
           },
           "damage_types": [
@@ -1893,7 +1945,7 @@
            [
             1,
             14,
-            5,
+            6,
             8
            ],
            [
@@ -2449,7 +2501,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 8,
+           "count": 9,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2469,13 +2521,13 @@
            [
             10,
             14,
-            8,
+            9,
             8
            ],
            [
             15,
             40,
-            10,
+            12,
             8
            ]
           ]
@@ -2574,7 +2626,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 8,
+           "count": 9,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2594,13 +2646,13 @@
            [
             10,
             14,
-            8,
+            9,
             8
            ],
            [
             15,
             40,
-            10,
+            12,
             8
            ]
           ]
@@ -2689,7 +2741,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 8,
+           "count": 9,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2709,13 +2761,13 @@
            [
             10,
             14,
-            8,
+            9,
             8
            ],
            [
             15,
             40,
-            10,
+            12,
             8
            ]
           ]
@@ -3183,26 +3235,26 @@
               "type": "damage",
               "applies_to": "target",
               "dice": {
-               "count": 3,
+               "count": 4,
                "sides": 8
               },
               "dice_by_cl": [
                [
                 1,
                 9,
-                3,
+                4,
                 8
                ],
                [
                 10,
                 14,
-                5,
+                6,
                 8
                ],
                [
                 15,
                 99,
-                7,
+                8,
                 8
                ]
               ],
@@ -3223,11 +3275,31 @@
               "type": "half_damage",
               "applies_to": "target",
               "dice": {
-               "count": 3,
+               "count": 4,
                "sides": 8
               },
               "damage_types": [
                "fire"
+              ],
+              "dice_by_cl": [
+               [
+                1,
+                9,
+                4,
+                8
+               ],
+               [
+                10,
+                14,
+                6,
+                8
+               ],
+               [
+                15,
+                99,
+                8,
+                8
+               ]
               ]
              }
             ]
@@ -3754,7 +3826,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 6,
            "sides": 8
           },
           "damage_types": [
@@ -3764,13 +3836,13 @@
            [
             1,
             14,
-            5,
+            6,
             8
            ],
            [
             15,
             40,
-            7,
+            9,
             8
            ]
           ]
@@ -3817,7 +3889,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 5,
+             "count": 6,
              "sides": 8
             },
             "damage_types": [
@@ -3827,13 +3899,13 @@
              [
               1,
               14,
-              5,
+              6,
               8
              ],
              [
               15,
               40,
-              7,
+              9,
               8
              ]
             ]
@@ -4072,6 +4144,32 @@
            },
            "damage_types": [
             "fire"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             99,
+             4,
+             8
+            ]
            ]
           }
          ]
@@ -4137,6 +4235,32 @@
              },
              "damage_types": [
               "fire"
+             ],
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               9,
+               2,
+               8
+              ],
+              [
+               10,
+               14,
+               3,
+               8
+              ],
+              [
+               15,
+               99,
+               4,
+               8
+              ]
              ]
             }
            ]
@@ -5326,7 +5450,7 @@
       "type": "damage_modifier",
       "applies_to": "self",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 10
       },
       "formula": "key_ability_modifier",
@@ -5385,7 +5509,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [
@@ -5396,19 +5520,19 @@
        [
         1,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        6,
+        8,
         8
        ],
        [
         15,
         40,
-        8,
+        10,
         8
        ]
       ]
@@ -5693,12 +5817,26 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "damage_types": [
        "fire",
        "bludgeoning"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        11,
+        8
+       ]
       ]
      },
      {
@@ -5767,6 +5905,20 @@
         },
         "damage_types": [
          "fire"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
         ]
        }
       ]
@@ -5949,7 +6101,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 7,
+           "count": 8,
            "sides": 8
           },
           "damage_types": [

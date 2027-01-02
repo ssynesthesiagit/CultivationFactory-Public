@@ -71,6 +71,18 @@
     },
     "tianxia.path.qi_cultivation.feature.immortal_of_qi": {
       "status": "table"
+    },
+    "tianxia.path.spirit_awakening.feature.the_mark_goes_deeper": {
+      "status": "applied"
+    },
+    "tianxia.path.spirit_awakening.feature.slip_the_flesh": {
+      "status": "applied"
+    },
+    "tianxia.path.spirit_awakening.feature.the_soul_leaves_last": {
+      "status": "applied"
+    },
+    "tianxia.path.spirit_awakening.feature.half_out_of_the_world": {
+      "status": "applied"
     }
   }
 }

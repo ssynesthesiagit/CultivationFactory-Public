@@ -2,7 +2,7 @@
 
 Keepers grow hides and wings in a fight and borrow faces on the road.
 
-## Single Gu
+## Single Gun
 
 ### Calf Coat   *(Transformation, rank 1)*
 A brown grub with a cowlick on its crown.
@@ -150,7 +150,7 @@ A dark earwig that fits its crescent jaw into a brass ring.
 **Eats:** Moonflower pollen.
 **Part:** You gain 4d6 Temporary Hit Points for 1 minute.
 
-**Spent.** **Reaction** | **Range:** Self | **Cost:** 5 Nectar. The Gu dies. When you would drop to 0 Hit Points: You stay at 1 Hit Point instead. Whoever it saves wakes in a changed body: a man as a woman, a woman as a man.
+**Spent.** **Reaction** | **Range:** Self | **Cost:** 5 Nectar. The Gun dies. When you would drop to 0 Hit Points: You stay at 1 Hit Point instead. Whoever it saves wakes in a changed body: a man as a woman, a woman as a man.
 
 ### Forked Flight   *(Transformation, rank 4)*
 A narrow black moth that turns on one fork of its tail.
@@ -304,7 +304,7 @@ A grub that sheds a pelt, a shell and a layer of feathers in turn.
 **Eats:** A hide from a different beast each day.
 **Part:** You gain 8d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 1 Honey. Each dawn choose a creature you have touched. Until the next dawn you may take its shape and return at will, but you need a matching Gu for each special gift such as flight or venom.
+**Called.** *Outside fights.* **Cost:** 1 Honey. Each dawn choose a creature you have touched. Until the next dawn you may take its shape and return at will, but you need a matching Gun for each special gift such as flight or venom.
 
 ### Night Ferret   *(Transformation, rank 6)*
 A black furry worm that wriggles through a keyhole without bending the fur.

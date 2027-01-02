@@ -201,16 +201,17 @@ def test_empty_meridian_gives_one_free_phase_flesh():
     assert took == [10, 20]
 
 
-def test_pressure_intensification_widens_the_cone_and_sells_a_stun():
-    f = fight("legacy-pressure-intensification", PRESSURE, cl=10)
-    pool(f, RESONANCE, 12)
-    f.e.state.current_actor_id = ME
-    ready(f.e)
-    name = next(c.display_name for c in f.e.legal_candidates()
-                if "Pressure Intensification" in c.display_name and c.display_name.endswith("at 4,6"))
-    script(f.e, [1, 1, 1, 1])
-    use(f.e, name)
-    assert f.me.resources[RESONANCE] == 7 and "stunned" in status(f.foe)
+def test_pressure_intensification_reaches_farther_and_marks_twice_on_a_bad_failure():
+    for die, marks in ((1, 2), (12, 1)):
+        f = fight("legacy-pressure-intensification", PRESSURE, PRESSURE.replace("domain_pressure", "the_mark_goes_deeper"), cl=5)
+        pool(f, RESONANCE, 12)
+        f.foe.position = f.me.position.model_copy(update={"x": f.me.position.x + 6})  # 30 feet off: only the wider Domain Pressure reaches it
+        f.e.state.current_actor_id = ME
+        ready(f.e)
+        script(f.e, [die] * 4)
+        use(f.e, "Domain Pressure")
+        held = next(c for c in f.foe.conditions.values() if c.condition_id.startswith("condition:typed.mark"))
+        assert f.me.resources[RESONANCE] == 9 and held.data.get("count", 1) == marks and "frightened" in status(f.foe)
 
 
 def test_talisman_savant_throws_a_talisman_as_a_bonus_action_for_one_qi():

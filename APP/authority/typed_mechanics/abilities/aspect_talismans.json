@@ -3240,7 +3240,7 @@
         "type": "healing",
         "applies_to": "allies_in_area",
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 10
         }
        }
@@ -3454,5 +3454,611 @@
     }
    ]
   }
+ },
+ "tianxia.talent.talismans.paper_on_the_forehead": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "paper_on_the_forehead",
+      "applies_to": "target",
+      "duration": "concentration",
+      "base_condition": "incapacitated",
+      "rule": {
+       "speed_zero": true
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "damage_save": "any",
+      "damage_save_mode": "NORMAL"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "paper_on_the_forehead"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Paper on the Forehead"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "prefer": "hostile_or_decline",
+    "exclude_self": true,
+    "exclude_first": true,
+    "range_ft": 60,
+    "sight": true,
+    "allow_none": true,
+    "count": {
+     "paid": {
+      "resource": "resource:named.prepared_talisman",
+      "base": 0,
+      "per_extra": 1,
+      "maximum": "pb-1"
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "paper_on_the_forehead",
+        "applies_to": "target",
+        "duration": "concentration",
+        "base_condition": "incapacitated",
+        "rule": {
+         "speed_zero": true
+        },
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        },
+        "damage_save": "any",
+        "damage_save_mode": "NORMAL"
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "paper_on_the_forehead"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "Paper on the Forehead"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "any",
+    "types": [
+     "fire"
+    ],
+    "subject": "paper_on_the_forehead",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "paper_on_the_forehead"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.empty_the_sleeve": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1,
+     "amount_max": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "prefer": "all_hostile",
+    "range_ft": 90,
+    "sight": true,
+    "count": "pool_spent",
+    "deal": "pool_spent",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Hanging Talisman",
+      "harmful": true,
+      "stacking": 8,
+      "count": "pool_spent",
+      "outside_limit": true,
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Hanging Talisman"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Hanging Talisman"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "the sleeve is empty",
+    "label": "Every talisman still hanging bursts at the start of this turn",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN",
+    "on_expire": [
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_mark": "Hanging Talisman",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Hanging Talisman",
+        "applies_to": "target",
+        "all": true,
+        "per_unit": {
+         "count": 3,
+         "sides": 8
+        },
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 0,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "force"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.talismans.empty_the_sleeve"
+    ],
+    "from_cl": 15,
+    "set": {
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 6
+       },
+       {
+        "resource": "prepared_talisman",
+        "amount": 1,
+        "amount_max": 8
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.the_law_of_this_street": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_acts",
+    "applies_to": "creatures_in_area",
+    "by": "any",
+    "actor": [
+     [
+      "inside no blade is drawn",
+      "not free of the law"
+     ]
+    ],
+    "weapon": true,
+    "to": "actor",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "fail_act"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "free of the law",
+        "label": "Free of the law",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_acts",
+    "applies_to": "creatures_in_area",
+    "by": "any",
+    "actor": [
+     [
+      "inside no qi is spent",
+      "not free of the law"
+     ]
+    ],
+    "paid": true,
+    "to": "actor",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "fail_act"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "free of the law",
+        "label": "Free of the law",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "No Blade Is Drawn",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "No Blade Is Drawn",
+      "inside": [
+       {
+        "id": "nobody_leaves",
+        "who": "any",
+        "is": "inside nobody leaves",
+        "name": "Nobody Leaves",
+        "label": "Leaving takes a Charisma save",
+        "rule": {
+         "save_to_cross": {
+          "ability": "cha",
+          "way": "out",
+          "teleport": true
+         },
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "sides": 8
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "the_law",
+      "label": "The Law of This Street",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ]
+   },
+   {
+    "label": "No Qi Is Spent",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "No Qi Is Spent",
+      "inside": [
+       {
+        "id": "nobody_leaves",
+        "who": "any",
+        "is": "inside nobody leaves",
+        "name": "Nobody Leaves",
+        "label": "Leaving takes a Charisma save",
+        "rule": {
+         "save_to_cross": {
+          "ability": "cha",
+          "way": "out",
+          "teleport": true
+         },
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "sides": 8
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "the_law",
+      "label": "The Law of This Street",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ]
+   },
+   {
+    "label": "Nobody Leaves",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Nobody Leaves",
+      "inside": [
+       {
+        "id": "nobody_leaves",
+        "who": "any",
+        "is": "inside nobody leaves",
+        "name": "Nobody Leaves",
+        "label": "Leaving takes a Charisma save",
+        "rule": {
+         "save_to_cross": {
+          "ability": "cha",
+          "way": "out",
+          "teleport": true
+         },
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 8,
+            "sides": 8
+           },
+           "damage_types": [
+            "radiant"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "the_law",
+      "label": "The Law of This Street",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Write No Blade Is Drawn",
+    "economy": "bonus_action",
+    "state": "the_law",
+    "unless_state": "by 1000 no blade is drawn",
+    "effects": [
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "tianxia.talent.talismans.the_law_of_this_street"
+      ],
+      "name": "No Blade Is Drawn",
+      "replaces": [
+       "no qi is spent",
+       "nobody leaves"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Write No Qi Is Spent",
+    "economy": "bonus_action",
+    "state": "the_law",
+    "unless_state": "by 1000 no qi is spent",
+    "effects": [
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "tianxia.talent.talismans.the_law_of_this_street"
+      ],
+      "name": "No Qi Is Spent",
+      "replaces": [
+       "no blade is drawn",
+       "nobody leaves"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Write Nobody Leaves",
+    "economy": "bonus_action",
+    "state": "the_law",
+    "unless_state": "by 1000 nobody leaves",
+    "effects": [
+     {
+      "type": "rename_zone",
+      "applies_to": "self",
+      "mechanic_ids": [
+       "tianxia.talent.talismans.the_law_of_this_street"
+      ],
+      "name": "Nobody Leaves",
+      "replaces": [
+       "no blade is drawn",
+       "no qi is spent"
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

@@ -2,22 +2,22 @@
 
 These insects throw flame, wrap keepers in hot shells and fire the kilns of refiners.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Kiln Grub   *(Fire, rank 2)*
 Only one brick in a kiln struck by lightning holds this white grub with a glass belly. It spends its life looking for the hottest part of the fire and dies the first time you call it.
 **Eats:** Blistered glaze. **Found:** Inside the lightning scar of a ruined kiln.
 **Part:** The first creature to enter your square or one ground square the call touches within 1 round takes 5 Fire damage.
 
-**Break the Brick.** *(Spent)* **Action** | **Range:** 60 ft. The Gu dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 + your key ability modifier Fire damage and make a 5-foot radius around the hit Difficult Terrain for 1 minute.
+**Break the Brick.** *(Spent)* **Action** | **Range:** 60 ft. The Gun dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 2d8 / 3d8 / 4d8 / 5d8 + your key ability modifier Fire damage and make a 5-foot radius around the hit Difficult Terrain for 1 minute.
 
 **Breeds**
-- **Open the Flue** *(rank 2)* **Action** | **Range:** Self | **Cost:** 4 Nectar. The Gu dies. Each creature in a 30-foot line makes a Dexterity save. On a failure, it takes 6d8 Fire damage. It loses Reactions until the start of your next turn. On a success it takes half damage only.
-- **Bake Shut** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 3 Nectar. The Gu dies. One enemy makes a Dexterity save. On a failure, it is Restrained until the start of your next turn.
-- **Bad Batch** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 6 Nectar. The Gu dies. Leave a 15-foot radius of hot shards for 1 minute. The first creature to enter makes a Dexterity save, taking 9d8 Fire damage on a failure or half on a success. The shards then crumble.
-- **White Heart** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 7 Nectar. The Gu dies. Make a ranged Cultivation Attack against one enemy. A hit deals 10d8 Fire damage, ignoring Resistance to Fire.
-- **Burst Kiln** *(rank 5)* **Action** | **Range:** 90 ft | **Cost:** 13 Nectar. Only while wounded, feed the grub a drop of your blood. The Gu dies. Each creature in a 25-foot radius makes a Dexterity save. On a failure it takes 15d10 Fire damage and falls Prone. On a success it takes half damage only. Once per scene.
-- **One Perfect Bowl** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 14 Nectar. The Gu dies. One wounded enemy makes a Constitution save. On a failure it takes 16d10 Fire damage and is Blinded until the start of your next turn. On a success it takes half damage only. Once per Long Rest.
+- **Open the Flue** *(rank 2)* **Action** | **Range:** Self | **Cost:** 4 Nectar. The Gun dies. Each creature in a 30-foot line makes a Dexterity save. On a failure, it takes 6d8 Fire damage. It loses Reactions until the start of your next turn. On a success it takes half damage only.
+- **Bake Shut** *(rank 2)* **Action** | **Range:** 30 ft | **Cost:** 3 Nectar. The Gun dies. One enemy makes a Dexterity save. On a failure, it is Restrained until the start of your next turn.
+- **Bad Batch** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 6 Nectar. The Gun dies. Leave a 15-foot radius of hot shards for 1 minute. The first creature to enter makes a Dexterity save, taking 9d8 Fire damage on a failure or half on a success. The shards then crumble.
+- **White Heart** *(rank 3)* **Action** | **Range:** 60 ft | **Cost:** 7 Nectar. The Gun dies. Make a ranged Cultivation Attack against one enemy. A hit deals 10d8 Fire damage, ignoring Resistance to Fire.
+- **Burst Kiln** *(rank 5)* **Action** | **Range:** 90 ft | **Cost:** 13 Nectar. Only while wounded, feed the grub a drop of your blood. The Gun dies. Each creature in a 25-foot radius makes a Dexterity save. On a failure it takes 15d10 Fire damage and falls Prone. On a success it takes half damage only. Once per scene.
+- **One Perfect Bowl** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 14 Nectar. The Gun dies. One wounded enemy makes a Constitution save. On a failure it takes 16d10 Fire damage and is Blinded until the start of your next turn. On a success it takes half damage only. Once per Long Rest.
 
 ### Thirst Tick   *(Fire, rank 1)*
 A yellow tick with a little white tongue, forever trying to lick the wet off your teeth. Keep a pebble in your cheek on long walks.
@@ -86,15 +86,15 @@ A little stick insect in a white paper coat wants to burn at both ends. It dies 
 **Part:** You gain Resistance to Radiant damage until the start of your next turn.
 **Recipe:** Brand Ant (rank 3), Kiln Grub (rank 3), Red Twin (rank 3), a two-wicked taper from the drowned chapel of Split Ford. DC 22. Two people must light the wicks from opposite sides of the river.
 
-**Strike Both Ends.** *(Spent)* **Action** | **Range:** 90 ft. The Gu dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 4d8 / 5d8 + your key ability modifier Fire damage. The flash leaves both of you Blinded until the start of your next turn.
+**Strike Both Ends.** *(Spent)* **Action** | **Range:** 90 ft. The Gun dies. Make a ranged Cultivation Attack against one enemy. On a hit deal 4d8 / 5d8 + your key ability modifier Fire damage. The flash leaves both of you Blinded until the start of your next turn.
 
 **Breeds**
-- **Next of Kin** *(rank 4)* **Action** | **Range:** 30 ft. The Gu dies. Choose one ally. When it next takes damage within 1 minute, it regains 2d8 Hit Points and you regain 2d8 Hit Points.
-- **Pinch Out** *(rank 4)* **Bonus Action** | **Range:** 60 ft | **Cost:** 6 Nectar. The Gu dies. You or one ally gains Resistance to Fire damage and 4d8 Temporary Hit Points until the start of your next turn.
-- **Wake Lights** *(rank 4)* **Action** | **Range:** Self | **Cost:** 10 Nectar. The Gu dies. You and each ally within 60 feet regain 6d8 Hit Points. Anyone Prone among you stands for free. Once per scene.
-- **Funeral Walk** *(rank 5)* **Action** | **Range:** Self | **Cost:** 11 Nectar. The Gu dies. Keep a 90-foot line burning for 1 minute with Concentration. Each creature starting its turn there makes a Dexterity save, taking 7d8 Fire damage on a failure or half on a success.
-- **Share a Pyre** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 14 Nectar. Only while Bloodied, light the match. The Gu dies. Each creature in a 10-foot radius makes a Constitution save, taking 14d10 Fire damage on a failure or half on a success. Once per Long Rest.
-- **Last Mourner** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 15 Nectar. The Gu dies. Choose an enemy that damaged you or an ally since your last turn ended. On a failed Dexterity save it takes 16d10 Fire damage and you regain 4d8 Hit Points. On a success it takes half damage only. Once per Long Rest.
+- **Next of Kin** *(rank 4)* **Action** | **Range:** 30 ft. The Gun dies. Choose one ally. When it next takes damage within 1 minute, it regains 2d8 Hit Points and you regain 2d8 Hit Points.
+- **Pinch Out** *(rank 4)* **Bonus Action** | **Range:** 60 ft | **Cost:** 6 Nectar. The Gun dies. You or one ally gains Resistance to Fire damage and 4d8 Temporary Hit Points until the start of your next turn.
+- **Wake Lights** *(rank 4)* **Action** | **Range:** Self | **Cost:** 10 Nectar. The Gun dies. You and each ally within 60 feet regain 6d8 Hit Points. Anyone Prone among you stands for free. Once per scene.
+- **Funeral Walk** *(rank 5)* **Action** | **Range:** Self | **Cost:** 11 Nectar. The Gun dies. Keep a 90-foot line burning for 1 minute with Concentration. Each creature starting its turn there makes a Dexterity save, taking 7d8 Fire damage on a failure or half on a success.
+- **Share a Pyre** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 14 Nectar. Only while Bloodied, light the match. The Gun dies. Each creature in a 10-foot radius makes a Constitution save, taking 14d10 Fire damage on a failure or half on a success. Once per Long Rest.
+- **Last Mourner** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 15 Nectar. The Gun dies. Choose an enemy that damaged you or an ally since your last turn ended. On a failed Dexterity save it takes 16d10 Fire damage and you regain 4d8 Hit Points. On a success it takes half damage only. Once per Long Rest.
 
 ### Tongs Crab   *(Fire, rank 1)*
 The crab's left claw is rimed with ice and its right glows through a leather mitten. Varrow smiths let it sleep on the anvil.
@@ -111,7 +111,7 @@ The crab's left claw is rimed with ice and its right glows through a leather mit
 - **Too Hot to Hold** *(rank 3)* **Bonus Action** | **Range:** Self | **Cost:** 5 Nectar. Spend Heat. Your next melee hit within 1 minute deals 7d6 extra Fire damage. At the start of your next turn you take 2d6 Fire damage whether you hit or not.
 - **A Whole Fire** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 12 Nectar. Spend Heat to open both claws. Each creature in a 20-foot radius makes a Dexterity save. On a failure it takes 11d10 Fire damage and is pushed 20 feet away from you. A success halves the damage and prevents the push. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Hearth Apron   *(Fire, rank 1)*
 A flat red flea that clings to shirt fronts.
@@ -139,7 +139,7 @@ A sooty fly with a hooked beak. It hides bright nails in its nest.
 **Eats:** Roasted corn.
 **Part:** The target takes 2d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Coal Crow**, Armor Class 13 + your PB, 30 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes once a turn for 2d8 Fire damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Called.** **Action** | **Range:** 60 ft | **Cost:** 3 Nectar. It appears in a free space in range for 1 minute: **Coal Crow**, Armor Class 13 + your PB, 30 Hit Points, Speed 40 feet, Fly Speed 40 feet. It strikes once a turn for 2d8 Fire damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Grave Wick   *(Fire, rank 2)*
 A pale worm that burns blue at the tip of its tail.
@@ -202,7 +202,7 @@ A tiny gnat with two hot glass eyes that drop out when it dies.
 **Eats:** Dew on glass.
 **Part:** The target cannot take Reactions until the start of your next turn.
 
-**Spent.** **Action** | **Range:** Self | **Cost:** 2 Nectar. The Gu dies. You gain Blindsight out to 60 feet for 1 minute.
+**Spent.** **Action** | **Range:** Self | **Cost:** 2 Nectar. The Gun dies. You gain Blindsight out to 60 feet for 1 minute.
 
 ### Forked Wick   *(Fire, rank 3)*
 A yellow earwig that splits a candle flame between its pincers.
@@ -237,7 +237,7 @@ A spotted firefly that blinks in groups of three.
 **Eats:** Honey on burnt straw.
 **Part:** The target takes 3d6 Bludgeoning damage.
 
-**Set out.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Spark Fly**, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Fire damage. One Bonus Action commands everything your Gu have called within 120 feet.
+**Set out.** **Action** | **Range:** 60 ft | **Cost:** 5 Nectar. 3 bodies appear in free spaces in range for 1 minute: **Spark Fly**, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Fire damage. One Bonus Action commands everything your Gun have called within 120 feet.
 
 ### Live Coat   *(Fire, rank 3)*
 A scarlet centipede that winds round a wrist like a warm cuff.
@@ -279,7 +279,7 @@ A copper worm that coils round a poker and hisses.
 **Eats:** Shed snakeskin.
 **Part:** The target takes 4d6 Bludgeoning damage.
 
-**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Ember Adder**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet, immunity to Fire damage. It strikes twice a turn for 4d8 Fire damage within 10 feet. One Bonus Action commands everything your Gu have called within 120 feet. Once per scene.
+**Called.** **Action** | **Range:** 90 ft | **Cost:** 8 Nectar. It appears in a free space in range for 1 minute: **Ember Adder**, Armor Class 13 + your PB, 100 Hit Points, Speed 40 feet, immunity to Fire damage. It strikes twice a turn for 4d8 Fire damage within 10 feet. One Bonus Action commands everything your Gun have called within 120 feet. Once per scene.
 
 ### Flame Crop   *(Fire, rank 4)*
 A pelican beetle with a throat pouch that fills with sparks.

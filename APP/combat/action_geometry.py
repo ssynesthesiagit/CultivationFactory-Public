@@ -419,7 +419,7 @@ def marked_partner(engine, owner_id, mark, holder):
     """Of the other creatures that bear this owner's mark, the one nearest to the holder: the other side of a tie."""
     from .typed_executor import bears_mark
 
-    return min((other for other in engine.state.actors.values() if other is not holder and other.active and bears_mark(other, owner_id, mark)),
+    return min((other for other in engine.state.actors.values() if other.entity_id != holder.entity_id and other.active and bears_mark(other, owner_id, mark)),
                key=lambda other: (engine.grid.distance_ft(holder.position, other.position), other.entity_id), default=None)
 
 

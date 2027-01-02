@@ -74,12 +74,12 @@
 
 ### Battleline Arcs & Execution Presence
 **Prerequisite:** CL 10+
-- **Horse-Cutting Arc *(Cleave, Action, 30-ft line × 5 ft wide, 4 CP/Stamina)*:** Dex save (`7d8` Slashing, `9d8` CL 15, half on save; targets with Saber Wounds save with Disadvantage) + pushed **10 feet** or knocked **Prone**.
-- **Army-Line Chopping Field *(Battleline, Action, 20-ft cone, 4 CP/Stamina)*:** Dex save (`7d8` Slashing, `9d8` CL 15, half on save) + **Guard Pressured**; allies moving through the cone ignore Opportunity Attacks from enemies that failed.
+- **Horse-Cutting Arc *(Cleave, Action, 30-ft line × 5 ft wide, 4 CP/Stamina)*:** Dex save (`9d8` Slashing, `12d8` CL 15, half on save; targets with Saber Wounds save with Disadvantage) + pushed **10 feet** or knocked **Prone**.
+- **Army-Line Chopping Field *(Battleline, Action, 20-ft cone, 4 CP/Stamina)*:** Dex save (`9d8` Slashing, `12d8` CL 15, half on save) + **Guard Pressured**; allies moving through the cone ignore Opportunity Attacks from enemies that failed.
 - **Beheading Feint *(Execution, Bonus Action, 0 CP/Stamina)*:** Target within reach (or 30 ft with Qi projection) makes a Wis save or is **Guard Pressured** and grants **Advantage** on your next Way of the Saber attack (no Opportunity Attacks on save).
 - **Crescent Through the Shield Wall *(Cleave)*:** Whenever you damage 2+ foes in a turn, 1 damaged foe makes a Str save or has one non-Secret Shield/Parry/Guard stance **suppressed** until your next turn.
 - **Ten-Step Pursuit Doctrine *(Pursuit; Prereq: Red Trail Pursuit)*:** *Red Trail Pursuit* triggers on any foe you hit since the start of your *last* turn; spend **2 CP/Stamina** on hit to reduce its Speed by **15 feet**.
-- **Execution Platform Presence *(Execution, Bonus Action, 1 min, 3 CP/Stamina)*:** Once per turn add **`+2d8` Slashing** against Guard Pressured, Prone, Restrained, Stunned, or Bloodied foes; dropping a foe to 0 HP ends **Frightened** on yourself or an ally within 30 feet.
+- **Execution Platform Presence *(Execution, Bonus Action, 1 min, 3 CP/Stamina)*:** Once per turn add **`+3d8` Slashing** against Guard Pressured, Prone, Restrained, Stunned, or Bloodied foes; dropping a foe to 0 HP ends **Frightened** on yourself or an ally within 30 feet.
 
 ---
 
@@ -94,7 +94,7 @@ Overwhelming saber-pressure crushes hesitation across the battlefield:
 
 ### Sovereign Saber Arts
 **Prerequisite:** CL 15+
-- **Battlefield Beheading Line *(Execution, Action, 120 ft, 8 CP/Stamina)*:** Unleash a colossal crescent across the field at 1 target: Dex save (`15d10` Slashing, half on save; **`+4d10`** if Bloodied or Guard Pressured) + **Guard Pressured** + strips 1 defensive stance/guard until the end of its next turn.
+- **Battlefield Beheading Line *(Execution, Action, 120 ft, 8 CP/Stamina)*:** Unleash a colossal crescent across the field at 1 target: Dex save (`16d10` Slashing, half on save; **`+4d10`** if Bloodied or Guard Pressured) + **Guard Pressured** + strips 1 defensive stance/guard until the end of its next turn.
 - **Thousand-Saber Infantry Road *(Battleline, Action, 60-ft line × 10 ft wide, 8 CP/Stamina)*:** Dex save (`13d10` Slashing, half on save) + enemies lose Opportunity Attacks until end of next turn; allies charging through the carved lane gain **`+15 ft` Speed** and no Opportunity Attacks.
 - **Kingfisher Beheads the Retreat *(Pursuit, Reaction within 120 ft when a foe you damaged moves away or teleports, 4 CP/Stamina)*:** Flash/project a saber line (`7d10 + key mod` Slashing), reducing its movement by **20 feet**—and if it was teleporting, force a Con save or **sever the teleport** so it stays trapped in place.
 

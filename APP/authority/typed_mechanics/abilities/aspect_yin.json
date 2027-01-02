@@ -2385,7 +2385,7 @@
     "type": "damage_modifier",
     "applies_to": "ally",
     "dice": {
-     "count": 4,
+     "count": 10,
      "sides": 10
     },
     "formula": "cl",
@@ -2403,7 +2403,7 @@
      {
       "type": "damage_reduction",
       "dice": {
-       "count": 4,
+       "count": 10,
        "sides": 10
       },
       "formula": "cl",
@@ -2435,7 +2435,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 10,
        "sides": 10
       },
       "damage_types": [
@@ -2949,20 +2949,20 @@
            "necrotic"
           ],
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           },
           "dice_by_cl": [
            [
             1,
             14,
-            4,
+            6,
             8
            ],
            [
             15,
             40,
-            6,
+            8,
             8
            ]
           ]
@@ -3199,5 +3199,221 @@
    }
   ],
   "version": {}
+ },
+ "tianxia.talent.yin.everything_a_little_later": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "behind_its_own_time",
+      "label": "Behind its own time",
+      "rule": {
+       "speed_halved": true,
+       "ac": -2,
+       "no_reactions": true,
+       "one_act": true,
+       "one_attack": true
+      },
+      "harmful": true,
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Waning Mark",
+      "duration": {
+       "kind": "concentration"
+      },
+      "outside_limit": true,
+      "lasts_while": "behind_its_own_time"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "applies_to": "enemies_in_area",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 1000,
+      "requires_state": "behind_its_own_time",
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Waning Mark",
+        "duration": {
+         "kind": "concentration"
+        },
+        "outside_limit": true,
+        "lasts_while": "behind_its_own_time"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.half_now_half_later": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature that bears your Waning Mark",
+   "requires_mark": "Waning Mark"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "half_its_blows_are_kept",
+      "label": "Half the damage it deals is kept for later",
+      "rule": {
+       "damage_halved": true
+      },
+      "harmful": true,
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "also_on_removal": true,
+      "on_expire": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "held_in_kept_half",
+        "damage_types": [
+         "cold",
+         "necrotic"
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.kept_half"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "actor": "half_its_blows_are_kept",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "kept_half",
+      "label": "Kept harm",
+      "holds": "trigger_damage",
+      "most": "5*cl",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
  }
 }

@@ -5844,10 +5844,10 @@
     "options_of": "tianxia.path.chakra.feature.primary_wheel",
     "wheel_cl": 23
   },
-  "tianxia.path.gu.feature.crowned_heart": {
-    "source_id": "tianxia.path.gu.feature.crowned_heart",
+  "tianxia.path.gun.feature.crowned_heart": {
+    "source_id": "tianxia.path.gun.feature.crowned_heart",
     "name": "Heart Crown",
-    "pool": "tianxia.path.gu.feature.crowned_heart",
+    "pool": "tianxia.path.gun.feature.crowned_heart",
     "options": [
       {
         "id": "hunger",
@@ -5866,10 +5866,10 @@
       }
     ]
   },
-  "tianxia.path.gu.feature.two_hearts": {
-    "source_id": "tianxia.path.gu.feature.two_hearts",
+  "tianxia.path.gun.feature.two_hearts": {
+    "source_id": "tianxia.path.gun.feature.two_hearts",
     "name": "Heart Crown",
-    "pool": "tianxia.path.gu.feature.crowned_heart",
-    "options_of": "tianxia.path.gu.feature.crowned_heart"
+    "pool": "tianxia.path.gun.feature.crowned_heart",
+    "options_of": "tianxia.path.gun.feature.crowned_heart"
   }
 }

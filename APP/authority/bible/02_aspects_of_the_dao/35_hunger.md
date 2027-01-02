@@ -73,6 +73,10 @@ Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **
 - **Monster-Core Simmer (2 CP) & Second Stomach Method:** Refine monster cores to pick any Mantle benefit freely (`+PB` Temp HP on beat-by-5); `+1` max Satiety and preserve 1 non-Forbidden Satiety across a Long Rest.
 - **Hunter's Victory Meal & Appetite Seal:** `+2` (or Advantage vs bosses) refining prey you helped slay; *Taste the Qi* reduces Corrupted DC by 1 (`2` at CL 10).
 
+### A Mouthful of the Living
+**Prerequisite:** CL 5+ | **Action** | **Range:** 5 ft | **Cost:** 3 CP
+Bite the qi out of one creature. It makes a Constitution save, taking **`7d8` Necrotic damage** (`9d8` CL 10, `12d8` CL 15), or half on a success. You regain HP equal to half the damage dealt and bank 1 **Satiety**. If a bite drops its target to 0 HP, you may move up to 10 feet and bite another enemy at once for no CP, up to `PB` times in one turn. You swallow qi and no flesh, so this is never a Forbidden meal.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -81,6 +85,10 @@ Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **
 - **Devour the Venom, Keep the Fang *(Mantle)*:** Venom Satiety grants Acid, Poison or Necrotic Resistance (Reaction + 1 CP to resist all three until the end of your next turn and gain `PB` Temp HP).
 - **Predator-King Digestion *(Beast-Course)*:** *Predator Step* adds full Climb or Swim Speed, and once per Mantle add **`+3d8` damage** on a hit against a Bloodied foe.
 - **Cauldron Stomach, Feast After the Hunt, Demon Meat Without Madness & Inner Banquet Furnace:** `+2` max Satiety + carry 1 over Long Rest (*Cauldron Stomach*); mark slain monsters within 60 ft for `-1 CP` / Advantage (*Feast*); cut demon-beast Impurity by 1 and mask visible demonic signs (*Without Madness*); 3 CP Short Rest banquet grants `PB` allies **`2 × PB` Temp HP** and CON save Advantage (*Inner Banquet*).
+
+### Down in One Piece *(Mantle)*
+**Prerequisite:** CL 10+ | **Action, while Digestive Mantle burning** | **Range:** 5 ft | **Duration:** Up to 1 minute | **Cost:** 6 CP
+Swallow one creature at most one size larger than you; a Strength save avoids it. It is off the field and takes **`6d8` Acid damage** (`8d8` CL 15) at the start of each of its turns. A save at the end of each of its turns brings it out, **Prone** beside you, and so does your own fall. You hold one at a time. It is no Forbidden meal. As an Action, spit it at an enemy within 30 feet: both take `6d8` Bludgeoning damage and fall Prone. The other's Dexterity save halves this and keeps it standing.
 
 ---
 
@@ -98,6 +106,10 @@ Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **
 - **All-Under-Heaven Banquet:** When using *Imperial Banquet Furnace*, adding a local symbolic ingredient grants each participant a bonus regional boon.
 - **Soul-Scent Appetite & The Empty Bowl Watches:** *Taste the Qi* reads soul-level cravings and recent Forbidden consumption; while Mantle is active, use *Taste the Qi* free once per turn (60 ft) and gain `PB` Temp HP when spotting Bloodied/Impure/Stained foes.
 - **Heaven-Famine Belly:** 30-ft aura granting Advantage vs famine/exhaustion (Reaction + 2 CP ends Mantle to reroll a failed save).
+
+### The Long Table *(Banquet)*
+**Prerequisite:** CL 15+ | **Action** | **Range:** 60-ft Emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP and 1 Satiety
+You lay a table, and your enemies are on it. An enemy that starts its turn inside makes a Constitution save, taking **`9d8` Necrotic damage** on a failure, or half on a success. Each time one fails, you choose yourself or an ally inside, and that creature regains HP equal to half the damage dealt. No enemy inside can regain HP.
 
 ---
 

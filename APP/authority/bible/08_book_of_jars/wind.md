@@ -1,8 +1,8 @@
 ## Wind
 
-These Gu put a spring in your stride, carry travellers on clouds and blow a line of fighters off their feet.
+These Gun put a spring in your stride, carry travellers on clouds and blow a line of fighters off their feet.
 
-*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gu's own rank and gives one value for each rank up to 5. A breed is a Gu of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
+*A row of values such as 1d8 / 2d8 / 3d8 begins with the Gun's own rank and gives one value for each rank up to 5. A breed is a Gun of its own: it eats what its kind eats, adds the same Part, and does only the one thing printed for it.*
 
 ### Bellows Flea   *(Wind, rank 1)*
 This copper flea swells to the size of a pea on a single breath. It likes a steady draught and will sit in a sleeper's nostril until morning.
@@ -111,7 +111,7 @@ A tuft of red felt hides a beetle with long hooked legs. The postmen of Sarn tie
 - **Catch It** *(rank 3)* **Reaction** | **Range:** Self | **Cost:** 4 Nectar. When a ranged attack hits you, reduce its damage by 4d8 and gain 2d6 Temporary Hit Points for 1 minute.
 - **Everything but the Boots** *(rank 5)* **Action** | **Range:** 60 ft | **Cost:** 11 Nectar. Strip a Bareheaded enemy of all its Temporary Hit Points and gain them yourself. On a failed Strength save it takes 9d10 Slashing damage, is Disarmed and falls Prone. A success means half damage only. Once per scene.
 
-## Single Gu
+## Single Gun
 
 ### Ankle Hoop   *(Wind, rank 1)*
 A mint green millipede that runs in circles round the ankle.
@@ -272,7 +272,7 @@ A stick insect with one long pair of legs. It crumbles to dust as its feet come 
 **Eats:** Dried grass joints.
 **Part:** You may move up to 10 feet at once without provoking Opportunity Attacks.
 
-**Spent.** **Bonus Action** | **Range:** Self | **Cost:** 3 Nectar. The Gu dies. You teleport up to 50 feet and have Advantage on your next attack roll until the start of your next turn.
+**Spent.** **Bonus Action** | **Range:** Self | **Cost:** 3 Nectar. The Gun dies. You teleport up to 50 feet and have Advantage on your next attack roll until the start of your next turn.
 
 ### Summit Gust   *(Wind, rank 4)*
 A transparent locust with snow packed under its wings. It rests facing uphill.
@@ -406,7 +406,7 @@ A grey moth with one loose feather balanced on its nose. The feather never stirs
 **Eats:** Dust from a windless cavern.
 **Part:** You gain 12d6 Temporary Hit Points for 1 minute.
 
-**Called.** *Outside fights.* **Cost:** 2 Honey. Once a week it stops every wind within a hundred miles for a day. Sails hang slack and even a gale raised by a Gu dies at the boundary.
+**Called.** *Outside fights.* **Cost:** 2 Honey. Once a week it stops every wind within a hundred miles for a day. Sails hang slack and even a gale raised by a Gun dies at the boundary.
 
 ### Eight Pennants   *(Wind, rank 8)*
 A beetle with eight striped feelers that unfurl like flags. Dust bows away from it in rings.

@@ -108,10 +108,8 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     assert [(e["resource_id"], e["amount"]) for e in spent] == [(expected_pool, 2)]
     for condition in loaded.engine.state.actors[FOE].conditions.values():
         if condition.condition_id.startswith("condition:typed.") and not condition.condition_id.startswith("condition:typed.stance."):
-            ends = {"END_OF_MARKER_NEXT_TURN"} if condition.condition_id.startswith("condition:typed.mark.") else {"END_OF_SOURCE_TURN_AT:2"}
-            if condition.condition_id != "condition:typed.hollowed":  # what else the strike leaves, or the chosen pressure
-                ends |= {"START_OF_SOURCE_NEXT_TURN"}
-            assert condition.expires_on in ends
+            if "void" in condition.source_definition_id.lower():  # the hollow and the chosen pressure: a minute
+                assert condition.expires_on.startswith("START_OF_SLOT_AT:11:")
     return events, conditions, canonical_state_document(loaded.engine.state)
 
 

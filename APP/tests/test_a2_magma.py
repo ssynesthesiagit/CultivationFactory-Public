@@ -40,7 +40,7 @@ def test_slag_str_save_outcomes_and_printed_expiry(tmp_path,success):
         assert target.current_hp==1000 and e._effective_speed(target)==30
     else:
         assert target.current_hp<1000
-        assert events(e,'DAMAGE_ROLLED')[-1].payload['expression']=='7d8+2'
+        assert events(e,'DAMAGE_ROLLED')[-1].payload['expression']=='8d8+2'
         assert any(x.condition_id=='condition:typed.restrained' for x in target.conditions.values())
     turn(t,m,RIGHT)
     c,t,e=cold(c,m)

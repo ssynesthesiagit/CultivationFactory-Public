@@ -64,7 +64,7 @@ Snap a whip of fire at one creature. Make a melee or ranged Cultivation Attack (
 
 ### Burning Weapon
 **Bonus Action** | **Range:** Touch | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
-Wreathe one weapon, unarmed strike, or natural weapon in flame. Once per turn on a hit, deal extra **Fire** damage (`1d6` Mortal, `2d6` Foundation, `3d6` Core Formation, `4d6` Nascent Soul) and apply **Burn**.
+Wreathe one weapon, unarmed strike, or natural weapon in flame. Once per turn on a hit, deal extra **Fire** damage (`1d6` Mortal, `3d6` Foundation, `4d6` Core Formation, `5d6` Nascent Soul) and apply **Burn**.
 
 ### Fire Ward
 **Reaction** | **Trigger:** You or an ally within 30 ft takes damage | **Cost:** 1 CP
@@ -73,9 +73,9 @@ Meet the strike with a burst of counterflame, reducing the incoming damage. If t
 | Realm (CL) | Damage Reduction |
 |---|---|
 | Mortal (1–4) | `1d10 + key mod` |
-| Foundation (5–9) | `2d10 + key mod` |
-| Core Formation (10–14) | `3d10 + key mod` |
-| Nascent Soul (15–19) | `4d10 + key mod` |
+| Foundation (5–9) | `3d10 + key mod` |
+| Core Formation (10–14) | `4d10 + key mod` |
+| Nascent Soul (15–19) | `5d10 + key mod` |
 
 ### Combustive Step
 **Bonus Action** | **Cost:** 1 CP
@@ -90,7 +90,7 @@ When *Ignite* hits, intensify its Burn until the start of your next turn:
 
 ### Hungry Flame *(Ignite Augment)*
 **Cost:** +1 CP
-When *Ignite* hits a **Kindled** target, deal extra **Fire** damage (`1d6` Mortal, `2d6` Foundation, `3d6` Core Formation, `4d6` Nascent Soul). If this drops the target to 0 HP or destroys an object, its space becomes **Fire Terrain** until the start of your next turn.
+When *Ignite* hits a **Kindled** target, deal extra **Fire** damage (`1d6` Mortal, `3d6` Foundation, `4d6` Core Formation, `5d6` Nascent Soul). If this drops the target to 0 HP or destroys an object, its space becomes **Fire Terrain** until the start of your next turn.
 
 ### Heat Haze *(Conflagration Talent)*
 **Cost:** +1 CP *(paid when casting Conflagration)*
@@ -111,13 +111,13 @@ Plant a dormant ember in an object, weapon, campfire, or willing creature (hold 
 ### Fireball Art
 **Prerequisite:** CL 5+ | **Action** | **Range:** 120 ft | **Area:** 20-ft-radius sphere | **Cost:** 5 CP
 Hurl a compressed fire pearl that detonates on impact. Creatures in the sphere make a Dexterity save:
-- **Fail:** Take **Fire** damage (`7d8` Foundation, `9d8` Core Formation, `11d8` Nascent Soul) and become **Burning**.
+- **Fail:** Take **Fire** damage (`9d8` Foundation, `10d8` Core Formation, `13d8` Nascent Soul) and become **Burning**.
 - **Success:** Half damage. Unattended flammables ignite.
-- **Overheat Augment (+2 CP):** Add **`+2d6` Fire damage** (`3d6` CL 10, `4d6` CL 15); take `2 × PB` Overheat self-damage.
+- **Overheat Augment (+2 CP):** Add **`+3d6` Fire damage** (`4d6` CL 10, `5d6` CL 15); take `2 × PB` Overheat self-damage.
 
 ### Scorching Ray Art
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Cost:** 4 CP
-Fire **3 rays** of flame (`4` at Core Formation, `5` at Nascent Soul). Make a ranged Cultivation Attack per ray; each hit deals **`2d8` Fire damage** (add your key mod to one ray that hits). Any creature hit by two or more rays becomes **Burning**.
+Fire **3 rays** of flame (`4` at Core Formation, `5` at Nascent Soul). Make a ranged Cultivation Attack per ray; each hit deals **`3d8` Fire damage** (add your key mod to one ray that hits). Any creature hit by two or more rays becomes **Burning**.
 - **Overheat Augment (+1 CP):** Fire **1 additional ray**.
 
 ### Explosive Combustion *(Ignite Augment)*
@@ -129,7 +129,7 @@ When *Ignite* hits, flame erupts around the target. Every other creature within 
 Cloak yourself or a willing creature in roaring flame:
 - Gain **Resistance to Fire damage** and Advantage on saves against extreme cold.
 - Shed Bright Light (10 ft) and Dim Light (+10 ft).
-- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`2d8 + key mod` Fire damage** (`3d8 + key mod` at CL 10+, `4d8` CL 15) and becomes **Kindled**.
+- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`3d8 + key mod` Fire damage** (`4d8 + key mod` at CL 10+, `5d8` CL 15) and becomes **Kindled**.
 
 ### White-Hot Focus *(Overheat Talent)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Cost:** 2 CP
@@ -158,20 +158,20 @@ Melt straight through one object, Barrier, door, wall section, or Construct:
 Establish a Fire Domain that moves with you.
 - **You and Allies:** Gain **Resistance to Fire damage** and **+10 feet Speed**, ignore your Fire Terrain and add **your PB** to your first Fire damage roll each turn.
 - **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage. When an enemy starts its turn inside, it makes a Dexterity save:
-  - **Fail:** Take **`5d8` Fire damage** (`7d8` CL 15), become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
+  - **Fail:** Take **`7d8` Fire damage** (`9d8` CL 15), become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
   - **Success:** Half damage and becomes **Kindled**.
 
 ### Incinerating Lance
 **Prerequisite:** CL 10+ | **Action** | **Area:** 120-ft line, 5 ft wide | **Cost:** 6 CP
 Fire a blinding spear of white flame. Creatures in the line make a Dexterity save:
-- **Fail:** Take **Fire** damage (`8d8` Core Formation, `10d8` Nascent Soul) and become **Burning**.
+- **Fail:** Take **Fire** damage (`11d8` Core Formation, `13d8` Nascent Soul) and become **Burning**.
 - **Success:** Half damage.
 - Choose **one creature** in the line: this lance **ignores its Fire Resistance**.
-- **Overheat Augment (+2 CP):** Widen the line to **10 feet** and add **`+3d8` Fire damage** (`4d8` CL 15; `2 × PB` Overheat self-damage).
+- **Overheat Augment (+2 CP):** Widen the line to **10 feet** and add **`+4d8` Fire damage** (`5d8` CL 15; `2 × PB` Overheat self-damage).
 
 ### Phoenix Step
 **Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Cost:** 4 CP
-Teleport to an unoccupied space you can see within 5 feet of any fire, Fire Terrain, Banked Ember, or Burning creature. Creatures within 5 feet of your starting space make a Dexterity save: **Fail** = `6d8` Fire damage (`8d8` CL 15) and **Burning**; **Success** = half damage.
+Teleport to an unoccupied space you can see within 5 feet of any fire, Fire Terrain, Banked Ember, or Burning creature. Creatures within 5 feet of your starting space make a Dexterity save: **Fail** = `8d8` Fire damage (`11d8` CL 15) and **Burning**; **Success** = half damage.
 
 ### Furnace Heart *(Overheat Talent)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 6 CP
@@ -187,11 +187,11 @@ Stoke your core into an unstoppable forge:
 Summon a flaming spirit-bird that acts immediately after your turn (command with a **Bonus Action** to Attack, Dash, Disengage, Dodge, Help, or ignite an unattended object; uncommanded, it Dodges).
 - **Stats:** AC `13 + PB` · HP `6 × CL` · Speed `Fly 60 ft (Hover)` · Immune to Fire.
 - **Flame Talon:** Cultivation Attack; Hit deals `3d10 + key mod` (`4d10` CL 15) Fire damage and applies **Burn**.
-- **Fiery Rupture:** When destroyed, creatures within 10 feet make a Dexterity save or take `6d8` Fire damage (`8d8` CL 15) (half on success).
+- **Fiery Rupture:** When destroyed, creatures within 10 feet make a Dexterity save or take `10d8` Fire damage (`12d8` CL 15) (half on success).
 
 ### Crown of the Inferno
 **Prerequisite:** CL 12+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
-Hang a spinning vortex of white fire over the battlefield. Once per turn when a creature enters or starts its turn inside, it makes a Dexterity save: **Fail** = `6d8` Fire damage (`8d8` CL 15) and **Burning**; **Success** = half damage.
+Hang a spinning vortex of white fire over the battlefield. Once per turn when a creature enters or starts its turn inside, it makes a Dexterity save: **Fail** = `8d8` Fire damage (`10d8` CL 15) and **Burning**; **Success** = half damage.
 - At the start of each of your turns, pick **one Burning creature** inside: it makes a Constitution save or **cannot regain HP** until the start of your next turn.
 
 ---
@@ -202,19 +202,19 @@ Hang a spinning vortex of white fire over the battlefield. Once per turn when a 
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 15 CP | **Use Limit:** Once per Long Rest
 Become an avatar of pure flame:
 - **Fly Speed 80 feet (Hover)**; **Immunity to Fire**; **Resistance to Bludgeoning, Piercing, and Slashing damage**.
-- **Ignite** deals **`6d12 + key mod`** Fire damage; **Burn** deals **`2d6 + PB`** Fire damage.
+- **Ignite** deals **`7d12 + key mod`** Fire damage; **Burn** deals **`2d6 + PB`** Fire damage.
 - **Overheat self-damage drops to 0.**
 - Once per turn, when you drop a creature to 0 HP or destroy a significant object with Fire damage, immediately fire a free **Ignite** (no action).
 - Unattended flammables ignite when you pass within 5 feet, and you cannot Hide while blazing.
 
 ### Sun-Devouring Firestorm
 **Prerequisite:** CL 15+ | **Action** | **Range:** 150 ft | **Area:** 60-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
-Blanket a vast area in **Fire Terrain**. When it appears, creatures inside make a Dexterity save: **Fail** = `14d10` Fire damage and **Burning**; **Success** = half damage.
+Blanket a vast area in **Fire Terrain**. When it appears, creatures inside make a Dexterity save: **Fail** = `20d10` Fire damage and **Burning**; **Success** = half damage.
 - At the start of each of your turns, call down **three 10-foot-radius fire pillars** inside the storm; creatures in each make a Dexterity save or take `4d10` Fire damage (half on success).
 
 ### Heaven-Piercing Flame Lance
 **Prerequisite:** CL 15+ | **Action** | **Area:** 300-ft line, 10 ft wide | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
-Unleash a horizon-splitting beam of condensed flame. Creatures in the line make a Dexterity save: **Fail** = `16d10` Fire damage; **Success** = half damage. Objects and Barriers take **double damage**.
+Unleash a horizon-splitting beam of condensed flame. Creatures in the line make a Dexterity save: **Fail** = `20d10` Fire damage; **Success** = half damage. Objects and Barriers take **double damage**.
 - Choose **one creature** that failed its save: until the start of your next turn, it **cannot take Reactions**, **loses Fire Resistance**, and **cannot regain HP**.
 
 ---

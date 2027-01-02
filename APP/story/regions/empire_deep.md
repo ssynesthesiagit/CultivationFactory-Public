@@ -1412,13 +1412,13 @@ Take: Lei teaches the peel. Whoever moves a road must keep its roots watered for
 
 ## The Inland Moonrise
 28 | down the narrow shore left when every well in Yongjing empties at once
-Gu Wenjiu | A thin man of 81 in a faded court hat carries a bamboo dipper full of stars. | His first cup of water raised a second moon under the Empire. He has spent every night since then keeping it below the wells.
+Gun Wenjiu | A thin man of 81 in a faded court hat carries a bamboo dipper full of stars. | His first cup of water raised a second moon under the Empire. He has spent every night since then keeping it below the wells.
 The bottom of the well opens onto a sea with the moon rising out of it. Against its face hang the foundations of Yongjing. The first wave lifts the capital clear of the earth. A second breaks over the wall on the northern frontier.
 - The night watch has lowered a condemned prince in a basket to claim the shore for the Throne.
 - Salt Coast pilots have sailed in under the land and are setting their course by the wrong stars.
 - A woman drawing water has caught the moon's rim with her bucket and is calling for neighbours to help.
 Left there: to call the tide out of a province and hold it in a single open bowl
-Who: Gu measured the underground sea for the Vermilion Audit. He learnt to lift its lights in a dipper and supplied the palace with stars for a festival. The moon followed the missing stars towards the wells. He needs somebody to take the last lights back down while he keeps the rising sea in check.
+Who: Gun measured the underground sea for the Vermilion Audit. He learnt to lift its lights in a dipper and supplied the palace with stars for a festival. The moon followed the missing stars towards the wells. He needs somebody to take the last lights back down while he keeps the rising sea in check.
 Rule: Each light lifted from the sea draws water after it. A light returned sinks until it meets its own reflection. An unbroken reflection holds the water there.
 ### The Starfish Strand
 See: Small lights lie stranded in the cups of shells. Each has a narrow column of water standing above it all the way to a well. A woman tips a shell and a house comes down in the spray.
@@ -1426,7 +1426,7 @@ Stop: The bare strip between columns narrows with each wave. A broken column dro
 Through: Carry the shells level into still pools and settle the lights on their reflections. Or climb a column in a well bucket and cross the gap among the foundations overhead.
 Take: A single shell lights a road all night. Its carrier must also bear the weight of a well.
 ### The Ferrymen's Ceiling
-See: A fleet hangs keels uppermost against a sheet of water overhead. Men lower hooks towards Gu's starry dipper. Their captain calls out that they need one more light to reach the sea beyond the coast.
+See: A fleet hangs keels uppermost against a sheet of water overhead. Men lower hooks towards Gun's starry dipper. Their captain calls out that they need one more light to reach the sea beyond the coast.
 Stop: A hook through the dipper lets out the stars together. Their separate columns will tear the fleet apart and bring the coast down behind it.
 Through: Lead the fleet by holding the dipper ahead of its bows. Or polish a shield for a second sky and beach the ships gently on their own reflections.
 Take: The captain lends a boat that sails either way up if given a safe bearing for home.
@@ -1441,7 +1441,7 @@ Stop: The guards shoot at every ripple to protect the throne. Each arrow breaks 
 Through: Approach over the hanging well ropes without touching water. Or let the guards see the court drowning in a polished shield and ask them to lay their bows across the gap.
 Take: The festival list gives each star's proper place. Reading it aloud tells the Audit where the reader stands.
 ### The Lower Horizon
-See: Gu stands waist deep on the lower edge of the moon. He offers the dipper to a steady hand. The last empty places in the sky lie under the ripples made by his own exhausted breathing.
-Stop: The moon is rising through the palace floor. If Gu takes one more deep breath the reflected rim breaks and the sea follows it into daylight.
+See: Gun stands waist deep on the lower edge of the moon. He offers the dipper to a steady hand. The last empty places in the sky lie under the ripples made by his own exhausted breathing.
+Stop: The moon is rising through the palace floor. If Gun takes one more deep breath the reflected rim breaks and the sea follows it into daylight.
 Through: Float him clear in the pilots' boat and pour the stars through a film of oil. Or take his place with the sea in an open bowl while he sets each light by hand.
-Take: Gu teaches the captive tide. Each night of the full moon its keeper must sit awake until the wells settle.
+Take: Gun teaches the captive tide. Each night of the full moon its keeper must sit awake until the wells settle.

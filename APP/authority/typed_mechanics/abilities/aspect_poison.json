@@ -681,7 +681,7 @@
         "type": "healing",
         "applies_to": "target",
         "dice": {
-         "count": 5,
+         "count": 7,
          "sides": 10
         }
        },
@@ -2376,6 +2376,102 @@
    }
   ]
  },
+ "tianxia.talent.poison.now_it_has_reached_the_heart": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Dose Mark"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Dose Mark",
+    "applies_to": "target",
+    "budget": "any",
+    "per_unit": {
+     "count": 2,
+     "sides": 8
+    },
+    "harmful": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "if_at_least",
+        "formula": "pool_spent",
+        "least": 3,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "paralyzed",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
   "activation": {
    "economy": "no_action",
@@ -2507,7 +2603,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 6,
            "sides": 8
           },
           "damage_types": [
@@ -2519,13 +2615,13 @@
            [
             1,
             14,
-            5,
+            6,
             8
            ],
            [
             15,
             40,
-            7,
+            8,
             8
            ]
           ]
@@ -3114,7 +3210,7 @@
           "type": "damage",
           "applies_to": "creatures_in_area",
           "dice": {
-           "count": 8,
+           "count": 10,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3162,7 +3258,7 @@
           "type": "half_damage",
           "applies_to": "creatures_in_area",
           "dice": {
-           "count": 8,
+           "count": 10,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3229,6 +3325,111 @@
    "concentration": false
   },
   "effects": []
+ },
+ "tianxia.talent.poison.the_antidote_is_in_my_sleeve": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "disadvantage_if_marked": "dose_mark",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "poison_that_waits",
+      "condition_label": "Your poison is in its blood: kneel or suffer",
+      "applies_to": "target",
+      "duration": "concentration",
+      "turn_start_effects": [
+       {
+        "type": "choose_effects",
+        "name": "The Antidote Is in My Sleeve",
+        "chooser": "target",
+        "count": 1,
+        "options": [
+         {
+          "label": "Kneel: Prone and Incapacitated until your next turn",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           },
+           {
+            "type": "condition",
+            "condition": "incapacitated",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Stand and take the Poison damage",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 8
+            },
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              6,
+              8
+             ],
+             [
+              15,
+              40,
+              8,
+              8
+             ]
+            ],
+            "damage_types": [
+             "poison"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
  },
  "tianxia.talent.poison.the_second_dose_is_air": {
   "activation": {
@@ -3857,7 +4058,7 @@
           "type": "damage",
           "applies_to": "enemies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3878,7 +4079,7 @@
            [
             1,
             9,
-            3,
+            4,
             8
            ],
            [
@@ -3914,7 +4115,7 @@
           "type": "half_damage",
           "applies_to": "enemies_in_area",
           "dice": {
-           "count": 3,
+           "count": 4,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3935,7 +4136,7 @@
            [
             1,
             9,
-            3,
+            4,
             8
            ],
            [

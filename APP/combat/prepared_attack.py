@@ -240,23 +240,27 @@ def _blow(engine: Any, actor: Any, action: Any, intent: Any) -> dict[str, Any]:
     return {"ranged": far, **({"typed": typed} if typed else {}), **({"attack": True} if action.resolution_kind == "ATTACK" or typed.get("weapon") else {})}
 
 
-def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, action: Any = None, via: str | None = None, intent: Any = None) -> bool:
+def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, action: Any = None, via: str | None = None, intent: Any = None,
+               typed: dict[str, Any] | None = None) -> bool:
     """A creature is about to take an Action, a Bonus Action or a Reaction it has paid for (creature_acts). False: it no longer happens, and what
-    it cost is lost, except that fail_act "kept" gives ``action`` and its costs back. ``via`` is the button pressed."""
+    it cost is lost, except that fail_act "kept" gives ``action`` and its costs back. ``via`` is the button pressed, ``typed`` what a Reaction
+    does."""
+    from .paid_relocation import paid
     from .technique_interception import give_back
     from .typed_executor import condition_rules
-    from .typed_reactions import dispatch_creature_reactions
+    from .typed_reactions import dispatch_creature_reactions, on_event
 
     outer, engine._act_beginning, before = getattr(engine, "_act_beginning", None), actor.entity_id, engine.state.event_sequence
     try:
-        dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
-                                    event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via, **_blow(engine, actor, action, intent)})
+        event = {"actor": actor, "subject": actor, "source_id": source_id or via, "via": via, "paid": paid(engine, actor),
+                 **({"typed": typed} if typed else _blow(engine, actor, action, intent))}
+        dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"], event=event)
+        on_event(engine, {"kind": "creature_acts", **event})
         if engine._act_beginning == "kept":
             setattr(actor, economy.lower() + "_available", True)
             if action:
                 give_back(engine, actor, action, via)
             else:  # Reactions pay within their own resolution, not through a button.
-                from .paid_relocation import paid
                 for resource, amount in paid(engine, actor).items():
                     engine._gain_resource(actor, resource, amount, source_id, cost_source_id=source_id)
         return engine.state.event_sequence == before or engine._act_beginning == actor.entity_id and actor.active and not any(

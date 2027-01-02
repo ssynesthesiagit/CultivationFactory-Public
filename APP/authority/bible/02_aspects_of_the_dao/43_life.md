@@ -87,6 +87,10 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 You press a palm to a willing living creature and let it hear other hearts through yours. The recipient gains **Blindsight 30 feet** against living creatures. While the link lasts, your own heartbeat is audible to every living enemy within 30 feet of you. Each such enemy that can hear you knows your exact space.
 
+### The Pulse You Keep for Later *(Pulse Seal)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Self (60-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
+At once, and at the start of each of your turns, roll **`3d8` + key mod** (`5d8` CL 10, `7d8` CL 15). Give the whole sum as healing to one living ally in range who bears your **Pulse Seal**, or keep it and add it to the next roll. If your Concentration breaks, what you kept is lost. If you end the art yourself, you give it to one Sealed Ally as you do.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -106,6 +110,10 @@ You press a palm to a willing living creature and let it hear other hearts throu
 - **Life-Preserving Diagnosis (Reaction, Same Plane):** Instantly sense a Sealed Ally facing death; trigger *Latent Healing* remotely, or spend 1 CP to **delay death by 1 full round**.
 - **Reopen the Living Meridian (Action, Touch, 2 CP) & Wound Memory Suturing (Action, Touch, 3 CP):** Cultivation Check to break CP-blocking/meridian-sealing effects (*Reopen*) or anti-healing/bleeding curses (*Wound Memory*).
 - **Soul-in-the-Body Treatment (+2 CP on *Purify*):** Grant an immediate save with Advantage to expel possession or return a displaced soul.
+
+### Nobody Is Carried Out Tonight *(Pulse Seal)*
+**Prerequisite:** CL 10+ | **Action** | **Range:** Self (60-ft radius) | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
+While this lasts, an ally in range who bears your **Pulse Seal** and would drop to 0 HP stays at 1 HP instead. Its Seal breaks. At the start of its next turn it regains **`4d8` + key mod** HP (`6d8` CL 15). Each ally is caught this way once per casting, and only while you can still see it.
 
 ---
 

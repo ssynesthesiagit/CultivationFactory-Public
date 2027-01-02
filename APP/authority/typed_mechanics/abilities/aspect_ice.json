@@ -1460,7 +1460,7 @@
            "cold"
           ],
           "dice": {
-           "count": 5,
+           "count": 6,
            "sides": 8
           },
           "duration": "instant",
@@ -1468,7 +1468,7 @@
            [
             1,
             14,
-            5,
+            6,
             8
            ],
            [
@@ -1756,7 +1756,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 3,
+          "count": 4,
           "sides": 8
          },
          "damage_types": [
@@ -1778,7 +1778,7 @@
            "type": "damage",
            "applies_to": "target",
            "dice": {
-            "count": 3,
+            "count": 4,
             "sides": 8
            },
            "damage_types": [
@@ -1903,26 +1903,26 @@
        "cold"
       ],
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         9,
-        5,
+        7,
         8
        ],
        [
         10,
         14,
-        7,
+        9,
         8
        ],
        [
         15,
         40,
-        9,
+        12,
         8
        ]
       ]
@@ -2013,26 +2013,26 @@
          "piercing"
         ],
         "dice": {
-         "count": 5,
+         "count": 6,
          "sides": 6
         },
         "dice_by_cl": [
          [
           1,
           9,
-          5,
+          6,
           6
          ],
          [
           10,
           14,
-          7,
+          9,
           6
          ],
          [
           15,
           40,
-          9,
+          11,
           6
          ]
         ],
@@ -2144,11 +2144,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "damage_types": [
        "cold"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
       ]
      }
     ],
@@ -2197,11 +2211,25 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
          "cold"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
         ]
        }
       ],
@@ -2711,10 +2739,23 @@
           ],
           "formula": "key_ability_modifier",
           "dice": {
-           "count": 5,
+           "count": 6,
            "sides": 8
           },
-          "dice_by_cl": null
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "mark",
@@ -2906,20 +2947,20 @@
        "cold"
       ],
       "dice": {
-       "count": 7,
+       "count": 11,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         14,
-        7,
+        11,
         8
        ],
        [
         15,
         40,
-        9,
+        14,
         8
        ]
       ]

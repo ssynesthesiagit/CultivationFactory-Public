@@ -80,6 +80,10 @@ Once per turn when you activate any Aspect technique you know, apply **one Modul
 - **Sever Link *(Unweaving, +1 CP)*:** Surgically snip one mark, Blood Thread, Shadow Mark, tracking link, or talisman tether without needing to unravel the entire parent technique.
 - **Regulated Breathing *(Turbulence or Qi Bond, Action, 30 ft)*:** Willing ally repeats a save vs Qi deviation, wild backlash, or meridian disruption with **`+key mod`** (1/SR per ally).
 
+### Pull One, Lose All *(Unweaving)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 3 CP
+Find the loose end. Choose up to `PB` **Active Qi Patterns** on one creature, no matter who put them there: its wards and blessings, your own Qi Bond, a friend's mark. Patterns of yours and your allies come loose by themselves; for the hostile ones make a single **Qiweaving Check**. Every pattern that comes loose ends. The creature makes a Constitution save, taking **`4d8` Force damage** (`6d8` CL 10, `8d8` CL 15) plus **`2d8`** for each pattern that ended, or half on a success.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -101,6 +105,10 @@ Every spell, ward, and meridian inside your Domain glows like braided silk threa
 - **Reversible Pattern *(Modulation, +2 CP)*:** Bonus Action later to flip a directional choice in a lasting technique (swap safe/unsafe sides of a wall, reverse pull/push, invert wind direction).
 - **Turbulent Backlash *(Turbulence, 1 CP)*:** When a foe fails a save vs *Turbulent Field*, add **`+PB + key mod` Force** and impose **Disadvantage** on its next Concentration save.
 
+### Two Patterns, One Breath *(Modulation)*
+**Prerequisite:** CL 10+ | **Bonus Action** | **Range:** Self | **Cost:** 6 CP | **Limit:** once per fight
+Use this after your Action on your turn was a technique. You may take one more Action this turn, only to use a different technique, which you pay for as usual. A creature that failed a save against the first makes its next save this turn with Disadvantage.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)
@@ -111,7 +119,7 @@ Rings of living Dao script revolve inside your pupils and ten thousand glowing t
 - **Fly 60 ft (Hover)**, **+3 AC**, and perceive all Active Qi Patterns within **120 feet**.
 - *Unweave Pattern* and *Qi Bond* extend to **120 feet**, and you gain **Advantage + `+PB`** on all Qiweaving Checks.
 - Gain **one extra Reaction per round** usable exclusively for *Counterweave*, *Borrowed Modulation*, or *Rewrite the Returning Breath*.
-- Once per turn, use **Vicious Unweave** for 0 extra CP (`5d10 + key mod` Force on any dispelled/countered pattern and recover `2 CP`).
+- Once per turn, use **Vicious Unweave** for 0 extra CP (`8d10 + key mod` Force on any dispelled/countered pattern and recover `2 CP`).
 
 ### Sovereign Weave Arts
 **Prerequisite:** CL 15+

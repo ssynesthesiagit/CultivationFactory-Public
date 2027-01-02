@@ -68,6 +68,14 @@
 - **Lightning Chooses the Rod *(Thunder Sign, 1/round)*:** When your Thunder-Shrouded foe takes Lightning/Thunder damage, jump the Shroud free to another enemy within 30 ft.
 - **Shelter-Piercing Draft:** Your Gathered Weather pours smoothly through open doorways, windows, ruins, and courtyards.
 
+### The Weather Breaks *(Field)*
+**Prerequisite:** CL 5+ | **Action** | **Range:** Your Gathered Weather within 120 ft | **Cost:** 3 CP
+Each enemy inside makes a save, taking **`7d8` damage** of the Sign's type (`8d8` CL 10, `10d8` CL 15), or half on a success. On a failure it also suffers the Sign until the end of its next turn.
+- **Dexterity:** Wind pushes it 20 feet; Rain knocks it **Prone**; Thunder takes its Reactions.
+- **Constitution:** Cold sets its Speed to 0; Heat gives it Disadvantage on attacks; Dry leaves it **Blinded**.
+
+Then the field turns to another Sign you know. If you know no other, it is gone.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)
@@ -76,12 +84,12 @@
 **Prerequisite:** CL 10+ | **Action** | **60-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 Heaven itself pivots around your breath:
 - Fill **60 feet** with **Severity 2** weather (upgradable to Severity 3 via *Core Weather Field*).
-- At the start of each turn (0 Actions), shift the Sign, boost allies' Mantles (`+1 AC` & `+10 ft` Speed), **or** lash every enemy inside with **`5d8` Sign damage** (`7d8` CL 15) (Dexterity save for Wind/Rain/Thunder, Constitution save for Cold/Heat/Dry; half damage on success).
+- At the start of each turn (0 Actions), shift the Sign, boost allies' Mantles (`+1 AC` & `+10 ft` Speed), **or** lash every enemy inside with **`7d8` Sign damage** (`9d8` CL 15) (Dexterity save for Wind/Rain/Thunder, Constitution save for Cold/Heat/Dry; half damage on success).
 
 ### Core Stormlord Arts
 **Prerequisite:** CL 10+
 - **Core Weather Field *(Prereq: Foundation Weather Field)*:** Expand *Gather Weather* to **60-ft radius**, spend `+4 CP` for **Severity 3**, and sustain **2 compatible Weather Signs simultaneously** (e.g., Wind + Rain, Cold + Wind, Heat + Dry).
-- **Stormlord's Finger *(Prereq: Storm Birth, Action inside Severity 2+ Storm, 3 CP)*:** Aim storm lightning/debris directly—creatures in a 5-ft radius (`10-ft` at Severity 3) make a Dex save or take **`6d10` Lightning/Thunder** (`8d10` at Severity 3; half on save).
+- **Stormlord's Finger *(Prereq: Storm Birth, Action inside Severity 2+ Storm, 3 CP)*:** Aim storm lightning/debris directly—creatures in a 5-ft radius (`10-ft` at Severity 3) make a Dex save or take **`7d10` Lightning/Thunder** (`9d10` CL 15) (`8d10`, `10d10` CL 15, at Severity 3; half on save).
 - **Twin-Season Conjunction *(+2 CP)*:** Bind **2 compatible Signs** into the same *Sky Mantle* or *Cloud Shroud*.
 - **Climate Scripture *(10-min cast, +5 CP for 1-mile radius, Conc 8 hours)*:** Shape regional travel, siege, harvest, or sea-voyage weather across a full mile.
 - **Heavenly Road Through Rain and Wind, Weather Eats Concentration & Weather-Borrowing Mantle:** Mantled allies fly effortlessly through your winds/see through rain/walk on ice; Severity 2+ Gathered Weather forces a Concentration save from enemies starting turn inside; borrow any natural weather within 1 mile to empower your Mantles.
@@ -94,8 +102,8 @@ Heaven itself pivots around your breath:
 ### Nascent Weather Mandate & Calamity Gates
 **Prerequisite:** CL 15+
 - **Nascent Weather Mandate *(Prereq: Core Weather Field)*:** Combat *Gather Weather* expands to **120-ft radius**; spend `+8 CP` for **Severity 4 Calamity Weather** (automatically shelter up to **`PB` allies**).
-- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `7d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `7d8` Slashing + Blinded 1 round; half damage on save).
-- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `7d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `7d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
+- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `10d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `10d8` Slashing + Blinded 1 round; half damage on save).
+- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `10d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `10d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
 - **Heaven Breaks the Banner *(Prereq: Stormlord's Finger, +6 CP in Severity 3+ Storm)*:** Drop a sky-splitting bolt in a 10-ft radius—Dex save (`15d10` Lightning/Thunder, half on save; **double damage** to objects, siege engines, ordinary buildings, and unattended metal structures) + **Stunned** until end of next turn.
 - **Four-Season Reversal *(Prereq: Twin-Season Conjunction, Reaction, 1/LR)*:** Negate the hit of an element or the weather and burst its opposite back at everyone else within 20 ft for **`6d10`**: Cold turns to Fire, Fire to Cold, Necrotic to Cold or Bludgeoning, Lightning, Thunder or wind to Force.
 - **Decree of Clear Heaven *(Action, 300 ft, 120-ft radius, 9 CP)*:** Drop any weather category by **3 severity steps** instantly (contesting hostile Weather casters cleanly) and clear the skies.

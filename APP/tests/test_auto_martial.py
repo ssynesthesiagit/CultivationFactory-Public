@@ -162,14 +162,14 @@ def _prone(actor):
 
 def test_dragon_spear_charge_failed_save_knocks_prone_pushes_10ft_and_scales_at_cl11():
     """Bible 68_spear.md Dragon-Spear Charge: a failed Strength save is knocked Prone AND pushed 10 ft
-    (both, not a choice), and the strike's extra damage is 3d8 at CL 11."""
+    (both, not a choice), and the strike's extra damage has grown at CL 11."""
     engine = _engine(_spear_bundle(["tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge"], cl=11, dc=50))
     foe = _stock_foe(engine)
     start = (foe.position.x, foe.position.y)
     _use(engine, "Dragon-Spear Charge")
     assert _prone(foe)
     assert (foe.position.x, foe.position.y) == (start[0] + 2, start[1])  # pushed 10 ft away
-    assert any(roll.expression.startswith("3d8") for roll in engine.rolls)
+    assert any(roll.expression.startswith("4d8") for roll in engine.rolls)
 
 
 def test_dragon_spear_charge_successful_save_is_not_prone_or_pushed():

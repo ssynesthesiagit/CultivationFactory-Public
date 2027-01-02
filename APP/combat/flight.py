@@ -15,7 +15,7 @@ from .space import heights, point, room, touching
 from .read_queries import memo, pure, shared_query
 from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
 from .creature_passage import geometry, own_grid
-from .movement_costs import approach_surcharge, elevation_surcharge, nearness_priced, surcharge
+from .movement_costs import approach_surcharge, area_toll, elevation_surcharge, nearness_priced, surcharge
 from .movement_speeds import grant_basis, has_swim_speed
 from .posture import walking_extra
 from .roof_movement import Climber, profile as climbing_profile, step_allowed as climb_step
@@ -460,6 +460,10 @@ class Steps:
     def nearness(self):
         return nearness_priced(self.actor)
 
+    @cached_property
+    def toll(self):
+        return area_toll(self.engine, self.actor)
+
     def travel(self, previous, destination, mode):
         """Which kind of traversal prices this edge, independent of its paying pool."""
         if (mode == "jump" and previous.z == destination.z) or mode == "jump_down":
@@ -523,7 +527,7 @@ class Steps:
         elif mode == 'walk':
             multiplier += walking_extra(engine, actor)
         extra, rising, times = self.every(mode)
-        return (engine.grid.square_size_ft * multiplier + extra + swimming_surcharge(engine, actor, previous, destination, mode)
+        return (engine.grid.square_size_ft * multiplier + extra + self.toll(previous) + swimming_surcharge(engine, actor, previous, destination, mode)
                 + (approach_surcharge(engine, actor, previous, destination) if self.nearness else 0)
                 + (rising if previous.z != destination.z else 0)) * times
 
