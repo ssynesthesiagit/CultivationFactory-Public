@@ -316,7 +316,7 @@ export function createFight(sheet, {press, presets, saveReactions, savePools, op
     else {
       const versions = versionsOf(entry);
       entry.version = versions.includes("") ? "" : versions[0];
-      parts.push(h("div", {class: "entry-head"}, ...title));
+      parts.push(h("div", {class: "entry-head", tip: () => rowTip(ways[0].now.row, ways[0])}, ...title));
       if (versions.length) parts.push(h("label", {class: "version"}, "Version", h("select", {onchange: event => { entry.version = event.target.value; paintFacts(entry); }}, versions.map(version => h("option", {value: version, selected: version === entry.version}, version || "Plain")))));
       const chips = ways.map(way => {
         way.facts = h("span", {class: "facts"});
