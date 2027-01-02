@@ -382,9 +382,23 @@
              "psychic"
             ],
             "dice": {
-             "count": 2,
+             "count": 4,
              "sides": 8
-            }
+            },
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
+            ]
            }
           ],
           "on_success": []
@@ -1235,7 +1249,27 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -1824,6 +1858,32 @@
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
       ]
      },
      {
@@ -2226,7 +2286,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 4,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -2237,7 +2297,21 @@
           "damage_types": [
            "psychic"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
          },
          {
           "type": "mark",
@@ -2387,13 +2461,39 @@
        {
         "type": "damage",
         "dice": {
-         "count": 1,
+         "count": 2,
          "sides": 8
         },
         "damage_types": [
          "psychic"
         ],
-        "formula": "key_ability_modifier"
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ],
       "on_fail": [
@@ -2418,13 +2518,39 @@
        {
         "type": "damage",
         "dice": {
-         "count": 1,
+         "count": 2,
          "sides": 8
         },
         "damage_types": [
          "psychic"
         ],
-        "formula": "key_ability_modifier"
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ],
       "on_fail": [
@@ -2455,13 +2581,39 @@
        {
         "type": "damage",
         "dice": {
-         "count": 1,
+         "count": 2,
          "sides": 8
         },
         "damage_types": [
          "psychic"
         ],
-        "formula": "key_ability_modifier"
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ],
       "on_fail": [
@@ -2486,13 +2638,39 @@
        {
         "type": "damage",
         "dice": {
-         "count": 1,
+         "count": 2,
          "sides": 8
         },
         "damage_types": [
          "psychic"
         ],
-        "formula": "key_ability_modifier"
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ],
       "on_fail": [

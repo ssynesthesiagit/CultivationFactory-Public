@@ -90,7 +90,7 @@ export const CONDITION_READINGS = {
     "A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other than you, and takes 1d8 Psychic damage (2d8 CL 10, 3d8 CL 15) the first time each turn it targets anyone other than you."
   ],
   "chain_of_misfortune": [
-    "Chain of Misfortune (Curse, Action, 60 ft, Conc 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 3d8 Psychic, strip Reactions, or knock Prone."
+    "Chain of Misfortune (Curse, Action, 60 ft, Conc 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 5d8 Psychic (7d8 CL 15), strip Reactions, or knock Prone."
   ],
   "charmed": [
     "The target cannot willingly attack the charmer or target the charmer with harmful abilities or effects, and the charmer has Advantage on social checks against it.",
@@ -590,10 +590,10 @@ export const CONDITION_READINGS = {
     "It can't teleport, and can't be teleported or summoned."
   ],
   "turbulent": [
-    "Turbulence Package — Turbulent Field (Action, 5-ft Emanation, Conc 1 min, 0 CP): Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take 1d8 Force backlash (2d8 CL 5, 3d8 CL 11, 4d8 CL 17) and suffer Disadvantage on Concentration saves."
+    "Turbulence Package — Turbulent Field (Action, 5-ft Emanation, Conc 1 min, 0 CP): Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take 1d8 Force backlash (2d8 CL 5, 3d8 CL 10, 4d8 CL 15) and suffer Disadvantage on Concentration saves."
   ],
   "turning_wheel": [
-    "Turning Wheel Auspice (2 CP): Roll 1d6 (1–2: +1 hit/damage, 3–4: +1 saves, 5–6: +1 checks, scales +2 CL 11, +3 CL 17).",
+    "Turning Wheel Auspice (2 CP): Roll 1d6 (1–2: +1 hit/damage, 3–4: +1 saves, 5–6: +1 checks, scales +2 CL 10, +3 CL 15).",
     "Release: Double the current bonus for one roll."
   ],
   "unconscious": [

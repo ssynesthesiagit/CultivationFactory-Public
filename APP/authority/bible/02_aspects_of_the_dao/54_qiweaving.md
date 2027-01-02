@@ -29,7 +29,7 @@
 2. **Qi Bond Package — *Qi Bond* (Bonus Action, 30 ft, Conc 1 min, 0 CP):** Thread a creature (Con save if unwilling) to use **Bond talents**. Bind workings directly with *Open Circuit*.
 3. **Modulation Package — *Minor Qi Arts* + Metamagic:** Perform harmless ambient Qi adjustments within 30 feet (warm/chill/clean/color/spark/ripple) and apply **1 Modulation talent** to any Aspect technique you activate.
 4. **Harmonic Package *(Prereq: 2 other Aspects)*:** Join two Aspects into cohesive dual-current techniques; unlocks **Harmonic talents** and streamlines Forged Technique costs.
-5. **Turbulence Package — *Turbulent Field* (Action, 5-ft Emanation, Conc 1 min, 0 CP):** Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take **`1d8` Force backlash** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17) and suffer Disadvantage on Concentration saves.
+5. **Turbulence Package — *Turbulent Field* (Action, 5-ft Emanation, Conc 1 min, 0 CP):** Churn ambient Qi around you—any creature (including you and allies) casting or spending CP inside must pass a Con save or take **`1d8` Force backlash** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and suffer Disadvantage on Concentration saves.
 
 ---
 
@@ -43,19 +43,19 @@ Once per turn when you activate any Aspect technique you know, apply **one Modul
 ### Unweaving Talents
 - **Dazing Unweave (+1 CP on successful Counter):** Int save or foe attacks with Disadvantage and all saves against it have Advantage through its next turn.
 - **False Completion (+1 CP on successful Counter):** Int save or countered foe believes its technique succeeded normally until obvious evidence proves otherwise (up to 1 round).
-- **Vicious Unweave (+1 CP on successful Unweave/Counter, 1/turn):** Deal **`1d10 + key mod` Force** (`2d10` CL 5, `3d10` CL 11, `4d10` CL 17) to the pattern's bearer or creator.
+- **Vicious Unweave (+1 CP on successful Unweave/Counter, 1/turn):** Deal **`1d10 + key mod` Force** (`2d10` CL 5, `3d10` CL 10, `4d10` CL 15) to the pattern's bearer or creator.
 
 ### Qi Bond Talents
 - **Read Current:** Read a bonded current’s CP and Concentration. In meditation read patterns, strongest Aspect, curses and marks.
 - **Feed Current (Action or Bonus Action):** Spend up to **`PB` CP** to grant a willing bonded ally equal **Temporary CP** (lasts 1 min; usable on Aspect/Path techniques; cannot convert to healing or AP).
-- **Draw Current (Action, 0 CP):** Unwilling bonded foe makes a Con save or **loses 1 CP** (`2 CP` CL 11) and you gain **1 Temporary CP** until the end of your next turn (max `PB` drained per target per Long Rest).
+- **Draw Current (Action, 0 CP):** Unwilling bonded foe makes a Con save or **loses 1 CP** (`2 CP` CL 10) and you gain **1 Temporary CP** until the end of your next turn (max `PB` drained per target per Long Rest).
 - **Throttle Current (Bonus Action, 0 CP):** Bonded foe makes a Con save or its next CP technique before your next turn **costs +1 CP** (fails if unpaid).
 
 ### Modulation, Harmonic & Turbulence Talents
 - **Gentle Modulation (+1 CP):** Exclude up to **`key mod` (min 1) allies** from an area technique—they automatically pass their save and take **0 damage**.
-- **Distant Modulation (+1 CP):** Increase a technique's range (10 ft+) by **`+30 ft`** (`+60 ft` CL 11).
+- **Distant Modulation (+1 CP):** Increase a technique's range (10 ft+) by **`+30 ft`** (`+60 ft` CL 10).
 - **Quiet Modulation (+1 CP):** Suppress chants, hand-sign flares, and obvious casting spectacle when activating a technique.
-- **Stable Modulation (+1 CP):** Gain **Advantage** on your first Concentration save for that technique before the start of your next turn (end of next turn at CL 11).
+- **Stable Modulation (+1 CP):** Gain **Advantage** on your first Concentration save for that technique before the start of your next turn (end of next turn at CL 10).
 - **Paired Resonance *(Harmonic)*:** Choose 2 known Aspects—1/turn when you place a mark/tag from one Aspect on a target, it also counts as touched by the second Aspect for secondary effect triggers until your next turn.
 - **Shared Cost Scripture *(Harmonic)*:** Reduce the CP cost of a two-Aspect Harmonic/Forged technique by **1** (min 1), **`PB` times per Long Rest**.
 - **Quiet the Flaw *(Turbulence, Reaction, 1 CP)*:** Give an ally within 5 ft Advantage on a save against turbulence.
@@ -152,7 +152,7 @@ Choose an enemy linked to you by *Qi Bond* or inside your *Turbulent Field*. It 
 
 - **Pure Unweaver:** Cannot learn the *Turbulence Package*; start with *Unweaving Package* + 1 bonus Unweaving talent.
 - **Gentle Circuit Keeper:** Cannot learn *Draw Current* or *Turbulent Backlash*; gain *Feed Current* free and `+PB` Temp HP to allies you feed CP.
-- **Unstable Meridian Savant:** Must start with *Turbulence Package*; *Turbulent Field* gains `+5 ft` radius (`+1d8` damage), but on your first CP Qiweaving activation each combat you must pass a Constitution saving throw against your own Cultivation Save DC or take *Turbulent Field* backlash (`1d8` Force; `2d8` CL 5, `3d8` CL 11, `4d8` CL 17, as *Turbulent Field*) and suffer Disadvantage on Concentration saves until the start of your next turn.
+- **Unstable Meridian Savant:** Must start with *Turbulence Package*; *Turbulent Field* gains `+5 ft` radius (`+1d8` damage), but on your first CP Qiweaving activation each combat you must pass a Constitution saving throw against your own Cultivation Save DC or take *Turbulent Field* backlash (`1d8` Force; `2d8` CL 5, `3d8` CL 10, `4d8` CL 15, as *Turbulent Field*) and suffer Disadvantage on Concentration saves until the start of your next turn.
 - **Martial Meridian Tool:** Trade *Minor Qi Arts* for *Conductive Touch* free; channel Way of Qiweaving cleanly through fists, needles, talisman brushes, or weapons *(Body Refining gateway)*.
 
 ---

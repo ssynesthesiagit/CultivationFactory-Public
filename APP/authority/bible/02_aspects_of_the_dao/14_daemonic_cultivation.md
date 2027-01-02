@@ -35,7 +35,7 @@
 
 ### Demon Seed
 **Bonus Action** | **Duration:** 1 minute | **Cost:** 1 CP *(or 1 Stamina)*
-Awaken your Demon Seed: enable all Daemonic talents, gain **`PB + key mod` Temporary HP**, radiate subtle predatory pressure, and once per turn when you hit with a weapon attack, Unarmed Strike, or Cultivation Attack, add **`+1d4` Necrotic, Psychic, or Force damage** (`+1d6` CL 5, `+1d8` CL 11, `+1d10` CL 17).
+Awaken your Demon Seed: enable all Daemonic talents, gain **`PB + key mod` Temporary HP**, radiate subtle predatory pressure, and once per turn when you hit with a weapon attack, Unarmed Strike, or Cultivation Attack, add **`+1d4` Necrotic, Psychic, or Force damage** (`+1d6` CL 5, `+1d8` CL 10, `+1d10` CL 15).
 
 ### Devour Essence
 **Bonus Action or Reaction** | **Range:** 30 ft
@@ -53,7 +53,7 @@ Twist the technique with hunger (1/turn). Choose one: add **`+PB` damage**, impo
 ### Hunger-Refining Breath *(Hunger)*
 **Action** | **Area:** 30-ft cone | **Cost:** 2 CP *(or 2 Stamina)*
 Exhale black smoke or blood mist (Constitution save):
-- **Fail:** **`2d6` Necrotic or Poison** (`3d6` CL 5, `5d6` CL 11, `7d6` CL 17) and **Disadvantage** on its next save before the end of your next turn.
+- **Fail:** **`2d6` Necrotic or Poison** (`3d6` CL 5, `5d6` CL 10, `7d6` CL 15) and **Disadvantage** on its next save before the end of your next turn.
 - **Success:** Half damage only.
 
 ### Parasite Meridian Needle *(Parasite)*
@@ -94,7 +94,7 @@ Win a Cultivation Check vs the caster's Save DC to steal a surface echo usable b
 ### Demon-Shadow Step & Thousand-Hunger Adaptation *(Mutant)*
 **Prerequisite:** CL 5+
 - **Demon-Shadow Step (Bonus Action, 30 ft, 2 CP/Essence):** Teleport adjacent to a Marked, Frightened, or Bloodied foe; next melee hit this turn adds **`+PB` Necrotic/Psychic**.
-- **Thousand-Hunger Adaptation (1 Essence when taking elemental/Necrotic/Psychic/Radiant/Force damage):** Gain **Resistance** to that damage type until the start of your next turn (end of next turn at CL 11; at CL 17 add `+2d6` of that type to your next Daemonic hit).
+- **Thousand-Hunger Adaptation (1 Essence when taking elemental/Necrotic/Psychic/Radiant/Force damage):** Gain **Resistance** to that damage type until the start of your next turn (end of next turn at CL 10; at CL 15 add `+2d6` of that type to your next Daemonic hit).
 
 ### Consume Fear, Profane Breakthrough Pressure & Demon Court Retainer
 **Prerequisite:** CL 5+

@@ -2014,18 +2014,18 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         6
        ],
        [
-        17,
+        15,
         40,
         4,
         6
@@ -3717,7 +3717,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 7,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -3846,10 +3846,24 @@
            "force"
           ],
           "dice": {
-           "count": 2,
+           "count": 4,
            "sides": 8
           },
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
          }
         ],
         "on_success": [

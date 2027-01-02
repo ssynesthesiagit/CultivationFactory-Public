@@ -105,12 +105,12 @@ Constitution save: **Fail** = at the start of each of its turns, you choose to m
 ### Crimson Court *(Blood Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft-radius aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage on death saves, Resistance to Necrotic damage, **`+PB` bonus healing** (1/turn), and instant awareness of Bloodied creatures.
-- **Enemies:** Count as bearing your **Blood Thread** while inside; enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success).
+- **Enemies:** Count as bearing your **Blood Thread** while inside; enemies starting their turn inside make a Constitution save or take **`5d8` Necrotic damage** (`7d8` CL 15) (`1d8` more if Bloodied) and **cannot regain HP** until their next turn (half damage on success).
 
 ### Heart-Seizing Grip *(Forbidden Thread)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One Threaded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Clench the target's circulation (Constitution save):
-- **Fail:** Takes **`6d8` Necrotic damage**, becomes **Restrained** and **cannot take Reactions**, and takes **`4d8` Necrotic** at the start of each of its turns (repeats save end of turn).
+- **Fail:** Takes **`7d8` Necrotic damage** (`9d8` CL 15), becomes **Restrained** and **cannot take Reactions**, and takes **`5d8` Necrotic** (`7d8` CL 15) at the start of each of its turns (repeats save end of turn).
 - **Success:** Half initial damage only.
 
 ### Scarlet Mist Form & Blood River Passage

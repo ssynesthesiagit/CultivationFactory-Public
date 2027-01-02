@@ -1778,18 +1778,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         2,
         8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         8
        ],
        [
-        17,
+        15,
         40,
         4,
         8
@@ -6051,7 +6051,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 6,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -6069,7 +6069,7 @@
          "type": "damage",
          "applies_to": "target",
          "dice": {
-          "count": 6,
+          "count": 7,
           "sides": 8
          },
          "damage_types": [
@@ -6698,7 +6698,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [

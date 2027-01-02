@@ -74,7 +74,7 @@ def test_a_form_offers_its_own_action_only_while_it_runs():
 
 
 @pytest.mark.parametrize("talent, attack, marks, owner_loses, puppet_loses, swapped", [
-    (VESSELS + "substitute_harm_body", {}, 1, 14, 10, False),  # 2d8 + 2 goes to the puppet
+    (VESSELS + "substitute_harm_body", {}, 1, 10, 14, False),  # 3d8 + 2 goes to the puppet
     (SWAPS + "puppet_drinks_the_blow", {}, 1, 10, 7, False),  # 3d8 + 2 taken off, half of it goes to the puppet
     (SWAPS + "puppet_drinks_the_blow", {}, 0, 24, 0, False),  # no Tension Mark to pay with: not offered
     (P + "puppet_screen_substitute_reaction", {"reach_ft": None, "range_ft": 60, "attack_bonus": -4}, 0, 0, 4, False),  # 15 against AC 14 and 2 of cover: the puppet absorbs PB

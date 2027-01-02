@@ -1152,11 +1152,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      }
     ]
@@ -1220,14 +1234,28 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
          "psychic",
          "radiant"
         ],
-        "formula": "pb"
+        "formula": "pb",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ]
      }
@@ -1304,10 +1332,24 @@
        "radiant"
       ],
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
      }
     ],
     "on": "team",
@@ -1538,12 +1580,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
          "psychic",
          "radiant"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
         ]
        }
       ]
@@ -2176,11 +2232,31 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      },
      {
@@ -2283,10 +2359,30 @@
            "psychic"
           ],
           "dice": {
-           "count": 2,
+           "count": 5,
            "sides": 8
           },
-          "formula": "key_ability_modifier"
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            5,
+            8
+           ],
+           [
+            10,
+            14,
+            7,
+            8
+           ],
+           [
+            15,
+            40,
+            9,
+            8
+           ]
+          ]
          }
         ]
        },

@@ -19,11 +19,11 @@
 
 - **Waning Marks:** Not a condition (bypasses ordinary condition immunity). Maintain up to **`PB` Waning Marks** (1 per creature; lasts until end of your next turn). You may also place protective Waning Marks on **willing allies** to soften damage or stabilize them.
 - **Spending a Waning Mark *(No Action, 1/round; 2/round in Sovereign Form)*:** When a marked creature acts, spend its mark for one Diminishing Response:
-  - **Diminish Force:** Reduce 1 damage roll by **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 11, `4d6` CL 17).
-  - **Diminish Aim:** Subtract **`1d4`** (`1d6` CL 11) from an attack roll, OR add **`+1d4`** (`+1d6` CL 11) to 1 ally's save against it.
-  - **Diminish Step:** Cut the marked creature's movement this turn by **`10 feet`** (`15 ft` CL 11).
+  - **Diminish Force:** Reduce 1 damage roll by **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15).
+  - **Diminish Aim:** Subtract **`1d4`** (`1d6` CL 10) from an attack roll, OR add **`+1d4`** (`+1d6` CL 10) to 1 ally's save against it.
+  - **Diminish Step:** Cut the marked creature's movement this turn by **`10 feet`** (`15 ft` CL 10).
   - **Diminish Power:** Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by **`PB + key mod`**).
-  - **Diminish Recovery:** Cut 1 healing instance the marked foe receives by **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 11, `4d6` CL 17).
+  - **Diminish Recovery:** Cut 1 healing instance the marked foe receives by **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15).
   - **Diminish Readiness:** When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll.
 
 ---
@@ -46,7 +46,7 @@
 
 - **Quiet Reception *(Reaction when foe within 60 ft misses you/ally, 0 CP)*:** Apply a **Waning Mark** (lasts **1 minute** if it missed due to Disadvantage, cover, concealment, or your Yin penalty).
 - **Moon-Drawn Step:** Spending *Diminish Step* lets you glide **10 feet** freely without Opportunity Attacks (and **Hide** immediately if ending in dim light/cover/Yin haze).
-- **Wound That Refuses Dawn:** Spending *Diminish Recovery* cuts the foe's next healing/Temp HP before your next turn by **`PB`** (every instance at CL 11+).
+- **Wound That Refuses Dawn:** Spending *Diminish Recovery* cuts the foe's next healing/Temp HP before your next turn by **`PB`** (every instance at CL 10+).
 - **Still the Bright Strike:** Spending *Diminish Force* or *Diminish Aim* also reduces the attacker's Speed by **10 feet** until its next turn.
 - **Preserving Yin *(Reaction when willing ally within 30 ft drops to 0 HP, 2 CP, 1/SR per ally)*:** Place a Waning Mark—ally drops to **1 HP** instead and reduces all incoming damage by **`PB`** until your next turn.
 - **Moonlit Preservation *(10-min Ritual, Touch, 2 CP)*:** Preserve a corpse, herb, wound, evidence, or Small room untouched by rot/decay for **24 hours** (`7 days` CL 10, `30 days` CL 15).
@@ -65,7 +65,7 @@
 - **Silence Receives the Name *(2 CP on The Quiet After Speech)*:** Wis save or target **cannot use Verbal components, chants, kiai, or spoken commands** until your next turn (unheard past 10 ft even on save).
 - **Seal the Repetition *(3 CP when spending Mark on a foe that used a named spell/talent/technique)*:** Wis save or target **cannot repeat that same spell, talent, or technique** until the end of its next turn.
 - **Yin Sinking Step *(Bonus Action, 2 CP)*:** Pass freely through marked foes this turn. Spend a Waning Mark to glide **10 ft** through a wall.
-- **Stillness Has Teeth *(1 CP when spending Waning Mark)*:** Deal **`PB + key mod` Cold or Necrotic** chill-snap (`+1d8` at CL 11).
+- **Stillness Has Teeth *(1 CP when spending Waning Mark)*:** Deal **`PB + key mod` Cold or Necrotic** chill-snap (`+1d8` at CL 10).
 - **Grave-Quiet Archivist:** *Moonlit Preservation* also preserves 1 scent, poison taste, Qi color, or wound-pattern trace (Advantage examining it).
 - **No Dawn in the Wound *(Action, 60 ft on Marked foe, Conc 1 min, 4 CP)*:** Con save or target's healing, Temp HP, CP recovery, and regeneration are **halved** (`-PB` on save) for 1 minute.
 
@@ -77,7 +77,7 @@
 **Prerequisite:** CL 10+ | **Action** | **30-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - Your Mark Limit increases by **`+key mod`** (min 1).
 - 1/round when an enemy attacks, casts, or spends CP inside the Domain, automatically apply a free **Waning Mark**; 1/round spend a **second Waning Mark** inside the Domain.
-- Enemies starting turn inside with a Waning Mark lose **10 ft Speed** and take **`2d8` Cold/Necrotic**.
+- Enemies starting turn inside with a Waning Mark lose **10 ft Speed** and take **`4d8` Cold/Necrotic** (`6d8` CL 15).
 
 ### Core Receptive Suppression
 **Prerequisite:** CL 10+

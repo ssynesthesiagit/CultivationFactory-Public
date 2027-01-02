@@ -58,7 +58,7 @@ Shift interlocking scales to disperse impact, reducing damage by **`2d8 + PB`** 
 
 ### Mirror-Bright Armor *(Guard)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Range:** 30 ft | **Cost:** 1 CP
-Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fail** = **Disadvantage** on attacks against anyone other than you until the start of your next turn (and takes **`2d8` Radiant/Psychic** if it ignores the challenge at CL 10+).
+Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fail** = **Disadvantage** on attacks against anyone other than you until the start of your next turn (and takes **`4d8` Radiant/Psychic** if it ignores the challenge at CL 10+).
 
 ### Breath-Aligned Armor, Qi-Conductive Lacing & Brigandine Robe
 **Prerequisite:** CL 5+
@@ -74,7 +74,7 @@ Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fa
 **Prerequisite:** CL 10+, *Qi-Conductive Lacing* | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 2 CP
 Awaken Qi channels throughout your Fitted Armor:
 - Once per round when you take **any** damage, reduce it by **`key mod + PB`**.
-- Once per round when a melee attacker hits you, discharge stored kinetic force back for **`2d8 + key mod` Force damage** (Constitution save for half).
+- Once per round when a melee attacker hits you, discharge stored kinetic force back for **`3d8 + key mod` Force damage** (`5d8` CL 15) (Constitution save for half).
 
 ### Mountain-Pattern Shell & Iron Rain Readiness *(Guard)*
 **Prerequisite:** CL 10+

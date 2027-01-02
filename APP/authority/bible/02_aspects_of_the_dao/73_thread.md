@@ -32,7 +32,7 @@
 ### Draw the Line
 **Action** *(or replace 1 attack)* | **Range:** 20 ft *(Mundane)* / 30 ft *(Qi Thread)* | **Cost:** 0 CP *(1 CP for Qi Thread)*
 Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (**Thread Attack**):
-- **Hit:** Attach a **Thread Line** and deal **`1d8 + key mod` Slashing or Bludgeoning** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17 with *Cutting Thread* or Qi Thread; `1d6 + mod` mundane snare sting at CL 1) + pull/tug the target 5 feet or reduce Speed by 5 feet.
+- **Hit:** Attach a **Thread Line** and deal **`1d8 + key mod` Slashing or Bludgeoning** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15 with *Cutting Thread* or Qi Thread; `1d6 + mod` mundane snare sting at CL 1) + pull/tug the target 5 feet or reduce Speed by 5 feet.
 
 ### Threaded Strike
 **On-Hit Secondary Effect (1/turn on melee/unarmed hit, 0 CP):** Wrap a thread on impact—choose **Follow the Sleeve** (shift 5 ft freely without Opportunity Attacks from the target), **Tighten the Wrist** (target has Disadvantage on its next Opportunity Attack before the start of your next turn), **Draw the Guard** (`+1 AC` vs target until next turn, or Advantage on your next Thread Attack against it before the end of your next turn), **Weighted Knot** (add **`+PB`** to the triggering attack's damage, 1/round), or attach a **Thread Line**.
@@ -42,14 +42,14 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 ## Mortal Realm Talents (CL 1+)
 
 - **Binding Knot *(Action or replace 1 attack, 1 CP or Focus)*:** Thread Attack—on hit, target is **Grappled** until end of next turn (escape Action vs your Save DC).
-- **Cutting Thread *(Passive; 0 CP mundane / 1 CP Qi)*:** Upgrade *Draw the Line* and *Threaded Strike* to razor wire dealing **`1d8 + key mod` Slashing** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17).
+- **Cutting Thread *(Passive; 0 CP mundane / 1 CP Qi)*:** Upgrade *Draw the Line* and *Threaded Strike* to razor wire dealing **`1d8 + key mod` Slashing** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Needle Guide:** Tether thrown weapons/needles—hits auto-attach a **Thread Line**, misses reel straight back to your hand.
 - **Silk Step *(Bonus Action, 0 CP mundane / 1 CP Qi)*:** **`+10 ft` Speed**, pass through tethered creatures' spaces, and swing **15 feet** vertically/horizontally off an anchored wall/ceiling thread.
 - **Hidden Fiber *(Action, 0 CP / 1 CP Qi)*:** Hide threads/trip-lines behind Perception/Investigation vs your Save DC.
 - **Snaring Crossing *(Reaction when foe crosses a Thread Line, 1 CP or Focus)*:** Dex save or target's **Speed becomes 0** for the turn (`-10 ft` on save).
 - **Garrote Thread *(Action, 5 ft or 10 ft on tethered foe, 1 CP or Focus)*:** Thread Attack dealing full Thread damage (**`1d8 + key mod` Bludgeoning or Slashing**; `2d8 + key mod` CL 5, `3d8 + key mod` CL 10, `4d8 + key mod` CL 15) + target **cannot speak or use Verbal components** until the start of your next turn.
 - **Surgeon's Stitch *(Action Touch, 1 CP or Focus)*:** Willing ally spends 1 Hit Die (`+key mod` HP, 1/Short Rest per target) and immediately stops Bleed/open wounds. **Cultivation Use:** At GM discretion, can also temporarily stabilize a leaking meridian, torn dantian casing, or damaged spiritual channel until proper treatment.
-- **Threaded Guard *(Reaction when you or a tethered ally is hit, 1 CP or Focus)*:** Reduce damage by **`1d8 + PB`** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17).
+- **Threaded Guard *(Reaction when you or a tethered ally is hit, 1 CP or Focus)*:** Reduce damage by **`1d8 + PB`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Weight on a String, Thread the Weapon & Unseen Hem:** Bonus Action fine retrieval/bell-ringing along lines; designate 1 weapon as permanently thread-eligible (Reaction recall on miss); place a 1-hour invisible tracking thread (Advantage tracking within the area).
 - **Pluck the Line *(No Action, Trigger: An enemy crosses one of your Thread Lines, Range: The crossed line, Prerequisite: Listen Through Tension)*:** You snap the line and feel exactly where the enemy crossed it. End that line to pinpoint the crossing space, even in darkness or if the enemy is Hidden or Invisible. You learn nothing of its next step.
 
@@ -60,10 +60,10 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 ### Qi Thread Scripture, Meridian Snares & Silk Webs
 **Prerequisite:** CL 5+
 - **Qi Thread Scripture *(Core Expansion)*:** 1 CP Qi Thread lasts **10 minutes**, all your Thread Lines default to Qi Thread (`+1` max Thread Lines), and use **DEX, CON, INT, or WIS** freely for Thread rolls.
-- **Meridian Stitch *(Action, Touch or 30 ft via Qi Thread, 2 CP)*:** End **Poisoned**, end a Speed-reduction/Restraint, **or** grant **`2d8 + key mod` HP** (`4d8` CL 11) + stabilize meridians.
+- **Meridian Stitch *(Action, Touch or 30 ft via Qi Thread, 2 CP)*:** End **Poisoned**, end a Speed-reduction/Restraint, **or** grant **`2d8 + key mod` HP** (`4d8` CL 10) + stabilize meridians.
 - **Meridian Snare *(Action or replace 1 attack, Qi Thread range, 2 CP)*:** Thread Attack + Con save or lock one channel until end of next turn: **Arm** (Disadvantage on attacks), **Foot** (Speed 0), **Breath** (no Verbal/Disadvantage Concentration), or **Reflex** (no Reactions).
 - **Reeling Silk Body:** 1/turn after hitting with *Threaded Strike*/*Draw the Line*, circle/shift yourself or the target **5 feet** freely; Dodging while maintaining a Thread Line **regains Martial Focus**.
-- **Silk Web Field *(Action, 60 ft, 15-ft square or 10-ft radius, 1 min, 2 CP)*:** Difficult Terrain for enemies; entering/starting turn forces a Dex save or **Speed becomes 0** (`+2d6` Slashing razor-silk). **Cutting the Field:** A creature may use an Action to attack or tear open a 5-foot section (AC = your Cultivation Save DC), creating a 5-foot safe gap if destroyed.
+- **Silk Web Field *(Action, 60 ft, 15-ft square or 10-ft radius, 1 min, 2 CP)*:** Difficult Terrain for enemies; entering/starting turn forces a Dex save or **Speed becomes 0** (`+2d8` Slashing, `4d8` CL 10, `6d8` CL 15, razor-silk). **Cutting the Field:** A creature may use an Action to attack or tear open a 5-foot section (AC = your Cultivation Save DC), creating a 5-foot safe gap if destroyed.
 - **Threaded Weapon Orbit *(Bonus Action, 1 min, 1 CP or Focus)*:** Keep 1 weapon hovering/whipping on a silk line—attack enemies within **15 feet** of you or the weapon.
 - **Borrow the Ally's Arm *(Reaction when a tethered ally misses a melee attack or fails Str/Dex check, 1 CP)*:** Tug their sleeve cleanly to add **`+PB`** to the roll (turning misses into hits).
 - **Stitch the Falling Body *(Reaction, 1 CP or Focus)*:** Catch a falling/shoved/Prone ally within Thread range—cut fall damage by **`5 × CL`**, negate Prone, and swing them 10 feet to safety.
@@ -78,11 +78,11 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 ### Hundred-Line Weaving, Severing Silk & Looms
 **Prerequisite:** CL 10+
 - **Hundred-Line Weaving *(Core Expansion)*:** **`+2` max Thread Lines**, spend `+1 CP` on *Draw the Line* to strike **+1 extra target**, and extend 1 expiring Thread Line free each round.
-- **Severing Silk *(Action or replace 1 attack, Qi Thread range, 3 CP)*:** Thread Attack dealing **`4d8 + key mod` Force/Slashing** + Cultivation Check to **slice cleanly through 1 active non-Secret buff, Barrier, or spell** on the target.
+- **Severing Silk *(Action or replace 1 attack, Qi Thread range, 3 CP)*:** Thread Attack dealing **`6d8 + key mod` Force/Slashing** (`8d8` CL 15) + Cultivation Check to **slice cleanly through 1 active non-Secret buff, Barrier, or spell** on the target.
 - **Meridian Lock *(Action, Qi Thread range, 3 CP)*:** Tethered target makes a Con save or is **Restrained** until end of next turn and **cannot spend CP on movement/teleports/escapes** (half Speed on save).
 - **Puppet-Line Correction *(Reaction when tethered creature rolls an attack, Str/Dex check, or Dex save, 2 CP)*:** Add **`+PB`** to an ally's roll—or force an enemy to pass a Wis save or subtract **`-PB`** from its roll.
 - **Steel-Silk Scripture:** Reaction 1 CP prevents a mundane thread from breaking (turns it to Qi Thread); *Cutting Thread* ignores nonmagical Slashing Resistance (and Force Resistance when spending CP).
-- **Loom of the Narrow Gate *(Action, 90 ft, six 5-ft squares, 1 min, 4 CP)*:** Razor-silk corridors (**Persistent Lines:** counts as 2 active Thread Lines toward your limit)—Difficult Terrain for foes; Reaction Thread Attack (`+2d8` Slashing) when an enemy crosses squares.
+- **Loom of the Narrow Gate *(Action, 90 ft, six 5-ft squares, 1 min, 4 CP)*:** Razor-silk corridors (**Persistent Lines:** counts as 2 active Thread Lines toward your limit)—Difficult Terrain for foes; Reaction Thread Attack (`+4d8` Slashing, `6d8` CL 15) when an enemy crosses squares.
 - **Stitch the Broken Technique *(Reaction when you or tethered ally fails Concentration, 3 CP)*:** Reroll the Concentration save with **`+PB`**.
 - **Webbed Mirror Defense *(Reaction when hit by ranged attack/line, 2 CP)*:** Reduce damage by *Threaded Guard*—if reduced to 0, **snap the projectile back** at an enemy within 30 feet.
 - **Soul-Silk Thread & Red Thread of Debt *(Spirit Awakening / GM approval)*:** Attach Spirit Threads reading emotional intent and adding **`+2d6` Psychic** 1/turn; tie a 24-hour willing Red Thread sensing direction and mortal danger within 1 mile.
@@ -95,7 +95,7 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 **Prerequisite:** CL 15+ | **Action or Bonus Action** | **60-ft Emanation** | **Duration:** 1 minute (no Concentration) | **Cost:** 6 CP
 Invisible diamond-silk lines fill 60 feet in every direction—every breath, blade, and step vibrates in your fingertips:
 - **Silk-Line Stride:** Walk or vault effortlessly across taut silk lines up to **40 feet** between walls, pillars, and tethered creatures (ignoring Difficult Terrain and Opportunity Attacks), **`+3 AC`**, and maintain **unlimited Thread Lines** inside the Domain (actively tethering up to **`2 × PB` enemies** at once).
-- Enemies treat the Domain as **Difficult Terrain**, take **`4d10 + key mod` Force, Psychic, or Slashing** when starting their turn tethered, once per turn when you hit an enemy inside with a Thread Attack you may add **`+PB` bonus Force damage** (or Pull 10 ft, Snare −20 ft, Trip, or Disarm), and you gain **1 extra Reaction per round** for Thread reactions (*Snaring Crossing, Threaded Guard, Borrow the Ally's Arm, Puppet-Line Correction*).
+- Enemies treat the Domain as **Difficult Terrain**, take **`5d10 + key mod` Force, Psychic, or Slashing** when starting their turn tethered, once per turn when you hit an enemy inside with a Thread Attack you may add **`+PB` bonus Force damage** (or Pull 10 ft, Snare −20 ft, Trip, or Disarm), and you gain **1 extra Reaction per round** for Thread reactions (*Snaring Crossing, Threaded Guard, Borrow the Ally's Arm, Puppet-Line Correction*).
 
 ### Sovereign Thread Arts
 **Prerequisite:** CL 15+
@@ -103,7 +103,7 @@ Invisible diamond-silk lines fill 60 feet in every direction—every breath, bla
 - **Sever the Battle Line *(Action, 120 ft, 5 CP)*:** Cut the tactical line between 2 creatures—Wis save or until end of next turn they **cannot approach each other, cannot Help/flank/heal/buff each other**, and take **`6d10` Force** if they try.
 - **Borrowed Limb Scripture *(Forbidden Control, Action, 60 ft, 5 CP)*:** Target a foe carrying 2+ Thread Lines—Wis save or force it to immediately **drop a held weapon, step 5 ft, fall Prone, waste its Reaction, or swing 1 melee attack at its own ally**.
 - **Life-Line Stitch *(Reaction when creature in Thread range drops to 0 HP, 6 CP)*:** Stitch its life-thread—it drops to **1 HP** (`+20` Temp HP) instead, Prone and Restrained by silk until end of next turn.
-- **Heaven-Net Casting *(Action, 120 ft, 30-ft radius, Conc 1 min, 6 CP)*:** Sky-net drops **flying foes** (Str save or Fly Speed 0 and fall; **Partial Effect:** on a successful Strength save, Fly Speed drops by 20 feet until the start of its next turn) and slashes grounded enemies for **`6d8` Slashing** + Restrained on failed Dex save.
+- **Heaven-Net Casting *(Action, 120 ft, 30-ft radius, Conc 1 min, 6 CP)*:** Sky-net drops **flying foes** (Str save or Fly Speed 0 and fall; **Partial Effect:** on a successful Strength save, Fly Speed drops by 20 feet until the start of its next turn) and slashes grounded enemies for **`9d8` Slashing** + Restrained on failed Dex save.
 - **World-Spanning Loom Seed *(5 CP)*:** Plant up to 3 7-day 3-mile detection Loom Seeds.
 - **The Seam Between Wounds *(Ritual, 6 CP)*:** Perform a surgical ritual stitching severed limbs, ruined tendons, or cracked meridians back to function.
 

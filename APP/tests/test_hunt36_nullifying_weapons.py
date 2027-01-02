@@ -53,7 +53,7 @@ def test_nullifying_melee_hit_and_critical_commit_reload(tmp_path, monkeypatch, 
     attack = next(e for e in events if e.event_type == "ATTACK_ROLLED")
     assert attack.payload["provisional_hit"] and (attack.payload["natural_result"] == 20) == critical
     bonus = [e for e in events if e.event_type == "DAMAGE_ROLLED" and e.payload.get("damage_label") == "Nullifying Strike"]
-    assert len(bonus) == 1 and bonus[0].payload["expression"] == ("6d6+0" if critical else "3d6+0")
+    assert len(bonus) == 1 and bonus[0].payload["expression"] == ("8d6+0" if critical else "4d6+0")
     assert engine.state.actors[LEFT].resources["resource:core.stamina"] == stamina - 2
 
 

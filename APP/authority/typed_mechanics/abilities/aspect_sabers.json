@@ -594,11 +594,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
        "slashing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      },
      {
@@ -858,7 +872,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 7,
        "sides": 8
       },
       "flat": 0,
@@ -870,7 +884,21 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "choose_effects",
@@ -1503,12 +1531,12 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         1,
         8
        ],
        [
-        11,
+        10,
         40,
         2,
         8

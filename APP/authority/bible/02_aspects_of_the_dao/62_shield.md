@@ -28,7 +28,7 @@
 
 ### Shield Training & Active Defense
 - **Shield Training:** Gain Shield training (or a bonus Mortal Shield talent if already proficient) plus **Active Defense**.
-- **Active Defense (Reaction when an attack roll targets you while wielding a Shield, 0 CP):** Angle your Shield to add **`+2 AC`** (`+3 AC` at CL 11) against the triggering attack (declared after the roll, before damage) and apply **1 Deflect talent** you know.
+- **Active Defense (Reaction when an attack roll targets you while wielding a Shield, 0 CP):** Angle your Shield to add **`+2 AC`** (`+3 AC` at CL 10) against the triggering attack (declared after the roll, before damage) and apply **1 Deflect talent** you know.
 
 ---
 
@@ -60,7 +60,7 @@
 ### Projected Shield Face & Returning Shield Disc
 **Prerequisite:** CL 5+
 - **Projected Shield Face *(Realm Evolution)*:** Project glowing discs and scales of Shield Qi—your *Active Defense* and *Cover Ally* reach **15 feet**, your Shield Faces widen to **15 feet**, and your Shield bash/throws count as magical.
-- **Returning Shield Disc *(Replaces 1 attack, Range 30/90 ft)*:** Hurl your Shield (Str or Dex attack) for **`1d8 + mod` Bludgeoning/Force** (`2d8` CL 11, `3d8` CL 17); it immediately ricochets back into your hand equipped.
+- **Returning Shield Disc *(Replaces 1 attack, Range 30/90 ft)*:** Hurl your Shield (Str or Dex attack) for **`1d8 + mod` Bludgeoning/Force** (`2d8` CL 10, `3d8` CL 15); it immediately ricochets back into your hand equipped.
 
 ### Foundation Deflections & Rescue Arts
 **Prerequisite:** CL 5+
@@ -87,7 +87,7 @@ Orbiting discs of gleaming Shield Qi turn every angle on the battlefield in your
 ### Core Shield Mastery
 **Prerequisite:** CL 10+
 - **Orbiting Shield Disc *(Prereq: Returning Shield Disc, Bonus Action, 1 min, expend Focus)*:** Float your Shield around you—keep its AC bonus and all Shield talents while keeping **both hands free**, and originate thrown Shield attacks from anywhere within 10 feet of you.
-- **Heaven-Rebuke Bash *(Prereq: Smashing Counter, Projected Shield Face)*:** Successful *Smashing Counter* also chooses: push **`+15 ft`** (`+30 ft` CL 17), deal **`2d8 + STR/CON` Bludgeoning** (`4d8` CL 17), knock **Prone**, or follow **15 feet** freely.
+- **Heaven-Rebuke Bash *(Prereq: Smashing Counter, Projected Shield Face)*:** Successful *Smashing Counter* also chooses: push **`+15 ft`** (`+30 ft` CL 15), deal **`2d8 + STR/CON` Bludgeoning** (`4d8` CL 15), knock **Prone**, or follow **15 feet** freely.
 - **Seal the Breach *(Prereq: Flexible Cover, Projected Shield Face, Bonus Action, Conc 1 min, expend Focus)*:** Raise a solid **15×15-ft Barrier** within 30 ft (`AC = Save DC`, `10 × CL` HP).
 - **Thousand-Ricochet Scripture *(Prereq: Redirecting Shield, CL 12+, expend Focus)*:** Bounce a redirected attack across **up to 3 enemies** until it hits.
 - **The Mountain Fits Behind One Shield *(Prereq: Moving Rampart, CL 12+)*:** Expand *Flexible Cover* / *Seal the Breach* up to **30 ft wide × 20 ft tall** and reduce forced movement crossing it by **20 feet**.
@@ -97,7 +97,7 @@ Orbiting discs of gleaming Shield Qi turn every angle on the battlefield in your
 ---
 
 ### Heaven-Rebuking Bash *(Counter, CL 10+, Prereq: Smashing Counter, Projected Shield Face)*
-When *Smashing Counter* succeeds, add one extra impact: push **`+15 feet`** (`+30 ft` at CL 17+), deal **`+2d8 + STR or CON mod` Bludgeoning** (`+4d8 + STR or CON mod` at CL 17+), knock the target **Prone**, or shift **15 feet** freely to stay adjacent.
+When *Smashing Counter* succeeds, add one extra impact: push **`+15 feet`** (`+30 ft` at CL 15+), deal **`+2d8 + STR or CON mod` Bludgeoning** (`+4d8 + STR or CON mod` at CL 15+), knock the target **Prone**, or shift **15 feet** freely to stay adjacent.
 
 ## Nascent Soul Realm Talents (CL 15+)
 

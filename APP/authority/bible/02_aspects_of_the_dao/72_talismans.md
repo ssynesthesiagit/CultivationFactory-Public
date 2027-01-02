@@ -47,11 +47,11 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 ## Mortal Realm Talents (CL 1+)
 
 ### Common Formulae *(Each Talent Teaches 1 Formula)*
-- **Healing Talisman *(Bonus Action, Touch)*:** Restore **`1d8 + key mod` HP** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17).
-- **Ember Talisman *(Action, 60 ft)*:** Talisman Attack dealing **`1d10 + key mod` Fire** (`2d10` CL 5, `3d10` CL 11, `4d10` CL 17).
-- **Shield Talisman *(Reaction when hit)*:** Grant **`+3 AC`** against the triggering attack (`+4` CL 11).
+- **Healing Talisman *(Bonus Action, Touch)*:** Restore **`1d8 + key mod` HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
+- **Ember Talisman *(Action, 60 ft)*:** Talisman Attack dealing **`1d10 + key mod` Fire** (`2d10` CL 5, `3d10` CL 10, `4d10` CL 15).
+- **Shield Talisman *(Reaction when hit)*:** Grant **`+3 AC`** against the triggering attack (`+4` CL 10).
 - **Featherfall Talisman *(Reaction within 30 ft)*:** Negate all falling damage from a fall cleanly.
-- **Warding Talisman *(Action, Touch, 1 hour)*:** Grant **`+1`** (`+2` CL 11) to all saving throws with 1 chosen ability score.
+- **Warding Talisman *(Action, Touch, 1 hour)*:** Grant **`+1`** (`+2` CL 10) to all saving throws with 1 chosen ability score.
 - **Revealing Talisman *(Action, Self, 10 min)*:** Advantage spotting hidden talismans, seals, secret ink, and ward tags within 30 feet.
 - **Purifying Talisman *(Action, Touch)*:** Cleanse minor poison, spoiled rations, miasma, or corpse-rot (CL 5+: also grants Advantage on next Poison/Disease save).
 - **Message Talisman *(Action, 1 mile)*:** Deliver a 25-word whisper/ink message to a paired talisman bearer.

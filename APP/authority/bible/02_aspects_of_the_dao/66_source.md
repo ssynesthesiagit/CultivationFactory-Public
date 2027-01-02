@@ -81,7 +81,7 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 ### Vein Circuits, Dragon Pins & Anti-Teleportation
 **Prerequisite:** CL 10+
 - **Source Circuit (Bonus Action on Mineral Surface, 1 min, 2 CP):** While touching stone, 1/turn *Source Pulse* adds **`+PB` damage** and reduces target Speed by **20 feet**.
-- **Dragon Pin *(Prereq: Earth-Line Snare, Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP)*:** Enemies treat the mineral area as Difficult Terrain and make a Dex save on entry/turn start or take **`3d8` Radiant/Bludgeoning** and have **Speed set to 0**.
+- **Dragon Pin *(Prereq: Earth-Line Snare, Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP)*:** Enemies treat the mineral area as Difficult Terrain and make a Dex save on entry/turn start or take **`4d8` Radiant/Bludgeoning** (`6d8` CL 15) and have **Speed set to 0**.
 - **Source-Seal Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot teleport** until the start of your next turn.
 - **Root-Cutting Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot regain Hit Points** until the start of your next turn.
 - **Stone-Within-Stone (10-min Reading):** X-ray a sealed stone, jade, or coffin-stone to confirm whether it holds a living creature, corpse, curse, spirit, weapon, or prison mark inside.
@@ -95,7 +95,7 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 ### Dragon-Vein Mantle & World-Nailing Seals
 **Prerequisite:** CL 15+
 - **Dragon-Vein Mantle *(Prereq: Source Circuit, Bonus Action on Mineral Surface, 1 min, 4 CP)*:** Gain **30-ft Tremorsense**, **+2 AC**, Resistance to Bludgeoning/Radiant, and 1/turn add **`+2d8` Radiant/Bludgeoning** to *Source Pulse*.
-- **Heaven-Sealing Source Pin *(Prereq: Dragon Pin, Action, 60 ft, 10-ft radius, Conc 1 min, 4 CP)*:** Area nailed by absolute vein-gravity—enemies starting/entering must pass a Con save before **teleporting out** (failed save cancels teleport and deals **`4d8` Radiant/Force**).
+- **Heaven-Sealing Source Pin *(Prereq: Dragon Pin, Action, 60 ft, 10-ft radius, Conc 1 min, 4 CP)*:** Area nailed by absolute vein-gravity—enemies starting/entering must pass a Con save before **teleporting out** (failed save cancels teleport and deals **`6d8` Radiant/Force**).
 - **Earth Remembers the Cut *(Prereq: Dragon-Vein Glimpse, 10-min Reading)*:** Ask the GM **3 questions** about mineral memory in a cave, ruin, mine, or battlefield (recent digging, hidden chambers, strongest vein, ancient burials).
 - **Stone Womb Preservation (Action Touch, 4 CP):** Encase a willing 0-HP or Incapacitated ally in translucent source-stone until your next turn—stabilizes them and grants **Resistance to all damage**.
 - **World-Nail Source Seal *(Prereq: Source Lock, Action, 30 ft, 1 min, 4 CP)*:** Lock a stone gate, coffin-stone, or 5-ft mineral threshold against even high-realm intruders (requires beating your Save DC + 2 on Athletics or an opposed Cultivation Check to breach).

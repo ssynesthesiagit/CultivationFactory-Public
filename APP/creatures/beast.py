@@ -3,6 +3,7 @@
 import argparse
 import copy
 import json
+from fractions import Fraction
 from pathlib import Path
 from path_keys import PATHS, BY_SHORT_NAME
 import random
@@ -563,6 +564,16 @@ def great_build(key):
     return {'animal': GREAT[key]['animal'], 'great': key, 'core': 'base'}
 
 
+def match(body):
+    """The level of a person this body is a match for."""
+    return max(1, int(Fraction(body['cr']))) if body['cr'] != '—' else body.get('level', 4 * body['pb'] - 7)
+
+
+def worth(template):
+    """The levels a template adds: what its many hit points are worth, measured in fights against people."""
+    return 1 + template['hd'] // 4 if template else 0
+
+
 def build(animal='random', row=None, column=None, *, core=None, seed=None, name=None, deed=None,
           cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None, gu=None, mountain=None, labyrinth=None, divinity=None):
     """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core."""
@@ -678,7 +689,7 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
         data = rule_json(AUTHORITY_PATH)
         index = PATHS[BY_SHORT_NAME["Gu"]]["index"]
         stage = index["stages"][gu]
-        level = (cl or 2 * pb) + stage["levels"]
+        level = (cl or match(body)) + stage["levels"]
         grade = max(index["grades"], key=lambda name: index["grades"][name] if index["grades"][name] <= level else 0)
         _extra_hp(sheet["body"], stage["hp"] * (cl or sheet.get("hit_dice_available", count)))
         sheet["infestation"] = {"stage": gu, "level": level, "free": stage["free"]}

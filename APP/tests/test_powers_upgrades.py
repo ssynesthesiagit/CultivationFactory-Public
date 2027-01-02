@@ -34,7 +34,7 @@ def test_upgraded_reaction_reaches_an_ally_15_ft_away(extra, used):
     f = Fight(["TAL_SHIELD_COVER_ALLY", *extra], kit=SHIELD)
     f.ally.position = f.ally.position.model_copy(update={"y": 9})
     gained = typed_reactions.on_attack_rolled(f.e, f.foe, f.ally, {"attack_bonus": 5, "reach_ft": 30}, None, (15, 10, 14))
-    assert (not f.me.reaction_available, gained) == (used, 2 if used else 0)
+    assert (not f.me.reaction_available, gained) == (used, 3 if used else 0)
 
 
 @pytest.mark.parametrize("ability, name, before, after", [
@@ -151,4 +151,4 @@ def test_qi_written_mandate_outlasts_concentration():
     f = Fight([PLACE, PAIRED + "quicken_and_slow", IMBUE + "qi_written_mandate_automatic_realm_evolution_at_cl_5"], cp=9, qi=9)
     act(f, "Place Mandate: Quicken", ME)
     act(f, "Qi-Written Mandate")
-    assert (f.me.concentration, f.pool("qi"), [m.value for m in f.me.modifiers.values() if m.target_field == "speed_ft"]) == (None, 7, [15])
+    assert (f.me.concentration, f.pool("qi"), [m.value for m in f.me.modifiers.values() if m.target_field == "speed_ft"]) == (None, 7, [20])

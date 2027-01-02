@@ -146,13 +146,27 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "damage_types": [
        "fire"
       ],
-      "formula": "key_ability_modifier"
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      },
      {
       "type": "mark",
@@ -177,13 +191,27 @@
       "type": "extra_damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "damage_types": [
        "fire"
       ],
-      "on_hit_bonus": null
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      }
     ]
    },
@@ -1854,13 +1882,27 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "fire"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "mark",
@@ -3712,11 +3754,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
-           "sides": 6
+           "count": 5,
+           "sides": 8
           },
           "damage_types": [
            "fire"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          }
         ],
@@ -3761,11 +3817,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
-             "sides": 6
+             "count": 5,
+             "sides": 8
             },
             "damage_types": [
              "fire"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -5456,7 +5526,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
@@ -5467,19 +5537,19 @@
          [
           1,
           9,
-          2,
+          4,
           8
          ],
          [
           10,
           14,
-          3,
+          6,
           8
          ],
          [
           15,
           40,
-          4,
+          8,
           8
          ]
         ]

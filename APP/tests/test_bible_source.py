@@ -354,7 +354,7 @@ def test_olddata_landed_fate_glass_clauses():
     # advantage is the zone inside rule (a standalone death_save advantage granted
     # no Wisdom saves).
     purity = mechanics["tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict"]
-    assert purity["area"]["size_ft_by_cl"] == [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 40, 25]]
+    assert purity["area"]["size_ft_by_cl"] == [[1, 4, 10], [5, 9, 15], [10, 14, 20], [15, 40, 25]]
     purity_zone = next(node for node in nodes("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict") if node.get("type") == "zone")
     rule = purity_zone["inside"][0]["rule"]
     assert rule["save_against"] == {"mode": "ADVANTAGE", "against": [], "abilities": ["WIS"], "next": False}
@@ -367,7 +367,7 @@ def test_olddata_landed_fate_glass_clauses():
     assert quiet_zone["inside"][0]["rule"] == {"silenced": True, "cant_hear": True}
     assert not any(node.get("type") == "resistance" for node in nodes("tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict"))
     assert mechanics["tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict"]["area"]["size_ft_by_cl"] == \
-        [[1, 4, 10], [5, 10, 15], [11, 16, 20], [17, 40, 25]]
+        [[1, 4, 10], [5, 9, 15], [10, 14, 20], [15, 40, 25]]
 
     # Moving Star Auspice: Unconscious is in the advantage's against list, not only its prose.
     moving = next(node for node in nodes("tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice") if node.get("type") == "advantage")

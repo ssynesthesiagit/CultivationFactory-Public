@@ -841,7 +841,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 5,
+         "count": 7,
          "sides": 8
         },
         "flat": 0,
@@ -854,7 +854,21 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
+        ]
        }
       ],
       "on_success": []
@@ -1079,13 +1093,27 @@
               "type": "damage",
               "applies_to": "target",
               "dice": {
-               "count": 3,
+               "count": 5,
                "sides": 8
               },
               "damage_types": [
                "psychic",
                "necrotic",
                "slashing"
+              ],
+              "dice_by_cl": [
+               [
+                1,
+                14,
+                5,
+                8
+               ],
+               [
+                15,
+                40,
+                7,
+                8
+               ]
               ]
              }
             ]
@@ -2368,18 +2396,18 @@
     "dice_by_cl": [
      [
       1,
-      10,
+      9,
       1,
       8
      ],
      [
-      11,
-      16,
+      10,
+      14,
       2,
       8
      ],
      [
-      17,
+      15,
       40,
       3,
       8
@@ -2640,7 +2668,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 7,
            "count_formula": null,
            "sides": 8,
            "bonus": null,

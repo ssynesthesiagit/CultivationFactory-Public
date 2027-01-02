@@ -269,12 +269,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "formula": "key",
         "damage_types": [
          "force"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
         ]
        }
       ],
@@ -957,7 +971,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [

@@ -49,7 +49,7 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 ## Mortal Realm Talents (CL 1+)
 
 - **Mirror-Slick Floor:** Enemies gaining a Fracture Mark by stepping on your Lattice save (Dexterity) or fall **Prone** (Advantage if moving half Speed or less).
-- **Rime Hook:** Spending a mark on *Catch Step* or *Shatter Space* slides the target **5 feet** (`10 ft` CL 11) onto or beside your Lattice.
+- **Rime Hook:** Spending a mark on *Catch Step* or *Shatter Space* slides the target **5 feet** (`10 ft` CL 10) onto or beside your Lattice.
 - **Frost-Sheathed Guard (Bonus Action, 30 ft, 1 min, 1 CP):** Grant **`PB + key mod` Temp HP**; first melee attacker hitting while Temp HP lasts gains a **Fracture Mark** (and takes `PB` Cold at CL 5+).
 - **Bitter Edge (Bonus Action, Touch, 1 min, 1 CP):** Coat a weapon/unarmed strike: **`+PB` Cold/Piercing** (1/turn) and places a **Fracture Mark** if target stands on your Lattice.
 - **White Step Counter (Reaction):** When a foe leaves a space within 10 ft of your Lattice, place a **Fracture Mark** on it (and step 5 ft onto your Lattice if it moved away).
@@ -64,7 +64,7 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 ### Shatter Bloom & Ice Coffin
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
 - **Shatter Bloom (2 CP):** Shatter the Lattice beneath or beside enemies in range. Each such enemy saves once (Dexterity): **Fail** = **`5d6 + 2 × key mod` Cold or Piercing** (`7d6` CL 10, `9d6` CL 15, same bonus) and fall **Prone**; **Success** = half damage only.
-- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`4d8` Cold** and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
+- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`5d8` Cold** (`7d8` CL 10, `9d8` CL 15) and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
 
 ### Glacier Wall, Frozen Meridian Bind & Crystal Step
 **Prerequisite:** CL 5+
@@ -82,12 +82,12 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 ### Ice Domain: Palace of Written Winter *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - Every surface in the 30-ft aura becomes your **Frost Lattice** (outside your limit).
-- Allies ignore ice difficult terrain and gain Resistance to Cold; enemies starting their turn inside save (Constitution) or take **`3d8` Cold**, lose **10 ft Speed**, and gain a **Fracture Mark** (half damage on success).
+- Allies ignore ice difficult terrain and gain Resistance to Cold; enemies starting their turn inside save (Constitution) or take **`5d8` Cold** (`7d8` CL 15), lose **10 ft Speed**, and gain a **Fracture Mark** (half damage on success).
 - You may trigger **two Fracture Responses per round** against marked foes inside.
 
 ### Thousand-Facet Prison, Crystal Weather Script & Diamond Rime Body
 **Prerequisite:** CL 10+
-- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`6d8` Cold**, **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved.
+- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`7d8` Cold** (`9d8` CL 15), **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved.
 - **Crystal Weather Script (Action, 120 ft, 20-ft sphere, Conc 1 min, 4 CP):** Lightly Obscured enemy difficult terrain; enemies entering/starting turn save (Constitution) or take **`5d8 + key mod` Cold** and gain a **Fracture Mark** (half damage on success).
 - **Diamond Rime Body (Bonus Action, 1 min, 3 CP):** **Resistance to Cold**, **`+2 AC`**, Advantage vs Prone/forced movement, and melee attackers hitting you drop a free Lattice Space beneath them and gain a Fracture Mark.
 
@@ -153,7 +153,7 @@ Send the broken shell racing along your Frost Lattice. Choose up to five enemies
 - **Razor Rime Scripture:** Lattice/walls are Vulnerable to Bludgeoning, and Shatter destroys an extra adjacent space. **Benefit:** Gain **Shatter Bloom** free (at CL 5) and reroll 1 Shatter damage die per cast.
 - **Mirror Ice Scripture:** Cannot hide Lattice (always gleams visibly). **Benefit:** Gain **Rime Mirror Surface** free (at CL 5) and speak through mirror spaces.
 - **Black Ice Scripture:** Only you are safe on your Lattice (allies can slip/shatter). **Benefit:** Gain **Mirror-Slick Floor** free (`−10 ft` extra Speed on failed save).
-- **Snow-Seal Scripture:** Cannot damage creatures unless they are on/by your Lattice, Marked, or trapped. **Benefit:** Gain **Ice Seals the Door** free (10 min / 1 hr CL 11) and **`+2`** to Ice Save DCs against marked targets.
+- **Snow-Seal Scripture:** Cannot damage creatures unless they are on/by your Lattice, Marked, or trapped. **Benefit:** Gain **Ice Seals the Door** free (10 min / 1 hr CL 10) and **`+2`** to Ice Save DCs against marked targets.
 
 ---
 

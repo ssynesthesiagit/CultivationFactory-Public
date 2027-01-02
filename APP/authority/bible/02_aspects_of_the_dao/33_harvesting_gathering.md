@@ -571,7 +571,7 @@ Choose one creature you have Read. It **hangs**. You keep it Read for the durati
 
 ### Everything Here Bites
 **Action** | **Range:** 60 ft | **Area:** 15-ft radius | **Cost:** 4 CP | **Prerequisite:** CL 5+, *Three Things Grow Here*
-One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `6d6` Phase damage (`8d6` at CL 10, `10d6` at CL 15), half on a success. Those who fail also suffer, until the start of your next turn: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. The sprig is used up.
+One of your sprigs goes to seed all at once. Each enemy within 15 feet of it makes a Dexterity save and takes `6d8` Phase damage (`8d8` at CL 10, `10d8` at CL 15), half on a success. Those who fail also suffer, until the start of your next turn: **Wood** Speed 0 · **Fire** Burning · **Earth** knocked Prone · **Metal** −2 AC · **Water** no Reactions. The sprig is used up.
 
 ### Lie to It About the Time
 **Procedure (10 minutes)** | **Prerequisite:** CL 5+
@@ -621,7 +621,7 @@ Living beasts give to you twice a year. Call in a promise, and the beast steps o
 
 ### Court of the Ripe Harvest *(Domain)*
 **Bonus Action** | **Area:** 30-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP | **Prerequisite:** CL 10+
-Around you it is the last warm week of autumn. (From CL 26 on this is the Domain of your Dao Territory. It then costs nothing and uses the numbers printed there.) You have Read every enemy inside. At the start of each of your turns a new sprig stands in an empty square of your choice inside. *Warm Off the Bone* costs you nothing here. An enemy that starts its turn inside makes a Constitution save, and takes `4d8` Slashing or Poison damage (`6d8` at CL 15) on a failure and half on a success.
+Around you it is the last warm week of autumn. (From CL 26 on this is the Domain of your Dao Territory. It then costs nothing and uses the numbers printed there.) You have Read every enemy inside. At the start of each of your turns a new sprig stands in an empty square of your choice inside. *Warm Off the Bone* costs you nothing here. An enemy that starts its turn inside makes a Constitution save, and takes `5d8` Slashing or Poison damage (`7d8` at CL 15) on a failure and half on a success.
 
 ### Wear What You Took
 **Augment on Warm Off the Bone** | **Cost:** +2 CP | **Prerequisite:** CL 10+, *Warm Off the Bone*

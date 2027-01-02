@@ -56,7 +56,7 @@ def test_batter_and_its_exertions():
     press(f, "Unarmed Strike: Batter + Heavy Swing", FOE, (15, 3, 2))
     assert "stunned" in held(f.foe)
     plain = press(f, "Unarmed Strike: Batter", FOE, (15, 3))
-    assert press(f, "Unarmed Strike: Batter + Brutal Strike", FOE, (15, 3)) == plain + 10
+    assert press(f, "Unarmed Strike: Batter + Brutal Strike", FOE, (15, 3)) == plain + 15
     f.foe.armor_class = 60
     assert press(f, "Unarmed Strike: Batter + Brutal Strike", FOE, (2,)) == 0
 

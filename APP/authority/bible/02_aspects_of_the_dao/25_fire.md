@@ -111,13 +111,13 @@ Plant a dormant ember in an object, weapon, campfire, or willing creature (hold 
 ### Fireball Art
 **Prerequisite:** CL 5+ | **Action** | **Range:** 120 ft | **Area:** 20-ft-radius sphere | **Cost:** 5 CP
 Hurl a compressed fire pearl that detonates on impact. Creatures in the sphere make a Dexterity save:
-- **Fail:** Take **Fire** damage (`6d6` Foundation, `8d6` Core Formation, `10d6` Nascent Soul) and become **Burning**.
+- **Fail:** Take **Fire** damage (`7d8` Foundation, `9d8` Core Formation, `11d8` Nascent Soul) and become **Burning**.
 - **Success:** Half damage. Unattended flammables ignite.
 - **Overheat Augment (+2 CP):** Add **`+2d6` Fire damage**; take `2 × PB` Overheat self-damage.
 
 ### Scorching Ray Art
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Cost:** 4 CP
-Fire **3 rays** of flame (`4` at Core Formation, `5` at Nascent Soul). Make a ranged Cultivation Attack per ray; each hit deals **`2d6` Fire damage** (add your key mod to one ray that hits). Any creature hit by two or more rays becomes **Burning**.
+Fire **3 rays** of flame (`4` at Core Formation, `5` at Nascent Soul). Make a ranged Cultivation Attack per ray; each hit deals **`2d8` Fire damage** (add your key mod to one ray that hits). Any creature hit by two or more rays becomes **Burning**.
 - **Overheat Augment (+1 CP):** Fire **1 additional ray**.
 
 ### Explosive Combustion *(Ignite Augment)*
@@ -129,7 +129,7 @@ When *Ignite* hits, flame erupts around the target. Every other creature within 
 Cloak yourself or a willing creature in roaring flame:
 - Gain **Resistance to Fire damage** and Advantage on saves against extreme cold.
 - Shed Bright Light (10 ft) and Dim Light (+10 ft).
-- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`1d8 + key mod` Fire damage** (`2d8 + key mod` at CL 10+) and becomes **Kindled**.
+- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`2d8 + key mod` Fire damage** (`3d8 + key mod` at CL 10+, `4d8` CL 15) and becomes **Kindled**.
 
 ### White-Hot Focus *(Overheat Talent)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Cost:** 2 CP
@@ -158,7 +158,7 @@ Melt straight through one object, Barrier, door, wall section, or Construct:
 Establish a Fire Domain that moves with you.
 - **You and Allies:** Gain **Resistance to Fire damage** and **+10 feet Speed**, ignore your Fire Terrain and add **your PB** to your first Fire damage roll each turn.
 - **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage. When an enemy starts its turn inside, it makes a Dexterity save:
-  - **Fail:** Take **`3d8` Fire damage**, become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
+  - **Fail:** Take **`5d8` Fire damage** (`7d8` CL 15), become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
   - **Success:** Half damage and becomes **Kindled**.
 
 ### Incinerating Lance
@@ -171,7 +171,7 @@ Fire a blinding spear of white flame. Creatures in the line make a Dexterity sav
 
 ### Phoenix Step
 **Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Cost:** 4 CP
-Teleport to an unoccupied space you can see within 5 feet of any fire, Fire Terrain, Banked Ember, or Burning creature. Creatures within 5 feet of your starting space make a Dexterity save: **Fail** = `4d6` Fire damage and **Burning**; **Success** = half damage.
+Teleport to an unoccupied space you can see within 5 feet of any fire, Fire Terrain, Banked Ember, or Burning creature. Creatures within 5 feet of your starting space make a Dexterity save: **Fail** = `6d8` Fire damage (`8d8` CL 15) and **Burning**; **Success** = half damage.
 
 ### Furnace Heart *(Overheat Talent)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 6 CP
@@ -187,11 +187,11 @@ Stoke your core into an unstoppable forge:
 Summon a flaming spirit-bird that acts immediately after your turn (command with a **Bonus Action** to Attack, Dash, Disengage, Dodge, Help, or ignite an unattended object; uncommanded, it Dodges).
 - **Stats:** AC `13 + PB` · HP `6 × CL` · Speed `Fly 60 ft (Hover)` · Immune to Fire.
 - **Flame Talon:** Cultivation Attack; Hit deals `2d10 + key mod` Fire damage and applies **Burn**.
-- **Fiery Rupture:** When destroyed, creatures within 10 feet make a Dexterity save or take `4d6` Fire damage (half on success).
+- **Fiery Rupture:** When destroyed, creatures within 10 feet make a Dexterity save or take `6d8` Fire damage (`8d8` CL 15) (half on success).
 
 ### Crown of the Inferno
 **Prerequisite:** CL 12+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
-Hang a spinning vortex of white fire over the battlefield. Once per turn when a creature enters or starts its turn inside, it makes a Dexterity save: **Fail** = `5d8` Fire damage and **Burning**; **Success** = half damage.
+Hang a spinning vortex of white fire over the battlefield. Once per turn when a creature enters or starts its turn inside, it makes a Dexterity save: **Fail** = `6d8` Fire damage (`8d8` CL 15) and **Burning**; **Success** = half damage.
 - At the start of each of your turns, pick **one Burning creature** inside: it makes a Constitution save or **cannot regain HP** until the start of your next turn.
 
 ---

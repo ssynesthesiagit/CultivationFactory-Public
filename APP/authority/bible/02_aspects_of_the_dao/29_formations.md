@@ -433,7 +433,7 @@ Set Combat Arrays at **60-ft range** with up to **3 spiritual Nodes** (no physic
 - **Formation Thread Relay *(Pulse)*:** Until your next turn one ally inside can launch an attack or technique from anywhere in the array.
 - **Self-Sustaining Circuit *(+2 CP)*:** Automate a 24-hour Prepared Array Pulse.
 - **Vein-Tapping Anchors:** Tap spirit veins when setting a Prepared Array for `-1 CP` (min 1), 24-hour duration, or `+10 ft` radius. You can also **tap** a dragon vein for longer, and from CL 10 **bend** and **cut** one.
-- **Array Repair *(Action, 60 ft, 1 CP)*:** Clear disruption or heal the Eye for `2d8 + key mod + PB` (`3d8 + key mod + PB` CL 11, `4d8 + key mod + PB` CL 17).
+- **Array Repair *(Action, 60 ft, 1 CP)*:** Clear disruption or heal the Eye for `2d8 + key mod + PB` (`3d8 + key mod + PB` CL 10, `4d8 + key mod + PB` CL 15).
 
 ### The Ring Runs Backwards *(Gate)*
 **Passive** | **Prerequisite:** CL 5+
@@ -497,12 +497,12 @@ The ground opens along the line. Enemies in it make a Dexterity save and take `9
 Become the living Array Eye of an unfolding earth-and-heaven diagram (grounded at the geometric center—no flight):
 - **Instant Array Step (Bonus Action, 0 CP):** Teleport up to **60 feet** to any Node or open square inside your 60-ft diagram; **`+2 AC`**; **Resistance** to Force and one chosen element.
 - Carry **three Pattern Layers** simultaneously inside the 60-ft moving aura; Pulse **two layers free** every turn (or all three for 2 CP).
-- Allies inside use *Formation Step* freely once per turn; enemies starting their turn inside take **`4d8` Force (or your active array's damage type)** damage (Constitution save for half).
+- Allies inside use *Formation Step* freely once per turn; enemies starting their turn inside take **`7d8` Force (or your active array's damage type)** damage (Constitution save for half).
 
 ### Nine Palaces Killing Array, Mountain-Sealing Great Array & Battlefield Reversal
 **Prerequisite:** CL 15+
 - **Nine Palaces Killing Array (*Killing Line*):** Pulse *Killing Line* against **three enemies** at once for **`5d10 + key mod`** each; hitting 2+ snaps a persistent Flow Line between them until the start of your next turn, dealing **`6d8`** to every enemy along the line immediately (Dexterity save for half) and dealing automatic **`CL` Force damage (no save)** whenever a hostile creature crosses the line.
-- **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`6d8` Force** on failed escape attempts.
+- **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`7d8` Force** on failed escape attempts.
 - **Turn the Battlefield Inside Out (Action, 120 ft, 7 CP, 1/LR):** Force any number of enemies inside your array to save (Wisdom) or **swap positions** with equal keyed allies inside the array.
 - **Array That Swallows the Attack (*Formation Devours Technique*, +3 CP):** Each devoured attack banks **`7d8` Force** for 1 minute (up to **`12d8`**). Discharge it on a Pulse as a Formation Attack.
 

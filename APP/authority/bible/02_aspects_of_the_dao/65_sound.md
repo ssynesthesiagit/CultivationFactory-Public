@@ -45,7 +45,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Thundering Voice *(Action, 15-ft cone, 1 CP)*:** Con save (`2d6` Thunder, `3d6` CL 5, `5d6` CL 11, `7d6` CL 17; half on save) + **Deafened** until your next turn on fail.
+- **Thundering Voice *(Action, 15-ft cone, 1 CP)*:** Con save (`3d6` Thunder, `5d6` CL 5, `7d6` CL 10, `9d6` CL 15; half on save) + **Deafened** until your next turn on fail.
 - **Dissonant Pulse *(1/turn when dealing Sound damage, 1 CP)*:** Con save or choose: **Disadvantage on next Concentration save**, **no Reactions**, **`-10 ft` Speed**, or extend **Resonance** through end of next turn.
 - **Harmonic Weakness:** Damaging an object, Construct, Barrier, or structure marks it—the next hit it takes before your next turn adds **`+1d6`** (`1d8` CL 5, `1d10` CL 10, `2d8` CL 15) Thunder damage.
 - **Muffle Footfall *(Bonus Action, 30 ft, 10 min, 1 CP)*:** Target's steps, breath, and armor go silent (Advantage on Stealth vs hearing).
@@ -53,7 +53,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Bell-Shell Guard *(Reaction, 1 CP/Focus)*:** When you or an ally within 30 ft take Thunder damage, reduce it by **`1d8 + key mod + PB`** (`2d8` CL 10).
 - **Shatter Vessel *(Action, 60 ft, 1 CP)*:** Deal **`3d8 + PB` Thunder** to a fragile object, lock, bottle, bell, or brittle barrier section (if destroyed, choose whether enemies within 5 feet take **`1d8` shrapnel** damage or become **Deafened** until the end of your next turn).
 - **Carrying Bell:** Attune a bell on a Long Rest. Double *Carry Voice* range and gain Advantage reading walls and locks. In a quiet hall, send a note only its bearer hears.
-- **Body Resonance Strike *(Body Refining or GM approval, 1 Stamina/CP on melee/unarmed hit)*:** Add **`+1d6` Thunder** (`+2d6` CL 11) and apply **Resonance** vs armored/armed/Construct foes.
+- **Body Resonance Strike *(Body Refining or GM approval, 1 Stamina/CP on melee/unarmed hit)*:** Add **`+1d6` Thunder** (`+2d6` CL 10) and apply **Resonance** vs armored/armed/Construct foes.
 - **Counter-Chant *(Reaction within 60 ft when foe casts Verbal spell or uses Voice/chant, 2 CP)*:** Opposed Sound Check—on success, crack its voice (impose Disadvantage on its attack/check, grant Advantage on saves vs it, or force a Concentration save).
 - **Tremor Listening & Silent Step Between Notes:** Touching floors/walls extends *Read the Vibration* to **120 feet** along connected surfaces; *Silent Step* shifts **5 feet** (`10 ft` in *Dampen Sound*) silently after Dodge/Disengage/Focus.
 - **Clap in the Dark *(Bonus Action, Range: Self, Duration: Until the end of this turn, Cost: 1 CP)*:** You clap once and read the returning sound. You gain **Blindsight 30 feet** for the duration. Every creature within 90 feet that hears the clap learns the space you clapped in. You must be able to hear the echo.
@@ -71,7 +71,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Bell of Clarity *(Action, 30 ft, 3 CP)*:** Up to **`PB` allies** immediately repeat a save vs **Charmed, Frightened, Deafened, confusion, possession, or sonic compulsion** (with Advantage if you beat the caster's Realm).
 - **Steal Voice *(Prereq: Counter-Chant, Action, 60 ft, 3 CP)*:** Con save or target **cannot speak above a whisper or use Verbal/Voice abilities** until the end of its next turn (Disadvantage on next vocal check on save).
 - **Resonance Field *(Bonus Action, 15-ft Emanation, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Con save or take **`PB` Thunder** (`2d6` CL 10) and gain **Resonance**.
-- **Harmonic Healing Tone *(Action, 30 ft, 3 CP)*:** Restore **`2d8 + key mod` HP** (`4d8` CL 11, `6d8` CL 17) and end Deafened or sonic trauma.
+- **Harmonic Healing Tone *(Action, 30 ft, 3 CP)*:** Restore **`2d8 + key mod` HP** (`4d8` CL 10, `6d8` CL 15) and end Deafened or sonic trauma.
 - **Stone-Bell Propagation:** Connected stone/metal surfaces add **`+30 ft` Sound range**.
 - **Thousand-Pace Call *(1-min Ritual, 2 CP)*:** Send a 25-word chime/message up to **10 miles**.
 - **Thunder-Meridian Strike *(Prereq: Body Resonance Strike, 2 Stamina/CP on melee hit)*:** Add **`+2d8` Thunder** + Con save or **no Reactions**, `-10 ft` Speed, or Disadvantage on Concentration.
@@ -83,16 +83,16 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 ### Court of the World-Ringing Bell *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **60-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 Choose **Ringing Court** or **Silent Court** when raised:
-- **Ringing Court:** Allies gain **Thunder Resistance** and whisper across 60 ft; enemies starting turn inside make a Con save or gain **Resonance**, take **`4d8` Thunder**, and lose Reactions.
-- **Silent Court:** Hostile sound is crushed—enemies inside have **Disadvantage on Verbal casts and sonic Perception**, cannot issue audible battle commands, and take **`4d8` Psychic/Thunder** bone-vibration if they fail a Con save when attempting to speak.
+- **Ringing Court:** Allies gain **Thunder Resistance** and whisper across 60 ft; enemies starting turn inside make a Con save or gain **Resonance**, take **`5d8` Thunder** (`7d8` CL 15), and lose Reactions.
+- **Silent Court:** Hostile sound is crushed—enemies inside have **Disadvantage on Verbal casts and sonic Perception**, cannot issue audible battle commands, and take **`5d8` Psychic/Thunder** (`7d8` CL 15) bone-vibration if they fail a Con save when attempting to speak.
 
 ### Core Sonic Devastation & Forbidden Silence
 **Prerequisite:** CL 10+
 - **World-Ringing Note *(Prereq: Resonant Shatter, Action, 120 ft, 60-ft line × 10 ft wide or 20-ft radius, 6 CP)*:** Con save (`9d8` Thunder, half on save) + **Resonance** + **no Reactions**; **double damage** to Barriers, Constructs, and Formations.
 - **Forbidden Silence Field *(Prereq: True Silence, Action, 90 ft, 20-ft radius, Conc 1 min, 6 CP)*:** Affects **all creatures inside (including allies and yourself)**—total sound annihilation. Everyone inside is **Deafened**, all Verbal components and voice talents fail automatically, hearing-based Blindsight fails, and all Thunder damage is negated.
-- **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`3d8` Thunder** at start of each turn; `-10 ft` Speed on save).
+- **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`5d8` Thunder** (`7d8` CL 15) at start of each turn; `-10 ft` Speed on save).
 - **Soul-Echo Hearing *(0 CP)*:** Hear possession, lies under coercion, and spiritual strain in a creature's voice or heartbeat.
-- **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`6d8` Psychic/Thunder** (Wis save for half) + **Frightened** or **no Reactions**.
+- **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`7d8` Psychic/Thunder** (`9d8` CL 15) (Wis save for half) + **Frightened** or **no Reactions**.
 - **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 60 ft, 4 CP)*:** When an enemy attacks you or an ally, it saves (Wisdom) or strikes an echo instead and **misses**.
 - **Shatter the Chant *(Prereq: Counter-Chant, Reaction, 90 ft, 5 CP)*:** Beat a vocal technique with a Sound Check to cancel it or give saves Advantage and allies in range Resistance this turn.
 - **Bell That Breaks the Formation *(Prereq: Harmonic Weakness, Action, 120 ft, 6 CP)*:** Deal **`8d10` Thunder** (ignoring Resistance/hardness) to a Barrier, Formation Anchor, or gate-bell—destroying ordinary temporary Barriers outright.
@@ -112,7 +112,7 @@ Rings of golden bronze-bell Qi hum invisibly around your frame (grounded shockwa
 **Prerequisite:** CL 15+
 - **Mountain-Cracking Bell *(Prereq: Bell That Breaks the Formation, Action, 300 ft, 60-ft radius, 10 CP, 1/LR)*:** Toll a heaven-shaking bell—Con save (`11d10` Thunder, half on save) + knocked **Prone** + **Deafened 1 min**; deals **triple damage** to objects, structures, fortifications, walls, siege engines, constructs, brittle terrain, and non-Secret Barriers.
 - **Ten-Thousand Echoes Field *(Prereq: Echo Decoy, Court of the World-Ringing Bell, Action, 120-ft Emanation, Conc 1 min, 10 CP, 1/LR)*:** Allies gain Stealth Advantage and `+2 AC` against ranged attacks; enemies inside suffer Disadvantage on Perception/Opportunity Attacks and must pass a Wis save or attack phantom echoes when targeting obscured foes.
-- **Silence That Swallows Thunder *(Prereq: Forbidden Silence Field, Action, 120 ft, 30-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Affects **all creatures inside (including allies and yourself)**—absolute primordial silence. No sound can exist, everyone inside is **Deafened**, all Verbal/voice/Music/sonic abilities fail automatically, hostile Thunder damage becomes **0**, and hostile creatures starting their turn inside make a Con save or take **`4d10` Force pressure** and lose Concentration.
+- **Silence That Swallows Thunder *(Prereq: Forbidden Silence Field, Action, 120 ft, 30-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Affects **all creatures inside (including allies and yourself)**—absolute primordial silence. No sound can exist, everyone inside is **Deafened**, all Verbal/voice/Music/sonic abilities fail automatically, hostile Thunder damage becomes **0**, and hostile creatures starting their turn inside make a Con save or take **`6d10` Force pressure** and lose Concentration.
 - **World-Splitting Scream *(Prereq: World-Ringing Note, Action, 120-ft line × 10 ft wide, 10 CP, 1/LR)*:** Con save (`13d10` Thunder, half on save; **double damage** to objects and ordinary barriers) + **Deafened 1 min** + **Stunned 1 round** on fail (no Reactions on save).
 - **Voice Heard Across the Mountain Sea *(10-min Ritual, 6 CP)*:** Transmit up to 1 minute of voice, music, or warning tone across **100 miles** to any prepared bell, shrine, or familiar ally.
 

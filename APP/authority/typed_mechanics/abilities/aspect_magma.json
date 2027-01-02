@@ -511,30 +511,30 @@
        [
         1,
         4,
-        2,
+        3,
         6
        ],
        [
         5,
         9,
-        4,
+        5,
         6
        ],
        [
         10,
         14,
-        6,
+        7,
         6
        ],
        [
         15,
         40,
-        7,
+        9,
         6
        ]
       ],
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 6
       },
       "duration": "instant"
@@ -831,20 +831,20 @@
           ],
           "duration": "instant",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "dice_by_cl": [
            [
             1,
-            16,
-            4,
+            14,
+            5,
             8
            ],
            [
-            17,
+            15,
             40,
-            6,
+            7,
             8
            ]
           ]
@@ -948,10 +948,24 @@
          "fire"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        },
        {
         "type": "damage",
@@ -960,10 +974,24 @@
          "bludgeoning"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        }
       ]
      }
@@ -979,10 +1007,24 @@
          "fire"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        },
        {
         "type": "damage",
@@ -991,10 +1033,24 @@
          "bludgeoning"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
        }
       ]
      },
@@ -1369,12 +1425,12 @@
           "dice_by_cl": [
            [
             10,
-            16,
+            14,
             6,
             6
            ],
            [
-            17,
+            15,
             40,
             8,
             6
@@ -1404,12 +1460,12 @@
           "dice_by_cl": [
            [
             10,
-            16,
+            14,
             3,
             6
            ],
            [
-            17,
+            15,
             40,
             4,
             6
@@ -1649,12 +1705,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
-         "sides": 6
+         "count": 5,
+         "sides": 8
         },
         "damage_types": [
          "fire",
          "bludgeoning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
         ]
        },
        {
@@ -1933,7 +2003,7 @@
       "dice": {
        "count": 2,
        "count_formula": null,
-       "sides": 6,
+       "sides": 8,
        "bonus": null,
        "bonus_formula": null
       },
@@ -1949,22 +2019,22 @@
       "duration": "instant",
       "dice_by_cl": [
        [
-        5,
-        10,
+        1,
+        9,
         2,
-        6
+        8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
-        6
+        8
        ],
        [
-        17,
+        15,
         40,
         4,
-        6
+        8
        ]
       ]
      }
@@ -1976,7 +2046,7 @@
       "dice": {
        "count": 2,
        "count_formula": null,
-       "sides": 6,
+       "sides": 8,
        "bonus": null,
        "bonus_formula": null
       },
@@ -1992,22 +2062,22 @@
       "duration": "instant",
       "dice_by_cl": [
        [
-        5,
-        10,
+        1,
+        9,
         2,
-        6
+        8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
-        6
+        8
        ],
        [
-        17,
+        15,
         40,
         4,
-        6
+        8
        ]
       ]
      }
@@ -2023,7 +2093,7 @@
       "dice": {
        "count": 2,
        "count_formula": null,
-       "sides": 6,
+       "sides": 8,
        "bonus": null,
        "bonus_formula": null
       },
@@ -2039,22 +2109,22 @@
       "duration": "instant",
       "dice_by_cl": [
        [
-        5,
-        10,
+        1,
+        9,
         2,
-        6
+        8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
-        6
+        8
        ],
        [
-        17,
+        15,
         40,
         4,
-        6
+        8
        ]
       ]
      }
@@ -2176,18 +2246,18 @@
         "dice_by_cl": [
          [
           1,
-          10,
+          9,
           1,
           6
          ],
          [
-          11,
-          16,
+          10,
+          14,
           2,
           6
          ],
          [
-          17,
+          15,
           40,
           3,
           6
@@ -2716,7 +2786,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 1,
+       "count": 2,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
@@ -2731,7 +2801,33 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "speed",
@@ -2791,7 +2887,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 1,
+         "count": 2,
          "count_formula": null,
          "sides": 8,
          "bonus": null,
@@ -2806,7 +2902,33 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        },
        {
         "type": "speed",
@@ -3876,13 +3998,33 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 1,
+         "count": 3,
          "sides": 8
         },
         "damage_types": [
          "slashing"
         ],
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ]
      },

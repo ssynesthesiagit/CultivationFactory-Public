@@ -145,7 +145,7 @@ The Swarm spreads through a 15-foot-radius cloud around its space until it chang
 ### Forget Your Shape
 **Action** | **Range:** 60 ft | **Cost:** 4 CP
 
-Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `6d8` Force damage and its hands run together: until the end of its next turn it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
+Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `6d8` Force damage (`8d8` CL 10, `10d8` CL 15) and its hands run together: until the end of its next turn it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
 
 ### Spilled, Not Dead
 **When your Shape is destroyed** | **Range:** 60 ft

@@ -19,8 +19,8 @@
 
 - **Puppet Vessels:** A crafted doll, jade automaton, wooden warrior, paper soldier, shadow effigy, or armor-rig (Tiny, Small, or Medium). You control **1 active vessel** at a time (`2` with *Two-Body Control*, `3` in *Puppet Theater Domain*, `5` in *Thousand-Puppet Incarnation*). Default active vessel stats:
   - **Mortal (CL 1–4):** AC 13 · HP `10 + 2×CL` · Speed 25 ft
-  - **Foundation (CL 5–10):** AC 14 · HP `15 + 3×CL` · Speed 30 ft
-  - **Core Formation (CL 11–16):** AC 15 · HP `20 + 4×CL` · Speed 30 ft
+  - **Foundation (CL 5–9):** AC 14 · HP `15 + 3×CL` · Speed 30 ft
+  - **Core Formation (CL 10–14):** AC 15 · HP `20 + 4×CL` · Speed 30 ft
   - **Nascent Soul (CL 17+):** AC 16 · HP `25 + 5×CL` · Speed 35 ft
   - Uses your Str/Dex save bonus and is immune to Poison, Psychic, Charmed, Frightened, and Exhaustion.
 - **Control Threads:** Default range **60 feet** (Body Refiners begin with touch, physical wires, or *Self-Marionette* until unlocking Projected Puppetry).
@@ -56,7 +56,7 @@ Drive your vessel to slash, slam, or skewer a foe (**Cultivation Attack** from t
 
 - **Ironwood Practice Body *(Vessel)*:** Customize your prepared vessel on a Long Rest: **Guard Body** (`+2 AC`), **Running Body** (`+10 ft` Speed), **Needle Body** (`10-ft` Piercing *Puppet Strike*), **Heavy Body** (Advantage vs forced movement, `-5 ft` Speed), or **Tool Body** (operates 1 mundane tool).
 - **Hidden Thread *(Thread)*:** Enemies must beat your Save DC with Perception or Investigation to spot your control threads.
-- **Long Silk Thread *(Thread, Projected)*:** Extend control range by **`+30 ft`** (`+60 ft` CL 5, `+120 ft` CL 11).
+- **Long Silk Thread *(Thread, Projected)*:** Extend control range by **`+30 ft`** (`+60 ft` CL 5, `+120 ft` CL 10).
 - **Joint-Catching Needle *(Tension)*:** On a *Puppet Strike* hit, name a movement mode—spend the Tension Mark to reduce that movement by **`10 ft`** (`20 ft` CL 5+) when used.
 - **Sleeve-Pulling Rebuke *(Tension, Reaction)*:** Spend a Tension Mark when the marked foe makes an Opportunity Attack: Dex save or it **misses automatically** (Disadvantage on save).
 - **Puppet Screen *(Substitute, Reaction)*:** Shift your vessel to grant a creature within 5 feet of it **Half Cover** against a ranged attack (vessel absorbs `PB` damage if it causes a miss).
@@ -74,7 +74,7 @@ Drive your vessel to slash, slam, or skewer a foe (**Cultivation Attack** from t
 **Prerequisite:** CL 5+
 - **Two-Body Control *(Vessel)*:** Control **2 active Puppet Vessels** simultaneously; your Bonus Action moves both (splitting or matching movement cleanly) and you may strike from either vessel.
 - **Needle Rain Marionette *(Vessel, Tension)*:** Your vessel can fire needles, paper blades, or wire hooks—extending *Puppet Strike* to **30 feet from the vessel** (Piercing + Tension Mark).
-- **Substitute Harm Body *(Substitute, Reaction when you take damage while vessel is within 30 ft, 1 CP)*:** Reduce incoming damage by **`2d8 + key mod`** (`3d8` CL 11, `4d8` CL 17); your vessel takes the reduced amount instead.
+- **Substitute Harm Body *(Substitute, Reaction when you take damage while vessel is within 30 ft, 1 CP)*:** Reduce incoming damage by **`2d8 + key mod`** (`3d8` CL 10, `4d8` CL 15); your vessel takes the reduced amount instead.
 
 ### Control, Grapple & Swarms
 **Prerequisite:** CL 5+

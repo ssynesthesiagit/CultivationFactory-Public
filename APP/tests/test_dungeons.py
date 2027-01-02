@@ -130,7 +130,7 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
                 build = leader.get("build", {})
                 if form := build.get("template"):
                     assert form in theme["templates"] and form in weights
-                    assert build["cl"] + 1 + beast.TEMPLATES[form]["hd"] // 4 <= leader["level"]
+                    assert build["cl"] + beast.worth(beast.TEMPLATES[form]) <= leader["level"]
                     made = beast.build(**build)
                     assert creatures._strength(made["body"], made["template"])[0] <= leader["level"]
                     if form not in found:
@@ -155,6 +155,26 @@ def test_only_the_hardest_watch_has_a_leader_from_the_next_realm():
                 if group[0]["level"] > edge:
                     over.add((difficulty, level))
     assert over == {(d, n) for d in ("hard", "dire") for n in (3, 4, 9)}
+
+
+def test_a_beast_fights_in_the_realm_the_watch_paid_for():
+    """Dire leaders once counted a realm too low and nests in a low Gu mountain one too high: the doubled damage turned around."""
+    from random import Random
+    from combat import creatures
+    from combat.realm_bands import rank
+    from creatures import beast
+    from dungeons import foes
+
+    kinds = set()
+    for key, style in STYLES.items():
+        for level in (3, 10):
+            group, _ = foes.group(Random(level), style, style["denizens"][0], level, "hard", "fight")
+            for foe in group:
+                if build := foe.get("build"):
+                    card = creatures._built_card(beast.build(**build))
+                    assert rank(card["cultivation_level"]) == rank(foe["level"]), (key, level, build)
+                    kinds.add("nest" if build.get("gu") else "leader" if build.get("template") else "plain")
+    assert kinds == {"nest", "leader", "plain"}
 
 
 def test_gu_mountains_keep_their_own_beasts_nests_and_keepers(catalog_environment):

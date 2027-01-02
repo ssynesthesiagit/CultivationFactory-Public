@@ -1423,11 +1423,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          },
          {
@@ -2901,7 +2915,27 @@
           "damage_types": [
            "slashing"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "condition",
@@ -3170,7 +3204,7 @@
         ],
         "dice": {
          "count": 6,
-         "sides": 6
+         "sides": 8
         },
         "duration": "instant",
         "dice_by_cl": [
@@ -3178,19 +3212,19 @@
           1,
           9,
           6,
-          6
+          8
          ],
          [
           10,
           14,
           8,
-          6
+          8
          ],
          [
           15,
           40,
           10,
-          6
+          8
          ]
         ]
        },
@@ -3249,7 +3283,7 @@
         ],
         "dice": {
          "count": 6,
-         "sides": 6
+         "sides": 8
         },
         "duration": "instant",
         "dice_by_cl": [
@@ -3257,19 +3291,19 @@
           1,
           9,
           6,
-          6
+          8
          ],
          [
           10,
           14,
           8,
-          6
+          8
          ],
          [
           15,
           40,
           10,
-          6
+          8
          ]
         ]
        },
@@ -3705,12 +3739,12 @@
       "dice_by_cl": [
        [
         5,
-        10,
+        9,
         1,
         8
        ],
        [
-        11,
+        10,
         40,
         2,
         8
@@ -4217,10 +4251,30 @@
       "applies_to": "target",
       "dice": {
        "count": 6,
-       "sides": 6
+       "sides": 8
       },
       "damage_types": [
        "slashing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
       ]
      },
      {

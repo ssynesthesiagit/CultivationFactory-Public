@@ -260,26 +260,26 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8
       },
       "dice_by_cl": [
        [
-        5,
+        1,
         9,
-        3,
+        4,
         8
        ],
        [
         10,
         14,
-        5,
+        6,
         8
        ],
        [
         15,
         40,
-        7,
+        8,
         8
        ]
       ],
@@ -323,26 +323,26 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           },
           "dice_by_cl": [
            [
-            5,
+            1,
             9,
-            3,
+            4,
             8
            ],
            [
             10,
             14,
-            5,
+            6,
             8
            ],
            [
             15,
             40,
-            7,
+            8,
             8
            ]
           ],
@@ -912,12 +912,26 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 6,
            "sides": 8
           },
           "damage_types": [
            "fire",
            "necrotic"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
           ]
          }
         ],
@@ -1014,12 +1028,32 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
-       "sides": 6
+       "count": 3,
+       "sides": 8
       },
       "damage_types": [
        "fire",
        "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
       ]
      },
      {
@@ -2267,9 +2301,23 @@
           "on": "",
           "duration": "until_start_of_its_next_turn",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
-          }
+          },
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "condition",

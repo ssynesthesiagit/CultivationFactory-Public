@@ -187,7 +187,7 @@ def test_chain_web_keeps_save_branches_distinct_and_scales_at_nascent_soul(dc, h
     _cast(engine, 'Chain Web')
     _foe_turn(engine)
     roll = _events(engine, 'DAMAGE_ROLLED')[-1].payload
-    assert roll['expression'].startswith('4d8')
+    assert roll['expression'].startswith('7d8')
     assert TOUGH - foe.current_hp == (roll['total'] if dc == FAILS else roll['total'] // 2)
     assert _conditions(foe) & {'restrained', 'bound'} == held
     assert (foe.position.x, foe.position.y) in zones.difficult_cells(engine, foe)

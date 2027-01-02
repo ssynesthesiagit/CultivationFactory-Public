@@ -1128,20 +1128,20 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 8,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
-        16,
-        6,
+        14,
+        8,
         8
        ],
        [
-        17,
+        15,
         40,
-        8,
+        10,
         8
        ]
       ],

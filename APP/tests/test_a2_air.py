@@ -101,7 +101,7 @@ def test_updraft_gate_harms_only_on_a_failed_save(tmp_path, dc, harmed):
     from combat import zones
     foe, ally = engine.state.actors[FOE], engine.state.actors[ALLY]
     lost = foe.maximum_hp - foe.current_hp
-    assert (3 <= lost <= 18) if harmed else lost == 0
+    assert (7 <= lost <= 42) if harmed else lost == 0
     assert ally.current_hp == ally.maximum_hp
     assert (foe.position.x, foe.position.y) not in zones.difficult_cells(engine, foe)
 

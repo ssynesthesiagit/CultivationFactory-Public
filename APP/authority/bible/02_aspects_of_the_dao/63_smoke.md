@@ -30,7 +30,7 @@
 ## Base Abilities
 
 ### Smoke Veil
-**Action** | **Range:** 60 ft | **Area:** 10-ft cube *(20-ft cube CL 5, 30-ft cube CL 11)* | **Duration:** Concentration, up to 1 minute | **Cost:** 0 CP
+**Action** | **Range:** 60 ft | **Area:** 10-ft cube *(20-ft cube CL 5, 30-ft cube CL 10)* | **Duration:** Concentration, up to 1 minute | **Cost:** 0 CP
 Conjure a real veil of drifting smoke (Lightly Obscured; move 20 ft as a Bonus Action). You see clearly through your own Smoke Veils.
 
 ### Cinder Wisp
@@ -47,14 +47,14 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 ## Mortal Realm Talents (CL 1+)
 
 - **Dense Veil:** Your *Smoke Veil* becomes **Dense Smoke** (Heavily Obscured for enemies; you still see clearly through it).
-- **Second Veil:** Spawn **+1 extra Smoke Veil cube** (`5-ft` Mortal, `10-ft` CL 5, `15-ft` CL 11) within 30 feet of the first under the same Concentration.
+- **Second Veil:** Spawn **+1 extra Smoke Veil cube** (`5-ft` Mortal, `10-ft` CL 5, `15-ft` CL 10) within 30 feet of the first under the same Concentration.
 - **Soot-Scent Trail:** *Follow the Soot* lasts **1 minute** (repeat Stealth vs your Save DC at end of turn to shake it off).
 - **Vanishing Exhalation *(Reaction when you Hide, turn Invisible, or duck behind Cover)*:** Leave a 5-ft Smoke Veil cube in your former space until your next turn.
-- **Smoke Step:** Extend *Slip the Chimney Path* to **15 feet** (`20 ft` CL 5, `30 ft` CL 11).
+- **Smoke Step:** Extend *Slip the Chimney Path* to **15 feet** (`20 ft` CL 5, `30 ft` CL 10).
 - **Scent-Eating Smoke:** Allies in your *Smoke Veil* gain Advantage Hiding from scent-based hunters; traced foes lose scent concealment against you.
 - **Smother the Breath *(Smoke Response, Reaction when traced foe speaks, casts Verbal spell, or uses breath weapon)*:** Con save or suffer **Disadvantage** on the triggering attack/check (or allies get Advantage on saves vs it) and lose Reactions.
 - **Soot-Marked Witness *(Smoke Response, Bonus Action, 120 ft)*:** Traced target cannot Hide from you inside smoke, fog, steam, or darkness until your next turn, and your next attack against it gains **Advantage**.
-- **Blacken the Flame *(Smoke Response, Reaction when Fire damage occurs in/through your veil)*:** Reduce Fire damage to one target by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17).
+- **Blacken the Flame *(Smoke Response, Reaction when Fire damage occurs in/through your veil)*:** Reduce Fire damage to one target by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Ash on the Footprints:** Creatures leaving your Smoke Veil automatically leave a bonus Smoke Trace on the ground (Advantage tracking them).
 - **Incense Calm *(Bonus Action, 1 CP)*:** Grant yourself or 1 ally in your Smoke Veil **`PB + key mod` Temp HP** and Advantage on their next save vs Frightened, Poisoned, or choking.
 
@@ -82,7 +82,7 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 Billowing coils of sacred incense and furnace soot swallow the battlefield:
 - The entire Domain is **Dense Smoke** (you and chosen allies see through it clearly).
 - Place **+1 bonus Smoke Trace** per round and use **2 Smoke Responses** per round.
-- Enemies starting their turn inside take **`2d8` Fire or Poison** lung-scorch (Con save for half) and suffer Disadvantage on Perception.
+- Enemies starting their turn inside take **`5d8` Fire or Poison** (`7d8` CL 15) lung-scorch (Con save for half) and suffer Disadvantage on Perception.
 
 ### Core Incense & Smothering Arts
 **Prerequisite:** CL 10+

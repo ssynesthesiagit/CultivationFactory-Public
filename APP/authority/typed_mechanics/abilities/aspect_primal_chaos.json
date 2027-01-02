@@ -411,6 +411,26 @@
       },
       "damage_types": [
        "force"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
       ]
      },
      {
@@ -729,7 +749,9 @@
     "type": "zone",
     "applies_to": "self",
     "difficult": "hostile",
-    "profile": {"opens_lesser_walls": true},
+    "profile": {
+     "opens_lesser_walls": true
+    },
     "name": "Unfinished Ground"
    }
   ],

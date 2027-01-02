@@ -49,7 +49,7 @@ Gain the **Batter** Special Attack automatically.
 - **Shatter Earth *(Ruin)*:** Instead of attacking a creature, expend Martial Focus to smash stone/earth ground in a **5-ft radius**, **15-ft cone**, or **20-ft line** (enemies only): creates difficult terrain and forces a Strength or Dexterity save or fall **Prone**.
 
 ### Combat & Momentum Talents
-- **Brutal Strike:** Take **`−5` to hit** on a *Batter* attack to deal **`+10` damage** (`+15` at CL 11).
+- **Brutal Strike:** Take **`−5` to hit** on a *Batter* attack to deal **`+10` damage** (`+15` at CL 10).
 - **Deathless:** Advantage on death saves; treat max HP as `3×` for massive damage; regain 1 HP after `1d4` minutes when stable.
 - **Great Destroyer *(Ruin)*:** While holding Martial Focus, deal **double damage** to objects and Barriers and gain Advantage on checks to break them.
 - **Savage *(Focus)* & Sanguine Invigoration:** Dropping a meaningful enemy (CR ≥ ½ CL, or any real combatant) to 0 HP lets you **regain Martial Focus** (Bonus Action, *Savage*) and/or gain **`CL` Temporary HP** until your next turn (*Sanguine Invigoration*).

@@ -156,7 +156,7 @@ def test_a_weapon_dice_rider_uses_the_weapon_that_carried_the_technique():
     from tests.test_powers_zd import fight, own, press
     ids = own('formation_breaking_halberd_cultivator', 'three_edges_doctrine')
     f = fight([*ids, 'insight.heavy-armament-conduction'], 'ji', cl=11)
-    hit = press(f, 'through your halberd', target=FOE, dice=[15, 5, 6, 7, 8])
+    hit = press(f, 'through your halberd', target=FOE, dice=[15, 5, *[2] * 5, 8])
     packets = [event.payload for event in hit if event.event_type == 'DAMAGE_COMMITTED']
     assert packets[-1]['damage_type'] == 'PIERCING' and packets[-1]['hp_damage'] == 8
 

@@ -59,7 +59,7 @@ def test_hooked_character(width, dice, ac, moved_ft, qi):
     assert ((start - f.foe.position.x) * 5, f.pool("qi")) == (moved_ft, qi)
 
 
-@pytest.mark.parametrize("cl, over_ac, hurt", [(10, 2, 0), (10, 3, 10), (11, 3, 0), (11, 4, 10)])
+@pytest.mark.parametrize("cl, over_ac, hurt", [(9, 2, 0), (9, 3, 10), (10, 3, 0), (10, 4, 10)])
 def test_shield_talisman(cl, over_ac, hurt):
     f = Fight([SHIELD], cl=cl)
     hp = f.me.current_hp

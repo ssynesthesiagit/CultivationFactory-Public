@@ -51,16 +51,16 @@
      ],
      [
       5,
-      10,
+      9,
       2
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3
      ],
      [
-      17,
+      15,
       40,
       4
      ]
@@ -990,12 +990,12 @@
     "dice_by_cl": [
      [
       1,
-      10,
+      9,
       1,
       8
      ],
      [
-      11,
+      10,
       40,
       1,
       10
@@ -2446,7 +2446,7 @@
       "type": "ac_bonus",
       "applies_to": "self",
       "flat": 1,
-      "min_cl": 11,
+      "min_cl": 10,
       "duration": "until_start_of_next_turn"
      }
     ]
@@ -2468,7 +2468,7 @@
       "type": "ac_bonus",
       "applies_to": "self",
       "flat": 1,
-      "min_cl": 11,
+      "min_cl": 10,
       "duration": "until_start_of_next_turn"
      }
     ]

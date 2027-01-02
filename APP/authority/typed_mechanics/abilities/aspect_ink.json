@@ -535,10 +535,36 @@
        "psychic"
       ],
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 6
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        6
+       ],
+       [
+        5,
+        9,
+        5,
+        6
+       ],
+       [
+        10,
+        14,
+        7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
+        6
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -1085,12 +1111,26 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "slashing",
            "psychic"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          },
          {
@@ -1819,11 +1859,25 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 7,
          "sides": 8
         },
         "damage_types": [
          "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          7,
+          8
+         ],
+         [
+          15,
+          40,
+          9,
+          8
+         ]
         ]
        }
       ]
@@ -1944,11 +1998,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      },
      {
@@ -2189,10 +2257,24 @@
        "psychic"
       ],
       "dice": {
-       "count": 6,
+       "count": 7,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -2436,10 +2518,30 @@
        "psychic"
       ],
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "deny_invisible",
@@ -2557,7 +2659,7 @@
         "dice": {
          "count": 5,
          "count_formula": null,
-         "sides": 6,
+         "sides": 8,
          "bonus": null,
          "bonus_formula": null
         },
@@ -2574,22 +2676,22 @@
         "duration": "instant",
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
           5,
-          6
+          8
          ],
          [
           10,
           14,
           7,
-          6
+          8
          ],
          [
           15,
           40,
           9,
-          6
+          8
          ]
         ]
        },
@@ -2617,22 +2719,22 @@
         "duration": "instant",
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
           5,
-          6
+          8
          ],
          [
           10,
           14,
           7,
-          6
+          8
          ],
          [
           15,
           40,
           9,
-          6
+          8
          ]
         ]
        }
@@ -2667,7 +2769,7 @@
         "dice": {
          "count": 5,
          "count_formula": null,
-         "sides": 6,
+         "sides": 8,
          "bonus": null,
          "bonus_formula": null
         },
@@ -2684,22 +2786,22 @@
         "duration": "instant",
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
           5,
-          6
+          8
          ],
          [
           10,
           14,
           7,
-          6
+          8
          ],
          [
           15,
           40,
           9,
-          6
+          8
          ]
         ]
        },
@@ -2727,22 +2829,22 @@
         "duration": "instant",
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
           5,
-          6
+          8
          ],
          [
           10,
           14,
           7,
-          6
+          8
          ],
          [
           15,
           40,
           9,
-          6
+          8
          ]
         ]
        }

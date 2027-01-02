@@ -89,14 +89,14 @@ When you spend a Forge Mark, reduce the next Fire, Cold, Lightning, or Acid dama
 ### Anvil-Quench Detonation *(Quench)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch *(30 ft if Projected)* | **Cost:** 3 CP + Spend all Forge Marks on target (min 1)
 Detonate built-up forge tension inside a marked foe, Construct, or Barrier. Target (and enemies within 10 feet) makes a Constitution save:
-- **Fail:** Takes **`4d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`6d8 + 1d8/mark` at CL 10, `8d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** until the end of your next turn as armor buckles.
+- **Fail:** Takes **`5d8 + 1d8 per Forge Mark spent` Fire or Force damage** (`7d8 + 1d8/mark` at CL 10, `9d8 + 2d8/mark` at CL 15) and suffers **`−2 AC`** until the end of your next turn as armor buckles.
 - **Success:** Half damage only.
 
 ### Forge-Fitted Weapon & Forge-Fitted Armor *(Temper)*
 **Prerequisite:** CL 5+ | **Cost:** +1 CP on *Set Edge* or *Fit Armor*
 Extend the Temporary Temper to **1 minute**:
-- **Forge-Fitted Weapon:** Weapon counts as magical/cultivated and gains **`+1` to hit and damage** (`+2` at CL 11) plus one free damage-die reroll during the minute.
-- **Forge-Fitted Armor:** Grants **`+1 AC`** (`+2` at CL 11), reduces physical damage by **`PB`** once per round, and grants Advantage vs Prone.
+- **Forge-Fitted Weapon:** Weapon counts as magical/cultivated and gains **`+1` to hit and damage** (`+2` at CL 10) plus one free damage-die reroll during the minute.
+- **Forge-Fitted Armor:** Grants **`+1 AC`** (`+2` at CL 10), reduces physical damage by **`PB`** once per round, and grants Advantage vs Prone.
 
 ### Furnace Discipline & Two-Beat Temper
 **Prerequisite:** CL 5+
@@ -128,7 +128,7 @@ Turn the battlefield into your ringing forge hall:
 - Maintain up to **three current workpieces** simultaneously (range 30 feet).
 - At the start of each of your turns, place **1 free Forge Mark** on up to two ally or enemy workpieces inside the court.
 - Allies wielding marked weapons add **`+1d8` Fire or weapon damage** once per turn; allies in marked armor reduce incoming physical/Fire damage by **`PB`** once per round.
-- Enemies in the court starting their turn with a Forge Mark take **`3d8` Fire/Force damage** (Constitution save for half) as their gear overheats or rings violently.
+- Enemies in the court starting their turn with a Forge Mark take **`5d8` Fire/Force damage** (`7d8` CL 15) (Constitution save for half) as their gear overheats or rings violently.
 
 ### Seven-Hammer Revision *(Quench)*
 **Prerequisite:** CL 10+ | **Reaction** | **Range:** 30 ft | **Cost:** Spend 1 Forge Mark

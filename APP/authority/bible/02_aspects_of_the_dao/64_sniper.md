@@ -152,8 +152,8 @@ Choose two enemies on your **Aimed Lines**. Roll a ranged weapon attack with Adv
 - **Close-Quarters Shooter:** Snipe talents work only within **30 feet**; gain *Perfect Shot* free and ignore 5-ft close-combat ranged Disadvantage.
 - **One-Arrow Oath:** Limited to **1 Snipe Shot per round**; gain *Head Shot* or *Deadly Shot* free, and missing automatically refunds Martial Focus at turn end.
 - **Open-Sky Lineage:** Cannot ignore Total Cover or phase through solid walls with *Phasic Shot*; gain *Far Shot* and *Rangefinding Breath* free.
-- **Spotter-Dependent Scripture:** Long-range blind shots require an ally/spotter/mark; gain *Signal Shot* free (and *Star-Scraper Line* free at CL 11).
-- **Still Breath Defect:** Moving >5 feet locks out *Snipe Shot* until next turn; gain *Perfect Shot* (or *Hundred-Breath Wait* at CL 11) free.
+- **Spotter-Dependent Scripture:** Long-range blind shots require an ally/spotter/mark; gain *Signal Shot* free (and *Star-Scraper Line* free at CL 10).
+- **Still Breath Defect:** Moving >5 feet locks out *Snipe Shot* until next turn; gain *Perfect Shot* (or *Hundred-Breath Wait* at CL 10) free.
 - **No Ricochet Scripture:** Cannot use *Bouncing Shot*; gain *Targeted Assault* free (also ignores Half Cover at CL 5).
 
 ---

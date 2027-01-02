@@ -63,8 +63,8 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
 - **Bulwark *(Succor — Trigger: Protected ally targeted by attack)*:** Ally gains **Resistance to all damage** from the triggering attack.
 - **Luck *(Succor — Trigger: Protected ally makes a save)*:** Ally **rerolls the saving throw** and takes the new result (with `+PB` at Core Formation).
 - **Punishment *(Aegis & Succor)*:**
-  - *Aegis:* Attackers hitting the bearer take **`PB` Psychic** (`1d6 + PB` CL 5, `2d6 + PB` CL 11, `3d6 + PB` CL 17).
-  - *Succor (Trigger: Protected ally takes attack damage):* Attacker takes **`2d8 + key mod` Psychic** (`4d8` CL 5, `6d8` CL 11, `8d8` CL 17) (Wis save for half).
+  - *Aegis:* Attackers hitting the bearer take **`PB` Psychic** (`1d6 + PB` CL 5, `2d6 + PB` CL 10, `3d6 + PB` CL 15).
+  - *Succor (Trigger: Protected ally takes attack damage):* Attacker takes **`2d8 + key mod` Psychic** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) (Wis save for half).
 - **Continuous Barrier *(Barrier)*:** Raise a clear, unbroken 40-ft ring with **`10 × CL` HP** around the Ward.
 - **Greater Barrier *(Barrier)*:** Raise a straight 10-ft wall **`20 × PB` feet** long within 30 ft. **Reinforced (+1 CP):** **`10 × CL` HP** and **`+5 AC`**.
 - **Buttress (Action, 300 ft, 1 CP):** Restore **`5 × CL` HP** to your Barrier (`+1 CP`: Bonus Action; `+2 CP`: Reaction right before an attack breaks the Barrier).

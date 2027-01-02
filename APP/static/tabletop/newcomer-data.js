@@ -527,19 +527,19 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "printed_option:Burning Purification",
       "name": "Dawnmark Scripture & Purifying Radiance",
-      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 11, 8d8 CL 17) and imposing Disadvantage on the target's attacks until the start of your next turn."
+      "text": "Dawnmark Scripture & Purifying Radiance\nRequires: CL 5+\n- Dawnmark Scripture (Realm Evolution): Your Dawnmarks last until the end of your next turn, shed Bright Light (5 ft), once per turn when you damage an Unclean creature bearing your Dawnmark add +1d8 Radiant damage, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to deny its Reactions (+PB Radiant vs Unclean).\n- Purifying Radiance (Purification, Action, 30 ft, 2 CP): Either cleanse an ally of 1 curse, Poisoned, Blinded, Frightened, or possession pressure (Cultivation Check vs magical effects, Burning Purification [+1 CP]: also blast Unclean foes within 10 feet of the cleansed ally for 8d8 Radiant, Con save for half), or fire a purifying ray (ranged Cultivation Attack) dealing 4d8 Radiant (6d8 CL 10, 8d8 CL 15) and imposing Disadvantage on the target's attacks until the start of your next turn."
     }
   ],
   "Debt Imprint": [
     {
-      "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds",
-      "name": "Burden of Deeds",
-      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 3d8 Psychic plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
-    },
-    {
       "source": "TAL_KARMA_RECORD_THE_DEED",
       "name": "Record the Deed",
       "text": "Record the Deed\nReaction\nRange: 60 ft (120 ft in Court, 300 ft Incarnation)\nTrigger: Witness a meaningful Cause within range\nUse Limit: Once per round\nPlace 1 Debt Imprint (harm, betrayal, oath-breaking, theft, cruelty) or 1 Grace Imprint (healing, protection, rescue, loyalty, mercy) on the responsible creature."
+    },
+    {
+      "source": "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds",
+      "name": "Burden of Deeds",
+      "text": "Harm Returned, Karmic Mirror & Burden of Deeds\nRequires: CL 5+\nRange: 60 ft\n- Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt): Charisma save: Fail = 5d8 Psychic (7d8 CL 10, 9d8 CL 15) plus stack 1 burden per Debt Imprint (−5 ft Speed, −1 attacks, −1 saves, no Reactions, Disadvantage on checks, repeats save end of turn)."
     }
   ],
   "Demon Mark": [
@@ -790,7 +790,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
       "name": "Illusion Domain: Court of False Premises",
-      "text": "Illusion Domain: Court of False Premises (Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 5 CP\n- Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain +2 AC from shifting afterimages and Advantage on Stealth/Deception.\n- Enemies starting their turn inside save (Wisdom) or take 3d8 Psychic damage, gain a False Premise, and suffer Disadvantage on Investigation/Perception inside (half damage on success)."
+      "text": "Illusion Domain: Court of False Premises (Domain)\nRequires: CL 10+\nAction\nArea: 30-ft aura\nDuration: Concentration, up to 1 minute\nCost: 5 CP\n- Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain +2 AC from shifting afterimages and Advantage on Stealth/Deception.\n- Enemies starting their turn inside save (Wisdom) or take 5d8 Psychic damage (7d8 CL 15), gain a False Premise, and suffer Disadvantage on Investigation/Perception inside (half damage on success)."
     }
   ],
   "Fate Tension": [
@@ -1236,7 +1236,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally",
       "name": "Kindle the Wounded Breath",
-      "text": "- Kindle the Wounded Breath (Bonus Action, 60 ft, 2 CP, 1/SR per ally): Ally with ≥1 HP gains a Kindled Mark and heals 1d8 + key mod (2d8 CL 11, 3d8 CL 17)."
+      "text": "- Kindle the Wounded Breath (Bonus Action, 60 ft, 2 CP, 1/SR per ally): Ally with ≥1 HP gains a Kindled Mark and heals 1d8 + key mod (2d8 CL 10, 3d8 CL 15)."
     },
     {
       "source": "YANG_BASE_KINDLE_THE_RISING",
@@ -1499,7 +1499,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
       "name": "Improvised Master",
-      "text": "- Improvised Master: Improvised weapons you wield deal at least 1d8 Bludgeoning (1d10 at CL 11) and gain the Thrown (30/60) property; spending your Monkey Link on Tap Finish with an improvised weapon adds +1d6 + PB damage, and breaking an improvised weapon over a foe adds +1d10 damage."
+      "text": "- Improvised Master: Improvised weapons you wield deal at least 1d8 Bludgeoning (1d10 at CL 10) and gain the Thrown (30/60) property; spending your Monkey Link on Tap Finish with an improvised weapon adds +1d6 + PB damage, and breaking an improvised weapon over a foe adds +1d10 damage."
     }
   ],
   "Moon-Sea Radiance": [
@@ -1888,12 +1888,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_YANG_SPENDING_A_RISING_MARK",
       "name": "Spending a Rising Mark",
-      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 11) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 11) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 11) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds +PB damage.\n - Overstrain Technique: When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again before the end of its next turn, it immediately gains an Overkindled Mark after the repeated ability resolves."
+      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n- Kindled Responses:\n - Complete Force: Add +1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15) to an ally's damage roll.\n - Complete Aim: Add +1d4 (+1d6 CL 10) to an ally's attack roll, OR subtract 1d4 from 1 enemy's save against the ally.\n - Complete Step: Add +10 ft Speed (+15 ft CL 10) for the ally's turn.\n - Complete Resolve: Add +1d4 (+1d6 CL 10) to an ally's saving throw.\n - Complete Breath: Add +1d6 + PB to an ally's healing or Temp HP gained.\n- Overkindled Responses:\n - Overheat Force: After the foe attacks, deals damage, or forces a save, it burns for 1d6 + key mod Fire or Radiant (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Overexpose: When the foe tries to Hide, turn Invisible, or slip into shadow, it flashes bright—failing Stealth/obscurement until your next turn.\n - Overcommit Step: When the foe moves 10+ ft, push it 5 ft farther in its movement direction or deny its Reactions until your next turn.\n - Overgrown Recovery: When the foe regains HP, gains Temp HP, or restores CP, the first damage roll against it before the start of your next turn adds +PB damage.\n - Overstrain Technique: When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique, if it uses that same named spell, Aspect talent, forged technique, creature action, or cultivation ability again before the end of its next turn, it immediately gains an Overkindled Mark after the repeated ability resolves."
     },
     {
       "source": "TAL_YANG_KINDLED_RESPONSES#complete_resolve",
       "name": "Complete Resolve",
-      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n - Complete Resolve: Add +1d4 (+1d6 CL 11) to an ally's saving throw."
+      "text": "Spending a Rising Mark (No Action, 1/round, 2/round in Sovereign Form)\nWhen a marked subject acts, spend its mark for one response:\n - Complete Resolve: Add +1d4 (+1d6 CL 10) to an ally's saving throw."
     }
   ],
   "Rivalry Mark": [
@@ -2612,12 +2612,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_YIN_SPENDING_A_WANING_MARK",
       "name": "Spending a Waning Mark",
-      "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Aim: Subtract 1d4 (1d6 CL 11) from an attack roll, OR add +1d4 (+1d6 CL 11) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 11).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 11, 4d6 CL 17).\n - Diminish Readiness: When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll."
+      "text": "- Spending a Waning Mark (No Action, 1/round, 2/round in Sovereign Form): When a marked creature acts, spend its mark for one Diminishing Response:\n - Diminish Force: Reduce 1 damage roll by 1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Diminish Aim: Subtract 1d4 (1d6 CL 10) from an attack roll, OR add +1d4 (+1d6 CL 10) to 1 ally's save against it.\n - Diminish Step: Cut the marked creature's movement this turn by 10 feet (15 ft CL 10).\n - Diminish Power: Reduce 1 temporary buff's duration/bonus (or cut Temp HP gained by PB + key mod).\n - Diminish Recovery: Cut 1 healing instance the marked foe receives by 1d6 + key mod (2d6 CL 5, 3d6 CL 10, 4d6 CL 15).\n - Diminish Readiness: When the marked creature takes a Reaction or would gain Advantage on a roll, either prevent it from taking Reactions until the start of its next turn or cancel the triggering Advantage for that roll."
     },
     {
       "source": "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",
       "name": "Stillness Has Teeth",
-      "text": "- Stillness Has Teeth (1 CP when spending Waning Mark): Deal PB + key mod Cold or Necrotic chill-snap (+1d8 at CL 11)."
+      "text": "- Stillness Has Teeth (1 CP when spending Waning Mark): Deal PB + key mod Cold or Necrotic chill-snap (+1d8 at CL 10)."
     }
   ],
   "Warm Drop": [

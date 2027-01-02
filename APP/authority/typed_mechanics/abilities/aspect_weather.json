@@ -11136,12 +11136,26 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "slashing",
              "bludgeoning"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -11178,12 +11192,26 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "cold",
              "bludgeoning"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -11220,11 +11248,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "cold"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -11261,11 +11303,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "fire"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -11302,12 +11358,26 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "necrotic",
              "slashing"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -11344,12 +11414,26 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 5,
              "sides": 8
             },
             "damage_types": [
              "lightning",
              "thunder"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
             ]
            }
           ],
@@ -13673,7 +13757,7 @@
              "cold"
             ],
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             }
            },
@@ -13794,7 +13878,7 @@
              "fire"
             ],
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             }
            },
@@ -15052,7 +15136,7 @@
              "bludgeoning"
             ],
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             }
            },
@@ -15156,7 +15240,7 @@
              "slashing"
             ],
             "dice": {
-             "count": 5,
+             "count": 7,
              "sides": 8
             }
            },

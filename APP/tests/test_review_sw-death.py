@@ -197,12 +197,12 @@ def test_soul_hook_speed_zero_ends_on_save_or_concentration(end):
     assert e._effective_speed(foe)==foe.speed_ft
 
 
-@pytest.mark.parametrize('cl,count',[(5,4),(11,6),(17,8)])
+@pytest.mark.parametrize('cl,count',[(5,4),(10,6),(15,8)])
 @pytest.mark.parametrize('dc',[-50,50])
 def test_withering_field_waits_for_start_and_scales(cl,count,dc):
     _,e,_,foe=_fight('tianxia.talent.death.withering_field_corpse_explosion#withering_field',cl,dc);_cast(e,'Withering Field',at=(4,6))
     assert foe.current_hp==2000
-    e.end_turn();assert [r.expression for r in _target_damage_rolls(e)]==[f'{count}d6+0']
+    e.end_turn();assert [r.expression for r in _target_damage_rolls(e)]==[f'{count}d8+0']
     foe.position=foe.position.model_copy(update={'x':19,'y':1})
     e.end_turn();e.end_turn();assert len(_target_damage_rolls(e))==1
 
@@ -246,10 +246,10 @@ def test_fever_symptom_success_reduces_only_the_next_healing_however_late():
 @pytest.mark.parametrize('dc',[-50,50])
 def test_epidemic_surge_spends_token_and_uses_printed_save_branches(dc):
     # Bible 18_disease.md:98: spend 1 Contagion Token from the target, Con save;
-    # fail 5d8 + Sickened, success half damage. The token is spent either way.
+    # fail 7d8 (9d8 from CL 15) + Sickened, success half damage. The token is spent either way.
     _,e,_,foe=_fight('tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#epidemic_surge',dc=dc);_mark(e,foe);_cast(e,'Epidemic Surge')
     assert not any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
-    rolls=[r for r in _rolls(e) if r.expression.startswith('5d8')]
+    rolls=[r for r in _rolls(e) if r.expression.startswith('9d8')]
     assert len(rolls)==1
     if dc>0:
         assert foe.current_hp==2000-rolls[0].total and _cond(foe,'sickened')
@@ -271,11 +271,11 @@ def test_living_plague_creation_is_not_a_free_infected_strike():
     assert foe.current_hp==2000 and not _rolls(e,'ATTACK:')
 
 
-@pytest.mark.parametrize('cl',[5,15])
-def test_parasite_failed_save_waits_for_start_and_ends_on_repeat_save(cl):
+@pytest.mark.parametrize('cl,count',[(5,4),(15,8)])
+def test_parasite_failed_save_waits_for_start_and_ends_on_repeat_save(cl,count):
     _,e,_,foe=_fight('tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed',cl);_cast(e,'Parasite Seed')
     assert foe.current_hp==2000
-    e.end_turn();assert [r.expression for r in _rolls(e)]==['4d6+0']
+    e.end_turn();assert [r.expression for r in _rolls(e)]==[f'{count}d8+0']
     assert any(c.condition_id==te.mark_condition_id('Contagion Token',ME) for c in foe.conditions.values())
     foe.saving_throws['CON']=1000;e.end_turn();assert not _cond(foe,'disease_parasite')
     hp=foe.current_hp;e.end_turn();assert foe.current_hp==hp
@@ -283,7 +283,7 @@ def test_parasite_failed_save_waits_for_start_and_ends_on_repeat_save(cl):
 
 def test_parasite_success_deals_damage_once_without_parasite():
     _,e,_,foe=_fight('tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed',15,-50);_cast(e,'Parasite Seed')
-    assert [r.expression for r in _rolls(e)]==['4d6+0'] and not _cond(foe,'disease_parasite')
+    assert [r.expression for r in _rolls(e)]==['8d8+0'] and not _cond(foe,'disease_parasite')
     hp=foe.current_hp;e.end_turn();assert foe.current_hp==hp
 
 

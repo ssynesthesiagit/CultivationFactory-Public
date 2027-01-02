@@ -63,7 +63,7 @@ def test_burial_hits_enemies_without_a_choice_and_spares_ally_after_reload(tmp_p
 
 @pytest.mark.parametrize("ability,label,destination,phrases", [
     ("tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp", "Shockwave", None,
-     ("Strength save", "3d6 Force/Bludgeoning", "pushed 10 feet", "half damage only", "2 CP")),
+     ("Strength save", "3d8 Force/Bludgeoning", "pushed 10 feet", "half damage only", "2 CP")),
 ])
 def test_area_recipient_prompt_shows_the_printed_rule(tmp_path, ability, label, destination, phrases):
     combat, table, mid = table_fight(tmp_path, [ability])

@@ -1787,7 +1787,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -1798,7 +1798,21 @@
           "damage_types": [
            "necrotic"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "healing_reduction",
@@ -2220,10 +2234,24 @@
        "necrotic"
       ],
       "dice": {
-       "count": 6,
+       "count": 7,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "rider_repeat_group",
@@ -2251,10 +2279,24 @@
         "applies_to": "target",
         "duration": "concentration",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
-        "damage_type": "necrotic"
+        "damage_type": "necrotic",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ]
      }

@@ -676,11 +676,11 @@
       "area_size_ft_by_cl": [
        [
         1,
-        10,
+        9,
         20
        ],
        [
-        11,
+        10,
         40,
         30
        ]
@@ -695,11 +695,11 @@
       "area_size_ft_by_cl": [
        [
         1,
-        10,
+        9,
         30
        ],
        [
-        11,
+        10,
         40,
         60
        ]
@@ -1699,7 +1699,7 @@
      {
       "type": "if_condition",
       "condition": "frightened",
-      "min_cl": 11,
+      "min_cl": 10,
       "effects": [
        {
         "type": "condition",

@@ -150,11 +150,11 @@ def test_grafts_and_spring_heal():
 
 # A domain strikes an enemy at the start of its turn (half on a success), never an ally, and never an unmarked one where it names a mark.
 @pytest.mark.parametrize("mid, button, cl, named, failed, state", [
-    (FEVER, "Court of the Crawling", 10, None, 12, "sickened"),
+    (FEVER, "Court of the Crawling", 10, None, 20, "sickened"),
     (VALLEY, "Valley", 17, None, 32, "restrained"),
     (STILLNESS, "Meridian", 15, "Point", 8, None),
-    (YANG, "Yang", 10, "Overkindled Mark", 8, None),
-    (YIN, "Yin", 10, "Waning Mark", 8, None),
+    (YANG, "Yang", 10, "Overkindled Mark", 16, None),
+    (YIN, "Yin", 10, "Waning Mark", 16, None),
 ], ids=["fever", "valley", "stillness", "yang", "yin"])
 def test_a_domain_strikes_at_the_start_of_a_turn(mid, button, cl, named, failed, state):
     f = cast(fight(mid, cl=cl), button)
@@ -207,16 +207,16 @@ def test_held_defences_reach_the_roll():
     assert (before, f.e._attack_mode(f.foe, f.ally, ranged=True), f.e._attack_mode(f.foe, f.ally, ranged=False)) == ("NORMAL", "DISADVANTAGE", "NORMAL")
 
 
-# An enemy's natural 1 costs it 3d8 under the Heavenly Ledger; any other roll does not.
+# An enemy's natural 1 costs it 8d8 under the Heavenly Ledger; any other roll does not.
 def test_a_natural_one_under_the_ledger():
     f = cast(fight(LEDGER, cl=15), "Court of the Heavenly")
     strike(f, FOE, ME, die=5)
     before = f.foe.current_hp
     f.e.state.current_actor_id = FOE
     f.foe.action_available, f.me.reaction_available = True, False
-    script(f.e, [1, 4, 4, 4])
+    script(f.e, [1, *[4] * 8])
     use(f.e, "Unarmed Strike", ME, actor_id=FOE)
-    assert (before, before - f.foe.current_hp) == (f.foe.maximum_hp, 12)
+    assert (before, before - f.foe.current_hp) == (f.foe.maximum_hp, 32)
 
 
 # War Song: allies hit at +2 and each ally's hit rings once a turn, an enemy's never.
@@ -360,9 +360,9 @@ def test_the_vault_needs_a_run():
         if vault:
             cast(f, "Vaulting Strike")
         start = len(f.e.events)
-        cast(f, "Bi Shou (Dagger) attack", FOE, [15, 15, 3, 3, 3] if vault else [15, 3])
+        cast(f, "Bi Shou (Dagger) attack", FOE, [15, 15, 3, 3, 3, 3] if vault else [15, 3])
         seen.append((next(e.payload["mode"] for e in f.e.events[start:] if e.event_type == "ATTACK_ROLLED"), f.foe.maximum_hp - f.foe.current_hp))
-    assert [mode for mode, _ in seen] == ["NORMAL", "ADVANTAGE"] and seen[1][1] - seen[0][1] == 6
+    assert [mode for mode, _ in seen] == ["NORMAL", "ADVANTAGE"] and seen[1][1] - seen[0][1] == 9
 
 
 # Every step away is too far for a sword that stays where it is: the chase is what brings it into reach.

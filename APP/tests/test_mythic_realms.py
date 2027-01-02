@@ -45,7 +45,7 @@ def test_the_territory_spares_an_equal_and_one_walk_breaks_the_decree_once():
 
 
 def test_the_territory_crushes_only_three_levels_below_and_leaves_others_the_domain():
-    for foe_cl, least, most in ((38, 1, 24), (37, 25, 174)):  # the Domain's own 3d8, then 15d10 more
+    for foe_cl, least, most in ((38, 7, 56), (37, 22, 206)):  # the Domain's own 7d8, then 15d10 more
         fight = Fight(_talents("air", 8), cl=40, foe_cl=foe_cl, seed="b")
         assert least <= _lost(fight, lambda: _turn_of(fight.e, FOE)) <= most, foe_cl
 

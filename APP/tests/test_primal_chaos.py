@@ -263,7 +263,7 @@ def test_fused_hands_and_first_free_change(cl):
     e, o, t = table("forget_your_shape", "clay_remembers_a_thumb", cl=cl)
     shape(e, o, "hunter")
     _use(e, OWNER, "forget_your_shape")
-    assert t.current_hp == 994, t.current_hp
+    assert t.current_hp == (994 if cl < 10 else 990), t.current_hp
     pool = dict(o.resources)
     shape(e, o, "wing")
     assert o.resources == pool

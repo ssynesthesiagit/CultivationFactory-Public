@@ -89,7 +89,7 @@ Local distance turns treacherous for everyone except you:
 - **Pocket Sanctuary *(1-hour Ritual, 8 hours, 8 CP)*:** Create a safe 20-ft extradimensional rest chamber with 1 visible entrance holding up to 10 Medium creatures.
 - **Phase Step *(Forbidden Fold, Bonus Action, 3 CP)*:** Until end of turn, pass through creatures and solid walls as Difficult Terrain, ignore Opportunity Attacks, resist B/P/S, and cannot be Grappled/Restrained (shunted out with `4d10` Force if ending inside solid matter).
 - **Line-of-Sight Gate *(Prereq: Close Gate, Action, 120 ft, until end of next turn, 5 CP)*:** Suspend two **10-ft-wide portals** in open air at any angle.
-- **Spatial Severance *(Action, 90 ft, 5 CP)*:** Dex save (`6d8` Force, `8d8` CL 17; half on save) + **cannot teleport** until the end of your next turn (start of next turn on save).
+- **Spatial Severance *(Action, 90 ft, 5 CP)*:** Dex save (`8d8` Force, `10d8` CL 15; half on save) + **cannot teleport** until the end of your next turn (start of next turn on save).
 - **Fold Prison *(Action, 60 ft, Conc 1 min, 6 CP)*:** Cha save or trap a foe in a sealed spatial loop (**Incapacitated** and Total Cover from outside; repeats Cha save at end of each turn).
 - **Expand the Room *(Action, 30 ft, 10 min, 3 CP)*:** Double the interior floor space of any bounded chamber/wagon/courtyard (≤30-ft cube) without altering its exterior.
 

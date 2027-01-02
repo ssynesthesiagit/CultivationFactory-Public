@@ -1142,12 +1142,12 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          6
         ],
         [
-         11,
+         10,
          40,
          3,
          6
@@ -1203,12 +1203,12 @@
         ],
         [
          5,
-         10,
+         9,
          2,
          8
         ],
         [
-         11,
+         10,
          40,
          3,
          8
@@ -2451,12 +2451,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 6,
+         "count": 8,
          "sides": 8
         },
         "damage_types": [
          "piercing",
          "lightning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
         ]
        }
       ],
@@ -2874,7 +2888,7 @@
      "within_ft_of_first": 5,
      "within_ft_of_first_by_cl": [
       [
-       11,
+       10,
        40,
        15
       ]
@@ -2949,7 +2963,7 @@
      "within_ft_of_first": 5,
      "within_ft_of_first_by_cl": [
       [
-       11,
+       10,
        40,
        15
       ]
@@ -3341,11 +3355,31 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 6
         },
         "damage_types": [
          "thunder"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          5,
+          6
+         ],
+         [
+          15,
+          40,
+          7,
+          6
+         ]
         ]
        }
       ],
@@ -3388,11 +3422,31 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 6
         },
         "damage_types": [
          "thunder"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          5,
+          6
+         ],
+         [
+          15,
+          40,
+          7,
+          6
+         ]
         ]
        }
       ],
@@ -3432,11 +3486,31 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 2,
+             "count": 3,
              "sides": 6
             },
             "damage_types": [
              "thunder"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              9,
+              3,
+              6
+             ],
+             [
+              10,
+              14,
+              5,
+              6
+             ],
+             [
+              15,
+              40,
+              7,
+              6
+             ]
             ]
            }
           ],
@@ -3479,11 +3553,31 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 2,
+             "count": 3,
              "sides": 6
             },
             "damage_types": [
              "thunder"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              9,
+              3,
+              6
+             ],
+             [
+              10,
+              14,
+              5,
+              6
+             ],
+             [
+              15,
+              40,
+              7,
+              6
+             ]
             ]
            }
           ],
@@ -4019,11 +4113,31 @@
        "lightning"
       ],
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "formula": "key_ability_modifier",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "ongoing",
@@ -4082,11 +4196,31 @@
          "lightning"
         ],
         "dice": {
-         "count": 2,
+         "count": 3,
          "sides": 8
         },
         "formula": "key_ability_modifier",
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        },
        {
         "type": "ongoing",
@@ -4426,7 +4560,27 @@
       "dice": {
        "count": 4,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
      },
      {
       "type": "save",
@@ -5364,18 +5518,18 @@
           ],
           [
            5,
-           10,
+           9,
            2,
            8
           ],
           [
-           11,
-           16,
+           10,
+           14,
            3,
            8
           ],
           [
-           17,
+           15,
            40,
            4,
            8
@@ -5651,18 +5805,18 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         8
        ],
        [
-        17,
+        15,
         40,
         4,
         8

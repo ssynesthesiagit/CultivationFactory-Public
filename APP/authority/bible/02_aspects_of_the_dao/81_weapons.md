@@ -49,7 +49,7 @@
 - **Iron Against Iron:** *Breaking Method* against a held weapon/shield forces a Str save or inflicts **`-2` to attacks** with that weapon until your next turn.
 - **Long Weapon Measure:** Reach weapons provoke **Opportunity Attacks when enemies ENTER your reach** (1/round).
 - **Soft Weapon Discipline:** No close-quarters Disadvantage with Flexible weapons; missing pulls the weapon safely back so the next Opportunity Attack against you has Disadvantage.
-- **Weapon Guard *(Reaction when hit in melee)*:** Add **`+2 AC`** (`+3` CL 11) against the triggering blow; if it misses, shift 5 ft or change grip.
+- **Weapon Guard *(Reaction when hit in melee)*:** Add **`+2 AC`** (`+3` CL 10) against the triggering blow; if it misses, shift 5 ft or change grip.
 - **Weapon Thrower's Sleeve:** Draw Thrown/Concealed weapons free as part of every attack; always sense where missed thrown weapons landed.
 
 ---

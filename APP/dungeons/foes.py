@@ -90,7 +90,7 @@ def _leader(templates, weights, animal, seed, level, lord):
     if not form:
         return None, level
     # Price the extra Hit Dice as Story does, then rate the finished body.
-    cl = level - (1 + beast.TEMPLATES[form]["hd"] // 4)
+    cl = level - beast.worth(beast.TEMPLATES[form])
     if cl <= COST[animal]:
         return None, level
     made = beast.build(animal, seed=seed, cl=cl, template=form)

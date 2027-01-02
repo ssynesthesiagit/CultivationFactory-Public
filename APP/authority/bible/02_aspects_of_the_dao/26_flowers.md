@@ -68,7 +68,7 @@ Fling razor petals or condensed floral Qi. Make a ranged **Cultivation Attack**:
 ### Exploding Seed *(Blossom)*
 **Prerequisite:** CL 5+ | **Cost:** 3 CP
 Swell a Blossom and detonate it immediately (or at end of your next turn) in a **15-ft-radius sphere** (Dexterity save):
-- **Fail:** **`5d6` Piercing or Poison damage** (`7d6` CL 10, `9d6` CL 15) and **Poisoned** until your next turn.
+- **Fail:** **`5d8` Piercing or Poison damage** (`7d8` CL 10, `9d8` CL 15) and **Poisoned** until your next turn.
 - **Success:** Half damage only.
 
 ### Poison Blossom & Beguiling Perfume *(Fragrances)*
@@ -89,12 +89,12 @@ Swell a Blossom and detonate it immediately (or at end of your next turn) in a *
 ### Garden of the Hundred Blossoms *(Flower Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies (start of turn inside):** Gain **`PB` Temp HP**, end **Poisoned**, or gain **`+10 ft` Speed**.
-- **Enemies (start of turn inside):** Constitution save: **Fail** = **`3d8` Slashing or Poison damage**, gain a dormant **Blossom**, and become **Drowsy** (half damage on success).
+- **Enemies (start of turn inside):** Constitution save: **Fail** = **`5d8` Slashing or Poison damage** (`7d8` CL 15), gain a dormant **Blossom**, and become **Drowsy** (half damage on success).
 
 ### Thousand-Petal Storm
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (enemies only) | **Cost:** 6 CP
 Dexterity save:
-- **Fail:** **`8d6` Slashing damage** (`10d6` CL 15) and **Blinded** until the start of your next turn.
+- **Fail:** **`8d8` Slashing damage** (`10d8` CL 15) and **Blinded** until the start of your next turn.
 - **Success:** Half damage and no Reactions until your next turn.
 
 ### Spirit Lotus *(Blossom)*

@@ -31,16 +31,16 @@
     ],
     [
      5,
-     10,
+     9,
      4
     ],
     [
-     11,
-     16,
+     10,
+     14,
      6
     ],
     [
-     17,
+     15,
      40,
      8
     ]
@@ -923,11 +923,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "bludgeoning"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          }
         ]
@@ -980,12 +994,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
          "bludgeoning",
          "slashing"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
         ]
        },
        {
@@ -1543,11 +1571,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 2,
+           "count": 4,
            "sides": 8
           },
           "damage_types": [
            "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
           ]
          }
         ]
@@ -1572,11 +1614,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 2,
+           "count": 4,
            "sides": 8
           },
           "damage_types": [
            "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
           ]
          }
         ]
@@ -1624,7 +1680,7 @@
     "of": [
      "tianxia.talent.sand.dune_bank_reaction_when_you_ally_within_5_ft_of_sand_terrain_is_attacked_0_cp"
     ],
-    "from_cl": 11,
+    "from_cl": 10,
     "answers": [
      {
       "name": "Dune Bank: Three-Quarters Cover",
@@ -2096,9 +2152,29 @@
        "bludgeoning"
       ],
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -2221,8 +2297,14 @@
        ],
        [
         10,
-        99,
+        14,
         5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
         8
        ]
       ],
@@ -2273,8 +2355,14 @@
          ],
          [
           10,
-          99,
+          14,
           5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
           8
          ]
         ],
@@ -2940,16 +3028,16 @@
     "distance_ft_by_cl": [
      [
       5,
-      10,
+      9,
       15
      ],
      [
-      11,
-      16,
+      10,
+      14,
       20
      ],
      [
-      17,
+      15,
       40,
       30
      ]
@@ -3715,16 +3803,16 @@
        ],
        [
         5,
-        10,
+        9,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         8
        ],
        [
-        17,
+        15,
         40,
         10
        ]

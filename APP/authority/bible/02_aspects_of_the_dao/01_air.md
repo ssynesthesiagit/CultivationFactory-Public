@@ -119,7 +119,7 @@ Slam the sky downward. Creatures in the cylinder make a Strength save:
 
 ### Updraft Gate *(Current, Sky-Step)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Area:** 15-ft-radius, 40-ft-high cylinder | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
-Willing creatures inside may rise **30 feet** freely. Enemies entering or starting their turn inside make a Strength save or are flung **30 feet upward** and take **`3d6` Bludgeoning damage** (plus falling damage if they can't fly).
+Willing creatures inside may rise **30 feet** freely. Enemies entering or starting their turn inside make a Strength save or are flung **30 feet upward** and take **`3d6` Bludgeoning damage** (`5d6` CL 10, `7d6` CL 15) (plus falling damage if they can't fly).
 
 ### Breath-Stealing Palm & Vacuum Needle *(Breath / Cutting)*
 **Prerequisite:** CL 5+ | **Cost:** 0 CP *(Wind Lash Augment)*
@@ -146,7 +146,7 @@ When you use *Gather Current*, carry a Tiny talisman, paper script, incense spar
 **Prerequisite:** CL 10+, *Breath Beyond the Skin* | **Bonus Action** | **Area:** 40-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Summon the Four Winds around yourself. Assign four distinct Vectors (*Lift, Press, Cut, Carry, Turn, Scatter*) to your aura:
 - **You and Allies:** Gain **+15 feet Speed**, **Fly Speed 30 feet**, Three-Quarters Cover against mundane projectiles, and immunity to your Air difficult terrain.
-- **Enemies:** Treat the air as Difficult Terrain and suffer **Disadvantage** on ranged attacks. When an enemy starts its turn inside, it makes a Strength save: **Fail** = **`3d8` Slashing damage**, pushed **15 feet**, and **cannot take Reactions** until the start of its next turn; **Success** = half damage.
+- **Enemies:** Treat the air as Difficult Terrain and suffer **Disadvantage** on ranged attacks. When an enemy starts its turn inside, it makes a Strength save: **Fail** = **`4d8` Slashing damage** (`6d8` CL 15), pushed **15 feet**, and **cannot take Reactions** until the start of its next turn; **Success** = half damage.
 
 ### Cyclone Prison *(Storm)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius, 50-ft-high cylinder | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
