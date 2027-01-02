@@ -18,6 +18,7 @@
 ## Core Flower Rules
 
 - **Blossom:** A visible spiritual bud planted on a creature, object, or 5-ft space (lasts 1 hour; maintain up to **`PB`** dormant Blossoms at once). Spend a **Bonus Action** to bloom any dormant Blossom within 60 feet using a Blossom talent you know (a creature may spend an Action to pluck an unwanted bud off itself).
+- **What Blooms, Seeds:** When a Blossom on a creature blooms, is plucked, or its bearer falls to 0 Hit Points, it scatters. Once per turn a fresh dormant Blossom takes root on one creature of your choice within 10 feet.
 - **Fragrance:** A 15-ft-radius drifting pollen cloud (Concentration, 1 min; Bonus Action moves it 10 ft; apply **1 Fragrance talent** per cloud unless *Layered Bouquet* stacks two).
 
 ---
@@ -54,12 +55,12 @@ Fling razor petals or condensed floral Qi. Make a ranged **Cultivation Attack**:
 - **Scented Trace (8 hours, 1 CP):** Dissolve the bud into a trackable fragrance on a creature/object (Dexterity save if unwilling); sense its direction within `10 × PB` miles (max `PB` traces).
 
 ### Fragrance Talents
-- **Soporific Pollen (2 CP):** Enemies entering or starting turn inside save (Constitution) or become **Drowsy** (`−10 ft` Speed, no Reactions, Disadvantage on Perception; no Reactions even on success).
+- **Soporific Pollen (2 CP):** Enemies entering or starting turn inside save (Constitution) or become **Drowsy** for up to 1 minute, also outside the cloud (`−10 ft` Speed, no Reactions, Disadvantage on Perception; repeat the save at the end of each turn; no Reactions until their next turn even on success).
 - **Calming Perfume (1 CP):** Allies starting turn inside gain an immediate repeat save vs **Frightened** and gain **`PB` Temp HP** (1/turn); enemies inside have Disadvantage on Intimidation.
 
 ### Defensive & Mobility Talents
 - **Petal Ward (Reaction, 30 ft, 1 CP):** Trigger: You or an ally takes damage. Reduce damage by **`1d10 + key mod`** (`3d10` Foundation, `4d10` Core, `5d10` Nascent) and grant Advantage on the next Poison save.
-- **Lotus Step (Bonus Action, 1 CP):** Until end of turn, step across water and fragile surfaces, ignore nonmagical difficult terrain, and provoke **no Opportunity Attacks**.
+- **Lotus Step (Bonus Action, 1 CP):** Until end of turn, step across water and fragile surfaces and provoke **no Opportunity Attacks**. For 1 minute, ignore nonmagical difficult terrain.
 
 ---
 
@@ -68,13 +69,13 @@ Fling razor petals or condensed floral Qi. Make a ranged **Cultivation Attack**:
 ### Exploding Seed *(Blossom)*
 **Prerequisite:** CL 5+ | **Cost:** 3 CP
 Swell a Blossom and detonate it immediately (or at end of your next turn) in a **15-ft-radius sphere** (Dexterity save):
-- **Fail:** **`7d8` Piercing or Poison damage** (`8d8` CL 10, `10d8` CL 15) and **Poisoned** until your next turn.
+- **Fail:** **`7d8` Piercing or Poison damage** (`8d8` CL 10, `10d8` CL 15) and **Poisoned** for up to 1 minute (Constitution save at the end of each turn).
 - **Success:** Half damage only.
 
 ### Poison Blossom & Beguiling Perfume *(Fragrances)*
 **Prerequisite:** CL 5+ | **Cost:** 4 CP
-- **Poison Blossom:** Enemies entering or starting turn inside save (Constitution): **Fail** = **`5d6` Poison** (`8d6` CL 10, `11d6` CL 15) and **Poisoned** until next turn; **Success** = half damage.
-- **Beguiling Perfume:** Enemies entering or starting turn inside save (Wisdom): **Fail** = **Charmed** until next turn (cannot attack you; Disadvantage attacking allies); **Success** = Disadvantage on next attack.
+- **Poison Blossom:** Enemies entering or starting turn inside save (Constitution): **Fail** = **`5d6` Poison** (`8d6` CL 10, `11d6` CL 15) and **Poisoned** for up to 1 minute (repeat the save at the end of each turn); **Success** = half damage.
+- **Beguiling Perfume:** Enemies entering or starting turn inside save (Wisdom): **Fail** = **Charmed** for up to 1 minute (cannot attack you; Disadvantage attacking allies; repeat the save at the end of each turn); **Success** = Disadvantage on the next attack within 1 minute.
 
 ### Fragrant Mirage, Layered Bouquet & Traveling Garden
 **Prerequisite:** CL 5+
@@ -89,12 +90,12 @@ Swell a Blossom and detonate it immediately (or at end of your next turn) in a *
 ### Garden of the Hundred Blossoms *(Flower Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies (start of turn inside):** Gain **`PB` Temp HP**, end **Poisoned**, or gain **`+10 ft` Speed**.
-- **Enemies (start of turn inside):** Constitution save: **Fail** = **`7d8` Slashing or Poison damage** (`9d8` CL 15), gain a dormant **Blossom**, and become **Drowsy** (half damage on success).
+- **Enemies (start of turn inside):** Constitution save: **Fail** = **`7d8` Slashing or Poison damage** (`9d8` CL 15), gain a dormant **Blossom**, and become **Drowsy** for up to 1 minute, also outside the garden (repeat the save at the end of each turn; half damage on success).
 
 ### Thousand-Petal Storm
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (enemies only) | **Cost:** 6 CP
 Dexterity save:
-- **Fail:** **`11d8` Slashing damage** (`13d8` CL 15) and **Blinded** until the start of your next turn.
+- **Fail:** **`11d8` Slashing damage** (`13d8` CL 15) and **Blinded** for up to 1 minute (Constitution save at the end of each turn).
 - **Success:** Half damage and no Reactions until your next turn.
 
 ### Spirit Lotus *(Blossom)*
@@ -131,7 +132,7 @@ Walk wrapped in an endless living garden *(incorporating Ten-Thousand Bloom Scri
 ### Blossom of the Final Breath *(Life-and-Death Garden Miracle)*
 **Prerequisite:** CL 17+, *Garden of Infinite Blossoms*, floral inheritance scripture | **Action** | **Range:** 90 ft | **Cost:** 12 CP | **Use Limit:** Once per week
 Choose **Wither the Crown** or **Bloom the Sanctuary**:
-- **Wither the Crown (1 creature, Con save):** **Fail** = **`15d10` Poison/Necrotic** (treats Immunity as Resistance) and a 1-minute blooming curse (**`5d10`** Poison/Necrotic at turn start, healing halved, Speed halved; dying while cursed erupts a 40-ft lotus sanctuary restoring `8d8` HP to all allies inside). **Success** = `4d10` and healing halved for 1 round.
+- **Wither the Crown (1 creature, Con save):** **Fail** = **`15d10` Poison/Necrotic** (treats Immunity as Resistance) and a 1-minute blooming curse (**`5d10`** Poison/Necrotic at turn start, healing halved, Speed halved; dying while cursed erupts a 40-ft lotus sanctuary restoring `8d8` HP to all allies inside). **Success** = `4d10` and healing halved for 1 minute.
 - **Bloom the Sanctuary (60-ft radius):** Erupt an instant ancient lotus garden for 1 minute—allies inside immediately regain **`10d8 + key mod` HP** and clear Poison/Disease/Charm/Fear, while enemies inside save (Wisdom) or become **Charmed and Restrained** in fragrant vines (repeat save end of turn).
 
 ---

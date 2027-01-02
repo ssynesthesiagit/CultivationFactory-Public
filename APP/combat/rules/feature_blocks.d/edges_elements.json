@@ -1,0 +1,238 @@
+{
+ "schema": "TianxiaFoundry.FeatureCombatBlocks.v1",
+ "features": {
+  "EARTH_BASE_THE_LOAD_SETTLES": {
+   "block": "mark_caps",
+   "grows": {
+    "settled load": [
+     [
+      1,
+      {
+       "speed_delta": -5
+      }
+     ],
+     [
+      2,
+      {
+       "speed_delta": -5
+      }
+     ],
+     [
+      3,
+      {
+       "speed_delta": -5
+      }
+     ],
+     [
+      4,
+      {
+       "speed_delta": -5
+      }
+     ]
+    ]
+   }
+  },
+  "YANG_BASE_AFTER_NOON": {
+   "block": "mark_caps",
+   "grows": {
+    "burnt low": [
+     [
+      1,
+      {
+       "speed_delta": -5,
+       "rule": {
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": -1
+         },
+         {
+          "roll": "save",
+          "amount": -1
+         }
+        ]
+       }
+      }
+     ],
+     [
+      2,
+      {
+       "speed_delta": -5,
+       "rule": {
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": -2
+         },
+         {
+          "roll": "save",
+          "amount": -2
+         }
+        ]
+       }
+      }
+     ],
+     [
+      3,
+      {
+       "speed_delta": -5,
+       "rule": {
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": -3
+         },
+         {
+          "roll": "save",
+          "amount": -3
+         }
+        ]
+       }
+      }
+     ]
+    ]
+   }
+  },
+  "PHASING_BASE_IT_NEVER_CLOSES_AGAIN": {
+   "block": "mark_caps",
+   "grows": {
+    "loosened": [
+     [
+      1,
+      {
+       "ac": -1
+      }
+     ],
+     [
+      2,
+      {
+       "ac": -2
+      }
+     ],
+     [
+      3,
+      {
+       "ac": -3
+      }
+     ]
+    ]
+   }
+  },
+  "FLOWING_RIVER_BASE_THE_BANK_GIVES_WAY": {
+   "block": "mark_caps",
+   "grows": {
+    "worn footing": [
+     [
+      1,
+      {
+       "speed_delta": -5,
+       "rule": {
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": -1,
+          "facing": "within 0"
+         }
+        ]
+       }
+      }
+     ],
+     [
+      2,
+      {
+       "speed_delta": -5,
+       "rule": {
+        "rolls": [
+         {
+          "roll": "attack",
+          "amount": -2,
+          "facing": "within 0"
+         }
+        ]
+       }
+      }
+     ]
+    ]
+   }
+  },
+  "ICE_BASE_THE_COLD_SETS": {
+   "block": "mark_caps",
+   "grows": {
+    "setting cold": [
+     [
+      1,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      2,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      3,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      4,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      5,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      6,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      7,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      8,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      9,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      10,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      11,
+      {
+       "speed_delta": -10
+      }
+     ],
+     [
+      12,
+      {
+       "speed_delta": -10
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

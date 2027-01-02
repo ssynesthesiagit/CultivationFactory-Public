@@ -29,6 +29,8 @@
 | **Flight** | Your Prey flees, ending a voluntary move or teleport farther from you than it began. | Follow up to half your Speed toward it without provoking Opportunity Attacks. If you end within 5 feet of it, it cannot take Reactions until the end of this turn. |
 | **Bloodied** | Your Prey is Bloodied. | You must be within 5 feet to crowd its wound. Until the end of its next turn it cannot regain HP and has Disadvantage on attacks against creatures other than you. |
 
+**Nowhere left:** Every open stage is a way out the Prey has lost. Once per hunt, when all four are open, your next hit against it is a Critical Hit, and the hunt no longer ends by time: only its fall, your release or your own collapse ends it.
+
 A good place to start a hunt is the bend in the river where the monkeys have stopped complaining.
 
 ---
@@ -51,7 +53,7 @@ Study the gait of one living enemy with at least 1 HP that you can see within ra
 ### Close the Distance
 **Bonus Action** | **Range:** Self | **Cost:** 1 CP
 
-Choose your visible Prey and move up to half your Speed toward it. You ignore Difficult Terrain during this movement, and only your Prey can make Opportunity Attacks against you. If Bloodied is open, gain PB Temporary HP until the start of your next turn. If Alone is open, you may pass through the spaces of its allies during the move.
+Choose your visible Prey and move up to half your Speed toward it. You ignore Difficult Terrain during this movement, and only your Prey can make Opportunity Attacks against you. If Bloodied is open, gain PB Temporary HP for 1 minute. If Alone is open, you may pass through the spaces of its allies during the move.
 
 ### Killing Pounce
 **Action** | **Range:** 5 ft | **Use Limit:** Once per turn
@@ -85,7 +87,7 @@ You may Hide at the end of *Close the Distance* or your First Blood move, treati
 ### Hamstring Pounce
 **Augment on Killing Pounce** | **Range:** 5 ft | **Cost:** +1 CP
 
-On a hit against your Prey, deal an extra 1d8 Slashing damage (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and force a Strength save. On a failure, reduce its Speed by 20 feet, to a minimum of 0, until the end of its next turn. If Flight is open, you may knock it Prone instead of reducing its Speed.
+On a hit against your Prey, deal an extra 1d8 Slashing damage (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and force a Strength save. On a failure, reduce its Speed by 20 feet, to a minimum of 0, for 1 minute. If Flight is open, you may knock it Prone instead of reducing its Speed.
 
 ### Beast-Path Feet
 **Passive**
@@ -93,14 +95,14 @@ On a hit against your Prey, deal an extra 1d8 Slashing damage (`2d8` CL 5, `3d8`
 Gain proficiency in Survival, or Expertise if proficient. During *Close the Distance* and hunt moves, you have a Climb Speed equal to your Speed and may end clinging to a tree or wall with a free hand. When you drop from there to within 5 feet of your Prey, ignore the first 30 feet of the fall.
 
 ### Fear-Smell Recognition
-**When you use Name the Prey** | **Range:** 60 ft | **Duration:** Until the end of your next turn
+**When you use Name the Prey** | **Range:** 60 ft | **Duration:** 1 minute
 
 When you name a Frightened or Bloodied Prey in combat, gain Advantage on your next attack roll against it during the duration. When you name any Prey, you may immediately move 10 feet toward it without provoking Opportunity Attacks if it has a conscious ally within 10 feet.
 
 ### Claw-Hand Method
 **When you hit your Prey with an Unarmed Strike** | **Range:** 5 ft | **Cost:** 1 CP | **Use Limit:** Once per turn
 
-Deal an extra 2d8 Piercing or Bludgeoning damage (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and prevent the Prey from making Opportunity Attacks until the start of your next turn. You may also pull it 5 feet into an empty space within your reach. Check Alone after the pull.
+Deal an extra 2d8 Piercing or Bludgeoning damage (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and prevent the Prey from making Opportunity Attacks for 1 minute. You may also pull it 5 feet into an empty space within your reach. Check Alone after the pull.
 
 ---
 
@@ -117,19 +119,19 @@ Make a melee Cultivation Attack against your Prey if Bloodied is open. On a hit,
 You may move up to half your Speed toward your Prey without provoking Opportunity Attacks, even if you already followed with Flight. Then, if within 5 feet, make one Unarmed Strike against it.
 
 ### Pack Takes the Weak Side
-**When you name your Prey in combat or open Alone** | **Range:** 30 ft | **Duration:** Until the start of your next turn | **Use Limit:** Once per turn
+**When you name your Prey in combat or open Alone** | **Range:** 30 ft | **Duration:** 1 minute | **Use Limit:** Once per turn
 
 Point out the open side to one ally in range who can see you. They may immediately move up to 10 feet without provoking Opportunity Attacks, and their first hit against this Prey during the duration deals an extra 3d8 Piercing damage (`4d8` CL 10, `5d8` CL 15). The benefit ends with the hunt.
 
 ### Killing Heat Does Not Cool
 **Augment on Killing Pounce** | **Range:** 5 ft | **Cost:** +2 CP | **Prerequisite:** Furnace open
 
-On a hit against your Prey, choose its first willing move or its first attack against someone other than you. When it does that before the end of its next turn, it takes 4d8 Fire damage (`5d8` CL 10, `6d8` CL 15). The heat fades after dealing damage or when the hunt ends.
+On a hit against your Prey, choose its first willing move or its first attack against someone other than you. When it does that within 1 minute, it takes 4d8 Fire damage (`5d8` CL 10, `6d8` CL 15). The heat fades after dealing damage or when the hunt ends.
 
 ### Throat-Cut Silence
 **Action** | **Range:** 5 ft | **Cost:** 3 CP | **Prerequisite:** Throat open
 
-Make a melee Cultivation Attack against your Prey. On a hit, deal 5d8 Bludgeoning damage (`7d8` CL 10, `9d8` CL 15) and force a Constitution save against being Silenced until the end of its next turn. With Alone open, you may direct the save and silence at one of its allies within 15 feet of it that hears the blow instead.
+Make a melee Cultivation Attack against your Prey. On a hit, deal 5d8 Bludgeoning damage (`7d8` CL 10, `9d8` CL 15) and force a Constitution save against being Silenced for up to 1 minute, with a new save at the end of each of its turns. With Alone open, you may direct the save and silence at one of its allies within 15 feet of it that hears the blow instead.
 
 ---
 
@@ -138,12 +140,12 @@ Make a melee Cultivation Attack against your Prey. On a hit, deal 5d8 Bludgeonin
 ### The Chase Eats Distance
 **Augment on Close the Distance** | **Range:** Self | **Cost:** +2 CP
 
-Move up to your full Speed instead of half. With Flight open, you may bring a willing ally within 5 feet of you along the same path, ending in an empty space beside you without provoking Opportunity Attacks. If you finish within 5 feet of your Prey, you have Advantage on your next melee attack roll against it this turn.
+Move up to your full Speed instead of half. With Flight open, you may bring a willing ally within 5 feet of you along the same path, ending in an empty space beside you without provoking Opportunity Attacks. If you finish within 5 feet of your Prey, you have Advantage on your next melee attack roll against it within 1 minute.
 
 ### Ambush From the Living World
 **Action** | **Range:** 30 ft | **Cost:** 6 CP | **Prerequisite:** Hidden from your Prey
 
-Spring from cover and move up to 30 feet toward your Prey without provoking Opportunity Attacks. If you reach a space within 5 feet of it, make one melee Cultivation Attack against it with Advantage, even if it saw you on the way in. On a hit, deal 11d8 Piercing damage and leave it Dazed until the end of its next turn. If Alone is open, you may drag it up to 15 feet with you after the hit, ending beside it without provoking Opportunity Attacks.
+Spring from cover and move up to 30 feet toward your Prey without provoking Opportunity Attacks. If you reach a space within 5 feet of it, make one melee Cultivation Attack against it with Advantage, even if it saw you on the way in. On a hit, deal 11d8 Piercing damage and leave it Dazed for up to 1 minute, ending early on a Constitution save at the end of one of its turns. If Alone is open, you may drag it up to 15 feet with you after the hit, ending beside it without provoking Opportunity Attacks.
 
 ### Break the Herd Line
 **Action** | **Range:** Self (20-ft cone) | **Cost:** 7 CP
@@ -151,7 +153,7 @@ Spring from cover and move up to 30 feet toward your Prey without provoking Oppo
 Roar into a cone that includes your Prey. Each enemy in the cone makes a Wisdom save, taking 9d8 Thunder damage on a failure or half on a success. Push each other enemy that fails 20 feet away from you and knock your Prey Prone if it fails. Check Alone after all the pushes.
 
 ### The Prey Shows Its Door
-**When you hit your Prey with Killing Pounce** | **Range:** Same as the attack | **Cost:** 3 CP | **Duration:** Until the start of your next turn | **Prerequisite:** Eye open
+**When you hit your Prey with Killing Pounce** | **Range:** Same as the attack | **Cost:** 3 CP | **Duration:** 1 minute | **Prerequisite:** Eye open
 
 Twist the point of your weapon or a knuckle into the gap you spotted. Reduce your Prey's AC by 3 for the duration. The first time an ally hits that Prey during the duration, they may immediately use one of your open hunt moves as if they were you, without spending your move.
 
@@ -171,7 +173,7 @@ Settle into a tiger's low, rolling stride. You gain 30 feet of Speed and Advanta
 
 **While in the stance** | **Action** | **Range:** 5 ft
 
-Drive both hands down on your Prey with one melee Cultivation Attack. On a hit, deal 8d10 Slashing damage and force a Strength save. On a failure, the target falls Prone and its Speed becomes 0 until the start of your next turn.
+Drive both hands down on your Prey with one melee Cultivation Attack. On a hit, deal 8d10 Slashing damage and force a Strength save. On a failure, the target falls Prone and its Speed becomes 0 for up to 1 minute, with a new save at the end of each of its turns.
 
 ### Death Arrives on Four Feet
 **Action** | **Range:** Self | **Cost:** 10 CP
@@ -181,7 +183,7 @@ Run up to your Speed + 30 feet toward your visible Prey, crossing vertical surfa
 ### Apex Killing Window
 **Action** | **Range:** 5 ft | **Cost:** 12 CP | **Use Limit:** Once per Short Rest
 
-Make one melee Cultivation Attack against your Prey if Bloodied is open. On a hit, deal 16d10 Slashing damage and force it to make a Constitution save. Until the end of its next turn it’s Stunned on a failure, or its Speed becomes 0 on a success. If all four stages are open, it also cannot teleport for that time.
+Make one melee Cultivation Attack against your Prey if Bloodied is open. On a hit, deal 16d10 Slashing damage and force it to make a Constitution save. On a failure it’s Stunned for up to 1 minute, with a new save at the end of each of its turns. On a success its Speed becomes 0 until the end of its next turn. If all four stages are open, it also cannot teleport for 1 minute.
 
 ### The Herd Knows
 **Action** | **Range:** 60 ft | **Cost:** 10 CP | **Prerequisite:** Heart or Throat open
@@ -200,7 +202,7 @@ Snap your wrist and fire a long bone spine at your Prey with a ranged Cultivatio
 ### Red Moon Pack Scripture
 **Action** | **Range:** 60 ft | **Cost:** 13 CP | **Use Limit:** Once per week | **Prerequisite:** Pack Takes the Weak Side, Red Moon Pack scripture
 
-Howl at your Prey and force it to make a Wisdom save. It takes 18d10 Thunder damage and becomes Frightened of you for 1 minute on a failure, or takes half damage on a success. Until the start of your next turn, allies who heard you within range have Advantage on attack rolls against your current Prey, even if you change quarry. Each of them may immediately take one open hunt move as if they were you.
+Howl at your Prey and force it to make a Wisdom save. It takes 18d10 Thunder damage and becomes Frightened of you for 1 minute on a failure, or takes half damage on a success. For 1 minute, allies who heard you within range have Advantage on attack rolls against your current Prey, even if you change quarry. Each of them may immediately take one open hunt move as if they were you.
 
 ---
 
@@ -231,7 +233,7 @@ Before it leaves, make a melee Cultivation Attack against it with an outstretche
 
 ## Path Synergies
 
-- **Chakra — Constitution:** When you finish *Close the Distance* within 5 feet of your Prey, gain PB Temporary HP until the start of your next turn, or twice PB in place of the usual amount if the Bloodied stage is open.
+- **Chakra — Constitution:** When you finish *Close the Distance* within 5 feet of your Prey, gain PB Temporary HP for 1 minute, or twice PB in place of the usual amount if the Bloodied stage is open.
 - **Chakra — Wisdom:** You may track your Prey with Wisdom (Perception), keeping Advantage. When you roll Initiative with a Prey, you may immediately use one open hunt move within the usual limit.
 - **Furnace as Primary or Foundation Wheel:** Once per turn when you hit your Bloodied Prey with *Killing Pounce*, add PB Fire damage to the hit. You may give up the extra Fire damage to ring your Prey in flame. You can then use **Alone** as your hunt move for this hit even if the stage is closed.
 

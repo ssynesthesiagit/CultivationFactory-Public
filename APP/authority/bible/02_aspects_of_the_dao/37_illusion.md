@@ -32,19 +32,21 @@
 ### Phantom Sting *(Phantasm)*
 **Action** | **Range:** 60 ft
 Deliver a false blade, arrow, or crushing shadow that the target's mind believes completely. Make a ranged **Cultivation Attack**:
-- **Hit:** Deal **Psychic damage** and force a Wisdom save (on fail, target also gains a **False Premise** until your next turn):
+- **Hit:** Deal **Psychic damage** and force a Wisdom save (on fail, target also gains a **False Premise**):
   - **Mortal (CL 1–4):** `1d8 + key mod`
   - **Foundation (CL 5–9):** `2d8 + key mod`
   - **Core Formation (CL 10–14):** `3d8 + key mod`
   - **Nascent Soul (CL 15–19):** `4d8 + key mod`
 
 ### Plant False Premise & Misdirection Responses
-**Action** | **Range:** 60 ft | **Duration:** Until start of your next turn
+**Action** | **Range:** 60 ft | **Duration:** 1 minute or until spent
 Wisdom save: **Fail** = target bears a **False Premise**. Once per round (no Action or Reaction as listed), spend the target's False Premise when it acts to trigger **1 Misdirection Response**:
-- **False Opening:** Next attack roll against the target before your next turn has **Advantage**.
+- **False Opening:** Next attack roll against the target within 1 minute has **Advantage**.
 - **Wrong Angle:** Target has **Disadvantage** on its triggering attack or ability check.
 - **Lost Timing:** Target **cannot take Reactions** until your next turn (cancels a triggering Reaction).
 - **Wasted Step:** Cut target's Speed by **15 feet** this turn.
+
+**The Doubt After:** When one of your **False Premises** is spent, seen through or runs out, the doubt stays. For 1 minute the creature has Disadvantage on Intelligence and Wisdom saves against your Illusions.
 
 ### Minor Illusion, Create Figment & Apply Glamer
 - **Minor Illusion (Action, 60 ft, 5-ft cube, 10 min, no Conc):** Single image, sound, smell, or simple texture.
@@ -98,7 +100,7 @@ Each enemy in a 20-foot radius makes an Intelligence save, with Disadvantage if 
 ### Phantom Prison, Illusory Army & Consensus Lie
 **Prerequisite:** CL 10+ | **Action** | **Duration:** Concentration, up to 1 minute
 - **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`10d8` Psychic** (`13d8` CL 15), Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `4d8` Psychic, `5d8` CL 15). **Success** = half initial damage.
-- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`6d8` Psychic** (`7d8` CL 15) and suffer **Disadvantage** on attacks until leaving (half damage on success).
+- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`6d8` Psychic** (`7d8` CL 15) and suffer **Disadvantage** on attacks for 1 minute, wherever they go (half damage on success).
 - **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`9d8` Psychic** (`12d8` CL 15), share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
 
 ### High-Tier Glamers & Control
@@ -121,7 +123,7 @@ Step between what is seen and what is real (phantom swaps and false doubles—no
 
 ### Impossible Premise, World of False Premises & Grand Illusions
 **Prerequisite:** CL 15+
-- **Impossible Premise (*Potent Phantasm*, Action, 60 ft, 7 CP):** Force one foe to perceive a mind-breaking impossibility (Intelligence save): **Fail** = **`15d10` Psychic damage**, **Stunned** until the end of its next turn, and forced to treat one ally or hazard as an illusion for 1 minute (repeat save end of turn); **Success** = half damage and Disadvantage on attacks until its next turn.
+- **Impossible Premise (*Potent Phantasm*, Action, 60 ft, 7 CP):** Force one foe to perceive a mind-breaking impossibility (Intelligence save): **Fail** = **`15d10` Psychic damage**, **Stunned** and forced to treat one ally or hazard as an illusion for up to 1 minute (repeats save end of turn); **Success** = half damage and Disadvantage on attacks until its next turn.
 - **World of False Premises (*Illusion Domain*, Action, 60-ft aura, Conc 1 min, 8 CP):** Enemies inside have Disadvantage Studying your illusions and take **`10d8` Psychic** + **False Premise** at the start of each turn (Wisdom save for half).
 - **Mirage City (*Mirage*, Rite, 1 mile, 7 days, 10 CP):** Veil an entire fortress, town, or sect mountain.
 - **Thousand-Face Procession (*Illusory Disguise + Veiled Illusion*, Action, 60 ft, 8 hours, 8 CP):** Disguise up to **12 allies** as a unified social retinue (Advantage on Deception/Performance).
@@ -135,7 +137,7 @@ Step between what is seen and what is real (phantom swaps and false doubles—no
 **Prerequisite:** CL 17+, *Sovereign Illusion Incarnation*, mirage inheritance scripture | **Action** | **Range:** 120 ft | **Cost:** 12 CP
 Speak **one single-sentence false premise** (*“The bridge is gone.” “Your sword has broken.”*) to up to `PB` enemies (Wisdom save):
 - **Fail:** Take **`15d10` Psychic shock** and for **1 full minute** (repeats save end of turn) the target's mind—and immediate senses—treat that sentence as literal physical reality: refusing to cross the "broken" bridge, dropping its "shattered" blade, unable to target "absent" allies, or attacking empty air while its real foes stand untouched.
-- **Success:** Takes `4d10` Psychic and obeys the premise until the end of its next turn.
+- **Success:** Takes `4d10` Psychic and obeys the premise all the same, for up to 1 minute (repeats save end of turn).
 
 ---
 
@@ -179,7 +181,7 @@ Give each willing ally bearing one of your Glamers in range a phantom weapon. On
 
 - **Mirage Body** *(Body Refining, CL 4+):* Unlock Way of Illusion on Body Refining using your Body Refining key ability and Stamina and the *Mirage Body* synergy.
 - **Perfect Disguise** *(Illusion, CL 8+):* *Illusory Disguise* lasts until Long Rest, shifts height ±2 ft, mimics studied voices, and grants Advantage vs inspection.
-- **Phantom Duelist** *(Illusion, CL 8+):* 1/turn when an Illusion makes a foe miss you: shift 5 ft freely, gain Advantage on your next attack against it, or deal **`PB` Psychic**.
+- **Phantom Duelist** *(Illusion, CL 8+):* 1/turn when an Illusion makes a foe miss you: shift 5 ft freely, gain Advantage on your next attack against it within 1 minute, or deal **`PB` Psychic**.
 - **Illusion Breaker** *(Illusion, CL 8+):* Advantage recognizing/resisting illusions; 1/Short Rest Reaction Cultivation Check to suppress an identified illusion for you and allies within 10 ft for 1 round.
 - **Layered Premise Scripture** *(Illusion, CL 10+):* Maintain two *Create Figment* illusions at once; spend 1 CP to retain a False Premise after triggering a Misdirection Response.
 - **Mind-Anchor Actor** *(Illusion, Spirit or Deception, CL 10+):* Reaction + 1 CP when a foe sees through an illusion (Wisdom save) to make it misidentify *which* element was false.

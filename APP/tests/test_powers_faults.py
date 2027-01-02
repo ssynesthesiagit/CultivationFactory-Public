@@ -19,7 +19,7 @@ from tests.foundation_fight import *
 from tests.h1_support import bundle, mechanics, sheet
 
 QI, ST = "resource:core.qi", "resource:core.stamina"
-ASH, FIRE = "tianxia.talent.ash.", "tianxia.talent.fire."
+ASH, EARTH, FIRE = "tianxia.talent.ash.", "tianxia.talent.earth.", "tianxia.talent.fire."
 SMITH = "tianxia.talent.blacksmith."
 PALACES = "tianxia.talent.formations.master_of_nine_palaces_automatic_realm_evolution_at_cl_10"
 THREAD = "THREAD_BASE_DRAW_THE_LINE"
@@ -111,6 +111,22 @@ def test_every_piece_of_ground_is_a_question_of_its_own(ids, name, squares):
     f.e._gate4_reaction_provider = answer
     press(f, name)
     assert len(asked) == len(set(asked)) == squares
+
+
+def test_a_trail_goes_out_with_the_area_it_grows_from():
+    f = fight(["FIRE_BASE_CONFLAGRATION", FIRE + "wildfire_trail_conflagration_talent"])
+    press(f, "Conflagration + Wildfire Trail at")
+    assert len([z for z in f.e.state.zones.values() if z.active]) == 2
+    f.e._end_concentration(f.me, "test")
+    assert not [z for z in f.e.state.zones.values() if z.active]
+
+
+def test_your_own_body_is_one_of_your_foundation_spaces():
+    """Mountain-Root Body: the fist closes around you as well, and your body doesn't crumble with the spaces."""
+    f = fight([EARTH + "the_ground_makes_a_fist_foundation", EARTH + "mountain_root_body_province_road_tremor_court_buried_foundation"], cl=17)
+    press(f, "The Ground Makes a Fist")
+    assert any("restrained" in c.condition_id for c in f.foe.conditions.values())
+    assert button(f, "The Ground Makes a Fist")
 
 
 def test_talisman_wall_has_ten_hit_points_for_each_talisman_paid():
@@ -229,3 +245,18 @@ def test_calamity_tempering_gives_two_benefits_however_the_calamity_is_spent():
     own = "tianxia.subpath.qi.tribulation_vessel.feature."
     rows = bundle([own + "gather_calamity", own + "calamity_tempering"], cl=20)["typed_passives"]
     assert sorted(row["event"] for row in rows if "two benefits" in str(row)) == ["aimed", "technique_used"]
+
+
+def test_each_line_cuts_when_its_bearer_moves_and_one_action_cuts_them_all():
+    f = Fight([THREAD, "THREAD_BASE_THREADED_STRIKE"], cl=10, qi=20)
+    for _ in range(2):
+        f.me_uses("Draw the Line: Snare", FOE)
+    while f.e.deciding_actor() is not f.foe:
+        use(f.e, "End turn", actor_id=f.e.deciding_actor().entity_id)
+    f.me.reaction_available = f.ally.reaction_available = False
+    life = f.foe.current_hp
+    step = next(c for c in f.e.legal_candidates() if c.display_name.startswith("Move to"))
+    use(f.e, step.display_name, actor_id=FOE)
+    assert life - f.foe.current_hp == 2 * f.me.proficiency_bonus
+    use(f.e, "Break free", actor_id=FOE)
+    assert not [c for c in f.foe.conditions.values() if "thread_line" in c.condition_id]

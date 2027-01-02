@@ -64,9 +64,9 @@ class Craft(Worth):
 
     def ability(self, candidate):
         parts, info = super().ability(candidate), self.actions.get(candidate.source_definition_id) or {}
-        if self.lore and parts.get("control") and id(info) in self.names:  # it holds whoever it touches, however little it hurts
+        if self.lore and parts.get("control") and id(info) in self.names:  # it holds whoever it touches, however little it hurts, and what needs no roll touches everybody
             foe = next((f for f in self.foes if f.entity_id in candidate.target_ids), self.foes[0]); told, real = Worth.chance(self, info, foe), self.chance(info, foe)
-            if real > 0: parts["control"] *= (told + self.lore * (self._forecast(info, foe)[0] - told) if info["damage"] else told) / real
+            if real > 0: parts["control"] *= (told + self.lore * (self._forecast(info, foe)[0] - told) if info["damage"] and told < 1 else told) / real
         if parts.get("setup", 0) > 0 and not parts.get("harm") and not info.get("this_turn"):  # what it prepared twice, and nothing came of it, it does not prepare again
             parts["setup"] *= max(0, 1 - .5 * max([0, *(n for (source, _), n in self.tried.items() if source == candidate.source_definition_id)]))
         # A strike with one of a pair of weapons opens the strike with the other: the Bonus Action it brings counts with it.

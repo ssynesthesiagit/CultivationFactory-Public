@@ -21,6 +21,7 @@
 - **Links & Tethers:** A **Tether** visibly connects two points with a fixed maximum length; it cannot drag creatures through solid walls and breaks if a creature forcibly exceeds its length via an effect the talent cannot block.
 - **Chain Objects:** Breakable chain constructs have **AC `15 + ½ PB`** (rounded down), **HP `5 × CL`**, Resistance to Bludgeoning/Piercing/Slashing, and Immunity to Poison and Psychic.
 - **Bound:** Speed reduced by **10 feet**, **cannot Dash**, **Disadvantage** on checks to escape Grappled/Restrained/Bound, and cannot willingly move past a Tether's maximum length.
+- **A chain does not let go by itself:** Bound lasts 1 minute or until the creature breaks free. Every failed attempt to get out draws the links tighter: 10 feet less Speed each time, and from the second failure on it is Restrained until it gets out.
 - **Anchored:** Cannot be forcibly moved unless the source beats your Save DC; **Advantage** vs Prone; **cannot teleport** without passing a Charisma save against your Save DC.
 - **Escape Attempts:** Unless specified otherwise, escaping a Chains restraint takes an Action with Athletics or Acrobatics (or Charisma/Cultivation Check for Spirit-only chains) against your Save DC.
 
@@ -38,8 +39,8 @@ Strike with a physical chain, hooked cord, or manifested link. Make a melee or r
   - **Nascent Soul (CL 15–19):** `4d8 + key mod`
 
 ### Set the Tether
-**Action** | **Range:** 30 ft | **Duration:** Until start of your next turn | **Cost:** 1 CP
-Fasten a chain connecting a creature, object, or surface to you or another point in range. Unwilling creature makes a Strength save: **Fail** = **Bound** until the start of your next turn.
+**Action** | **Range:** 30 ft | **Duration:** 1 minute | **Cost:** 1 CP
+Fasten a chain connecting a creature, object, or surface to you or another point in range. Unwilling creature makes a Strength save: **Fail** = **Bound**.
 
 ### Anchor the Link
 **Reaction** | **Range:** 30 ft | **Trigger:** You, an ally, or a linked target would be pushed, pulled, dropped, or knocked Prone | **Cost:** 1 CP
@@ -51,10 +52,10 @@ Choose one: reduce forced movement by **15 feet**, grant **Advantage** vs Prone,
 
 ### Binding Chain *(Tether)*
 **Action** | **Range:** 30 ft | **Cost:** 2 CP
-Strength save: **Fail** = **Restrained** until the start of your next turn (and takes **`3d8 + key mod` Bludgeoning** (`5d8` CL 5, `8d8` CL 10, `10d8` CL 15)); **Success** = **Bound** until your next turn.
+Strength save: **Fail** = **Restrained** for up to 1 minute, with a new save at the end of each of its turns (and takes **`3d8 + key mod` Bludgeoning** (`5d8` CL 5, `8d8` CL 10, `10d8` CL 15)); **Success** = **Bound**.
 
 ### Pulling Chain & Restraining Hook *(Tether, Lash)*
-- **Pulling Chain (Action, 60 ft, 1 CP):** Str save: pull 15 ft to you, **`2d8 + key mod`** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) damage, no Reactions until its turn; save: pull 5 ft only.
+- **Pulling Chain (Action, 60 ft, 1 CP):** Str save: pull 15 ft to you, **`2d8 + key mod`** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) damage, no Reactions for up to 1 minute, with a new save at the end of each of its turns; save: pull 5 ft only.
 - **Restraining Hook (Reaction, 30 ft, 1 CP):** Trigger: An enemy moves 10+ feet or leaves your reach/Tether. Strength save: **Fail** = Speed drops to **0** this turn; **Success** = `−10 ft` remaining Speed.
 
 ### Iron Link Guard & Hooked Step
@@ -74,12 +75,12 @@ Strength save: **Fail** = **Restrained** until the start of your next turn (and 
 
 ### Shackling Chain *(Tether, Prison)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
-Strength save: **Fail** = **`7d8` Bludgeoning/Slashing** (`10d8` CL 10, `13d8` CL 15) and **Restrained** for 1 minute (repeats save end of turn); **Success** = half damage and **Bound** until your next turn.
+Strength save: **Fail** = **`7d8` Bludgeoning/Slashing** (`10d8` CL 10, `13d8` CL 15) and **Restrained** for 1 minute (repeats save end of turn); **Success** = half damage and **Bound**.
 
 ### Grappling Chain & Chain Counter *(Lash)*
 **Prerequisite:** CL 5+
-- **Grappling Chain (Trigger: Hit with *Chain Lash* or melee attack, 2 CP):** Add **`+2d8` Bludgeoning/Slashing** (`4d8` CL 10, `5d8` CL 15), and target saves (Strength) or is pulled **15 feet**, knocked **Prone**, or **Bound** until your next turn.
-- **Chain Counter (Reaction, 30 ft, 2 CP):** Trigger: An enemy attacks, enters reach, or strikes a linked target. Strength save: **Fail** = subtract **`PB`** from its attack roll, pull 10 feet, knock **Prone**, or reduce Speed by 15 feet.
+- **Grappling Chain (Trigger: Hit with *Chain Lash* or melee attack, 2 CP):** Add **`+2d8` Bludgeoning/Slashing** (`4d8` CL 10, `5d8` CL 15), and target saves (Strength) or is pulled **15 feet**, knocked **Prone**, or **Bound**.
+- **Chain Counter (Reaction, 30 ft, 2 CP):** Trigger: An enemy attacks, enters reach, or strikes a linked target. Strength save: **Fail** = subtract **`PB`** from its attack roll, pull 10 feet, knock **Prone**, or reduce Speed by 15 feet for 1 minute.
 
 ### Twin Tether & Chain Gang Method *(Tether, Prison)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute
@@ -89,7 +90,7 @@ Strength save: **Fail** = **`7d8` Bludgeoning/Slashing** (`10d8` CL 10, `13d8` C
 ### Drag Down the Flying Crane & Lock the Weapon Hand
 **Prerequisite:** CL 5+
 - **Drag Down the Flying Crane (Action, 60 ft, 3 CP):** Target a flying creature (Strength save): **Fail** = **`7d8` Bludgeoning** (`9d8` CL 10, `12d8` CL 15), dragged **30 feet** downward, **Bound**, and knocked **Prone** if it hits the ground; **Success** = half damage and drops 10 feet.
-- **Lock the Weapon Hand (Trigger: *Chain Lash* hit, 2 CP):** Target saves (Strength) or has **Disadvantage** with one held weapon/focus and cannot drop or stow it until your next turn.
+- **Lock the Weapon Hand (Trigger: *Chain Lash* hit, 2 CP):** Target saves (Strength) or has **Disadvantage** with one held weapon/focus and cannot drop or stow it for up to 1 minute, with a new save at the end of each of its turns.
 
 ### Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal
 **Prerequisite:** CL 5+
@@ -110,7 +111,7 @@ Strength save: **Fail** = **`7d8` Bludgeoning/Slashing** (`10d8` CL 10, `13d8` C
 ### Chain Prison & Chain Web *(Prison)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 - **Chain Prison:** One creature makes a Strength save: **Fail** = **`11d8` Bludgeoning/Slashing** (`13d8` CL 15), **Restrained**, **Anchored**, **cannot take Reactions**, and **cannot teleport** without passing a Charisma save (repeats Strength save end of turn); **Success** = half damage and **Bound**.
-- **Chain Web (20-ft-radius sphere):** Difficult terrain. Enemies entering or starting their turn inside make a Dexterity save: **Fail** = **`7d8` Bludgeoning/Slashing** (`8d8` CL 15) and **Restrained** until their next turn; **Success** = half damage.
+- **Chain Web (20-ft-radius sphere):** Difficult terrain. Enemies entering or starting their turn inside make a Dexterity save: **Fail** = **`7d8` Bludgeoning/Slashing** (`8d8` CL 15) and **Restrained** for up to 1 minute, with a new save at the end of each of its turns; **Success** = half damage.
 
 ### Drag the Mountain Gate
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 6 CP
@@ -122,8 +123,8 @@ Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Spee
 
 ### Heavenly Anchor, Meridian Chain Lock, Oath-Lock Chain & Prisoner's Bell
 **Prerequisite:** CL 10+
-- **Heavenly Anchor (Action, 60 ft, Conc 1 min, 6 CP):** Target creature, object, or 10-ft area (Charisma save): **Anchored** for 1 minute—**cannot teleport, plane-shift, become Incorporeal, or be forcibly moved**.
-- **Meridian Chain Lock (Bonus Action, 30 ft, 4 CP, target Bound/Grappled/Restrained):** Constitution save: **Fail** = first CP expenditure before your next turn costs **`+2 CP`** and Disadvantage on Concentration saves.
+- **Heavenly Anchor (Action, 60 ft, 1 min, 6 CP):** Target creature, object, or 10-ft area (Charisma save; only the area needs Concentration): **Anchored** for 1 minute—**cannot teleport, plane-shift, become Incorporeal, or be forcibly moved**.
+- **Meridian Chain Lock (Bonus Action, 30 ft, 4 CP, target Bound/Grappled/Restrained):** Constitution save: **Fail** = for 1 minute everything it pays CP for costs **`+2 CP`** and it has Disadvantage on Concentration saves.
 - **Oath-Lock Chain (Action, 30 ft, 1 hour, 5 CP):** Bind a willing parole, surrender, or duel vow with visible chain script (breaking it alerts you and inflicts **`4d8 + key mod` Force** [Charisma save for half] + **Bound**).
 - **Prisoner's Bell:** Automatically know direction and escape method (mundane, teleport, spirit) whenever any foe breaks a Chains talent, Chain Object, or bound doorway (audible bell within 300 ft).
 
@@ -136,12 +137,12 @@ Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Spee
 Anchor yourself to the earth with radiating iron-and-gold links that haul the sky down to you (no flight—instead pull yourself or enemies across taut 60-ft chain lines):
 - **Chain-Reel Stride (Bonus Action, 0 CP):** Reel yourself up to **60 feet** in any direction, ignoring Difficult Terrain and Opportunity Attacks; **`+3 AC`**; **Resistance** to B/P/S and Force; **Immunity** to Prone and forced movement.
 - *Chain Lash* deals **`6d10 + key mod` Bludgeoning, Slashing, or Force** and strikes **two enemies** (60-ft range) and once per turn forces a Strength save to pull 20 ft, knock **Prone**, set Speed to 0, or strip Reactions.
-- **Imprisoning Presence:** Enemies starting their turn within 20 feet save (Strength) or take **`4d8` Force** and become **Bound** until their next turn.
+- **Imprisoning Presence:** Enemies starting their turn within 20 feet save (Strength) or take **`4d8` Force** and become **Bound**.
 
 ### World Bound in Chains & Heaven-Dragging Chain
 **Prerequisite:** CL 15+ | **Action** | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
-- **World Bound in Chains (Range 120 ft, 60-ft sphere, Conc 1 min):** Allies gain Advantage vs forced movement/Prone, `−20 ft` forced movement, Half Cover, and walk on chains. Enemies treat the area as difficult terrain, cannot Dash or teleport (without Charisma save), and on entry/turn start save (Strength) or take **`10d8` Bludgeoning/Slashing** and become **Restrained** (half damage on success).
-- **Heaven-Dragging Chain (Range 180 ft):** Drag a dragon, airship, gate, siege engine, structure, or immortal (Strength save for creatures): **Fail** = **`25d10` Bludgeoning/Slashing**, dragged **60 feet**, **Restrained**, and **Anchored** (cannot fly or teleport) until your next turn; **Success** = half damage and pulled 20 feet. Against a structure, gate, vehicle, siege engine, or unattended object, deal **double damage** and drag it if physically plausible.
+- **World Bound in Chains (Range 120 ft, 60-ft sphere, Conc 1 min):** Allies gain Advantage vs forced movement/Prone, `−20 ft` forced movement, Half Cover, and walk on chains. Enemies treat the area as difficult terrain, cannot Dash or teleport (without Charisma save), and on entry/turn start save (Strength) or take **`10d8` Bludgeoning/Slashing** and become **Restrained** for up to 1 minute, with a new save at the end of each of its turns (half damage on success).
+- **Heaven-Dragging Chain (Range 180 ft):** Drag a dragon, airship, gate, siege engine, structure, or immortal (Strength save for creatures): **Fail** = **`25d10` Bludgeoning/Slashing**, dragged **60 feet**, **Restrained**, and **Anchored** (cannot fly or teleport) for up to 1 minute, with a new save at the end of each of its turns; **Success** = half damage and pulled 20 feet. Against a structure, gate, vehicle, siege engine, or unattended object, deal **double damage** and drag it if physically plausible.
 
 ### Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates
 **Prerequisite:** CL 15+
@@ -158,7 +159,7 @@ Anchor yourself to the earth with radiating iron-and-gold links that haul the sk
 **Prerequisite:** CL 17+, *Chain-Warden Incarnation*, primordial-binding scripture | **Action** | **Range:** 120 ft | **Area:** Up to `PB` enemies within 60 ft of a point | **Duration:** Concentration, up to 1 minute | **Cost:** 13 CP | **Use Limit:** Once per week
 Drive sky-anchoring chains through the escape routes of an entire battlefield (Strength save):
 - **Fail:** Takes **`14d10` Force damage**, is hauled down to the ground, and becomes **Restrained, Anchored, and Silenced** (zero teleportation, plane-shift, phasing, or flight; takes `4d10` Force on each failed Action Cultivation Check to break free).
-- **Success:** Takes `4d10` Force, becomes **Bound** and **Anchored** (cannot fly or teleport) until the end of your next turn.
+- **Success:** Takes `4d10` Force, becomes **Bound** and **Anchored** (cannot fly or teleport) for 1 minute.
 
 ---
 
@@ -201,7 +202,7 @@ End the Tether. Its two endpoints share a pool of `6 × CL` shield HP until the 
 
 - **Soul Shackles** *(Spirit Awakening, Chains, CL 4+):* Use WIS, bind spirits/ghosts normally, and *Chain-Script Seal* grants a possessed host Advantage to expel its possessor.
 - **Chain-Walking Immortal** *(Chains, CL 8+):* Climb/walk chains at full Speed, cast *Chain Bridge* free 1/Short Rest, and ignore falling damage when an anchor lies within 60 feet.
-- **Prison Warden** *(Chains, CL 8+):* Chain Objects gain `+2 AC` and `+5 × PB` HP; creatures escaping your chains cannot teleport until your next turn.
+- **Prison Warden** *(Chains, CL 8+):* Chain Objects gain `+2 AC` and `+5 × PB` HP; creatures escaping your chains cannot teleport for 1 minute.
 - **Hook Master** *(Chains, Restraining Hook, CL 8+):* `+30 ft` *Restraining Hook* range, pull 5 ft on fail, and free 1/Short Rest.
 - **Living Anchor** *(Chains, CL 8+):* *Anchor the Link* reduces forced movement by `+10 ft`, grants Advantage vs Prone/Grapple/Restrained, and lets the ally step 5 ft toward you.
 - **Lawful Captor** *(Chains, CL 1+):* Non-lethally bind 0-HP targets instantly; Advantage justifying lawful witnessed captures.

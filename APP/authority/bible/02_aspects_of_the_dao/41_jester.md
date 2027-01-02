@@ -19,7 +19,7 @@
 
 - **Key Ability:** Default **Charisma** (WIS for Spirit Awakening; your Body Refining key ability for Body Refining Pratfalls/props, CON/WIS for Chakra).
 - **Non-Magical Bait:** *Set the Scene* and *Deliver the Punchline* are tactical, social, and timing provocations—not Charmed effects (creatures immune to Charmed are affected normally as long as they can perceive you).
-- **Flustered:** Aspect-specific state lasting until the start of your next turn: **cannot take Reactions**, and has **Disadvantage** on its next attack roll or ability check (Disadvantage ends after that roll; no-Reactions lasts the full round).
+- **Flustered:** Aspect-specific state lasting 1 minute: **cannot take Reactions** (a Wisdom save at the end of each of its turns ends this), and has **Disadvantage** on its next attack roll or ability check within that minute.
 - **Starter Perks:** Learning Way of the Jester grants proficiency in **Performance**, **Deception**, or **Acrobatics** (or 1 bonus Mortal Jester talent if proficient in all three), **Set the Scene**, **Deliver the Punchline**, and **1 Mortal Punchline talent** free.
 
 ---
@@ -27,12 +27,14 @@
 ## Base Abilities
 
 ### Set the Scene
-**Bonus Action** | **Range:** 60 ft | **Duration:** Until start of your next turn
-Choose a creature you see or hear as your **Foil** until your next turn. Make **1 Proposition**:
+**Bonus Action** | **Range:** 60 ft | **Duration:** 1 minute
+Choose a creature you see or hear as your **Foil** and make **1 Proposition**. You have one Foil at a time; a new scene ends the old one:
 - **Come Closer:** Fulfilled when the Foil willingly moves 5+ ft toward you or enters your reach.
 - **Strike the Fool:** Fulfilled when the Foil makes an attack roll against you.
 - **Ignore the Fool:** Fulfilled when the Foil attacks or targets another creature while able to perceive you.
 - **Show Your Hand:** Fulfilled when the Foil casts a spell or activates a supernatural technique.
+
+**The Pause Before the Punchline:** The scene waits up to 1 minute for its Punchline. Each time the Foil ends a turn with the joke still waiting, it gets better: the Punchline deals an extra **`1d8` Psychic damage**, up to **`3d8`**. A new scene with the same Foil keeps the count.
 
 ### Deliver the Punchline
 **Reaction** | **Trigger:** Your Foil fulfills your declared Proposition
@@ -46,7 +48,7 @@ Answer the Foil with **one learned Punchline** matching its act (never on forced
 - **A Fine Display *(Strike the Fool)*:** If the attack misses, shift **10 feet** freely and render the Foil **Flustered** (dealing **`1d8 + key mod` Psychic** at CL 5+); if it hits, reduce damage by **`PB`**.
 - **After You, Honored Guest *(Come Closer, Pratfall)*:** Shift **10 feet** freely and force a Dexterity save: **Fail** = Foil falls **Prone** and takes **`1d6 + key mod` Bludgeoning/Psychic** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15).
 - **Applaud the Master *(Ignore the Fool)*:** Grant the targeted ally **`+2 AC`** (`+3` CL 10) or **`+2`** to its saving throw against the triggering attack/effect; if it misses/passes, the Foil becomes **Flustered**.
-- **Excellent Idea *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = Foil becomes **Flustered** and has **Disadvantage** on its next Concentration save; **Success** = no Reactions until your next turn.
+- **Excellent Idea *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = Foil becomes **Flustered** and has **Disadvantage** on its next Concentration save within 1 minute; **Success** = no Reactions until your next turn.
 
 ### Pratfall, Prop & Social Talents
 - **Ridiculous Weapon:** Proficiency with improvised weapons/props (fans, ladles, slippers, stools, bowls), using **Charisma** for attack/damage (`1d6` base -> `2d6` CL 5 -> `3d6` CL 10 -> `4d6` CL 15); once per turn on a hit, either inflict **Flustered** (Wisdom save) or shift 5 feet freely.
@@ -63,14 +65,14 @@ Answer the Foil with **one learned Punchline** matching its act (never on forced
 ### Punchlines & Prop Counters
 **Prerequisite:** CL 5+
 - **Banquet Escape *(Strike the Fool, Pratfall)*:** Shift up to **half your Speed** freely; if that carries you out of reach/range, the attack **misses outright** (otherwise reduce damage by **`2d8 + key mod`**, `3d8` CL 10, `4d8` CL 15).
-- **Thrown Slipper Rebuke *(Ignore the Fool or Show Your Hand, Ridiculous Weapon)*:** Hurl a prop (30/60 ft) for full *Ridiculous Weapon* damage plus inflict **Flustered**, cut Speed 10 ft, or let a targeted ally shift 5 ft freely.
-- **Absurd Agreement *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = **`3d8` Psychic** (`4d8` CL 10, `5d8` CL 15), `−10 ft` Speed, no Bonus Action, **Flustered**, or grant an ally **Advantage** on its next attack against the Foil.
+- **Thrown Slipper Rebuke *(Ignore the Fool or Show Your Hand, Ridiculous Weapon)*:** Hurl a prop (30/60 ft) for full *Ridiculous Weapon* damage plus inflict **Flustered**, cut Speed 10 ft for 1 minute, or let a targeted ally shift 5 ft freely.
+- **Absurd Agreement *(Show Your Hand, Mock-Praise)*:** Wisdom save: **Fail** = **`3d8` Psychic** (`4d8` CL 10, `5d8` CL 15), `−10 ft` Speed for 1 minute, no Bonus Actions for 1 minute (Wisdom save at the end of each of its turns ends it), **Flustered**, or grant an ally **Advantage** on its next attack within 1 minute.
 - **Borrowed Gesture *(Show Your Hand or Ignore the Fool, Borrowed-Role)*:** As part of the Reaction, immediately take **Dodge**, **Disengage + 10 ft**, **Help** (30 ft), or mirror half the Foil's movement.
 
 ### Setups, Roles & Acrobatics
 **Prerequisite:** CL 5+
 - **Mock-Praise Scripture *(Setup)*:** Declare **two different Propositions** on *Set the Scene*.
-- **Too Proud to Stop *(Setup, CL 7+)*:** Skipping a Punchline keeps *Set the Scene* active; the Foil's second trigger lets you deliver a Punchline **without spending your Reaction** (1/round).
+- **Too Proud to Stop *(Setup, CL 7+)*:** The first Punchline does not end the scene. When the Foil takes the bait again, you may deliver a second one **without spending your Reaction**.
 - **Painted Exit *(Pratfall, CL 7+, Bonus Action, expend Focus)*:** Move half Speed, optionally falling Prone. Pass foes freely this turn.
 - **You Meng's Borrowed Robes (*Borrowed Expression*) & Fool's Diplomacy (*Words Without Offense*):** Study 10 min for a convincing role (make a familiar foe hesitate, imposing Disadvantage on its attack); use Performance for Influence via satire/allegory.
 
@@ -87,7 +89,7 @@ Answer the Foil with **one learned Punchline** matching its act (never on forced
 ### Reductio ad Absurdum & Painted Wall, No Shade *(Punchlines)*
 **Prerequisite:** CL 10+
 - **Reductio ad Absurdum *(Show Your Hand, Mock-Praise)*:** Before the Foil's supernatural technique resolves, force a choice: **Abandon it** (unspent) **or** resolve it and immediately suffer **`6d8` Psychic damage** (`8d8` CL 15) and **Flustered**.
-- **Painted Wall, No Shade *(Come Closer or Show Your Hand)*:** Roll a Jester Check vs a Barrier/wall/terrain effect's DC to mock a **10-ft section** out of existence until the start of your next turn.
+- **Painted Wall, No Shade *(Come Closer or Show Your Hand)*:** Roll a Jester Check vs a Barrier/wall/terrain effect's DC to mock a **10-ft section** out of existence for 1 minute.
 
 ### Heroic Buffs, Masks & Court-Hermit Step
 **Prerequisite:** CL 10+
@@ -109,9 +111,9 @@ Stand lightly outside every grave rule of dignity (grounded acrobatics, impossib
 
 ### Mocking Heaven's Decree, The Whole Court Laughs & Ten-Thousand Masks
 **Prerequisite:** CL 15+
-- **Mocking Heaven's Decree (*Reductio ad Absurdum*, Reaction, 60 ft, Expend Focus, 1/LR):** When any foe activates a Domain, Realm Evolution, or 5+ CP technique, force a choice: **abandon it** **or** resolve it and take **`10d10` Psychic damage**, **Flustered**, lose its Bonus Action next turn, and suffer **Disadvantage on all rolls** until end of its next turn.
-- **The Whole Court Laughs (*Court of Words*, Reaction, Expend Focus, 1/SR):** When a Foil rolls a nat 1 or misses/fails by 5+, Charisma save: **Fail** = **`8d10` Psychic**, **Flustered**, Speed **0**, and **no Bonus Actions** until end of your next turn.
-- **Ten-Thousand Masks Procession (*Thousand Faces, One Mistake*, Action, 60-ft aura, Conc 1 min, Expend Focus, 1/LR):** Allies gain `+15 ft` Speed, Advantage vs Charmed/Frightened, and free 10-ft shifts when foes get Flustered; enemies entering/starting turn save (Wisdom) or take **`6d8` Psychic** and become **Flustered** + `−10 ft` Speed (half damage on pass).
+- **Mocking Heaven's Decree (*Reductio ad Absurdum*, Reaction, 60 ft, Expend Focus, 1/LR):** When any foe activates a Domain, Realm Evolution, or 5+ CP technique, force a choice: **abandon it** **or** resolve it and take **`10d10` Psychic damage**, and then, for 1 minute, be **Flustered**, have no Bonus Actions and suffer **Disadvantage on all rolls** (Wisdom save at the end of each of its turns ends all three).
+- **The Whole Court Laughs (*Court of Words*, Reaction, Expend Focus, 1/SR):** When a Foil rolls a nat 1 or misses/fails by 5+, Charisma save: **Fail** = **`8d10` Psychic** and, for 1 minute, **Flustered**, Speed **0** and **no Bonus Actions** (Charisma save at the end of each of its turns ends all three).
+- **Ten-Thousand Masks Procession (*Thousand Faces, One Mistake*, Action, 60-ft aura, Conc 1 min, Expend Focus, 1/LR):** Allies gain `+15 ft` Speed, Advantage vs Charmed/Frightened, and free 10-ft shifts when foes get Flustered; enemies entering/starting turn save (Wisdom) or take **`6d8` Psychic** and become **Flustered** with `−10 ft` Speed for 1 minute (half damage on pass).
 
 ---
 
@@ -121,7 +123,7 @@ Stand lightly outside every grave rule of dignity (grounded acrobatics, impossib
 **Prerequisite:** CL 17+, *Court of Words Without Offense*, fool-sage scripture | **Reaction** | **Range:** 120 ft | **Trigger:** Any foe declares an attack, harmful effect, Domain, Realm Evolution, or Secret Inheritance | **Cost:** Expend Martial Focus + 12 CP | **Use Limit:** Once per week
 Bow politely and place the foe on an impossible stage—it must immediately choose:
 - **Refuse the Role:** Abandon the triggering action entirely (cost unspent, action wasted); **or**
-- **Complete the Joke:** Resolve the effect at **half potency**, then immediately suffer **`15d10` Psychic damage**, become **Flustered** and **Stunned** until the end of your next turn, **transfer all of the target's active non-Secret buffs onto allies of your choice within 60 feet**, and let up to **3 allies** move half their Speed freely out of harm's way.
+- **Complete the Joke:** Resolve the effect at **half potency**, then immediately suffer **`15d10` Psychic damage**, become **Flustered** and **Stunned** for up to 1 minute (Wisdom save at the end of each of its turns ends both), **transfer all of the target's active non-Secret buffs onto allies of your choice within 60 feet**, and let up to **3 allies** move half their Speed freely out of harm's way.
 
 ---
 
@@ -137,7 +139,7 @@ Choose a willing ally in range to play the Fool. For *Come Closer*, *Strike the 
 
 ### A Joke That Takes a Moment *(Heavenly Emperor Realm, CL 31+)*
 **At the start of your turn** | **Range:** 120 ft | **Cost:** 10 CP
-Before *Set the Scene* expires, choose a Foil in range that fulfilled none of its Propositions. It makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Flustered until your next turn. On a success it takes half damage only. You may immediately *Set the Scene* with that Foil for free.
+Choose a Foil in range whose scene is still waiting and tell the joke yourself. This counts as your Punchline. The Foil makes a **Wisdom save**. On a failure it takes `30d10` Psychic damage and is Flustered. On a success it takes half damage only. You may immediately *Set the Scene* with that Foil for free.
 
 ---
 

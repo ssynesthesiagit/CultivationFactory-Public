@@ -129,6 +129,96 @@
       5
      ]
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "to": "actor",
+    "actor": "soft_clay",
+    "limit": "none",
+    "name": "Soft Clay",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not clay_feet"
+      ],
+      "effects": [
+       {
+        "type": "ongoing",
+        "condition": "clay_feet",
+        "condition_label": "Clay feet: Speed halved",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "parent_condition": "soft_clay",
+        "rule": {
+         "speed_halved": true
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "not clay_skin"
+        ],
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "clay_skin",
+          "condition_label": "Clay skin: −2 AC",
+          "applies_to": "target",
+          "duration": "one_minute",
+          "parent_condition": "soft_clay",
+          "ac": -2,
+          "rule": {}
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "not clay_hands"
+          ],
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "clay_hands",
+            "condition_label": "Clay hands: Disadvantage on attack rolls",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "parent_condition": "soft_clay",
+            "rule": {
+             "attacks_have": "DISADVANTAGE"
+            }
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "if_target_state",
+            "states": [
+             "not silenced"
+            ],
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "silenced",
+              "applies_to": "target",
+              "duration": "one_minute",
+              "parent_condition": "soft_clay"
+             }
+            ],
+            "otherwise": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -474,19 +564,40 @@
       ]
      },
      {
-      "type": "state",
+      "type": "if_target_state",
+      "states": [
+       "not soft_clay"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "soft_clay",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "clay_hands",
+      "condition_label": "Clay hands: Disadvantage on attack rolls",
       "applies_to": "target",
-      "name": "Fused hands",
+      "duration": "one_minute",
+      "parent_condition": "soft_clay",
       "rule": {
        "attacks_have": "DISADVANTAGE"
-      },
-      "duration": "until_end_of_its_next_turn"
+      }
      },
      {
       "type": "condition",
-      "applies_to": "target",
       "condition": "no_opportunity_attacks",
-      "duration": "until_end_of_its_next_turn"
+      "applies_to": "target",
+      "duration": "one_minute",
+      "parent_condition": "soft_clay"
      }
     ],
     "on_success": [
@@ -530,7 +641,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "restrained",
-        "duration": "until_end_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_success": []
@@ -622,27 +737,26 @@
           ]
          },
          {
-          "type": "state",
-          "applies_to": "target",
-          "name": "Loosened",
-          "rule": {
-           "resistance_lost": [
-            "ACID",
-            "BLUDGEONING",
-            "COLD",
-            "FIRE",
-            "FORCE",
-            "LIGHTNING",
-            "NECROTIC",
-            "PIERCING",
-            "POISON",
-            "PSYCHIC",
-            "RADIANT",
-            "SLASHING",
-            "THUNDER"
-           ]
-          },
-          "duration": "until_start_of_its_next_turn"
+          "type": "if_target_state",
+          "states": [
+           "not soft_clay"
+          ],
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "soft_clay",
+            "applies_to": "target",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1,
+             "concentration": false
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
+           }
+          ]
          }
         ],
         "on_success": [
@@ -771,7 +885,9 @@
    "feet": 90
   },
   "duration": {
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -956,16 +1072,27 @@
       ]
      },
      {
-      "type": "condition",
-      "applies_to": "target",
-      "condition": "incapacitated",
-      "duration": "until_end_of_its_next_turn"
-     },
-     {
-      "type": "speed",
-      "becomes": 10,
-      "applies_to": "target",
-      "duration": "until_end_of_its_next_turn"
+      "type": "rider_repeat_group",
+      "name": "Wet clay",
+      "duration": "one_minute",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "incapacitated",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "speed",
+        "becomes": 10,
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
      }
     ],
     "on_success": [
@@ -980,7 +1107,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_its_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1097,27 +1224,22 @@
       ]
      },
      {
-      "type": "state",
-      "applies_to": "target",
-      "name": "Loosened",
-      "rule": {
-       "resistance_lost": [
-        "ACID",
-        "BLUDGEONING",
-        "COLD",
-        "FIRE",
-        "FORCE",
-        "LIGHTNING",
-        "NECROTIC",
-        "PIERCING",
-        "POISON",
-        "PSYCHIC",
-        "RADIANT",
-        "SLASHING",
-        "THUNDER"
-       ]
-      },
-      "duration": "until_end_of_your_next_turn"
+      "type": "if_target_state",
+      "states": [
+       "not soft_clay"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "soft_clay",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ]
      }
     ],
     "on_success": [

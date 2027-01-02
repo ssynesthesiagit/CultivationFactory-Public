@@ -252,17 +252,22 @@ def come_back(engine, actor, source):
 
 
 def return_strike(ctx, target, ranged, spec):
+    """The melee attack that brings its maker back: easier against who was crossed on this turn, or who a passage trait
+    of the maker names by its state ("open_to": "marked loosened")."""
     from .armour import shield_bonus_earning
     from .attack_provenance import grant
+    from .event_filters import _in_state
     from .path_numbers import _rows
     from .typed_executor import run_effects
 
     held = come_back(ctx.engine, ctx.actor, ctx.source)
     if held and not ranged:
+        open_to = False
         for trait in _rows(ctx.engine, ctx.actor, "passage"):
             if after := trait.get("after_strike"):
                 spec.setdefault("after_attack", []).append(lambda hit, rows=after: run_effects(ctx, rows))
-        if ctx.actor.turn_flags.get("crossed:" + target.entity_id) == held.instance_id:
+            open_to = open_to or bool(trait.get("open_to")) and _in_state(ctx.engine, ctx.actor, target, trait["open_to"])
+        if open_to or ctx.actor.turn_flags.get("crossed:" + target.entity_id) == held.instance_id:
             grant(spec, target, held.source_definition_id, -shield_bonus_earning(ctx.engine, target))
             return True
     return False

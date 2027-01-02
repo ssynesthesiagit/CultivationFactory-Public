@@ -51,6 +51,8 @@ def create_patch(engine: Any, *, owner_id: str, source: str, center: Any,
         profile["closed_to"] = effect["only"]
     if effect.get("becomes"):
         profile["becomes"] = copy.deepcopy(effect["becomes"])
+    if effect.get("with_area"):
+        profile["with_area"] = effect["with_area"]
     duration = effect.get("duration") or {}
     duration = {} if duration == "concentration" else duration
     if duration.get("kind") == "until_end_of_your_next_turn":
@@ -354,7 +356,8 @@ def ground_trail(ctx: Any, effect: dict[str, Any]) -> None:
     from .save_context import pick
 
     engine, actor = ctx.engine, ctx.actor
-    ground = {(cell.x, cell.y): cell for zone in zones.owned(engine, actor, effect["from"]) for cell in zone.affected_cells}
+    areas = zones.owned(engine, actor, effect["from"])
+    ground = {(cell.x, cell.y): cell for zone in areas for cell in zone.affected_cells}
     foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)]
     name, trail = str(effect.get("name") or ctx.action.display_name), []
     for number in range(1, effect["squares"] + 1):
@@ -368,8 +371,10 @@ def ground_trail(ctx: Any, effect: dict[str, Any]) -> None:
             break
         trail.append(ways[chosen[0]])
         ground[(trail[-1].x, trail[-1].y)] = trail[-1]
-    if trail:
-        create_patch(engine, owner_id=actor.entity_id, source=ctx.source, center=trail[0], radius_ft=0, cells=trail, numbers=ctx.numbers, effect=effect)
+    if trail:  # it lasts as long as the area it grows out of
+        root = next(zone for zone in areas if any(abs(cell.x - trail[0].x) <= 1 and abs(cell.y - trail[0].y) <= 1 for cell in zone.affected_cells))
+        create_patch(engine, owner_id=actor.entity_id, source=ctx.source, center=trail[0], radius_ft=0, cells=trail, numbers=ctx.numbers,
+                     effect={**effect, "with_area": root.trigger_profile.get("with_area") or root.zone_id})
 
 
 def change_ground(ctx: Any, effect: dict[str, Any]) -> None:

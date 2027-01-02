@@ -3,9 +3,7 @@ Vein Strain and what it costs, Overdraw, Black Trace's Mark, and "cannot take Re
 against you" (Sting, Heavy-Gold Rebuke).
 
 mind wave-2 additions (owned characters other than Tabik Damu who also have Unmaking): Bitter Release (bigger Overdraw
-damage against an already-hurting target), Wound That Refuses (a
-healing lock on a Ruin Channel or Black Trace hit) and Last Inch Control (a save to trade a Black Vein Strain for
-self-damage).
+damage against an already-hurting target) and Last Inch Control (a save to trade a Black Vein Strain for self-damage).
 
 Ruin damage is Force here (the Aspect's default choice when a talent is learned). Self-damage from Unmaking is its own
 type ("RUIN"), which nothing resists and Temporary HP does not absorb.
@@ -154,10 +152,8 @@ def _can_pay_cp(actor: Any, amount: int) -> bool:
 
 def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:
     """Whether a damage/modifier source is one of this actor's Unmaking talents (a catalog action of the Way of Unmaking, or a
-    packet derived from one: "<action id>.overdraw", "wound_that_refuses:<actor id>")."""
+    packet derived from one: "<action id>.overdraw")."""
     text = str(source_id or "")
-    if text == f"wound_that_refuses:{actor.entity_id}":
-        return True
     while text:
         action = engine.action_catalog.get(text) or next(  # an event line of a talent names the talent, not its button
             (row for row in engine.action_catalog.values() if row.owner_id == actor.entity_id and row.source_definition_id.endswith(f".{text}")), None)
@@ -168,20 +164,6 @@ def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:
             return False
         text = text.rsplit(".", 1)[0]
     return False
-
-
-def _wound_that_refuses(ctx: Any, target: Any, kinds: set[Any]) -> None:
-    """Wound That Refuses: after you damage a creature with Ruin Channel or Black Trace (including Unbound Trace), it
-    cannot regain HP until the start of your next turn; if it already had healing denial from one of your Unmaking talents,
-    until the end of your next turn instead."""
-    if "wound_that_refuses" not in kinds or not ("RUIN_CHANNEL" in ctx.source or "BLACK_TRACE" in ctx.source):
-        return
-    already = any(m.target_field == "healing_reduction" and my_unmaking_source(ctx.engine, ctx.actor, m.source_definition_id)
-                  for m in target.modifiers.values())
-    until = f"END_OF_SOURCE_TURN_AT:{int(ctx.actor.turns_started) + 1}" if already else "START_OF_SOURCE_NEXT_TURN"
-    ctx.engine._add_modifier(target, f"wound_that_refuses:{ctx.actor.entity_id}", "healing_reduction", "ADD", "none", "ALWAYS", expires_on=until)
-    ctx.rider(f"Wound That Refuses: {target.display_name} cannot regain HP until the {'end' if already else 'start'} of your next turn"
-              + (" (it already had healing denial from your Unmaking)." if already else "."))
 
 
 def _action_events(engine: Any, source: str) -> list[Any]:
@@ -266,8 +248,6 @@ def after_unmaking_damage(ctx: Any, target: Any) -> None:
         ctx.engine._remove_condition(target, mark_id, ctx.source)
         ctx.engine._commit_damage(target, pb, "FORCE", f"{ctx.source}.black_trace_mark", ctx.actor.entity_id, None, reaction_depth=0)
     kinds = _kinds(ctx.engine, ctx.actor)
-    if target.active:
-        _wound_that_refuses(ctx, target, kinds)
     ready = any(c.condition_id == OVERDRAW for c in ctx.actor.conditions.values())
     bloodied = target.active and target.current_hp * 2 <= target.maximum_hp
     if ready and "execution" in kinds and bloodied and not ctx.actor.turn_flags.get("overdrawn") and _can_pay_cp(ctx.actor, 2) \

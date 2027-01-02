@@ -2,11 +2,11 @@
 // build_condition_readings). From combat/rules/typed_conditions.json and
 // combat/condition_text.py; never mechanics of its own. Regenerate, never hand-edit.
 export const MARK_DURATIONS = {
-  "tension mark": "until_end_of_your_next_turn",
-  "thread line": "until_end_of_your_next_turn",
-  "fracture mark": "until_end_of_your_next_turn",
-  "faultline mark": "until_end_of_your_next_turn",
-  "burden mark": "until_end_of_your_next_turn",
+  "tension mark": "one_minute",
+  "thread line": "one_minute",
+  "fracture mark": "one_minute",
+  "faultline mark": "one_minute",
+  "burden mark": "one_minute",
   "shadow mark": "until_start_of_your_next_turn"
 };
 
@@ -35,7 +35,7 @@ export const CONDITION_READINGS = {
   ],
   "auspice_moving_star": [
     "Advantage vs Incapacitated, Paralyzed, Stunned, and Unconscious.",
-    "Release: Instantly end or ignore one of those conditions until the end of your next turn (usable even while Incapacitated)."
+    "Release: Instantly end one of those conditions and ignore it for 1 minute (usable even while Incapacitated)."
   ],
   "auspice_red_thread": [
     "Bonus to saves equal to conscious allies within 5 feet (max PB).",
@@ -46,7 +46,7 @@ export const CONDITION_READINGS = {
   ],
   "battered": [
     "A Special Attack made with a melee weapon, unarmed strike, natural weapon, or thrown weapon.",
-    "On a hit, the target becomes Battered until the end of your next turn."
+    "On a hit, the target becomes Battered for 1 minute."
   ],
   "battle_rhythm": [
     "Advantage on Dexterity saving throws."
@@ -75,7 +75,7 @@ export const CONDITION_READINGS = {
   ],
   "buried": [
     "A Sand-specific state—target's Speed is reduced by 10 feet, it cannot benefit from invisibility against creatures seeing the clinging sand, and it has Disadvantage on Dexterity saves against being knocked Prone or moved.",
-    "(Some talents upgrade Buried to Restrained.)"
+    "(Some talents upgrade Buried to Restrained.) Buried lasts up to 1 minute, with a Strength save at the end of each of its turns."
   ],
   "burning": [
     "The target takes Fire damage equal to the creator's PB at the start of each of its turns until the start of the creator's next turn (or until extinguished as an Action/submersion if longer)."
@@ -87,17 +87,17 @@ export const CONDITION_READINGS = {
     "It can't teleport willingly, but can be teleported against its will."
   ],
   "captivated": [
-    "A Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other than you, and takes 1d8 Psychic damage (2d8 CL 10, 3d8 CL 15) the first time each turn it targets anyone other than you."
+    "For up to 1 minute (a Wisdom save at the end of each of its turns ends it), a Captivated creature has Disadvantage on Perception checks to notice anyone other than you, cannot make Opportunity Attacks against anyone other than you, and takes 1d8 Psychic damage (2d8 CL 10, 3d8 CL 15) the first time each turn it targets anyone other than you."
   ],
   "chain_of_misfortune": [
-    "Chain of Misfortune (Curse, Action, 60 ft, Conc 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 8d8 Psychic (10d8 CL 15), strip Reactions, or knock Prone."
+    "Chain of Misfortune (Curse, Action, 60 ft, 1 min, 6 CP): Charisma save: Fail = first time each round the foe misses, fails a save/check, or falls Prone, deal 8d8 Psychic (10d8 CL 15), strip Reactions, or knock Prone."
   ],
   "charmed": [
     "The target cannot willingly attack the charmer or target the charmer with harmful abilities or effects, and the charmer has Advantage on social checks against it.",
     "Outside combat, harming a Charmed target ends the effect; in combat, damaging a Charmed target grants it a repeat Wisdom saving throw rather than breaking automatically unless the ability specifies peaceful pacification (see Way of Beauty)."
   ],
   "choke_hold": [
-    "Target cannot breathe, speak, or supply Verbal components; consecutive rounds choke it for +1 temporary Exhaustion per turn (clears once able to breathe)."
+    "As long as you hold it, the target cannot breathe, speak, or supply Verbal components; each further turn you apply it chokes it for +1 temporary Exhaustion (clears once able to breathe)."
   ],
   "clearsight": [
     "Your Darkness neither harms nor hinders it."
@@ -210,6 +210,10 @@ export const CONDITION_READINGS = {
     "- Elemental Gut: Pick Acid, Cold, Fire, Lightning, Necrotic, Poison, or Thunder matching the Satiety source to gain Resistance to that type while the Mantle holds (limited to the first matching hit each round at GM discretion if the source's link is faint).",
     "- Deep Nourishment: On activation, clear one nonmagical hunger, thirst, forced-march, or travel-fatigue penalty short of Exhaustion; while active, gain Advantage on Constitution saves against Exhaustion from travel, starvation, thirst, exposure, disease, or hostile terrain.",
     "- Demon-Beast Course: When fueling the Mantle with demon-beast Satiety, pick two basic Mantle benefits suited to the beast instead of one, and gain 1 Impurity when the Mantle ends unless another talent alters it.",
+    "- Eaten Is Eaten: While your Mantle burns, every hit of yours takes a bite.",
+    "For 1 minute the target's Hit Point maximum falls by the damage of that hit, and bites add up.",
+    "No healing gives back what was eaten.",
+    "When a bitten enemy drops to 0 Hit Points, you gain 1 Satiety.",
     "- Cultivator Course: When fueling the Mantle with Forbidden Satiety from a Forbidden Hunger talent, choose one basic Mantle benefit fitting the consumed cultivator's Path or known Aspect (further enhanced by Forbidden Hunger talents)."
   ],
   "disarmed": [
@@ -246,13 +250,13 @@ export const CONDITION_READINGS = {
     "It has Disadvantage on the next Wisdom saving throw it makes against one of your Spirit Awakening features."
   ],
   "drowsy": [
-    "Aspect-specific state lasting until the end of your next turn: cannot take Reactions, Speed reduced by 10 feet, and Disadvantage on its next Perception check or Concentration save."
+    "Aspect-specific state lasting 1 minute, with a Wisdom save at the end of each of the creature's turns to end it: cannot take Reactions, Speed reduced by 10 feet, and Disadvantage on Perception checks and Concentration saves."
   ],
   "drunken_dazed": [
     "It can't take Reactions."
   ],
   "dug_in": [
-    "On a hit, gain Resistance to the next Bludgeoning, Piercing, or Slashing damage instance the target deals to you before your next turn."
+    "On a hit, gain Resistance to the next Bludgeoning, Piercing, or Slashing damage instance the target deals to you within 1 minute."
   ],
   "exhaustion": [
     "Tracked in cumulative levels.",
@@ -280,7 +284,7 @@ export const CONDITION_READINGS = {
     "- Ledger Override (1/turn, no action): Immediately grant any ally within 60 feet a free Release benefit of an Auspice you know without expending or breaking their active Auspice."
   ],
   "flustered": [
-    "Aspect-specific state lasting until the start of your next turn: cannot take Reactions, and has Disadvantage on its next attack roll or ability check (Disadvantage ends after that roll, no-Reactions lasts the full round)."
+    "Aspect-specific state lasting 1 minute: cannot take Reactions (a Wisdom save at the end of each of its turns ends this), and has Disadvantage on its next attack roll or ability check within that minute."
   ],
   "formation_cp_locked": [
     "It can't spend CP on Reactions, Counter effects or defensive Aspect effects."
@@ -326,7 +330,7 @@ export const CONDITION_READINGS = {
     "It may spend an Action to make a Strength (Athletics) or Dexterity (Acrobatics) check against the grappler's Save DC to escape."
   ],
   "heat_pressure": [
-    "Each time you create or ignite Molten Terrain, you build Heat Pressure (lasts until the end of your next turn), empowering eruption talents with wider radii or extra Burning damage."
+    "Each time you create or ignite Molten Terrain, you build Heat Pressure (lasts 1 minute), empowering eruption talents with wider radii or extra Burning damage."
   ],
   "heaven_divided_stilled": [
     "It can't take Reactions.",
@@ -395,7 +399,7 @@ export const CONDITION_READINGS = {
     "The target cannot be seen by ordinary sight; its attack rolls have Advantage, and attack rolls against it have Disadvantage, though neither applies against a creature that can see it anyway."
   ],
   "jinxed_name": [
-    "Jinxed Name (Curse, Action, Conc 1 min): Charisma save: Fail = subtract 1d4 (1d6 CL 10) from one roll per round (repeats save end of turn); Success = −1d4 on next roll."
+    "Jinxed Name (Curse, Action, 1 min): Charisma save: Fail = subtract 1d4 (1d6 CL 10) from one roll per round (repeats save end of turn); Success = −1d4 on next roll."
   ],
   "karma_sovereign": [
     "Karma-Sovereign Incarnation (Court Arbiter Apex — Grounded).",
@@ -490,7 +494,7 @@ export const CONDITION_READINGS = {
   "pinning_volley": [
     "Pinning Volley (Blitz).",
     "Requires: CL 5+.",
-    "Hitting the same enemy 2+ times in one Barrage forces a Dexterity save: Fail = Restrained (pinned to terrain/armor) until the start of your next turn; Success = Speed halved."
+    "Hitting the same enemy 2+ times in one Barrage forces a Dexterity save: Fail = Restrained (pinned to terrain/armor) for up to 1 minute, with a new save at the end of each of its turns, and one shaft stays in; Success = Speed halved until the start of your next turn."
   ],
   "poisoned": [
     "The target has Disadvantage on attack rolls and ability checks."
@@ -516,7 +520,7 @@ export const CONDITION_READINGS = {
     "Active Defense and Blockade reduce forced movement by 10 feet and grant Advantage vs Prone until your next turn."
   ],
   "second_answer": [
-    "Shield of the Second Answer (Prereq: Greater Deflect, CL 12+): When Active Defense causes a miss, leave a shimmering echo that automatically applies Active Defense (and 1 Deflect) to the next attack against that creature for 0 Reactions (1/round)."
+    "Shield of the Second Answer (Prereq: Greater Deflect, CL 12+): When Active Defense causes a miss, leave a shimmering echo that automatically applies Active Defense (and 1 Deflect) to the next attack against that creature within 1 minute for 0 Reactions (1/round)."
   ],
   "shadow_mantle": [
     "Shadow Mantle (Bonus Action, Conc 1 min, 3 CP): Gain +2 AC, Resistance to Psychic and Necrotic, Advantage on Stealth, Disadvantage on Opportunity Attacks against you, and clear sight through ordinary Darkness."
@@ -533,7 +537,7 @@ export const CONDITION_READINGS = {
     "It can't teleport, and can't be teleported or summoned."
   ],
   "sickened": [
-    "Aspect-specific state lasting until the start of your next turn unless stated otherwise: Disadvantage on Constitution checks and Concentration saves, and all HP restored is halved (stacks cleanly with Poisoned)."
+    "Aspect-specific state lasting 1 minute, with a Constitution save at the end of each of the creature's turns to end it: Disadvantage on Constitution checks and Concentration saves, and all HP restored is halved (stacks cleanly with Poisoned)."
   ],
   "silenced": [
     "The target cannot speak, use Verbal components, or activate voice, roar, song, or spoken-word abilities."
@@ -545,8 +549,11 @@ export const CONDITION_READINGS = {
     "Its Speed is 0."
   ],
   "smothered": [
-    "A Smothered creature cannot take Reactions, has Disadvantage on Concentration saves, cannot gain Temporary HP, and reduces all healing received by twice your PB.",
-    "Lasts until the start of your next turn unless stated otherwise."
+    "For 1 minute a Smothered creature cannot take Reactions, has Disadvantage on Concentration saves, cannot gain Temporary HP, and reduces all healing received by twice your PB.",
+    "The soot only comes up in clean air: at the end of each of its turns the creature makes a Constitution save to end it, but it gets no save while it stands in Ash Terrain."
+  ],
+  "soft_clay": [
+    "It has no Resistance to Acid, Bludgeoning, Cold, Fire, Force, Lightning, Necrotic, Piercing, Poison, Psychic, Radiant, Slashing and Thunder damage."
   ],
   "sovereign_iron_body": [
     "Sovereign Iron-Body Zenith (Sovereign Iron-Body Incarnation — Grounded Martial Mastery).",
@@ -560,7 +567,7 @@ export const CONDITION_READINGS = {
     "- Once per turn, unleash One-Inch Heavenquake as a Bonus Action without expending Focus."
   ],
   "speech_knot": [
-    "Con save when target next tries to speak/use a Verbal component before your next turn—on fail, speech stutters and the Verbal ability fails (action/CP not wasted, must switch action or stop)."
+    "Con save when target next tries to speak/use a Verbal component within 1 minute—on fail, speech stutters and the Verbal ability fails (action/CP not wasted, must switch action or stop)."
   ],
   "star_scraper_line": [
     "Its ranged attack rolls have Disadvantage."
@@ -645,7 +652,7 @@ export const CONDITION_READINGS = {
     "Duration: 1 minute (no Concentration).",
     "Cost: 10 CP.",
     "Use Limit: Once per Long Rest.",
-    "Flash-freeze every surface, liquid, and wall within 120 feet into one continuous Frost Lattice: - All enemies inside make a Constitution save on activation: Fail = 15d10 Cold/Piercing damage (ignores Resistance) and Petrified in living crystal for 1 minute (repeat Con save at end of each turn, allies may also break the ice); Success = 5d10 Cold and Speed halved.",
+    "Flash-freeze every surface, liquid, and wall within 120 feet into one continuous Frost Lattice: - All enemies inside make a Constitution save on activation: Fail = 15d10 Cold/Piercing damage (ignores Resistance) and Petrified in living crystal for 1 minute (repeat Con save at end of each turn, allies may also break the ice); Success = 5d10 Cold and Speed halved for 1 minute.",
     "- For 1 minute foes inside bear your Fracture Mark and need a Charisma save to teleport.",
     "As a Bonus Action, blast enemies in a 5-ft radius within 120 ft for 5d8 Cold."
   ]

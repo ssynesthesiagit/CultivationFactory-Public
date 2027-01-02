@@ -84,3 +84,10 @@ def test_what_it_prepared_twice_for_nothing_it_does_not_prepare_again():
         return Craft(ctx).ability(next(c for c in ctx.legal_candidates if c.source_definition_id == "stance"))["setup"]
     with pytest.MonkeyPatch.context() as monkey:
         assert [worth(n, monkey) for n in range(4)] == [10, 5, 0, 0]
+
+
+def test_a_hindrance_without_a_roll_is_worth_to_a_master_what_it_says():
+    arts = {"mark": {**strike(4), "hit_percent": 100, "attack_bonus": None, "range": 60, "control": 6}}
+    ctx = apart(5, arts); laid = next(c for c in ctx.legal_candidates if c.source_definition_id == "mark")
+    sheet = Worth(ctx).ability(laid)["control"]
+    assert sheet > 0 and Craft(ctx).ability(laid)["control"] == pytest.approx(sheet)

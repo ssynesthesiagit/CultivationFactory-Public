@@ -172,7 +172,7 @@
        "kind": "incoming_attack",
        "next": true
       },
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "next_damage_taken_bonus",
@@ -195,7 +195,7 @@
         8
        ]
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -214,7 +214,9 @@
    "feet": 5
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -236,24 +238,40 @@
         "type": "ac_bonus",
         "applies_to": "target",
         "flat": 1,
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      },
      {
-      "label": "Next physical hit reduced",
+      "label": "One physical hit each round reduced",
       "effects": [
        {
         "type": "damage_reduction",
         "applies_to": "target",
         "formula": "pb",
-        "next": true,
         "damage_types": [
          "bludgeoning",
          "piercing",
          "slashing"
         ],
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "once_per_round": true,
+        "hardens": 1,
+        "max_cl": 9
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "duration": "one_minute",
+        "once_per_round": true,
+        "hardens": 2,
+        "min_cl": 10
        }
       ]
      },
@@ -264,7 +282,7 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "fitted_armor",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "condition_data": {
          "rule": {
           "forced_movement_ft": -5
@@ -613,7 +631,9 @@
    "feet": 5
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": {
    "kind": "ally_or_self"
@@ -634,8 +654,22 @@
       "applies_to": "target",
       "roll": "damage",
       "amount": "pb",
-      "consume": "next",
-      "duration": "until_start_of_your_next_turn"
+      "once_per_turn": "set_edge",
+      "consume": "until_expiry",
+      "hardens": 1,
+      "duration": "one_minute",
+      "max_cl": 9
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "damage",
+      "amount": "pb",
+      "once_per_turn": "set_edge",
+      "consume": "until_expiry",
+      "hardens": 2,
+      "duration": "one_minute",
+      "min_cl": 10
      }
     ]
    }
@@ -812,7 +846,7 @@
         "type": "ac_bonus",
         "applies_to": "target",
         "amount": -2,
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -872,7 +906,7 @@
           "type": "ac_bonus",
           "applies_to": "target",
           "amount": -2,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ],
         "on_success": [
@@ -1319,7 +1353,7 @@
       "type": "condition",
       "condition": "keen_edge",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "condition_data": {
        "label": "Edge Before Blood: the first hit ignores Resistance",
        "rule": {
@@ -1625,11 +1659,11 @@
     ],
     "options": [
      {
-      "label": "Until your next turn",
+      "label": "The plain Temper",
       "effects": []
      },
      {
-      "label": "Forge-Fitted Armor (1 minute)",
+      "label": "Forge-Fitted Armor",
       "cost": [
        [
         {
@@ -1729,11 +1763,11 @@
     ],
     "options": [
      {
-      "label": "Until your next turn",
+      "label": "The plain Temper",
       "effects": []
      },
      {
-      "label": "Forge-Fitted Weapon (1 minute)",
+      "label": "Forge-Fitted Weapon",
       "cost": [
        [
         {
@@ -2184,13 +2218,13 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "no_opportunity_attacks",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "speed",
       "applies_to": "target",
       "amount": -10,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -2406,7 +2440,7 @@
        "acid"
       ],
       "next": true,
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "formula": "pb",
       "max_cl": 9
      },
@@ -2420,7 +2454,7 @@
        "acid"
       ],
       "next": true,
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "formula": "pb*2",
       "min_cl": 10
      }
@@ -2443,7 +2477,7 @@
        "acid"
       ],
       "next": true,
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "formula": "pb",
       "max_cl": 9
      },
@@ -2457,7 +2491,7 @@
        "acid"
       ],
       "next": true,
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "formula": "pb*2",
       "min_cl": 10
      }
@@ -2480,7 +2514,7 @@
        "acid"
       ],
       "next": true,
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "formula": "pb",
       "max_cl": 4
      },
@@ -2502,7 +2536,7 @@
            "acid"
           ],
           "next": true,
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "formula": "pb",
           "max_cl": 9
          },
@@ -2516,7 +2550,7 @@
            "acid"
           ],
           "next": true,
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "formula": "pb*2",
           "min_cl": 10
          }
@@ -2535,7 +2569,7 @@
            "acid"
           ],
           "next": true,
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "formula": "pb",
           "max_cl": 9
          },
@@ -2549,7 +2583,7 @@
            "acid"
           ],
           "next": true,
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "formula": "pb*2",
           "min_cl": 10
          }
@@ -4219,7 +4253,7 @@
         "roll": "damage",
         "amount": "2d8",
         "consume": "next",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -4329,7 +4363,7 @@
        {
         "type": "suppress_item",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }

@@ -6,6 +6,7 @@ settings, friendly reactions and walks that lead nowhere from being repeated.
 """
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any, Callable, NamedTuple
 
 from .relation_models import is_foe, opposed
@@ -15,7 +16,7 @@ from .gate2_grid import SquareGrid
 from .gate2_runtime_models import CandidateKind, Position
 from .read_queries import invariant_query, shared_query
 from .knowledge_policy import enabled, roster
-from .rider_value import LASTING_KINDS, _level_eligible, damage_against, estimate_rider_utility, stays
+from .rider_value import EXPECTED_HARM, FULL_SHELTER, LASTING_KINDS, _level_eligible, damage_against, estimate_rider_utility, sheltered, stays
 from .settings_service import is_setting_action
 from .lighting import darkness_maker
 from .action_text import way_out
@@ -51,6 +52,11 @@ def boost(info, strike):
 def _ends_this_turn(row):
     duration = row.get("duration")
     return (duration.get("kind") if isinstance(duration, dict) else duration) == "until_end_of_turn"
+
+
+def _spent_soon(row):
+    """It is gone with this turn or with the next roll: it belongs before a strike."""
+    return _ends_this_turn(row) or (row.get("roll_target") or {}).get("next")
 
 
 def _effects(rows):
@@ -678,7 +684,7 @@ def _spending_and_style(action, typed, effects, actor):
         if effect.get("event") == "own_hit" and effect.get("of") and action.target_kind == "SELF":
             from .factory_compiler import _expected_damage
             details["on_hit"] = [effect["of"], _expected_damage(effect["effects"], typed["numbers"])]
-        if _ends_this_turn(effect) and effect.get("roll_target"):
+        if effect.get("roll_target") and _spent_soon(effect):
             theirs, rolled = effect.get("applies_to") == "target", effect["roll_target"]["kind"]
             details["roll"] = {(False, "attack", "advantage"): "attack", (True, "incoming_attack", "advantage"): "attack",
                                (True, "save", "disadvantage"): "save"}.get((theirs, rolled, kind), "no strike")
@@ -931,7 +937,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     from . import loadout
     from .prepared_actions import READY, best_blow
     from .turn_uses import _offered_while_the_state_lasts
-    actions, locked, bursts = {}, {}, _bursts(engine, actor)
+    actions, locked, opens, bursts = {}, {}, {}, _bursts(engine, actor)
     from .event_filters import _in_state, fits
     overflow = {}
     for row in engine.typed_passive_rows.get(actor.entity_id, ()):
@@ -948,6 +954,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     hidden = loadout.hidden(engine, actor)
     sources = dict.fromkeys((*actor.action_ids, *offered))
     withstood = _withstood(engine, actor, foes)
+    suffered = dict.fromkeys(EXPECTED_HARM, 0) | _suffered(engine, actor, allies)
     payouts = _mark_payouts(engine, sources.keys())
     judges = [(owner, row) for owner in engine.state.actors.values() if owner.active for row in engine.typed_passive_rows.get(owner.entity_id, ())
               if row["block"] == "on_event" and row["event"] == "creature_acts"]
@@ -1074,6 +1081,11 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     style["echo_limit"] = [store["radius_ft"], store["divisor"], store["cap"]]
             if kinds <= {"remove_condition", "extra_targets", "end_areas"} and any(e["type"] == "remove_condition" and e["applies_to"] == "self" and str(e.get("condition")).startswith("state.") for e in effects):
                 style["too_late"] = True  # it only puts down what its user put up
+            stays_on = [e for e in effects if e["type"] in LASTING_KINDS - {"extra_targets"} and "records" not in e]
+            if not damage and stays_on and all(map(sheltered, stays_on)):
+                met = suffered.keys() & set().union(*map(sheltered, stays_on))
+                control = max(control, *(round(FULL_SHELTER * sum(suffered.get(kind, 0) for kind in sheltered(e))) for e in stays_on if e["type"] != "advantage"), 0) if met else 0
+                style.update({"for_willing": True} if met else {"too_late": True})  # from what no enemy here has shown, nobody needs shelter
             if kinds & {"veil", "pass_mark", "unvisited_step"}:
                 control = max(control, 3 if "veil" in kinds else 2)
             if "release_harm" in kinds:
@@ -1125,6 +1137,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if overflow:
                 style["avoids_loss"] = sum(min(1, n / excess) * loss for k, n in action.costs
                                            if k in overflow for excess, loss in [overflow[k]])
+            given = [e for e in effects if e.get("applies_to") == "target"]
+            if aid in offered and action.target_kind == "HOSTILE_ENTITY":
+                opens[aid] = leaves
             actions[aid] = {
                 **style, "origin": typed.get("source"), "conditional": _offered_while_the_state_lasts(engine, actor, None, action) is False,
                 **_modifier_limit(engine, actor, typed, effects),
@@ -1151,7 +1166,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **(stuck.outlook(engine, actor, (action.parameters.get("blessing") or {}).get("giver")) if "pull_stuck" in kinds or "pull_free" in kinds else {}),
                 **(sideways_fall.outlook(engine, actor, fall) if (fall := next((e for e in effects if e["type"] == "fall_sideways"), None)) else {}),
                 **({"passenger": "boards" if any(e.get("into") for e in effects) else True} if any(e.get("passenger") for e in effects) else {}),
-                **({"frees": chance} if (chance := way_out(engine, actor, action)) else {}),
+                **({"frees": out[0], "own_life": out[1]} if (out := way_out(engine, actor, action))[0] else {}),
                 **({"lets_go": not any(creature_attachment.carrier(engine, other) and actor in (other, creature_attachment.carrier(engine, other)) and other.concentration
                                        for other in engine.state.actors.values())} if "climb_out" in kinds else {}),
                 **({"quiets": sum(relation(engine, actor, engine.state.actors[one]) == ALLY and engine.state.actors[one].active for one in _before(engine, actor, giver))}
@@ -1168,7 +1183,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     for e in effects) else {}),
                 **({"puts": _stranded(engine, foes, strand["distance_ft"])} if (strand := next((e for e in effects if e.get("strand")), None)) else {}),
                 **({"lays_down": True} if any(e["type"] == "remove_condition" and e.get("applies_to") == "self" for e in effects) and harms_nobody(engine, actor) else {}),
-                **({"for_willing": True} if typed.get("unwilling_save") and not any(e.get("strand") for e in effects) else {}),  # an Aegis: a gift, no gain on a foe
+                **({"for_willing": True} if typed.get("unwilling_save") and not any(e.get("strand") for e in effects) or not damage and given and (
+                    any((e.get("rule") or {}).get("condition_immunities") for e in given) or {e["type"] for e in given} <= {"if_condition", "remove_condition", "read_creature"}) else {}),  # an Aegis, a cleansing, a look at its blood: no gain on a foe
                 "non_damage_zone": non_damage_zone,
                 **({"searches": True} if action.parameters.get("stealth") == "search" and any(
                     veil(engine, actor, foe, search=True) for foe in enemies(engine, actor)) else {}),
@@ -1287,12 +1303,25 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                         locked.setdefault(need, []).append(aid)
         if locked and (foes or under_fire):
             _followups(engine, actor, actions, offered, locked, foes, known_actors)
-    # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
+    # Some own arts ask for a target that is held, marked or on the ground: what brings an enemy there is worth half of the best of them.
+    asks = {}
+    for aid, info in actions.items():
+        needs = engine.action_catalog[aid].parameters
+        need, words = needs.get("target_requires_condition") or (), needs.get("target_requires_state") or ()
+        for state in [*([need] if isinstance(need, str) else need),
+                      *("condition:typed." + word for line in ([words] if isinstance(words, str) else words) for word in line.split("|"))]:
+            asks[state] = max(asks.get(state, 0), info["damage"] + info["control"])
+    for aid, leaves in opens.items():
+        actions[aid]["control"] += max((asks.get(state, 0) for state in leaves), default=0) // 2
+    # What helps the rest of this turn or the next roll (a Feint's Advantage) belongs before a strike; what ends with the turn is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
     for aid, info in actions.items():
         rows = (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects")
-        if (info.get("on_hit") and info["on_hit"][1]) or (info["control"] and rows and all(_ends_this_turn(row) for row in rows)):
-            info.update({"setup": True, "this_turn": True} if strikes - {info["economy"]} else {"control": 0, "too_late": True})
+        if (info.get("on_hit") and info["on_hit"][1]) or (info["control"] and rows and all(map(_spent_soon, rows))):
+            if strikes - {info["economy"]}:
+                info.update({"setup": True, "this_turn": True})
+            elif info.get("on_hit") or all(map(_ends_this_turn, rows)):
+                info.update({"control": 0, "too_late": True})
     # A release delivers the already aimed technique, not an empty self action.
     for aid, info in actions.items():
         for row in (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects") or ():
@@ -1823,6 +1852,18 @@ def _withstood(engine, actor, foes):
         if taken(engine, engine.state.actors[foe], kind, None, None) != 1:
             found.setdefault(foe, set()).add(kind)
     return found
+
+
+def _suffered(engine, actor, allies):
+    """What this fighter has seen others bring upon its side: {kind of harm or condition: its share of all the damage}."""
+    from .target_knowledge import recent_events
+    brought = (e for e in engine.events if e.event_type in ("DAMAGE_COMMITTED", "CONDITION_APPLIED")
+               and e.actor_id not in allies and allies.intersection(e.target_ids))
+    harm = Counter()
+    for event in recent_events(engine, actor, brought):
+        what = event["payload"]
+        harm[str(what.get("damage_type") or what.get("condition_id")).rsplit(".", 1)[-1].lower()] += what.get("hp_damage") or 0
+    return {kind: amount / (harm.total() or 1) for kind, amount in harm.items()}
 
 
 def _lands(engine, actor, aid, typed, effects, withstood):

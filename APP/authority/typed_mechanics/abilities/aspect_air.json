@@ -1,4 +1,37 @@
 {
+ "AIR_BASE_WINDED": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "mark": "Winded",
+    "subject": [
+     "unmoved",
+     "before attacks",
+     "not incapacitated"
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Winded",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
  "AIR_BASE_GATHER_CURRENT": {
   "activation": {
    "economy": "bonus_action",
@@ -45,9 +78,9 @@
    ]
   },
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "target": null,
   "effects": [],
@@ -81,7 +114,7 @@
       "applies_to": "creatures_in_area",
       "name": "Air Current: Lift",
       "distance_ft": 10,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "profile": {
        "counts_as": "air current"
       },
@@ -112,7 +145,8 @@
          "fall_ignored_ft": 20
         }
        }
-      ]
+      ],
+      "at_once": 1
      }
     ]
    },
@@ -145,7 +179,7 @@
       "applies_to": "creatures_in_area",
       "name": "Air Current: Press",
       "distance_ft": 10,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "profile": {
        "counts_as": "air current"
       },
@@ -171,9 +205,10 @@
           "on_success": []
          }
         ],
-        "first_entrant": true
+        "first_each_round": true
        }
-      ]
+      ],
+      "at_once": 1
      }
     ]
    },
@@ -206,10 +241,11 @@
       "applies_to": "creatures_in_area",
       "name": "Air Current: Scatter",
       "distance_ft": 10,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "profile": {
        "counts_as": "air current"
-      }
+      },
+      "at_once": 1
      },
      {
       "type": "end_areas",
@@ -254,10 +290,11 @@
       "applies_to": "creatures_in_area",
       "name": "Air Current: Carry",
       "distance_ft": 10,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "profile": {
        "counts_as": "air current"
-      }
+      },
+      "at_once": 1
      },
      {
       "type": "displace_object",
@@ -301,14 +338,15 @@
       "applies_to": "creatures_in_area",
       "name": "Air Current: Turn",
       "distance_ft": 10,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "profile": {
        "counts_as": "air current"
       },
       "shots": {
        "mode": "DISADVANTAGE",
        "weapon": true
-      }
+      },
+      "at_once": 1
      }
     ]
    }
@@ -1390,17 +1428,30 @@
       "applies_to": "target",
       "on_fail": [
        {
-        "type": "condition",
-        "condition": "silenced",
+        "type": "mark",
+        "mark": "Winded",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "harmful": true,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        },
+        "rule": {
+         "silenced": true,
+         "concentration_mode": "DISADVANTAGE"
+        }
        }
       ],
       "on_success": [
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ]
      }
@@ -1721,293 +1772,9 @@
     "of": [
      "AIR_BASE_GATHER_CURRENT"
     ],
-    "options": [
-     {
-      "label": "Lift (held)",
-      "area": {
-       "shape": "cube",
-       "size_ft": 10,
-       "size_ft_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         40,
-         20
-        ]
-       ]
-      },
-      "duration": {
-       "kind": "minutes",
-       "amount": 1,
-       "concentration": true
-      },
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Air Current: Lift",
-        "distance_ft": 10,
-        "duration": "concentration",
-        "profile": {
-         "counts_as": "air current"
-        },
-        "triggers": [
-         {
-          "on": [
-           "enter",
-           "start"
-          ],
-          "effects": [
-           {
-            "type": "prepare_next_jump",
-            "feet": 10,
-            "consent": true,
-            "label": "Air Current: Lift",
-            "applies_to": "allies_in_area"
-           }
-          ]
-         }
-        ],
-        "inside": [
-         {
-          "id": "current_lift",
-          "who": "ally",
-          "name": "Air Current: Lift",
-          "reading": "Falls count 20 feet shorter.",
-          "rule": {
-           "fall_ignored_ft": 20
-          }
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Press (held)",
-      "area": {
-       "shape": "cube",
-       "size_ft": 10,
-       "size_ft_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         40,
-         20
-        ]
-       ]
-      },
-      "duration": {
-       "kind": "minutes",
-       "amount": 1,
-       "concentration": true
-      },
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Air Current: Press",
-        "distance_ft": 10,
-        "duration": "concentration",
-        "profile": {
-         "counts_as": "air current"
-        },
-        "triggers": [
-         {
-          "on": [
-           "enter",
-           "start"
-          ],
-          "effects": [
-           {
-            "type": "save",
-            "ability": "str",
-            "dc": "technique_save_dc",
-            "applies_to": "enemies_in_area",
-            "on_fail": [
-             {
-              "type": "directed_forced_movement",
-              "applies_to": "target",
-              "distance_ft": 10
-             }
-            ],
-            "on_success": []
-           }
-          ],
-          "first_entrant": true
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "label": "Scatter (held)",
-      "area": {
-       "shape": "cube",
-       "size_ft": 10,
-       "size_ft_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         40,
-         20
-        ]
-       ]
-      },
-      "duration": {
-       "kind": "minutes",
-       "amount": 1,
-       "concentration": true
-      },
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Air Current: Scatter",
-        "distance_ft": 10,
-        "duration": "concentration",
-        "profile": {
-         "counts_as": "air current"
-        }
-       },
-       {
-        "type": "end_areas",
-        "kinds": [
-         "smoke",
-         "poison"
-        ],
-        "check": {
-         "name": "Air Check"
-        },
-        "until": "start_of_your_next_turn",
-        "applies_to": "area"
-       }
-      ]
-     },
-     {
-      "label": "Carry (held)",
-      "area": {
-       "shape": "cube",
-       "size_ft": 10,
-       "size_ft_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         40,
-         20
-        ]
-       ]
-      },
-      "duration": {
-       "kind": "minutes",
-       "amount": 1,
-       "concentration": true
-      },
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Air Current: Carry",
-        "distance_ft": 10,
-        "duration": "concentration",
-        "profile": {
-         "counts_as": "air current"
-        }
-       },
-       {
-        "type": "displace_object",
-        "name": "Air Current: Carry",
-        "size": [
-         "tiny",
-         "small"
-        ],
-        "distance_ft": 20,
-        "within_ft": 20,
-        "applies_to": "area"
-       }
-      ]
-     },
-     {
-      "label": "Turn (held)",
-      "area": {
-       "shape": "cube",
-       "size_ft": 10,
-       "size_ft_by_cl": [
-        [
-         1,
-         4,
-         10
-        ],
-        [
-         5,
-         9,
-         15
-        ],
-        [
-         10,
-         40,
-         20
-        ]
-       ]
-      },
-      "duration": {
-       "kind": "minutes",
-       "amount": 1,
-       "concentration": true
-      },
-      "effects": [
-       {
-        "type": "zone",
-        "applies_to": "creatures_in_area",
-        "name": "Air Current: Turn",
-        "distance_ft": 10,
-        "duration": "concentration",
-        "profile": {
-         "counts_as": "air current"
-        },
-        "shots": {
-         "mode": "DISADVANTAGE",
-         "weapon": true
-        }
-       }
-      ]
-     }
-    ]
+    "zone": {
+     "at_once": 2
+    }
    }
   ]
  },
@@ -2296,28 +2063,19 @@
        ]
       },
       {
-       "type": "condition",
-       "condition": "silenced",
+       "type": "mark",
+       "mark": "Winded",
        "applies_to": "target",
-       "expires_on": "END_OF_TARGET_NEXT_TURN"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "concentration",
-        "preview": {
-         "kind": "save",
-         "group": "constitution saving throws to maintain concentration"
-        },
-        "inside": {
-         "saves": [
-          "CON"
-         ]
-        }
+       "harmful": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
        },
-       "on": "Constitution saving throws to maintain Concentration",
-       "expires_on": "END_OF_TARGET_NEXT_TURN"
+       "rule": {
+        "silenced": true,
+        "concentration_mode": "DISADVANTAGE"
+       }
       }
      ],
      "on_success": []
@@ -2383,32 +2141,19 @@
       ]
      },
      {
-      "type": "condition",
+      "type": "mark",
+      "mark": "Winded",
       "applies_to": "target",
-      "condition": "silenced",
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
-     },
-     {
-      "roll_target": {
-       "kind": "concentration",
-       "next": false,
-       "preview": {
-        "kind": "save",
-        "group": "constitution saving throws to maintain concentration"
-       },
-       "inside": {
-        "saves": [
-         "CON"
-        ]
-       }
+      "harmful": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       },
-      "type": "disadvantage",
-      "applies_to": "target",
-      "ability": "con",
-      "on": "Constitution saving throws to maintain Concentration",
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "rule": {
+       "silenced": true,
+       "concentration_mode": "DISADVANTAGE"
+      }
      }
     ],
     "on_success": []
@@ -2465,32 +2210,19 @@
        ]
       },
       {
-       "type": "condition",
+       "type": "mark",
+       "mark": "Winded",
        "applies_to": "target",
-       "condition": "silenced",
-       "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
-      },
-      {
-       "roll_target": {
-        "kind": "concentration",
-        "next": false,
-        "preview": {
-         "kind": "save",
-         "group": "constitution saving throws to maintain concentration"
-        },
-        "inside": {
-         "saves": [
-          "CON"
-         ]
-        }
+       "harmful": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
        },
-       "type": "disadvantage",
-       "applies_to": "target",
-       "ability": "con",
-       "on": "Constitution saving throws to maintain Concentration",
-       "duration": "until_end_of_next_turn",
-       "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       "rule": {
+        "silenced": true,
+        "concentration_mode": "DISADVANTAGE"
+       }
       }
      ],
      "on_success": []
@@ -2658,34 +2390,23 @@
           ]
          },
          {
-          "type": "condition",
+          "type": "mark",
+          "mark": "Winded",
           "applies_to": "target",
-          "condition": "silenced",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "harmful": true,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "rule": {
+           "silenced": true,
+           "concentration_mode": "DISADVANTAGE"
+          }
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_next_turn",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "concentration",
-           "preview": {
-            "kind": "save",
-            "group": "constitution saving throws to maintain concentration"
-           },
-           "inside": {
-            "saves": [
-             "CON"
-            ]
-           }
-          },
-          "on": "Constitution saving throws to maintain Concentration",
           "duration": "until_start_of_next_turn",
           "expires_on": "START_OF_TARGET_NEXT_TURN"
          },
@@ -2802,10 +2523,11 @@
         "applies_to": "creatures_in_area",
         "name": "Air Current: Clear",
         "distance_ft": 10,
-        "duration": "until_start_of_next_turn",
+        "duration": "one_minute",
         "profile": {
          "counts_as": "air current"
-        }
+        },
+        "at_once": 1
        },
        {
         "type": "end_areas",
@@ -3152,7 +2874,7 @@
     },
     "type": "disadvantage",
     "min_cl": 10,
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    }
   ],
   "modifier": {
@@ -3203,7 +2925,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "next Constitution saving throw to maintain Concentration",
-     "duration": "until_start_of_your_next_turn",
+     "duration": "one_minute",
      "min_cl": 10
     }
    ]
@@ -3242,73 +2964,6 @@
   "target": null,
   "effects": [
    {
-    "type": "save",
-    "ability": "str",
-    "dc": "technique_save_dc",
-    "applies_to": "enemies_in_area",
-    "on_fail": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 6,
-       "sides": 8
-      },
-      "damage_types": [
-       "slashing"
-      ],
-      "dice_by_cl": [
-       [
-        1,
-        14,
-        6,
-        8
-       ],
-       [
-        15,
-        40,
-        8,
-        8
-       ]
-      ]
-     },
-     {
-      "type": "forced_movement",
-      "applies_to": "target",
-      "distance_ft": 15,
-      "direction": "toward_center"
-     },
-     {
-      "type": "condition",
-      "condition": "timed_trait",
-      "applies_to": "target",
-      "condition_data": {
-       "label": "Held aloft by the wind",
-       "flight_suspended": 1
-      },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
-     },
-     {
-      "type": "forced_movement",
-      "applies_to": "target",
-      "distance_ft": 15,
-      "direction": "up"
-     },
-     {
-      "type": "condition",
-      "condition": "restrained",
-      "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
-     }
-    ],
-    "on_success": [
-     {
-      "type": "half_damage",
-      "applies_to": "target"
-     }
-    ]
-   },
-   {
     "type": "zone",
     "applies_to": "creatures_in_area",
     "name": "Cyclone Prison",
@@ -3320,6 +2975,7 @@
     "triggers": [
      {
       "on": [
+       "created",
        "enter",
        "start"
       ],
@@ -3363,25 +3019,42 @@
          },
          {
           "type": "condition",
-          "condition": "timed_trait",
-          "applies_to": "target",
-          "condition_data": {
-           "label": "Held aloft by the wind",
-           "flight_suspended": 1
-          },
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 15,
-          "direction": "up"
-         },
-         {
-          "type": "condition",
           "condition": "restrained",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          },
+          "condition_data": {
+           "lasts_while": "inside cyclone prison"
+          }
+         },
+         {
+          "type": "if_target_state",
+          "states": [
+           "grounded"
+          ],
+          "applies_to": "target",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "timed_trait",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "Held aloft by the wind",
+             "flight_suspended": 1,
+             "lasts_while": "restrained"
+            },
+            "duration": "one_minute"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 15,
+            "direction": "up"
+           }
+          ]
          }
         ],
         "on_success": [
@@ -3555,13 +3228,26 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "incapacitated",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
-      "type": "condition",
+      "type": "mark",
+      "mark": "Winded",
       "applies_to": "target",
-      "condition": "silenced",
-      "duration": "until_end_of_next_turn"
+      "harmful": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "rule": {
+       "silenced": true,
+       "concentration_mode": "DISADVANTAGE"
+      }
      }
     ],
     "on_success": [
@@ -3571,18 +3257,18 @@
       "duration": "instant"
      },
      {
-      "type": "condition",
+      "type": "mark",
+      "mark": "Winded",
       "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "silenced",
-      "distance_ft": 0,
-      "on": "",
+      "harmful": true,
       "duration": {
-       "kind": "rounds",
-       "amount": 1
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "rule": {
+       "silenced": true,
+       "concentration_mode": "DISADVANTAGE"
       }
      }
     ]
@@ -4228,11 +3914,15 @@
       "condition": "none",
       "damage_types": [],
       "distance_ft": 0,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "flat": 0,
       "formula": "none",
       "on": "",
-      "type": "reaction_denied"
+      "type": "reaction_denied",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -4997,7 +4687,9 @@
      "centered_on_self": true
     },
     "duration": {
-     "kind": "until_start_of_next_turn"
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
     },
     "effects": [],
     "options": [
@@ -5009,12 +4701,13 @@
         "applies_to": "creatures_in_area",
         "name": "Wind law: No Straight Line",
         "distance_ft": 60,
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "centered_on_self": true,
         "follows_owner": true,
         "shots": {
          "mode": "DISADVANTAGE"
-        }
+        },
+        "lasts_while": "storm_without_direction"
        }
       ]
      },
@@ -5026,7 +4719,7 @@
         "applies_to": "creatures_in_area",
         "name": "Wind law: No Steady Foot",
         "distance_ft": 60,
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "centered_on_self": true,
         "follows_owner": true,
         "move_through": {
@@ -5049,7 +4742,8 @@
            "on_success": []
           }
          ]
-        }
+        },
+        "lasts_while": "storm_without_direction"
        }
       ]
      },
@@ -5061,7 +4755,7 @@
         "applies_to": "creatures_in_area",
         "name": "Wind law: No Safe Breath",
         "distance_ft": 60,
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "centered_on_self": true,
         "follows_owner": true,
         "inside": [
@@ -5074,7 +4768,8 @@
            "concentration_mode": "DISADVANTAGE"
           }
          }
-        ]
+        ],
+        "lasts_while": "storm_without_direction"
        }
       ]
      },
@@ -5086,7 +4781,7 @@
         "applies_to": "creatures_in_area",
         "name": "Wind law: No Fixed Direction",
         "distance_ft": 60,
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "centered_on_self": true,
         "follows_owner": true,
         "inside": [
@@ -5099,7 +4794,8 @@
            "forced_movement_ft": 10
           }
          }
-        ]
+        ],
+        "lasts_while": "storm_without_direction"
        }
       ]
      }

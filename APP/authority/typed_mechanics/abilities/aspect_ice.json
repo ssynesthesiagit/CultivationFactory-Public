@@ -1,4 +1,108 @@
 {
+ "ICE_BASE_THE_COLD_SETS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": [
+     "marked fracture mark",
+     "not moved 10",
+     "not thawed"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Setting Cold",
+      "applies_to": "target",
+      "stacking": 12,
+      "duration": "one_minute"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       [
+        "speed 0",
+        "not set_in_ice"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "ongoing",
+        "condition": "set_in_ice",
+        "condition_label": "Restrained in ice",
+        "base_condition": "restrained",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "any",
+    "on": "enemy",
+    "condition": "set_in_ice",
+    "mark": "Setting Cold",
+    "answers_own": true,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Setting Cold",
+      "applies_to": "target",
+      "all": true
+     },
+     {
+      "type": "state",
+      "name": "thawed",
+      "label": "Thawed",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "any",
+    "types": [
+     "fire"
+    ],
+    "least": 10,
+    "subject": "marked setting cold",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Setting Cold",
+      "applies_to": "target",
+      "all": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "set_in_ice"
+     }
+    ]
+   }
+  ]
+ },
  "ICE_BASE_CORE_FRACTURE_RESPONSES": {
   "activation": {
    "economy": "no_action",
@@ -704,7 +808,7 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1003,8 +1107,8 @@
      "center": "impact",
      "placed": true,
      "duration": {
-      "kind": "rounds",
-      "amount": 2
+      "kind": "minutes",
+      "amount": 1
      },
      "triggers": [
       {
@@ -1064,8 +1168,8 @@
        "center": "impact",
        "placed": true,
        "duration": {
-        "kind": "rounds",
-        "amount": 2
+        "kind": "minutes",
+        "amount": 1
        },
        "triggers": [
         {
@@ -1213,7 +1317,11 @@
              "type": "condition",
              "condition": "restrained",
              "applies_to": "target",
-             "expires_on": "END_OF_TARGET_NEXT_TURN"
+             "duration": "one_minute",
+             "repeat_save": {
+              "ability": "STR",
+              "when": "end"
+             }
             },
             {
              "type": "escape_option",
@@ -1490,7 +1598,9 @@
           "mark": "Fracture Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_removed"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -1513,7 +1623,9 @@
         "mark": "Fracture Mark",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_removed"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ],
@@ -1958,7 +2070,11 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_start_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    }
@@ -2762,7 +2878,9 @@
           "mark": "Fracture Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_removed"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -2992,7 +3110,11 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_start_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
      }
     ]
    }
@@ -3393,7 +3515,11 @@
        "squares": "pb",
        "within": "palace of written winter"
       },
-      "duration": "until_start_of_your_next_turn",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
       "wall": {
        "blocks_movement": true,
        "see_through": true,
@@ -3580,7 +3706,7 @@
       "type": "speed",
       "applies_to": "target",
       "halved": true,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "mark",

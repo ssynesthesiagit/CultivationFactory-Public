@@ -56,7 +56,7 @@
   "area": null,
   "duration": {
    "amount": 1,
-   "concentration": true,
+   "concentration": false,
    "kind": "minutes"
   },
   "target": {
@@ -70,7 +70,7 @@
     "applies_to": "target",
     "target_only": true,
     "range_ft": 30,
-    "consent_text": "A sensing and transfer thread attaches to you while the caster concentrates (up to 1 minute); it carries the Bond talents.",
+    "consent_text": "A sensing and transfer thread attaches to you for 1 minute; it carries the Bond talents.",
     "unwilling_save": {
      "ability": "con",
      "dc": "technique_save_dc"
@@ -81,7 +81,11 @@
       "mark": "qi_bond",
       "applies_to": "target",
       "duration": {
-       "kind": "concentration"
+       "kind": "one_minute"
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      }
     ]
@@ -158,7 +162,11 @@
       {
        "type": "condition",
        "condition": "no_cp_spend",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       }
      ],
      "on_success": [
@@ -174,7 +182,7 @@
          }
         }
        },
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     },
@@ -331,7 +339,59 @@
   "target": {
    "kind": "any_creature"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "pattern_unwoven",
+    "by": "self",
+    "own_turn": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Loose End",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "escape_option",
+      "applies_to": "target",
+      "guards": [
+       "mark:Loose End"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Tie off the loose end"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "enemy",
+    "actor": "marked Loose End",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "kinds": [
+       "any"
+      ],
+      "spares_secret": true,
+      "count": 1,
+      "check": {
+       "name": "Qiweaving Check",
+       "pattern": true,
+       "rank": "pb"
+      },
+      "on_success": "end"
+     }
+    ]
+   }
+  ],
   "options": [
    {
     "label": "A pattern on a creature",
@@ -561,7 +621,7 @@
             }
            }
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ],
         "on_success": []
@@ -950,7 +1010,11 @@
          "attacks_have": "DISADVANTAGE",
          "saves_against_it": "ADVANTAGE"
         },
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "INT",
+         "when": "end"
+        }
        }
       ]
      }
@@ -1045,7 +1109,7 @@
       "applies_to": "self",
       "resource_id": "cp",
       "flat": 1,
-      "resource_expires": "end_of_next_turn"
+      "resource_expires": "one_minute"
      },
      {
       "type": "mark",
@@ -1493,19 +1557,7 @@
       ],
       "amount": "pb",
       "consume": "next",
-      "duration": "until_start_of_your_next_turn",
-      "duration_by_cl": [
-       [
-        1,
-        9,
-        "until_start_of_your_next_turn"
-       ],
-       [
-        10,
-        40,
-        "until_end_of_your_next_turn"
-       ]
-      ]
+      "duration": "one_minute"
      }
     ]
    }
@@ -2313,7 +2365,7 @@
      }
     },
     "type": "advantage",
-    "on": "your first Concentration save for that technique before the start of your next turn"
+    "on": "your first Concentration save for that technique within 1 minute"
    }
   ],
   "modifier": {
@@ -2349,19 +2401,7 @@
      "condition": "none",
      "distance_ft": 0,
      "on": "next Concentration saving throw",
-     "duration": "until_start_of_next_turn",
-     "duration_by_cl": [
-      [
-       1,
-       9,
-       "until_start_of_your_next_turn"
-      ],
-      [
-       10,
-       40,
-       "until_end_of_your_next_turn"
-      ]
-     ]
+     "duration": "one_minute"
     }
    ],
    "one_a_turn": "apply_modulation"
@@ -2383,19 +2423,7 @@
          "kind": "concentration",
          "next": true
         },
-        "duration": "until_start_of_your_next_turn",
-        "duration_by_cl": [
-         [
-          1,
-          9,
-          "until_start_of_your_next_turn"
-         ],
-         [
-          10,
-          40,
-          "until_end_of_your_next_turn"
-         ]
-        ]
+        "duration": "one_minute"
        }
       ]
      }
@@ -2440,7 +2468,7 @@
         }
        }
       },
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -2495,7 +2523,7 @@
       "applies_to": "target",
       "mark": "Turbulence",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],

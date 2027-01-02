@@ -18,6 +18,7 @@
 ## Core Source Rules
 
 - **Mineral Surface & Source Token:** Earth, stone, cave floors, brick, tile, jade, ore, crystal, or metal-rich ground counts as a **Mineral Surface** (wood decks, snow, and open air do not unless a carried **Source Token**—jade shard, ore rod, spirit-stone compass—explicitly bridges a talent).
+- **Nailed to the Vein:** What your paid Source arts take from a creature, be it Speed, Reactions, healing or teleporting, the ground keeps: it lasts 1 minute, as long as the creature touches a Mineral Surface. Whoever gets off the ground is free of all of it.
 - **Source Seals:** Condensed vein Qi placed on mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares (lasts 1 minute; maintain up to **`PB`** at once). Choose one mode when placing: **Stillness Seal** (Advantage/stabilize against discharge or cracking), **Warning Seal** (chimes/flashes to you if disturbed within 120 ft), **Reading Seal** (`+PB` on checks to inspect or safely cut it), or **Fetter Seal** (5-ft mineral square only; the first time a chosen creature enters or starts its turn there before the seal ends, you may end the seal to trim its Speed by **10 feet** until the end of that turn).
 - **Niche Clarity:** Way of the Source excels at **appraisal, mine/tomb survival, anti-teleportation/ground-pinning control on mineral ground, and sealing dangerous relics**—without replacing Earth terrain-shaping or Destruction blasts.
 
@@ -48,15 +49,15 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 
 - **Prospector's Eye:** Advantage on Investigation/Survival spotting mineral seams, unstable rock, quarry marks, hidden mine supports, and active ore.
 - **Source Appraiser (1 min + Source Check):** Judge whether an ore, jade, or spirit-stone carries active Qi, is unusual, tampered with, or safe to cut.
-- **Stone Ear (Action, Touch):** Sense hollow chambers, underground water, machinery, or moving creatures touching connected stone within **30 feet**.
+- **Stone Ear (Action, Touch):** Sense hollow chambers, underground water, machinery, or moving creatures touching connected stone within **30 feet**, for as long as you stay where you are and your palm stays on the stone.
 - **Safe Cut & False Stone Caution:** Failing a harvest/cutting check by ≤5 doesn't ruin the stone; Advantage spotting cursed, trapped, poisoned, or unstable stones before opening them.
 - **Seal-Tapping Hand & Seal Patch:** Advantage inspecting mineral seals (revealing purpose, trigger, and damage); *Stillness Seal* protects against repeated discharge rolls instead of just one.
 - **Quarry Walker:** Ignore nonmagical Difficult Terrain from rubble, scree, gravel, broken tile, and mine spoil.
 - **Grounded Guard (Reaction when taking B/P/S damage on a Mineral Surface, 1 CP):** Reduce damage by **`1d8 + PB`** (`2d8 + PB` Core, `3d8 + PB` Nascent).
 - **Vein-Step Footwork:** Hitting with *Source Pulse* lets you shift **10 feet** without provoking Opportunity Attacks from the struck target.
-- **Buried Light Lantern (Action, 30 ft, 1 CP):** Cause active ore, jade, seals, and source cracks within 10 feet of a mineral point to glow with Dim Light until end of next turn.
+- **Buried Light Lantern (Action, 30 ft, 1 CP):** Cause active ore, jade, seals, and source cracks within 10 feet of a mineral point to glow with Dim Light for 1 minute.
 - **Stone-Cover Pulse:** *Source Pulse* ignores **Half Cover** made of nonmagical stone, earth, brick, crystal, or ore.
-- **Fault-Finding Pulse:** 1/turn when *Source Pulse* hits, designate yourself or 1 ally—their next damage roll against that target before your next turn adds **`+PB` bonus damage**.
+- **Fault-Finding Pulse:** 1/turn when *Source Pulse* hits, designate yourself or 1 ally—their next damage roll against that target within 1 minute adds **`+PB` bonus damage**.
 
 ---
 
@@ -66,8 +67,8 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 **Prerequisite:** CL 5+
 - **Dragon-Vein Glimpse (10-min Source Reading):** Detect the rough direction of any major source vein, spirit-stone deposit, or sealed relic within **1 mile**.
 - **Vein Draw (Bonus Action on Mineral Surface, 1 CP):** Gain **`PB + key mod` Temp HP**.
-- **Earth-Line Snare (Action, 60 ft, 1 CP):** Target touching a Mineral Surface makes a Str save or its **Speed becomes 0** until the start of your next turn (`-10 ft` Speed on save).
-- **Seal-Burying Palm *(Prereq: Earth-Line Snare)*:** Enemies failing *Earth-Line Snare* also **cannot take Reactions** until the start of your next turn.
+- **Earth-Line Snare (Action, 60 ft, 1 CP):** Target touching a Mineral Surface makes a Str save or its **Speed becomes 0** for up to 1 minute, with the same save at the end of each of its turns (`-10 ft` Speed for 1 minute on save).
+- **Seal-Burying Palm *(Prereq: Earth-Line Snare)*:** Enemies failing *Earth-Line Snare* also **cannot take Reactions** as long as it holds them.
 - **Source Lock (Action Touch, 1 min, 1 CP):** Seal a stone/metal door, coffin-stone, mineral chest, or 5-ft mineral surface—forcing it open requires beating your Save DC on a Str (Athletics) check.
 - **Sealstone Reader:** Advantage identifying seals, prison marks, preservation marks, and Formation inscriptions on stone/jade.
 - **Pulse Through the Seam:** Originate *Source Pulse* from any visible Mineral Surface point within 30 feet (bending around cover cleanly).
@@ -84,10 +85,10 @@ Place up to two **Source Seals** in range (these take no mode), then wake what i
 
 ### Vein Circuits, Dragon Pins & Anti-Teleportation
 **Prerequisite:** CL 10+
-- **Source Circuit (Bonus Action on Mineral Surface, 1 min, 2 CP):** While touching stone, 1/turn *Source Pulse* adds **`+PB` damage** and reduces target Speed by **20 feet**.
+- **Source Circuit (Bonus Action on Mineral Surface, 1 min, 2 CP):** While touching stone, 1/turn *Source Pulse* adds **`+PB` damage** and reduces target Speed by **20 feet** for 1 minute.
 - **Dragon Pin *(Prereq: Earth-Line Snare, Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP)*:** Enemies treat the mineral area as Difficult Terrain and make a Dex save on entry/turn start or take **`5d8` Radiant/Bludgeoning** (`6d8` CL 15) and have **Speed set to 0**.
-- **Source-Seal Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot teleport** until the start of your next turn.
-- **Root-Cutting Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot regain Hit Points** until the start of your next turn.
+- **Source-Seal Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot teleport** for 1 minute.
+- **Root-Cutting Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot regain Hit Points** for 1 minute.
 - **Stone-Within-Stone (10-min Reading):** X-ray a sealed stone, jade, or coffin-stone to confirm whether it holds a living creature, corpse, curse, spirit, weapon, or prison mark inside.
 - **Closing the Forbidden Door & Seal-Reclosing Hand (Reaction, 2 CP):** Halve damage to an ally within 30 ft from terrain, hazards, objects or a fall. In a tomb rite, a Source Check recloses a seal.
 - **Mine-Shelter Reflex (Reaction on Mineral Surface, 2 CP):** Gain **Resistance** to triggering damage from traps, cave-ins, falling rock, or source-stone discharges.
@@ -105,7 +106,7 @@ Place up to two **Source Seals** in range (these take no mode) and open every Se
 - **Dragon-Vein Mantle *(Prereq: Source Circuit, Bonus Action on Mineral Surface, 1 min, 4 CP)*:** Gain **30-ft Tremorsense**, **+2 AC**, Resistance to Bludgeoning/Radiant, and 1/turn add **`+3d8` Radiant/Bludgeoning** to *Source Pulse*.
 - **Heaven-Sealing Source Pin *(Prereq: Dragon Pin, Action, 60 ft, 10-ft radius, Conc 1 min, 4 CP)*:** Area nailed by absolute vein-gravity—enemies starting/entering must pass a Con save before **teleporting out** (failed save cancels teleport and deals **`7d8` Radiant/Force**).
 - **Earth Remembers the Cut *(Prereq: Dragon-Vein Glimpse, 10-min Reading)*:** Ask the GM **3 questions** about mineral memory in a cave, ruin, mine, or battlefield (recent digging, hidden chambers, strongest vein, ancient burials).
-- **Stone Womb Preservation (Action Touch, 4 CP):** Encase a willing 0-HP or Incapacitated ally in translucent source-stone until your next turn—stabilizes them and grants **Resistance to all damage**.
+- **Stone Womb Preservation (Action Touch, 4 CP):** Encase a willing 0-HP or Incapacitated ally in translucent source-stone for 1 minute, or until they can act again—stabilizes them and grants **Resistance to all damage** until your next turn.
 - **World-Nail Source Seal *(Prereq: Source Lock, Action, 30 ft, 1 min, 4 CP)*:** Lock a stone gate, coffin-stone, or 5-ft mineral threshold against even high-realm intruders (requires beating your Save DC + 2 on Athletics or an opposed Cultivation Check to breach).
 
 ### The Dragon Turns Over
@@ -178,7 +179,7 @@ Consume one of your Source Seals in range. Buried light runs along a 90-foot lin
 - **Seal-Reader Adept (Source, CL 4+):** Ask **+1 extra question** on *Source Reading* when inspecting seals or prisons.
 - **Stone-Gambler Nerve (Source, CL 4+):** 1/Short Rest add **`+1d4`** after rolling an appraisal or safe-cutting Source check.
 - **Vein-Seal Adept (*Source Lock*, CL 8+):** Extend *Source Lock* to 10 minutes, cover a 10-ft mineral section, or include attached metal locks/hinges.
-- **Pulse-and-Seal Circuit (*Source Circuit*, CL 10+):** 1/turn hitting with *Source Pulse* places a free 1-round Warning/Reading Seal on the target's space.
+- **Pulse-and-Seal Circuit (*Source Circuit*, CL 10+):** 1/turn hitting with *Source Pulse* places a free 1-minute Warning/Reading Seal on the target's space.
 - **Gentle Cutter Doctrine (*Safe Cut*, CL 6+):** *Safe Cut* saves prevent even cosmetic cracking or waste dust on failed cuts.
 
 ---

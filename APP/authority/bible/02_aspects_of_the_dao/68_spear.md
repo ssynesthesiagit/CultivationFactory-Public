@@ -20,7 +20,8 @@
 - **Approved Spear Weapons:** Spear, pike, lance, trident, dragon spear, war spear, soft spear, or thrusting polearms (halberd/glaive when thrusting).
 - **Spear Resource:** Pay **Martial Focus**, **Stamina** (Body Refining martial & *Spear-Body* projected arts), or **CP** (Qi/Spirit projected arts) as listed.
 - **Spear Line & Spear Light:** Your **Spear Line** is your wielded Spear's reach (extended by Realm talents). **Spear Light** is projected Spear Qi dealing magical **Piercing or Force** damage along a line.
-- **Spear Intent:** Lasts until the start of your next turn (1 per creature)—unlocking interception lockdowns, extra damage, and piercing secondary effects.
+- **Spear Intent:** Lasts 1 minute (1 per creature)—unlocking interception lockdowns, extra damage, and piercing secondary effects.
+- **The line runs on:** When you give Spear Intent to a creature that already bears it, the point runs one body farther: the nearest enemy within 10 feet behind it, seen from you, gains Spear Intent as well.
 
 ---
 
@@ -40,7 +41,7 @@
 
 - **Intercepting Thrust *(Reaction when a foe enters your Spear Line or moves 10+ ft toward you/adjacent ally, 1 Resource or Focus)*:** Make 1 Spear attack—on hit, cut its remaining movement by **10 feet** (or to **0 feet** if it bears your **Spear Intent**).
 - **Spear Guard *(Reaction when you/adjacent ally takes damage from a foe in your Spear Line, 1 Resource or Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) (`+PB` if attacker bears your Spear Intent).
-- **Pinning Strike *(1/turn on Spear hit, 1 Resource or Focus)*:** Dex save or choose: `-10 ft` Speed, **no Reactions**, **cannot move closer to you**, or extend **Spear Intent** through end of next turn.
+- **Pinning Strike *(1/turn on Spear hit, 1 Resource or Focus)*:** Dex save or choose: `-10 ft` Speed for 1 minute, **no Reactions** or **cannot move closer to you** for up to 1 minute, with a new save at the end of each of its turns, or **Disadvantage on its next attack** within 1 minute.
 - **Shaft Reversal *(1/turn on Spear hit)*:** Slide target **5 feet** inside your reach, Str save or **disarm** 1 unsecured item, circle 5 ft around it freely, or make a **Bonus Action Shove**.
 - **Rooted Spear Stance *(Bonus Action)*:** Until your next turn (ends if you move >5 ft), gain Advantage vs forced movement and **`+5 ft` Spear Line** for Intercepts and Opportunity Attacks.
 - **Pursuit Spear *(1/turn after moving 10+ ft toward a foe and hitting)*:** Choose: **`+PB` damage**, push 5 ft, step 5 ft closer, or apply **Spear Intent**.
@@ -60,10 +61,10 @@
 ### Charges, Nets & Spear Light
 **Prerequisite:** CL 5+
 - **Dragon-Spear Charge *(Action, 3 Resource)*:** Move full Speed (no Opportunity Attacks, ignore Difficult Terrain, pass through 1 enemy space) and strike for **`+3d8` Piercing/Force** (`+4d8` CL 10) + Str save or knocked **Prone** and pushed 10 ft.
-- **Flowers in the Storm *(Action, 4 Resource)*:** Strike up to **`PB` enemies** inside your Spear Line—each hit applies **Spear Intent** and **denies Reactions** until your next turn.
+- **Flowers in the Storm *(Action, 4 Resource)*:** Strike up to **`PB` enemies** inside your Spear Line—each hit applies **Spear Intent** and **denies Reactions** for up to 1 minute, with a Dexterity save at the end of each of its turns.
 - **Penetrating Rainbow *(Prereq: Spear-Light Seed, Action, 90-ft line × 5 ft wide, 4 Resource)*:** Dex save (`8d8` Piercing/Force, `9d8` CL 10, `12d8` CL 15; half on save) + **Spear Intent**.
 - **Spear-Light Infusion *(Bonus Action, Conc 1 min, 1 Resource)*:** Infuse your Spear so 1/turn hits count as magical, apply **Spear Intent**, and add **`+1d6` Piercing/Force** (`2d6` CL 10, `3d6` CL 15).
-- **Army-Breaking Thrust *(CL 7+, 1/turn on hit vs Spear-Intent foe, 2 Resource or Focus)*:** Choose: push **10 feet**, Str save or **Prone**, **no Reactions**, **`+1d8 + PB` Force** (`2d8` CL 10, `3d8` CL 15), or Disadvantage on Concentration.
+- **Army-Breaking Thrust *(CL 7+, 1/turn on hit vs Spear-Intent foe, 2 Resource or Focus)*:** Choose: push **10 feet**, Str save or **Prone**, **no Reactions** for up to 1 minute, with a Strength save at the end of each of its turns, **`+1d8 + PB` Force** (`2d8` CL 10, `3d8` CL 15), or Disadvantage on Concentration saves for 1 minute.
 - **Spear-Wall Formation *(Prereq: Heart of the Spear, CL 7+, Bonus Action, Conc 1 min, 4 Resource)*:** Pick a front direction—`+5 ft` Intercept/OA reach, adjacent allies gain `+1 AC` from that side, and *Intercepting Thrust* drops enemy movement to **0**.
 
 ---
@@ -77,10 +78,10 @@
 
 ### Core Piercing Supremacy
 **Prerequisite:** CL 10+
-- **Formation-Piercing Point *(Prereq: Army-Breaking Thrust, Action, Reach or 90-ft Spear Light, 5 Resource)*:** Against a creature: normal hit **`+9d8` Piercing/Force** (`12d8` CL 15) + Con save or **suppress 1 non-Secret defensive buff/ward** until your next turn. Against an object/Barrier: **`9d8` Piercing/Force** ignoring hardness.
-- **Meteor-Net Spear Art *(Prereq: Flowers in the Storm, Action, 15-ft cone or Spear Line, 5 Resource)*:** Dex save (`10d8` Piercing/Force, `13d8` CL 15, half on save) + **Spear Intent** + **no Reactions**.
+- **Formation-Piercing Point *(Prereq: Army-Breaking Thrust, Action, Reach or 90-ft Spear Light, 5 Resource)*:** Against a creature: normal hit **`+9d8` Piercing/Force** (`12d8` CL 15) + Con save or **suppress 1 non-Secret defensive buff/ward** for 1 minute. Against an object/Barrier: **`9d8` Piercing/Force** ignoring hardness.
+- **Meteor-Net Spear Art *(Prereq: Flowers in the Storm, Action, 15-ft cone or Spear Line, 5 Resource)*:** Dex save (`10d8` Piercing/Force, `13d8` CL 15, half on save) + **Spear Intent** + **no Reactions** for up to 1 minute, with a new save at the end of each of its turns.
 - **Dragon-Coil Spear Soul *(Prereq: Heart of the Spear, Bonus Action, Conc 10 min, 5 Resource)*:** Coiling spectral dragon/standard around your spear: **`+5 ft` all Spear reach**, Advantage vs Disarm/Prone, and **`+2d8` Force** on Spear hits (1/turn).
-- **Heaven-Piercing Spear Light *(Prereq: Penetrating Rainbow, CL 12+, Action, 150-ft line × 5 ft wide, 7 Resource)*:** Dex save (`12d8` Piercing/Force, `15d8` CL 15; half on save) + **Spear Intent**; strip ordinary Piercing/Force Resistance from 1 failed target until your next turn.
+- **Heaven-Piercing Spear Light *(Prereq: Penetrating Rainbow, CL 12+, Action, 150-ft line × 5 ft wide, 7 Resource)*:** Dex save (`12d8` Piercing/Force, `15d8` CL 15; half on save) + **Spear Intent**; strip ordinary Piercing/Force Resistance from 1 failed target for 1 minute.
 - **One Line Cannot Be Crossed *(Prereq: Heart of the Spear, CL 12+, Reaction when Spear-Intent foe moves in Spear Line or attacks adjacent ally, 3 Resource or Focus)*:** Make 1 Spear attack—on hit, choose **two**: movement becomes **0**, **no Reactions**, push **10 ft**, or Str save or **Prone**.
 
 ---
@@ -98,7 +99,7 @@ A spectral dragon-banner blazes behind you as every charge-line bends to your po
 **Prerequisite:** CL 15+
 - **One Spear Pierces the Army *(Prereq: Army-Breaking Thrust, Action, 120-ft line × 10 ft wide, 10 Resource, 1/LR)*:** Surge across the entire 120-ft line to its far end—enemies along it make a Str/Dex save or take **`20d10` Piercing/Force** (half on save) + pushed **20 ft** or knocked **Prone**.
 - **Ten-Thousand Spear Shadows *(Prereq: Meteor-Net Spear Art, Action, 120 ft, 60-ft radius, Conc 1 min, 10 Resource, 1/LR)*:** Allies inside gain **Half Cover**, Advantage vs forced movement, and 5-ft step after hits; enemies take **`10d8` Piercing/Force** + **Spear Intent** + **no Reactions** on entry/turn start (Dex save for half).
-- **World-Transfixing Point *(Prereq: Heaven-Piercing Spear Light, Action, 300-ft line × 5 ft wide, 11 Resource, 1/LR)*:** Dex save (`20d10` Piercing/Force, half on save; **double damage** to objects and temporary Barriers); nail 1 failed target in place (**Speed 0**, **no Reactions**, cannot teleport, and its **ordinary Resistance to Piercing and Force damage does not apply** until the start of your next turn).
+- **World-Transfixing Point *(Prereq: Heaven-Piercing Spear Light, Action, 300-ft line × 5 ft wide, 11 Resource, 1/LR)*:** Dex save (`20d10` Piercing/Force, half on save; **double damage** to objects and temporary Barriers); nail 1 failed target in place: **Speed 0** and **no Reactions** for up to 1 minute, with a new save at the end of each of its turns; for 1 minute it cannot teleport and its **ordinary Resistance to Piercing and Force damage does not apply**.
 
 ---
 
@@ -107,7 +108,7 @@ A spectral dragon-banner blazes behind you as every charge-line bends to your po
 ### The Point That Pinned Heaven to Earth
 **Prerequisite:** CL 17+, *Heart of the Spear*, *Spear-Sovereign Zenith*, GM approval | **Action** | **Range:** Reach or 300-ft Spear Light | **Cost:** 15 Resource | **1/Week**
 Drive one absolute point that pins a foe—or a fortress—cleanly to the earth:
-- **Against a Creature:** Make 1 Spear or ranged Cultivation Attack with **Advantage** (ignoring Disadvantage and ordinary Piercing/Force Resistance). **Hit:** Deal **`19d10` Piercing or Force damage** and force a Constitution save—on a fail, choose **three** until the end of your next turn: **Stunned**, **Speed 0**, **no Reactions**, **cannot approach or flee**, **suppress 1 non-Secret defensive buff**, or **Spear Intent** (on a save, choose one other than Stunned).
+- **Against a Creature:** Make 1 Spear or ranged Cultivation Attack with **Advantage** (ignoring Disadvantage and ordinary Piercing/Force Resistance). **Hit:** Deal **`19d10` Piercing or Force damage** and force a Constitution save—on a fail, choose **three** for 1 minute (**Stunned** and **Speed 0** end early on a Constitution save at the end of one of its turns): **Stunned**, **Speed 0**, **no Reactions**, **cannot approach or flee**, **suppress 1 non-Secret defensive buff**, or **Spear Intent** (on a save, choose one other than Stunned).
 - **Against a Barrier/Structure/Anchor:** Cultivation Check to shatter a temporary Barrier, disable a Formation Anchor until repaired, breach a wall, or pin a colossal movable object in place.
 
 ---
@@ -123,7 +124,7 @@ Whenever you step toward an enemy with *Spear Thrust*, you may draw one willing 
 
 ### A Line Between Two Hearts *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 150 ft | **Cost:** 11 CP
-Join two foes bearing your **Spear Intent** with a 10-ft-wide line. Both and foes between save (Dexterity) for `34d10` Force, half on success. Pull any already marked foe that fails toward the nearest other mark. All struck gain Spear Intent through your next turn.
+Join two foes bearing your **Spear Intent** with a 10-ft-wide line. Both and foes between save (Dexterity) for `34d10` Force, half on success. Pull any already marked foe that fails toward the nearest other mark. All struck gain Spear Intent.
 
 ---
 
@@ -147,7 +148,7 @@ Join two foes bearing your **Spear Intent** with a 10-ft-wide line. Both and foe
 - **Spear-Body Adept (Body Refining, Spear, CL 4+):** Unlocks projected Spear-Qi talents using **Stamina** + full *Spear-Body Circulation* synergy.
 - **Unbending Spear Heart (*Heart of the Spear*, CL 8+):** 1/Short Rest reroll a failed save vs Frightened, forced movement, Grappled, or Restrained; *Hold the Line* cuts forced movement by 5 ft.
 - **Flowers-in-the-Storm Adept (*Flowers in the Storm*, CL 8+):** Strike **+1 extra target**, add `+PB` damage, shift **10 ft** after, and impose Disadvantage on struck foes' next attack.
-- **Formation-Piercing Adept (*Formation-Piercing Point*, CL 10+):** Advantage spotting Barriers/Formation Anchors; 1/SR extend *Formation-Piercing* suppression through end of next turn.
+- **Formation-Piercing Adept (*Formation-Piercing Point*, CL 10+):** Advantage spotting Barriers/Formation Anchors; 1/SR *Formation-Piercing Point* suppresses a second buff.
 - **Spear-Script Custodian (Spear + Formations, CL 8+):** Seed Spear principles directly into Formations, gate defenses, and cavalry courts.
 
 ---

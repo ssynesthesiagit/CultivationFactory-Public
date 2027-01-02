@@ -19,6 +19,7 @@
 
 - **Martial Focus:** Uses standard Martial Focus rules (`00_how_aspects_work.md`).
 - **Motion Tag:** Adds an effect to a movement sequence on your turn (apply **1 Motion talent** per movement sequence unless *Multiple Motions* or a higher-Realm feature says otherwise).
+- **Winded:** When an enemy's attack misses you after you moved **20 feet or more** on your last turn, it is Winded for 1 minute: 10 feet less Speed and no Opportunity Attacks. Each further miss costs it 10 feet more, once a turn, up to 60. A turn in which it stays where it is gives it its breath back.
 - **Core Maneuvers:**
   - **Tumble (Bonus Action):** Acrobatics contested by an enemy's Acrobatics to slip straight through its space.
   - **Climb Bigger Foe (Action, or Bonus Action with *Scale Foe*):** Athletics or Acrobatics contested by Acrobatics to cling to a creature 2+ sizes larger, gaining **Advantage** on attacks against it while riding it.
@@ -50,8 +51,8 @@ Whenever you take the **Dash** or **Disengage** action (including via *Rapid Mot
 Moving **20+ feet** on your turn grants **Half Cover (+2 AC & Dex saves)** until the start of your next turn. Moving **40+ feet** and expending Martial Focus grants **Three-Quarters Cover (+5 AC & Dex saves)** against both ranged and melee attacks.
 
 ### Dizzying Tumble & Sudden Flank *(Motion)*
-- **Sudden Flank:** Tumbling through an enemy's space gives you **Advantage** on your next attack against it this turn and adds **`+PB` damage** on a hit.
-- **Dizzying Tumble:** Spending 10 ft of movement as you leave an enemy's reach forces a Wisdom save or imposes **Disadvantage on its attacks** until the end of your next turn.
+- **Sudden Flank:** Tumbling through an enemy's space gives you **Advantage** on your next attack against it within 1 minute and adds **`+PB` damage** on a hit.
+- **Dizzying Tumble:** Spending 10 ft of movement as you leave an enemy's reach forces a Wisdom save. On a failure it is **Winded** and has **Disadvantage on its attacks** for up to 1 minute, with a new save at the end of each of its turns.
 
 ### Tumbling Recovery & Capoeira Spin *(Technique)*
 - **Tumbling Recovery:** Drop Prone freely; whenever knocked or dropping Prone, use a **Reaction or Bonus Action** to roll **15 feet**, imposing **Disadvantage** on a triggering attack or gaining **Advantage** on a Dexterity save against an area effect.
@@ -147,7 +148,7 @@ Move up to **your full Speed** toward the target without provoking Opportunity A
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** Until end of your turn | **Cost:** Expend Martial Focus | **Use Limit:** Once per Long Rest
 Become an unstoppable blur across the entire battlefield:
 - Immediately triple your Speed, ignore all Opportunity Attacks, move freely through enemy spaces, and make **one weapon attack or unarmed strike** at any point during the movement.
-- Every enemy whose space you move through (or pass within 5 feet of) makes a Dexterity save: **Fail** = **`10d10` Bludgeoning or Force damage**, pushed **15 feet**, and knocked **Prone** (cannot take Reactions); **Success** = half damage. *(Each enemy hit once per activation.)*
+- Every enemy whose space you move through (or pass within 5 feet of) makes a Dexterity save: **Fail** = **`10d10` Bludgeoning or Force damage**, pushed **15 feet**, knocked **Prone**, and it cannot take Reactions for up to 1 minute, with a new save at the end of each of its turns; **Success** = half damage. *(Each enemy hit once per activation.)*
 
 ### Body Beyond Distance *(Travel)*
 **Prerequisite:** CL 15+ | **Action** | **Duration:** 1 hour | **Cost:** Expend Martial Focus | **Use Limit:** Once per Long Rest
@@ -190,7 +191,7 @@ Leap up to your Speed at a foe, then spring up to 60 feet away and regain Martia
 
 ## Path Synergies
 
-- **Body Refining — Tempered Motion:** Use your Body Refining key ability for Athletics DCs. Regaining Martial Focus via *Coordinated Movement* cuts fall damage by `5 × PB`, grants Advantage on your next Athletics check, and adds **`+10 ft` Speed** if you spent Stamina this turn.
+- **Body Refining — Tempered Motion:** Use your Body Refining key ability for Athletics DCs. Regaining Martial Focus via *Coordinated Movement* cuts fall damage by `5 × PB`, grants Advantage on your next Athletics check within 1 minute, and adds **`+10 ft` Speed** if you spent Stamina this turn.
 - **Qi Cultivation — Meridian Flow Step:** Use INT or CHA. Once per turn when expending Martial Focus, shift **10 feet** without Opportunity Attacks (15 ft at CL 10) or cut the Qi cost of a movement technique by **1 CP** (min 1).
 - **Spirit Awakening — Intent Before Footfall:** Use WIS. Once per round when an enemy within 30 feet starts moving, read its commitment: gain **`+2 AC`** against it until your next turn and shift **10 feet** freely.
 

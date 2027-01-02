@@ -2,7 +2,10 @@
   "schema": "TianxiaFoundry.FeatureBlocks.v1",
   "features": {
     "SHIELD_BASE_SHIELD_TRAINING": {
-      "block": "already_applied"
+      "block": "mark_caps",
+      "grows": {
+        "Ringing Arm": [[1, {"rule": {"attack_penalty": -1}}], [2, {"rule": {"attack_penalty": -2}}], [3, {"rule": {"attack_penalty": -3}}]]
+      }
     }
   }
 }

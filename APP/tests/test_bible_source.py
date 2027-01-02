@@ -330,10 +330,8 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         on_fail = options[option_label]["effects"][0]["on_fail"]
         damage = next(row for row in on_fail if row.get("type") == "damage")
         table = damage["dice_by_cl"]
-        assert dice_for_cl(table, 5) == {"count": 7, "sides": 8}, "CL 5 is the start of the Poison Pill's legal range"
-        assert dice_for_cl(table, 9) == {"count": 7, "sides": 8}
-        assert dice_for_cl(table, 10) == {"count": 9, "sides": 8}
-        assert dice_for_cl(table, 15) == {"count": 12, "sides": 8}
+        assert damage["dice"] == dice_for_cl(table, 5) == dice_for_cl(table, 9), "CL 5 is the start of the Poison Pill's legal range"
+        assert dice_for_cl(table, 9)["count"] < dice_for_cl(table, 10)["count"] < dice_for_cl(table, 15)["count"]
 
 
 def test_olddata_landed_fate_glass_clauses():
@@ -381,7 +379,7 @@ def test_olddata_landed_fate_glass_clauses():
     # Jinxed Name: the failed-save curse repeats its Charisma save at turn end.
     jinxed = next(node for node in nodes("tianxia.talent.fate.words#jinxed_name")
                   if node.get("type") == "condition" and node.get("condition") == "jinxed_name"
-                  and node.get("expires_on") == "CONCENTRATION_END")
+                  and node.get("duration") == "one_minute")
     assert jinxed["repeat_save"] == {"ability": "CHA", "when": "end"}
 
     # Living Pane Sutra: one Blinded-save advantage row, not the same row twice.

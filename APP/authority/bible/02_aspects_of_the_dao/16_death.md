@@ -22,7 +22,7 @@
   - **Lesser Corpse Servant / Corpse Servant:** 1 Control Load
   - **Grave Formation:** 3 Control Load · **Grave Host:** 5 Control Load
 - **Commanding Servants:** Your undead act immediately after your turn; spend **1 Bonus Action** to command any number within 60 feet (uncommanded servants Dodge). Animating requires real corpses/remains.
-- **Grave Mark:** 1 active Grave Mark from you per target. Talents affect **souls** only when explicitly stated.
+- **Grave Mark:** 1 active Grave Mark from you per target, for **1 minute**. Everyone can see it, and it sinks a little each time its bearer starts a turn. On the third turn **the grave opens**: the bearer makes a Constitution save or takes your *Grave Chill* damage and cannot regain Hit Points for 1 minute. Then the count begins again. Talents affect **souls** only when explicitly stated.
 
 ---
 
@@ -54,9 +54,9 @@ Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP
 ## Mortal Realm Talents (CL 1+)
 
 ### Grave Chill & Mark for the Grave *(Withering)*
-- **Grave Chill (Action, 60 ft, 2 CP):** Constitution save: **Fail** = **`4d8` Necrotic** (`6d8` CL 5, `8d8` CL 10, `10d8` CL 15) and **cannot regain HP** until your next turn; **Success** = half damage and healing reduced by `PB`.
-- **Mark for the Grave (Bonus Action, 60 ft, Conc 1 min, 2 CP):** Place a **Grave Mark**: add **`+PB`** to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves.
-- **Rotting Grasp (Replace 1 melee attack, 1 CP):** Deal *Withering Hand* damage and impose **Disadvantage** on the target's next Strength or Constitution save (or deal double damage to mundane nonmagical objects).
+- **Grave Chill (Action, 60 ft, 2 CP):** Constitution save: **Fail** = **`4d8` Necrotic** (`6d8` CL 5, `8d8` CL 10, `10d8` CL 15) and **cannot regain HP** for 1 minute; **Success** = half damage and healing reduced by `PB` for 1 minute.
+- **Mark for the Grave (Bonus Action, 60 ft, 1 min, 2 CP):** Place a **Grave Mark**: add **`+PB`** to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves.
+- **Rotting Grasp (Replace 1 melee attack, 1 CP):** Deal *Withering Hand* damage and impose **Disadvantage** on the target's next Strength or Constitution save within 1 minute (or deal double damage to mundane nonmagical objects).
 
 ### Bone Ward & Last Breath Witness
 - **Bone Ward (Reaction, 30 ft, Trigger: You or ally takes damage, 1 CP):** Reduce damage by **`1d10 + key mod`** (`3d10` Foundation, `4d10` Core, `5d10` Nascent); add **`+PB`** if a corpse or grave marker is within 10 feet.
@@ -87,7 +87,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 
 ### Withering Field & Corpse Explosion
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Withering Field (15-ft sphere, Conc 1 min, 4 CP):** Enemies entering or starting turn inside save (Constitution): **Fail** = **`5d8` Necrotic** (`6d8` CL 10, `8d8` CL 15) and **healing halved** until leaving; **Success** = half damage.
+- **Withering Field (15-ft sphere, Conc 1 min, 4 CP):** Enemies entering or starting turn inside save (Constitution): **Fail** = **`5d8` Necrotic** (`6d8` CL 10, `8d8` CL 15) and **healing halved** for 1 minute; **Success** = half damage.
 - **Corpse Explosion *(Forbidden, 15-ft sphere centered on a corpse or your servant, 3 CP)*:** Rupture the corpse (Dexterity save): **Fail** = **`9d6` Necrotic or Piercing** (`10d6` CL 10, `13d6` CL 15); **Success** = half damage.
 
 ### Bone Bastion, Ghost Lantern, Deathly Passage & Soul Hook
@@ -113,8 +113,8 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 
 ### Mortality Seal, Soul Funeral & Command the Unquiet
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft
-- **Mortality Seal (Conc 1 min, 6 CP):** Constitution save: **Fail** = **`11d8` Necrotic** (`13d8` CL 15), no healing, Temp HP, regeneration or cheating death (repeat at turn end); **Success** = half damage and no healing until your next turn.
-- **Soul Funeral (Action, 60 ft, 5 CP):** An undead, ghost or possessing entity saves (Charisma): **Fail** = **`12d8` Radiant or Necrotic**, fall **Prone**, lose Reactions until your next turn and leave any possessed host; **Success** = half damage.
+- **Mortality Seal (1 min, 6 CP):** Constitution save: **Fail** = **`11d8` Necrotic** (`13d8` CL 15), no healing, Temp HP, regeneration or cheating death (repeat at turn end); **Success** = half damage and no healing for 1 minute.
+- **Soul Funeral (Action, 60 ft, 5 CP):** An undead, ghost or possessing entity saves (Charisma): **Fail** = **`12d8` Radiant or Necrotic**, fall **Prone**, lose Reactions for 1 minute (repeat at turn end) and leave any possessed host; **Success** = half damage.
 - **Command the Unquiet (Conc 1 min, 6 CP):** Target undead or ghost saves (Charisma; contested check if controlled by another) or becomes **Charmed** and obeys your commands.
 
 ### Harvest the Fallen, Grave Tax & Ghostly Retinue
@@ -131,15 +131,15 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 **Prerequisite:** CL 15+, *Court of the Ninth Grave* | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Assume a sovereign funerary mantle:
 - **Fly Speed 60 feet (Hover)**; **Immunity** to Necrotic, Poison, Frightened, and Exhaustion; **Resistance** to Cold and non-cultivated weapons.
-- **Funerary Aura (20 ft):** Enemies starting their turn within 20 feet make a Constitution save: **Fail** = **`6d8` Necrotic damage** and cannot regain HP until the start of their next turn; **Success** = half damage.
-- Once per turn use *Withering Hand* without an Action. It deals **`6d10 + key mod` Necrotic/Cold** plus **`4d8` Necrotic** and blocks healing until your next turn.
+- **Funerary Aura (20 ft):** Enemies starting their turn within 20 feet make a Constitution save: **Fail** = **`6d8` Necrotic damage** and cannot regain HP for 1 minute; **Success** = half damage.
+- Once per turn use *Withering Hand* without an Action. It deals **`6d10 + key mod` Necrotic/Cold** plus **`4d8` Necrotic** and blocks healing for 1 minute.
 - Commanding all your undead servants costs **no Bonus Action**; servants within 60 feet gain **`+4d8` Necrotic damage** and Resistance to all damage except Radiant.
 
 ### No Return Edict
 **Prerequisite:** CL 15+, *Mortality Seal* | **Action** | **Range:** 120 ft | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Pronounce a final sentence (Constitution save):
 - **Fail:** **`25d10` Necrotic damage**; for 1 minute (repeat Con save end of turn) target cannot regain HP/Temp HP and **cannot trigger cheat-death effects** (drops cleanly to 0 HP).
-- **Success:** Half damage and cannot regain HP until your next turn.
+- **Success:** Half damage and cannot regain HP for 1 minute.
 
 ### Throne of Borrowed Bones, Black Procession Road & Soul Treasury
 **Prerequisite:** CL 15+

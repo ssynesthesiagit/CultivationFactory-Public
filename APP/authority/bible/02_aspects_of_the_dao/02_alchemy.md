@@ -443,7 +443,7 @@ Gain proficiency with **Alchemist's Supplies** (if already proficient, gain **1 
 Hurl a sealed combat vial, smoke packet, or corrosive pellet. Choose one base formula (scales cleanly by Realm: `1d8 + key mod` Mortal, `2d8 + key mod` Foundation, `3d8 + key mod` Core Formation, `4d8 + key mod` Nascent Soul, `5d8 + key mod` Immortal):
 - **Medicinal Smoke *(Ally)*:** One ally within range gains **Temporary HP** equal to `dice + key mod` and immediately repeats a save against Poisoned or Disease with Advantage.
 - **Numbing Powder *(10-ft radius)*:** Enemies inside make a Constitution save: **Fail** = **Poison** damage (`dice + key mod`) and **cannot take Reactions** until the start of your next turn; **Success** = half damage.
-- **Corrosive Dregs *(Single Target or 5-ft square)*:** Dexterity save: **Fail** = **Acid** damage (`dice + key mod`) and coated in burning dregs (the next time it takes damage before your next turn, add **`2 × PB` Acid damage**); **Success** = half damage.
+- **Corrosive Dregs *(Single Target or 5-ft square)*:** Dexterity save: **Fail** = **Acid** damage (`dice + key mod`) and coated in burning dregs (the next time it takes damage within 1 minute, add **`2 × PB` Acid damage**); **Success** = half damage.
 - *(Spending **1 Reagent Stock** adds **`+1` damage/healing die** and widens any area by **+5 feet**.)*
 
 
@@ -461,9 +461,10 @@ You set your furnace on an open square. It is an object that blocks the square: 
 At 0 HP it takes a Crack and is out of the fight.
 
 ### Fever and Chill
-What unbalances a pill unbalances a person. Each time a creature fails a save against one of your Alchemy abilities, its Temper moves one step: toward **hot** with Acid, Fire, Lightning, Radiant or Thunder damage, toward **cold** with Cold, Force, Necrotic or Poison damage. Two steps from the middle it falls ill until the end of its next turn and then stands level again.
+What unbalances a pill unbalances a person. Each time a creature fails a save against one of your Alchemy abilities, its Temper moves one step: toward **hot** with Acid, Fire, Lightning, Radiant or Thunder damage, toward **cold** with Cold, Force, Necrotic or Poison damage. Two steps from the middle it falls ill for 1 minute, with a Constitution save at the end of each of its turns. Once it is over, it stands level again.
 - **Fever:** it can't take Reactions and has Disadvantage on Concentration saves.
 - **Chill:** its Speed is halved and it can't take Bonus Actions.
+- **The Illness Takes Its Course:** each further step the same way makes it worse, up to three. At the start of each of its turns it takes `PB` Fire damage for each of them, Cold damage in a Chill. A step the other way cures it.
 
 ---
 
@@ -478,13 +479,13 @@ What unbalances a pill unbalances a person. Each time a creature fails a save ag
 ### Furnace Vent *(Volatile)*
 **Action** | **Area:** 15-ft cone | **Cost:** 1 CP + 1 Reagent Stock
 Crack a pressurized furnace packet. Enemies in the cone make a Constitution save:
-- **Fail:** Take **Fire or Poison** damage (`3d6` Mortal, `6d6` Foundation, `8d6` Core, `10d6` Nascent) and have **Disadvantage on their next attack roll**.
+- **Fail:** Take **Fire or Poison** damage (`3d6` Mortal, `6d6` Foundation, `8d6` Core, `10d6` Nascent) and have **Disadvantage on their next attack roll** within 1 minute.
 - **Success:** Half damage only.
 
 ### Binding Dregs & Corrosive Distillate *(Furnace)*
 Enhance your *Field Formulae*:
 - **Corrosive Distillate:** Targets failing against Acid *Field Formulae* suffer **`−2 AC`** until the start of your next turn.
-- **Binding Dregs *(Action, 30 ft, 1 CP + 1 Reagent Stock)*:** Hurl adhesive furnace slag at one creature (Strength save): **Fail** = Speed drops by **15 feet** (to `0` at CL 5+) and **cannot Dash** until the start of your next turn; **Success** = Speed reduced by 5 feet.
+- **Binding Dregs *(Action, 30 ft, 1 CP + 1 Reagent Stock)*:** Hurl adhesive furnace slag at one creature (Strength save): **Fail** = Speed drops by **15 feet** (to `0` at CL 5+) and **cannot Dash** for 1 minute (Strength save at the end of each of its turns ends it); **Success** = Speed reduced by 5 feet until the start of your next turn.
 
 ### Cauldron Guard *(Cauldron)*
 **Reaction** | **Trigger:** Hit by an attack | **Cost:** 1 CP
@@ -511,7 +512,7 @@ Interpose a flash of furnace vapor, reducing damage by **`1d10 + key mod`** (`3d
 ---
 
 ### Flour of the White Shell
-**Action** | **Range:** 30 ft | **Area:** 10-ft radius | **Duration:** Until the start of your next turn | **Cost:** 1 CP
+**Action** | **Range:** 30 ft | **Area:** 10-ft radius | **Duration:** 1 minute | **Cost:** 1 CP
 You break a vial of white powder at a point in range. Each creature in the burst, including you and your allies, makes a Dexterity save. On a failure it leaves a white outline that anyone who can see the powder can follow. It loses the benefits of being Hidden or Invisible for the duration. The powder gives off no light.
 
 ### Kept in the Cheek
@@ -533,7 +534,7 @@ You and the patient trade places without provoking Opportunity Attacks. Somebody
 ### Explosive Pill *(Recipe, Volatile)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Cost:** 3 CP *(or 1 pre-refined Explosive Pill for 0 CP)*
 Hurl a volatile pill tuned to **Acid, Cold, Fire, Lightning, or Poison**. Creatures inside make a Dexterity save:
-- **Fail:** Take **`9d6` damage** (`10d6` Core Formation, `13d6` Nascent Soul) and suffer a 1-round secondary effect (Poisoned / Slowed / Burning / no Reactions).
+- **Fail:** Take **`9d6` damage** (`10d6` Core Formation, `13d6` Nascent Soul) and suffer a secondary effect for 1 minute (Poisoned / Speed −10 feet / Burning / no Reactions). A Constitution save at the end of each of its turns ends it.
 - **Success:** Half damage.
 
 ### Poison Pill *(Recipe, Volatile)*
@@ -551,7 +552,7 @@ Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fai
 - **Qi Infusion Pill & Stamina Boiling Pill *(Uncommon, `15 GT` ingredients, 3 CP/Stamina refinement, Bonus Action, 1/Short Rest)*:** Recover **`2d6 + PB` CP** (*Qi Infusion Pill* for Qi/Resonance, or *Stamina Boiling Pill* for Stamina or Chakra Points).
 - **Pill of Restoration *(Action)*:** Ends one Disease, Poisoned condition, or 1 level of non-0-CP Exhaustion, and restores `4d8 + key mod` HP.
 - **False Medicine Pill *(Uncommon, Treacherous)*:** Perfectly mimics one beneficial recipe you know (Study check vs your Save DC to spot). When consumed, grants no benefit and forces a Constitution save: **Fail** = **Poisoned** until finishing a Short Rest; **Success** = Poisoned until end of next turn.
-- **Smoke of Returning Breath *(Medicine)*:** With *Medicinal Smoke*, the target may end **Deafened** or **Blinded**, stand from **Prone** freely, or gain **Advantage** on its next Constitution save before your next turn.
+- **Smoke of Returning Breath *(Medicine)*:** With *Medicinal Smoke*, the target may end **Deafened** or **Blinded**, stand from **Prone** freely, or gain **Advantage** on its next Constitution save within 1 minute.
 
 ### Choking Smoke Pellet & Backdraft Fumes *(Volatile)*
 **Prerequisite:** CL 5+
@@ -645,7 +646,7 @@ Trap the battlefield inside a living refinement chamber:
 ### Hold This a Moment
 **Prerequisite:** CL 15+ | **Action** | **Range:** 60 ft | **Cost:** 12 CP and one pill from your belt | **Use Limit:** Once per Long Rest
 You throw a pill that heaven has been looking for. The target makes a Dexterity save. On a failure it has caught it, and the pill does not let go. On a success the pill lies on the ground in its square.
-At the start of your next turn the bolt comes. A bearer takes `25d10` Lightning damage and is Stunned until the end of its next turn. If the pill lies on the ground, each creature within 5 feet of it takes half the damage and is not Stunned.
+At the start of your next turn the bolt comes. A bearer takes `25d10` Lightning damage and is Stunned for 1 minute (Constitution save at the end of each of its turns ends it). If the pill lies on the ground, each creature within 5 feet of it takes half the damage and is not Stunned.
 On its own turn the bearer can use a **Bonus Action** to press the pill on a creature within 5 feet, which makes the same save. So can that creature. This has ended friendships of four hundred years.
 
 ### The Doctor Goes First

@@ -31,6 +31,7 @@ EDGES = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
 
 def face(ctx, row):
     """A Shield Face: a wall on one edge of the user's space that goes where they go. ``edge`` names it, or faces the attacker.
+    One at a time: a row with a ``duration`` raises a new one, a row without turns the one that stands.
     ``cover`` is what it gives: 5 for Three-Quarters Cover, TOTAL for Total Cover. ``slows_ft``: forced movement across it is that much shorter."""
     from .typed_executor import effect_expiry
     actor = ctx.actor
@@ -40,10 +41,11 @@ def face(ctx, row):
         edge = ('east' if dx > 0 else 'west') if abs(dx) > abs(dy) else ('south' if dy > 0 else 'north')
     cover = row.get('cover', 5)
     label = 'Total Cover' if cover == TOTAL else 'Three-Quarters Cover'
-    for key in [key for key, held in actor.conditions.items() if held.condition_id == FACE]:
-        old = actor.conditions[key]
+    old = next((held for held in actor.conditions.values() if held.condition_id == FACE), None)
+    if old and 'duration' not in row:  # turned, for as long as it stood anyway
         old.data = {**old.data, 'edge': edge, 'cover': cover, 'label': f"Shield Face to the {edge}: {label} ({old.data['width_ft']} feet wide)"}
         return
+    ctx.engine._remove_condition(actor, FACE, ctx.source)
     ctx.engine._apply_condition(actor, FACE, ctx.source, actor.entity_id, expires_on=effect_expiry(ctx, row, actor, condition=True),
         data={'edge': edge, 'cover': cover, 'width_ft': row['width_ft'], 'slows_ft': row.get('slows_ft', 0), 'label': f"Shield Face to the {edge}: {label} ({row['width_ft']} feet wide)"})
 
@@ -153,7 +155,8 @@ def covered_levels(engine, attacker, target, current, cover):
     if attacker is None or current is None or cover > 5:
         return None
     typed = current.parameters.get('typed') or {}
-    if cover <= passes(typed):
+    from .targeting import grasped
+    if cover <= passes(typed) or grasped(attacker, target, current):
         return 2
     aspect = typed.get('aspect')
     for condition in target.conditions.values():

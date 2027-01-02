@@ -208,7 +208,50 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "team",
+    "subject": "dizzied",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "collided_creature",
+      "on_fail": [
+       {
+        "type": "move_condition",
+        "condition": "dizzied",
+        "copy": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "team",
+    "subject": "humbled",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "collided_creature",
+      "on_fail": [
+       {
+        "type": "move_condition",
+        "condition": "humbled",
+        "copy": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "BRUTE_BASE_OVERRUN": {
   "activation": {
@@ -520,7 +563,7 @@
        "kind": "incoming_attack"
       },
       "shared_next_attack": true,
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -539,7 +582,7 @@
        "kind": "incoming_attack"
       },
       "shared_next_attack": true,
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -574,28 +617,37 @@
      "applies_to": "target",
      "on_fail": [
       {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "attack"
-       },
-       "duration": "target_next_turn"
-      },
-      {
-       "type": "disadvantage",
-       "applies_to": "target",
-       "roll_target": {
-        "kind": "check",
-        "checks": [
-         "STR",
-         "DEX",
-         "CON",
-         "INT",
-         "WIS",
-         "CHA"
-        ]
-       },
-       "duration": "target_next_turn"
+       "type": "lasts",
+       "bands": [
+        {
+         "while": "brutal_manhandle",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
+        },
+        {
+         "duration": "until_end_of_its_next_turn"
+        }
+       ],
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "dizzied",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Dizzied: Disadvantage on attacks and checks",
+          "rule": {
+           "attacks_have": "DISADVANTAGE",
+           "check_mode": {
+            "ALL": "DISADVANTAGE"
+           }
+          }
+         },
+         "banded": true
+        }
+       ]
       }
      ],
      "on_success": []
@@ -703,7 +755,7 @@
         "Athletics"
        ]
       },
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute"
      }
     ],
     "by": "self",
@@ -1301,10 +1353,34 @@
      "on_success": [],
      "on_fail": [
       {
-       "type": "speed",
-       "becomes": 0,
-       "applies_to": "target",
-       "duration": "target_next_turn"
+       "type": "lasts",
+       "bands": [
+        {
+         "while": "brutal_manhandle",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "DEX",
+          "when": "end"
+         }
+        },
+        {
+         "duration": "until_end_of_its_next_turn"
+        }
+       ],
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "humbled",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Humiliated: Speed 0",
+          "rule": {
+           "speed_zero": true
+          }
+         },
+         "banded": true
+        }
+       ]
       }
      ]
     }
@@ -1812,7 +1888,11 @@
             "type": "condition",
             "condition": "stunned",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -1886,7 +1966,11 @@
             "type": "condition",
             "condition": "stunned",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_fail": [
@@ -1966,7 +2050,11 @@
             "type": "condition",
             "condition": "stunned",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -2040,7 +2128,11 @@
             "type": "condition",
             "condition": "stunned",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_fail": [
@@ -2603,12 +2695,23 @@
    "precondition": "",
    "effects": [
     {
+     "type": "state",
+     "name": "brutal_manhandle",
+     "applies_to": "self",
+     "duration": "until_end_of_turn"
+    },
+    {
      "type": "choose_effects",
      "name": "Manhandle",
      "group": "Manhandle",
      "count": 2,
      "allow_decline": true,
      "options": []
+    },
+    {
+     "type": "remove_condition",
+     "applies_to": "self",
+     "condition": "state.brutal_manhandle"
     }
    ],
    "optional": true,
@@ -4095,8 +4198,7 @@
         {
          "type": "spatial_absence",
          "applies_to": "target",
-         "duration": "rounds",
-         "amount": "pb",
+         "duration": "one_minute",
          "repeat_save": {
           "ability": "CHA",
           "when": "end"

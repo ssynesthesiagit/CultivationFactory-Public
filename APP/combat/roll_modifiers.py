@@ -489,6 +489,15 @@ def eased(engine: Any, creature: Any, amount: int) -> int:
     return min(0, amount + less)
 
 
+def harden(engine: Any, holder: Any, held: Any) -> None:
+    """``hardens: n``: a lasting modifier or reduction has just counted and grows by n, as often as its giver's Proficiency Bonus."""
+    data, times = held.data, held.data.get("hardened", 0)
+    if times < engine.state.actors[held.source_actor_id].proficiency_bonus:
+        amount = _amount(engine, holder, held, data["amount"]) + data["hardens"]
+        label = {"label": f"{data['label'].rsplit(' ', 1)[0]} {amount}"} if data.get("label") else {}  # it ends in the amount
+        engine._update_condition_data(holder, held, {**data, **label, "amount": amount, "hardened": times + 1}, held.source_definition_id)
+
+
 def _record(row: dict[str, Any]) -> dict[str, Any]:
     roll = str(row.get("roll") or "").lower()
     rolls = [name.lower() for name in _names(row.get("rolls")) if name.lower() in ROLLS]
@@ -497,7 +506,7 @@ def _record(row: dict[str, Any]) -> dict[str, Any]:
               "scope": dict(row.get("scope") or {}), "expires": str(row.get("expires") or "")}
     if rolls:
         record["rolls"] = rolls
-    for key in ("on_success", "amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks", "untrained"):
+    for key in ("on_success", "amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks", "untrained", "hardens"):
         if row.get(key) is not None:
             record[key] = row[key]
     return record
@@ -644,6 +653,8 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
             answers[-1].update(on_success=data["on_success"], giver=held.source_actor_id)
         if once:
             creature.turn_flags[f"typed_once_turn:{once}"] = True
+        if data.get("hardens"):
+            harden(engine, creature, held)
         if data.get("consume", "next") == "next":
             from .condition_requirements import remove_instance
             remove_instance(engine, creature, held.instance_id,
@@ -680,7 +691,7 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     vocabulary) and ``damage_reduction`` (``flat`` plus ``formula`` in
     ``ctx.formula()``'s vocabulary, form N7; ``dice`` are rolled as it is granted). Several held reductions coexist;
     nothing is refreshed away, so different abilities stack. ``next``: only the
-    first instance of damage, then this grant is spent. ``before_resistance``
+    first instance of damage, then this grant is spent. ``most``: no more than that many of this ability's at once. ``before_resistance``
     lands the reduction in typed_reactions' pre-Resistance bucket. ``duration: "triggering_attack"`` protects against the
     attack being answered only.
     """
@@ -695,11 +706,13 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")
-    data = {**{key: row[key] for key in ("melee_only", "ranged_only", "return_damage", "against_attack", "reflect") if row.get(key)},
+    data = {**{key: row[key] for key in ("melee_only", "ranged_only", "return_damage", "against_attack", "reflect", "hardens") if row.get(key)},
             **({"ablative": row["ablative"]} if "ablative" in row else {}), "amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
     for subject in effect_subjects(ctx, row, harmful=False):
+        if "most" in row and sum(held.condition_id == DEFENSE_RECORD and held.source_definition_id == ctx.source for held in subject.conditions.values()) >= row["most"]:
+            continue
         before = set(subject.conditions)
         ctx.engine._apply_condition(subject, DEFENSE_RECORD, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data=data)
@@ -730,7 +743,7 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
     return [{"kind": ("reduction_before_resistance" if data.get("before_resistance") else "reduction"),
              "amount": int(data.get("amount") or 0), "damage_types": [kind],
              "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id, "grantor": held.source_actor_id,
-             **({"spends": held.instance_id} if data.get("next") or data.get("ablative") else {})}
+             **({"spends": held.instance_id} if data.get("next") or data.get("ablative") or data.get("hardens") else {})}
             for held in target.conditions.values() if held.condition_id == DEFENSE_RECORD
             for data in [held.data or {}] if (not data.get("damage_types") or kind in data["damage_types"]) and matches(data)]
 

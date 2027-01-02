@@ -6,7 +6,7 @@ on it, its transformation or stance (``states``: these named states too) and whe
 ``go_back`` (an effect): its target is again as it was when its latest turn began. ``what`` lists what comes back: "place",
 "hit_points", "cultivation_points", "conditions" (with the transformation or stance), "armament". ``ask``: the user names one
 of them, and any of the turns remembered. "place" also brings back whoever is gone from the battlefield. ``marked``: it is whoever bears
-this mark of the user's, wherever that is. ``paid``: this many of the Cultivation Points stay spent, the price of the return.
+this mark of the user's, wherever that is. ``to``: back to the place this state of the user's on it keeps (``keep_place``). ``paid``: this many of the Cultivation Points stay spent, the price of the return.
 
 ``note_event`` (an effect of an "on_event" row): what just happened is kept on the user under a name (``as``), up to ``most``
 (dice and formula). Then, about the event kept ``as`` that name:
@@ -165,12 +165,13 @@ def cut_short(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def go_back(ctx: Any, row: dict[str, Any]) -> None:
+    from .blessings import held
     from .save_context import pick
 
     engine = ctx.engine
     for creature in [who for who in engine.state.actors.values() if bears_mark(who, ctx.actor.entity_id, row["marked"])] if row.get("marked") \
             else effect_subjects(ctx, row, harmful=False):
-        kept, wanted = _memory(engine, creature), row["what"]
+        kept, wanted = [{"place": held(creature, row["to"], ctx.actor.entity_id).data["place"]}] if row.get("to") else _memory(engine, creature), row["what"]
         if not kept:
             continue
         chosen = [(len(kept) - 1, what) for what in wanted]

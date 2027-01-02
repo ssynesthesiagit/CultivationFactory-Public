@@ -146,8 +146,8 @@ def eligible(ctx, effect, *, include_deferred=False):
             return False
         if str(effect["menu"]).startswith("spiritual_pressure") and _taken_over(ctx, effect):
             return False
-    # What this use of the technique is: paid for with CP ("a 1+ CP blast"), shaped as an area, aimed at an object, with or without these augments, in this state of its user.
-    if effect.get('paid_cp') and not (ctx.typed.get('numbers') or {}).get('_cp_cost'):
+    # What this use of the technique is: paid for with CP ("a 1+ CP blast"; false: one that cost none), shaped as an area, aimed at an object, with or without these augments, in this state of its user.
+    if effect.get('paid_cp') not in (None, bool((ctx.typed.get('numbers') or {}).get('_cp_cost'))):
         return False
     if effect.get('needs_area') and not ctx.typed.get('area'):
         return False

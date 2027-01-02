@@ -119,8 +119,8 @@ def test_two_turns():
     assert me.resources[furnace.BOIL] == 2
     queue = script(e, [11, 2, 5, 6, 1, 4, 4])
     use(e, "Field Formula: Corrosive Dregs", s.FOE, s.ME)
-    # Chapter line 446 ends the coat before this turn. The build example carries it over.
-    assert not queue and foe.current_hp == 101 and me.resources[furnace.BOIL] == 3, (foe.current_hp, queue, me.resources)
+    # The coat of dregs is still on the foe and burns deeper.
+    assert not queue and foe.current_hp == 93 and me.resources[furnace.BOIL] == 3, (foe.current_hp, queue, me.resources)
     assert any(c.data.get("label") == "Fever" for c in foe.conditions.values())
     from tests.h1_support import ALLY
 

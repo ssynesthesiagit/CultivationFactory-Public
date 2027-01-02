@@ -30,6 +30,7 @@
 Roll **Intelligence (Investigation)** or **Wisdom (Perception)** (or an *Approach* skill) vs `DC = 10 + target's PB` (or target's Deception/Stealth if disguising itself). Limit 1 attempt per target per Long Rest unless *Persistent Analysis* allows retries.
 - **Success:** Target becomes **Analyzed** by you for 24 hours, and you learn **`2`** Analyzable Characteristics (`+½ PB` with *Thorough Analysis*): AC, HP tier, highest/lowest save, Resistances/Immunities/Vulnerabilities, Speeds, creature type, active Aspect/technique school, or primary attack mode.
 - **Combat Edge:** Against any **Analyzed** creature, your first hit each turn adds **`+1d6` precision damage** (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15).
+- **Three Habits:** An Analyzed creature that ends its turn in your sight has shown you a habit, up to three, for 1 minute. **One:** your first hit on it each turn deals one more precision die. **Two:** it can't take Reactions against you. **Three:** the next hit on it is a Critical Hit, whoever lands it, and you begin to watch anew.
 
 ### Skill Affinity: Stealth
 Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already proficient).
@@ -51,11 +52,11 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 - **Adroit Focus:** When an Analyzed foe drops to 0 HP, **regain Martial Focus** as a Bonus Action or Reaction.
 - **Assault Analysis *(Up to 2×)*:** Use your Hidden Eye key ability (INT or WIS) for Finesse and Ranged weapon attacks/damage against Analyzed foes (2nd purchase extends to **all** weapons).
 - **Discern Tells:** Advantage on Insight checks against Analyzed foes, and Analyzed foes **cannot have Advantage** on attack rolls against you.
-- **Exploit Weakness *(Special Attack)*:** On a weapon hit against an Analyzed foe, force a Constitution save: **Fail** = take **`+2d6` precision damage** (`+3d6` CL 5, `+4d6` CL 10, `+5d6` CL 15) and suffer Disadvantage on its next save before your next turn.
+- **Exploit Weakness *(Special Attack)*:** On a weapon hit against an Analyzed foe, force a Constitution save: **Fail** = take **`+2d6` precision damage** (`+3d6` CL 5, `+4d6` CL 10, `+5d6` CL 15) and suffer Disadvantage on its next save within 1 minute.
 - **Find Gap:** Your attacks against Analyzed foes score a **Critical Hit on 19–20**.
 - **Follow Footwork *(Reaction)*:** When an Analyzed foe you see moves, move up to **half your Speed** (full Speed if you expend Martial Focus) directly toward or away from it immediately after it moves.
 - **Identify Rhythms:** Gain **`+½ PB` AC** (rounded down, min +1) against Analyzed foes; while Focused, add the same bonus to saving throws against their effects.
-- **Part-Breaker *(Expend Focus)*:** On a hit against an Analyzed foe, force a Constitution save: **Fail** = halve Speed, strip Reactions, or impose Disadvantage on its next attack until your next turn.
+- **Part-Breaker *(Expend Focus)*:** On a hit against an Analyzed foe, force a Constitution save: **Fail** = for 1 minute, halve Speed, strip Reactions (it repeats the save at the end of each of its turns), or impose Disadvantage on its next attack.
 - **Persistent Analysis:** Attempt to *Analyze* the same target up to **`PB` times** per Long Rest.
 - **Prognosis:** First time each turn your weapon damages an Analyzed foe, Constitution save or it **cannot regain HP** until the start of your next turn.
 - **Sabotage Mobility:** First time each round your weapon damages an Analyzed foe, Constitution save or reduce every Speed it has by **`5 × key mod` feet** (min 5 ft) until the start of your next turn.
@@ -72,7 +73,7 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 - **Magical Cognizance (10 ft):** Use Search to detect ongoing magical effects within range (vs creator DC or DC 15), learning school/Aspect and direction.
 - **Notice Profiling (120 ft):** While Focused, immediately know whenever a creature tries to *Analyze* or scan you; expend Focus to learn what it read and feed it one false characteristic.
 - **Sense and Resist Scrying (30 ft):** Use Search to spot magical sensors as Invisible creatures; while Focused, automatically sense when scrying targets you and gain Advantage on saves against it.
-- **Sight Beyond Sight *(Bonus Action, until start of next turn)*:** Gain **Tremorsense** (`15 ft` Mortal, `30 ft` Foundation, `45 ft` Core, `60 ft` Nascent)—or expend Martial Focus to gain **Blindsight** at the same range instead.
+- **Sight Beyond Sight *(Bonus Action, until start of next turn)*:** Gain **Tremorsense** (`15 ft` Mortal, `30 ft` Foundation, `45 ft` Core, `60 ft` Nascent)—or expend Martial Focus to gain **Blindsight** at the same range for 1 minute instead.
 - **Somnambulance:** Natural sleep does not drop Martial Focus, and your Passive Perception and Perception checks still function normally while sleeping.
 - **Track the Scene:** Advantage on Survival to track; trails ≤ 24 hours old reveal group behavior (rests, splits, cargo, injuries, panic).
 - **Trained Awareness *(Repeatable)*:** Gain proficiency in Investigation, Perception, or Survival.
@@ -100,7 +101,7 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 **Prerequisite:** CL 5+
 - **Advisory Researcher (*Cooperative Perception*):** Allies benefiting from *Cooperative Perception* within 60 feet treat your **Analyzed** targets as Analyzed by them too—and inherit **one Research talent** you know against that target.
 - **Rapid Analysis:** *Analyze* takes 1 minute (or **Bonus Action** with Focus); when you roll **Initiative**, immediately *Analyze* one visible foe for **0 actions / 0 Focus**.
-- **Detect Surface Thoughts *(Research, Prereq: Insight, Action, 30 ft)*:** Read an Analyzed foe's surface combat intent until the start of your next turn—gaining **Advantage** on all checks and saves against it.
+- **Detect Surface Thoughts *(Research, Prereq: Insight, Action, 30 ft)*:** Read an Analyzed foe's surface combat intent for 1 minute—gaining **Advantage** on all checks and saves against it.
 - **Meridian-Seeking Ledger *(Research)*:** Until your Long Rest, the first ally you brief within 60 ft gains `+2` to hit, `+2` AC or Advantage on its first save against your Analyzed foes.
 - **Piercing Senses:** While Focused, gain **Darkvision 120 ft** (sees through ordinary supernatural Darkness) and **Blindsight 30 ft**.
 - **Discern Illusions:** Gain **Advantage** on Investigation checks and saves vs Illusions and disguises; automatically notice visual figments within 30 feet while Focused.
@@ -134,11 +135,11 @@ Establish a field of piercing clarity:
 **Prerequisite:** CL 10+
 - **Inimical Gaze *(Approach, Prereq: Rapid Analysis, Action, Expend Focus)*:** Make **one** *Analyze* check using any Approach and apply it simultaneously to **every** valid creature within your *Analyze* range.
 - **Modify Characteristics *(Research, Prereq: Part-Breaker, Expend Focus on Critical Hit vs Analyzed foe, 1 hr)*:** Halve Speed, suppress one Resistance or one sense (Darkvision, Blindsight, Tremorsense or Truesight), or inflict `−2` on its strongest save.
-- **Sever the Escape Route *(Research, Reaction, Expend Focus)*:** When an Analyzed foe begins moving, disable **one Speed** you previously learned via *Analyze* until the end of its turn.
+- **Sever the Escape Route *(Research, Reaction, Expend Focus)*:** When an Analyzed foe begins moving, disable **one Speed** you previously learned via *Analyze* for 1 minute; a Constitution save at the end of each of its turns restores it.
 - **Thousand-Lantern Sweep *(Awareness, Action, 120-ft Emanation, Expend Focus)*:** Make one Search roll comparing against every hidden creature, object, trap, magical sensor, and active magic effect within 120 feet simultaneously.
 - **Vanish Between Heartbeats *(Stalker, Reaction, Expend Focus)*:** When an attack misses you or you pass a Dexterity save, move **half your Speed** freely and immediately **Hide** (legal even in Lightly Obscured areas).
 - **Perfect Counter-Read *(Reaction, 60 ft, Expend Focus)*:** When an Analyzed foe attacks you or forces a save, impose **Disadvantage** on its attack (or gain **Advantage** on your save); if it misses or you pass, immediately make **1 weapon attack** back.
-- **Unseen Execution (*Assassinate*, Expend Focus):** Once per turn when hitting an Analyzed foe while Hidden (or with Advantage), deal **`+5d8` precision damage** and force a Constitution save or **Blind or Silence** it until your next turn.
+- **Unseen Execution (*Assassinate*, Expend Focus):** Once per turn when hitting an Analyzed foe while Hidden (or with Advantage), deal **`+5d8` precision damage** and force a Constitution save or **Blind or Silence** it for 1 minute (it repeats the save at the end of each of its turns).
 
 ---
 
@@ -167,7 +168,7 @@ Vanish into the blind spot of every observer while reading the entire battlefiel
 Open the complete, unvarnished record of one creature's existence (no save):
 - Target is permanently **Analyzed** for the duration—you and all allies within 120 feet instantly learn its full defenses, HP, saves, hidden identity, and active techniques.
 - Target **cannot become Invisible, Hidden, disguised, teleport undetected, or gain Cover** from you or your allies, loses all **Damage Resistances** to your attacks, and has **Disadvantage** attacking you.
-- **Decisive Exposure:** Once per turn when you hit the marked target, deal **`+5d10` precision damage** (first hit also forces a Constitution save or **Stuns** it until the end of its next turn and strips one active non-Secret buff).
+- **Decisive Exposure:** Once per turn when you hit the marked target, deal **`+5d10` precision damage** (first hit also forces a Constitution save or **Stuns** it for 1 minute, a new save at the end of each of its turns, and strips one active non-Secret buff).
 
 ---
 
@@ -183,7 +184,7 @@ Give the ally Advantage on the save without revealing yourself. If you have Anal
 
 ### Strike Between Breaths *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** Weapon range | **Cost:** 10 CP
-Make one weapon attack from Hidden against an Analyzed foe. On a hit deal `30d10` Piercing damage. If *Analyze* revealed its lowest save, the foe must make that save on a hit. On a failure it is Stunned until the end of its next turn. On a success it loses Reactions until then. Attacking your Rival this way leaves you Hidden even on a hit.
+Make one weapon attack from Hidden against an Analyzed foe. On a hit deal `30d10` Piercing damage. If *Analyze* revealed its lowest save, the foe must make that save on a hit. On a failure it is Stunned for 1 minute, on a success it loses its Reactions for as long. It repeats the save at the end of each of its turns. Attacking your Rival this way leaves you Hidden even on a hit.
 
 ---
 
@@ -213,7 +214,7 @@ Make one weapon attack from Hidden against an Analyzed foe. On a hit deal `30d10
 
 ## Mythic Realms
 
-- **Mark:** `Damage Types:` Piercing, Force, or Psychic | `Effect:` Analyzed exposure (cannot become Invisible or Hidden, loses Cover, and allies gain Advantage on attacks against it).
+- **Mark:** `Damage Types:` Piercing, Force, or Psychic | `Effect:` Analyzed exposure (cannot become Invisible or Hidden, loses Cover, and allies gain Advantage on attacks against it, for 1 minute).
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Piercing, Force, or Psychic (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` silent ghost-step (+25 ft Speed, leaves no tracks or sound, Truesight 120 ft seeing through walls and disguises) | `Aura:` 30-ft unblinking awareness strips all illusions, disguises, and ambush advantages automatically.
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of the Hidden Eye* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Piercing, Force, or Psychic | `Effect:` 120 ft lies under absolute observation; enemies three or more levels below you cannot be Invisible, Hidden, or disguised, and entering or starting inside forces an Intelligence or Dexterity save or `15d10` Piercing, Force, or Psychic exposed-vital damage (half damage on a success).
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` Every movement reveals something to the one who is watching. | `Trigger:` When an enemy inside your Dao Territory attempts to Hide, turn Invisible, feint, disguise itself, or use a concealed trigger | `Punishment:` `34d10` Piercing, Force, or Psychic damage; its secret shatters in plain view—stripping concealment/illusions, removing all Cover, and Stunning it until the end of its next turn.

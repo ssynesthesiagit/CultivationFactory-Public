@@ -52,7 +52,7 @@ Place **1 external Pressure Anchor** (`2` with *Anchored Passage*) on a willing 
 - **Hammerfall *(Impact Augment, +1 CP)*:** `+5 ft` push on *Impact*, `+PB` Bludgeoning on wall collision, and Strength save or fall **Prone**.
 - **Sundering Pressure *(Impact Augment, +1 CP)*:** Deal **`+2` extra damage dice** vs objects, structures, Barriers, and Constructs, ignoring mundane hardness and ordinary Resistance on objects and structures.
 - **Body-Conducted Impact (1/turn on melee hit, 1 CP):** Push 5 ft, add **`+PB` Force or Bludgeoning**, or deal double damage to an object/Barrier.
-- **Clinging Anchor *(Anchor Augment, +1 CP, Conc 1 min)*:** Plant an external Anchor onto an unwilling creature hit by *Impact* (Strength save; repeats end of turn).
+- **Clinging Anchor *(Anchor Augment, +1 CP, 1 min)*:** Plant an external Anchor onto an unwilling creature hit by *Impact* (Strength save; repeats end of turn). No Concentration.
 - **Immovable Anchor & Pressure Sense:** Allies within 5 ft of an Anchor gain Advantage vs forced movement, Prone, Shove, and Overrun (*Immovable Anchor*); automatically feel when any Anchor is crossed, struck, or broken (*Pressure Sense*).
 
 ### Barriers, Counters & Movement
@@ -79,7 +79,7 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 ### Compression Field, Pressure Pin & Force Wall
 **Prerequisite:** CL 5+ | **Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` CL 10, `8d8` CL 15) and lose 10 ft Speed (half damage on success).
-- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`7d8` Force** (`10d8` CL 10, `13d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed for 1 minute, whatever becomes of your hold.
 - **Force Wall (Origin: Self/Anchor):** Raise up to **30 ft long × 10 ft high** contiguous 5-ft Force panels (`AC 15 + PB`, `HP 6 × CL` per panel, Immune to Poison and Psychic damage).
 
 ### Force Mantle, Anchored Passage & Rising Step
@@ -106,7 +106,7 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 
 ### Kinetic Reservoir, Unbroken Brace & Rebounding Passage
 **Prerequisite:** CL 10+
-- **Kinetic Reservoir (*Returning Impact*):** Bank damage reduced by *Counterpressure* (max `5 × CL` until end of your next turn) and discharge it as bonus **Force damage** on your next *Impact*, *Shockwave*, *Ground-Answering Palm*, or *Returning Impact*.
+- **Kinetic Reservoir (*Returning Impact*):** What *Counterpressure* takes out of a blow stays in your body, up to `5 × CL`, for 1 minute. Every blow you catch adds to it and starts the minute anew. Your next *Impact*, *Shockwave*, *Ground-Answering Palm*, or *Returning Impact* lets all of it go at once as bonus **Force damage**.
 - **Unbroken Brace (Reaction, CL 12+, 5 CP, 1/SR):** Turn a failed STR, DEX, or CON save against forced movement, Prone, collision, or physical area blast within 5 ft of you or an Anchor into an automatic **success**.
 - **Rebounding Passage (*Rising Step*, Action, 5 CP):** Launch yourself and up to `PB` allies within 10 feet up to **60 feet** safely to visible spaces (no Opportunity Attacks).
 
@@ -124,7 +124,7 @@ Become the immovable answer to all physical pressure:
 **Prerequisite:** CL 15+
 - **Heaven-Crushing Palm (*Hammerfall*, Action, 120 ft, 30-ft sphere, 12 CP, 1/LR):** Enemies, objects, structures, and Barriers make Strength saves (or take direct impact): **Fail** = **`20d10` Force/Bludgeoning**, pushed **25 feet**, and knocked **Prone**; **Success** = half damage only. Objects, structures, and Barriers take **double damage**.
 - **Unanswerable Rampart (*Rampart of Still Air*, Reaction, 120 ft, 10 CP, 1/SR):** Instantly erect a **60-ft × 30-ft** sovereign Barrier (`AC 18 + PB`, `HP 12 × CL`) before an incoming attack, breath weapon, or cone resolves—blocking it outright if the wall survives.
-- **Ten Thousand Rebounds (*Kinetic Reservoir*, +6 CP when activating *Counterpressure*, 1/LR — rides the same Reaction):** Until the start of your next turn, the first time **each** enemy deals physical damage to you or any ally within 30 feet, it saves (Strength) or takes **`6d8` Force** and is blasted **15 feet** away (half damage on success).
+- **Ten Thousand Rebounds (*Kinetic Reservoir*, +6 CP when activating *Counterpressure*, 1/LR — rides the same Reaction):** For 1 minute, the first time **each** enemy deals physical damage to you or any ally within 30 feet, it saves (Strength) or takes **`6d8` Force** and is blasted **15 feet** away (half damage on success).
 
 ---
 

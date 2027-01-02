@@ -194,3 +194,11 @@ def test_auto_takes_the_best_of_two_answers_and_the_one_that_keeps_it_standing()
         reactor.current_hp = life
         typed_reactions.on_damage(engine, reactor, 30, 0, "test:attack", foes[1].entity_id)
         assert _used(engine) == {used}
+
+
+def test_auto_weighs_an_answer_that_helps_several_friends():
+    guard = [{"type": "damage_modifier", "flat": 10, "applies_to": "self"}]
+    shout = [{"type": "extra_targets", "who": "ally", "range_ft": 30, "count": 3, "effects": [{"type": "temp_hp", "flat": 1, "applies_to": "target"}]}]
+    engine, reactor, foes = _round([_row("damaged", shout), _row("damaged", guard)])
+    assert typed_reactions.on_damage(engine, reactor, 20, 0, "test:attack", foes[0].entity_id) == 10
+    assert _used(engine) == {"TEST_1"}

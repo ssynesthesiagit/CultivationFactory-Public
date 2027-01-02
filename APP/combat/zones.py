@@ -39,6 +39,7 @@ from __future__ import annotations
 
 from path_keys import CP_POOLS
 import copy
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Literal
 
@@ -912,7 +913,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          **({"seal": spec["seal"]} if spec.get("seal") else {}),  # the door it holds shut (object_interaction.seals)
                          **({"size_delta_ft": int(spec["size_delta_ft"])} if spec.get("size_delta_ft") else {}),
                          **({"size_while": copy.deepcopy(spec["size_while"])} if spec.get("size_while") else {}),  # _resize
-                         **({key: copy.deepcopy(spec[key]) for key in ("modes", "mode", "modes_while", "overlap") if spec.get(key)}),  # _remode
+                         **({key: copy.deepcopy(spec[key]) for key in ("modes", "mode", "modes_while", "overlap", "lasts_while") if spec.get(key)}),  # _remode
                          **({"lightly_obscured_viewer_ids": list(spec["lightly_obscured_viewer_ids"])}
                             if spec.get("lightly_obscured_viewer_ids") else {}),
                          # Creatures preselected as exempt from this area's inside rules (choose_viewers
@@ -1213,12 +1214,32 @@ def sync_inside(engine: Any, source: str = "zone", *, removals_only: bool = Fals
         suppression.standing(engine)
 
 
+@contextmanager
+def settling_after(engine: Any, source: str) -> Any:
+    """What stands only "as long as it bears the mark" goes once this is over, not in the middle of it."""
+    if getattr(engine, "_syncing_zone_inside", False):
+        yield
+        return
+    engine._syncing_zone_inside, engine._zone_inside_dirty, engine._zone_inside_full = True, False, False
+    try:
+        yield
+    finally:
+        engine._syncing_zone_inside = False
+    if engine._zone_inside_dirty:
+        sync_inside(engine, source, removals_only=not engine._zone_inside_full)
+
+
+def _ridden(engine: Any, zone: ZoneState) -> ActorState:
+    """The creature the area rides, else its owner."""
+    return engine.state.actors.get(zone.trigger_profile.get("anchor_id")) or engine.state.actors[zone.owner_id]
+
+
 def _resize(engine: Any, zone: ZoneState) -> None:
-    """"The aura increases to 20 feet" while its owner is in a state: ``size_while`` [[state, feet], ...],
+    """"The aura increases to 20 feet" while its owner, or the creature it rides, is in a state: ``size_while`` [[state, feet], ...],
     the widest one that holds; "+10": that much more than its own size."""
     owner, profile = engine.state.actors[zone.owner_id], zone.trigger_profile
     grown = max((int(feet) - (0 if isinstance(feet, str) else profile["size_ft"]) for state, feet in profile["size_while"]
-                 if _in_state(engine, owner, owner, state)), default=0)
+                 if _in_state(engine, owner, _ridden(engine, zone), state)), default=0)
     if grown == int(profile.get("size_delta_ft") or 0):
         return
     profile["size_delta_ft"] = grown
@@ -1315,6 +1336,10 @@ def _sync_inside_pass(engine: Any, source: str, *, removals_only: bool) -> None:
     from . import speech
     from .cost_reductions import seal_cap
     for zone in typed_zones(engine):
+        state = zone.trigger_profile.get("lasts_while")  # "as long as the creature it rides bears the Shroud"
+        if state and not _in_state(engine, engine.state.actors[zone.owner_id], _ridden(engine, zone), state):
+            remove(engine, zone, "DURATION_ENDED")
+            continue
         if zone.trigger_profile.get("size_while"):
             _resize(engine, zone)
         if zone.trigger_profile.get("modes"):
@@ -3825,7 +3850,7 @@ def restrict(ctx: Any, row: dict) -> None:
     ctx.engine._apply_condition(target, CONDITION, ctx.source, ctx.actor.entity_id,
         expires_on=effect_expiry(ctx, row, target, condition=True),
         data={'zone_source': row['zone_source'], 'preserve_senses': list(row.get('preserve_senses') or []),
-              'label': f"{row.get('name', ctx.action.display_name)}: cannot see through {ctx.actor.display_name}'s {row.get('zone_name', 'area')} until your next turn starts"})
+              'label': f"{row.get('name', ctx.action.display_name)}: cannot see through {ctx.actor.display_name}'s {row.get('zone_name', 'area')}"})
 
 
 def blocks(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool = False) -> bool | None:

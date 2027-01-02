@@ -199,7 +199,9 @@ def flush(ctx, effect):
 
 # ---------------------------------------------------------------- the ripening mark
 def mark(ctx, effect):
-    """One creature hangs, or with ``shared`` every enemy within ``radius`` does."""
+    """One creature hangs, or with ``shared`` every enemy within ``radius`` does.
+
+    ``again_for``: cut or overripe it begins anew, for so many turns of its owner."""
     ctx.actor.turn_flags[TIMER] = dict(effect, source=ctx.source, name=ctx.action.display_name, stage=0,
                                        target=None if effect.get("shared") else ctx.target.entity_id)
 
@@ -213,14 +215,17 @@ def _hanging(engine, actor, timer):
 
 
 def _ripen(engine, actor, rule):
-    """At the end of its owner's turn a mark ripens by one; past its last stage it is over."""
+    """At the end of its owner's turn a mark ripens by one; past its last stage it is over or begins anew."""
     timer = actor.turn_flags[TIMER]
+    left = timer["again_for"] = timer.get("again_for", 0) - 1
     last = timer["stage"] == len(timer["stages"])
     if last and rule.get("extra_turn") and not actor.turn_flags.get("field_round_extended"):
         actor.turn_flags["field_round_extended"] = True
-    elif last or timer["target"] and not _hanging(engine, actor, timer):
+    elif left == 0 or last and left < 0 or timer["target"] and not _hanging(engine, actor, timer):
         del actor.turn_flags[TIMER]
         return
+    elif last:
+        timer["stage"] = 0
     else:
         timer["stage"] += 1
     if timer["target"]:
@@ -245,7 +250,10 @@ def _cut(ctx, target, rule):
                   preferred=options if ripe else options[::-1],
                   prompt=f"{timer['name']}: ripe {timer['stage']} of {len(timer['stages'])}. Cut now?") != ["Cut"]:
         return
-    del actor.turn_flags[TIMER]
+    if timer.get("again_for", 0) > 0:
+        timer["stage"] = 0
+    else:
+        del actor.turn_flags[TIMER]
     if timer["target"]:
         run_effects(ctx, effects)
     else:
@@ -253,15 +261,27 @@ def _cut(ctx, target, rule):
             run(engine, actor, foe, timer["source"], effects, timer["name"])
 
 
+def _pass_on(engine, actor, fallen, rule):
+    """What hung fell: the nearest creature its owner has read within 30 feet of it hangs in its place."""
+    from .typed_executor import bears_mark
+
+    timer = actor.turn_flags.get(TIMER, {})
+    if timer.get("target") == fallen.entity_id and "again_for" in timer:
+        read = [foe for foe in enemies(engine, actor, 10 ** 6) if engine._distance_actor_to_actor(fallen, foe) <= 30
+                and (rule.get("waive_mark") or bears_mark(foe, actor.entity_id, "Weak Point"))]
+        if read:
+            timer["target"] = min(read, key=lambda foe: engine._distance_actor_to_actor(fallen, foe)).entity_id
+
+
 # ---------------------------------------------------------------- pieces
 def store_hit(ctx, effect):
-    """Dice for the bearer's next hit; with ``reduce``, dice off its next damage. Gone with the turn end its duration names."""
+    """Dice for the bearer's next hit; with ``reduce``, dice off its next damage, within a minute."""
     from .typed_executor import _effect_dice
 
     who = ctx.actor if effect["applies_to"] == "self" else ctx.target
     who.turn_flags.setdefault(STORED, []).append(
         dict(dice=_effect_dice(ctx, effect), flat=effect.get("flat", 0), types=effect.get("damage_types"), reduce=effect.get("reduce"),
-             by=(ctx.actor if effect.get("reduce") else who).entity_id, turns=2))
+             by=(ctx.actor if effect.get("reduce") else who).entity_id, turns=10))
 
 
 def _worn(engine, owner, bearer):
@@ -377,6 +397,7 @@ def event(engine, actor, kind):
     else:
         for key, rule in rules.items():
             owner = engine.state.actors[key]
+            _pass_on(engine, owner, actor, rule)
             if rule.get("scatter") and owner.active and engine._distance_actor_to_actor(owner, actor) <= rule["radius"]:
                 _place(engine, owner, rule, needle.cell_id(actor.position))
 

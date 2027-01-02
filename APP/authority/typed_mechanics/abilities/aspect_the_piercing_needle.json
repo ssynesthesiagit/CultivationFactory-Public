@@ -36,7 +36,7 @@
     "condition": "none",
     "distance_ft": 0,
     "on": "the next attack roll you make against that enemy",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "mark",
@@ -554,9 +554,21 @@
       "type": "condition",
       "condition": "incapacitated",
       "applies_to": "target",
-      "duration": "until_start_of_its_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -818,7 +830,50 @@
     "type": "state",
     "name": "phantom_feint",
     "applies_to": "self",
-    "expires_on": "END_OF_CURRENT_TURN"
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "while": "phantom_feint",
+    "advantage": true,
+    "effects": [
+     {
+      "type": "state",
+      "name": "phantom_feint",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "while": "phantom_feint",
+    "advantage": false,
+    "mark": "Feinted",
+    "effects": [
+     {
+      "type": "state",
+      "name": "phantom_feint",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
    }
   ]
  },
@@ -970,14 +1025,14 @@
     "choose_instance": true,
     "spares_secret": true,
     "on_success": "suppress",
-    "until": "actor_start"
+    "success_rounds": 10
    },
    {
     "type": "break_guard",
     "applies_to": "target",
     "shield": true,
     "by": "anyone",
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    }
   ],
   "free": true
@@ -1012,10 +1067,7 @@
       "type": "condition",
       "condition": "needle_shadow_strike",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "half_pb"
-      },
+      "duration": "one_minute",
       "condition_data": {
        "rule": {
         "exhaustion_level": 1
@@ -1025,6 +1077,14 @@
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1067,13 +1127,18 @@
       "amount": -2,
       "consume": "until_expiry",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "pb"
-      }
+      "duration": "one_minute"
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1412,12 +1477,17 @@
       "type": "condition",
       "condition": "silenced",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "parent_condition": "silenced"
      },
      {
       "type": "disadvantage",
@@ -1436,10 +1506,19 @@
         ]
        }
       },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "parent_condition": "silenced"
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1553,7 +1632,7 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "the next attack roll you make against that enemy",
-        "duration": "until_end_of_turn"
+        "duration": "one_minute"
        },
        {
         "type": "mark",
@@ -1607,20 +1686,12 @@
     ]
    },
    {
-    "type": "condition",
+    "type": "ongoing",
     "condition": "vital_point_bleed",
+    "condition_label": "Vital Point: bleeding",
     "applies_to": "target",
-    "duration": "until_start_of_its_next_turn",
-    "condition_data": {
-     "label": "Vital Point: Bleed at the start of its next turn"
-    }
-   },
-   {
-    "type": "on_event",
-    "event": "effect_ended",
-    "by": "any",
-    "condition": "vital_point_bleed",
-    "effects": [
+    "duration": "one_minute",
+    "turn_start_effects": [
      {
       "type": "damage",
       "applies_to": "target",
@@ -1630,6 +1701,27 @@
       ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "any",
+    "subject": "vital_point_bleed",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "vital_point_bleed"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1679,13 +1771,43 @@
       "duration": "instant"
      },
      {
-      "type": "speed",
-      "applies_to": "target",
-      "flat": -10,
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "type": "if_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       }
+      ]
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1745,6 +1867,14 @@
     ],
     "on_success": [],
     "target_choice": true
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1781,13 +1911,43 @@
     "physiology_note": "{name} has no vulnerable chest, core or comparable center of breath, so Chest Strike has nothing to affect.",
     "on_fail": [
      {
-      "type": "condition",
-      "applies_to": "target",
-      "condition": "poisoned",
-      "duration": "until_start_of_next_turn"
+      "type": "if_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1811,10 +1971,40 @@
   },
   "effects": [
    {
-    "type": "condition",
-    "condition": "no_opportunity_attacks",
+    "type": "if_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
     "applies_to": "target",
-    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1866,6 +2056,14 @@
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1887,10 +2085,32 @@
   },
   "effects": [
    {
-    "type": "speed",
-    "applies_to": "target",
-    "halved": true,
-    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+    "type": "if_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
    },
    {
     "type": "save",
@@ -1899,19 +2119,55 @@
     "applies_to": "target",
     "on_fail": [
      {
-      "type": "condition",
-      "condition": "no_dash",
-      "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN",
-      "condition_data": {
-       "rule": {
-        "no_dash": true
-       },
-       "label": "Cannot take the Dash action"
-      }
+      "type": "if_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "no_dash",
+        "applies_to": "target",
+        "condition_data": {
+         "rule": {
+          "no_dash": true
+         },
+         "label": "Cannot take the Dash action"
+        },
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Seam",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "no_dash",
+        "applies_to": "target",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN",
+        "condition_data": {
+         "rule": {
+          "no_dash": true
+         },
+         "label": "Cannot take the Dash action"
+        }
+       }
+      ]
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1935,16 +2191,52 @@
   },
   "effects": [
    {
-    "type": "speed",
+    "type": "if_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "one_minute",
+      "forbids_physiology": {
+       "any": [
+        "vulnerable_limbs"
+       ]
+      },
+      "physiology_note": "{name} has no vulnerable limb, joint or other means of movement, so Leg Slash has nothing to affect.",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Seam",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_start_of_next_turn",
+      "forbids_physiology": {
+       "any": [
+        "vulnerable_limbs"
+       ]
+      },
+      "physiology_note": "{name} has no vulnerable limb, joint or other means of movement, so Leg Slash has nothing to affect."
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
     "applies_to": "target",
-    "halved": true,
-    "duration": "until_start_of_next_turn",
-    "forbids_physiology": {
-     "any": [
-      "vulnerable_limbs"
-     ]
-    },
-    "physiology_note": "{name} has no vulnerable limb, joint or other means of movement, so Leg Slash has nothing to affect."
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -1979,6 +2271,14 @@
       "no_opportunity_attacks": true
      }
     ]
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -2052,9 +2352,14 @@
      "piercing",
      "slashing"
     ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
     "duration": {
-     "kind": "rounds",
-     "amount": "half_pb_up"
+     "kind": "one_minute"
     }
    }
   ]
@@ -2079,7 +2384,16 @@
   },
   "effects": [
    {
-    "type": "help_advantage"
+    "type": "help_advantage",
+    "duration": "one_minute"
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -2204,7 +2518,7 @@
       {
        "type": "help_advantage",
        "all": true,
-       "duration": "until_end_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     }
@@ -2547,7 +2861,7 @@
     "type": "ac_bonus",
     "applies_to": "target",
     "flat": -2,
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "harmful": true
    }
   ],
@@ -2838,19 +3152,20 @@
       "type": "condition",
       "condition": "grappled",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "until_escape": true
      },
      {
       "type": "condition",
       "condition": "weapon_bound",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "until_removed",
       "condition_data": {
        "label": "Bind Weapon",
        "rule": {
         "no_pick_up": true
        }
-      }
+      },
+      "parent_condition": "grappled"
      }
     ],
     "on_success": [
@@ -3113,16 +3428,24 @@
       "type": "healing_reduction",
       "applies_to": "target",
       "amount": "none",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "condition": "no_cp_regain",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
+   },
+   {
+    "type": "mark",
+    "mark": "Seam",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
    }
   ]
  },
@@ -3356,9 +3679,10 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      }
     ],
@@ -3495,20 +3819,12 @@
     ]
    },
    {
-    "type": "condition",
+    "type": "ongoing",
     "condition": "vital_point_bleed",
+    "condition_label": "Vital Point: bleeding",
     "applies_to": "target",
-    "duration": "until_start_of_its_next_turn",
-    "condition_data": {
-     "label": "Vital Point: Bleed at the start of its next turn"
-    }
-   },
-   {
-    "type": "on_event",
-    "event": "effect_ended",
-    "by": "any",
-    "condition": "vital_point_bleed",
-    "effects": [
+    "duration": "one_minute",
+    "turn_start_effects": [
      {
       "type": "damage",
       "applies_to": "target",
@@ -3516,6 +3832,19 @@
       "damage_types": [
        "piercing"
       ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "any",
+    "subject": "vital_point_bleed",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "vital_point_bleed"
      }
     ]
    }
@@ -3797,7 +4126,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": []
@@ -3806,19 +4139,13 @@
       "type": "healing_reduction",
       "applies_to": "target",
       "amount": "none",
-      "duration": {
-       "kind": "rounds",
-       "amount": 2
-      }
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "condition": "no_cp_regain",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": 2
-      }
+      "duration": "one_minute"
      }
     ],
     "on_miss": [

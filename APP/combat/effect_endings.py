@@ -187,7 +187,9 @@ def dispatch(engine: Any, event: Any, ended_effect: dict[str, Any] | None = None
         engine._ext_event_depth = ordinary_depth
         engine._ext_in_event = in_event
         engine._ext_recorded_event = previous_event
-    # On_event rows hear the ending after its subscribers finished.
+    # On_event rows hear the ending after its subscribers finished; what only starts again has not ended.
+    if (event.payload or {}).get("reason") == "REFRESHED":
+        return
     from .typed_executor import CONDITION_PREFIX
     from .typed_reactions import on_event
     actors = engine.state.actors
@@ -228,9 +230,10 @@ def _finish_dependents(engine: Any, event: Any) -> None:
         # Derived aura zones are no longer supplied once their owner leaves;
         # remove their persisted inside effects at this same boundary.
         zones.sync_inside(engine, event.source_definition_id, removals_only=True)
-    elif event.event_type in {"CONDITION_REMOVED", "MODIFIER_REMOVED", "CONCENTRATION_ENDED"}:
+    elif event.event_type in {"CONDITION_REMOVED", "MODIFIER_REMOVED", "CONCENTRATION_ENDED"} and (event.payload or {}).get("reason") != "REFRESHED":
         from . import zones
 
+        # One that only starts again takes nothing with it: what hangs on it finds it standing a moment later.
         # An aura supplied by a pure provider can disappear when its enabling
         # effect ends, without ever having a stored ZoneState to remove. This
         # only prunes obsolete membership: recreating a still-valid but missing
@@ -755,6 +758,8 @@ Effect type "end_effect" (an ability's typed effect):
    "check": {"name": "Music Check", "default_dc": 15, "double_pb_from_cl": 15,
              "ordinary_below_cl": true},  # no check against an effect whose source's CL is below the user's (Hold the Heart's "ordinary")
                                           # -- leave "check" out and it works without a roll (Internal Hammer's failed save)
+                                          # {"pattern": true}: a Qiweaving Check against 10 + Pattern Rank; "rank": "pb": only patterns up
+                                          # to that Rank, the weakest first, without a roll
    "on_success": "end" | "suppress" | "shorten" (it ends with the holder's next turn) | "take" (it moves to the user; "to_ally_ft": 60: to an ally of its choice that near; "whole": with all that ability gave, for the time it has left), "success_rounds": 10,     # "1 minute" is ten rounds
    "on_failure": "suppress" | "none", "failure_rounds": null,  # null: until the end of the holder's next turn
    "ended": [effects],   # what the creature gets when an effect on it ends (not when it is only held down)
@@ -772,6 +777,7 @@ Effect type "end_effect" (an ability's typed effect):
    "until": "holder" | "holder_start" | "actor" | "actor_start",  # whose turn ends the suppression: the affected creature's (default) or the
                                           # user's -- "actor_start": until the START of the user's next turn
                                           (# Formation-Piercing Point), restored by turn_start instead of turn_end
+   "parent_condition": "grappled",         # held down as long as the user's grapple (or other condition) on the holder lasts
    "failure_advantage": {"against": ["turbulent"]}}   # a failed check gives the holder Advantage on saves against these conditions
                                                        # until the start of the user's next turn (Calm the Wild Meridian)
 Categories ``speed`` and ``movement``: the narrow speed
@@ -920,7 +926,7 @@ def break_cracked(engine: Any, holder: Any) -> None:
         for kind, rows in (("condition", holder.conditions), ("modifier", holder.modifiers)):
             for key, row in list(rows.items()):
                 if row is held or row.source_definition_id == source and helpful(row, kind):
-                    remove_instance(engine, holder, kind, key, "SHATTERED")
+                    remove_instance(engine, holder, kind, key, held.source_definition_id)  # whoever cracked it has ended it
         if any(row.get("type") == "temp_hp" for row in _typed_effects(engine, source)):
             holder.temporary_hp = 0
         if _called_by(engine, holder, source):
@@ -1200,10 +1206,11 @@ def pattern_dc(engine: Any, action: Any, cl: int, save_dc: int) -> int:
 
 
 def _margin(ctx: Any, check: dict[str, Any], dc: int, against=None, foe=None) -> int:
-    """How far the check beats the DC. A pattern of Rank half the user's Proficiency Bonus or less comes apart without a roll."""
+    """How far the check beats the DC. A pattern of Rank half the user's Proficiency Bonus or less (or of the
+    check's own ``rank``) comes apart without a roll."""
     from .on_hit_data import roll_aspect
 
-    if check.get("pattern") and dc <= 10 + int(ctx.numbers.get("pb") or 0) // 2:
+    if check.get("pattern") and dc <= 10 + (ctx.formula(check["rank"]) if check.get("rank") else int(ctx.numbers.get("pb") or 0) // 2):
         return 0
     shared = ctx.damage_cache.setdefault("_shared_check", {}) if check.get("shared") else None
     return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against, foe=foe, shared=shared).total - dc
@@ -1275,7 +1282,7 @@ def _record_instance(engine: Any, holder: Any, kind: str, key: str, item: Any) -
 
 def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by: Any = None, engine: Any = None,
              boundary: str = "end", at: str | None = None, repeat: dict[str, Any] | None = None, of: str | None = None,
-             save_again: bool = False) -> None:
+             save_again: bool = False, held_by: str | None = None) -> None:
     """Suppress until the end of ``by``'s Nth next turn (default: holder).
 
     Pass ``engine`` to event both the rename and its eventual restoration using
@@ -1292,6 +1299,7 @@ def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by
     Manifestation against a higher Source CL). ``repeat`` {"ability", "dc", "successes"}: the holder saves at the end of
     each of its turns and gets it back after that many successes. ``of``: the ability that holds it back (release_delayed).
     ``save_again``: the holder repeats the condition's own save as it comes back.
+    ``held_by``: the condition it is held down with (a grapple): it comes back when that ends (typed_executor.reconcile).
     """
     # C11 retained records use at; C8 uses boundary. Both describe one clock.
     if at is not None:
@@ -1306,7 +1314,7 @@ def suppress(holder: Any, kind: str, key: str, item: Any, *, rounds: int = 1, by
     rows = list(holder.turn_flags.get(SUPPRESSED_FLAG) or [])
     rows.append({"kind": kind, "key": key, "original": original, "turn": int(ender.turns_started) + max(0, int(rounds)), "by": ender.entity_id,
                  **({"boundary": boundary} if boundary != "end" else {}), **({"repeat": repeat} if repeat else {}), **({"of": of} if of else {}),
-                 **({"save_again": True} if save_again else {}),
+                 **({"save_again": True} if save_again else {}), **({"ends_with_instance": held_by} if held_by else {}),
                  **({"evented": 1} if engine is not None else {})})
     holder.turn_flags[SUPPRESSED_FLAG] = rows
     if engine is not None:
@@ -1479,6 +1487,8 @@ def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any], *, graded=Fa
 
 def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int, Any, str]:
     """(rounds, whose turn, wording) for a suppression: until the end of the holder's next turn unless ``rounds`` or ``until`` say more."""
+    if eff.get("parent_condition"):
+        return 0, holder, "as long as it holds"
     by = ctx.actor if eff.get("until") in ("actor", "actor_start") else holder
     count = 1 if rounds is None else int(rounds)
     if not count:
@@ -1492,7 +1502,7 @@ def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int,
 
 def end_pattern(ctx: Any, holder: Any, eff: dict[str, Any], item: Any, ended: bool = True) -> None:
     """Every piece the same use put on this creature comes off (or is held quiet) together."""
-    for kind, key, piece in found(ctx.engine, holder, eff):
+    for kind, key, piece in found(ctx.engine, holder, {**eff, "select": "any"}):
         if (piece.source_definition_id, piece.source_actor_id) != (item.source_definition_id, item.source_actor_id):
             continue
         label = name(piece, kind)
@@ -1648,6 +1658,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             eligible = _whole_effects(holder, eligible)
         if (check or {}).get("pattern"):  # one row for each pattern, however many pieces it has
             eligible = list({(row[2].source_definition_id, row[2].source_actor_id): row for row in reversed(eligible)}.values())[::-1]
+            if check.get("rank"):  # the weakest first, and none above that Pattern Rank
+                eligible = [row for dc, _, row in sorted((_dc(ctx, row[2], check), n, row) for n, row in enumerate(eligible)) if dc <= 10 + ctx.formula(check["rank"])]
         if not eligible:
             if eff.get("otherwise"):  # what the creature gets when there is nothing to end
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["otherwise"])
@@ -1867,8 +1879,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff.get("ended") or [])
             elif success or eff.get("on_failure") == "suppress":
                 rounds, by, wording = _when(eff, ctx, holder, eff.get("success_rounds") if success else eff.get("failure_rounds"))
+                held_by = eff.get("parent_condition") and typed_executor.parent_instance_id(holder, eff["parent_condition"], ctx.source, ctx.actor.entity_id)
                 suppress(holder, kind, key, item, engine=ctx.engine, rounds=rounds, by=by, repeat=repeat, of=ctx.source if eff.get("latest") else None, save_again=eff.get("save_again", False),
-                         at="start" if eff.get("until") in ("actor_start", "holder_start") else "end")
+                         at="scene" if held_by else "start" if eff.get("until") in ("actor_start", "holder_start") else "end", held_by=held_by)
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label} {wording}.", (holder,))
             else:
                 note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name}'s check fails to move {holder.display_name}'s {label}.", (holder,))

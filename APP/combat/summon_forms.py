@@ -85,11 +85,11 @@ def allowed(engine, actor, form):
         return True
     if op == "call":
         return not data and not has_rule(actor, "cannot_call")
-    if not data or data.get("wear_until") or data.get("awake"):
+    if not data or data.get("awake"):
         return False
     if op == "change":
         return True
-    return (op != "wear" or bool(data["bodies"])) and engine._distance_actor_to_actor(
+    return not data.get("wearing") and (op != "wear" or bool(data["bodies"])) and engine._distance_actor_to_actor(
         actor, origins(engine, actor, data)[0]
     ) <= form["reach"]
 
@@ -260,7 +260,7 @@ def pulse(engine, owner, body, data, row, *, arriving=False):
             center=body.position,
             radius_ft=row["radius"],
             cells=engine.grid.cells_in_radius(body.position, row["radius"] // 5),
-            effect={"difficult": "hostile", "duration": {"kind": "until_end_of_your_next_turn"}},
+            effect={"difficult": "hostile", "duration": {"kind": "minutes", "amount": 1}},
             numbers=data["numbers"],
         )
         return
@@ -285,7 +285,7 @@ def pulse(engine, owner, body, data, row, *, arriving=False):
                 "SET",
                 "ADVANTAGE",
                 "NEXT_ATTACK",
-                expires_on=duration_expiry(engine, {"kind": "until_end_of_your_next_turn"}, source=owner, holder=target),
+                expires_on=duration_expiry(engine, {"kind": "minutes", "amount": 1}),
                 source_actor_id=owner.entity_id,
             )
         if row.get("carry"):
@@ -343,6 +343,8 @@ def remove(engine, actor, kind, src):
 
 
 def departed(engine, body, destroyed=False):
+    from .typed_executor import duration_expiry
+
     owner = engine.state.actors[body.owner_id]
     data = bond(owner)
     if not data or body.entity_id not in data["bodies"]:
@@ -359,7 +361,7 @@ def departed(engine, body, destroyed=False):
             FORM + ".remains",
             src,
             owner.entity_id,
-            expires_on="END_OF_SELF_NEXT_TURN",
+            expires_on=duration_expiry(engine, {"kind": "minutes", "amount": 1}),
             data={"label": "Gather the scattered remains", "rule": {"rebirth": data["traits"]["rebirth"]}},
         )
 
@@ -373,16 +375,27 @@ def dismiss(engine, owner, data, reason):
         remove(engine, owner, FORM, data["source"])
 
 
+def step_off(engine, owner, data):
+    """A worn Shape has a body of its own again, beside its wearer."""
+    remove(engine, owner, FORM, data["source"])
+    data["bodies"] = data.pop("stored")
+    data.pop("wearing")
+    for body in origins(engine, owner, data):
+        body.position = summons._free_anchor_near(engine, owner.position, engine.state.actors, engine._footprint(body))
+        body.active = True
+        body.summon["status"] = "present"
+
+
 def show(engine, owner, data):
     """State on the card and state read by the rules come from the same stages."""
     spec, traits, n = spec_of(data), data["traits"], data["stage"]
     form = spec["forms"][data["group"]]
-    stages = [] if data.get("wear_until") else spec["stages"][:n]
+    stages = [] if data.get("wearing") else spec["stages"][:n]
     rule, names = {}, []
     for stage in stages:
         rule.update(stage.get("rule", {}))
         names.append(stage["name"] + " — " + stage["description"])
-    if n == traits.get("peak") and not data.get("wear_until"):
+    if n == traits.get("peak") and not data.get("wearing"):
         rule["save_against"] = {"mode": "ADVANTAGE"}
     if types := [data[key] for key in ("element", "learned") if data.get(key)]:
         rule["damage_resistances"] = types
@@ -421,12 +434,12 @@ def show(engine, owner, data):
             "ac": traits["peak_ac"] if n == traits.get("peak") else 0,
             "speed_delta": bonus,
         }
-        if data.get("wear_until"):
+        if data.get("wearing"):
             card["rule"] = {}
             card["ac"] = 0
         elif data.get("element"):
             card["attack_types"] = [data["element"]]
-        if data.get("imitated") and not data.get("wear_until"):
+        if data.get("imitated") and not data.get("wearing"):
             card["ac"] += max(0, data["copied_ac"] - body.armor_class)
             rule["damage_resistances"] = [*rule.get("damage_resistances", []), *data["copied_resist"]]
             rule["damage_immunities"] = data["copied_immune"]
@@ -484,7 +497,8 @@ def grow(engine, owner, data, steps=1, *, force=False):
                                     type="condition",
                                     condition="frightened",
                                     applies_to="target",
-                                    duration="until_end_of_your_next_turn",
+                                    duration="one_minute",
+                                    repeat_save={"ability": "WIS", "when": "end"},
                                 )
                             ],
                         )
@@ -506,7 +520,7 @@ def resolve(ctx, row):
         return
     if op == "wear":
         body = origins(engine, owner, old)[0]
-        old.update(wear_until=owner.turns_started + 1, stored=old["bodies"], bodies=[])
+        old.update(wearing=True, stored=old["bodies"], bodies=[])
         for key in old["stored"]:
             part = engine.state.actors[key]
             part.active = False
@@ -533,6 +547,8 @@ def resolve(ctx, row):
             pulse(engine, owner, body, data, summons.rules()["creatures"][row["group"]]["arrival"])
         return
     changing = op == "change"
+    if changing and old.get("wearing"):
+        step_off(engine, owner, old)
     forms = spec["forms"]
     known = list(forms)
     if traits.get("known"):
@@ -806,13 +822,13 @@ def after_hit(engine, actor, target, source, attack):
             actor is owner
             and not data["bodies"]
             and not attack.get("ranged")
-            and (data.get("wear_until") or not owner.turn_flags.get("worn_hit"))
+            and (data.get("wearing") or not owner.turn_flags.get("worn_hit"))
         ):
             owner.turn_flags["worn_hit"] = True
             count, sides = dice_at(spec["dice"], data["numbers"]["cl"])
             count = (
                 1
-                if data.get("wear_until")
+                if data.get("wearing")
                 else count + sum(s.get("extra", 0) for s in spec["stages"][: data["stage"]]) + data.pop("first_hit", 0)
             )
             run_effects(context(engine, owner, data, [target]), [harm(count, sides)])
@@ -834,7 +850,7 @@ def protect(engine, target, attacker, amount, source):
 
     for owner, data in bonds(engine):
         traits = data["traits"]
-        if data.get("awake") or data.get("wear_until"):
+        if data.get("awake") or data.get("wearing"):
             continue
         if target.entity_id in data["bodies"] or (target is owner and traits.get("worn")):
             if spec_of(data)["forms"][data["group"]].get("half_attacks"):
@@ -890,7 +906,7 @@ def wounded(engine, target, attacker, amount, kind, attack, change):
                     release(engine, target, attacker, data["source"])
                     data.pop("inside")
             if (
-                not data.get("wear_until")
+                not data.get("wearing")
                 and attack
                 and attack.component == "primary"
                 and target in origins(engine, owner, data)
@@ -962,7 +978,7 @@ def begin_turn(engine, actor):
                 and engine._distance_actor_to_actor(body, actor) <= traits["cloud_radius"]
             ):
                 run_effects(context(engine, owner, data, [actor]), [traits["cloud_damage"]])
-            if body is not actor or data.get("wear_until"):
+            if body is not actor or data.get("wearing"):
                 continue
             if zone := domain(engine, owner, data, body):
                 cells = [
@@ -1041,16 +1057,6 @@ def finish_turn(engine, actor):
 
     for owner, data in list(bonds(engine)):
         spec, traits, src = spec_of(data), data["traits"], data["source"]
-        if data.get("wear_until") and actor is owner and owner.turns_started >= data["wear_until"]:
-            remove(engine, owner, FORM, src)
-            data["bodies"] = data.pop("stored")
-            data.pop("wear_until")
-            for body in origins(engine, owner, data):
-                body.position = summons._free_anchor_near(engine, owner.position, engine.state.actors, engine._footprint(body))
-                body.active = True
-                body.summon["status"] = "present"
-            show(engine, owner, data)
-            continue
         body = origins(engine, owner, data)[0]
         if actor is not body:
             continue
@@ -1066,7 +1072,7 @@ def finish_turn(engine, actor):
             damage.append(harm(extra, data["per_stage"]))
         note(engine, src, owner, f"{body.display_name} releases a burst of force.")
         for target in nearby(engine, owner, body, spec["burst_radius"]):
-            run_effects(context(engine, owner, data, [target]), [save("dex", damage, True)])
+            run_effects(context(engine, owner, data, [target]), [save("dex", [*damage, *spec["burst_leaves"]], True)])
         permanent = value(data, "cl") >= 40
         if (
             permanent

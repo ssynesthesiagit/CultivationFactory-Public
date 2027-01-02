@@ -1,7 +1,7 @@
 """Traps: small areas set to go off. An area is one when its data says {"trap": {"reach_ft": 5, "stays": false}}.
 
   reach_ft  how far from the trap a creature may be for it to strike when it is made to go off (a dart: 90; a snare: 5)
-  stays     it stays armed once it has gone off (a tripwire); any other trap is spent
+  stays     it stays armed once it has gone off (a tripwire), and begins to wait anew; any other trap is spent
   wary      a creature that knows of it saves with Advantage (a tripwire)
   kind      another thing that lies in wait and goes off, with a count of its own: a "sigil". Enemies see it. ``beyond_limit``
             keeps one out of the count; ``most``: no more of this very name; ``most_a_round``: so many of the kind strike one creature in a round
@@ -190,6 +190,7 @@ def clicks(engine: Any, zone: Any, creature: Any, owner: Any, typed: dict[str, A
 
 
 def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, rearmed=False) -> None:
+    from .state_events import record_zone_update
     from .typed_reactions import on_creature_event
     from .zones import remove
 
@@ -200,6 +201,9 @@ def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, 
         creature.turn_flags[_struck(engine, zone)] = creature.turn_flags.get(_struck(engine, zone), 0) + 1
     if not rearmed and not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains") and not any(row.get("stays") for row in _rules(engine, owner)):
         remove(engine, zone, "SPRUNG")
+    else:
+        zone.trigger_profile["went_off_round"] = engine.state.round_number
+        record_zone_update(engine, zone)
     on_creature_event(engine, creature, f"{zone.trigger_profile['trap'].get('kind') or 'trap'}_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
                       zone_id=zone.zone_id)
 

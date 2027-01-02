@@ -18,6 +18,7 @@
 ## Core Life Rules
 
 - **Pulse Seals:** Maintain up to **`PB` Pulse Seals** on willing living allies (1 per creature; lasts 1 hour). Placing a Life ability or *Read the Pulse* on a willing ally automatically applies a Pulse Seal—enabling remote healing and party-wide arrays.
+- **One Pulse, Many Wrists:** When you heal a Sealed ally with a Life ability on your turn, its pulse beats for the others too for **1 minute**. At the start of each of its turns the Sealed ally within 30 feet of it who has lost the most Hit Points regains **`PB`** Hit Points. One pulse beats at a time.
 - **Living Targets:** Way of Life affects living creatures by default (undead and Constructs require *Esoteric Vitality*).
 - **Soul-Return Boundaries:** Resuscitation and Resurrection require a willing, free soul and mostly intact body (unless *Golden Marrow Regeneration* / *Greater Resurrection* restores limbs); cannot reverse death from old age.
 
@@ -40,7 +41,7 @@ Stabilize a dying living creature at 0 HP and grant **`PB` Temporary HP** (base 
 
 ### Purify the Pulse
 **Action** | **Range:** Touch | **Cost:** 1 CP
-Remove **1 disease** or end **Blinded, Deafened, Paralyzed, or Poisoned** (suppressing ongoing sources for `key mod` rounds, min 1).
+Remove **1 disease** or end **Blinded, Deafened, Paralyzed, or Poisoned** (suppressing ongoing sources for **1 minute**).
 
 ### Vitality Rebuke *(Offensive / Undead-Bane Base Option)*
 **Action** | **Range:** Touch or 60 ft
@@ -81,7 +82,7 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 - **Meridian Unbinding (+1 CP on *Purify*):** End **Petrified, Restrained**, Speed reductions, or movement locks.
 - **Mind-Cooling Pulse (+1 CP on *Purify*):** End **Charmed, Frightened, Stunned, or Unconscious**.
 - **One-Breath Resuscitation (Action, Touch, 3 CP):** Revive a creature that died within the **last round** with `PB` HP (gains 1 Exhaustion).
-- **Contagion Reversal *(Forbidden)*:** Throw a removed condition/poison/disease onto a living enemy within range (Constitution save or suffer it for 1 round + **`3d8` Necrotic**, `4d8` CL 10, `5d8` CL 15).
+- **Contagion Reversal *(Forbidden)*:** Throw a removed condition/poison/disease onto a living enemy within range (Constitution save or **`3d8` Necrotic**, `4d8` CL 10, `5d8` CL 15, and it suffers the thing for up to 1 minute; the save again at the end of each of its turns ends it).
 
 ### Lend a Heartbeat
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
@@ -98,7 +99,7 @@ At once, and at the start of each of your turns, roll **`3d8` + key mod** (`5d8`
 ### Vital Court Field *(Life Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 - All chosen allies inside gain free **Pulse Seals** (outside your limit).
-- Once per round when an ally inside regains HP from your Life ability, they gain **`+PB` extra HP** and **Advantage** on their next saving throw before your next turn.
+- Once per round when an ally inside regains HP from your Life ability, they gain **`+PB` extra HP** and **Advantage** on their next saving throw within 1 minute.
 - Undead/hostile necrotic effects inside suffer **Disadvantage** on saves vs your *Vitality Rebuke* and *Purify* effects.
 
 ### Deep Root Restoration, Golden Marrow & Meridian Repair

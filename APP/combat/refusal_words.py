@@ -153,6 +153,7 @@ _FORMS = tuple((re.compile(pattern), said) for pattern, said in (
     (r"inside (?:my )?any", lambda: "be inside one of your areas"),
     (r"inside (?:my )?(.+)", lambda area: f"be inside {_your(area)}"),
     (r"near origin (\d+) (.+)", lambda feet, mark: f"be within {feet} feet of where your {_name(mark)} was placed"),
+    (r"strayed (\d+) (.+)", lambda feet, name: f"be more than {feet} feet from where it was {_name(name)}"),
     (r"(?:near|by|object) (\d+) (.+)", lambda feet, name: f"be within {feet} feet of {_name(name)}"),
     (r"near (.+)", lambda area: f"be in or beside {_your(area)}"),
     (r"within (\d+)", lambda feet: f"be within {feet} feet"),

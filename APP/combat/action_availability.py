@@ -168,7 +168,8 @@ used this fight; "seen": one it used this fight -- the user picks (the AI: the l
 Technique-Closing Point's "Choose one ... you have seen the target use"), and the save's branches lock it with "pick": "chosen". "whole": true: all of its Aspect or Subpath; "all": true: with "any", every power that fits;
 "while": it holds only while the creature is in this named state. "excludes": "domain" (an ability named a
 Domain) and "path" (a Path, Subpath or Foundation feature) are never chosen. "pick": "dearest": the technique with the
-highest price in Cultivation Points that it still has; "last_paid": the latest it used that has one. Nothing to pick: a plain log line, no record.
+highest price in Cultivation Points that it still has; "last_paid": the latest it used that has one; "made_it" (on effect_ended,
+structure_destroyed or any_drop_to_zero): what a foe made the thing with that has just ended. Nothing to pick: a plain log line, no record.
 Inert: with no record on a creature, the hooks return at once.
 """
 
@@ -317,10 +318,30 @@ def _until_words(engine: Any, expires: str | None, source: Any = None, holder: A
     return f"until the {row[0]} of {who.display_name}'s {turn}"
 
 
+def _made(engine: Any) -> tuple[Any, str]:
+    """Who made what has just ended (a wall, an effect, a creature that was called), and with which of its abilities."""
+    from .effect_endings import ability_of
+
+    told = engine._event_told
+    if told["kind"] == "structure_destroyed":
+        return told["subject"], ability_of(engine, told["source_id"])
+    if gone := told.get("ended_effect"):
+        return engine.state.actors.get(gone["source_actor_id"]), ability_of(engine, gone["source_definition_id"])
+    called = told["subject"].summon or {}
+    return engine.state.actors.get(called.get("owner")), called.get("source")
+
+
 def ability_lockout(ctx: Any, row: dict[str, Any]) -> None:
     from .typed_executor import effect_subjects
     from .needle import CHOICE, ask, checkpoint_id
 
+    if row.get("pick") == "made_it":
+        maker, key = _made(ctx.engine)
+        for action in ctx.engine.action_catalog.values():
+            if maker is not None and action.owner_id == maker.entity_id and maker.team_id != ctx.actor.team_id and key_of(action) == key:
+                lock(ctx, maker, key, action.source_definition_id, row)
+                break
+        return
     for creature in effect_subjects(ctx, row, harmful=True):
         if creature is None or not creature.active:
             continue

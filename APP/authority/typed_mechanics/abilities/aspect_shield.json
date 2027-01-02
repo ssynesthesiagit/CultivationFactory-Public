@@ -77,7 +77,78 @@
    "kind": "instant"
   },
   "target": null,
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "self",
+    "answered_with": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "ringing_arm",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Ringing Arm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "stacking": 3
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "ally",
+    "answered_with": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "ringing_arm",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Ringing Arm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "stacking": 3
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "actor": [
+     "marked Ringing Arm",
+     "before attacks"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Ringing Arm",
+      "all": true,
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
  },
  "TAL_SHIELD_BLOCKADE": {
   "activation": {
@@ -955,7 +1026,7 @@
       "type": "state",
       "name": "second_answer",
       "applies_to": "self",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "label": "Second Answer: the next attack meets an echo of your Shield"
      }
     ],
@@ -979,7 +1050,7 @@
       "type": "state",
       "name": "second_answer",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "label": "Second Answer: the next attack meets an echo of your Shield"
      }
     ],
@@ -1304,9 +1375,8 @@
   "range": null,
   "area": null,
   "duration": {
-   "amount": null,
-   "concentration": false,
-   "kind": "until_start_of_next_turn"
+   "kind": "one_minute",
+   "concentration": false
   },
   "target": null,
   "effects": [],
@@ -1319,7 +1389,7 @@
       "applies_to": "self",
       "edge": "north",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1331,7 +1401,7 @@
       "applies_to": "self",
       "edge": "south",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1343,7 +1413,7 @@
       "applies_to": "self",
       "edge": "west",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1355,7 +1425,7 @@
       "applies_to": "self",
       "edge": "east",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -1367,7 +1437,7 @@
       "applies_to": "self",
       "edge": "north",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "bonus_action",
@@ -1388,7 +1458,7 @@
       "applies_to": "self",
       "edge": "south",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "bonus_action",
@@ -1409,7 +1479,7 @@
       "applies_to": "self",
       "edge": "west",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "bonus_action",
@@ -1430,7 +1500,7 @@
       "applies_to": "self",
       "edge": "east",
       "width_ft": 5,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "bonus_action",
@@ -1682,7 +1752,7 @@
          "applies_to": "self",
          "edge": "north",
          "width_ft": 5,
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
@@ -1694,7 +1764,7 @@
          "applies_to": "self",
          "edge": "south",
          "width_ft": 5,
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
@@ -1706,7 +1776,7 @@
          "applies_to": "self",
          "edge": "west",
          "width_ft": 5,
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute"
         }
        ]
       },
@@ -1718,7 +1788,7 @@
          "applies_to": "self",
          "edge": "east",
          "width_ft": 5,
-         "duration": "until_start_of_next_turn"
+         "duration": "one_minute"
         }
        ]
       }
@@ -1795,8 +1865,7 @@
           "type": "shield_face",
           "applies_to": "self",
           "edge": "north",
-          "width_ft": 5,
-          "duration": "until_start_of_next_turn"
+          "width_ft": 5
          }
         ]
        },
@@ -1807,8 +1876,7 @@
           "type": "shield_face",
           "applies_to": "self",
           "edge": "south",
-          "width_ft": 5,
-          "duration": "until_start_of_next_turn"
+          "width_ft": 5
          }
         ]
        },
@@ -1819,8 +1887,7 @@
           "type": "shield_face",
           "applies_to": "self",
           "edge": "west",
-          "width_ft": 5,
-          "duration": "until_start_of_next_turn"
+          "width_ft": 5
          }
         ]
        },
@@ -1831,8 +1898,7 @@
           "type": "shield_face",
           "applies_to": "self",
           "edge": "east",
-          "width_ft": 5,
-          "duration": "until_start_of_next_turn"
+          "width_ft": 5
          }
         ]
        }
@@ -2786,7 +2852,11 @@
       "condition": "restrained",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2808,7 +2878,7 @@
     "type": "temp_hp",
     "applies_to": "allies_in_area",
     "formula": "3*pb",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    }
   ],
   "tags": [
@@ -2942,7 +3012,7 @@
       "applies_to": "self",
       "edge": "north",
       "width_ft": 15,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "no_action"
@@ -2955,7 +3025,7 @@
       "applies_to": "self",
       "edge": "south",
       "width_ft": 15,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "no_action"
@@ -2968,7 +3038,7 @@
       "applies_to": "self",
       "edge": "west",
       "width_ft": 15,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "no_action"
@@ -2981,7 +3051,7 @@
       "applies_to": "self",
       "edge": "east",
       "width_ft": 15,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "economy": "no_action"
@@ -3534,7 +3604,11 @@
         "type": "condition",
         "condition": "stunned",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -3620,7 +3694,11 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -3962,14 +4040,14 @@
    "kind": "self"
   },
   "duration": {
-   "kind": "until_end_of_your_next_turn"
+   "kind": "one_minute"
   },
   "effects": [
    {
     "type": "state",
     "name": "ring_the_rim",
     "applies_to": "self",
-    "duration": "until_end_of_your_next_turn",
+    "duration": "one_minute",
     "rule": {
      "senses": {
       "blindsight": 15

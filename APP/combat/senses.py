@@ -400,10 +400,6 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     one unchanged pair of projected creatures, keyed by their identities,
     squares, condition ids and the ability whose shot sees its own way (shot_geometry.sight_action). Outside a pass every call computes afresh.
     """
-    if any((limit := c.data.get("rule", {}).get("sight_ft")) and not _within(engine, viewer, seen, limit) for c in viewer.conditions.values()):
-        return False
-    if getattr(engine, "sight_limit", None) and not _within(engine, viewer, seen, engine.sight_limit):
-        return False
     if any(c.data.get("suspended") for c in viewer.conditions.values()):
         return False
     if enumeration_cache(engine) is None:
@@ -463,6 +459,12 @@ def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bo
                              *(zone.center for zone in zones.owned(engine, viewer, named) if engine._in_zone(seen, zone))))
 
 
+def _beyond_its_eyes(engine: Any, viewer: Any, seen: Any) -> bool:
+    """Farther than the fight or a state lets these eyes see; senses that need no eyes still reach."""
+    limits = [getattr(engine, "sight_limit", None), *(c.data.get("rule", {}).get("sight_ft") for c in viewer.conditions.values())]
+    return any(limit and not _within(engine, viewer, seen, limit) for limit in limits)
+
+
 def exposed(engine, viewer, seen):
     return any(held.data.get("rule", {}).get("exposed_to_team") and engine.state.actors[held.source_actor_id].team_id == viewer.team_id
                for held in seen.conditions.values())
@@ -495,6 +497,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
     target_hidden = any(iid not in masked and c.condition_id in hidden_ids
                         for iid, c in seen.conditions.items())
     viewer_blinded = any(c.condition_id in blinded_ids for c in viewer.conditions.values()) \
+        or _beyond_its_eyes(engine, viewer, seen) \
         or not through and any(((c.data or {}).get("rule") or {}).get("eyes_away") for c in viewer.conditions.values())
     if any(((c.data or {}).get("rule") or {}).get("blind_to_source") and c.source_actor_id == seen.entity_id for c in viewer.conditions.values()) and (
             sight_only or not any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in ("truesight", "blindsight", "spiritual_sense"))):

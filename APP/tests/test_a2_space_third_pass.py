@@ -16,7 +16,7 @@ from tests.table_act_support import menu_aim
 import pytest
 from tests.test_hunt32_edge import OWNER, FOE, act, match, reload
 from combat.typed_executor import absent, ABSENT, RETURN
-from tests.h1_support import ROOT
+from tests.h1_support import ROOT, script
 
 PRISON = 'tianxia.talent.space.core_dimensional_arts#fold_prison'
 EXILE = 'tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon'
@@ -239,3 +239,18 @@ def test_exile_labels_include_one_minute_cap_repeat_and_concentration(tmp_path):
             assert 'up to 1 minute' in label
             assert 'CHA save repeated at the end of each of your turns' in label
             assert "caster's concentration ends" in label
+
+
+def test_a_state_remembers_where_its_bearer_stood_and_takes_it_back():
+    from tests.foundation_fight import FOE, Fight, turns
+    f = Fight(["TAL_SPACE_FOLD_STEP", "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement"], qi=5)
+    f.foe.current_hp = f.foe.maximum_hp = 300
+    spot = f.foe.position
+    script(f.e, [1])
+    f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith("Spatial Displacement")), FOE)
+    f.foe.position = spot.model_copy(update={"x": spot.x + 6})  # 30 feet off: it may stay
+    turns(f)
+    assert f.foe.position != spot and any("creased" in c.condition_id for c in f.foe.conditions.values())
+    f.foe.position = spot.model_copy(update={"x": spot.x + 7})
+    turns(f)
+    assert f.foe.position == spot and not any("creased" in c.condition_id for c in f.foe.conditions.values())

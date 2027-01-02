@@ -224,7 +224,7 @@
          "acid"
         ],
         "formula": "double_pb",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -299,7 +299,7 @@
          "acid"
         ],
         "formula": "double_pb",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -520,7 +520,7 @@
          "acid"
         ],
         "formula": "double_pb",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -603,7 +603,7 @@
          "acid"
         ],
         "formula": "double_pb",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -982,48 +982,36 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
-      "type": "speed",
+      "type": "state",
+      "name": "binding_dregs",
+      "label": "Stuck in furnace slag",
       "applies_to": "target",
-      "flat": -15,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "rule": {
+       "no_dash": true
+      },
+      "speed_delta": -15,
       "max_cl": 4
      },
      {
-      "type": "speed",
+      "type": "state",
+      "name": "binding_dregs",
+      "label": "Stuck in furnace slag",
       "applies_to": "target",
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "min_cl": 5,
-      "becomes": 0
-     },
-     {
-      "type": "condition",
-      "applies_to": "target",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "no_dash",
-      "distance_ft": 0,
-      "on": "",
-      "duration": "until_start_of_next_turn",
-      "condition_data": {
-       "rule": {
-        "no_dash": true
-       },
-       "label": "Cannot take the Dash action"
-      }
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "rule": {
+       "no_dash": true,
+       "speed_zero": true
+      },
+      "min_cl": 5
      }
     ],
     "on_success": [
@@ -3114,7 +3102,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "poisoned",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -3122,10 +3114,16 @@
         "label": "Slowed",
         "effects": [
          {
-          "type": "speed",
+          "type": "state",
+          "name": "slowed",
+          "label": "Slowed",
           "applies_to": "target",
-          "flat": -10,
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "speed_delta": -10
          }
         ]
        },
@@ -3135,7 +3133,12 @@
          {
           "type": "condition",
           "applies_to": "target",
-          "condition": "burning"
+          "condition": "burning",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -3143,9 +3146,18 @@
         "label": "No Reactions",
         "effects": [
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "no_reactions",
+          "label": "No Reactions",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "rule": {
+           "no_reactions": true
+          }
          }
         ]
        }
@@ -3254,7 +3266,7 @@
        "next": true
       },
       "on": "its next attack roll",
-      "duration": "until_removed"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -4984,12 +4996,11 @@
           ],
           "preview": {
            "kind": "save",
-           "group": "the next Constitution saving throw it makes before the start of your next turn"
+           "group": "the next Constitution saving throw it makes within 1 minute"
           }
          },
-         "on": "the next Constitution saving throw it makes before the start of your next turn",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         "on": "the next Constitution saving throw it makes within 1 minute",
+         "duration": "one_minute"
         }
        ]
       }
@@ -5647,7 +5658,8 @@
    "feet": 30
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1
   },
   "effects": [
    {
@@ -5660,7 +5672,7 @@
       "type": "state",
       "name": "white_outline",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "rule": {
        "no_benefit_from": [
         "hidden",
@@ -6736,7 +6748,11 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }

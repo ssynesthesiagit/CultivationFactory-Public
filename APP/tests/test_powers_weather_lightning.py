@@ -174,7 +174,7 @@ def test_rider_on_my_hit():
             ("TAL_LIGHTNING_ELECTRIC_FIST_METHOD", [LASH, "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"],
              "Unarmed Strike + Electric Fist Method: Gain 1 Charge", 1, pb, 1, None),
             (CONTROL + "meridian_stopping_spark", [LASH, CONTROL + "meridian_stopping_spark"],
-             "Lightning Lash + Meridian", 0, pb, 0, "reaction_denied"),
+             "Lightning Lash + Meridian", 0, pb, 0, "stopped_meridian"),
     ]:
         f = Fight(ids, cl=10, qi=10)
         second_foe(f)
@@ -257,3 +257,17 @@ def test_free_offers():
     rows = Fight([counter], cl=10, qi=10).e.typed_reaction_rows[ME]
     row = next(r for r in rows if r.get("name") == "Charged Countermeasure")
     assert row["costs"] == [{"resource_id": SPARKS, "amount": 2}], counter
+
+
+def test_an_area_that_rides_a_creature_grows_with_it_and_goes_with_what_carries_it():
+    """The Front Widens: 5 feet further at the end of each turn of the Shroud's bearer, up to 20, gone with the Shroud."""
+    f = Fight([GATHER, SHROUD], cl=9)
+    press(f, "Gather Weather: Rain"); ready(f.e)
+    press(f, "Cloud Shroud: Rain", FOE, [1] * 20)
+    wide = []
+    for _ in range(5):
+        pass_to(f, FOE, [1] * 40); pass_to(f, ME, [1] * 40)
+        wide.append([z.radius_cells * 5 for z in zones.typed_zones(f.e) if z.trigger_profile["name"] == "Rain Front"])
+    assert wide == [[5], [10], [15], [20], [20]]
+    f.e._end_concentration(f.me, "TEST"); zones.sync_inside(f.e)
+    assert not [z for z in zones.typed_zones(f.e) if z.trigger_profile["name"] == "Rain Front"]

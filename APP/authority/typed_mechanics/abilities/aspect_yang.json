@@ -1,4 +1,36 @@
 {
+ "YANG_BASE_AFTER_NOON": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "any",
+    "on": "enemy",
+    "condition": "mark.overkindled mark",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Burnt Low",
+      "applies_to": "target",
+      "harmful": true,
+      "stacking": 3,
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
+ },
  "TAL_YANG_DAWN_REFUSES_RESTRAINT": {
   "activation": {
    "economy": "no_action",
@@ -394,7 +426,7 @@
       "benefits": "hidden",
       "against": "anyone",
       "range_ft": 60,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -410,7 +442,7 @@
       "benefits": "hidden",
       "against": "anyone",
       "range_ft": 60,
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -541,7 +573,7 @@
    {
     "type": "exposed",
     "applies_to": "target",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "spend_mark",
@@ -600,7 +632,7 @@
     "type": "next_damage_taken_bonus",
     "applies_to": "target",
     "formula": "pb",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "spend_mark",
@@ -723,10 +755,10 @@
     "type": "condition",
     "condition": "overstrained",
     "applies_to": "target",
-    "expires_on": "END_OF_HOLDER_NEXT_TURN",
     "condition_data": {
      "label": "Overstrained: the same technique again brands it"
-    }
+    },
+    "duration": "one_minute"
    },
    {
     "type": "spend_mark",
@@ -746,7 +778,8 @@
       "mark": "Overkindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -804,7 +837,7 @@
        "kind": "incoming_attack"
       },
       "shared_next_attack": true,
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    },
@@ -822,7 +855,7 @@
        "kind": "incoming_attack"
       },
       "shared_next_attack": true,
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -963,7 +996,8 @@
     "mark": "Overkindled Mark",
     "applies_to": "attacker",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ],
@@ -995,7 +1029,8 @@
     "mark": "Kindled Mark",
     "applies_to": "ally",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ]
@@ -1087,7 +1122,8 @@
       "mark": "Overkindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ],
@@ -1213,14 +1249,16 @@
      "named": false,
      "clause": "",
      "attach_to_attack": true
-    }
+    },
+    "duration": "one_minute"
    },
    {
     "type": "mark",
     "mark": "Kindled Mark",
     "applies_to": "ally",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ]
@@ -1279,10 +1317,18 @@
          ]
         },
         {
-         "type": "reaction_denied",
+         "type": "state",
+         "name": "struck_still",
+         "label": "No Reactions",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_TARGET_NEXT_TURN"
+         "duration": "one_minute",
+         "rule": {
+          "no_reactions": true
+         },
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [
@@ -1355,7 +1401,9 @@
           "mark": "Overkindled Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          },
          {
@@ -1391,7 +1439,9 @@
       "mark": "Overkindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      },
      {
@@ -1423,7 +1473,9 @@
       "mark": "Overkindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      },
      {
@@ -1459,7 +1511,9 @@
       "mark": "Overkindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      },
      {
@@ -1668,16 +1722,14 @@
       "applies_to": "target",
       "flat": 10,
       "max_cl": 9,
-      "duration": "until_end_of_turn",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "speed",
       "applies_to": "target",
       "flat": 15,
       "min_cl": 10,
-      "duration": "until_end_of_turn",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "spend_mark",
@@ -1735,10 +1787,18 @@
      "applies_to": "attacker",
      "on_fail": [
       {
-       "type": "condition",
-       "condition": "reaction_denied",
+       "type": "state",
+       "name": "struck_still",
+       "label": "No Reactions",
        "applies_to": "attacker",
-       "expires_on": "START_OF_TARGET_NEXT_TURN"
+       "duration": "one_minute",
+       "rule": {
+        "no_reactions": true
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       }
      ],
      "on_success": []
@@ -1822,7 +1882,8 @@
         "applies_to": "target",
         "mark": "Overkindled Mark",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
@@ -1830,7 +1891,7 @@
         "name": "passing_heat",
         "label": "Passing Heat",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1913,7 +1974,8 @@
     "mark": "Kindled Mark",
     "applies_to": "target",
     "duration": {
-     "kind": "until_end_of_your_next_turn"
+     "kind": "minutes",
+     "amount": 1
     }
    }
   ]
@@ -1963,7 +2025,8 @@
       "mark": "Kindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -1971,7 +2034,7 @@
       "name": "noon_kindled",
       "label": "Noon Without End",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "end_effect",
@@ -2139,7 +2202,8 @@
     "roll_target": {
      "kind": "attack",
      "next": true
-    }
+    },
+    "duration": "one_minute"
    },
    {
     "type": "extra_damage",
@@ -2160,7 +2224,8 @@
      "clause": "",
      "attach_to_attack": true
     },
-    "on": "its next strike"
+    "on": "its next strike",
+    "duration": "one_minute"
    }
   ],
   "tags": [
@@ -2312,7 +2377,9 @@
         "mark": "Kindled Mark",
         "applies_to": "allies_in_area",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         },
         "harmful": false
        }
@@ -2338,7 +2405,9 @@
           "mark": "Overkindled Mark",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          },
          {
@@ -2429,7 +2498,8 @@
      },
      {
       "type": "creations_vulnerable",
-      "applies_to": "target"
+      "applies_to": "target",
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -2766,7 +2836,7 @@
       "type": "light",
       "applies_to": "self",
       "light": "RADIANCE_BASE_GLOW",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "resistance",
@@ -2774,7 +2844,7 @@
       "damage_types": [
        "cold"
       ],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -2902,7 +2972,11 @@
         "type": "condition",
         "condition": "stunned",
         "applies_to": "target",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "end_effect",
@@ -3055,7 +3129,9 @@
         "mark": "Kindled Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -3224,7 +3300,7 @@
      "type": "light",
      "applies_to": "target",
      "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
-     "duration": "until_start_of_next_turn"
+     "duration": "one_minute"
     },
     {
      "type": "exposed",
@@ -3233,7 +3309,7 @@
      "against": "anyone",
      "requires_visible_light": true,
      "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
-     "duration": "until_start_of_next_turn"
+     "duration": "one_minute"
     }
    ]
   }
@@ -3318,8 +3394,8 @@
    ]
   ],
   "duration": {
-   "kind": "until_end_of_your_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [],
@@ -3337,7 +3413,7 @@
      "applies_to": "target",
      "against": "self",
      "range_ft": 300,
-     "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     "duration": "one_minute"
     }
    ]
   }
@@ -3378,7 +3454,8 @@
       "mark": "Kindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -3393,7 +3470,8 @@
         "mark": "Kindled Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ]
@@ -3453,7 +3531,8 @@
         "mark": "Overkindled Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        },
        {
@@ -3461,7 +3540,8 @@
         "mark": "Kindled Mark",
         "applies_to": "self",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         }
        }
       ],
@@ -3707,7 +3787,9 @@
       "mark": "Kindled Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
      }
     ],
@@ -3739,7 +3821,7 @@
      {
       "type": "extend_mark",
       "mark": "Kindled Mark",
-      "turns": 1
+      "minutes": 10
      }
     ]
    }
@@ -3852,18 +3934,17 @@
   "upgrades": [
    {
     "of": [
-     "TAL_YANG_OVERKINDLED_RESPONSES#overexpose",
-     "TAL_YANG_OVERBRIGHT_TRAIL"
+     "TAL_YANG_OVERKINDLED_RESPONSES#overexpose"
     ],
-    "change": {
-     "match": {
-      "type": "exposed"
-     },
-     "set": {
-      "duration": "until_end_of_next_turn",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+    "effects": [
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "against": "anyone",
+      "range_ft": 60,
+      "duration": "one_minute"
      }
-    }
+    ]
    }
   ],
   "version": {

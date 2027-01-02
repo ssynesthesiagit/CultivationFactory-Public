@@ -54,7 +54,7 @@ def test_set_aside_marks_count_only_when_the_button_releases_them():
 
 
 def test_one_save_per_recipient_and_event():
-    f = Fight(['TAL_SPACE_FOLD_STEP'])
+    f = Fight([])
     save = {'type': 'save', 'ability': 'con', 'shared_event': 'pair', 'applies_to': 'target', 'on_fail': []}
     for _ in range(2):
         f.e._event_told = {}

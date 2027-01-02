@@ -1004,7 +1004,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Force)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "force"
             ]
@@ -1025,7 +1025,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Acid)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "acid"
             ]
@@ -1047,7 +1047,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Cold)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "cold"
             ]
@@ -1069,7 +1069,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Fire)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "fire"
             ]
@@ -1091,7 +1091,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Lightning)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "lightning"
             ]
@@ -1113,7 +1113,7 @@
             "name": "alternating_qi",
             "label": "Alternating Qi (Thunder)",
             "applies_to": "self",
-            "duration": "until_end_of_turn",
+            "duration": "one_minute",
             "attack_types": [
              "thunder"
             ]
@@ -1632,7 +1632,7 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -5,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on": "enemy"
@@ -3445,7 +3445,8 @@
             "mark": "Growth Mark",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "minutes",
+             "amount": 1
             }
            }
           ]

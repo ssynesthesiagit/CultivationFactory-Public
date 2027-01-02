@@ -1,4 +1,6 @@
 """Shared rules of Formations, Qiweaving, Imbuement and the other inscribed arts: one test per rule, one row per printed case."""
+import pytest
+
 from combat import zones
 from combat.factory_compiler import with_added
 from tests.foundation_fight import *
@@ -31,6 +33,14 @@ def test_an_area_plays_by_its_owners_pattern():
 def test_a_pulse_reaches_only_creatures_in_the_area():
     for at, reached in (("4,6", True), ("12,6", False)):
         assert bool(offered(lay("Killing Line", at=at), "Killing Line", target=FOE)) == reached
+
+
+@pytest.mark.parametrize("pattern, mark", [("Binding Array", "pulsed_binding_array"), ("Sealing Gate", "pulsed_sealing_gate")])
+def test_pulse_array_sets_off_a_learned_pattern(pattern, mark):
+    """Formations, Pulse Array: whatever pattern stands answers it, a learned one like the first three."""
+    f = lay(pattern, "FORMATIONS_BASE_PULSE_ARRAY", *[key for key in mechanics() if "#" + pattern.lower().replace(" ", "_") in key])
+    press(f, "Pulse Array", [2] * 4)
+    assert any(mark in c for c in f.me.conditions)
 
 
 def test_a_talent_makes_the_same_area_wider():

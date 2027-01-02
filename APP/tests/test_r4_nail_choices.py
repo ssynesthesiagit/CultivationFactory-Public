@@ -85,7 +85,7 @@ def test_nail_pins_a_creature_that_fails_and_only_halves_on_a_success(tmp_path, 
     rolled, = [e.payload for e in loaded.engine.events if e.event_type == "DAMAGE_ROLLED"]
     assert rolled["expression"].startswith("16d10")
     assert before[F].current_hp - target.current_hp == (rolled["total"] if failed else rolled["total"] // 2)
-    pinned = {f"condition:typed.{name}" for name in ("restrained", "cannot_teleport", "escape_option")} if failed else set()
+    pinned = {f"condition:typed.{name}" for name in ("restrained", "cannot_teleport", "escape_option", f"mark.iron_in_the_wound.{P}")} if failed else set()
     assert {c.condition_id for c in target.conditions.values()} == pinned
     assert replays(loaded)
     reach(table, mid, F)

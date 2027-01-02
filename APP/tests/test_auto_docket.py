@@ -97,7 +97,7 @@ def test_without_darkvision_the_darkness_blinds_its_own_maker_too():
     assert zones.attack_modes(engine, me, foe) == ("DISADVANTAGE",)
 
 
-def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness_and_ends_next_turn():
+def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness_for_a_minute():
     sheet = _sheet(["tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn"], ["tianxia.aspect.the_hidden_eye"])
     engine = _fight(sheet, foe_at=(6, 6))
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
@@ -115,9 +115,10 @@ def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness
     assert engine._attack_mode(foe, me) == "NORMAL"  # nor does the hidden one gain Advantage against it
     assert stealth.search(engine, me, 0, "test") == [FOE]  # found with no roll
     assert stealth.hidden(foe) is None
-    # At the start of its next turn the sense is gone.
-    engine.state.round_number += 1
-    _my_turn(engine)
+    for rounds in (9, 1):  # a minute, then it is gone
+        assert senses.of(engine, me)
+        engine.state.round_number += rounds
+        _my_turn(engine)
     assert senses.of(engine, me) == {}
 
 
@@ -158,7 +159,7 @@ def test_senses_come_from_aspects_path_features_and_martial_focus():
 # sense.
 def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
     mechanic = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["TAL_DEATH_GRAVE_SENSE"]
-    assert mechanic["effects"] == []
+    assert {row["type"] for row in mechanic["effects"]} == {"on_event"}  # the Grave Mark's own count, nothing of the sense
 
     kind = senses.rules()["kinds"]["grave_sense"]
     assert kind["sight"] is False
@@ -352,7 +353,7 @@ def test_hungry_flame_is_an_augment_on_ignite_against_a_kindled_target_and_a_kil
     typed_executor.run_effects(ctx, [hungry])
     assert foe.current_hp == 0
     [fire] = [zone for zone in zones.typed_zones(engine) if zone.trigger_profile.get("name") == "Fire Terrain"]
-    assert [(c.x, c.y) for c in fire.affected_cells] == [(6, 6)] and fire.duration_rounds == 1
+    assert [(c.x, c.y) for c in fire.affected_cells] == [(6, 6)] and fire.duration_rounds
 
 
 def test_a_patch_of_difficult_terrain_made_by_a_blow_stops_at_walls():

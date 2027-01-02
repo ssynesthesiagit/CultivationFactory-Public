@@ -424,3 +424,73 @@ def test_mounted_speed_and_reach_are_limited_to_named_actions():
             row = {'feature_id': name, 'effects': [effect]}
             action = typed_reactions.generic_reaction_context(f.e, f.me, f.foe, row).action
             assert attack_reach.maximum(f.e, f.me, action, reaction=True) == (15 if riding and name == source else 10)
+
+
+def test_damage_for_each_mark_on_the_creature_or_on_oneself():
+    from tests.foundation_fight import FOE
+    from tests.h1_support import script
+    f = Fight([])
+    for who, count in ((FOE, 3), (ME, 2)):
+        for _ in range(count):
+            f._give(who, {'type': 'mark', 'mark': 'Cut', 'stacking': 5, 'applies_to': 'target', 'duration': {'kind': 'one_minute'}})
+    for bearer, dealt in ((None, 3 * (4 + 2)), ('self', 2 * (4 + 2))):
+        before = f.foe.current_hp
+        script(f.e, [2] * 5)
+        f._give(FOE, {'type': 'damage', 'applies_to': 'target', 'dice': {'count': 1, 'sides': 6}, 'formula': 'pb', 'per_mark': 'Cut',
+                      'damage_types': ['force'], **({'borne_by': bearer} if bearer else {})})
+        assert before - f.foe.current_hp == dealt
+
+
+def test_a_mark_reduces_damage_by_as_much_as_it_is_deep():
+    f = Fight([])
+    rule = {'damage_resistance_rules': [{'damage_types': ['fire'], 'kind': 'reduction', 'amount': 'pb', 'per_mark': True}]}
+    for depth in (1, 2):
+        f._give(ME, {'type': 'mark', 'mark': 'Learned', 'stacking': 3, 'applies_to': 'self', 'duration': {'kind': 'one_minute'}, 'rule': rule})
+        before = f.me.current_hp
+        f.foe_hits(24, 'FIRE')
+        assert before - f.me.current_hp == 24 - 4 * depth
+
+
+def test_an_upgrade_makes_what_an_art_does_last_a_minute_with_a_save():
+    own = {'ability': 'STR', 'when': 'end'}
+    effects = [{'type': 'speed', 'set_ft': 0, 'duration': {'kind': 'until_start_of_your_next_turn'}},
+               {'type': 'condition', 'condition': 'stunned', 'duration': 'until_end_of_its_next_turn', 'repeat_save': own},
+               {'type': 'ac_bonus', 'bonus': -2, 'duration': 'until_removed'}]
+    rows = {'base': {'effects': effects}, 'gift': {'upgrades': [{'of': ['base'], 'lasts': {'ability': 'CON', 'when': 'end'}}]}}
+    speed, stun, armor = factory_compiler.upgraded(list(rows), rows, 10)['base']['effects']
+    assert (speed['duration'], speed['repeat_save']['ability']) == (stun['duration'], 'CON') == ('one_minute', 'CON')
+    assert stun['repeat_save'] == own and armor == effects[2]
+
+
+def test_one_save_ends_every_kind_of_effect_it_holds():
+    from tests.foundation_fight import FOE, turns
+    f = Fight([])
+    save = {'duration': 'one_minute', 'repeat_save': {'ability': 'CON', 'when': 'end'}}
+    f.i_force_save(FOE, 'WIS', on_fail=[{**row, 'applies_to': 'target', **save} for row in (
+        {'type': 'speed', 'flat': -10}, {'type': 'ac_bonus', 'bonus': -2}, {'type': 'reaction_denied'}, {'type': 'condition', 'condition': 'blinded'})])
+    assert f.e._effective_speed(f.foe) == 20 and len(f.foe.conditions) >= 2
+    turns(f, *[1] * 9)
+    assert f.e._effective_speed(f.foe) == 20 and len(f.foe.conditions) >= 2
+    turns(f, *[20] * 9)
+    assert f.e._effective_speed(f.foe) == 30 and not f.foe.modifiers and not f.foe.conditions
+
+
+def test_until_the_end_of_its_next_turn_is_one_turn_for_every_kind_of_effect():
+    from tests.foundation_fight import FOE, turns
+    f = Fight([])
+    clock = {'kind': 'until_end_of_its_next_turn'}
+    for row in ({'type': 'speed', 'flat': -10}, {'type': 'state', 'state': 'watched'}, {'type': 'mark', 'mark': 'Cut'}, {'type': 'disadvantage', 'roll_target': {'kind': 'attack'}}):
+        f._give(FOE, {**row, 'applies_to': 'target', 'duration': clock})
+    assert f.e._effective_speed(f.foe) == 20 and len(f.foe.conditions) >= 2
+    turns(f)
+    assert f.e._effective_speed(f.foe) == 30 and not f.foe.modifiers and not f.foe.conditions
+
+
+def test_temporary_hp_given_to_a_friend_tells_its_giver_when_it_is_used_up():
+    from tests.foundation_fight import ALLY, picking
+    f = Fight(['tianxia.talent.vitality.read_the_pulse'], primary='Chakra')
+    f._give(ALLY, {'type': 'temp_hp', 'flat': 10, 'applies_to': 'target'})
+    for damage, beats in ((4, 0), (20, 1)):
+        with picking('Advantage'):
+            f.foe_hits(damage, who=ALLY)
+        assert len(f.ally.conditions) == beats

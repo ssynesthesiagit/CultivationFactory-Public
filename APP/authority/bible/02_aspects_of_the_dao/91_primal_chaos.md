@@ -42,7 +42,9 @@ An old story says Chaos once had two friends who pitied its blank face. Each day
 | **6. Right Nostril** | It breathes out. Its Speeds increase by 15 feet, and its hits deal two more Shape Dice. |
 | **7. Mouth** | It wakes. |
 
-**Waking.** When the Mouth opens, the Shape stands up at its full Hit Points, and each enemy within 30 feet of it that can see it makes a Wisdom save or is Frightened of it until the end of your next turn. On its turn it moves up to its Speed and attacks twice. Then it bursts. Each enemy within 20 feet makes a Dexterity save, taking the Waking Burst as Force damage on a failure, or half as much on a success. The Shape is gone and its Openings with it.
+**Waking.** When the Mouth opens, the Shape stands up at its full Hit Points, and each enemy within 30 feet of it that can see it makes a Wisdom save or is Frightened of it for 1 minute (Wisdom save at the end of each of its turns ends it). On its turn it moves up to its Speed and attacks twice. Then it bursts. Each enemy within 20 feet makes a Dexterity save, taking the Waking Burst as Force damage on a failure, or half as much on a success. The Shape is gone and its Openings with it.
+
+**Soft Clay.** Whoever fails against your Waking Burst, *Forget Your Shape* or your Domain turns to Soft Clay for 1 minute. It has no damage Resistance. At the start of each of its turns one more thing goes: feet (Speed halved), skin (−2 AC), hands (Disadvantage on attack rolls), mouth (Silenced). A Constitution save at the end of its turn ends it all.
 
 ---
 
@@ -75,12 +77,12 @@ Your Shape comes apart. Resolve its Leaves effect, then bore an Opening and gath
 
 Every form is Medium unless it says otherwise, sees 60 feet in the dark and has a melee attack with reach 5 feet: your Cultivation Attack bonus, **Shape Dice + key mod** Bludgeoning, Piercing, Slashing or Force damage.
 
-- **Hunter.** Speed 50 feet. **Arrives:** its first hit this turn deals one more Shape Die. **Leaves:** choose an enemy within 5 feet of it. The next attack against that enemy before the end of your next turn has Advantage.
+- **Hunter.** Speed 50 feet. **Arrives:** its first hit this turn deals one more Shape Die. **Leaves:** choose an enemy within 5 feet of it. The next attack against that enemy within 1 minute has Advantage.
 - **Bulwark.** Large. Speed 20 feet, +2 AC, and Resistance to Bludgeoning, Piercing and Slashing damage. Allies within 5 feet of it have Half Cover. **Arrives:** each enemy within 5 feet makes a Strength save or is pushed 10 feet away. **Leaves:** each ally within 10 feet, you included, gains Temporary Hit Points equal to your PB + key mod.
-- **Wing.** Speed 20 feet, Fly 60 feet (hover). **Arrives:** one willing creature within 5 feet of it is carried up to 30 feet to an open space, without provoking Opportunity Attacks, and lands safely. **Leaves:** each enemy within 10 feet has its Speed reduced by 10 feet until the start of your next turn.
-- **Burrower.** Speed 30 feet, Burrow 30 feet, Tremorsense 30 feet. **Arrives:** it comes up underneath. One enemy on the ground within 5 feet makes a Dexterity save or takes Shape Dice Bludgeoning damage and falls Prone. **Leaves:** the ground within 5 feet of it is Difficult Terrain for enemies until the end of your next turn.
+- **Wing.** Speed 20 feet, Fly 60 feet (hover). **Arrives:** one willing creature within 5 feet of it is carried up to 30 feet to an open space, without provoking Opportunity Attacks, and lands safely. **Leaves:** each enemy within 10 feet has its Speed reduced by 10 feet for 1 minute.
+- **Burrower.** Speed 30 feet, Burrow 30 feet, Tremorsense 30 feet. **Arrives:** it comes up underneath. One enemy on the ground within 5 feet makes a Dexterity save or takes Shape Dice Bludgeoning damage and falls Prone. **Leaves:** the ground within 5 feet of it is Difficult Terrain for enemies for 1 minute.
 - **Swallower.** Large. Speed 30 feet. **Arrives:** one Large or smaller creature within 5 feet makes a Strength save or is Grappled by it (escape DC equal to your save DC). **Leaves:** it spits. One creature it holds is thrown 15 feet to an open space of your choice and takes Shape Dice Bludgeoning damage.
-- **Swarm.** Speed 30 feet, Climb 30 feet. It is a thousand small things: single-target attacks deal half damage to it, and it cannot be Grappled, Restrained or knocked Prone. **Arrives:** enemies within 5 feet cannot make Opportunity Attacks until the start of your next turn. **Leaves:** the bits cling. Each enemy within 5 feet takes one Shape Die of Piercing damage.
+- **Swarm.** Speed 30 feet, Climb 30 feet. It is a thousand small things: single-target attacks deal half damage to it, and it cannot be Grappled, Restrained or knocked Prone. **Arrives:** enemies within 5 feet cannot make Opportunity Attacks for 1 minute. **Leaves:** the bits cling. Each enemy within 5 feet takes one Shape Die of Piercing damage.
 
 *Three bandits hold a bridge. Turn one: a Burrower comes up under the archer and puts him on his back. Turn two: the spearmen have hurt it once, so Reshape bores its second Opening, and the churned planks become a Bulwark that shoves both of them off the boards.*
 
@@ -145,12 +147,12 @@ The Swarm spreads through a 15-foot-radius cloud around its space until it chang
 ### Forget Your Shape
 **Action** | **Range:** 60 ft | **Cost:** 4 CP
 
-Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `8d8` Force damage (`11d8` CL 10, `14d8` CL 15) and its hands run together: until the end of its next turn it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
+Point at someone and loosen them. The target makes a Constitution save. On a failure, it takes `8d8` Force damage (`11d8` CL 10, `14d8` CL 15) and turns to **Soft Clay**, hands first. They run together at once: as long as it is clay, it has Disadvantage on attack rolls and cannot make Opportunity Attacks. On a success, it takes half as much damage.
 
 ### Spilled, Not Dead
 **When your Shape is destroyed** | **Range:** 60 ft
 
-It falls back into mud. Each enemy within 10 feet makes a Dexterity save or is Restrained in it until the end of its next turn. If you call a new Shape before the end of your next turn, it starts with two Openings.
+It falls back into mud. Each enemy within 10 feet makes a Dexterity save or is Restrained in it for 1 minute (Dexterity save at the end of each of its turns ends it). If you call a new Shape within 1 minute, it starts with two Openings.
 
 ### Clay Remembers a Thumb
 **When you Reshape** | **Use Limit:** Once per turn
@@ -166,7 +168,7 @@ You may return to the form your Shape had just before. If you do, this Reshape c
 
 Distance and edges go soft around you.
 - **Your Shape** may step from any space in the Domain to any other open space in it at the start of its turn, and *Reshape* costs no CP while both of you are inside.
-- **Enemies** that start their turn inside make a Constitution save, taking `7d8` Force damage (`9d8` CL 15) on a failure or half as much on a success. On a failure they also lose every damage Resistance until the start of their next turn.
+- **Enemies** that start their turn inside make a Constitution save, taking `7d8` Force damage (`9d8` CL 15) on a failure or half as much on a success. On a failure they also turn to **Soft Clay**.
 
 ### It Saw You Do That
 **Reaction** | **Range:** 60 ft | **Cost:** 4 CP | **Trigger:** An enemy you can see deals damage to you, an ally or your Shape
@@ -179,9 +181,9 @@ Your Shape learns by watching. Until it is gone, it has Resistance to that damag
 Two bodies of the same form arrive in open spaces within 15 feet of each other. They share one pool of Hit Points and one set of Openings, and an area harms the pool only once. One command reaches both. Each attacks with its own action. Only one of them resolves the Arrives effect, and when the Mouth opens, only one of them bursts. They run together again at the next Reshape.
 
 ### Wear the Nothing
-**Bonus Action** | **Range:** 60 ft | **Duration:** Until the end of your next turn | **Cost:** 5 CP
+**Bonus Action** | **Range:** 60 ft | **Duration:** As long as your Shape lasts | **Cost:** 5 CP
 
-Your Shape pours itself over you. You gain Temporary Hit Points equal to half its current Hit Points, its special Speeds, and one Shape Die on each melee hit. It has no body of its own while you wear it. When the time is up it steps off beside you with its Hit Points and Openings as they were.
+Your Shape pours itself over you. You gain Temporary Hit Points equal to half its current Hit Points, its special Speeds, and one Shape Die on each melee hit. It has no body of its own while you wear it. *Reshape* makes it step off beside you with its Hit Points and Openings as they were, in its new form.
 
 ### Six Is Enough
 **While your Shape has exactly six Openings**
@@ -191,7 +193,7 @@ Your Shape has +2 AC and Advantage on all saving throws. Once per turn when it h
 ### Unfinished Ground
 **Action** | **Range:** 90 ft | **Area:** 20-ft radius | **Cost:** 6 CP
 
-A piece of the world forgets what it was for. Each creature of your choice in the area makes a Dexterity save, taking `11d8` Force damage (`14d8` CL 15) on a failure or half as much on a success. Until the start of your next turn the area is Difficult Terrain for enemies, and walls, doors and Barriers inside it that are raised by a technique of a lower Source CL than yours have no substance.
+A piece of the world forgets what it was for. Each creature of your choice in the area makes a Dexterity save, taking `11d8` Force damage (`14d8` CL 15) on a failure or half as much on a success. For 1 minute the area is Difficult Terrain for enemies, and walls, doors and Barriers inside it that are raised by a technique of a lower Source CL than yours have no substance.
 
 ---
 
@@ -214,7 +216,7 @@ Bore every Opening it has left. It wakes at once, and its Waking Burst deals an 
 ### Return to Clay
 **Action** | **Range:** 120 ft | **Cost:** 11 CP
 
-Take one creature back to before it was anyone. It makes a Charisma save. On a failure, it takes `25d10` Force damage and slumps into a faceless figure of wet clay, Incapacitated and with its Speed reduced to 10 feet, until the end of its next turn. On a success, it takes half as much damage and has Disadvantage on its next attack roll before the end of its next turn.
+Take one creature back to before it was anyone. It makes a Charisma save. On a failure, it takes `25d10` Force damage and slumps into a faceless figure of wet clay, Incapacitated and with its Speed reduced to 10 feet, for up to 1 minute (Charisma save at the end of each of its turns ends it). On a success, it takes half as much damage and has Disadvantage on its next attack roll within 1 minute.
 
 ### It Wears Your Face
 **Augment on Call a Shape or Reshape** | **Cost:** +8 CP
@@ -251,7 +253,7 @@ Your Shape turns out to have been standing in that spot all along. Swap the targ
 ### The First Flood Had No Water in It *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 120 ft | **Area:** 40-ft radius | **Cost:** 10 CP
 
-Let the old mud back in. Each enemy in the area makes a Constitution save, taking `30d10` Force damage on a failure or half as much on a success. Those that fail lose every damage Resistance until the end of your next turn. Then choose an open space in the area. Your Shape arrives there at its full Hit Points, in any form, with three Openings.
+Let the old mud back in. Each enemy in the area makes a Constitution save, taking `30d10` Force damage on a failure or half as much on a success. Those that fail turn to **Soft Clay**. Then choose an open space in the area. Your Shape arrives there at its full Hit Points, in any form, with three Openings.
 
 ---
 
@@ -286,7 +288,7 @@ Let the old mud back in. Each enemy in the area makes a Constitution save, takin
 
 - **Mark:** `Damage Types:` Force | `Effect:` **Loosened**. The target cannot benefit from damage Resistances until the start of your next turn.
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Force (once per turn hit floor for you or your Shape) | `Movement:` you move through creatures and nonmagical obstacles, ending in an open space | `Aura:` *Reshape* costs no CP while your Shape is within 30 feet of you.
-- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Before Heaven and Earth* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Force | `Effect:` Enemies three or more levels below you that enter or start their turn inside make a Constitution save, taking `15d10` Force damage and losing every damage Resistance until the start of their next turn on a failure, or half the damage on a success.
-- **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` What has a shape can lose it. | `Trigger:` An enemy in your Territory damages your Shape. | `Punishment:` It takes `34d10` Force damage and is Dazed until the end of its next turn.
+- **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Before Heaven and Earth* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Force | `Effect:` Enemies three or more levels below you that enter or start their turn inside make a Constitution save, taking `15d10` Force damage and turning to **Soft Clay** on a failure, or half the damage on a success.
+- **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` What has a shape can lose it. | `Trigger:` An enemy in your Territory damages your Shape. | `Punishment:` It takes `34d10` Force damage and is Dazed for 1 minute (Constitution save at the end of each of its turns ends it).
 - **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` You are immune to Force damage. Your attacks, techniques, Territory and Decrees that deal Force damage ignore Resistance and treat Immunity as Resistance. | `Unbound Inheritance:` *The Guest Who Was Here First* loses its weekly limit. Its arrival deals `38d10` Force damage, and its circle does not break while it stands in your Territory.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` a warm grey fog over wet clay, with no sun yet and nobody in it but you | `World Law:` Your Shape has six Openings from the moment you call it and returns with three after every burst. Your Decree also applies with no saving throw, ignores cover and lower-Realm immunities, and deals `44d10` Force damage.

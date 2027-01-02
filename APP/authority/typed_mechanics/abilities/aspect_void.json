@@ -4209,7 +4209,6 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
       "range_from_user": false,
       "within_ft_of_first": 15,
       "exclude_first": true,

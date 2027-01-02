@@ -271,3 +271,51 @@ def test_ready_and_plain_equipment_buttons_share_one_change():
     assert not button(f, "Draw Gun") and not button(f, "Draw or stow")
     f.me_uses("Ready the Implement: Swap kit")
     assert not f.me.bonus_action_available
+
+
+def test_half_of_what_it_deals_is_kept_and_falls_on_it_when_it_shakes_the_hold_off():
+    """Catches: a held state that never offers its save, the kept half lost, or half damage for a blow after it has ended."""
+    f = fight("half_now_half_later", cl=10)
+    f.e.typed_reaction_rows[ME] = []
+    marked(f, "Waning Mark", 1, FOE)
+    script(f.e, [1] * 9)
+    f.me_uses("Half Now, Half Later", FOE)
+    mine, its = f.me.current_hp, f.foe.current_hp
+    f.foe_hits(24)
+    assert mine - f.me.current_hp == 12
+    f.e.state.current_actor_id, f.e.state.current_slot_index = FOE, f.e.state.initiative_order.index(FOE)
+    script(f.e, [20] * 3)
+    use(f.e, "End turn", actor_id=FOE)
+    assert (its - f.foe.current_hp, bears(f, FOE, "half_its_blows")) == (12, False)
+    f.foe_hits(24)
+    assert mine - f.me.current_hp == 36
+
+
+def test_whoever_breaks_a_law_of_the_street_is_judged_its_writer_too():
+    """Catches: an act heard only when it strikes, its price forgotten, or an act that costs no CP judged."""
+    f = fight("the_law_of_this_street", "the_wave_comes_home", cl=15)
+    f.me_uses(button(f, "The Law of This Street", "No Qi", " at 3,6"))
+    script(f.e, [1] * 30)
+    mine, its = f.me.current_hp, f.foe.current_hp
+    f.me_uses("Unarmed Strike", FOE)
+    assert f.me.current_hp == mine
+    f.me_uses(button(f, "The Wave Comes Home"))
+    assert f.me.current_hp < mine and f.foe.current_hp == its
+
+
+@pytest.mark.parametrize("left,blows", [(99, 2), (1, 1)])
+def test_a_second_blow_after_the_first_leaves_the_fallen_alone(left, blows):
+    """Catches: what answers a settled strike finishing off an enemy that has just fallen."""
+    f = fight("mantis_style.feature.rapid_pincer", cl=10)
+    f.foe.current_hp = left
+    f.me_hits()
+    assert sum(e.event_type == "ATTACK_ROLLED" for e in f.e.events) == blows
+
+
+def test_a_wave_carries_whoever_it_catches_to_its_far_end():
+    """Catches: everybody pushed the same way instead of to the end of the line."""
+    f = fight("the_wave_comes_home", cl=5)
+    script(f.e, [1] * 30)
+    line = next(c for c in f.e.legal_candidates() if c.display_name.startswith("The Wave Comes Home") and c.destination and c.destination.y == 6 and c.destination.x > 4)
+    f.me_uses(line.display_name)
+    assert f.foe.position.x - f.me.position.x >= 5

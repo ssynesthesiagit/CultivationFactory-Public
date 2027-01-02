@@ -2635,7 +2635,7 @@
         "type": "ac_bonus",
         "applies_to": "target",
         "flat": 1,
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -6057,7 +6057,8 @@
         "mark": "Dawnmark",
         "applies_to": "attacker",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1
         },
         "only_if_zero": true
        }
@@ -10528,7 +10529,7 @@
       "name": "flash_duel",
       "label": "Flash Step: Advantage on the next melee attack against a Charged or Conductive target",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -10833,7 +10834,7 @@
           "mark": "Off-Rhythm",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -22333,7 +22334,7 @@
      {
       "type": "deny_teleport",
       "applies_to": "target",
-      "duration": "until_start_of_its_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -27328,7 +27329,8 @@
       "mark": "Soaked",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -31116,7 +31118,7 @@
         "type": "state",
         "applies_to": "target",
         "name": "Left in peace",
-        "duration": "until_end_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "no_opportunity_attacks": true
         }

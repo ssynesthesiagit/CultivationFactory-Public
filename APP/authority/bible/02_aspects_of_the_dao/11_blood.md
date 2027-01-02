@@ -18,7 +18,8 @@
 ## Core Blood Rules
 
 - **Bloodied & Living Circulation:** A creature at half maximum HP or lower is **Bloodied**. Blood talents work on creatures with blood, ichor, sap, or vital circulation (non-vital Constructs/Elementals are unaffected unless a talent or Path synergy says otherwise).
-- **Blood Thread:** Links you to a creature's circulation (willing: 1 minute; unwilling: until the end of your next turn unless extended). You sense a Threaded target's direction within 60 feet. Maintain up to `PB` Threads at once.
+- **Blood Thread:** Links you to a creature's circulation for **1 minute**. You sense a Threaded target's direction within 60 feet. Maintain up to `PB` Threads at once.
+- **Open Wounds:** A wound you open with a Blood talent **Bleeds** for 1 minute. At the start of each of its turns the creature takes **`PB` Necrotic damage**, and `PB` more each turn after, up to `3 × PB`. Regaining any Hit Points closes the wound. So does an Action spent pressing it shut, its own or a friend's.
 - **Crimson Sacrifice:** Once per turn when activating a Blood talent, replace any number of CP with your own HP at **`4 HP = 1 CP`** (cannot be reduced, transferred, paid with Temp HP, or drop you below 1 HP).
 - **Forbidden Blood Talents:** Marked *(Forbidden)*—extracting or puppeting unwilling vitality carries real sect, legal, and karmic consequences.
 
@@ -29,7 +30,7 @@
 ### Blood Thread
 **Action** | **Range:** 60 ft
 - **Willing Creature:** Automatically apply **Blood Thread** (1 minute).
-- **Unwilling Creature:** Make a ranged **Cultivation Attack**. On a hit, apply **Blood Thread** (until the end of your next turn) and deal **Piercing or Necrotic damage** (**`+1d8`** if the target is **Bloodied**):
+- **Unwilling Creature:** Make a ranged **Cultivation Attack**. On a hit, apply **Blood Thread** (1 minute) and deal **Piercing or Necrotic damage** (**`+1d8`** if the target is **Bloodied**):
   - **Mortal (CL 1–4):** `1d8 + key mod`
   - **Foundation (CL 5–9):** `2d8 + key mod`
   - **Core Formation (CL 10–14):** `3d8 + key mod`
@@ -48,7 +49,7 @@ Choose one: immediately **stabilize** a 0-HP target, end one bleeding effect, or
 
 ### Bloodletting Strike *(Thread Augment)*
 **Trigger:** Hit with a melee attack or *Blood Thread* | **Cost:** 1 CP
-Add **`+1d8` Necrotic damage** (`+2d8` CL 10), and the target makes a Constitution save: **Fail** = takes **`PB` Necrotic damage** at the start of its next turn (1 active instance per target).
+Add **`+1d8` Necrotic damage** (`+2d8` CL 10), and the target makes a Constitution save: **Fail** = the wound **Bleeds**.
 
 ### Blood Ward
 **Reaction** | **Range:** 30 ft | **Trigger:** You or an ally takes damage | **Cost:** 1 CP
@@ -74,7 +75,7 @@ Roll up to `1d8 + key mod` (`2d8` Foundation, `3d8` Core, `4d8` Nascent) unpreve
 ### Crimson Wave
 **Prerequisite:** CL 5+ | **Action** | **Area:** 20-ft cone (enemies only) | **Cost:** 3 CP
 Unleash a roaring surge of iron-scented pressure. Enemies in the cone make a Constitution save:
-- **Fail:** Take **`9d6` Necrotic or Piercing damage** (`10d6` CL 10, `13d6` CL 15) and gain your **Blood Thread** until the end of your next turn.
+- **Fail:** Take **`9d6` Necrotic or Piercing damage** (`10d6` CL 10, `13d6` CL 15) gain your **Blood Thread**, and **Bleed**.
 - **Success:** Half damage only.
 
 ### Crimson Feast *(Thread)*
@@ -105,7 +106,7 @@ Constitution save: **Fail** = at the start of each of its turns, you choose to m
 ### Crimson Court *(Blood Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft-radius aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage on death saves, Resistance to Necrotic damage, **`+PB` bonus healing** (1/turn), and instant awareness of Bloodied creatures.
-- **Enemies:** Count as bearing your **Blood Thread** while inside; enemies starting their turn inside make a Constitution save or take **`7d8` Necrotic damage** (`9d8` CL 15) (`1d8` more if Bloodied) and **cannot regain HP** until their next turn (half damage on success).
+- **Enemies:** Gain your **Blood Thread** for 1 minute; enemies starting their turn inside make a Constitution save or take **`7d8` Necrotic damage** (`9d8` CL 15) (`1d8` more if Bloodied) and **cannot regain HP** for 1 minute (half damage on success).
 
 ### Heart-Seizing Grip *(Forbidden Thread)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One Threaded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
@@ -120,7 +121,7 @@ Clench the target's circulation (Constitution save):
 
 ### Open the Veins & Bloodline Awakening
 **Prerequisite:** CL 10+
-- **Open the Veins (Bonus Action, 1/SR):** Until end of turn, use *Crimson Sacrifice* repeatedly at **`3 HP = 1 CP`** (up to `2 × PB` CP replaced), then pass a Constitution save vs your own Save DC or gain 1 level of Exhaustion.
+- **Open the Veins (Bonus Action, 1/SR):** For 1 minute, use *Crimson Sacrifice* repeatedly at **`3 HP = 1 CP`** (up to `2 × PB` CP replaced). When the minute ends, pass a Constitution save vs your own Save DC or gain 1 level of Exhaustion.
 - **Bloodline Awakening *(Rite, 1 hour, 5 CP, 24 hours)*:** Temporarily awaken a willing creature's latent dragon, beast, spirit, or celestial bloodline trait (GM-approved sensory, movement, resistance, or **`1d8` natural weapon** benefit).
 
 ---
@@ -138,7 +139,7 @@ Command every pulse and spill on the field (stepping directly through living vei
 ### Rivers Run Red
 **Prerequisite:** CL 15+ | **Action** | **Range:** 120 ft | **Area:** 30-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Summon a violent storm of boiling blood and iron pressure. Enemies entering or starting their turn inside make a Constitution save:
-- **Fail:** Take **`10d8` Necrotic or Piercing damage**, become **Poisoned** until their next turn, and count as **Threaded**.
+- **Fail:** Take **`10d8` Necrotic or Piercing damage**, become **Poisoned** for 1 minute (repeat at turn end), **Bleed**, and gain your **Blood Thread**.
 - **Success:** Half damage only.
 
 ### Heartblood Rebirth & Bloodline Ascension
@@ -152,7 +153,7 @@ Summon a violent storm of boiling blood and iron pressure. Enemies entering or s
 
 ### Bloodline Usurpation *(Forbidden)*
 **Prerequisite:** CL 17+, *Bloodline Ascension*, forbidden blood scripture | **Action (combat) or 8-Hour Rite (extraction)** | **Cost:** 15 CP | **Use Limit:** Once per Realm (extraction) / Once per week (combat burst)
-- **Combat Usurpation (Action, 60 ft, Threaded target):** Tear the target's vital lineage out of its body (Constitution save): **Fail** = **`16d10` Necrotic damage** (ignores Resistance; **`+4d10`** if Bloodied), you **regain HP equal to half the damage dealt**, and for **1 minute** you steal **two** of its physical traits (Damage Resistances, special Speeds, Senses, or Regeneration—suppressing them on the target while you hold them). **Success** = half damage and steal one trait for 1 round.
+- **Combat Usurpation (Action, 60 ft, Threaded target):** Tear the target's vital lineage out of its body (Constitution save): **Fail** = **`16d10` Necrotic damage** (ignores Resistance; **`+4d10`** if Bloodied), you **regain HP equal to half the damage dealt**, and for **1 minute** you steal **two** of its physical traits (Damage Resistances, special Speeds, Senses, or Regeneration—suppressing them on the target while you hold them). **Success** = half damage and steal one trait for 1 minute.
 - **Lineage Extraction (8-hour Rite on a creature slain within 1 hour):** Permanently graft one GM-approved innate bloodline trait from the fallen creature into your own circulation.
 
 ---
@@ -161,7 +162,7 @@ Summon a violent storm of boiling blood and iron pressure. Enemies entering or s
 
 ### The Price in Red *(Void Realm, CL 21+)*
 **When you pay HP through Crimson Sacrifice** | **Cost:** 4 CP | **Use Limit:** Once per turn
-Choose a Threaded enemy within 60 feet. Until the end of your next turn, it counts as Bloodied for your Blood talents. The next time you damage it before then, add `4d10` Piercing damage and extend its Blood Thread until the end of your next turn.
+Choose a Threaded enemy within 60 feet. For 1 minute it counts as Bloodied for your Blood talents. The next time you damage it in that minute, add `4d10` Piercing damage and renew its Blood Thread.
 
 ---
 

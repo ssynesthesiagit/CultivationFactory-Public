@@ -19,6 +19,7 @@
 
 - **Instrument or Voice:** Channel Way of Music through a musical instrument (guqin, pipa, flute, war drum, bronze bell), your voice, or rhythmic weapon chimes. Your chosen instrument serves as your Cultivation Focus.
 - **Keeping the Measure:** Activating **Keep the Measure** starts an ongoing harmonic rhythm around you (30-ft radius; 60-ft at Core Formation; 120-ft at Nascent Soul). Many Music talents enhance allies or pressure enemies inside your Measure.
+- **Crescendo:** At the start of each of your turns on which the Measure still stands, it rises by 1, up to **`+3`**. In a *March* your allies add the rise to their first attack roll each turn, in a *Calm* to their saving throws. When the Measure stops, it starts from nothing.
 - **Harmony & Dissonance:** **Harmony** effects buff, heal, or steady allies; **Dissonance** effects deal **Thunder or Psychic damage** and disrupt enemy Concentration, Reactions, and morale.
 - **Soul-Sound:** Starting at Foundation Realm, your Music vibrates through spirit and Qi—affecting Deafened foes and silent zones unless suppressed by a higher-realm anti-sound effect.
 
@@ -28,7 +29,7 @@
 
 ### Keep the Measure & Opening Phrase
 - **Keep the Measure (Bonus Action, Conc 1 min):** Set a steady martial or spiritual tempo in a **30-ft radius**. Choose **March** (allies gain `+5 ft` Speed and `+1` to hit on their first attack each turn) or **Calm** (allies gain `+1` to saving throws vs Frightened, Charmed, and Concentration).
-- **Opening Phrase (Bonus Action, 0 CP):** Grant one ally within 30 feet **`PB + key mod` Temporary HP** and **Advantage** on its next attack roll or saving throw before the start of your next turn.
+- **Opening Phrase (Bonus Action, 0 CP):** Grant one ally within 30 feet **`PB + key mod` Temporary HP** and **Advantage** on its next attack roll or saving throw within 1 minute.
 
 ### Resonant Note
 **Action** | **Range:** 60 ft | **Cost:** 0 CP
@@ -37,22 +38,22 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 - **Foundation (CL 5–9):** `2d8 + key mod` Thunder or Psychic
 - **Core Formation (CL 10–14):** `3d8 + key mod` Thunder or Psychic
 - **Nascent Soul (CL 15–19):** `4d8 + key mod` Thunder or Psychic
-- **Tempo Secondary Effect:** On a hit, if you are *Keeping the Measure*, either extend your Measure's reach by +10 feet until your next turn or impose **-1d4** on the target's next Concentration save.
+- **Tempo Secondary Effect:** On a hit, if you are *Keeping the Measure*, either extend your Measure's reach by +10 feet until your next turn or impose **-1d4** on the target's next Concentration save within 1 minute.
 
 ---
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Battle Cadence (While Keeping the Measure, 0 CP):** Allies inside your Measure gain **`+10 ft` Speed** and add **`+PB` damage** to their first melee or ranged hit before your next turn.
+- **Battle Cadence (While Keeping the Measure, 0 CP):** Allies inside your Measure gain **`+10 ft` Speed** and add **`+PB` damage** to their first melee or ranged hit each turn.
 - **Rallying Song (Bonus Action, 1 CP or Expend Focus):** Up to **`PB` allies** within 30 feet immediately end **Frightened** or gain **`1d8 + key mod` Temporary HP** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and may stand from Prone for free.
-- **Dissonant Note (Action, 60 ft, 1 CP):** Wis save or **`2d8` Psychic/Thunder** (`5d8` CL 5, `6d8` CL 10, `7d8` CL 15), pushed 10 ft and no Reactions until its turn (half damage only on a success).
+- **Dissonant Note (Action, 60 ft, 1 CP):** Wis save or **`2d8` Psychic/Thunder** (`5d8` CL 5, `6d8` CL 10, `7d8` CL 15), pushed 10 ft and no Reactions for up to 1 minute; the save again at the end of each of its turns ends it (half damage only on a success).
 - **Rhythmic Guard (Reaction when ally within 30 ft is hit, 1 CP or Expend Focus):** Strike a jarring chord—grant the ally **+3 AC** against the triggering attack (`+4` CL 10) or reduce damage taken by **`3d8 + key mod`** (`4d8` CL 5, `5d8` CL 10, `6d8` CL 15).
 - **Echoing Step (Bonus Action, 1 CP):** Step on a ringing echo—move **20 feet** without provoking Opportunity Attacks; one ally within 15 feet may also shift **10 feet** freely.
 - **Captivating Melody (Action, 30 ft, Conc 1 min, 1 CP):** Up to `PB` creatures make a Wis save or are **Charmed** (or distracted with Disadvantage on Perception/Initiative) while you keep playing; ends if harmed.
 - **Harmonizing Breath (Action or Short Rest):** During a Short Rest, play a soothing piece so all resting allies regain **`+key mod + PB` extra HP** per Hit Die spent (or spend **1 CP** as an Action to stabilize a 0-HP ally at 30 ft).
 - **Weapon Hymn (Bonus Action, Touch or 30 ft, 1 min, 1 CP):** Tune up to **`PB` weapons, unarmed strikes, or natural weapons** (including your own or allies') so they hum with harmonic Qi—dealing **`+1d6` Thunder or Psychic** (`+1d8` CL 5, `+2d6` CL 10) and counting as magical.
 - **Bell of Warning:** You cannot be Surprised while conscious; as a Reaction when Initiative is rolled, grant up to `PB` allies **`+PB` to Initiative**.
-- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and impose **Disadvantage** on its next attack roll before the end of its next turn.
+- **Mocking Rhythm (Reaction when enemy within 60 ft misses or fails a check, 1 CP):** Deal **`1d8 + key mod` Psychic** (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and impose **Disadvantage** on its next attack roll within 1 minute.
 
 ---
 
@@ -65,14 +66,14 @@ Pluck, strike, or sing a focused shard of harmonic force at one creature (ranged
 
 ### Choruses, Echoes & Counter-Harmonies
 **Prerequisite:** CL 5+
-- **Shattering Chorus (Action, 30-ft cone or 20-ft radius within 60 ft, 3 CP):** Con save (`7d8` Thunder, half on save; `8d8` CL 10, `10d8` CL 15) + knocked **Prone** and **Deafened** 1 round; double damage to glass/brittle Barriers.
+- **Shattering Chorus (Action, 30-ft cone or 20-ft radius within 60 ft, 3 CP):** Con save (`7d8` Thunder, half on save; `8d8` CL 10, `10d8` CL 15) + knocked **Prone** and **Deafened** for 1 minute; double damage to glass/brittle Barriers.
 - **Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP):** Force a Con or Wis save (target's choice) or suffer **`4d8` Psychic/Thunder** (`7d8` CL 10, `8d8` CL 15) and **Disadvantage** on its attack/Concentration roll (or allies gain Advantage on saves vs that technique).
 - **Healing Hymn (Action, 30-ft radius, 3 CP):** Up to **`PB` allies** regain **`4d8 + key mod` HP** (`7d8` CL 10, `9d8` CL 15) and end one Frightened, Charmed, or Deafened condition.
 - **Unbroken Rhythm (Passive):** Gain **Advantage on Concentration saves** to maintain Music talents; taking damage never stops your song unless you fail the save or are Incapacitated.
-- **Spirit-Calling Tune (Action, 60 ft, 2 CP):** Invisible spirits, ghosts and illusions save Wis or show themselves and gain Vulnerability to the next Thunder or Psychic blow.
+- **Spirit-Calling Tune (Action, 60 ft, 2 CP):** Invisible spirits, ghosts and illusions save Wis or stay visible for 1 minute and gain Vulnerability to the next Thunder or Psychic blow in that time.
 - **Echo Performer (Bonus Action, Conc 1 min, 2 CP):** Project a translucent musical echo (`AC 14`, `1 HP`, Speed 30 ft; cannot make attacks) up to 60 feet away—originate your Measure, *Resonant Notes*, and cones from either yourself or the echo.
 - **Silence-Breaking Note (Action or Reaction, 2 CP):** Shatter an area of magical Silence or Sound-suppression (Cultivation Check vs its DC) and restore clear speech/hearing in a 30-ft radius.
-- **Shared Measure & Lullaby of Settled Breath (2 CP):** Link two allies so they can swap positions (up to 30 ft) once on a Bonus Action, **or** lull enemies in a **15-ft radius** (Wis save or Speed halved, no Reactions, and Disadvantage on attacks for 1 round).
+- **Shared Measure & Lullaby of Settled Breath (2 CP):** Link two allies so they can swap positions (up to 30 ft) once on a Bonus Action, **or** lull enemies in a **15-ft radius** (Wis save or Speed halved, no Reactions, and Disadvantage on attacks for up to 1 minute; the save again at the end of each of its turns ends it).
 
 ---
 
@@ -90,7 +91,7 @@ Golden musical notation and rippling air-waves turn the battlefield into a grand
 - **Heart-Sound Palace (Action, 60 ft, Conc 1 min, 5 CP):** Anchor an ethereal sanctuary of harmony around your party (`30-ft radius`): allies inside gain **Resistance to Psychic and Thunder**, Immunity to Charmed/Frightened, and regain **`PB` HP** at the start of each turn.
 - **Soul-Stirring Refrain (Bonus Action, 60 ft, 4 CP):** Up to **`PB` allies** immediately spend their Reaction to make **1 weapon/Aspect attack** with Advantage or move half their Speed freely.
 - **March of the Immortal Host (Action, 60 ft, Conc 10 min, 5 CP or Expend Focus):** Up to 10 allies gain **+20 ft Speed**, ignore Difficult Terrain, gain **`20` Temp HP**, and automatically pass mundane Exhaustion/morale checks.
-- **Concerto of Broken Breath (Action, 60 ft, 20-ft radius, 5 CP):** Con save (`10d8` Thunder or Psychic, `13d8` CL 15, half on save) + **Incapacitated** until the start of your next turn (only loses Reactions on save).
+- **Concerto of Broken Breath (Action, 60 ft, 20-ft radius, 5 CP):** Con save (`10d8` Thunder or Psychic, `13d8` CL 15, half on save) + **Incapacitated** for up to 1 minute, the save again at the end of each of its turns ends it (on a save it only loses Reactions until the start of your next turn).
 - **Bell That Reveals False Notes (Action, 60-ft radius, 4 CP):** One crystal chime exposes all illusions, disguises, lies, and concealed Qi patterns (Cultivation Check to dispel non-Secret illusions and reveal hidden foes for 1 minute).
 - **Choir of the Split Spirit (Action, Conc 1 min, 0 CP):** Summon **2 Echo Performers** simultaneously; you may apply two different Music buffs or fire two *Resonant Notes* on different enemies each turn.
 - **Festival of Ten Thousand Listeners (10-min Ritual, 5 CP):** Project your music clearly across a **1-mile radius**—rallying a city/sect (`+2` morale/checks for 8 hours) or broadcasting an unmistakable spiritual signal.
@@ -109,7 +110,7 @@ Conduct the battlefield as a **Living Celestial Instrument** (grounded resonant 
 
 ### Sovereign Compositions
 **Prerequisite:** CL 15+
-- **Soul-Sundering Note (Action, 120 ft, 10 CP):** Strike one impossible chord aimed at a single enemy: Wis save (`25d10` Psychic or Thunder, half on save) + **Stunned** + **Silenced** for 1 round until the end of your next turn (and loses Concentration automatically).
+- **Soul-Sundering Note (Action, 120 ft, 10 CP):** Strike one impossible chord aimed at a single enemy: Wis save (`25d10` Psychic or Thunder, half on save) + **Stunned** + **Silenced** for up to 1 minute; the save again at the end of each of its turns ends both (and loses Concentration automatically).
 - **Song Carried Across Mountains (1-min Performance, 8 CP):** Transmit a full Healing Hymn, Rallying Song, or message across up to **10 miles** to all attuned allies, restoring `9d8 + key mod` HP to up to 12 allies.
 - **Heartstring Severing Prelude (Action, 90 ft, 9 CP):** Sever the emotional/spiritual coordination of up to **`PB` enemies**: Cha save or take **`16d10` Psychic** and for 1 minute (repeat save at end of turn) cannot benefit from ally buffs, telepathy, Pack Tactics, or shared Formations.
 - **Immortal Funeral Bell (Action, 90 ft, 30-ft radius, 10 CP):** Foes save Con against `20d10` Thunder/Necrotic/Psychic (half on save). Undead and corrupted foes roll with Disadvantage and take `+6d10` on failure. Those felled cannot revive for 24 hours.
@@ -129,7 +130,7 @@ You sing the counter-melody that erases one foe's resonance while inspiring your
 ## Void Realm Talents (CL 21+)
 
 ### Pass the Opening Phrase *(Void Realm, CL 21+)*
-When an ally inside your Measure uses Advantage from *Opening Phrase* to hit or pass a save, it may pass the Phrase to another ally in the Measure. The new listener gains both benefits immediately. Each Phrase can change hands twice in total before the start of your next turn.
+When an ally inside your Measure uses Advantage from *Opening Phrase* to hit or pass a save, it may pass the Phrase to another ally in the Measure. The new listener gains both benefits immediately. Each Phrase can change hands twice a round.
 
 ---
 
@@ -137,7 +138,7 @@ When an ally inside your Measure uses Advantage from *Opening Phrase* to hit or 
 
 ### The Last Beat Is Yours *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Area:** your Measure | **Cost:** 12 CP
-Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, taking `30d10` Psychic damage on a failure or half on a success. Until the start of your next turn, each enemy that failed hears a rest in place of its next attack. That attack automatically misses and you may immediately play *Resonant Note* against it for free.
+Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, taking `30d10` Psychic damage on a failure or half on a success. Each enemy that failed hears a rest in place of its next attack within 1 minute. That attack automatically misses and you may immediately play *Resonant Note* against it for free.
 
 ---
 
@@ -173,7 +174,7 @@ Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, tak
 
 ## Mythic Realms
 
-- **Mark:** `Damage Types:` Thunder or Psychic | `Effect:` Off-Rhythm (Disadvantage on Concentration saves and next attack roll).
+- **Mark:** `Damage Types:` Thunder or Psychic | `Effect:` Off-Rhythm (Disadvantage on Concentration saves, and on its next attack roll within 1 minute).
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Thunder or Psychic (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` glide 30 ft along resonant echoes without touching the ground or triggering floor traps | `Aura:` 30-ft living Measure keeps allies inspired (+15 ft Speed, Immunity to Frightened and Charmed) while imposing Disadvantage on hostile Concentration saves inside 30 ft.
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of Resonant Measure* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Thunder or Psychic | `Effect:` 120 ft vibrates to your tempo; allies gain Advantage on saves and regain `3 × PB` HP at turn start, while enemies three or more levels below you entering or starting inside make a Constitution or Wisdom save or take `15d10` Thunder or Psychic harmonic damage (half damage on a success) and become Deafened or Off-Rhythm.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` Rhythm moves bodies and hearts before thought can defend itself. | `Trigger:` When an enemy inside your Dao Territory acts out of tempo (uses a Reaction, breaks Silence, or fails a Concentration save) | `Punishment:` a shattering chord hits immediately—dealing `34d10` Thunder or Psychic damage and leaving it Incapacitated until the start of its next turn.

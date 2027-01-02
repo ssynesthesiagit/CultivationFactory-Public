@@ -4,6 +4,7 @@ ability's duration: Thunder That Answers First's "cannot take Reactions until th
 cast in (its Disadvantage never ended), and World as Canvas's "Speed is reduced by 10 feet until the start of its next turn" never
 ended at all. effect_expiry() / stated_expiry() name the turn; combat/effect_endings.py ends what the engine has no name for."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -385,3 +386,84 @@ def test_the_plug_in_ends_what_has_come_due_and_nothing_else():
     foe.turns_started = started + 2
     assert effect_endings.due(engine, end)  # and stays over when the count moves on
     assert not effect_endings.due(engine, "END_OF_TURN_AT:actor:nobody:1") and not effect_endings.due(engine, "UNTIL_REMOVED")
+
+
+CONCENTRATED = {"kind": "minutes", "amount": 1, "concentration": True}
+
+
+def _marked(actor, name):
+    return [c for c in actor.conditions.values() if f"mark.{name}." in c.condition_id]
+
+
+@pytest.mark.parametrize("own", [False, True])
+def test_what_has_a_minute_of_its_own_outlasts_the_concentration_that_laid_it(own):
+    engine, me, foe = _fight()
+    minute = {"kind": "minutes", "amount": 1, **({"concentration": False} if own else {})}
+    typed_executor.run_effects(_ctx(engine, me, foe, CONCENTRATED), [
+        {"type": "condition", "condition": "blinded", "applies_to": "target", "duration": minute},
+        {"type": "mark", "mark": "Toll", "applies_to": "target", "duration": minute}])
+    laid = [*_conditions(foe, "blinded"), *_marked(foe, "toll")]
+    assert len(laid) == 2 and all((c.expires_on == "CONCENTRATION_END") is not own for c in laid)
+
+
+def test_a_mark_counted_in_turns_counts_those_of_its_bearer():
+    engine, me, foe = _fight()
+    foe.turns_started += 3
+    typed_executor.run_effects(_ctx(engine, me, foe), [
+        {"type": "mark", "mark": "Toll", "applies_to": "target", "duration": {"kind": "until_end_of_next_turn"}, "turns": 1}])
+    assert _marked(foe, "toll")[0].expires_on == effect_endings.token("END", foe.entity_id, foe.turns_started + 1)
+
+
+def test_a_pile_of_marks_goes_over_whole():
+    engine, me, foe = _fight()
+    row = {"type": "mark", "mark": "Toll", "stacking": 3, "applies_to": "target", "duration": {"kind": "minutes", "amount": 1}}
+    for _ in range(3):
+        typed_executor.run_effects(_ctx(engine, me, foe), [row])
+    ctx = _ctx(engine, me, me)
+    ctx.damage_cache["_first_target"] = foe.entity_id
+    typed_executor.run_effects(ctx, [{**row, "move_from": "first"}])
+    assert not _marked(foe, "toll") and _marked(me, "toll")[0].data["count"] == 3
+
+
+@pytest.mark.parametrize("source,deepens", [("DREAMS_BASE_DROWSY_THOUGHT", True), ("SOUND_BASE_ECHO_WARD", False)])
+def test_only_its_own_aspect_deepens_a_shared_condition(source, deepens):
+    engine, me, foe = _fight()
+    ctx = _ctx(engine, me, foe)
+    ctx.action.parameters["typed"] = {**ctx.action.parameters.get("typed", {}), "source": source}
+    typed_executor.run_effects(ctx, [{"type": "condition", "condition": "drowsy", "applies_to": "target", "duration": "one_minute"}])
+    assert ("count" in _conditions(foe, "drowsy")[0].data) is deepens
+
+
+@pytest.mark.parametrize("cost", [0, 3])
+def test_a_line_can_be_for_the_paid_or_for_the_free_use(cost):
+    engine, me, foe = _fight()
+    ctx = _ctx(engine, me, foe)
+    ctx.typed["numbers"]["_cp_cost"] = cost
+    typed_executor.run_effects(ctx, [{"type": "condition", "condition": name, "applies_to": "target", "duration": "one_minute", "paid_cp": paid}
+                                     for name, paid in (("blinded", True), ("deafened", False))])
+    assert (bool(_conditions(foe, "blinded")), bool(_conditions(foe, "deafened"))) == (bool(cost), not cost)
+
+
+def test_a_mark_can_be_taken_off_whichever_art_laid_it():
+    """"guards": ["mark:Toll"]: the user's mark, also one from another of its abilities."""
+    from combat import action_text
+    engine, me, foe = _fight()
+    typed_executor.run_effects(_ctx(engine, me, foe), [{"type": "mark", "mark": "Toll", "applies_to": "target", "duration": "one_minute"}])
+    other = _ctx(engine, me, foe)
+    other = replace(other, effect_source="action:typed.another_art")
+    typed_executor.run_effects(other, [{"type": "escape_option", "applies_to": "target", "guards": ["mark:Toll"], "kind": "certain", "name": "Scrape it off"}])
+    held = _conditions(foe, "escape_option")[0]
+    assert held.data["guards"] == [_marked(foe, "toll")[0].instance_id]
+
+
+def test_what_lasts_until_the_end_of_the_turn_still_stands_as_the_end_is_told():
+    """Thunder in the Sheath: one saber attack this turn, and the saber is back in its sheath as the turn ends."""
+    from tests.h1_support import FOE, ME, duel, held
+    engine = duel(["tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.thunder_in_the_sheath"], primary="Qi", cl=5)
+    me, foe = engine.state.actors[ME], engine.state.actors[FOE]
+    typed_executor.run_effects(_ctx(engine, me, foe), [
+        {"type": "state", "name": "saber_drawn", "applies_to": "self", "duration": "until_removed"},
+        {"type": "state", "name": "saber_struck", "applies_to": "self", "duration": "until_end_of_turn"}])
+    assert held(me, "condition:typed.state.saber_drawn")
+    engine.end_turn()
+    assert not held(me, "condition:typed.state.saber_")

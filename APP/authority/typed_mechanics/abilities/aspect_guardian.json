@@ -47,6 +47,49 @@
       }
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "other",
+    "actor": "marked Challenged",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Blow Owed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 3,
+      "parent_condition": "mark:Challenged"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "mark": "Blow Owed",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "2*pb",
+      "per_mark": "Blow Owed",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Blow Owed",
+      "all": true,
+      "applies_to": "target"
+     }
+    ]
    }
   ]
  },
@@ -192,12 +235,13 @@
     "select": "any",
     "latest": true,
     "on_success": "suppress",
-    "success_rounds": 1
+    "success_rounds": 10
    },
    {
     "type": "reserve_held_harm",
     "applies_to": "self",
-    "per_pb": 5
+    "per_pb": 5,
+    "duration": "one_minute"
    }
   ],
   "after": "condition_applied",
@@ -243,13 +287,14 @@
     "select": "any",
     "latest": true,
     "on_success": "suppress",
-    "success_rounds": 1,
+    "success_rounds": 10,
     "save_again": true
    },
    {
     "type": "reserve_held_harm",
     "applies_to": "self",
-    "flat": 10
+    "flat": 10,
+    "duration": "one_minute"
    }
   ],
   "after": "condition_applied",
@@ -1670,7 +1715,11 @@
    "precondition": "",
    "martial_focus": true,
    "economy": "faster",
-   "effects": []
+   "effects": [],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1
+   }
   },
   "upgrades": [
    {

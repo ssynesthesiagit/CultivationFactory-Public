@@ -75,6 +75,67 @@
       "allow_decline": true
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "state.counterstrike",
+    "on": "self",
+    "of": [
+     "system:combat.expiration"
+    ],
+    "name": "The Blow Kept Back",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Blow Kept Back",
+      "stacking": 3,
+      "applies_to": "self",
+      "harmful": false,
+      "duration": {
+       "kind": "until_end_of_scene"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "answers_own": true,
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "name": "The Blow Kept Back",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Blow Kept Back",
+      "applies_to": "self",
+      "all": true,
+      "per_unit": {
+       "count": 1,
+       "sides": 10
+      },
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "none",
+        "dice": {
+         "count": 0,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "slashing",
+         "piercing"
+        ],
+        "types_from": "last"
+       }
+      ]
+     }
+    ]
    }
   ],
   "answers": [
@@ -351,7 +412,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -363,7 +428,7 @@
        "attack",
        "check"
       ],
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
       "type": "advantage",
@@ -374,7 +439,7 @@
        "vs": true,
        "next": true
       },
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -423,7 +488,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "farther",
-          "duration": "until_start_of_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "escape_option",
@@ -836,7 +901,7 @@
      "slashing"
     ],
     "from": "target",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute"
    }
   ]
  },
@@ -928,7 +993,7 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "speech_damaged",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -958,7 +1023,11 @@
     "type": "speed",
     "applies_to": "target",
     "becomes": 5,
-    "duration": "until_end_of_next_turn"
+    "duration": "one_minute",
+    "repeat_save": {
+     "ability": "CON",
+     "when": "end"
+    }
    }
   ]
  },
@@ -1085,7 +1154,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "frightened",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
      }
     ],
     "on_success": []
@@ -2306,7 +2379,7 @@
       "name": "stand_in_my_guard",
       "applies_to": "target",
       "label": "Stand in My Guard",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -2537,7 +2610,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "frightened",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
        }
       ],
       "on_success": []

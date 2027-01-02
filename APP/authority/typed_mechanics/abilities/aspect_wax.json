@@ -1,4 +1,67 @@
 {
+ "WAX_BASE_THE_CAST_IS_WHOLE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "marked impressed",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Setting Cast",
+      "applies_to": "target",
+      "stacking": 3,
+      "duration": {
+       "kind": "until_removed"
+      },
+      "lasts_while": "marked impressed"
+     },
+     {
+      "type": "if_marked",
+      "mark": "Setting Cast",
+      "least": 3,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "The Cast Is Whole",
+        "applies_to": "target",
+        "harmful": true,
+        "duration": {
+         "kind": "until_removed"
+        },
+        "lasts_while": "marked impressed",
+        "rule": {
+         "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+         ],
+         "traced": 1000000,
+         "in_reach_of": "tianxia.aspect.wax",
+         "through_solid": true,
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "first_each_turn": true
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "TAL_WAX_CLINGING_SEAL": {
   "activation": {
    "economy": "passive",
@@ -83,7 +146,8 @@
       }
      ],
      "duration": {
-      "kind": "until_start_of_your_next_turn"
+      "kind": "minutes",
+      "amount": 1
      }
     }
    },
@@ -1646,10 +1710,22 @@
          "applies_to": "enemies_in_area",
          "on_fail": [
           {
-           "type": "speed",
+           "type": "state",
+           "name": "feet_in_wax",
+           "label": "Feet stuck in wax: Speed 0",
            "applies_to": "target",
-           "becomes": 0,
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           },
+           "rule": {
+            "speed_zero": true
+           },
+           "repeat_save": {
+            "ability": "STR",
+            "when": "end"
+           }
           },
           {
            "type": "mark",
@@ -2423,7 +2499,7 @@
       "roll": "attack",
       "amount": "1d4",
       "consume": "next",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -2902,7 +2978,7 @@
             "disease"
            ]
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2913,7 +2989,7 @@
           "type": "speed",
           "applies_to": "target",
           "flat": 10,
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2927,7 +3003,7 @@
           "condition_data": {
            "label": "Numbing wax: the next damage it takes is reduced"
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -3266,8 +3342,11 @@
               "type": "speed",
               "applies_to": "target",
               "halved": true,
-              "duration": "until_start_of_its_next_turn",
-              "expires_on": "START_OF_TARGET_NEXT_TURN"
+              "duration": {
+               "kind": "minutes",
+               "amount": 1,
+               "concentration": false
+              }
              }
             ],
             "on_success": [
@@ -3311,7 +3390,11 @@
             "condition_data": {
              "label": "Boiling wax: moving in it burns"
             },
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "duration": {
+             "kind": "minutes",
+             "amount": 1,
+             "concentration": false
+            }
            }
           ]
          }
@@ -4483,15 +4566,24 @@
       "duration": "instant"
      },
      {
-      "type": "reaction_denied",
+      "type": "state",
+      "name": "seared_by_the_seal",
+      "label": "Seared by the seal: no Reactions",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "rule": {
+       "no_reactions": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "disadvantage",
       "applies_to": "target",
       "on": "its next attack roll or saving throw",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "roll_target": {
        "kind": null
       }
@@ -4547,9 +4639,18 @@
        "duration": "instant"
       },
       {
-       "type": "reaction_denied",
+       "type": "state",
+       "name": "seared_by_the_seal",
+       "label": "Seared by the seal: no Reactions",
        "applies_to": "target",
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute",
+       "rule": {
+        "no_reactions": true
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       },
       {
        "type": "choose_effects",
@@ -4567,7 +4668,7 @@
             "kind": "attack",
             "next": true
            },
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         },
@@ -4582,7 +4683,7 @@
             "kind": "save",
             "next": true
            },
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         }
@@ -4702,7 +4803,7 @@
         "rule": {
          "attacked_with": "ADVANTAGE"
         },
-        "duration": "concentration",
+        "duration": "one_minute",
         "repeat_save": {
          "ability": "CHA",
          "when": "end"
@@ -4711,7 +4812,7 @@
        {
         "type": "deny_invisible",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "parent_condition": "shape of truth"
        },
        {
@@ -4731,12 +4832,17 @@
         ],
         "applies_to": "target",
         "evidence": "Cannot change shape",
-        "duration": "concentration",
+        "duration": "one_minute",
         "parent_condition": "shape of truth"
        }
       ]
      }
-    ]
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    }
    },
    {
     "label": "Shape of Preservation",
@@ -5303,7 +5409,7 @@
       "benefits": "invisible",
       "against": "anyone",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -5461,7 +5567,8 @@
       "mark": "Impressed",
       "applies_to": "attacker",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      }
     ]
@@ -5686,7 +5793,7 @@
          "next": true
         },
         "on": "its next saving throw against a Wax talent",
-        "expires_on": "END_OF_CURRENT_TURN"
+        "duration": "one_minute"
        }
       ],
       "on_success": []
@@ -6113,7 +6220,15 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "restrained",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ],
         "on_success": [

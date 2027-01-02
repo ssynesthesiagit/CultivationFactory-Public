@@ -309,7 +309,7 @@ def chosen(ctx: Any, subject: Any, row: dict[str, Any]) -> Any:
 
 
 def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
-    from .typed_executor import effect_subjects, effect_expiry
+    from .typed_executor import condition_save_data, effect_subjects, effect_expiry
 
     for subject in effect_subjects(ctx, row, harmful=True):
         if not subject.active:
@@ -317,13 +317,11 @@ def movement_bar(ctx: Any, row: dict[str, Any]) -> None:
         avoided = chosen(ctx, subject, row)
         if avoided is None:
             continue
-        if isinstance(avoided, dict):
-            ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id, data=avoided,
-                                        expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN")
-            continue
+        if not isinstance(avoided, dict):
+            avoided = {"avoid": avoided.entity_id, "label": f"Cannot willingly move closer to {avoided.display_name}"}
         ctx.engine._apply_condition(subject, CONDITION, ctx.source, ctx.actor.entity_id,
                                     expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
-                                    data={"avoid": avoided.entity_id, "label": f"Cannot willingly move closer to {avoided.display_name}"})
+                                    data={**avoided, **condition_save_data(ctx, row, subject)})
 
 
 def attack_bar(ctx: Any, row: dict[str, Any]) -> None:

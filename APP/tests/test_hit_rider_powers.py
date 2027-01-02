@@ -4,6 +4,8 @@ Every script die after the attack roll is a 1 (extra dice then add their count, 
 import pytest
 
 from combat.gate2_runtime_models import ActionIntent
+from combat.typed_reactions import opportunity_permitted_against
+from combat.zones import sync_inside
 from tests.foundation_fight import Fight
 from tests.h1_support import FOE, ME, ready, script, use
 
@@ -69,7 +71,7 @@ def feast_setup(f):
 
 
 @pytest.mark.parametrize("ability, setup, read, expected", [
-    (BLOOD, None, lambda f: (dealt(f, "NECROTIC"), has(f, "bloodletting")), (2, True)),
+    (BLOOD, None, lambda f: (dealt(f, "NECROTIC"), has(f, "bleeding")), (2, True)),
     (FEAST, feast_setup, lambda f: dealt(f, "NECROTIC") >= 3, True),
     (FEVER, None, lambda f: (dealt(f, "NECROTIC") + dealt(f, "POISON"), has(f, "contagion"), f.pool("qi")), (4, True, 4)),
 ], ids=["bloodletting", "crimson-feast", "contaminated-wound"])
@@ -110,7 +112,7 @@ def test_upgrade():
     f = Fight(["TAL_YIN_SPENDING_A_WANING_MARK", "TAL_YIN_STILL_THE_BRIGHT_STRIKE"], qi=5)
     f._give(FOE, {"type": "mark", "mark": "Waning Mark", "applies_to": "target"})
     f.foe_hits(20)
-    assert speed(f) == 20
+    assert speed(f) == 15  # the strike's 10 and the waning's 5
 
 
 # Something that answers another event of mine.
@@ -127,7 +129,10 @@ def test_on_cultivation_point_spend():
 def test_on_off_rhythm():
     f = Fight([T + "drunken_style.laughing_feint"], qi=5)
     f._give(FOE, {"type": "mark", "mark": "Off-Rhythm", "applies_to": "target"})
-    assert f.me.turn_flags.get("spark_step_ignore_oa_from") == FOE
+    assert not opportunity_permitted_against(f.e, f.foe, f.me)
+    f.foe.conditions = {key: held for key, held in f.foe.conditions.items() if "off_rhythm" not in held.condition_id}
+    sync_inside(f.e, "test:beat-regained")
+    assert opportunity_permitted_against(f.e, f.foe, f.me)
 
 
 def test_a_burn_on_molten_burning_keeps_the_stronger_one():

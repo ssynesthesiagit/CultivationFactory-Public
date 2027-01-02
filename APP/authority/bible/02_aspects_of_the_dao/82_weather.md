@@ -23,9 +23,10 @@
   - **Wind Sign:** *Mantle:* `+10 ft` Speed (`+15` Foundation, `+20` Core, `+30` Nascent) + Opportunity Attacks at Disadvantage after moving 10+ ft. *Shroud:* Str save or **`1d8/2d8/3d8/4d8 + key mod` Slashing/Bludgeoning** + pushed 5 ft & ranged attack Disadvantage.
   - **Rain Sign:** *Mantle:* Advantage escaping Grapple/moving through foe spaces + **Fire Resistance** in precipitation. *Shroud:* Con save or **`1d8–4d8 + key mod` Cold/Bludgeoning** + drenched (extinguishes flame, Disadvantage on sight/Perception).
   - **Cold Sign:** *Mantle:* Ignore ice/snow/slick Difficult Terrain (`+10 ft` Speed on it) + **Cold Resistance** at Foundation+. *Shroud:* Con save or **`1d8–4d8 + key mod` Cold** + `-10 ft` Speed.
-  - **Heat Sign:** *Mantle:* Gain **`PB` Temp HP** at the start of each turn + Advantage vs Exhaustion at Core+. *Shroud:* Con save or **`1d8–4d8 + key mod` Fire** + Disadvantage on next Str/Con check.
+  - **Heat Sign:** *Mantle:* Gain **`PB` Temp HP** at the start of each turn + Advantage vs Exhaustion at Core+. *Shroud:* Con save or **`1d8–4d8 + key mod` Fire** + Disadvantage on Str/Con checks.
   - **Dry Sign:** *Mantle:* Advantage vs Poison, Disease, dehydration + `+PB` carrying/dragging checks. *Shroud:* Con save or **`1d8–4d8 + key mod` Necrotic/Slashing** dust-scour + reduced healing (`-PB`).
   - **Thunder Sign:** *Mantle:* Advantage on death saves & saves vs Stunned/Frightened + **`+PB` Initiative**. *Shroud:* Dex save or **`1d8–4d8 + key mod` Lightning/Thunder** + no Reactions on fail. *(Gather a Storm by overlapping Wind + Rain or Dry)*
+- **The Front Widens:** A sustained Cloud Shroud spreads 5 feet further at the end of each of its bearer's turns, up to 20. Every enemy without a Shroud of its own that ends its turn inside takes damage of the Sign's type equal to your PB and suffers the Sign's hindrance until the end of its next turn.
 
 ---
 
@@ -33,7 +34,7 @@
 
 1. **Read the Sky *(Action, 10-min Ritual, or Free Battle Reading, 0 CP)*:** Read atmospheric pressure, incoming storms, and artificial weather manipulation within 1 mile.
 2. **Sky Mantle *(Action 1 CP for Conc 1 min; OR 10-min Ritual 0 CP for 1 hour)*:** Wrap 1 touched willing ally in one of your Weather Signs (Bonus Action to refresh/swap).
-3. **Cloud Shroud *(Action, 60 ft, Conc 1 min, 0–1 CP)*:** Hang private hostile weather on 1 enemy or object—initial save deals your Sign's scaled **`1d8/2d8/3d8/4d8 + key mod` damage** (0 CP for 1-round strike; **1 CP** to sustain Conc 1 min, repeating save each turn).
+3. **Cloud Shroud *(Action, 60 ft, Conc 1 min, 0–1 CP)*:** Hang private hostile weather on 1 enemy or object—initial save deals your Sign's scaled **`1d8/2d8/3d8/4d8 + key mod` damage** (0 CP for 1-round strike; **1 CP** to sustain Conc 1 min, repeating save each turn). What the Sign does to its bearer then holds as long as the Shroud hangs.
 4. **Gather Weather *(Action, 60 ft, 20-ft radius, Conc 1 min, 2 CP)*:** Create a **Severity 1** field of any Sign you know (powers Mantles, Shrouds, and Storm combos).
 
 ---
@@ -60,7 +61,7 @@
 
 ### Foundation Atmospheric Control
 **Prerequisite:** CL 5+
-- **Severe Shroud:** *Cloud Shroud* inside matching Gathered Weather imposes **Disadvantage** on the target's first save and adds a brutal secondary effect on fail (Wind: push 10 ft; Rain: no Reactions; Cold: Speed 0; Heat: Disadvantage on next attack; Dry: Blinded 1 round; Thunder: `+2d6` Lightning, `3d6` CL 10, `4d6` CL 15).
+- **Severe Shroud:** *Cloud Shroud* inside matching Gathered Weather imposes **Disadvantage** on the target's first save and adds a brutal secondary effect on fail (Wind: push 10 ft; Rain: no Reactions; Cold: Speed 0; Heat: Disadvantage on its next attack within 1 minute; Dry: Blinded; Thunder: `+2d6` Lightning, `3d6` CL 10, `4d6` CL 15). Rain, Cold and Dry hold for up to 1 minute, with a Constitution save at the end of each of its turns.
 - **Mantle of Clear Skies:** Grant an ally weather-sheltering peace—treats hazardous weather as **1 severity lower** (`2 lower` at Core) without weakening your own buffs.
 - **Weather Road:** Mantled allies ignore Difficult Terrain and obscurement in your Gathered Weather (matching Sign grants **`+10 ft` Speed**).
 - **Sudden Shift *(Bonus Action, 1 CP)*:** Pivot your active Gathered Weather into another Sign you know.
@@ -70,9 +71,10 @@
 
 ### The Weather Breaks *(Field)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** Your Gathered Weather within 120 ft | **Cost:** 3 CP
-Each enemy inside makes a save, taking **`7d8` damage** of the Sign's type (`8d8` CL 10, `10d8` CL 15), or half on a success. On a failure it also suffers the Sign until the end of its next turn.
+Each enemy inside makes a save, taking **`7d8` damage** of the Sign's type (`8d8` CL 10, `10d8` CL 15), or half on a success. On a failure it also suffers the Sign.
 - **Dexterity:** Wind pushes it 20 feet; Rain knocks it **Prone**; Thunder takes its Reactions.
 - **Constitution:** Cold sets its Speed to 0; Heat gives it Disadvantage on attacks; Dry leaves it **Blinded**.
+- Thunder, Cold, Heat and Dry hold for up to 1 minute, with a Constitution save at the end of each of its turns.
 
 Then the field turns to another Sign you know. If you know no other, it is gone.
 
@@ -93,7 +95,7 @@ Heaven itself pivots around your breath:
 - **Twin-Season Conjunction *(+2 CP)*:** Bind **2 compatible Signs** into the same *Sky Mantle* or *Cloud Shroud*.
 - **Climate Scripture *(10-min cast, +5 CP for 1-mile radius, Conc 8 hours)*:** Shape regional travel, siege, harvest, or sea-voyage weather across a full mile.
 - **Heavenly Road Through Rain and Wind, Weather Eats Concentration & Weather-Borrowing Mantle:** Mantled allies fly effortlessly through your winds/see through rain/walk on ice; Severity 2+ Gathered Weather forces a Concentration save from enemies starting turn inside; borrow any natural weather within 1 mile to empower your Mantles.
-- **Pressure-Cracking Shroud *(2 CP)*:** Spend `2 CP` on a failed Shroud save inside matching gathered weather to **strip enemy Resistance** to that damage type for 1 round.
+- **Pressure-Cracking Shroud *(2 CP)*:** Spend `2 CP` on a failed Shroud save inside matching gathered weather to **strip enemy Resistance** to that damage type for 1 minute.
 
 ---
 
@@ -102,9 +104,9 @@ Heaven itself pivots around your breath:
 ### Nascent Weather Mandate & Calamity Gates
 **Prerequisite:** CL 15+
 - **Nascent Weather Mandate *(Prereq: Core Weather Field)*:** Combat *Gather Weather* expands to **120-ft radius**; spend `+8 CP` for **Severity 4 Calamity Weather** (automatically shelter up to **`PB` allies**).
-- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `10d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `10d8` Slashing + Blinded 1 round; half damage on save).
+- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `10d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `10d8` Slashing + Blinded for up to 1 minute, Constitution save at the end of each of its turns; half damage on save).
 - **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `10d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `10d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
-- **Heaven Breaks the Banner *(Prereq: Stormlord's Finger, +6 CP in Severity 3+ Storm)*:** Drop a sky-splitting bolt in a 10-ft radius—Dex save (`15d10` Lightning/Thunder, half on save; **double damage** to objects, siege engines, ordinary buildings, and unattended metal structures) + **Stunned** until end of next turn.
+- **Heaven Breaks the Banner *(Prereq: Stormlord's Finger, +6 CP in Severity 3+ Storm)*:** Drop a sky-splitting bolt in a 10-ft radius—Dex save (`15d10` Lightning/Thunder, half on save; **double damage** to objects, siege engines, ordinary buildings, and unattended metal structures) + **Stunned** for up to 1 minute (Constitution save at the end of each of its turns).
 - **Four-Season Reversal *(Prereq: Twin-Season Conjunction, Reaction, 1/LR)*:** Negate the hit of an element or the weather and burst its opposite back at everyone else within 20 ft for **`6d10`**: Cold turns to Fire, Fire to Cold, Necrotic to Cold or Bludgeoning, Lightning, Thunder or wind to Force.
 - **Decree of Clear Heaven *(Action, 300 ft, 120-ft radius, 9 CP)*:** Drop any weather category by **3 severity steps** instantly (contesting hostile Weather casters cleanly) and clear the skies.
 
@@ -115,7 +117,7 @@ Heaven itself pivots around your breath:
 ### The Sky Answers One Breath
 **Prerequisite:** CL 17+, *Nascent Weather Mandate*, GM approval | **Action** | **Range:** 1 mile | **Area:** 120-ft radius | **Duration:** Concentration, up to 1 minute | **Cost:** 15 CP | **1/Week**
 Call all six Signs together in a **Severity 4 Sovereign Tempest** across a **120-ft radius**, sparing your allies:
-- **Initial Cataclysm:** Enemies save Constitution or Dexterity (whichever is worse) or take **`18d10` Lightning/Cold/Fire/Bludgeoning** ignoring ordinary Resistance, fly **30 feet** back, fall **Prone** and are **Deafened and Blinded** for 1 round. On a save take half damage only.
+- **Initial Cataclysm:** Enemies save Constitution or Dexterity (whichever is worse) or take **`18d10` Lightning/Cold/Fire/Bludgeoning** ignoring ordinary Resistance, fly **30 feet** back, fall **Prone** and are **Deafened and Blinded** for up to 1 minute (one Constitution save for both at the end of each of its turns). On a save take half damage only.
 - **Sovereign Sky:** For 1 minute you gain **Fly 80 ft (Hover)**, **Immunity to Lightning, Thunder, Cold, and Fire**, and every Bonus Action call a free **Stormlord's Finger** (`6d10` Lightning) inside the storm.
 
 ---
@@ -131,7 +133,7 @@ Once per round, when an enemy fails a *Cloud Shroud* save, you may end the Shrou
 
 ### Spend the Season *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 180 ft | **Cost:** 12 CP
-Choose a Sign at Severity 2+ within 180 ft. Enemies in range under that Sign at Severity 2+ take `34d10` of its damage type (**Constitution save** for half). On a failure apply its Shroud effect for 1 round. Lower one matching field by one step.
+Choose a Sign at Severity 2+ within 180 ft. Enemies in range under that Sign at Severity 2+ take `34d10` of its damage type (**Constitution save** for half). On a failure apply its Shroud effect for up to 1 minute (Constitution save at the end of each of its turns). Lower one matching field by one step.
 
 ---
 

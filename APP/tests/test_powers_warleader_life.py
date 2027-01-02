@@ -198,8 +198,8 @@ def test_militant_will_helps_allies_against_fear_and_charm():
         return next(e.payload["success"] for e in reversed(f.e.events) if e.event_type == "SAVE_ROLLED")
     turn_of(f, FOE)
     assert [resists(who, against) for who in (ME, ALLY) for against in ("frightened", "poisoned")] == [True, False] * 2
-    turn_of(f, ME)
-    assert not resists(ME, "frightened") and not resists(ALLY, "frightened")
+    turn_of(f, ME)  # the Standard stands for a minute
+    assert resists(ME, "frightened") and resists(ALLY, "frightened")
 
 
 def test_imperial_mandate_stops_fear_in_the_domain():

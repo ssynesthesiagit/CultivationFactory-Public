@@ -99,6 +99,7 @@ def resolve_pulse(ctx, row):
     ctx = replace(ctx, target=target, targets=[target])
     feed, = _rows(engine, actor, "pulse_feed")
     actor.turn_flags["took_pulse"] = current_turn_key(engine)
+    run_effects(replace(ctx, effect_source=feed["feature_id"]), feed["taken"])
     run_effects(ctx, row.get("before", []))
     if row.get("draw") and _exposed(engine, actor, target):
         for opening in _rows(engine, actor, "pulse_opening"):
@@ -167,9 +168,10 @@ def _spend_pulse(ctx, row, use, feed, others):
             run_effects(ctx, bonus[0]["effects"])
     if use.get("spread") and len(effects) > 1:
         ctx.damage_cache["source_target"] = target.entity_id
-    run_effects(ctx, effects)
+    bought = replace(ctx, effect_source=use.get("feature_id", feed["feature_id"]))  # the same theft twice renews, whatever caught the pulse
+    run_effects(bought, effects)
     if others and use.get("spread"):
-        _share_loss(ctx, others, effects[:2] if len(effects) > 1 else effects)
+        _share_loss(bought, others, [effect for effect in effects if effect["type"] != "extra_targets"])
     run_effects(ctx, row.get("after", []))
     if use.get("attack"):
         run_effects(ctx, [feed["strike"]])
@@ -195,7 +197,8 @@ def _exposed(engine, actor, target):
 
 
 def transfer_speed(ctx, row):
-    amount = min(row["feet"], ctx.engine._effective_speed(ctx.target))
+    taken = sum(m.value for m in ctx.target.modifiers.values() if m.target_field == "speed_ft" and m.source_definition_id == ctx.source)
+    amount = min(row["feet"], ctx.engine._effective_speed(ctx.target) - taken)
     if amount:
         loss = {"type": "speed", "applies_to": "target", "amount": -amount, "duration": row["duration"]}
         run_effects(ctx, [loss])
@@ -208,7 +211,7 @@ def borrow_die(ctx, row):
     from .typed_executor import _spent_hit_dice, run_effects
     amount = _spent_hit_dice(ctx, {"hit_dice": 1}, ctx.target, "HIT_DIE")
     if amount:
-        run_effects(ctx, [{"type": "save_bonus", "applies_to": who, "flat": delta, "first": True, "duration": "until_end_of_your_next_turn"}
+        run_effects(ctx, [{"type": "save_bonus", "applies_to": who, "flat": delta, "first": True, "duration": row["duration"]}
                           for who, delta in [("target", -amount), ("self", amount)]])
 
 
@@ -272,8 +275,7 @@ def transfer_condition(ctx, rule, others):
             ["Affect the other failed saves"], subject=ctx.target, intent=ctx.intent):
         recipients.extend(engine.state.actors[k] for k in sorted(others))
     for target in recipients:
-        engine._apply_condition(target, held.condition_id, held.source_definition_id, actor.entity_id,
-                                expires_on=held.expires_on, data=held.data)
+        run_effects(replace(ctx, target=target, targets=[target]), rule["passes"])
 
 
 def other_end(ctx, row):

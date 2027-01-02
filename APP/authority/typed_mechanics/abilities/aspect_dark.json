@@ -29,6 +29,86 @@
     "applies_to": "creatures_in_area",
     "spreads": true,
     "obscured": "heavy"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "actor": [
+     "inside darkness"
+    ],
+    "to": "actor",
+    "applies_to": "area",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked 2 long night"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "night_in_the_eyes"
+       },
+       {
+        "type": "condition",
+        "condition": "blinded",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end",
+         "waits_while": "inside darkness"
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked long night"
+        ],
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "night_in_the_eyes",
+          "condition_label": "The night in its eyes: it sees no farther than 10 feet",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
+          },
+          "rule": {
+           "sight_ft": 10
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end",
+           "waits_while": "inside darkness"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Long Night",
+      "stacking": 2,
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_next_turn"
+      },
+      "turns": 1
+     }
+    ]
    }
   ]
  },
@@ -165,23 +245,43 @@
          "applies_to": "enemies_in_area",
          "on_fail": [
           {
-           "type": "condition",
-           "condition": "poisoned",
-           "applies_to": "target",
-           "expires_on": "UNTIL_REMOVED",
-           "condition_data": {
-            "lasts_inside": "darkness"
-           }
-          },
-          {
-           "type": "condition",
-           "condition": "black_lung",
-           "applies_to": "target",
-           "expires_on": "UNTIL_REMOVED",
-           "condition_data": {
-            "lasts_inside": "darkness",
-            "label": "Black Lung: a Constitution save to use an ability that needs its voice"
-           }
+           "type": "rider_repeat_group",
+           "name": "Black Lung",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           },
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "poisoned",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             },
+             "repeat_save": {
+              "ability": "CON",
+              "when": "end",
+              "waits_while": "inside darkness"
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "black_lung",
+             "applies_to": "target",
+             "condition_data": {
+              "label": "Black Lung: a Constitution save to use an ability that needs its voice"
+             },
+             "duration": {
+              "kind": "minutes",
+              "amount": 1,
+              "concentration": false
+             }
+            }
+           ]
           }
          ],
          "on_success": []
@@ -1397,7 +1497,15 @@
            "type": "condition",
            "condition": "restrained",
            "applies_to": "target",
-           "expires_on": "START_OF_TARGET_NEXT_TURN"
+           "duration": {
+            "kind": "minutes",
+            "amount": 1,
+            "concentration": false
+           },
+           "repeat_save": {
+            "ability": "DEX",
+            "when": "end"
+           }
           },
           {
            "type": "escape_option",
@@ -1498,7 +1606,7 @@
       "duration": {
        "kind": "minutes",
        "amount": 1,
-       "concentration": true
+       "concentration": false
       },
       "effects": [
        {
@@ -1511,7 +1619,7 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "duration": "concentration",
+          "duration": "one_minute",
           "repeat_save": {
            "ability": "WIS",
            "when": "end"
@@ -1685,7 +1793,6 @@
           "type": "condition",
           "condition": "endless_night",
           "applies_to": "target",
-          "expires_on": "END_OF_CURRENT_TURN",
           "condition_data": {
            "rule": {
             "attacks_beyond": {
@@ -1694,6 +1801,11 @@
             }
            },
            "label": "Endless Night: Disadvantage on attacks at anyone more than 10 feet away"
+          },
+          "duration": {
+           "kind": "minutes",
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -2488,16 +2600,27 @@
       }
      },
      {
-      "type": "condition",
-      "condition": "blinded",
-      "applies_to": "target",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
-     },
-     {
-      "type": "condition",
-      "condition": "restrained",
-      "applies_to": "target",
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "type": "rider_repeat_group",
+      "name": "Eclipse of the Black Sun",
+      "duration": "one_minute",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "blinded",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
      }
     ],
     "on_success": [
@@ -2970,8 +3093,13 @@
        "applies_to": "target",
        "condition": "blinded",
        "duration": {
-        "kind": "rounds",
-        "amount": 1
+        "kind": "minutes",
+        "amount": 1,
+        "concentration": false
+       },
+       "repeat_save": {
+        "ability": "WIS",
+        "when": "end"
        }
       }
      ],
@@ -3424,7 +3552,15 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "blinded",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [

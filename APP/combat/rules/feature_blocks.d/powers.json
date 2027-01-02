@@ -128,10 +128,66 @@
     }
    ]
   },
+  "WRESTLING_BASE_APPLYING_A_SLAM": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "caps": {
+    "Lock": 3
+   },
+   "deepens": {
+    "Lock": 3
+   }
+  },
+  "WEAPONS_BASE_APPLY_WEAPON_METHOD": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "caps": {
+    "Wrong Guard": 3
+   },
+   "deepens": {
+    "Wrong Guard": 3
+   },
+   "grows": {
+    "Wrong Guard": [
+     [
+      1,
+      {
+       "rule": {"rolls": [{"roll": "attacked", "amount": -1, "facing": "self"}]}
+      }
+     ],
+     [
+      2,
+      {
+       "rule": {"rolls": [{"roll": "attacked", "amount": -2, "facing": "self"}]}
+      }
+     ],
+     [
+      3,
+      {
+       "rule": {"rolls": [{"roll": "attacked", "amount": -3, "facing": "self"}]}
+      }
+     ]
+    ]
+   }
+  },
   "TAL_AXES_HEWING_STRIKE": {
    "block": "mark_caps",
+   "keeps_compiling": true,
    "caps": {
     "Bite": "pb"
+   },
+   "deepens": {
+    "Bite": 3
+   },
+   "grows": {
+    "Bite": [
+     [
+      2,
+      {
+       "ac": -2
+      }
+     ]
+    ]
    }
   },
   "insight.legacy-iron-bones": {
@@ -338,7 +394,16 @@
    "name": "Barrage",
    "with": "ranged",
    "after": "ranged",
-   "ability_damage": false
+   "ability_damage": false,
+   "keeps_compiling": false,
+   "also": [
+    {
+     "block": "mark_caps",
+     "grows": {
+      "Shaft": [[1, {"speed_delta": -5}], [2, {"speed_delta": -5}], [3, {"speed_delta": -5}]]
+     }
+    }
+   ]
   },
   "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
    "block": "follow_up_attack",
@@ -10783,7 +10848,18 @@
      "op": "advantage",
      "other": "marked Shadow Mark",
      "limit": "round",
-     "while": "step_behind_the_body"
+     "while": "step_behind_the_body",
+     "then": {
+      "always": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "conditions": [
+         "state.step_behind_the_body"
+        ]
+       }
+      ]
+     }
     }
    ],
    "keeps_compiling": true
@@ -15886,6 +15962,20 @@
      "while": "rooting_stance"
     }
    ]
+  },
+  "JESTER_BASE_SET_THE_SCENE": {
+   "block": "mark_caps",
+   "caps": {
+    "foil": 1
+   }
+  },
+  "tianxia.talent.jester.court_of_words_without_offense_martial_domain": {
+   "block": "mark_caps",
+   "keeps_compiling": true,
+   "more": {
+    "foil": 1
+   },
+   "while": "court_of_words_without_offense"
   },
   "tianxia.talent.jester.setups_roles_acrobatics#too_proud_to_stop": {
    "block": "reaction_economy",

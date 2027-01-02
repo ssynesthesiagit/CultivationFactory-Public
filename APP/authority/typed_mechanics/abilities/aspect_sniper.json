@@ -42,6 +42,107 @@
     "count": 1,
     "on_hit": [],
     "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "unless": "moved 10",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Tight Line",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 3
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "self": [
+     "moved 10",
+     "marked Tight Line"
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Tight Line",
+      "all": true,
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": false,
+    "of": [
+     "TAL_SNIPER_SNIPER_TRAINING"
+    ],
+    "self": "marked Tight Line",
+    "effects": [
+     {
+      "type": "if_state",
+      "states": [
+       "marked 3 Tight Line"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "weapon_damage": true,
+        "dice_only": true,
+        "on_hit_bonus": null,
+        "more_dice": {
+         "formula": "5",
+         "most": 5
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_state",
+        "states": [
+         "marked 2 Tight Line"
+        ],
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "weapon_damage": true,
+          "dice_only": true,
+          "on_hit_bonus": null,
+          "more_dice": {
+           "formula": "2",
+           "most": 2
+          }
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "weapon_damage": true,
+          "dice_only": true,
+          "on_hit_bonus": null
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Tight Line",
+      "all": true,
+      "applies_to": "self"
+     }
+    ]
    }
   ],
   "act_name": "Snipe Shot"
@@ -270,6 +371,16 @@
       "applies_to": "self"
      }
     ]
+   },
+   {
+    "type": "mark",
+    "mark": "Tight Line",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": 3,
+    "count": 2
    }
   ],
   "target": {
@@ -488,7 +599,9 @@
     "check": {
      "name": "Ranged attack"
     },
-    "until": "end_of_your_next_turn"
+    "until": {
+     "rounds": 10
+    }
    }
   ]
  },
@@ -809,14 +922,14 @@
     "type": "condition",
     "condition": "aimed_line",
     "applies_to": "self",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "state",
     "name": "perfect_shot",
     "label": "Perfect Shot",
     "applies_to": "self",
-    "duration": "until_end_of_turn",
+    "duration": "one_minute",
     "rule": {
      "ranged_attacks_have": "ADVANTAGE"
     }
@@ -1108,7 +1221,9 @@
       "check": {
        "name": "Ranged attack"
       },
-      "until": "end_of_your_next_turn"
+      "until": {
+       "rounds": 10
+      }
      }
     ]
    },
@@ -1129,7 +1244,7 @@
         "concentration_mode": "DISADVANTAGE"
        }
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1196,7 +1311,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "on": "the next Constitution saving throw it makes to maintain Concentration",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1226,7 +1341,7 @@
        "type": "disadvantage",
        "applies_to": "target",
        "on": "the next Strength or Dexterity saving throw it makes",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute"
       }
      ]
     }
@@ -1506,7 +1621,7 @@
        "type": "speed",
        "applies_to": "target",
        "flat": -10,
-       "duration": "until_end_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     },
@@ -1516,7 +1631,11 @@
       {
        "type": "reaction_denied",
        "applies_to": "target",
-       "duration": "until_end_of_your_next_turn"
+       "duration": "one_minute",
+       "repeat_save": {
+        "ability": "STR",
+        "when": "end"
+       }
       }
      ]
     }
@@ -1599,7 +1718,7 @@
     "type": "condition",
     "applies_to": "self",
     "condition": "aimed_line",
-    "duration": "until_end_of_next_turn"
+    "duration": "one_minute"
    }
   ]
  },
@@ -1678,9 +1797,7 @@
     "type": "mark",
     "applies_to": "target",
     "mark": "Aimed Line",
-    "duration": {
-     "kind": "until_end_of_your_next_turn"
-    }
+    "duration": "one_minute"
    }
   ],
   "options": [],
@@ -1731,7 +1848,7 @@
            "kind": "incoming_attack"
           },
           "shared_next_attack": true,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2997,12 +3114,16 @@
         "condition": "stunned",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "deny_teleport",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "lose_concentration",
@@ -3012,7 +3133,7 @@
         "type": "healing_reduction",
         "applies_to": "target",
         "amount": "none",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "on_success": [
@@ -3077,13 +3198,16 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "held_fast",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          },
          {
           "type": "deny_teleport",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn",
-          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3094,7 +3218,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "silenced",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -3105,7 +3233,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "blinded",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "deny_invisible",
@@ -3135,15 +3267,10 @@
         "label": "Line Through the Command",
         "effects": [
          {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_end_of_next_turn"
-         },
-         {
           "type": "condition",
           "condition": "commands_sealed",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn",
+          "duration": "one_minute",
           "condition_data": {
            "rule": {
             "no_commands": true,
@@ -3151,6 +3278,19 @@
              "command"
             ]
            }
+          },
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
           }
          }
         ]
@@ -3163,14 +3303,13 @@
           "mark": "Line Through the Escape",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           }
          },
          {
           "type": "deny_teleport",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn",
-          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3185,7 +3324,9 @@
           "everywhere": true,
           "theirs": true,
           "one": true,
-          "until": "end_of_your_next_turn"
+          "until": {
+           "rounds": 10
+          }
          }
         ]
        }
@@ -3231,13 +3372,16 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "held_fast",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
            },
            {
             "type": "deny_teleport",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn",
-            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+            "duration": "one_minute"
            }
           ],
           "on_success": []
@@ -3257,7 +3401,11 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "silenced",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": []
@@ -3277,7 +3425,11 @@
             "type": "condition",
             "applies_to": "target",
             "condition": "blinded",
-            "duration": "until_end_of_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            },
            {
             "type": "deny_invisible",
@@ -3316,15 +3468,10 @@
           "applies_to": "target",
           "on_fail": [
            {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "duration": "until_end_of_next_turn"
-           },
-           {
             "type": "condition",
             "condition": "commands_sealed",
             "applies_to": "target",
-            "duration": "until_end_of_next_turn",
+            "duration": "one_minute",
             "condition_data": {
              "rule": {
               "no_commands": true,
@@ -3332,6 +3479,19 @@
                "command"
               ]
              }
+            },
+            "repeat_save": {
+             "ability": "WIS",
+             "when": "end"
+            }
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "WIS",
+             "when": "end"
             }
            }
           ],
@@ -3347,14 +3507,13 @@
           "mark": "Line Through the Escape",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_next_turn"
+           "kind": "one_minute"
           }
          },
          {
           "type": "deny_teleport",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn",
-          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3369,7 +3528,9 @@
           "everywhere": true,
           "theirs": true,
           "one": true,
-          "until": "end_of_your_next_turn",
+          "until": {
+           "rounds": 10
+          },
           "check": {
            "name": "Cultivation Check"
           }
@@ -3693,7 +3854,7 @@
        "name": "missed_snipe",
        "label": "Missed Snipe Shot",
        "applies_to": "self",
-       "duration": "until_end_of_turn"
+       "duration": "until_start_of_your_next_turn"
       }
      ]
     }

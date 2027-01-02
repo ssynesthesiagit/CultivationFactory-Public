@@ -1,4 +1,613 @@
 {
+ "WEATHER_BASE_THE_FRONT_WIDENS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_wind",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked wind front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Wind Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_wind",
+        "size_while": [
+         [
+          "marked 2 wind front",
+          10
+         ],
+         [
+          "marked 3 wind front",
+          15
+         ],
+         [
+          "marked 4 wind front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Wind Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "slashing",
+               "bludgeoning"
+              ]
+             },
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "away_center",
+              "distance_ft": 5
+             },
+             {
+              "type": "state",
+              "name": "front_wind",
+              "label": "Front of Wind: Disadvantage on ranged attacks",
+              "applies_to": "target",
+              "harmful": true,
+              "rule": {
+               "ranged_attacks_have": "DISADVANTAGE"
+              },
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "wind front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_wind"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_rain",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked rain front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Rain Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_rain",
+        "size_while": [
+         [
+          "marked 2 rain front",
+          10
+         ],
+         [
+          "marked 3 rain front",
+          15
+         ],
+         [
+          "marked 4 rain front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Rain Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "cold",
+               "bludgeoning"
+              ]
+             },
+             {
+              "type": "state",
+              "name": "front_rain",
+              "label": "Front of Rain: Disadvantage on Perception checks",
+              "applies_to": "target",
+              "harmful": true,
+              "rule": {
+               "check_mode": {
+                "Perception": "DISADVANTAGE"
+               }
+              },
+              "duration": "until_end_of_next_turn"
+             },
+             {
+              "type": "remove_condition",
+              "applies_to": "target",
+              "condition": "burning"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "rain front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_rain"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_cold",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked cold front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Cold Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_cold",
+        "size_while": [
+         [
+          "marked 2 cold front",
+          10
+         ],
+         [
+          "marked 3 cold front",
+          15
+         ],
+         [
+          "marked 4 cold front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Cold Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "cold"
+              ]
+             },
+             {
+              "type": "state",
+              "name": "front_cold",
+              "label": "Front of Cold: Speed 10 feet lower",
+              "applies_to": "target",
+              "harmful": true,
+              "speed_delta": -10,
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "cold front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_cold"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_heat",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked heat front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Heat Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_heat",
+        "size_while": [
+         [
+          "marked 2 heat front",
+          10
+         ],
+         [
+          "marked 3 heat front",
+          15
+         ],
+         [
+          "marked 4 heat front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Heat Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "fire"
+              ]
+             },
+             {
+              "type": "state",
+              "name": "front_heat",
+              "label": "Front of Heat: Disadvantage on Strength and Constitution checks",
+              "applies_to": "target",
+              "harmful": true,
+              "rule": {
+               "check_mode": {
+                "STR": "DISADVANTAGE",
+                "CON": "DISADVANTAGE"
+               }
+              },
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "heat front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_heat"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_dry",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked dry front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Dry Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_dry",
+        "size_while": [
+         [
+          "marked 2 dry front",
+          10
+         ],
+         [
+          "marked 3 dry front",
+          15
+         ],
+         [
+          "marked 4 dry front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Dry Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "necrotic",
+               "slashing"
+              ]
+             },
+             {
+              "type": "state",
+              "name": "front_dry",
+              "label": "Front of Dry: heals less",
+              "applies_to": "target",
+              "harmful": true,
+              "rule": {
+               "healing_minus_source_pb": 1
+              },
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "dry front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_dry"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "enemy",
+    "subject": "cloud_shroud_thunder",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked thunder front"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "name": "Thunder Front",
+        "anchor_id": "target",
+        "area": {
+         "shape": "emanation",
+         "size_ft": 5
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_thunder",
+        "size_while": [
+         [
+          "marked 2 thunder front",
+          10
+         ],
+         [
+          "marked 3 thunder front",
+          15
+         ],
+         [
+          "marked 4 thunder front",
+          20
+         ]
+        ],
+        "triggers": [
+         {
+          "on": [
+           "end"
+          ],
+          "who": "hostile",
+          "name": "Thunder Front",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "applies_to": "target",
+            "states": [
+             [
+              "not cloud_shroud_wind",
+              "not cloud_shroud_rain",
+              "not cloud_shroud_cold",
+              "not cloud_shroud_heat",
+              "not cloud_shroud_dry",
+              "not cloud_shroud_thunder"
+             ]
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "pb",
+              "damage_types": [
+               "lightning",
+               "thunder"
+              ]
+             },
+             {
+              "type": "state",
+              "name": "front_thunder",
+              "label": "Front of Thunder: no Reactions",
+              "applies_to": "target",
+              "harmful": true,
+              "rule": {
+               "no_reactions": true
+              },
+              "duration": "until_end_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "thunder front",
+      "stacking": 4,
+      "duration": "one_minute",
+      "lasts_while": "cloud_shroud_thunder"
+     }
+    ]
+   }
+  ]
+ },
  "TAL_WEATHER_BAROMETRIC_DISCIPLE": {
   "activation": {
    "economy": "passive",
@@ -678,73 +1287,6 @@
     ],
     "effects": [
      {
-      "type": "save",
-      "ability": "str",
-      "dc": "technique_save_dc",
-      "applies_to": "target",
-      "on_fail": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "slashing",
-         "bludgeoning"
-        ],
-        "formula": "key_ability_modifier",
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
-        "dice_by_cl": [
-         [
-          1,
-          4,
-          1,
-          8
-         ],
-         [
-          5,
-          9,
-          2,
-          8
-         ],
-         [
-          10,
-          14,
-          3,
-          8
-         ],
-         [
-          15,
-          40,
-          4,
-          8
-         ]
-        ]
-       },
-       {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "direction": "away",
-        "distance_ft": 5
-       },
-       {
-        "type": "ongoing",
-        "condition": "state.storm_tossed",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
-        "rule": {
-         "ranged_attacks_have": "DISADVANTAGE"
-        },
-        "condition_data": {
-         "label": "Storm-tossed: Disadvantage on ranged attacks"
-        }
-       }
-      ],
-      "on_success": [],
-      "label": "Wind"
-     },
-     {
       "type": "ongoing",
       "applies_to": "target",
       "condition": "cloud_shroud_wind",
@@ -802,40 +1344,25 @@
           "distance_ft": 5
          },
          {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
+          "type": "mark",
+          "mark": "Shroud of Wind",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
+          "harmful": true,
           "rule": {
            "ranged_attacks_have": "DISADVANTAGE"
           },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
          }
         ],
         "on_success": [],
         "label": "Wind"
        }
       ]
-     }
-    ],
-    "pick": "wind"
-   },
-   {
-    "label": "Rain",
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ],
-    "effects": [
+     },
      {
       "type": "save",
-      "ability": "con",
+      "ability": "str",
       "dc": "technique_save_dc",
       "applies_to": "target",
       "on_fail": [
@@ -843,7 +1370,7 @@
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
-         "cold",
+         "slashing",
          "bludgeoning"
         ],
         "formula": "key_ability_modifier",
@@ -879,26 +1406,40 @@
         ]
        },
        {
-        "type": "disadvantage",
+        "type": "forced_movement",
         "applies_to": "target",
-        "roll_target": {
-         "kind": "check",
-         "checks": [
-          "Perception"
-         ]
-        },
-        "on": "sight and Perception checks",
-        "duration": "until_start_of_your_next_turn"
+        "direction": "away",
+        "distance_ft": 5
        },
        {
-        "type": "remove_condition",
+        "type": "mark",
+        "mark": "Shroud of Wind",
         "applies_to": "target",
-        "condition": "burning"
+        "harmful": true,
+        "rule": {
+         "ranged_attacks_have": "DISADVANTAGE"
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_wind"
        }
       ],
       "on_success": [],
-      "label": "Rain"
-     },
+      "label": "Wind"
+     }
+    ],
+    "pick": "wind"
+   },
+   {
+    "label": "Rain",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
      {
       "type": "ongoing",
       "applies_to": "target",
@@ -951,16 +1492,17 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "mark",
+          "mark": "Shroud of Rain",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
           },
-          "on": "sight and Perception checks",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_rain"
          },
          {
           "type": "remove_condition",
@@ -972,21 +1514,7 @@
         "label": "Rain"
        }
       ]
-     }
-    ],
-    "pick": "rain"
-   },
-   {
-    "label": "Cold",
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ],
-    "effects": [
+     },
      {
       "type": "save",
       "ability": "con",
@@ -997,7 +1525,8 @@
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
-         "cold"
+         "cold",
+         "bludgeoning"
         ],
         "formula": "key_ability_modifier",
         "dice": {
@@ -1032,15 +1561,41 @@
         ]
        },
        {
-        "type": "speed",
+        "type": "mark",
+        "mark": "Shroud of Rain",
         "applies_to": "target",
-        "flat": -10,
-        "duration": "until_start_of_your_next_turn"
+        "harmful": true,
+        "rule": {
+         "check_mode": {
+          "Perception": "DISADVANTAGE"
+         }
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_rain"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "burning"
        }
       ],
       "on_success": [],
-      "label": "Cold"
-     },
+      "label": "Rain"
+     }
+    ],
+    "pick": "rain"
+   },
+   {
+    "label": "Cold",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
      {
       "type": "ongoing",
       "applies_to": "target",
@@ -1092,31 +1647,20 @@
           ]
          },
          {
-          "type": "speed",
+          "type": "mark",
+          "mark": "Shroud of Cold",
           "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_cold"
          }
         ],
         "on_success": [],
         "label": "Cold"
        }
       ]
-     }
-    ],
-    "pick": "cold"
-   },
-   {
-    "label": "Heat",
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ],
-    "effects": [
+     },
      {
       "type": "save",
       "ability": "con",
@@ -1127,7 +1671,7 @@
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
-         "fire"
+         "cold"
         ],
         "formula": "key_ability_modifier",
         "dice": {
@@ -1162,23 +1706,32 @@
         ]
        },
        {
-        "type": "disadvantage",
+        "type": "mark",
+        "mark": "Shroud of Cold",
         "applies_to": "target",
-        "roll_target": {
-         "kind": "check",
-         "checks": [
-          "STR",
-          "CON"
-         ],
-         "next": true
-        },
-        "on": "its next Str or Con check",
-        "duration": "until_start_of_your_next_turn"
+        "harmful": true,
+        "speed_delta": -10,
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_cold"
        }
       ],
       "on_success": [],
-      "label": "Heat"
-     },
+      "label": "Cold"
+     }
+    ],
+    "pick": "cold"
+   },
+   {
+    "label": "Heat",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
      {
       "type": "ongoing",
       "applies_to": "target",
@@ -1230,39 +1783,25 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "mark",
+          "mark": "Shroud of Heat",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
           },
-          "on": "its next Str or Con check",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_heat"
          }
         ],
         "on_success": [],
         "label": "Heat"
        }
       ]
-     }
-    ],
-    "pick": "heat"
-   },
-   {
-    "label": "Dry",
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ],
-    "effects": [
+     },
      {
       "type": "save",
       "ability": "con",
@@ -1273,8 +1812,7 @@
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
-         "necrotic",
-         "slashing"
+         "fire"
         ],
         "formula": "key_ability_modifier",
         "dice": {
@@ -1309,16 +1847,37 @@
         ]
        },
        {
-        "type": "healing_reduction",
+        "type": "mark",
+        "mark": "Shroud of Heat",
         "applies_to": "target",
-        "formula": "pb",
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "harmful": true,
+        "rule": {
+         "check_mode": {
+          "STR": "DISADVANTAGE",
+          "CON": "DISADVANTAGE"
+         }
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_heat"
        }
       ],
       "on_success": [],
-      "label": "Dry"
-     },
+      "label": "Heat"
+     }
+    ],
+    "pick": "heat"
+   },
+   {
+    "label": "Dry",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
      {
       "type": "ongoing",
       "applies_to": "target",
@@ -1371,35 +1930,25 @@
           ]
          },
          {
-          "type": "healing_reduction",
+          "type": "mark",
+          "mark": "Shroud of Dry",
           "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_dry"
          }
         ],
         "on_success": [],
         "label": "Dry"
        }
       ]
-     }
-    ],
-    "pick": "dry"
-   },
-   {
-    "label": "Thunder",
-    "cost": [
-     [
-      {
-       "resource": "cp",
-       "amount": 1
-      }
-     ]
-    ],
-    "effects": [
+     },
      {
       "type": "save",
-      "ability": "dex",
+      "ability": "con",
       "dc": "technique_save_dc",
       "applies_to": "target",
       "on_fail": [
@@ -1407,8 +1956,8 @@
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
-         "lightning",
-         "thunder"
+         "necrotic",
+         "slashing"
         ],
         "formula": "key_ability_modifier",
         "dice": {
@@ -1443,14 +1992,34 @@
         ]
        },
        {
-        "type": "reaction_denied",
+        "type": "mark",
+        "mark": "Shroud of Dry",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "harmful": true,
+        "rule": {
+         "healing_minus_source_pb": 1
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_dry"
        }
       ],
       "on_success": [],
-      "label": "Thunder"
-     },
+      "label": "Dry"
+     }
+    ],
+    "pick": "dry"
+   },
+   {
+    "label": "Thunder",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
      {
       "type": "ongoing",
       "applies_to": "target",
@@ -1503,15 +2072,81 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "mark",
+          "mark": "Shroud of Thunder",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
          }
         ],
         "on_success": [],
         "label": "Thunder"
        }
       ]
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ],
+        "formula": "key_ability_modifier",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Shroud of Thunder",
+        "applies_to": "target",
+        "harmful": true,
+        "rule": {
+         "no_reactions": true
+        },
+        "duration": "one_minute",
+        "lasts_while": "cloud_shroud_thunder"
+       }
+      ],
+      "on_success": [],
+      "label": "Thunder"
      }
     ],
     "pick": "thunder"
@@ -3669,7 +4304,7 @@
              "slashing",
              "bludgeoning"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3716,7 +4351,7 @@
              "cold",
              "bludgeoning"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3762,7 +4397,7 @@
             "damage_types": [
              "cold"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3808,7 +4443,7 @@
             "damage_types": [
              "fire"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3855,7 +4490,7 @@
              "necrotic",
              "slashing"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -3902,7 +4537,7 @@
              "lightning",
              "thunder"
             ],
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          }
@@ -7114,139 +7749,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "direction": "away",
-          "distance_ft": 5
-         },
-         {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "ranged_attacks_have": "DISADVANTAGE"
-          },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
-         }
-        ],
-        "on_success": [],
-        "label": "Wind"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
-          },
-          "on": "sight and Perception checks",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "burning"
-         }
-        ],
-        "on_success": [],
-        "label": "Rain"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_wind",
@@ -7304,16 +7806,15 @@
             "distance_ft": 5
            },
            {
-            "type": "ongoing",
-            "condition": "state.storm_tossed",
+            "type": "mark",
+            "mark": "Shroud of Wind",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "harmful": true,
             "rule": {
              "ranged_attacks_have": "DISADVANTAGE"
             },
-            "condition_data": {
-             "label": "Storm-tossed: Disadvantage on ranged attacks"
-            }
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_wind"
            }
           ],
           "on_success": [],
@@ -7373,16 +7874,17 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Rain",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "Perception"
-             ]
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "Perception": "DISADVANTAGE"
+             }
             },
-            "on": "sight and Perception checks",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_rain"
            },
            {
             "type": "remove_condition",
@@ -7394,6 +7896,139 @@
           "label": "Rain"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Wind",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "ranged_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
+         }
+        ],
+        "on_success": [],
+        "label": "Wind"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Rain",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_rain"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ],
+        "on_success": [],
+        "label": "Rain"
        }
       ],
       "pick": "wind+rain"
@@ -7410,127 +8045,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "direction": "away",
-          "distance_ft": 5
-         },
-         {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "ranged_attacks_have": "DISADVANTAGE"
-          },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
-         }
-        ],
-        "on_success": [],
-        "label": "Wind"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Cold"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_wind",
@@ -7588,16 +8102,15 @@
             "distance_ft": 5
            },
            {
-            "type": "ongoing",
-            "condition": "state.storm_tossed",
+            "type": "mark",
+            "mark": "Shroud of Wind",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "harmful": true,
             "rule": {
              "ranged_attacks_have": "DISADVANTAGE"
             },
-            "condition_data": {
-             "label": "Storm-tossed: Disadvantage on ranged attacks"
-            }
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_wind"
            }
           ],
           "on_success": [],
@@ -7656,16 +8169,142 @@
             ]
            },
            {
-            "type": "speed",
+            "type": "mark",
+            "mark": "Shroud of Cold",
             "applies_to": "target",
-            "flat": -10,
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "speed_delta": -10,
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_cold"
            }
           ],
           "on_success": [],
           "label": "Cold"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Wind",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "ranged_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
+         }
+        ],
+        "on_success": [],
+        "label": "Wind"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Cold",
+          "applies_to": "target",
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_cold"
+         }
+        ],
+        "on_success": [],
+        "label": "Cold"
        }
       ],
       "pick": "wind+cold"
@@ -7682,135 +8321,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "direction": "away",
-          "distance_ft": 5
-         },
-         {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "ranged_attacks_have": "DISADVANTAGE"
-          },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
-         }
-        ],
-        "on_success": [],
-        "label": "Wind"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "fire"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
-          },
-          "on": "its next Str or Con check",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Heat"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_wind",
@@ -7868,16 +8378,15 @@
             "distance_ft": 5
            },
            {
-            "type": "ongoing",
-            "condition": "state.storm_tossed",
+            "type": "mark",
+            "mark": "Shroud of Wind",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "harmful": true,
             "rule": {
              "ranged_attacks_have": "DISADVANTAGE"
             },
-            "condition_data": {
-             "label": "Storm-tossed: Disadvantage on ranged attacks"
-            }
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_wind"
            }
           ],
           "on_success": [],
@@ -7936,24 +8445,152 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Heat",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "STR",
-              "CON"
-             ],
-             "next": true
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "STR": "DISADVANTAGE",
+              "CON": "DISADVANTAGE"
+             }
             },
-            "on": "its next Str or Con check",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_heat"
            }
           ],
           "on_success": [],
           "label": "Heat"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Wind",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "ranged_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
+         }
+        ],
+        "on_success": [],
+        "label": "Wind"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Heat",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_heat"
+         }
+        ],
+        "on_success": [],
+        "label": "Heat"
        }
       ],
       "pick": "wind+heat"
@@ -7970,129 +8607,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "direction": "away",
-          "distance_ft": 5
-         },
-         {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "ranged_attacks_have": "DISADVANTAGE"
-          },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
-         }
-        ],
-        "on_success": [],
-        "label": "Wind"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "necrotic",
-           "slashing"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "healing_reduction",
-          "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ],
-        "on_success": [],
-        "label": "Dry"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_wind",
@@ -8150,16 +8664,15 @@
             "distance_ft": 5
            },
            {
-            "type": "ongoing",
-            "condition": "state.storm_tossed",
+            "type": "mark",
+            "mark": "Shroud of Wind",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "harmful": true,
             "rule": {
              "ranged_attacks_have": "DISADVANTAGE"
             },
-            "condition_data": {
-             "label": "Storm-tossed: Disadvantage on ranged attacks"
-            }
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_wind"
            }
           ],
           "on_success": [],
@@ -8219,17 +8732,147 @@
             ]
            },
            {
-            "type": "healing_reduction",
+            "type": "mark",
+            "mark": "Shroud of Dry",
             "applies_to": "target",
-            "formula": "pb",
-            "duration": "until_start_of_your_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "harmful": true,
+            "rule": {
+             "healing_minus_source_pb": 1
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_dry"
            }
           ],
           "on_success": [],
           "label": "Dry"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Wind",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "ranged_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
+         }
+        ],
+        "on_success": [],
+        "label": "Wind"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Dry",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_dry"
+         }
+        ],
+        "on_success": [],
+        "label": "Dry"
        }
       ],
       "pick": "wind+dry"
@@ -8246,127 +8889,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "slashing",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "direction": "away",
-          "distance_ft": 5
-         },
-         {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "ranged_attacks_have": "DISADVANTAGE"
-          },
-          "condition_data": {
-           "label": "Storm-tossed: Disadvantage on ranged attacks"
-          }
-         }
-        ],
-        "on_success": [],
-        "label": "Wind"
-       },
-       {
-        "type": "save",
-        "ability": "dex",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "lightning",
-           "thunder"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Thunder"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_wind",
@@ -8424,16 +8946,15 @@
             "distance_ft": 5
            },
            {
-            "type": "ongoing",
-            "condition": "state.storm_tossed",
+            "type": "mark",
+            "mark": "Shroud of Wind",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "harmful": true,
             "rule": {
              "ranged_attacks_have": "DISADVANTAGE"
             },
-            "condition_data": {
-             "label": "Storm-tossed: Disadvantage on ranged attacks"
-            }
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_wind"
            }
           ],
           "on_success": [],
@@ -8493,15 +9014,147 @@
             ]
            },
            {
-            "type": "reaction_denied",
+            "type": "mark",
+            "mark": "Shroud of Thunder",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "rule": {
+             "no_reactions": true
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_thunder"
            }
           ],
           "on_success": [],
           "label": "Thunder"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Wind",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "ranged_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_wind"
+         }
+        ],
+        "on_success": [],
+        "label": "Wind"
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Thunder",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
+         }
+        ],
+        "on_success": [],
+        "label": "Thunder"
        }
       ],
       "pick": "wind+thunder"
@@ -8518,126 +9171,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
-          },
-          "on": "sight and Perception checks",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "burning"
-         }
-        ],
-        "on_success": [],
-        "label": "Rain"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Cold"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_rain",
@@ -8689,16 +9222,17 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Rain",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "Perception"
-             ]
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "Perception": "DISADVANTAGE"
+             }
             },
-            "on": "sight and Perception checks",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_rain"
            },
            {
             "type": "remove_condition",
@@ -8762,16 +9296,143 @@
             ]
            },
            {
-            "type": "speed",
+            "type": "mark",
+            "mark": "Shroud of Cold",
             "applies_to": "target",
-            "flat": -10,
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "speed_delta": -10,
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_cold"
            }
           ],
           "on_success": [],
           "label": "Cold"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Rain",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_rain"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ],
+        "on_success": [],
+        "label": "Rain"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Cold",
+          "applies_to": "target",
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_cold"
+         }
+        ],
+        "on_success": [],
+        "label": "Cold"
        }
       ],
       "pick": "rain+cold"
@@ -8788,134 +9449,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
-          },
-          "on": "sight and Perception checks",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "burning"
-         }
-        ],
-        "on_success": [],
-        "label": "Rain"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "fire"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
-          },
-          "on": "its next Str or Con check",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Heat"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_rain",
@@ -8967,16 +9500,17 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Rain",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "Perception"
-             ]
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "Perception": "DISADVANTAGE"
+             }
             },
-            "on": "sight and Perception checks",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_rain"
            },
            {
             "type": "remove_condition",
@@ -9040,24 +9574,153 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Heat",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "STR",
-              "CON"
-             ],
-             "next": true
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "STR": "DISADVANTAGE",
+              "CON": "DISADVANTAGE"
+             }
             },
-            "on": "its next Str or Con check",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_heat"
            }
           ],
           "on_success": [],
           "label": "Heat"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Rain",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_rain"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ],
+        "on_success": [],
+        "label": "Rain"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Heat",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_heat"
+         }
+        ],
+        "on_success": [],
+        "label": "Heat"
        }
       ],
       "pick": "rain+heat"
@@ -9074,126 +9737,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold",
-           "bludgeoning"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
-          },
-          "on": "sight and Perception checks",
-          "duration": "until_start_of_your_next_turn"
-         },
-         {
-          "type": "remove_condition",
-          "applies_to": "target",
-          "condition": "burning"
-         }
-        ],
-        "on_success": [],
-        "label": "Rain"
-       },
-       {
-        "type": "save",
-        "ability": "dex",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "lightning",
-           "thunder"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Thunder"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_rain",
@@ -9245,16 +9788,17 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Rain",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "Perception"
-             ]
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "Perception": "DISADVANTAGE"
+             }
             },
-            "on": "sight and Perception checks",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_rain"
            },
            {
             "type": "remove_condition",
@@ -9319,15 +9863,148 @@
             ]
            },
            {
-            "type": "reaction_denied",
+            "type": "mark",
+            "mark": "Shroud of Thunder",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "rule": {
+             "no_reactions": true
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_thunder"
            }
           ],
           "on_success": [],
           "label": "Thunder"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Rain",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_rain"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ],
+        "on_success": [],
+        "label": "Rain"
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Thunder",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
+         }
+        ],
+        "on_success": [],
+        "label": "Thunder"
        }
       ],
       "pick": "rain+thunder"
@@ -9344,116 +10021,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Cold"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "necrotic",
-           "slashing"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "healing_reduction",
-          "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ],
-        "on_success": [],
-        "label": "Dry"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_cold",
@@ -9504,10 +10071,13 @@
             ]
            },
            {
-            "type": "speed",
+            "type": "mark",
+            "mark": "Shroud of Cold",
             "applies_to": "target",
-            "flat": -10,
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "speed_delta": -10,
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_cold"
            }
           ],
           "on_success": [],
@@ -9567,17 +10137,138 @@
             ]
            },
            {
-            "type": "healing_reduction",
+            "type": "mark",
+            "mark": "Shroud of Dry",
             "applies_to": "target",
-            "formula": "pb",
-            "duration": "until_start_of_your_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "harmful": true,
+            "rule": {
+             "healing_minus_source_pb": 1
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_dry"
            }
           ],
           "on_success": [],
           "label": "Dry"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Cold",
+          "applies_to": "target",
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_cold"
+         }
+        ],
+        "on_success": [],
+        "label": "Cold"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Dry",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_dry"
+         }
+        ],
+        "on_success": [],
+        "label": "Dry"
        }
       ],
       "pick": "cold+dry"
@@ -9594,114 +10285,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "cold"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "speed",
-          "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Cold"
-       },
-       {
-        "type": "save",
-        "ability": "dex",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "lightning",
-           "thunder"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Thunder"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_cold",
@@ -9752,10 +10335,13 @@
             ]
            },
            {
-            "type": "speed",
+            "type": "mark",
+            "mark": "Shroud of Cold",
             "applies_to": "target",
-            "flat": -10,
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "speed_delta": -10,
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_cold"
            }
           ],
           "on_success": [],
@@ -9815,15 +10401,138 @@
             ]
            },
            {
-            "type": "reaction_denied",
+            "type": "mark",
+            "mark": "Shroud of Thunder",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "rule": {
+             "no_reactions": true
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_thunder"
            }
           ],
           "on_success": [],
           "label": "Thunder"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Cold",
+          "applies_to": "target",
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_cold"
+         }
+        ],
+        "on_success": [],
+        "label": "Cold"
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Thunder",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
+         }
+        ],
+        "on_success": [],
+        "label": "Thunder"
        }
       ],
       "pick": "cold+thunder"
@@ -9840,124 +10549,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "fire"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
-          },
-          "on": "its next Str or Con check",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Heat"
-       },
-       {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "necrotic",
-           "slashing"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "healing_reduction",
-          "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         }
-        ],
-        "on_success": [],
-        "label": "Dry"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_heat",
@@ -10008,18 +10599,18 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Heat",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "STR",
-              "CON"
-             ],
-             "next": true
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "STR": "DISADVANTAGE",
+              "CON": "DISADVANTAGE"
+             }
             },
-            "on": "its next Str or Con check",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_heat"
            }
           ],
           "on_success": [],
@@ -10079,17 +10670,143 @@
             ]
            },
            {
-            "type": "healing_reduction",
+            "type": "mark",
+            "mark": "Shroud of Dry",
             "applies_to": "target",
-            "formula": "pb",
-            "duration": "until_start_of_your_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "harmful": true,
+            "rule": {
+             "healing_minus_source_pb": 1
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_dry"
            }
           ],
           "on_success": [],
           "label": "Dry"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Heat",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_heat"
+         }
+        ],
+        "on_success": [],
+        "label": "Heat"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Dry",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_dry"
+         }
+        ],
+        "on_success": [],
+        "label": "Dry"
        }
       ],
       "pick": "heat+dry"
@@ -10106,122 +10823,6 @@
       ],
       "effects": [
        {
-        "type": "save",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "fire"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
-          },
-          "on": "its next Str or Con check",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Heat"
-       },
-       {
-        "type": "save",
-        "ability": "dex",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "damage_types": [
-           "lightning",
-           "thunder"
-          ],
-          "formula": "key_ability_modifier",
-          "dice": {
-           "count": 1,
-           "sides": 8
-          },
-          "dice_by_cl": [
-           [
-            1,
-            4,
-            1,
-            8
-           ],
-           [
-            5,
-            9,
-            2,
-            8
-           ],
-           [
-            10,
-            14,
-            3,
-            8
-           ],
-           [
-            15,
-            40,
-            4,
-            8
-           ]
-          ]
-         },
-         {
-          "type": "reaction_denied",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
-         }
-        ],
-        "on_success": [],
-        "label": "Thunder"
-       },
-       {
         "type": "ongoing",
         "applies_to": "target",
         "condition": "cloud_shroud_heat",
@@ -10272,18 +10873,18 @@
             ]
            },
            {
-            "type": "disadvantage",
+            "type": "mark",
+            "mark": "Shroud of Heat",
             "applies_to": "target",
-            "roll_target": {
-             "kind": "check",
-             "checks": [
-              "STR",
-              "CON"
-             ],
-             "next": true
+            "harmful": true,
+            "rule": {
+             "check_mode": {
+              "STR": "DISADVANTAGE",
+              "CON": "DISADVANTAGE"
+             }
             },
-            "on": "its next Str or Con check",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_heat"
            }
           ],
           "on_success": [],
@@ -10343,30 +10944,22 @@
             ]
            },
            {
-            "type": "reaction_denied",
+            "type": "mark",
+            "mark": "Shroud of Thunder",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "rule": {
+             "no_reactions": true
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_thunder"
            }
           ],
           "on_success": [],
           "label": "Thunder"
          }
         ]
-       }
-      ],
-      "pick": "heat+thunder"
-     },
-     {
-      "label": "Dry and Thunder",
-      "cost": [
-       [
-        {
-         "resource": "cp",
-         "amount": 3
-        }
-       ]
-      ],
-      "effects": [
+       },
        {
         "type": "save",
         "ability": "con",
@@ -10377,8 +10970,7 @@
           "type": "damage",
           "applies_to": "target",
           "damage_types": [
-           "necrotic",
-           "slashing"
+           "fire"
           ],
           "formula": "key_ability_modifier",
           "dice": {
@@ -10413,15 +11005,22 @@
           ]
          },
          {
-          "type": "healing_reduction",
+          "type": "mark",
+          "mark": "Shroud of Heat",
           "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_heat"
          }
         ],
         "on_success": [],
-        "label": "Dry"
+        "label": "Heat"
        },
        {
         "type": "save",
@@ -10469,14 +11068,34 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "mark",
+          "mark": "Shroud of Thunder",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
          }
         ],
         "on_success": [],
         "label": "Thunder"
-       },
+       }
+      ],
+      "pick": "heat+thunder"
+     },
+     {
+      "label": "Dry and Thunder",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 3
+        }
+       ]
+      ],
+      "effects": [
        {
         "type": "ongoing",
         "applies_to": "target",
@@ -10529,11 +11148,15 @@
             ]
            },
            {
-            "type": "healing_reduction",
+            "type": "mark",
+            "mark": "Shroud of Dry",
             "applies_to": "target",
-            "formula": "pb",
-            "duration": "until_start_of_your_next_turn",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "harmful": true,
+            "rule": {
+             "healing_minus_source_pb": 1
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_dry"
            }
           ],
           "on_success": [],
@@ -10593,15 +11216,141 @@
             ]
            },
            {
-            "type": "reaction_denied",
+            "type": "mark",
+            "mark": "Shroud of Thunder",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "harmful": true,
+            "rule": {
+             "no_reactions": true
+            },
+            "duration": "one_minute",
+            "lasts_while": "cloud_shroud_thunder"
            }
           ],
           "on_success": [],
           "label": "Thunder"
          }
         ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic",
+           "slashing"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Dry",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_dry"
+         }
+        ],
+        "on_success": [],
+        "label": "Dry"
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning",
+           "thunder"
+          ],
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Shroud of Thunder",
+          "applies_to": "target",
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "lasts_while": "cloud_shroud_thunder"
+         }
+        ],
+        "on_success": [],
+        "label": "Thunder"
        }
       ],
       "pick": "dry+thunder"
@@ -12348,9 +13097,19 @@
         ],
         "effects": [
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "severe_rain",
+          "label": "Severe Rain: no Reactions",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ]
        }
@@ -12394,7 +13153,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }
@@ -12432,7 +13195,7 @@
           "type": "disadvantage",
           "applies_to": "target",
           "on": "its next attack",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "roll_target": {
            "kind": "attack",
            "next": true
@@ -12474,7 +13237,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }
@@ -14355,7 +15122,11 @@
         "type": "condition",
         "condition": "stunned",
         "applies_to": "target",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -15296,7 +16067,15 @@
             "type": "condition",
             "condition": "blinded",
             "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
+            "duration": {
+             "kind": "minutes",
+             "amount": 1,
+             "concentration": false
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -15773,13 +16552,19 @@
           "distance_ft": 5
          },
          {
-          "type": "ongoing",
-          "condition": "state.storm_tossed",
+          "type": "state",
+          "name": "season_wind",
+          "label": "The Season of Wind: Disadvantage on ranged attacks",
           "applies_to": "target",
+          "harmful": true,
           "rule": {
            "ranged_attacks_have": "DISADVANTAGE"
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -15833,15 +16618,21 @@
           }
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "season_rain",
+          "label": "The Season of Rain: Disadvantage on Perception checks",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "Perception"
-           ]
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          },
          {
           "type": "remove_condition",
@@ -15899,10 +16690,17 @@
           }
          },
          {
-          "type": "speed",
+          "type": "state",
+          "name": "season_cold",
+          "label": "The Season of Cold: Speed 10 feet lower",
           "applies_to": "target",
-          "flat": -10,
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "speed_delta": -10,
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -15955,17 +16753,22 @@
           }
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "season_heat",
+          "label": "The Season of Heat: Disadvantage on Strength and Constitution checks",
           "applies_to": "target",
-          "roll_target": {
-           "kind": "check",
-           "checks": [
-            "STR",
-            "CON"
-           ],
-           "next": true
+          "harmful": true,
+          "rule": {
+           "check_mode": {
+            "STR": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
           },
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -16019,10 +16822,19 @@
           }
          },
          {
-          "type": "healing_reduction",
+          "type": "state",
+          "name": "season_dry",
+          "label": "The Season of Dry: heals less",
           "applies_to": "target",
-          "formula": "pb",
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "rule": {
+           "healing_minus_source_pb": 1
+          },
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -16076,9 +16888,19 @@
           }
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "season_thunder",
+          "label": "The Season of Thunder: no Reactions",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "harmful": true,
+          "rule": {
+           "no_reactions": true
+          },
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -16194,16 +17016,23 @@
       "applies_to": "target"
      },
      {
-      "type": "condition",
-      "condition": "deafened",
+      "type": "ongoing",
+      "condition": "state.struck_by_the_sky",
+      "condition_label": "Deafened and Blinded by the Sky",
+      "base_condition": "blinded",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
-     },
-     {
-      "type": "condition",
-      "condition": "blinded",
-      "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "rule": {
+       "cant_hear": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -17256,7 +18085,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -17317,7 +18146,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside cold weather",
       "effects": [
        {
@@ -17367,7 +18196,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -17384,7 +18217,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -17425,17 +18258,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -17452,7 +18287,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside dry weather",
@@ -17502,7 +18337,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -17519,7 +18358,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -17561,9 +18400,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -17603,7 +18452,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -17665,7 +18514,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside cold weather",
@@ -17720,7 +18569,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -17737,7 +18590,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -17778,17 +18631,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -17805,7 +18660,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside dry weather",
@@ -17855,7 +18710,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -17872,7 +18731,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -17914,9 +18773,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -17956,7 +18825,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -18018,7 +18887,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -18079,7 +18948,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -18120,17 +18989,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -18147,7 +19018,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside dry weather",
@@ -18197,7 +19068,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -18214,7 +19089,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -18256,9 +19131,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -18298,7 +19183,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -18360,7 +19245,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -18421,7 +19306,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside cold weather",
@@ -18476,7 +19361,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -18493,7 +19382,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside dry weather",
       "effects": [
        {
@@ -18538,7 +19427,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -18555,7 +19448,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -18597,9 +19490,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -18639,7 +19542,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -18701,7 +19604,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -18762,7 +19665,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside cold weather",
@@ -18817,7 +19720,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -18834,7 +19741,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -18875,17 +19782,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -18902,7 +19811,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -18944,9 +19853,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -18986,7 +19905,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -19048,7 +19967,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -19109,7 +20028,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside cold weather",
@@ -19164,7 +20083,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -19181,7 +20104,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -19222,17 +20145,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -19249,7 +20174,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside dry weather",
@@ -19299,7 +20224,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -19339,7 +20268,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside wind weather",
       "effects": [
        {
@@ -19401,7 +20330,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside rain weather",
       "effects": [
        {
@@ -19462,7 +20391,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside cold weather",
@@ -19517,7 +20446,11 @@
             "speed_zero": true
            }
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -19534,7 +20467,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside heat weather",
       "effects": [
        {
@@ -19575,17 +20508,19 @@
           ]
          },
          {
-          "type": "disadvantage",
+          "type": "state",
+          "name": "broken_heat",
+          "label": "The Heat Breaks: Disadvantage on attacks",
           "applies_to": "target",
-          "on": "attack rolls",
-          "roll_target": {
-           "kind": "attack",
-           "preview": {
-            "kind": "attack",
-            "group": "attack"
-           }
+          "duration": "one_minute",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
           },
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [
@@ -19602,7 +20537,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": [
        [
         "inside dry weather",
@@ -19652,7 +20587,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -19669,7 +20608,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "inside thunder weather",
       "effects": [
        {
@@ -19711,9 +20650,19 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "broken_thunder",
+          "label": "The Thunder Breaks: no Reactions",
           "applies_to": "target",
-          "expires_on": "END_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          },
+          "harmful": true
          }
         ],
         "on_success": [

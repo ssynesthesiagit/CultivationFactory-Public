@@ -331,6 +331,57 @@
      }
     ],
     "on": "spirit"
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "spirit",
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "A Spirit's Last Word",
+       "shape": "sphere",
+       "size_ft": 10,
+       "center": "target",
+       "duration": {
+        "kind": "one_minute"
+       },
+       "inside": [
+        {
+         "id": "last_word",
+         "who": "ally",
+         "name": "A Spirit's Last Word",
+         "modifiers": [
+          {
+           "field": "armor_class",
+           "operation": "ADD",
+           "value": 1
+          }
+         ],
+         "reading": "You and your allies have +1 AC inside."
+        }
+       ],
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "enemies_in_area",
+           "formula": "2*pb",
+           "damage_types": [
+            "nature"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
    }
   ]
  },
@@ -1533,7 +1584,7 @@
        "category:banishment",
        "category:possession"
       ],
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "on_summon",
@@ -1548,7 +1599,7 @@
          "category:banishment",
          "category:possession"
         ],
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1611,7 +1662,7 @@
        "category:banishment",
        "category:possession"
       ],
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "on_summon",
@@ -1626,7 +1677,7 @@
          "category:banishment",
          "category:possession"
         ],
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -1647,7 +1698,7 @@
        "category:banishment",
        "category:possession"
       ],
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "on_summon",
@@ -1662,7 +1713,7 @@
          "category:banishment",
          "category:possession"
         ],
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ]
      }
@@ -2787,7 +2838,7 @@
            "next": true
           },
           "on": "attack rolls against it",
-          "duration": "next_attack"
+          "duration": "one_minute"
          }
         ]
        },
@@ -2865,7 +2916,7 @@
            "next": true
           },
           "on": "attack rolls against it",
-          "duration": "next_attack"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3724,7 +3775,6 @@
     "kin": "spirit",
     "arrives": "action",
     "command": "free",
-    "command_range_ft": 1000,
     "range_ft": 30,
     "concentration": true,
     "choose_visible_space": true,
@@ -3783,7 +3833,10 @@
     "type": "on_event",
     "event": "strike_settled",
     "by": "stepped_out",
-    "actor": "foe 5 enemy",
+    "actor": [
+     "foe 5 enemy",
+     "within 60"
+    ],
     "limit": "once_per_turn",
     "optional": true,
     "name": "A second strike (1 Bond Strain)",
@@ -3989,7 +4042,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_state": "somebody_else_s_house",
       "effects": [
        {

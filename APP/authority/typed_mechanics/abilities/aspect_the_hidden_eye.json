@@ -668,6 +668,104 @@
       ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "actor": [
+     "marked Analyzed",
+     "not unseen"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Habit",
+      "applies_to": "target",
+      "stacking": 3,
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "if_target_state",
+      "applies_to": "target",
+      "states": [
+       "marked 2 Habit"
+      ],
+      "effects": [
+       {
+        "type": "deny_reactions_against",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "applies_to": "target",
+      "states": [
+       "marked 3 Habit"
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "name": "known_by_heart",
+        "label": "Three Habits: the next hit on it is a Critical Hit",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {
+         "laid_open": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Habit",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     }
+    ],
+    "once_group": "habit"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "by": "any",
+    "subject": "marked 3 Habit",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Habit",
+      "count": 3,
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.known_by_heart"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "no_reactions_against"
+     }
+    ]
    }
   ],
   "upgrades": [
@@ -1067,14 +1165,16 @@
    "feet": 30
   },
   "duration": {
-   "kind": "until_start_of_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
     "type": "advantage",
     "applies_to": "self",
     "on": "saves against it",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "roll_target": {
      "kind": "save",
      "vs": true
@@ -1084,7 +1184,7 @@
     "type": "advantage",
     "applies_to": "self",
     "on": "checks against it",
-    "duration": "until_start_of_next_turn",
+    "duration": "one_minute",
     "roll_target": {
      "kind": "check",
      "vs": true,
@@ -2276,7 +2376,11 @@
       "type": "speed",
       "becomes": 0,
       "applies_to": "target",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    },
@@ -2288,7 +2392,11 @@
       "movement_mode": "fly",
       "flat": -1000,
       "applies_to": "target",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    },
@@ -2300,7 +2408,11 @@
       "movement_mode": "climb",
       "flat": -1000,
       "applies_to": "target",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    },
@@ -2312,7 +2424,11 @@
       "movement_mode": "swim",
       "flat": -1000,
       "applies_to": "target",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    },
@@ -2324,7 +2440,11 @@
       "movement_mode": "burrow",
       "flat": -1000,
       "applies_to": "target",
-      "expires_on": "END_OF_CURRENT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    }
@@ -2421,7 +2541,11 @@
           "type": "condition",
           "condition": "blinded",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -2432,7 +2556,11 @@
           "type": "condition",
           "condition": "silenced",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        }
@@ -2781,7 +2909,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "end_effect",
@@ -3136,7 +3268,7 @@
          "kind": "save",
          "next": true
         },
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        }
       ]
      }
@@ -3337,7 +3469,7 @@
           "type": "speed",
           "applies_to": "target",
           "halved": true,
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        },
@@ -3349,7 +3481,11 @@
           "type": "condition",
           "condition": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -3364,7 +3500,7 @@
           "kinds": [
            "attack"
           ],
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute"
          }
         ]
        }
@@ -3684,7 +3820,8 @@
         40,
         60
        ]
-      ]
+      ],
+      "duration": "one_minute"
      }
     ]
    }
@@ -3921,14 +4058,22 @@
           "type": "condition",
           "condition": "stunned",
           "applies_to": "target",
-          "duration": "until_end_of_its_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "original",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_end_of_its_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "original",
+           "when": "end"
+          }
          }
         ]
        }

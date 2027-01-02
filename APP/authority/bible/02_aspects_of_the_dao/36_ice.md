@@ -18,7 +18,8 @@
 ## Core Ice Rules
 
 - **Frost Lattice:** Maintain up to **`PB + key mod`** (min 3) 5-ft Lattice Spaces on visible surfaces (last 1 minute; AC `10 + PB`, HP `5 + CL`, immune to Poison/Psychic; 10+ Fire damage in an area melts a space). Designate up to `PB` safe allies who never trigger hostile effects on your Lattice.
-- **Fracture Marks:** Maintain up to **`PB` Fracture Marks** (1 per target; lasts until end of your next turn). Enemies crossing your Lattice for the first time on a turn—or hit by *Shard Needle*—gain a Fracture Mark.
+- **Fracture Marks:** Maintain up to **`PB` Fracture Marks** (1 per target). Enemies crossing your Lattice for the first time on a turn—or hit by *Shard Needle*—gain a Fracture Mark.
+- **The Cold Sets:** A Fracture Mark lasts 1 minute. A marked creature that moves less than 10 feet on its turn loses 10 feet of Speed at its end for 1 minute, and this adds up. At Speed 0 it is **Restrained** in ice. A Strength save at the end of each of its turns, or 10 Fire damage, thaws it completely.
 - **Fracture Responses (No Action, 1/Round):** Spend 1 Fracture Mark on a triggering marked target for one of your core responses.
 
 ---
@@ -64,14 +65,14 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 ### Shatter Bloom & Ice Coffin
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
 - **Shatter Bloom (2 CP):** Shatter the Lattice beneath or beside enemies in range. Each such enemy saves once (Dexterity): **Fail** = **`6d6 + 2 × key mod` Cold or Piercing** (`9d6` CL 10, `11d6` CL 15, same bonus) and fall **Prone**; **Success** = half damage only.
-- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`7d8` Cold** (`9d8` CL 10, `12d8` CL 15) and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
+- **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`7d8` Cold** (`9d8` CL 10, `12d8` CL 15) and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved for 1 minute.
 
 ### Glacier Wall, Frozen Meridian Bind & Crystal Step
 **Prerequisite:** CL 5+
 - **Glacier Wall (Action, 60 ft, 1 min, 2 CP):** Raise **six** contiguous 5-ft ice panels (`AC 12 + PB`, `HP 15 + 2 × CL` each, Immune to Poison and Psychic damage).
-- **Frozen Meridian Bind (+1 CP on *Catch Step* on/by Lattice):** Strength save or **Restrained** until end of its next turn (Action save to break).
+- **Frozen Meridian Bind (+1 CP on *Catch Step* on/by Lattice):** Strength save or **Restrained** for up to 1 minute (Action save to break; repeats save end of turn).
 - **Crystal Step (Bonus Action, 1 CP):** Teleport from one Lattice Space you occupy to another visible Lattice Space within **60 feet** (bounce a Fracture Mark 10 ft on arrival).
-- **Avalanche Writing (Reaction, 60 ft, 1 CP):** When a foe falls Prone or is moved by your Ice, drop **`PB` free Lattice Spaces** along its path until end of your next turn.
+- **Avalanche Writing (Reaction, 60 ft, 1 CP):** When a foe falls Prone or is moved by your Ice, drop **`PB` free Lattice Spaces** along its path for 1 minute.
 - **Winter Stores the Blow (Reaction, 1 CP):** Reduce damage to a creature on your Lattice by **`PB + key mod`** and charge that space so *Shatter Space*/*Shatter Bloom* adds **`+2d8` Cold**.
 - **Rime Mirror Surface (Bonus Action, 60 ft, 1 min, 1 CP):** See and hear remotely through one Lattice Space.
 
@@ -87,7 +88,7 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 
 ### Thousand-Facet Prison, Crystal Weather Script & Diamond Rime Body
 **Prerequisite:** CL 10+
-- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`11d8` Cold** (`14d8` CL 15), **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved.
+- **Thousand-Facet Prison (*Ice Coffin*, Action, 90 ft, Conc 1 min, 5 CP):** Marked foe saves (Strength): **Fail** = **`11d8` Cold** (`14d8` CL 15), **Restrained** inside a prism prison, and **cannot teleport out** without passing a Charisma save (repeats save end of turn); **Success** = half damage and Speed halved for 1 minute.
 - **Crystal Weather Script (Action, 120 ft, 20-ft sphere, Conc 1 min, 4 CP):** Lightly Obscured enemy difficult terrain; enemies entering/starting turn save (Constitution) or take **`6d8 + key mod` Cold** (`7d8` CL 15) and gain a **Fracture Mark** (half damage on success).
 - **Diamond Rime Body (Bonus Action, 1 min, 3 CP):** **Resistance to Cold**, **`+2 AC`**, Advantage vs Prone/forced movement, and melee attackers hitting you drop a free Lattice Space beneath them and gain a Fracture Mark.
 
@@ -114,8 +115,8 @@ Become the sovereign axis of absolute winter (gliding across instant crystal bri
 
 ### World-Fang Icefall, Palace Walls & Frozen Trajectory
 **Prerequisite:** CL 15+
-- **World-Fang Icefall (Action, 150 ft, 30-ft × 60-ft cylinder, 6 CP):** Rain colossal crystal spears (turns ground to Lattice). Enemies save (Dexterity): **Fail** = **`12d10` Cold/Piercing**, **Prone**, Speed halved, and **Fracture Marked**; **Success** = half damage.
-- **Palace Where Footsteps Become Walls (*Ice Domain*, +2 CP):** When a foe moves 10+ ft in your Domain, raise `PB` free *Glacier Wall* panels along its path until your next turn.
+- **World-Fang Icefall (Action, 150 ft, 30-ft × 60-ft cylinder, 6 CP):** Rain colossal crystal spears (turns ground to Lattice). Enemies save (Dexterity): **Fail** = **`12d10` Cold/Piercing**, **Prone**, Speed halved for 1 minute, and **Fracture Marked**; **Success** = half damage.
+- **Palace Where Footsteps Become Walls (*Ice Domain*, +2 CP):** When a foe moves 10+ ft in your Domain, raise `PB` free *Glacier Wall* panels along its path for 1 minute.
 - **Frozen Trajectory Seal (Reaction, 120 ft, 4 CP):** For you or an ally, subtract `1d10` from a ranged attack passing within 5 ft of your Lattice or add `1d10` to a Dex save beside it. A miss or pass sends **`4d8` Cold** back.
 - **Winter Palace Remembers the Intruder:** For 1 minute after breaking a structure, foes gain a Fracture Mark on moving or starting a turn by your Lattice.
 
@@ -126,7 +127,7 @@ Become the sovereign axis of absolute winter (gliding across instant crystal bri
 ### The World Becomes a Single Crystal
 **Prerequisite:** CL 17+, *Immortal Winter Crucible*, crystal-winter scripture | **Action** | **Area:** 120-ft-radius sphere | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Flash-freeze every surface, liquid, and wall within 120 feet into one continuous **Frost Lattice**:
-- All enemies inside make a Constitution save on activation: **Fail** = **`15d10` Cold/Piercing damage** (ignores Resistance) and **Petrified in living crystal** for 1 minute (repeat Con save at end of each turn; allies may also break the ice); **Success** = `5d10` Cold and Speed halved.
+- All enemies inside make a Constitution save on activation: **Fail** = **`15d10` Cold/Piercing damage** (ignores Resistance) and **Petrified in living crystal** for 1 minute (repeat Con save at end of each turn; allies may also break the ice); **Success** = `5d10` Cold and Speed halved for 1 minute.
 - For 1 minute foes inside bear your **Fracture Mark** and need a Charisma save to teleport. As a Bonus Action, blast enemies in a 5-ft radius within 120 ft for **`5d8` Cold**.
 
 ---
@@ -171,7 +172,7 @@ Send the broken shell racing along your Frost Lattice. Choose up to five enemies
 - **Lattice Scholar** *(Ice, Qi or INT 13+, CL 4+):* `+1` short-lived Lattice Space on *Crystallize Path*; Advantage analyzing geometric arrays/ice structures.
 - **Winter Tempered Body** *(Ice, Body or CON 13+, CL 4+):* `+PB` Temp HP on Ice buffs; 1/LR refuse being knocked Prone on ice.
 - **Mirror of Frozen Breath** *(Ice, Spirit or WIS 13+, CL 4+):* 1/Short Rest 1-round *Rime Mirror* peek (or `+30 ft` range if already known).
-- **Shatter Without Waste** *(Ice, CL 5+):* 1/turn keep a shattered Lattice Space alive until end of your next turn instead of vanishing immediately.
+- **Shatter Without Waste** *(Ice, CL 5+):* 1/turn keep a shattered Lattice Space alive for 1 minute instead of vanishing immediately.
 
 ---
 

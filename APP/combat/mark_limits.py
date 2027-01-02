@@ -489,6 +489,8 @@ def advance_mark(ctx, row):
                 run_effects(act, [data["share"]])
         if fled:
             run_effects(act, data.get("on_flee", []))
+        if first and len(opened) == len(data["stages"]):
+            run_effects(act, data.get("on_full", []))
         return
 
 
@@ -580,11 +582,11 @@ def pursue(ctx, row):
 
 
 def extend_mark(ctx, row):
-    """Delay an owner's turn-counted mark on this bearer without placing it again."""
+    """Give an owner's mark on this bearer a longer clock ("hours" or "minutes"), or none at all ("no_clock"), without placing it again."""
+    from .typed_executor import clock_expiry
+
     held = _mark(ctx.actor, ctx.target, row['mark'])
-    if held and row.get("hours"):
-        from .typed_executor import clock_expiry
-        ctx.engine._update_condition_data(ctx.target, held, held.data, ctx.source,
-                                          expires_on=clock_expiry(ctx.engine, "hours", row["hours"], ctx.numbers))
-    elif held and 'marker_turn' in held.data:
-        ctx.engine._update_condition_data(ctx.target, held, {**held.data, 'marker_turn': held.data['marker_turn'] + row['turns']}, ctx.source)
+    if held and held.expires_on != "UNTIL_REMOVED":
+        unit = "hours" if row.get("hours") else "minutes"
+        ctx.engine._update_condition_data(ctx.target, held, held.data, ctx.source, expires_on="UNTIL_REMOVED" if row.get("no_clock") else clock_expiry(
+            ctx.engine, unit, row[unit], ctx.numbers))

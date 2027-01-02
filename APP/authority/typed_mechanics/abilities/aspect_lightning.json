@@ -1,4 +1,80 @@
 {
+ "LIGHTNING_BASE_THE_NET_GROWS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "types": [
+     "lightning"
+    ],
+    "subject": "marked conductive",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "choose": false,
+      "prefer": "nearest",
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "requires_mark": "Conductive",
+      "within_ft_of_first": 10,
+      "within_ft_of_first_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        9,
+        15
+       ],
+       [
+        10,
+        14,
+        20
+       ],
+       [
+        15,
+        40,
+        30
+       ]
+      ],
+      "mark_reach": {
+       "mark": "Conductive",
+       "ft": 10
+      },
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "lightning"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
   "activation": {
    "economy": "passive",
@@ -101,6 +177,15 @@
               "lightning"
              ],
              "formula": "pb"
+            },
+            {
+             "type": "mark",
+             "mark": "Conductive",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
             }
            ]
           }
@@ -118,7 +203,8 @@
        "mark": "Conductive",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_your_next_turn"
+        "kind": "minutes",
+        "amount": 1
        }
       },
       {
@@ -176,6 +262,15 @@
               "lightning"
              ],
              "formula": "pb"
+            },
+            {
+             "type": "mark",
+             "mark": "Conductive",
+             "applies_to": "target",
+             "duration": {
+              "kind": "minutes",
+              "amount": 1
+             }
             }
            ]
           }
@@ -406,7 +501,8 @@
       "mark": "Conductive",
       "applies_to": "self",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -651,7 +747,7 @@
      {
       "type": "state",
       "name": "edge_circuit",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -694,7 +790,7 @@
      {
       "type": "state",
       "name": "body_circuit",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -738,7 +834,7 @@
       "type": "state",
       "name": "nerve_circuit",
       "label": "Nerve Circuit: Advantage on one save against lost Speed, Prone or lost Reactions",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -774,7 +870,7 @@
       "type": "state",
       "name": "conduction_circuit",
       "label": "Conduction Circuit: laying a Charge makes you Conductive",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      },
      {
       "type": "mark",
@@ -912,14 +1008,15 @@
         ]
        },
        {
-        "label": "Conductive until the end of your next turn",
+        "label": "Conductive for 1 minute",
         "effects": [
          {
           "type": "mark",
           "mark": "Conductive",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "minutes",
+           "amount": 1
           }
          }
         ]
@@ -982,6 +1079,15 @@
              "lightning"
             ],
             "formula": "pb"
+           },
+           {
+            "type": "mark",
+            "mark": "Conductive",
+            "applies_to": "target",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1
+            }
            }
           ],
           "mark_reach": {
@@ -1300,39 +1406,6 @@
     "label": "Ranged attacks",
     "effects": [
      {
-      "type": "attack",
-      "attack_kind": "cultivation_ranged",
-      "count": 1,
-      "on_hit": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "lightning"
-        ],
-        "dice": {
-         "count": 5,
-         "sides": 8
-        },
-        "duration": "instant",
-        "dice_by_cl": [
-         [
-          1,
-          14,
-          5,
-          8
-         ],
-         [
-          15,
-          40,
-          6,
-          8
-         ]
-        ]
-       }
-      ]
-     },
-     {
       "type": "if_marked",
       "mark": "Conductive",
       "effects": [
@@ -1408,6 +1481,15 @@
               8
              ]
             ]
+           },
+           {
+            "type": "mark",
+            "mark": "Conductive",
+            "applies_to": "target",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1
+            }
            }
           ]
          }
@@ -1458,24 +1540,27 @@
               8
              ]
             ]
+           },
+           {
+            "type": "mark",
+            "mark": "Conductive",
+            "applies_to": "target",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1
+            }
            }
           ]
          }
         ]
        }
       ]
-     }
-    ]
-   },
-   {
-    "label": "Dexterity saves",
-    "effects": [
+     },
      {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "on_fail": [
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
        {
         "type": "damage",
         "applies_to": "target",
@@ -1501,15 +1586,23 @@
           8
          ]
         ]
-       }
-      ],
-      "on_success": [
+       },
        {
-        "type": "half_damage",
-        "applies_to": "target"
+        "type": "mark",
+        "mark": "Conductive",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
        }
       ]
-     },
+     }
+    ]
+   },
+   {
+    "label": "Dexterity saves",
+    "effects": [
      {
       "type": "if_marked",
       "mark": "Conductive",
@@ -1602,6 +1695,15 @@
             "applies_to": "target"
            }
           ]
+         },
+         {
+          "type": "mark",
+          "mark": "Conductive",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
          }
         ]
        }
@@ -1659,10 +1761,68 @@
             "applies_to": "target"
            }
           ]
+         },
+         {
+          "type": "mark",
+          "mark": "Conductive",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
          }
         ]
        }
       ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Conductive",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
      }
     ]
    }
@@ -2202,9 +2362,10 @@
       "type": "condition",
       "condition": "stunned",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      },
      {
@@ -2409,9 +2570,18 @@
             ]
            },
            {
+            "type": "state",
+            "name": "thousand_sparks",
+            "label": "Thousand-Spark Volley: no Reactions",
             "applies_to": "target",
-            "duration": "until_start_of_next_turn",
-            "type": "reaction_denied"
+            "duration": "one_minute",
+            "rule": {
+             "no_reactions": true
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -2583,9 +2753,18 @@
             ]
            },
            {
+            "type": "state",
+            "name": "thousand_sparks",
+            "label": "Thousand-Spark Volley: no Reactions",
             "applies_to": "target",
-            "duration": "until_start_of_next_turn",
-            "type": "reaction_denied"
+            "duration": "one_minute",
+            "rule": {
+             "no_reactions": true
+            },
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ],
           "on_success": [
@@ -2959,7 +3138,9 @@
         "mark": "Conductive",
         "applies_to": "target",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
         }
        }
       ]
@@ -3143,6 +3324,15 @@
        ],
        "formula": "pb",
        "type": "damage"
+      },
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
       }
      ],
      "prefer": "hostile_or_decline",
@@ -3244,6 +3434,15 @@
        ],
        "formula": "pb",
        "type": "damage"
+      },
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
       }
      ],
      "prefer": "hostile_or_decline",
@@ -3463,6 +3662,15 @@
         "minimum": "pb"
        }
       ]
+     },
+     {
+      "type": "mark",
+      "mark": "Conductive",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
      }
     ],
     "mark_reach": {
@@ -4030,6 +4238,16 @@
           8
          ]
         ]
+       },
+       {
+        "type": "mark",
+        "mark": "Conductive",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": false
+        }
        }
       ],
       "mark_reach": {
@@ -4397,7 +4615,8 @@
           "applies_to": "target",
           "duration": {
            "kind": "minutes",
-           "amount": 1
+           "amount": 1,
+           "concentration": false
           }
          }
         ],
@@ -4792,16 +5011,24 @@
      "dc": "technique_save_dc",
      "on_fail": [
       {
-       "type": "reaction_denied",
+       "type": "state",
+       "name": "stopped_meridian",
+       "label": "Meridian-Stopping Spark: no Reactions",
        "applies_to": "target",
-       "duration": "until_start_of_next_turn",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "duration": "one_minute",
+       "rule": {
+        "no_reactions": true
+       },
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
+       }
       },
       {
        "type": "speed",
        "applies_to": "target",
        "halved": true,
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       },
       {
        "type": "disadvantage",
@@ -4809,7 +5036,7 @@
        "roll_target": {
         "kind": "concentration"
        },
-       "duration": "until_start_of_your_next_turn"
+       "duration": "one_minute"
       }
      ]
     }
@@ -4858,7 +5085,7 @@
       "section": "all",
       "maker_check": "Cultivation Check",
       "until": {
-       "rounds": 1
+       "rounds": 10
       },
       "wall_dice": {
        "count": 12,
@@ -5184,6 +5411,15 @@
         "damage_types": [
          "lightning"
         ]
+       },
+       {
+        "type": "mark",
+        "mark": "Conductive",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
        }
       ],
       "mark_reach": {
@@ -5463,7 +5699,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -5678,14 +5918,15 @@
             ]
            },
            {
-            "label": "Conductive until the end of your next turn",
+            "label": "Conductive for 1 minute",
             "effects": [
              {
               "type": "mark",
               "mark": "Conductive",
               "applies_to": "target",
               "duration": {
-               "kind": "until_end_of_your_next_turn"
+               "kind": "minutes",
+               "amount": 1
               }
              }
             ]
@@ -5748,6 +5989,15 @@
                  "lightning"
                 ],
                 "formula": "pb"
+               },
+               {
+                "type": "mark",
+                "mark": "Conductive",
+                "applies_to": "target",
+                "duration": {
+                 "kind": "minutes",
+                 "amount": 1
+                }
                }
               ],
               "mark_reach": {
@@ -5832,9 +6082,10 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "paralyzed",
-      "duration": {
-       "kind": "rounds",
-       "amount": 1
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      }
     ],
@@ -6152,7 +6403,7 @@
       "name": "storm_in_the_nerves",
       "label": "Storm in the Nerves",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -6450,7 +6701,11 @@
         "condition": "stunned",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "mark",
@@ -6509,7 +6764,7 @@
     "condition": "none",
     "distance_ft": 0,
     "on": "",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "advantage",
@@ -6521,7 +6776,7 @@
     "condition": "none",
     "distance_ft": 0,
     "on": "Dexterity saving throws",
-    "duration": "until_end_of_your_next_turn",
+    "duration": "one_minute",
     "roll_target": {
      "kind": "save",
      "abilities": [
@@ -6536,7 +6791,7 @@
     "name": "body_becomes_thunder",
     "label": "The Body Becomes Thunder",
     "applies_to": "self",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "rider_targets",
@@ -6568,9 +6823,18 @@
           ]
          },
          {
-          "type": "reaction_denied",
+          "type": "state",
+          "name": "one_circuit",
+          "label": "The Circuit Was Always One: no Reactions",
           "applies_to": "target",
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute",
+          "rule": {
+           "no_reactions": true
+          },
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          },
          {
           "type": "mark",
@@ -6617,7 +6881,9 @@
     "spares_secret": true,
     "everywhere": true,
     "one": true,
-    "until": "end_of_your_next_turn",
+    "until": {
+     "rounds": 10
+    },
     "check": {
      "name": "Lightning Check"
     },
@@ -6649,14 +6915,14 @@
         "condition_label": "Its commands arrive too late",
         "rule": {
          "no_ally_help": true,
-         "no_commands": true
+         "no_commands": true,
+         "no_reactions": true
         },
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": "until_end_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -6700,13 +6966,21 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "deafened",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "condition",
         "applies_to": "target",
         "condition": "frightened",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [

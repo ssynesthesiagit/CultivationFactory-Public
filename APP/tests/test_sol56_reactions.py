@@ -99,7 +99,7 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
         assert paid[0]["payload"]["amount"] == 1
     damage = [e for e in events if e["event_type"] == "DAMAGE_COMMITTED"
               and e["actor_id"] == IDS[0] and IDS[2] in e["target_ids"]]
-    # The 2d8 belongs to the opportunity hit. Only the start-of-turn burn is separate.
+    # The 2d8 belongs to the opportunity hit. Only the wound's first turn is separate.
     assert len(damage) == 1 + int(use)
     blow = damage[0]["payload"]
     if use:
@@ -108,24 +108,22 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
         assert added["source_id"] == paid[0]["source_definition_id"]
         assert added["damage_type"] == "NECROTIC" and 2 <= added["dealt"] <= 16
         assert blow["hp_damage"] == base["amount"] + added["dealt"]
-        burn = damage[1]["payload"]
-        assert (burn["damage_type"], burn["hp_damage"]) == ("NECROTIC", 4)
+        bled = damage[1]["payload"]
+        assert (bled["damage_type"], bled["hp_damage"]) == ("NECROTIC", 4)
     else:
         assert blow["damage_type"] == "SLASHING" and blow["hp_damage"] > 0
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED" and e["actor_id"] == IDS[2]]
     assert len(saves) == int(use)
     after_hit = next(s["actors"] for s in result["mechanics_states"] if s["step"] == prompt["step"] + 1)
     bleeding = [c for c in after_hit[IDS[2]]["conditions"].values()
-                if c["condition_id"] == "condition:typed.bloodletting"]
+                if c["condition_id"] == "condition:typed.bleeding"]
     assert len(bleeding) == int(use)
     if use:
         assert not saves[0]["payload"]["success"]
         assert bleeding[0]["source_actor_id"] == IDS[0]
-        assert bleeding[0]["data"]["burn"] == 4
-        assert bleeding[0]["expires_on"] == f"START_OF_TURN_AT:{IDS[2]}:{before[IDS[2]]['turns_started'] + 1}"
-    # One-shot: the condition is gone once its start-of-turn tick has dealt the burn.
-    assert not [c for c in after[IDS[2]]["conditions"].values()
-                if c["condition_id"] == "condition:typed.bloodletting"]
+    # An open wound goes on bleeding after its first turn.
+    assert len([c for c in after[IDS[2]]["conditions"].values()
+                if c["condition_id"] == "condition:typed.bleeding"]) == int(use)
     # Skipping the rider consumes fewer dice, so Ally's later opportunity roll
     # can also hit. Account for all damage without misattributing it to Owner.
     total_damage = sum(e["payload"]["hp_damage"] for e in events

@@ -102,7 +102,23 @@
      }
     ],
     "menu": "Hunt move and hit options",
-    "replace_name": "Take up the trail"
+    "replace_name": "Take up the trail",
+    "on_full": [
+     {
+      "type": "extend_mark",
+      "mark": "Prey",
+      "no_clock": true
+     },
+     {
+      "type": "state",
+      "name": "nowhere_left",
+      "label": "Nowhere left: the hunter's next hit is a Critical Hit",
+      "applies_to": "target",
+      "rule": {},
+      "duration": "until_removed",
+      "parent_condition": "mark:Prey"
+     }
+    ]
    },
    {
     "type": "on_event",
@@ -125,6 +141,60 @@
     "watcher": "any_creature",
     "self": "owns mark Prey",
     "answers_own": true
+   },
+   {
+    "type": "on_event",
+    "event": "aimed",
+    "by": "self",
+    "on": "enemy",
+    "subject": "nowhere_left",
+    "effects": [
+     {
+      "type": "state",
+      "name": "caught_out",
+      "label": "Nowhere left: this hit is a Critical Hit",
+      "applies_to": "target",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "critical_hit_within_ft": 1000
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "subject": "caught_out",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.caught_out",
+       "state.nowhere_left"
+      ],
+      "count": "all"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "on": "enemy",
+    "subject": "caught_out",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.caught_out"
+      ],
+      "count": "all"
+     }
+    ]
    }
   ],
   "scales_with": "tianxia.path.chakra",
@@ -295,7 +365,7 @@
       "type": "temp_hp",
       "applies_to": "self",
       "formula": "pb",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "otherwise": []
@@ -710,7 +780,7 @@
             "type": "speed",
             "applies_to": "target",
             "flat": -20,
-            "duration": "until_end_of_its_next_turn"
+            "duration": "one_minute"
            }
           ],
           "on_success": []
@@ -779,7 +849,9 @@
    "feet": 60
   },
   "duration": {
-   "kind": "until_end_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [],
   "scales_with": "tianxia.path.chakra",
@@ -805,7 +877,7 @@
            "vs": "target",
            "next": true
           },
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
@@ -907,7 +979,7 @@
    {
     "type": "state",
     "name": "clipped",
-    "duration": "until_start_of_your_next_turn",
+    "duration": "one_minute",
     "applies_to": "target",
     "rule": {
      "no_opportunity_attacks": true
@@ -1131,7 +1203,9 @@
    "feet": 30
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -1218,7 +1292,7 @@
         {
          "type": "state",
          "name": "weak_side",
-         "duration": "until_start_of_your_next_turn",
+         "duration": "one_minute",
          "applies_to": "target",
          "rule": {}
         }
@@ -1367,7 +1441,7 @@
          {
           "type": "state",
           "name": "killing_heat_move",
-          "duration": "until_end_of_its_next_turn",
+          "duration": "one_minute",
           "applies_to": "target",
           "rule": {}
          }
@@ -1387,7 +1461,7 @@
          {
           "type": "state",
           "name": "killing_heat_attack",
-          "duration": "until_end_of_its_next_turn",
+          "duration": "one_minute",
           "applies_to": "target",
           "rule": {}
          }
@@ -1487,7 +1561,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "silenced",
-              "duration": "until_end_of_its_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              }
             ],
             "on_success": []
@@ -1513,7 +1591,11 @@
                 "type": "condition",
                 "applies_to": "target",
                 "condition": "silenced",
-                "duration": "until_end_of_its_next_turn"
+                "duration": "one_minute",
+                "repeat_save": {
+                 "ability": "CON",
+                 "when": "end"
+                }
                }
               ],
               "on_success": []
@@ -1543,7 +1625,11 @@
           "type": "condition",
           "applies_to": "target",
           "condition": "silenced",
-          "duration": "until_end_of_its_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ],
         "on_success": []
@@ -1610,7 +1696,7 @@
            "type": "temp_hp",
            "applies_to": "self",
            "formula": "pb",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ],
          "otherwise": []
@@ -1652,7 +1738,7 @@
            "type": "temp_hp",
            "applies_to": "self",
            "formula": "pb",
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ],
          "otherwise": []
@@ -1668,7 +1754,7 @@
             "vs": "target",
             "next": true
            },
-           "duration": "until_end_of_turn"
+           "duration": "one_minute"
           }
          ]
         }
@@ -1753,7 +1839,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "dazed",
-        "duration": "until_end_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "if_target_state",
@@ -1888,7 +1978,9 @@
    "text": "Same as the attack"
   },
   "duration": {
-   "kind": "until_start_of_your_next_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
@@ -1934,12 +2026,12 @@
           "type": "ac_bonus",
           "applies_to": "target",
           "flat": -3,
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute"
          },
          {
           "type": "state",
           "name": "open_door",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "applies_to": "target",
           "rule": {}
          }
@@ -2142,10 +2234,14 @@
          {
           "type": "state",
           "name": "pinned",
-          "duration": "until_start_of_your_next_turn",
+          "duration": "one_minute",
           "applies_to": "target",
           "rule": {
            "speed_zero": true
+          },
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
           }
          }
         ],
@@ -2284,7 +2380,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "stunned",
-        "duration": "until_end_of_its_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -2313,7 +2413,7 @@
        {
         "type": "state",
         "name": "bound",
-        "duration": "until_end_of_its_next_turn",
+        "duration": "one_minute",
         "applies_to": "target",
         "rule": {
          "no_teleport": true
@@ -2572,7 +2672,7 @@
      {
       "type": "state",
       "name": "shared_quarry",
-      "duration": "until_start_of_your_next_turn",
+      "duration": "one_minute",
       "applies_to": "target",
       "rule": {
        "advantage_against_mark": "Prey"

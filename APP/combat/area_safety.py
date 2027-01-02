@@ -542,9 +542,9 @@ def _take_out(ctx: Any, row: dict[str, Any], zone: Any, cells: list[Any] | None)
 
 
 def weak_seam(ctx: Any, row: dict[str, Any]) -> None:
-    """The next attack on this wall by the user's side before the end of the user's next turn has Advantage."""
+    """The next attack on this wall by the user's side in this many of the user's turns has Advantage."""
     zone = ctx.engine.state.zones[ctx.damage_cache[row["key"]]["zone"]]
-    zone.trigger_profile = {**zone.trigger_profile, "seam": {"team": ctx.actor.team_id, "until": [ctx.actor.entity_id, int(ctx.actor.turns_started) + 1]}}
+    zone.trigger_profile = {**zone.trigger_profile, "seam": {"team": ctx.actor.team_id, "until": [ctx.actor.entity_id, int(ctx.actor.turns_started) + row["turns"]]}}
     _save(ctx.engine, zone)
     note(ctx.engine, ctx.source, ctx.actor, f"{_label(ctx.engine, zone)} shows its weak seam.")
 
@@ -699,7 +699,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
                                          "on_success_by_5": [*([{**apply, "until": row["until_by_5"], "extend": True}] if row.get("until_by_5") else []),
                                                              *copy.deepcopy(row.get("on_success_by_5") or [])],
                                          "on_failure": [*([{"type": "suppress_area_damage", "key": key, "dice": row["failed_damage"]}] if row.get("failed_damage") else []),
-                                                        *([{"type": "weak_seam", "key": key}] if row.get("seam") else []),
+                                                        *([{"type": "weak_seam", "key": key, "turns": row["seam"]}] if row.get("seam") else []),
                                                         *([{"type": "suppress_area_apply", "key": key, "until": row["until_on_failure"]}] if row.get("until_on_failure") else []),
                                                         *([{"type": "weaken_area", "key": key}] if row.get("weaken") else []),
                                                         *copy.deepcopy(row.get("on_failure") or [])]}, foe=zone)

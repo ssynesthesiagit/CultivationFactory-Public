@@ -19,10 +19,11 @@
 
 - **Real Particulate Smoke:** Smoke created by this Aspect is real supernatural smoke (blocks sight without being an Illusion—Truesight does not ignore physical smoke). Strong gales or heavy Water surges can disperse 0-CP veils; CP-funded veils and Domains resist dispersion.
 - **Smoke Veil:** Lightly Obscured (`10-ft cube`; upgraded to Heavily Obscured **Dense Smoke** via *Dense Veil* or higher talents). Move your veil up to **20 feet** as a **Bonus Action**.
-- **Smoke Trace:** Catch a creature passing or attacking through your Smoke Veil (up to **`PB` Traces**, 1 free per round). Its Trace lasts through your next turn.
+- **Smoke Trace:** Catch a creature passing or attacking through your Smoke Veil (up to **`PB` Traces**, 1 free per round). A **Smoke Trace** lasts 1 minute or until spent.
+- **Carried Out in the Clothes:** A creature that leaves your Smoke Veil with a Trace carries smoke along. For 1 minute the 5 feet around it count as your Veil for taking Traces and for Smoke Responses. This smoke does no harm by itself.
 - **Smoke Responses:** Spend 1 active **Smoke Trace** (1/round unless stated) to trigger a Response:
   - **Blind the Line *(Reaction)*:** Impose **Disadvantage** on a sight-based attack passing through your Smoke Veil.
-  - **Follow the Soot *(No Action)*:** Automatically track the traced creature's exact space/direction within 60 feet even through fog, smoke, or mundane Stealth until your next turn.
+  - **Follow the Soot *(No Action)*:** Automatically track the traced creature's exact space/direction within 60 feet even through fog, smoke, or mundane Stealth for 1 minute.
   - **Slip the Chimney Path *(Bonus Action)*:** Shift **10 feet** (`15–20 ft` with *Smoke Step*) out of or through smoke without provoking Opportunity Attacks.
 
 ---
@@ -48,12 +49,12 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 
 - **Dense Veil:** Your *Smoke Veil* becomes **Dense Smoke** (Heavily Obscured for enemies; you still see clearly through it).
 - **Second Veil:** Spawn **+1 extra Smoke Veil cube** (`5-ft` Mortal, `10-ft` CL 5, `15-ft` CL 10) within 30 feet of the first under the same Concentration.
-- **Soot-Scent Trail:** *Follow the Soot* lasts **1 minute** (repeat Stealth vs your Save DC at end of turn to shake it off).
-- **Vanishing Exhalation *(Reaction when you Hide, turn Invisible, or duck behind Cover)*:** Leave a 5-ft Smoke Veil cube in your former space until your next turn.
+- **Soot-Scent Trail:** *Follow the Soot* no longer uses up the Trace, and you smell its bearer up to **1 mile** away.
+- **Vanishing Exhalation *(Reaction when you Hide, turn Invisible, or duck behind Cover)*:** Leave a 5-ft Smoke Veil cube in your former space for 1 minute.
 - **Smoke Step:** Extend *Slip the Chimney Path* to **15 feet** (`20 ft` CL 5, `30 ft` CL 10).
 - **Scent-Eating Smoke:** Allies in your *Smoke Veil* gain Advantage Hiding from scent-based hunters; traced foes lose scent concealment against you.
-- **Smother the Breath *(Smoke Response, Reaction when traced foe speaks, casts Verbal spell, or uses breath weapon)*:** Con save or suffer **Disadvantage** on the triggering attack/check (or allies get Advantage on saves vs it) and lose Reactions.
-- **Soot-Marked Witness *(Smoke Response, Bonus Action, 120 ft)*:** Traced target cannot Hide from you inside smoke, fog, steam, or darkness until your next turn, and your next attack against it gains **Advantage**.
+- **Smother the Breath *(Smoke Response, Reaction when traced foe speaks, casts Verbal spell, or uses breath weapon)*:** Con save or suffer **Disadvantage** on the triggering attack/check (or allies get Advantage on saves vs it) and lose Reactions for 1 minute (Constitution save at the end of each of its turns ends it).
+- **Soot-Marked Witness *(Smoke Response, Bonus Action, 120 ft)*:** Traced target cannot Hide from you inside smoke, fog, steam, or darkness for 1 minute, and your next attack against it within that minute gains **Advantage**.
 - **Blacken the Flame *(Smoke Response, Reaction when Fire damage occurs in/through your veil)*:** Reduce Fire damage to one target by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Ash on the Footprints:** Creatures leaving your Smoke Veil automatically leave a bonus Smoke Trace on the ground (Advantage tracking them).
 - **Incense Calm *(Bonus Action, 1 CP)*:** Grant yourself or 1 ally in your Smoke Veil **`PB + key mod` Temp HP** and Advantage on their next save vs Frightened, Poisoned, or choking.
@@ -64,13 +65,13 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 
 ### Choking Clouds, Walls & Chimney Teleports
 **Prerequisite:** CL 5+
-- **Black-Lung Cloud *(+1 CP when creating/moving Smoke Veil)*:** Turn the veil choking for 1 round—enemies entering/starting inside make a Con save or take **`3d6` Poison** (`5d6` CL 10) and become **Poisoned** until your next turn (`-10 ft` Speed on save).
+- **Black-Lung Cloud *(+1 CP when creating/moving Smoke Veil)*:** Turn the veil choking for as long as it stands. Enemies entering/starting inside make a Con save or take **`3d6` Poison** (`5d6` CL 10) and become **Poisoned** for 1 minute (Constitution save at the end of each of its turns ends it; on a passed first save `-10 ft` Speed for 1 minute).
 - **Smoke Mirror Trail:** Automatically tag any enemy in your veil that turns Invisible, Hides, or teleports with a free **Smoke Trace** (revealing its direction within 120 feet).
 - **Wall of Smoke:** Arrange your Smoke Veil cubes into a **curtain wall**; sight-based ranged attacks crossing 2+ Dense cubes suffer **Disadvantage**.
 - **Emberbank Storage:** Fire damage inside your veil charges an **Emberbank**—spend it on *Cinder Wisp* (`+2d6` Fire, `3d6` CL 10, `4d6` CL 15) or *Blacken the Flame* (`+2d6` reduction) or tag an extra foe.
 - **Funeral Incense Boundary *(Reaction when creature dies/drops to 0 HP in your veil, 1 CP)*:** Record the killing blow's direction, damage source, and weapon/spell type in lingering soot until Long Rest.
 - **Breath-Thread Listening:** Hear whispers, breathing, and Verbal casts anywhere inside your Smoke Veil as if 10 feet away.
-- **Ashen Blindfold *(CL 7+)*:** *Blind the Line* also forces a Wis save—on fail, the attacker is **Blinded** to everything past your Smoke Veil until your next turn.
+- **Ashen Blindfold *(CL 7+)*:** *Blind the Line* also forces a Wis save—on fail, the attacker is **Blinded** to everything past your Smoke Veil for 1 minute (Wisdom save at the end of each of its turns ends it).
 - **Chimney Escape Method *(CL 7+)*:** From your Veil, *Slip the Chimney Path* blinks **30 ft** within that veil or beside a creature bearing your Trace. No sight needed.
 
 ### The Smoke Knows Your Lungs *(Choking, Smoke Veil)*
@@ -93,8 +94,8 @@ Billowing coils of sacred incense and furnace soot swallow the battlefield:
 - **Censer Court Method *(Prereq: Court of Hidden Witnesses)*:** Allies in your Domain gain Advantage vs Frightened/Poisoned; *Incense Calm* buffs **2 allies** at once.
 - **Ashen Court Record *(Prereq: Court of Hidden Witnesses)*:** 1/round tag any enemy inside your Domain that attacks, casts, spends CP, or turns Invisible with a free Smoke Trace.
 - **Black Chimney Route *(Prereq: Chimney Escape Method)*:** Inside your Smoke Domain, *Chimney Escape* extends to **45 feet** and works without line of sight.
-- **Smothering Mandate *(Prereq: Smother the Breath)*:** Failed *Smother the Breath* also prevents speaking above a whisper, imposes Disadvantage on next Con save, or locks out repeating the same breath/Verbal technique until end of next turn.
-- **Cinder Without Flame *(Prereq: Cinder Wisp)*:** *Cinder Wisp* may deal **Fire, Poison, or Necrotic**; inside your veil it also forces a Con save or **blocks HP recovery** until your next turn (`+2d6` bonus damage).
+- **Smothering Mandate *(Prereq: Smother the Breath)*:** Failed *Smother the Breath* also does one of these: it cannot speak above a whisper, it cannot use the same breath/Verbal technique again (each 1 minute, Constitution save at the end of each of its turns ends it), or it has Disadvantage on its next Con save within 1 minute.
+- **Cinder Without Flame *(Prereq: Cinder Wisp)*:** *Cinder Wisp* may deal **Fire, Poison, or Necrotic**; inside your veil it also forces a Con save or **blocks HP recovery** for 1 minute (`+2d6` bonus damage).
 - **Evidence in the Ash *(Prereq: Funeral Incense Boundary)*:** Records killer's range band, creature category, vertical angle, and whether CP/Formations were used.
 - **Soot Eats the Path *(CL 12+, no Action)*:** Spend a Trace when a traced foe moves inside your veil—smoke becomes **Difficult Terrain**, and ending movement inside forces a Dex save or it falls **Prone** and takes **`3d6` Poison/Fire**.
 
@@ -117,7 +118,7 @@ Your body dissolves into drifting black-gold incense coils and glowing embers:
 ### Sovereign Smoke Arts
 **Prerequisite:** CL 15+
 - **Thousand-Chimney Escape *(Prereq: Black Chimney Route, Reaction, 5 CP)*:** When you or an ally in smoke would be hit or fail a Dex save, whisk them up to **60 feet** to another Smoke Veil/Domain space—if out of reach/area, **the attack misses or deals 0 damage**.
-- **The Smoke Knows Who Lied *(Prereq: Soot-Marked Witness, Action, 120 ft, 5 CP)*:** Cha save or for 1 minute visible soot spills from the target's lips/hands whenever it lies (reads hostile deception for 1 round even on save).
+- **The Smoke Knows Who Lied *(Prereq: Soot-Marked Witness, Action, 120 ft, 5 CP)*:** Cha save or for 1 minute visible soot spills from the target's lips/hands whenever it lies. On a passed save only you can see the soot.
 - **Ashen Lung Seals the Dragon Cry *(Prereq: Smothering Mandate, Reaction, 5 CP)*:** When a traced foe uses a breath weapon, roar, song, command, or Verbal spell, Con save or **the ability fails completely and its cost/use is lost** (`+9d8` choking Poison/Fire backlash).
 
 ### Live in Its Lungs *(Choking)*
@@ -134,7 +135,7 @@ One creature that bears your **Smoke Trace** makes a Constitution save. On a suc
 A cathedral-sized tide of silent ash-smoke (`60-ft radius`, Dense Smoke for 1 min) instantly blankets the field:
 - **Hide the Witness:** Up to **5 willing allies** inside turn **Invisible** until they attack, leave the smoke, or the minute ends.
 - **Carry the Evidence:** Whisk 1 unattended object, corpse, key, or scroll inside the smoke to any other point in the smoke.
-- **Smother the Declaration:** Triggering enemy makes a Con save or takes **`12d10` Fire/Poison** choking ruin (half on save), its triggering action suffers **Disadvantage** / allies gain **Advantage** vs it, and Verbal/breath abilities lock out until end of its next turn.
+- **Smother the Declaration:** Triggering enemy makes a Con save or takes **`12d10` Fire/Poison** choking ruin (half on save), its triggering action suffers **Disadvantage** / allies gain **Advantage** vs it, and it is **Silenced**: no Verbal/breath abilities for 1 minute (Constitution save at the end of each of its turns ends it).
 - **Reveal the Ashen Path:** Allies inside sense the triggering foe's exact direction even if it teleports or turns invisible.
 
 ---
@@ -142,7 +143,7 @@ A cathedral-sized tide of silent ash-smoke (`60-ft radius`, Dense Smoke for 1 mi
 ## Void Realm Talents (CL 21+)
 
 ### A Veil on Every Shoulder *(Void Realm, CL 21+)*
-When you spend a **Smoke Trace** on a creature, you may leave a 15-foot cube of Dense Smoke centered on it until the end of your next turn. The cube follows it and counts as your *Smoke Veil*. You and allies inside see clearly through it.
+When you spend a **Smoke Trace** on a creature, you may leave a 15-foot cube of Dense Smoke centered on it for 1 minute. The cube follows it and counts as your *Smoke Veil*. You and allies inside see clearly through it.
 
 ---
 
@@ -176,7 +177,7 @@ Choose one of your *Smoke Veils* in range. Spend up to five **Smoke Traces** on 
 - **Soot-Stained Footwork (*Smoke Step*, CL 6+):** Ignore nonmagical Difficult Terrain in your veils; 1/round shift **5 feet** freely after using a Smoke Response.
 - **Censer-Bearer's Discipline (*Incense Calm*, CL 6+):** *Incense Calm* buffs **1 extra ally** (half Temp HP + full save Advantage).
 - **Breath Behind the Mask (*Vanishing Exhalation*, CL 8+):** Speak through your own smoke without pinpointing your exact square by sound.
-- **Black Censer Meridian (Smoke, CL 10+):** Retagging a foe extends the Smoke Trace by `+1 round`; 1/Short Rest trigger a Smoke Response **without spending the trace**.
+- **Black Censer Meridian (Smoke, CL 10+):** 1/Short Rest, when you catch a creature that already carries a Trace, you may use a Smoke Response at once **without spending the Trace**.
 
 ---
 

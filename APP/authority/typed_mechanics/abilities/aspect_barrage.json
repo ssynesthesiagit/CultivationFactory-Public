@@ -10,7 +10,62 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "hits": {
+     "least": 2
+    },
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Shaft",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": 3
+     },
+     {
+      "type": "escape_option",
+      "kind": "certain",
+      "help": true,
+      "guards": [
+       "mark:Shaft"
+      ],
+      "name": "Shafts"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "any",
+    "on": "any",
+    "about": "actor",
+    "subject": [
+     "marked Shaft",
+     "acting"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "per_mark": "Shaft",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "tianxia.talent.barrage.a_quiver_of_near_misses": {
   "activation": {
@@ -52,7 +107,7 @@
           "applies_to": "target",
           "stacking": 3,
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ]
@@ -894,12 +949,8 @@
      {
       "type": "extra_damage",
       "applies_to": "target",
-      "dice": {
-       "count": 1,
-       "sides": 4,
-       "weapon": true
-      },
-      "inherit_damage_type": true,
+      "weapon_damage": true,
+      "dice_only": true,
       "on_hit_bonus": null
      }
     ]
@@ -1091,7 +1142,11 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -1270,7 +1325,7 @@
       "applies_to": "target",
       "flat": -10,
       "damage_types": [],
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -1457,7 +1512,29 @@
         "type": "condition",
         "condition": "restrained",
         "applies_to": "target",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Shaft",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "stacking": 3
+       },
+       {
+        "type": "escape_option",
+        "kind": "certain",
+        "help": true,
+        "guards": [
+         "mark:Shaft"
+        ],
+        "name": "Shafts"
        }
       ],
       "on_success": [
@@ -1894,7 +1971,7 @@
           "name": "splitting_rhythm",
           "label": "+PB damage on the next shot",
           "applies_to": "self",
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ]
        }
@@ -2377,7 +2454,11 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "restrained",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_success": [

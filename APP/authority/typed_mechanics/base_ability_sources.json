@@ -4469,7 +4469,7 @@
    "aspect_id": "tianxia.aspect.drain",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
-    "heading": "- **Breath-Thief Only.** You must be able to speak to use Draw Breath or Hook the Overflow. Hook the Overflow reaches 60 feet, and an enemy that fails its save against it cannot take Reactions until the end of its next turn."
+    "heading": "- **Breath-Thief Only.** You must be able to speak to use Draw Breath or Hook the Overflow. Hook the Overflow reaches 60 feet, and an enemy that fails its save against it cannot take Reactions for 1 minute (Constitution save at the end of each of its turns ends it)."
    },
    "kind": "aspect_version"
   },
@@ -4487,7 +4487,7 @@
    "aspect_id": "tianxia.aspect.drain",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
-    "heading": "- **Chakra.** When you feed your Foundation Wheel, add PB to any Temporary HP it grants you. If it grants you none, gain PB Temporary HP for 1 minute. You may give up the PB bonus to hear the stolen heartbeat through walls. Until the end of your next turn, you know the source’s location while it’s alive and within 30 feet of you."
+    "heading": "- **Chakra.** When you feed your Foundation Wheel, add PB to any Temporary HP it grants you. If it grants you none, gain PB Temporary HP for 1 minute. You may give up the PB bonus to hear the stolen heartbeat through walls. For 1 minute, you know the source’s location while it’s alive and within 30 feet of you."
    },
    "kind": "path_synergy",
    "path_id": "tianxia.path.chakra"
@@ -4497,7 +4497,7 @@
    "aspect_id": "tianxia.aspect.drain",
    "source": {
     "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
-    "heading": "- **Body Refining.** When you spend a pulse, its source has Disadvantage on checks to escape your grapple until the end of your next turn."
+    "heading": "- **Body Refining.** When you spend a pulse, its source has Disadvantage on checks to escape your grapple for 1 minute."
    },
    "kind": "path_synergy",
    "path_id": "tianxia.path.body_refining"
@@ -5095,6 +5095,358 @@
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
     "heading": "- **Married to the Flame"
    }
+  },
+  "BEASTMASTERY_BASE_BLOOD_ON_THE_WIND": {
+   "name": "Blood on the Wind",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "kind": "base_ability",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "heading": "### Blood on the Wind"
+   }
+  },
+  "SPACE_BASE_THE_CREASE": {
+   "name": "The Crease",
+   "aspect_id": "tianxia.aspect.space",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
+    "heading": "- **The Crease"
+   },
+   "granted_with": [
+    "SPACE_BASE_ACTIVE_INSPECTION",
+    "TAL_SPACE_FOLD_STEP",
+    "TAL_SPACE_SPATIAL_AWARENESS",
+    "TAL_SPACE_SPATIAL_EDGE"
+   ]
+  },
+  "WEATHER_BASE_THE_FRONT_WIDENS": {
+   "name": "The Front Widens",
+   "aspect_id": "tianxia.aspect.weather",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
+    "heading": "- **The Front Widens"
+   },
+   "granted_with": [
+    "WEATHER_BASE_CLOUD_SHROUD"
+   ]
+  },
+  "EARTH_BASE_THE_LOAD_SETTLES": {
+   "name": "The Load Settles",
+   "aspect_id": "tianxia.aspect.earth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
+    "heading": "- **The Load Settles"
+   },
+   "granted_with": [
+    "EARTH_BASE_CORE_EARTH_RESPONSES",
+    "EARTH_BASE_SET_FOUNDATION",
+    "EARTH_BASE_WEIGHT_SEEKING_CLOD",
+    "TAL_EARTH_PACKED_ROAD_STEP",
+    "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM",
+    "TAL_EARTH_VALLEY_THAT_RECEIVES_THE_ARMY",
+    "TAL_EARTH_WEIGHT_SEAL_STRIKE"
+   ]
+  },
+  "FIRE_BASE_THE_FIRE_CATCHES": {
+   "name": "The Fire Catches",
+   "aspect_id": "tianxia.aspect.fire",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
+    "heading": "- **The Fire Catches"
+   },
+   "granted_with": [
+    "FIRE_BASE_CONFLAGRATION",
+    "FIRE_BASE_IGNITE"
+   ]
+  },
+  "FLOWERS_BASE_WHAT_BLOOMS_SEEDS": {
+   "name": "What Blooms, Seeds",
+   "aspect_id": "tianxia.aspect.flowers",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
+    "heading": "- **What Blooms, Seeds"
+   },
+   "granted_with": [
+    "FLOWERS_BASE_FRAGRANCE",
+    "TAL_FLOWERS_CULTIVATE_BLOSSOM",
+    "TAL_FLOWERS_DELAYED_BLOOM",
+    "TAL_FLOWERS_FRAGRANT_VEIL",
+    "TAL_FLOWERS_IMMEDIATE_BLOOM",
+    "TAL_FLOWERS_LINGERING_FRAGRANCE",
+    "TAL_FLOWERS_MEDICINAL_BLOSSOM",
+    "TAL_FLOWERS_PETAL_DART",
+    "TAL_FLOWERS_THOUSAND_PETAL_STORM"
+   ]
+  },
+  "WAX_BASE_THE_CAST_IS_WHOLE": {
+   "name": "The Cast Is Whole",
+   "aspect_id": "tianxia.aspect.wax",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
+    "heading": "- **The Cast Is Whole"
+   },
+   "granted_with": [
+    "TAL_WAX_CLINGING_SEAL",
+    "TAL_WAX_FLOWING_WAX_STEP",
+    "TAL_WAX_LIVING_WAX_FORM",
+    "TAL_WAX_MOLD_WAX",
+    "TAL_WAX_PRESS_SEAL",
+    "TAL_WAX_SEAL_WOUND",
+    "TAL_WAX_WAXEN_SHELL",
+    "WAX_BASE_KINDLE_WAX",
+    "WAX_BASE_SCALDING_WAX"
+   ]
+  },
+  "YANG_BASE_AFTER_NOON": {
+   "name": "After Noon",
+   "aspect_id": "tianxia.aspect.yang",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
+    "heading": "- **After Noon"
+   },
+   "granted_with": [
+    "TAL_YANG_DAWN_REFUSES_RESTRAINT",
+    "TAL_YANG_KINDLED_RESPONSES",
+    "TAL_YANG_OVERBRIGHT_TRAIL",
+    "TAL_YANG_OVERKINDLED_RESPONSES",
+    "TAL_YANG_SPENDING_A_RISING_MARK",
+    "TAL_YANG_SUNLIT_OPENING",
+    "TAL_YANG_SURPLUS_STEP",
+    "YANG_BASE_FORCE_THE_RISING",
+    "YANG_BASE_KINDLE_THE_RISING",
+    "YANG_BASE_RISING_THREAD"
+   ]
+  },
+  "PHASING_BASE_IT_NEVER_CLOSES_AGAIN": {
+   "name": "It Never Closes Again",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **It Never Closes Again"
+   },
+   "granted_with": [
+    "tianxia.talent.phasing.slip_the_body",
+    "tianxia.talent.phasing.half_phase_guard",
+    "tianxia.talent.phasing.drive_the_phase"
+   ]
+  },
+  "AIR_BASE_WINDED": {
+   "name": "Winded",
+   "aspect_id": "tianxia.aspect.air",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
+    "heading": "- **Winded"
+   },
+   "granted_with": [
+    "TAL_AIR_WHEN_HEAVEN_EXHALES",
+    "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting",
+    "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#breath_stealing",
+    "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#breath_stealing_palm",
+    "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#vacuum_needle",
+    "tianxia.talent.air.breathless_chamber_breath",
+    "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal"
+   ]
+  },
+  "FLOWING_RIVER_BASE_THE_BANK_GIVES_WAY": {
+   "name": "The Bank Gives Way",
+   "aspect_id": "tianxia.aspect.flowing_river",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
+    "heading": "- **The Bank Gives Way"
+   },
+   "granted_with": [
+    "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS",
+    "TAL_FLOWING_RIVER_FLOWING_RESPONSE",
+    "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING",
+    "TAL_FLOWING_RIVER_GATHER_THE_CURRENT",
+    "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST",
+    "TAL_FLOWING_RIVER_LOW_RIVER_STANCE",
+    "TAL_FLOWING_RIVER_SOFT_CAPTURE",
+    "TAL_FLOWING_RIVER_THE_RIVER_THAT_RETURNS_THE_BLADE_BEFORE_IT_IS_DRAWN",
+    "TAL_FLOWING_RIVER_TURNING_GUARD",
+    "TAL_FLOWING_RIVER_TURN_THE_FOOT",
+    "TAL_FLOWING_RIVER_WATER_WEARS_STONE"
+   ]
+  },
+  "GLASS_BASE_SPLINTERS_STAY_IN": {
+   "name": "Splinters Stay In",
+   "aspect_id": "tianxia.aspect.glass",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
+    "heading": "- **Splinters Stay In"
+   },
+   "granted_with": [
+    "GLASS_BASE_CORE_REFRACTION_RESPONSES",
+    "GLASS_BASE_FAULTLINE_MARKS",
+    "GLASS_BASE_FAULTLINE_STRIKE",
+    "GLASS_BASE_GLASS_SHARD",
+    "GLASS_BASE_TEMPER_GLASS_SURFACE",
+    "TAL_GLASS_CAREFUL_FEET_ON_BROKEN_LIGHT",
+    "TAL_GLASS_CLEAN_BREAK",
+    "TAL_GLASS_GLASS_BONE_GUARD",
+    "TAL_GLASS_HELD_PANE_METHOD",
+    "TAL_GLASS_SHARD_NEEDLE",
+    "TAL_GLASS_TRANSPARENT_DEFENSE"
+   ]
+  },
+  "GRAVITY_BASE_MASS_DRAWS_MASS": {
+   "name": "Mass Draws Mass",
+   "aspect_id": "tianxia.aspect.gravity",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
+    "heading": "- **Mass Draws Mass"
+   },
+   "granted_with": [
+    "GRAVITY_BASE_WEIGHTED_STRIKE",
+    "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
+    "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+   ]
+  },
+  "ICE_BASE_THE_COLD_SETS": {
+   "name": "The Cold Sets",
+   "aspect_id": "tianxia.aspect.ice",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
+    "heading": "- **The Cold Sets"
+   },
+   "granted_with": [
+    "ICE_BASE_CORE_FRACTURE_RESPONSES",
+    "ICE_BASE_CRYSTALLIZE_PATH",
+    "ICE_BASE_SHARD_NEEDLE",
+    "TAL_ICE_MIRROR_SLICK_FLOOR",
+    "TAL_ICE_RIME_HOOK",
+    "TAL_ICE_SNOW_SCRIPT_TOOL",
+    "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL"
+   ]
+  },
+  "LIGHTNING_BASE_THE_NET_GROWS": {
+   "name": "The Net Grows",
+   "aspect_id": "tianxia.aspect.lightning",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
+    "heading": "- **The Net Grows"
+   },
+   "granted_with": [
+    "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+    "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+    "TAL_LIGHTNING_GATHER_CHARGE",
+    "TAL_LIGHTNING_LIGHTNING_LASH"
+   ]
+  },
+  "MAGMA_BASE_THE_CRUST_SETS": {
+   "name": "The Crust Sets",
+   "aspect_id": "tianxia.aspect.magma",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
+    "heading": "- **The Crust Sets"
+   },
+   "granted_with": [
+    "TAL_MAGMA_MAGMA_GLOB",
+    "TAL_MAGMA_MAGMA_INITIATION",
+    "TAL_MAGMA_SHAPE_THE_CRUST"
+   ]
+  },
+  "METAL_BASE_IRON_LEFT_IN_THE_WOUND": {
+   "name": "Iron Left in the Wound",
+   "aspect_id": "tianxia.aspect.metal",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
+    "heading": "- **Iron Left in the Wound"
+   },
+   "granted_with": [
+    "METAL_BASE_MAGNET_HAND",
+    "METAL_BASE_METAL_APPRAISAL",
+    "METAL_BASE_METAL_QI_AWAKENING",
+    "METAL_BASE_SHARPEN",
+    "METAL_BASE_WEIGHT",
+    "TAL_METAL_NEEDLE_FLICK",
+    "TAL_METAL_ORE_SENSE_BREATH"
+   ]
+  },
+  "RADIANCE_BASE_THE_LIGHT_JUDGES": {
+   "name": "The Light Judges",
+   "aspect_id": "tianxia.aspect.radiance",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
+    "heading": "- **The Light Judges"
+   },
+   "granted_with": [
+    "RADIANCE_BASE_GLOW",
+    "RADIANCE_BASE_RADIANCE_TRAINING",
+    "RADIANCE_BASE_STRIKE"
+   ]
+  },
+  "SAND_BASE_WHO_STRUGGLES_SINKS": {
+   "name": "Who Struggles Sinks",
+   "aspect_id": "tianxia.aspect.sand",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
+    "heading": "- **Who Struggles Sinks"
+   },
+   "granted_with": [
+    "SAND_BASE_GATHER_SAND",
+    "SAND_BASE_SCOURING_HAND",
+    "TAL_SAND_ABRADING_WARD",
+    "TAL_SAND_HIDDEN_CACHE_OF_GRAINS",
+    "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST"
+   ]
+  },
+  "SOURCE_BASE_NAILED_TO_THE_VEIN": {
+   "name": "Nailed to the Vein",
+   "aspect_id": "tianxia.aspect.source",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
+    "heading": "- **Nailed to the Vein"
+   },
+   "granted_with": [
+    "SOURCE_BASE_SOURCE_PULSE",
+    "SOURCE_BASE_SOURCE_READING",
+    "SOURCE_BASE_SOURCE_SEAL",
+    "SOURCE_BASE_SOURCE_TRAINING"
+   ]
+  },
+  "STARS_BASE_THE_STAR_ARRIVES": {
+   "name": "The Star Arrives",
+   "aspect_id": "tianxia.aspect.stars",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
+    "heading": "- **The Star Arrives"
+   },
+   "granted_with": [
+    "STARS_BASE_CELESTIAL_ORIENTATION",
+    "STARS_BASE_DRAW_THE_STAR_LINE",
+    "STARS_BASE_MARK_THE_DISTANT_STAR",
+    "STARS_BASE_STARBOLT"
+   ]
+  },
+  "TAL_VERDANT_GROWTH_IT_GROWS_BY_ITSELF": {
+   "name": "It Grows by Itself",
+   "aspect_id": "tianxia.aspect.verdant_growth",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
+    "heading": "- **It Grows by Itself"
+   },
+   "granted_with": [
+    "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
+    "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE",
+    "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+    "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST"
+   ]
+  },
+  "WATER_BASE_THE_BREATH_RUNS_OUT": {
+   "name": "The Breath Runs Out",
+   "aspect_id": "tianxia.aspect.water",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
+    "heading": "- **The Breath Runs Out"
+   },
+   "granted_with": [
+    "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE",
+    "WATER_BASE_RETURN_THE_FLOW",
+    "WATER_BASE_SHAPE_CURRENT",
+    "WATER_BASE_WATER_INITIATION",
+    "WATER_BASE_WATER_LASH"
+   ]
   }
  },
  "mundane_gear": [

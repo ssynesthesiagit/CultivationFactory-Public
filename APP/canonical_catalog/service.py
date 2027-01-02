@@ -79,7 +79,8 @@ def _printed_catalog(document):
                 if target := by_name.get((row["owning_canonical_aspect_id"], name)):
                     row["typed_prerequisites"].append({"kind": "talent", "scope": "acquisition", "target_id": target, "display_name": name})
         row["full_exact_source_text"] = text = rules[row["canonical_talent_id"]]
-        row["full_description"] = text.partition(row["exact_heading"])[2].strip("\n #")
+        name = row["source_provenance"]["heading"]  # the line goes on with its timing, which the chapter alone says
+        row["full_description"] = text.partition(name)[2].partition(":**" if name.startswith("- ") else "\n")[2].strip("\n #")
     for row in document["insights"]:
         row["raw_source_record"]["full_rules_text"] = insight_body(rules[row["record_id"]])
     for row in document["aspect_base_ability_authority"]:

@@ -74,7 +74,7 @@
       "mark": "Sword Intent",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -156,7 +156,7 @@
      {
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       },
       "mark": "Sword Intent",
       "type": "mark"
@@ -184,7 +184,72 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "enemy",
+    "to_bloodied": true,
+    "subject": [
+     "marked Sword Intent",
+     "not marked Measured"
+    ],
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "newest": 1,
+      "on_success": "suppress",
+      "success_rounds": 10,
+      "spares_secret": true,
+      "then": [
+       {
+        "type": "mark",
+        "mark": "Measured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "scene"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Sword Intent",
+    "by": "self",
+    "unless": "sword_sovereign_incarnation",
+    "subject": [
+     "bloodied",
+     "not marked Measured"
+    ],
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "newest": 1,
+      "on_success": "suppress",
+      "success_rounds": 10,
+      "spares_secret": true,
+      "then": [
+       {
+        "type": "mark",
+        "mark": "Measured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "scene"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "TAL_SWORD_DUAL_PRACTICE": {
   "activation": {
@@ -312,16 +377,14 @@
           "type": "suppress_regeneration",
           "name": "Severing Fate",
           "applies_to": "target",
-          "duration": {
-           "kind": "until_end_of_your_next_turn"
-          }
+          "duration": "one_minute"
          },
          {
           "type": "ongoing",
           "applies_to": "target",
           "condition": "severed_fate",
           "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "rule": {
            "healing_denied": true,
            "no_ally_help": true
@@ -336,7 +399,7 @@
            "check",
            "save"
           ],
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ],
         "on_success": [
@@ -353,10 +416,7 @@
           "type": "healing_reduction",
           "amount": "none",
           "applies_to": "target",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -434,16 +494,14 @@
           "type": "suppress_regeneration",
           "name": "Severing Fate",
           "applies_to": "target",
-          "duration": {
-           "kind": "until_end_of_your_next_turn"
-          }
+          "duration": "one_minute"
          },
          {
           "type": "ongoing",
           "applies_to": "target",
           "condition": "severed_fate",
           "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
-          "duration": "until_end_of_your_next_turn",
+          "duration": "one_minute",
           "rule": {
            "healing_denied": true,
            "no_ally_help": true
@@ -458,7 +516,7 @@
            "check",
            "save"
           ],
-          "duration": "until_end_of_your_next_turn"
+          "duration": "one_minute"
          }
         ],
         "on_success": [
@@ -475,10 +533,7 @@
           "type": "healing_reduction",
           "amount": "none",
           "applies_to": "target",
-          "duration": {
-           "kind": "rounds",
-           "amount": 1
-          }
+          "duration": "one_minute"
          }
         ]
        }
@@ -653,7 +708,7 @@
       "applies_to": "target",
       "mark": "Sword Intent",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -699,9 +754,7 @@
       ],
       "by_aspect": "tianxia.aspect.sword",
       "attacker_scope": "chooser",
-      "duration": {
-       "kind": "until_start_of_your_next_turn"
-      }
+      "duration": "one_minute"
      }
     ],
     "applies_to": "area"
@@ -791,7 +844,7 @@
       "ability": "none",
       "condition": "none",
       "on": "",
-      "duration": "until_start_of_next_turn",
+      "duration": "concentration",
       "halved": true
      }
     ]
@@ -1178,12 +1231,13 @@
      "type": "healing_reduction",
      "applies_to": "target",
      "formula": "pb",
-     "duration": "until_start_of_your_next_turn",
+     "duration": "one_minute",
      "refresh_scope": "applier"
     },
     {
      "applies_to": "target",
-     "type": "deny_temp_hp"
+     "type": "deny_temp_hp",
+     "duration": "one_minute"
     },
     {
      "type": "if_marked",
@@ -1202,7 +1256,7 @@
            "type": "healing_reduction",
            "applies_to": "target",
            "amount": "half",
-           "duration": "until_start_of_your_next_turn",
+           "duration": "one_minute",
            "refresh_scope": "applier"
           }
          ]
@@ -1218,7 +1272,7 @@
             "kind": "concentration",
             "next": false
            },
-           "duration": "until_start_of_your_next_turn"
+           "duration": "one_minute"
           }
          ]
         },
@@ -1229,9 +1283,7 @@
            "type": "suppress_regeneration",
            "applies_to": "target",
            "name": "Life-Severing Sword",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           }
+           "duration": "one_minute"
           }
          ]
         }
@@ -1294,7 +1346,7 @@
     "type": "on_event",
     "event": "healed",
     "by": "any",
-    "subject": "state.severed_arm|severed_leg|severed_throat",
+    "subject": "state.severed_arm|severed_leg|severed_throat|severed_guard",
     "effects": [
      {
       "type": "end_effect",
@@ -1302,7 +1354,8 @@
       "conditions": [
        "state.severed_arm",
        "state.severed_leg",
-       "state.severed_throat"
+       "state.severed_throat",
+       "state.severed_guard"
       ],
       "select": "any",
       "count": "all"
@@ -1395,15 +1448,17 @@
          ]
         },
         {
-         "label": "Guard: -2 AC for 1 round",
+         "label": "Guard: -2 AC",
          "effects": [
           {
-           "type": "ac_bonus",
+           "type": "ongoing",
+           "condition": "state.severed_guard",
+           "condition_label": "Severed guard channel: -2 AC until healed or rested",
            "applies_to": "target",
-           "flat": -2,
-           "duration": {
-            "kind": "rounds",
-            "amount": 1
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST",
+           "rule": {
+            "ac": -2
            }
           }
          ]
@@ -1486,7 +1541,7 @@
        "weapon_group": "sword"
       },
       "consume": "next",
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1574,7 +1629,7 @@
       "applies_to": "target",
       "mark": "Sword Intent",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ],
@@ -1746,14 +1801,14 @@
     "count": 2,
     "cast_only": true,
     "options": [
-     "No Reactions until your next turn",
-     "Speed 0 until your next turn",
-     "No HP recovery until your next turn",
-     "Disadvantage on attacks until your next turn"
+     "No Reactions",
+     "Speed 0",
+     "No HP recovery",
+     "Disadvantage on attacks"
     ],
     "default": [
-     "No Reactions until your next turn",
-     "Speed 0 until your next turn"
+     "No Reactions",
+     "Speed 0"
     ]
    },
    {
@@ -1777,32 +1832,45 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
-      "option": "No Reactions until your next turn"
+      "option": "No Reactions",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "speed",
       "applies_to": "target",
       "becomes": 0,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
-      "option": "Speed 0 until your next turn"
+      "option": "Speed 0",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
       "menu": "ten_thousand_cuts",
-      "option": "No HP recovery until your next turn"
+      "option": "No HP recovery",
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "applies_to": "target",
-      "option": "Disadvantage on attacks until your next turn",
-      "duration": "until_start_of_next_turn",
+      "option": "Disadvantage on attacks",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
-      "condition": "hindered"
+      "condition": "hindered",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_miss": [
@@ -1813,36 +1881,49 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
-      "option": "No Reactions until your next turn",
-      "menu_success": true
+      "option": "No Reactions",
+      "menu_success": true,
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "speed",
       "applies_to": "target",
       "becomes": 0,
-      "duration": "until_start_of_next_turn",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
-      "option": "Speed 0 until your next turn",
-      "menu_success": true
+      "option": "Speed 0",
+      "menu_success": true,
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      },
      {
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
       "menu": "ten_thousand_cuts",
-      "option": "No HP recovery until your next turn",
-      "menu_success": true
+      "option": "No HP recovery",
+      "menu_success": true,
+      "duration": "one_minute"
      },
      {
       "type": "condition",
       "applies_to": "target",
-      "option": "Disadvantage on attacks until your next turn",
-      "duration": "until_start_of_next_turn",
+      "option": "Disadvantage on attacks",
+      "duration": "one_minute",
       "menu": "ten_thousand_cuts",
       "menu_success": true,
-      "condition": "hindered"
+      "condition": "hindered",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ]
    }
@@ -1937,23 +2018,21 @@
       "type": "healing_reduction",
       "amount": "none",
       "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+      "duration": "one_minute"
      },
      {
       "type": "suppress_regeneration",
       "name": "Fatal Strike",
       "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
+      "duration": "one_minute"
      },
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
       }
      }
     ],
@@ -2033,7 +2112,7 @@
           "applies_to": "target",
           "mark": "Sword Intent",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ],
@@ -2227,7 +2306,11 @@
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2239,7 +2322,11 @@
             "type": "speed",
             "applies_to": "target",
             "becomes": 0,
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2251,7 +2338,7 @@
             "type": "healing_reduction",
             "applies_to": "target",
             "amount": "none",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2265,7 +2352,11 @@
             "roll_target": {
              "kind": "attack"
             },
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          }
@@ -2290,7 +2381,11 @@
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2302,7 +2397,11 @@
             "type": "speed",
             "applies_to": "target",
             "becomes": 0,
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2314,7 +2413,7 @@
             "type": "healing_reduction",
             "applies_to": "target",
             "amount": "none",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2328,7 +2427,11 @@
             "roll_target": {
              "kind": "attack"
             },
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          }
@@ -2380,7 +2483,11 @@
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2392,7 +2499,11 @@
             "type": "speed",
             "applies_to": "target",
             "becomes": 0,
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2404,7 +2515,7 @@
             "type": "healing_reduction",
             "applies_to": "target",
             "amount": "none",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2418,7 +2529,11 @@
             "roll_target": {
              "kind": "attack"
             },
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          }
@@ -2443,7 +2558,11 @@
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2455,7 +2574,11 @@
             "type": "speed",
             "applies_to": "target",
             "becomes": 0,
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          },
@@ -2467,7 +2590,7 @@
             "type": "healing_reduction",
             "applies_to": "target",
             "amount": "none",
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -2481,7 +2604,11 @@
             "roll_target": {
              "kind": "attack"
             },
-            "duration": "until_start_of_your_next_turn"
+            "duration": "one_minute",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
+            }
            }
           ]
          }
@@ -2508,8 +2635,8 @@
   },
   "cost": [],
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "effects": [
@@ -2518,7 +2645,7 @@
     "name": "sword_drawing_stance",
     "label": "Sword Drawing Stance",
     "applies_to": "self",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "roll_modifier",
@@ -2529,7 +2656,7 @@
      "weapon_group": "sword"
     },
     "consume": "next",
-    "duration": "until_start_of_next_turn"
+    "duration": "one_minute"
    },
    {
     "type": "on_event",
@@ -2554,7 +2681,7 @@
       "mark": "Sword Intent",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -2757,7 +2884,7 @@
           "applies_to": "target",
           "mark": "Sword Intent",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -3049,7 +3176,7 @@
           "mark": "Sword Intent",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "one_minute"
           }
          },
          {
@@ -3249,7 +3376,7 @@
       "mark": "Sword Intent",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -3303,12 +3430,7 @@
     "type": "state",
     "name": "sword_sovereign_incarnation",
     "duration": "one_minute",
-    "label": "Sword-Sovereign Incarnation",
-    "rule": {
-     "mark_lasts": {
-      "Sword Intent": "until_end_of_your_next_turn"
-     }
-    }
+    "label": "Sword-Sovereign Incarnation"
    },
    {
     "type": "ac_bonus",
@@ -3358,6 +3480,37 @@
       "on_hit_bonus": null
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Sword Intent",
+    "by": "self",
+    "while": "sword_sovereign_incarnation",
+    "subject": [
+     "not marked Measured"
+    ],
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "newest": 1,
+      "on_success": "suppress",
+      "success_rounds": 10,
+      "spares_secret": true,
+      "then": [
+       {
+        "type": "mark",
+        "mark": "Measured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "scene"
+        }
+       }
+      ]
+     }
+    ]
    }
   ],
   "modifier": {
@@ -3403,7 +3556,7 @@
        "mark": "Sword Intent",
        "applies_to": "target",
        "duration": {
-        "kind": "until_start_of_your_next_turn"
+        "kind": "one_minute"
        }
       }
      ],
@@ -3483,7 +3636,7 @@
             "mark": "Sword Intent",
             "applies_to": "target",
             "duration": {
-             "kind": "until_start_of_your_next_turn"
+             "kind": "one_minute"
             }
            }
           ],

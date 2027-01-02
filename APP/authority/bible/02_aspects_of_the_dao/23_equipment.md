@@ -20,6 +20,7 @@
 - **Scope:** Way of Armaments governs armor, helmets, battle robes, shields (proficiency only), concealment, mobility, and reactive armor defenses. Weapons belong to *Way of Weapons*; crafting belongs to *Way of the Blacksmith*.
 - **Key Ability:** Uses your Path key ability (STR, DEX, or CON for Body Refining; INT/CHA for Qi; WIS for Spirit, CON/WIS for Chakra).
 - **Fitted Armor:** Spend 10 minutes or a Long Rest fitting one suit of proficient armor (1 Fitted Armor at a time). Most Foundation+ Way of Armaments talents require wearing your Fitted Armor.
+- **The armor learns:** When one of your Armaments *Guard* arts reduces damage, your Fitted Armor remembers that damage type. For 1 minute it reduces damage of that type by your `PB`, and by `PB` more each time the same type teaches it again, up to three times.
 - **Free Starter Talent:** Learning Way of Armaments automatically grants **Fitted Armor** plus **1 Mortal Way of Armaments talent** of your choice.
 
 ---
@@ -58,7 +59,7 @@ Shift interlocking scales to disperse impact, reducing damage by **`3d8 + PB`** 
 
 ### Mirror-Bright Armor *(Guard)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Range:** 30 ft | **Cost:** 1 CP
-Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fail** = **Disadvantage** on attacks against anyone other than you until the start of your next turn (and takes **`4d8` Radiant/Psychic** if it ignores the challenge at CL 10+).
+Flash polished battle-plates to challenge up to `PB` enemies (Wisdom save): **Fail** = **Disadvantage** on attacks against anyone other than you for up to 1 minute, with a new save at the end of each of its turns (and takes **`4d8` Radiant/Psychic** if it ignores the challenge at CL 10+).
 
 ### Breath-Aligned Armor, Qi-Conductive Lacing & Brigandine Robe
 **Prerequisite:** CL 5+
@@ -135,7 +136,7 @@ Choose a willing armored ally within 60 feet. A second set of laces runs from yo
 
 ### Shed the Iron Scales *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Requirement:** Fitted Armor | **Area:** 90-foot cone | **Cost:** 11 CP
-Launch your outer plates. Enemies in the cone make a **Dexterity save**. On a failure they take `30d10` Piercing damage and are Blinded until the start of your next turn. On a success they take half damage only. Your AC drops by 2 until the plates return at the start of your next turn. You may recall them early with *Instant Harness*.
+Launch your outer plates. Enemies in the cone make a **Dexterity save**. On a failure they take `30d10` Piercing damage and are Blinded for up to 1 minute, with a new save at the end of each of their turns. On a success they take half damage only. Your AC drops by 2 until the plates return at the start of your next turn. You may recall them early with *Instant Harness*.
 
 ---
 
@@ -160,7 +161,7 @@ Launch your outer plates. Enemies in the cone make a **Dexterity save**. On a fa
 - **Cloth Can Hide Iron** *(Armaments, Hidden Plates, CL 4+):* `+2` DC to detect concealed armor; conceal Light/Medium armor as a 1-minute adjustment.
 - **Many Plates, One Breath** *(Armaments, Lamellar Flow, CL 6+):* 1/Short Rest use *Lamellar Flow* for **0 CP**.
 - **The Helmet Is a Promise** *(Armaments, Helmet Discipline, CL 8+):* Gain Advantage on saves vs Frightened and blinding flashes while helmeted.
-- **Bright Armor Changes the Field** *(Armaments, Mirror-Bright Armor, CL 8+):* Allies within 10 feet of your *Mirror-Bright Armor* gain **`+1 AC`** until your next turn.
+- **Bright Armor Changes the Field** *(Armaments, Mirror-Bright Armor, CL 8+):* Allies within 10 feet when you flash your *Mirror-Bright Armor* gain **`+1 AC`** for 1 minute.
 
 ---
 

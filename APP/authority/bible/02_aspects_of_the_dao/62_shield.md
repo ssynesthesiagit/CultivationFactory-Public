@@ -19,7 +19,7 @@
 
 - **Martial Focus:** Way of the Shield uses **Martial Focus** (hold 1 at a time; expend without an Action for multi-deflections, faces, and rescues; regain via Short Rest or *Soul-Bearing Rim*). Body Refiners may spend **1 Stamina** and Qi Cultivators **1 CP** once per turn in place of expending Martial Focus.
 - **Shield Bonus:** Your equipped Shield's total AC bonus (standard `+2`, plus any magical AC bonus).
-- **Shield Face:** A directional protective wall attached to one edge of your space (moves with you, lasts until the start of your next turn, blocks attacks/lines crossing that edge).
+- **Shield Face:** A directional protective wall attached to one edge of your space (moves with you, lasts 1 minute, blocks attacks/lines crossing that edge).
 - **Deflect Talents:** Apply **1 Deflect talent** per use of *Active Defense* (`2` with *Greater Deflect*).
 
 ---
@@ -29,6 +29,7 @@
 ### Shield Training & Active Defense
 - **Shield Training:** Gain Shield training (or a bonus Mortal Shield talent if already proficient) plus **Active Defense**.
 - **Active Defense (Reaction when an attack roll targets you while wielding a Shield, 0 CP):** Angle your Shield to add **`+2 AC`** (`+3 AC` at CL 10) against the triggering attack (declared after the roll, before damage) and apply **1 Deflect talent** you know.
+- **The ringing arm:** When your Active Defense makes an attack miss, the shock stays in the attacker's arm: −1 to its attack rolls for 1 minute, up to −3, once a turn. It is gone as soon as the creature ends a turn without having attacked.
 
 ---
 
@@ -40,13 +41,13 @@
 - **Redirecting Shield *(Deflect, Counter, expend Focus)*:** When a weapon attack misses a creature benefiting from your *Active Defense*, redirect the original attack roll into **another legal enemy** within the attacker's reach/range.
 - **Sacrificial Shield *(Deflect)*:** When a **Critical Hit** lands, crack your Shield to turn the crit into a normal hit (repaired on a Long Rest with Smith's/crafting tools).
 - **Reactive Defense *(Counter)*:** Whenever you take the **Dodge** action while holding a Shield, make **1 Reaction melee attack** against an enemy that misses you before your next turn.
-- **Ring the Rim *(Reaction, Trigger: A creature misses you with a melee attack while you wield a shield, Range: Self, Duration: Until the end of your next turn, Cost: Expend Martial Focus)*:** You catch the blow on the rim and follow the vibrations through your shield arm. You gain **Blindsight 15 feet** for the duration.
+- **Ring the Rim *(Reaction, Trigger: A creature misses you with a melee attack while you wield a shield, Range: Self, Duration: 1 minute, Cost: Expend Martial Focus)*:** You catch the blow on the rim and follow the vibrations through your shield arm. You gain **Blindsight 15 feet** for the duration.
 
 ### Cover, Stance & Mobility Talents
 - **Blockade:** Use *Active Defense* on a Dexterity save for half damage—add your **Shield Bonus** to the save and take **0 damage on a success**.
 - **Cover Ally:** Use *Active Defense* to protect any ally within your **melee reach** (`15 ft` with *Projected Shield Face*).
 - **Extensive Defense *(Focus, no Action)*:** Expend Focus so *Active Defense* applies to **every valid attack** targeting you (and allies in reach with *Cover Ally*) until the start of your next turn without spending Reactions.
-- **Flexible Cover *(Face, Action; Bonus Action if expending Focus)*:** Establish a **Shield Face** granting **Three-Quarters Cover** (`+5 AC & Dex saves`) across one edge of your space (Reaction to pivot the edge).
+- **Flexible Cover *(Face, Action; Bonus Action if expending Focus)*:** Establish a **Shield Face** granting **Three-Quarters Cover** (`+5 AC & Dex saves`) across one edge of your space for 1 minute, one Face at a time (Reaction to pivot the edge).
 - **Greater Deflect *(Focus)*:** Expend Focus to apply **2 different Deflect talents** to the same *Active Defense*.
 - **Guarded Stance:** Use *Active Defense* and Shield talents with a wielded **melee weapon** instead of a Shield (counts as Shield Bonus 0 unless another feature boosts it).
 - **Interposing Shield:** Any creature benefiting from your *Active Defense* reduces damage taken from the triggering attack by **`PB`** (before Resistance).
@@ -92,7 +93,7 @@ Orbiting discs of gleaming Shield Qi turn every angle on the battlefield in your
 - **Thousand-Ricochet Scripture *(Prereq: Redirecting Shield, CL 12+, expend Focus)*:** Bounce a redirected attack across **up to 3 enemies** until it hits.
 - **The Mountain Fits Behind One Shield *(Prereq: Moving Rampart, CL 12+)*:** Expand *Flexible Cover* / *Seal the Breach* up to **30 ft wide × 20 ft tall** and reduce forced movement crossing it by **20 feet**.
 - **Celestial-Disc Sweep *(Prereq: Returning Shield Disc, CL 12+, Action, 30-ft cone or 30-ft line, expend Focus)*:** Whip your Shield across a sweeping path: Dex save (`6d8 + mod` Bludgeoning/Force, half on save) + knocked **Prone** or pushed **15 feet**.
-- **Shield of the Second Answer *(Prereq: Greater Deflect, CL 12+)*:** When *Active Defense* causes a miss, leave a shimmering echo that automatically applies *Active Defense* (and 1 Deflect) to the **next attack** against that creature for 0 Reactions (1/round).
+- **Shield of the Second Answer *(Prereq: Greater Deflect, CL 12+)*:** When *Active Defense* causes a miss, leave a shimmering echo that automatically applies *Active Defense* (and 1 Deflect) to the **next attack** against that creature within 1 minute for 0 Reactions (1/round).
 
 ---
 
@@ -114,7 +115,7 @@ An immovable black-tortoise fortress-disc manifests behind your shoulders (groun
 - **Return the Heavensent Blow *(Prereq: Blockade, Perfect Redirection, Reaction, Expend Focus, 1/LR)*:** Roll a Cultivation Check vs a line, cone, breath weapon, or projectile storm crossing your Shield Face—on success, **reflect the entire area effect straight back at its caster**.
 - **Shield Without Distance *(Prereq: Shield-Flight Rescue)*:** Extend *Shield-Flight Rescue* to **300 feet** and *Cover Ally* to **120 feet**; your Shield returns from anywhere on the battlefield automatically.
 - **World-Shouldering Face *(Prereq: Seal the Breach, Reaction, Expend Focus, 1/LR)*:** Hold back a collapsing gate, mountain boulder, siege engine, or massive charging colossus behind an unbreakable Shield Face until the end of your next turn.
-- **Heaven-Crushing Shield Descent *(Prereq: Celestial-Disc Sweep, Action, 120 ft, 20-ft radius × 40-ft high, expend Focus, 1/LR)*:** Slam a giant Shield Soul from the sky—Dex save (`12d10` Bludgeoning/Force, half on save) + **Prone and Restrained**, and allies within 20 feet of impact gain **`3 × PB` Temporary HP** beneath the radiant rim until the end of your next turn.
+- **Heaven-Crushing Shield Descent *(Prereq: Celestial-Disc Sweep, Action, 120 ft, 20-ft radius × 40-ft high, expend Focus, 1/LR)*:** Slam a giant Shield Soul from the sky—Dex save (`12d10` Bludgeoning/Force, half on save) + **Prone and Restrained** for up to 1 minute, with a new save at the end of each of its turns, and allies within 20 feet of impact gain **`3 × PB` Temporary HP** beneath the radiant rim for 1 minute.
 - **Shield Soul Never Falls *(Prereq: Sovereign Shield-Soul Bastion, No Action, 0 CP, 1/LR)*:** When you would drop to **0 HP**, lose Concentration, or have your Shield shattered—drop to **1 HP + `25` Temp HP**, keep Concentration, keep your Shield intact, or raise a free Shield Face.
 
 ---
@@ -126,7 +127,7 @@ An immovable black-tortoise fortress-disc manifests behind your shoulders (groun
 **Trigger:** An attack or technique threatens you or an ally within 120 ft.
 You step forward, angle one rim, and declare that the entire sky has only one front:
 - Turn the blow aside. **Negate the attack or counter the technique**, even a Secret Inheritance, from any direction.
-- Simultaneously unleash a **60-ft cone** of reflected kinetic vengeance back along the attacker's direction: enemies inside make a Strength saving throw or take **`14d10` Force damage** (half on save), are hurled **40 feet** back, knocked **Prone**, and **Stunned** until the start of your next turn.
+- Simultaneously unleash a **60-ft cone** of reflected kinetic vengeance back along the attacker's direction: enemies inside make a Strength saving throw or take **`14d10` Force damage** (half on save), are hurled **40 feet** back, knocked **Prone**, and **Stunned** for up to 1 minute, with a Constitution save at the end of each of their turns.
 
 ---
 

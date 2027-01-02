@@ -17,7 +17,8 @@
 
 ## Core Fire Rules
 
-- **Burn:** A Burning creature takes **Fire damage equal to your PB** at the start of its turn. Lasts until the start of your next turn unless stated otherwise. A creature can use an **Action** to extinguish Burn on itself or an adjacent creature (water or smothering also extinguishes it). Multiple Burns from you don't stack; keep the highest value.
+- **Burn:** A Burning creature takes **Fire damage equal to your PB** at the start of its turn. Lasts 1 minute or until it is put out: a creature can use an **Action** to extinguish Burn on itself or an adjacent creature (water or smothering also extinguishes it). Multiple Burns from you don't stack; keep the highest value.
+- **The Fire Catches:** Your Burn jumps across. An enemy that ends its turn within 5 feet of another Burning enemy catches fire too unless it passes a Dexterity save.
 - **Kindled:** A creature, object, or space is **Kindled** if it is Burning, standing in Fire Terrain, coated in oil/flammables, or took Fire damage since the start of your last turn.
 - **Fire Terrain:** Ground and air alive with flame (Lightly Obscured). Once per turn when an enemy enters or starts its turn in your Fire Terrain, it makes a Dexterity save: **Fail** = Fire damage equal to **your PB** and **Burning**; **Success** = **Kindled** until the start of your next turn. Ignites unattended flammable objects.
 - **Overheat:** Some Fire talents let you **Overheat**—pay the listed extra CP to gain the listed offensive boost, then take **Fire damage equal to your PB** after the technique resolves. Overheat self-damage ignores Resistance (unless reduced by a Fire talent), cannot reduce you below 1 HP, and does not trigger Concentration saves on the technique that caused it.
@@ -50,7 +51,7 @@ Once per turn when *Ignite* hits, choose one bonus effect:
 **Action** | **Range:** 60 ft | **Area:** 15-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 2 CP
 Ignite the area into **Fire Terrain**. When it appears, creatures inside make a Dexterity save:
 - **Fail:** Take **Fire** damage (`2d6` Mortal, `4d6` Foundation, `6d6` Core Formation, `8d6` Nascent Soul) and become **Burning**.
-- **Success:** Half damage and become **Kindled** until the start of your next turn.
+- **Success:** Half damage and become **Kindled** for 1 minute.
 - **Augment — Lingering Conflagration (+2 CP, no action):** Immediately after creating *Conflagration*, remove its Concentration requirement for the rest of its duration.
 
 ---
@@ -79,18 +80,18 @@ Meet the strike with a burst of counterflame, reducing the incoming damage. If t
 
 ### Combustive Step
 **Bonus Action** | **Cost:** 1 CP
-Burst forward on jets of flame, moving up to **half your Speed** without provoking Opportunity Attacks (can clear gaps, does not grant sustained flight). Your next *Ignite* or melee attack this turn deals extra **Fire damage equal to your PB**.
+Burst forward on jets of flame, moving up to **half your Speed** without provoking Opportunity Attacks (can clear gaps, does not grant sustained flight). Your next *Ignite* or melee attack within 1 minute deals extra **Fire damage equal to your PB**.
 
 ### Searing Brand *(Ignite Augment)*
 **Cost:** +1 CP
-When *Ignite* hits, intensify its Burn until the start of your next turn:
+When *Ignite* hits, intensify its Burn for as long as it burns:
 - Burn damage increases to **`1d6 + PB`** (`2d6 + PB` at CL 10+).
-- The target cannot benefit from Invisibility against you.
+- The target cannot benefit from Invisibility.
 - If the target spends an Action to extinguish the Burn, it still takes **Fire damage equal to your PB**.
 
 ### Hungry Flame *(Ignite Augment)*
 **Cost:** +1 CP
-When *Ignite* hits a **Kindled** target, deal extra **Fire** damage (`1d6` Mortal, `3d6` Foundation, `4d6` Core Formation, `5d6` Nascent Soul). If this drops the target to 0 HP or destroys an object, its space becomes **Fire Terrain** until the start of your next turn.
+When *Ignite* hits a **Kindled** target, deal extra **Fire** damage (`1d6` Mortal, `3d6` Foundation, `4d6` Core Formation, `5d6` Nascent Soul). If this drops the target to 0 HP or destroys an object, its space becomes **Fire Terrain** for 1 minute.
 
 ### Heat Haze *(Conflagration Talent)*
 **Cost:** +1 CP *(paid when casting Conflagration)*
@@ -100,7 +101,7 @@ Fill your *Conflagration* with shimmering distortion. Ranged attacks passing thr
 **Action** | **Range:** Touch | **Duration:** 1 hour | **Cost:** 1 CP
 Plant a dormant ember in an object, weapon, campfire, or willing creature (hold up to **your PB** embers at once). As a **Bonus Action** while within 60 feet, flare one ember for one effect:
 - Ignite an unattended flammable object.
-- Add **your PB** in Fire damage to the bearer's next attack before the end of its turn.
+- Add **your PB** in Fire damage to the bearer's next attack within 1 minute.
 - Shed Bright Light in a 20-foot radius (Dim Light +20 feet) for 1 minute.
 - Apply **Burn** to one creature touching the ember-bearing object.
 
@@ -129,11 +130,11 @@ When *Ignite* hits, flame erupts around the target. Every other creature within 
 Cloak yourself or a willing creature in roaring flame:
 - Gain **Resistance to Fire damage** and Advantage on saves against extreme cold.
 - Shed Bright Light (10 ft) and Dim Light (+10 ft).
-- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`3d8 + key mod` Fire damage** (`4d8 + key mod` at CL 10+, `5d8` CL 15) and becomes **Kindled**.
+- Whenever an enemy hits the bearer with a melee attack, that attacker takes **`3d8 + key mod` Fire damage** (`4d8 + key mod` at CL 10+, `5d8` CL 15) and becomes **Kindled** for 1 minute.
 
 ### White-Hot Focus *(Overheat Talent)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Cost:** 2 CP
-Choose one boost this turn. Take **Overheat** after your next Fire talent this turn:
+Choose one boost; it waits for up to 1 minute. Take **Overheat** after your next Fire talent in that time:
 - **Advantage** on your next attack; or
 - **Disadvantage** on one target’s next save (120 ft); or
 - Add **`2 × key mod`** to your next Fire damage roll; or
@@ -141,7 +142,7 @@ Choose one boost this turn. Take **Overheat** after your next Fire talent this t
 
 ### Wildfire Trail *(Conflagration Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +3 CP *(paid when casting Conflagration)*
-Extend up to **six connected 5-foot squares** of **Fire Terrain** from your *Conflagration*'s edge (lasts until the start of your next turn). On later turns, use a **Bonus Action** to extend the trail by up to **four more connected squares**.
+Extend up to **six connected 5-foot squares** of **Fire Terrain** from your *Conflagration*'s edge (lasts as long as the *Conflagration*). On later turns, use a **Bonus Action** to extend the trail by up to **four more connected squares**.
 
 ### Burn Through
 **Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Cost:** 3 CP
@@ -158,7 +159,7 @@ Melt straight through one object, Barrier, door, wall section, or Construct:
 Establish a Fire Domain that moves with you.
 - **You and Allies:** Gain **Resistance to Fire damage** and **+10 feet Speed**, ignore your Fire Terrain and add **your PB** to your first Fire damage roll each turn.
 - **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage. When an enemy starts its turn inside, it makes a Dexterity save:
-  - **Fail:** Take **`7d8` Fire damage** (`9d8` CL 15), become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
+  - **Fail:** Take **`7d8` Fire damage** (`9d8` CL 15), become **Burning**, and choose one: **cannot take Reactions** until the start of its next turn, **pushed 10 feet**, or **loses Fire Resistance** for 1 minute, also outside.
   - **Success:** Half damage and becomes **Kindled**.
 
 ### Incinerating Lance
@@ -192,7 +193,7 @@ Summon a flaming spirit-bird that acts immediately after your turn (command with
 ### Crown of the Inferno
 **Prerequisite:** CL 12+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere | **Duration:** Concentration, up to 1 minute | **Cost:** 8 CP
 Hang a spinning vortex of white fire over the battlefield. Once per turn when a creature enters or starts its turn inside, it makes a Dexterity save: **Fail** = `8d8` Fire damage (`10d8` CL 15) and **Burning**; **Success** = half damage.
-- At the start of each of your turns, pick **one Burning creature** inside: it makes a Constitution save or **cannot regain HP** until the start of your next turn.
+- At the start of each of your turns, pick **one Burning creature** inside: it makes a Constitution save or **cannot regain HP** for as long as it burns.
 
 ---
 
@@ -215,7 +216,7 @@ Blanket a vast area in **Fire Terrain**. When it appears, creatures inside make 
 ### Heaven-Piercing Flame Lance
 **Prerequisite:** CL 15+ | **Action** | **Area:** 300-ft line, 10 ft wide | **Cost:** 12 CP | **Use Limit:** Once per Long Rest
 Unleash a horizon-splitting beam of condensed flame. Creatures in the line make a Dexterity save: **Fail** = `20d10` Fire damage; **Success** = half damage. Objects and Barriers take **double damage**.
-- Choose **one creature** that failed its save: until the start of your next turn, it **cannot take Reactions**, **loses Fire Resistance**, and **cannot regain HP**.
+- Choose **one creature** that failed its save: for 1 minute it **loses Fire Resistance** and **cannot regain HP**, and it **cannot take Reactions** for up to 1 minute (Constitution save at the end of each of its turns ends this).
 
 ---
 
@@ -224,7 +225,7 @@ Unleash a horizon-splitting beam of condensed flame. Creatures in the line make 
 ### First Spark That Burned the Sky
 **Prerequisite:** CL 17+, *Fire-Sovereign Incarnation*, hidden primordial-flame scripture | **Action** | **Range:** 120 ft | **Cost:** 15 CP | **Use Limit:** Once per week
 Manifest the primordial spark of ignition. Choose one mode (creatures within 1 mile sense the flare unless blocked by a major ward):
-- **Creature:** Dexterity save. **Fail** = `19d10` Fire damage, **Burning**, and **loses Fire Resistance** until the end of your next turn. **Success** = half damage and **Kindled**.
+- **Creature:** Dexterity save. **Fail** = `19d10` Fire damage, **Burning**, and **loses Fire Resistance** for 1 minute. **Success** = half damage and **Kindled** for 1 minute.
 - **Object, Barrier, or Structure:** Deal **`20d10` Fire damage**, ignoring ordinary Damage Threshold and dealing double damage to heat-vulnerable materials.
 - **Area (30-ft radius):** Becomes **Fire Terrain** for 1 minute; at the start of your next turn it erupts for **`10d10` Fire damage** (Dex save half).
 
@@ -234,7 +235,7 @@ Manifest the primordial spark of ignition. Choose one mode (creatures within 1 m
 
 ### Pass the Coal *(Void Realm, CL 21+)*
 **When you Overheat** | **Cost:** 4 CP
-Plant a *Banked Ember* on a willing ally within 90 feet without using an Action. Until the start of your next turn, that ally can flare it when hit to reduce the damage by `12d10` and make the attacker Kindled. Flaring it takes no action and consumes the ember.
+Plant a *Banked Ember* on a willing ally within 90 feet without using an Action. Within 1 minute, that ally can flare it when hit to reduce the damage by `12d10` and make the attacker Kindled. Flaring it takes no action and consumes the ember.
 
 ---
 
@@ -266,15 +267,15 @@ Extinguish your Burn on up to five enemies in range. From each, draw a line of f
 
 - **Qi Cultivation — Refined Flame Circulation:** Use INT or CHA. Once per turn, reduce the CP cost of one Fire talent by **1 CP** (minimum 1). When you deal Fire damage to a **Kindled** creature, add **your PB** to one damage roll.
 - **Body Refining — Furnace Body:** Use your Body Refining key ability and Stamina (unlocked via *Furnace Body* Insight or *Inner Furnace*—*Inner Furnace* grants this synergy at CL 4+). While Burning, inside Fire Terrain, or wearing *Blazing Armor*, gain **+1 AC**, **+10 feet Speed**, and Advantage on saves against cold and Fear. Once per round when *Stamina Guard* reduces damage to 0, apply **Burn** to one enemy within 5 feet.
-- **Spirit Awakening — Vow-Flame Resonance:** Use WIS. Your Fire talents affect ghosts, spirits, and incorporeal creatures normally. Once per round when a creature within 60 feet breaks an oath, attacks a protected ally, or violates a declared vow, mark it **Kindled** until the start of your next turn.
+- **Spirit Awakening — Vow-Flame Resonance:** Use WIS. Your Fire talents affect ghosts, spirits, and incorporeal creatures normally. Once per round when a creature within 60 feet breaks an oath, attacks a protected ally, or violates a declared vow, mark it **Kindled** for 1 minute.
 
 ---
 
 ## Cultivation Insights
 
 - **Furnace Body** *(Body Refining, CL 4+):* Learn Way of Fire as a Body Refining discipline using your Body Refining key ability and Stamina, and gain the *Furnace Body* synergy.
-- **Burn-Seal Adept** *(Fire, Searing Brand, CL 8+):* Your Burn lasts **1 minute** (target repeats a Con save at the end of each turn to end it). Extinguishing it with an Action still deals **PB** Fire damage.
-- **Overheat Adept** *(Fire, one Overheat talent, CL 8+):* Once per turn when you Overheat, reduce self-damage by **your PB**; if reduced to 0, gain **Temporary HP equal to your PB** until the start of your next turn.
+- **Burn-Seal Adept** *(Fire, Searing Brand, CL 8+):* Putting out your Burn takes the Action and a successful Constitution save, and the creature that tries still takes **PB** Fire damage.
+- **Overheat Adept** *(Fire, one Overheat talent, CL 8+):* Once per turn when you Overheat, reduce self-damage by **your PB**; if reduced to 0, gain **Temporary HP equal to your PB** for 1 minute.
 - **Flame-Weapon Disciple** *(Fire, Burning Weapon, CL 8+):* *Burning Weapon* no longer requires Concentration on yourself and adds **your PB** once per turn to its Fire damage.
 - **Forgeflame Custodian** *(Fire, Formations or Blacksmith, CL 8+):* Use any Fire talent you know as a legal seed effect for a Formation, pill furnace, or forge project.
 

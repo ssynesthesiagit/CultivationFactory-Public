@@ -68,7 +68,79 @@
    "kind": "instant"
   },
   "target": null,
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "self",
+    "on": "ally",
+    "subject": "marked Pulse Seal",
+    "own_turn": true,
+    "aspects": [
+     "tianxia.aspect.life"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "include_first": true,
+      "exclude_self": false,
+      "range_ft": null,
+      "sight": false,
+      "bearing_mark": "Beating Pulse",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Beating Pulse",
+        "applies_to": "target",
+        "whole": true
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Beating Pulse",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "ally",
+    "actor": "marked Beating Pulse",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "choose": false,
+      "prefer": "wounded",
+      "exclude_first": true,
+      "within_ft_of_first": 30,
+      "range_ft": null,
+      "sight": false,
+      "bearing_mark": "Pulse Seal",
+      "requires_state": [
+       "wounded"
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "LIFE_BASE_MEND_THE_PULSE": {
   "activation": {
@@ -196,10 +268,7 @@
       "condition": "purified_pulse",
       "condition_label": "Purified Pulse",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "key_ability_modifier"
-      },
+      "duration": "one_minute",
       "rule": {
        "condition_immunities": [
         "blinded"
@@ -228,10 +297,7 @@
       "condition": "purified_pulse",
       "condition_label": "Purified Pulse",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "key_ability_modifier"
-      },
+      "duration": "one_minute",
       "rule": {
        "condition_immunities": [
         "deafened"
@@ -260,10 +326,7 @@
       "condition": "purified_pulse",
       "condition_label": "Purified Pulse",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "key_ability_modifier"
-      },
+      "duration": "one_minute",
       "rule": {
        "condition_immunities": [
         "paralyzed"
@@ -292,10 +355,7 @@
       "condition": "purified_pulse",
       "condition_label": "Purified Pulse",
       "applies_to": "target",
-      "duration": {
-       "kind": "rounds",
-       "amount": "key_ability_modifier"
-      },
+      "duration": "one_minute",
       "rule": {
        "condition_immunities": [
         "poisoned"
@@ -1231,10 +1291,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "blinded"
@@ -1271,10 +1328,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "deafened"
@@ -1311,10 +1365,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "paralyzed"
@@ -1351,10 +1402,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "poisoned"
@@ -2336,7 +2384,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "blinded",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              },
              {
               "type": "damage",
@@ -2387,10 +2439,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "blinded"
@@ -2425,7 +2474,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "deafened",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              },
              {
               "type": "damage",
@@ -2476,10 +2529,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "deafened"
@@ -2514,7 +2564,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "paralyzed",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              },
              {
               "type": "damage",
@@ -2565,10 +2619,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "paralyzed"
@@ -2603,7 +2654,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "poisoned",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              },
              {
               "type": "damage",
@@ -2654,10 +2709,7 @@
         "condition": "purified_pulse",
         "condition_label": "Purified Pulse",
         "applies_to": "target",
-        "duration": {
-         "kind": "rounds",
-         "amount": "key_ability_modifier"
-        },
+        "duration": "one_minute",
         "rule": {
          "condition_immunities": [
           "poisoned"
@@ -2692,7 +2744,11 @@
               "type": "condition",
               "applies_to": "target",
               "condition": "diseased",
-              "duration": "until_start_of_your_next_turn"
+              "duration": "one_minute",
+              "repeat_save": {
+               "ability": "CON",
+               "when": "end"
+              }
              },
              {
               "type": "damage",
@@ -2951,10 +3007,7 @@
        "condition": "purified_pulse",
        "condition_label": "Purified Pulse",
        "applies_to": "target",
-       "duration": {
-        "kind": "rounds",
-        "amount": "key_ability_modifier"
-       },
+       "duration": "one_minute",
        "rule": {
         "condition_immunities": [
          "blinded"
@@ -2977,10 +3030,7 @@
        "condition": "purified_pulse",
        "condition_label": "Purified Pulse",
        "applies_to": "target",
-       "duration": {
-        "kind": "rounds",
-        "amount": "key_ability_modifier"
-       },
+       "duration": "one_minute",
        "rule": {
         "condition_immunities": [
          "deafened"
@@ -3003,10 +3053,7 @@
        "condition": "purified_pulse",
        "condition_label": "Purified Pulse",
        "applies_to": "target",
-       "duration": {
-        "kind": "rounds",
-        "amount": "key_ability_modifier"
-       },
+       "duration": "one_minute",
        "rule": {
         "condition_immunities": [
          "paralyzed"
@@ -3029,10 +3076,7 @@
        "condition": "purified_pulse",
        "condition_label": "Purified Pulse",
        "applies_to": "target",
-       "duration": {
-        "kind": "rounds",
-        "amount": "key_ability_modifier"
-       },
+       "duration": "one_minute",
        "rule": {
         "condition_immunities": [
          "poisoned"
@@ -3759,7 +3803,7 @@
          "applies_to": "target",
          "duration": {
           "kind": "rounds",
-          "amount": "2*key"
+          "amount": 20
          },
          "rule": {
           "condition_immunities": [
@@ -3785,7 +3829,7 @@
          "applies_to": "target",
          "duration": {
           "kind": "rounds",
-          "amount": "2*key"
+          "amount": 20
          },
          "rule": {
           "condition_immunities": [
@@ -3811,7 +3855,7 @@
          "applies_to": "target",
          "duration": {
           "kind": "rounds",
-          "amount": "2*key"
+          "amount": 20
          },
          "rule": {
           "condition_immunities": [
@@ -3837,7 +3881,7 @@
          "applies_to": "target",
          "duration": {
           "kind": "rounds",
-          "amount": "2*key"
+          "amount": 20
          },
          "rule": {
           "condition_immunities": [
@@ -4009,7 +4053,7 @@
        "kind": "save",
        "next": true
       },
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ],
     "applies_to": "area"

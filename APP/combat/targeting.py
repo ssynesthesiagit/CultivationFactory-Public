@@ -85,10 +85,22 @@ def through_solid(action):
 
 def open_road(actor, target, action):
     """Whether an effect of the target's making on the attacker (rule ``strikes_giver``) lets its melee attacks reach the
-    target from anywhere, whatever stands between them."""
+    target from anywhere, whatever stands between them, or one of the attacker's on the target (rules ``in_reach_of`` an
+    Aspect and ``through_solid``) every art of that Aspect."""
     from .typed_executor import condition_rule_instances
-    return bool(actor.conditions) and action is not None and melee(action) and any(
-        rule.get("strikes_giver") and held.source_actor_id == target.entity_id for held, rule in condition_rule_instances(actor))
+    if action is None:
+        return False
+    return bool(actor.conditions) and melee(action) and any(
+        rule.get("strikes_giver") and held.source_actor_id == target.entity_id for held, rule in condition_rule_instances(actor)) or grasped(actor, target, action)
+
+
+def grasped(actor, target, action):
+    """"Your Wax arts reach it at any distance and around any cover"."""
+    from .typed_executor import condition_rule_instances
+    aspect = ((action.parameters or {}).get("typed") or {}).get("aspect")
+    return bool(aspect and target.conditions) and any(
+        rule.get("through_solid") and rule.get("in_reach_of") == aspect and held.source_actor_id == actor.entity_id
+        for held, rule in condition_rule_instances(target))
 
 
 def directional_area_aim(action):

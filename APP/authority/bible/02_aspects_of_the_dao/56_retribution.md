@@ -22,6 +22,7 @@
   - **Mortal (CL 1–4):** 1 trigger · **Foundation (CL 5–9):** 2 triggers · **Core Formation (CL 10–14):** 3 triggers · **Nascent Soul (CL 15–20):** 4 triggers.
   - **Valid Triggers:** A hostile creature begins an attack roll, makes an opposed check, willingly leaves its space, casts a spell/activates an Aspect technique, takes a Bonus Action/item use, or targets an ally within reach.
   - **Resolving Counterstrike:** When a trigger begins, spend your **Reaction** to make the prepared attack *before* the triggering action finishes. **On a hit, you regain your Reaction** (so a master counter-striker isn't left defenseless—max 1 Counterstrike per round until *Two Answers Within One Breath*).
+- **The Blow Kept Back:** In a fight, a prepared *Counterstrike* that runs out unused is not lost. Your next one that hits deals an extra **`1d10`** of its own damage type for each you kept, up to three. Then the count is gone.
 
 ---
 
@@ -36,22 +37,22 @@ When you learn Way of Retribution, you gain **Counterstrike** and choose **1 Mor
 
 ### Counter Talents *(Apply 1 to a Prepared Counterstrike)*
 - **Clinch:** On a hit, spend your restored Reaction to immediately **Grapple** the target (Str/Dex save vs your Unarmed Strike/Cultivation DC).
-- **Dug-In Blow:** On a hit, gain **Resistance** to the next Bludgeoning, Piercing, or Slashing damage instance the target deals to you before your next turn.
-- **Haymaker:** Aim for throat/jaw/breath—on a hit, Dex save or target's breath/voice is damaged until healed or rested (must pass Con save DC 10 or fail Verbal components, breath weapons, or bites; ends after 1 round on successful save).
-- **Liver Shot:** On a hit, reduce **all of the target's Speeds to 5 feet** until the end of its next turn (no save against anatomy-bearing foes).
+- **Dug-In Blow:** On a hit, gain **Resistance** to the next Bludgeoning, Piercing, or Slashing damage instance the target deals to you within 1 minute.
+- **Haymaker:** Aim for throat/jaw/breath—on a hit, Dex save or target's breath/voice is damaged until healed or rested (must pass Con save DC 10 or fail Verbal components, breath weapons, or bites; ends 1 minute after a successful save).
+- **Liver Shot:** On a hit, reduce **all of the target's Speeds to 5 feet** for 1 minute (no save against anatomy-bearing foes at first; a Constitution save at the end of each of its turns ends it).
 - **Powerful Counter *(Prereq: Extra Attack)*:** Forgo remaining Extra Attacks when preparing *Counterstrike* to add **`+1d8` damage per forgone attack** (`+1d10` at CL 10); expend Focus for **Advantage** on the Counterstrike.
 - **Raging Bull:** When your trigger begins, charge up to **half your Speed** in a straight line to bring the triggering foe into reach before striking.
-- **Terrifying Hook:** On a hit, Wis save or target is **Frightened** of you until the end of its next turn.
+- **Terrifying Hook:** On a hit, Wis save or target is **Frightened** of you for 1 minute (Wisdom save at the end of each of its turns ends it).
 
 ### Focus, Guard & Setup Talents
 - **Counter Focus *(Focus)*:** When your *Counterstrike* damages a meaningful foe, spend your restored Reaction to **regain Martial Focus**.
 - **Cross Counter *(Reaction when a foe makes an Opportunity Attack against you, expend Focus)*:** Strike the attacker first—on a hit, deal normal damage and impose **Disadvantage** on its Opportunity Attack.
 - **Headfake *(Guard)*:** While holding Martial Focus, Opportunity Attacks against you have **Disadvantage**.
 - **Intercepting Strike *(Guard)*:** Prepare *Counterstrike* to intercept a melee attack or physical projectile within reach—roll your attack against the incoming attack roll; if equal or higher, **negate the attack completely**. **Reactive Interception:** Expend Martial Focus to use *Intercepting Strike* as a Reaction without preparing *Counterstrike* first.
-- **Set Up:** When preparing *Counterstrike*, make 1 zero-damage feint attack against a foe in reach—on a hit, it must end any willing movement adjacent to you until your next turn (Bonus Action Athletics/Acrobatics contest to break free).
+- **Set Up:** When preparing *Counterstrike*, make 1 zero-damage feint attack against a foe in reach—on a hit, it must end any willing movement adjacent to you for 1 minute (Bonus Action Athletics/Acrobatics contest to break free).
 - **Sucker Punch *(Focus)*:** Expend Martial Focus on any Opportunity Attack to treat it as a **Counterstrike** with one Counter talent you know.
 - **Tight Guard *(Guard)*:** Preparing *Counterstrike* or Dodging grants **`+1 AC`** (`+2 AC` CL 10) until your next turn (stacks cleanly if you aren't wielding a Shield).
-- **Violent Pressure *(Bonus Action when preparing Counterstrike)*:** One enemy within 30 feet makes a Wis save or is **Frightened** until the end of its next turn (1/LR per target).
+- **Violent Pressure *(Bonus Action when preparing Counterstrike)*:** One enemy within 30 feet makes a Wis save or is **Frightened** for 1 minute (Wis save at the end of each of its turns ends it; 1/LR per target).
 
 ---
 
@@ -101,7 +102,7 @@ Every hostile intent inside your court casts a gleaming line before the enemy ev
 **Prerequisite:** CL 17+, *Court of the Awaiting Blade*, *Spell Breaker*, GM approval | **Reaction** | **Range:** 60 ft | **Cost:** 0 CP | **1/Long Rest**
 For one impossible heartbeat, cause and answer swap places. When any enemy you can perceive within 60 feet begins an Action, Bonus Action, Reaction, or movement:
 - Flash up to **60 feet** straight to the target (ignoring Difficult Terrain and Opportunity Attacks) and deliver a guaranteed-Advantage supreme *Counterstrike* with **two Counter talents** dealing **`14d10 + weapon damage`**.
-- On a failed Constitution save, the act fails and the foe is **Stunned** until its next turn ends. On a success it has Disadvantage on its next attack or check this turn, and the next attack against it before your turn has Advantage.
+- On a failed Constitution save, the act fails and the foe is **Stunned** for up to 1 minute (Constitution save at the end of each of its turns ends it). On a success it has Disadvantage on its next attack or check within 1 minute, and the next attack against it within 1 minute has Advantage.
 
 ---
 
@@ -122,14 +123,14 @@ When your prepared **Counterstrike** expires unused, you may immediately make th
 
 ### Stand in My Guard *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP
-Give up one prepared Counterstrike. Choose up to three allies in range. Until the start of your next turn each may use *Intercepting Strike* once as a Reaction without preparation or Martial Focus. Each rolls with your Counterstrike attack bonus and may intercept attacks within 30 feet of itself. A successful interception grants the protected creature `5 × PB` Temporary HP.
+Give up one prepared Counterstrike. Choose up to three allies in range. Within 1 minute each may use *Intercepting Strike* once as a Reaction without preparation or Martial Focus. Each rolls with your Counterstrike attack bonus and may intercept attacks within 30 feet of itself. A successful interception grants the protected creature `5 × PB` Temporary HP.
 
 ---
 
 ## Path Synergies & Cultivation Insights
 
 ### Path Synergies
-- **Body Refining (Rooted Answer Scripture):** Whenever your *Counterstrike* hits, gain Advantage on saves vs Grapple, Shove, Prone, and forced movement until your next turn; Unarmed Counterstrikes count as magical.
+- **Body Refining (Rooted Answer Scripture):** Whenever your *Counterstrike* hits, gain Advantage on saves vs Grapple, Shove, Prone, and forced movement for 1 minute; Unarmed Counterstrikes count as magical.
 - **Qi Cultivation (Measured Breath Scripture):** Spend **1 CP** when preparing *Counterstrike* to gain +1 trigger, keep Martial Focus on 1 Counter talent, extend *Raging Bull* by +10 ft, or add **`+key mod`** to Counterstrike damage.
 - **Spirit Awakening (Intent-Reading Scripture):** Designate 1 enemy within 30 feet—catch its hostile intent as a trigger even without physical tells (and strike spirits/astral projections cleanly).
 

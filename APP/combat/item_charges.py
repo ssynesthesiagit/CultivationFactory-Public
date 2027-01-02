@@ -87,7 +87,7 @@ def choose(ctx, bearer, choices, prompt, optional=False, *, preferred=None):
 
 
 def item_labels(items):
-    return {v.instance_id: v.data["label"] + f" ({v.data['charges']})" + (" • Brimming" if v.data["brim"] else "") for v in items}
+    return {v.instance_id: v.data["label"] + f" ({v.data['charges']})" + (" • Brimming" + f" {v.data['brim']}d10" * (v.data["brim"] > 1) if v.data["brim"] else "") for v in items}
 
 
 def choose_item(ctx, who, items, optional=False):
@@ -175,7 +175,7 @@ def charge(ctx, row):
         if small and key in gifts and rule.get("prime_on_handoff") and engine.state.current_actor_id == maker.entity_id and maker.turn_flags.get("once_per_round:handoff") != engine.state.round_number:
             if choose(ctx, maker, {"prime": "Make Brimming"}, rule["name"], True):
                 maker.turn_flags["once_per_round:handoff"] = engine.state.round_number
-                row = {**row, "brim": True}
+                row = {**row, "brim": 1}
     if not old and not row.get("shared") and len(owned) >= limit:
         old = choose_item(ctx, maker, owned)
     if old:
@@ -205,11 +205,11 @@ def _fill(ctx, row, bearer, key, name, kinds, item):
             if prior:
                 change_charge(ctx, maker, prior)
             ctx.damage_cache["primed"] = key
-            row = {**row, "brim": True}
+            row = {**row, "brim": 1}
     engine._apply_condition(maker, "condition:typed.charged." + key, ctx.source, maker.entity_id,
         expires_on=effect_expiry(ctx, row, maker, condition=True), data={
             "vessel": key, "label": name, "small": any(roles[k].get("small") for k in kinds), "charges": count, "capacity": count, "numbers": ctx.numbers,
-            "brim": bool(row.get("brim")), "worn_by": bearer.entity_id if not item else None, "shared": row.get("shared"),
+            "brim": row.get("brim", 0), "worn_by": bearer.entity_id if not item else None, "shared": row.get("shared"),
             "allows": ["stored"] if row.get("stored") else row.get("allows", sorted(allows)), "kinds": sorted(kinds),
             "grip": any(roles[k].get("grip") for k in kinds), "armor": any(roles[k].get("armor") for k in kinds), "unarmed": any(roles[k].get("unarmed") for k in kinds)})
 
@@ -220,8 +220,10 @@ def _sync_bearers(engine, source):
         sync_inside(engine, source)
 
 
-def change_charge(ctx, maker, item, delta=0, *, brim=False):
+def change_charge(ctx, maker, item, delta=0, *, brim=0):
+    """``brim``: how many d10 the vessel brims with now, never fewer than before (0: it is spent)."""
     data = item.data
+    brim = brim and max(brim, data["brim"])
     count = min(data["capacity"], data["charges"] + delta)
     if count:
         ctx.engine._update_condition_data(maker, item, {**data, "charges": count, "brim": brim}, ctx.source)
@@ -236,13 +238,13 @@ def prime(ctx, row):
     for who in default_subjects(ctx, row):
         if row.get("unused") and who.turn_flags.get("released") == current_turn_key(ctx.engine):
             continue
-        choices = [v for v in stores(ctx.engine, maker, who) if not v.data["brim"] or row.get("release")]
+        choices = [v for v in stores(ctx.engine, maker, who) if v.data["brim"] < (3 if row.get("unused") else 1) or row.get("release")]
         if item := choose_item(ctx, who, choices, optional=True):
             if row.get("release") and who.turn_flags.get("released") != current_turn_key(ctx.engine) and choose(
                     ctx, who, {"spend": row["release"]["label"], "prime": "Make Brimming"}, "Choose a benefit.") == "spend":
                 discharge(replace(ctx, actor=who, target=who, targets=[who]), row["release"], maker=maker, item=item, relay=False)
             else:
-                change_charge(ctx, maker, item, brim=True)
+                change_charge(ctx, maker, item, brim=item.data["brim"] + 1 if row.get("unused") else 1)
 
 
 def pay_item(ctx, row):
@@ -277,7 +279,7 @@ def item_effects(ctx, maker, data, row):
                           if v.data["vessel"] in carried and v.data["vessel"] != data["vessel"] and not v.data["brim"]}
                 labels = {k: "Make " + v.data["label"] + " Brimming instead of adding 1d10" for k, v in others.items()}
                 if key := choose(ctx, ctx.actor, labels, "Give up the extra die?", True):
-                    change_charge(ctx, maker, others[key], brim=True)
+                    change_charge(ctx, maker, others[key], brim=1)
                     continue
             for effect in walk_effects(effects):
                 if effect.get("saturation"):
@@ -298,19 +300,19 @@ def item_effects(ctx, maker, data, row):
     bonus = []
     if data["brim"]:
         rolls = [eff for eff in walk_effects(effects) if eff.get("saturation")]
-        options = ({"die": "Add 1d10"} if rolls else {}) | {"move": "Move 10 feet"}
+        options = ({"die": f"Add {data['brim']}d10"} if rolls else {}) | {"move": "Move 10 feet"}
         preferred = None
         if feet := row.get("brim_push"):
             from .ai_worth import preferred_effects
             options["push"] = f"Push the target {feet} feet"
             push = {"type": "forced_movement", "applies_to": "target", "distance_ft": feet}
-            die = {**rolls[0], "dice": {"count": 1, "sides": 10}, "flat": 0}
+            die = {**rolls[0], "dice": {"count": data["brim"], "sides": 10}, "flat": 0}
             preferred = preferred_effects(ctx, ctx.actor, ctx.target, {"die": {"effects": [die]}, "push": {"effects": [push]}})
         benefit = choose(ctx, ctx.actor, options, "Spend the Brimming benefit.", preferred=preferred)
         if benefit == "push":
             bonus.append(push)
         elif benefit == "die":
-            rolls[0]["dice"]["count"] += 1
+            rolls[0]["dice"]["count"] += data["brim"]
         else:
             bonus.append({"type": "rider_step", "applies_to": "self", "now": True, "no_oa": True, "distance_ft": 10})
     run_effects(ctx, effects + bonus)
@@ -381,12 +383,12 @@ def discharge(ctx, row, *, maker=None, item=None, relay=True):
         if give := choose(child, bearer, allies, "Hand over the tool? Remaining charges make it Brimming.", True):
             hand_over(replace(child, target=engine.state.actors[give]), data)
             if data["charges"] > 1:
-                change_charge(child, maker, item, brim=True)
+                change_charge(child, maker, item, brim=1)
     if data["worn_by"] and row.get("prime_other_mark") and bearer.turn_flags.get("once_per_round:prime_mark") != engine.state.round_number:
         others = [v for v in stores(engine, maker, bearer) if v.data["worn_by"] == bearer.entity_id and v is not item and not v.data["brim"]]
         if other := choose_item(child, bearer, others, optional=True):
             bearer.turn_flags["once_per_round:prime_mark"] = engine.state.round_number
-            change_charge(child, maker, other, brim=True)
+            change_charge(child, maker, other, brim=1)
     if row.get("handoff") and bearer is not child.target and choose(child, bearer, {"give": "Pass the item"}, "Hand the item to the recipient?", True):
         hand_over(child, data)
 
@@ -425,7 +427,7 @@ def pass_charge(ctx, maker, prior, start, from_target=False):
                 return
             bearer.turn_flags[flag] = engine.state.round_number
             if pick == "prime":
-                change_charge(ctx, maker, item, brim=True)
+                change_charge(ctx, maker, item, brim=1)
             else:
                 discharge(replace(ctx, actor=ally, target=ally, targets=[ally]), next(r for r in releases if r["use"] == pick),
                           maker=maker, item=item, relay=False)
@@ -499,7 +501,7 @@ def _release_answers(m):
         child = replace(ctx, actor=maker, target=bearer, targets=[bearer])
         if rule.get("restore"):
             engine._apply_condition(maker, item.condition_id, item.source_definition_id, maker.entity_id, expires_on=item.expires_on,
-                                    data={**data, "charges": min(rule["restore"], data["capacity"]), "brim": False})
+                                    data={**data, "charges": min(rule["restore"], data["capacity"]), "brim": 0})
             _sync_bearers(engine, ctx.source)
             run_effects(child, [{**attack, "with_object": data["vessel"]} for attack in rule["effects"]])
         else:
@@ -537,7 +539,7 @@ def _release(ctx, maker, ally, opening, attack, *, reaction=None, brim=False):
             return
         item = choose_item(ctx, ally, available(engine, maker, ally, button["use"]))
     if brim:
-        change_charge(ctx, maker, item, brim=True)
+        change_charge(ctx, maker, item, brim=1)
     if button:
         target = targets[selected]
         discharge(replace(ctx, actor=ally, target=target, targets=[target]), {**button["effects"][0], "reaction": reaction}, maker=maker, item=item, relay=False)
@@ -566,9 +568,9 @@ def release_now(ctx, row):
         offered = _openings(engine, maker, ally, ("bonus_action", "action"))
         key = choose(ctx, ally, {k: v[0] for k, v in offered.items()} or {"prime": "Make Brimming"}, "Choose the Release to make now.")
         if key == "prime":
-            change_charge(ctx, maker, choose_item(ctx, ally, stores(engine, maker, ally)), brim=True)
+            change_charge(ctx, maker, choose_item(ctx, ally, stores(engine, maker, ally)), brim=1)
         else:
-            _release(replace(ctx, target=ally, targets=[ally]), maker, ally, offered[key], row["attack"], brim=True)
+            _release(replace(ctx, target=ally, targets=[ally]), maker, ally, offered[key], row["attack"], brim=1)
         ally.turn_flags["released"] = made
 
 

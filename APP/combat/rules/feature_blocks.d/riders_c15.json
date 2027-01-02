@@ -101,6 +101,13 @@
    "name": "Recluse-at-Court Incarnation",
    "also": [
     {
+     "block": "mark_caps",
+     "more": {
+      "foil": 2
+     },
+     "while": "recluse_at_court_incarnation"
+    },
+    {
      "block": "weapon_training",
      "groups": [
       "improvised"

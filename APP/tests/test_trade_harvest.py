@@ -278,7 +278,7 @@ def test_a_whole_fight_against_an_ordinary_cultivator(cl):
         intent = controller.choose_primary_action(context).intent
         chosen = next(c for c in context.legal_candidates if c.candidate_id == intent.candidate_id)
         if chosen.actor_id == h.ME:
-            used.add(chosen.display_name.split(" — ")[0])
+            used.add(chosen.source_definition_id)
         engine.execute_intent(intent)
     assert engine.state.terminal_result and engine.state.round_number <= 12
-    assert len(used & {row["display_name"] for row in rows if row["owning_canonical_aspect_id"].endswith("harvesting_gathering")}) >= 2, used
+    assert sum("harvesting_gathering" in source.lower() for source in used) >= 2, used

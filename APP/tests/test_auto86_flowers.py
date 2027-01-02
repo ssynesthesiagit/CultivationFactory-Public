@@ -153,8 +153,8 @@ def _mirage_conditions(engine, actor):
 
 
 # ================================================================================================================ Soporific Pollen
-def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next_turn(tmp_path, monkeypatch):
-    """"Failed Save: Become Drowsy until the start of its next turn. While Drowsy: Speed is reduced by 10 feet; cannot
+def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_shakes_it_off(tmp_path, monkeypatch):
+    """"Failed Save: Become Drowsy for 1 minute (same save at the end of its turns). While Drowsy: Speed is reduced by 10 feet; cannot
     take Reactions; has Disadvantage on Wisdom (Perception) checks." The typing used to hand out the three consequences
     with no condition at all, and the shared Drowsy condition it moved to printed the Dreams core list instead: a
     Concentration penalty this talent does not grant, whose expiry followed the caster, and a Perception disadvantage that
@@ -186,16 +186,11 @@ def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next
     label = str((drowsy[0].data or {}).get("label") or "")
     assert "Speed -10" in label and "no Reactions" in label and "Perception" in label  # the printed While Drowsy list
     assert "Concentration" not in label, label
-    assert drowsy[0].expires_on == effect_endings.token("start", FOE, foe.turns_started + 1), drowsy[0].expires_on
     assert drowsy[0].source_actor_id == ME
     # the trigger is the area the caster made, not the talent row
     assert any(e.event_type == "PASSIVE_TRIGGERED" and (e.payload or {}).get("trigger") == "Soporific Pollen"
                for e in engine.events)
-    # every consequence of that save is timed by the creature that failed it, not by the caster
-    turn = effect_endings.token("start", FOE, foe.turns_started + 1)
-    assert [c.condition_id for c in foe.conditions.values()
-            if c.source_definition_id.endswith(FRAGRANCE) and c.expires_on != turn] == []
-    # once it is out of the Fragrance no new save lands on it, and the Drowsy is gone when its next turn starts
+    # once it is out of the Fragrance no new save lands on it, and the Drowsy goes with its first good save
     zone = _fragrance_zone(engine)
     cells = {(c.x, c.y) for c in zone.affected_cells}
     outside = [c for c in engine.legal_candidates()
@@ -204,9 +199,9 @@ def test_soporific_pollen_gives_the_printed_drowsy_until_the_creature_s_own_next
     engine = reload(tmp_path, mid)
     assert [c for c in engine.state.actors[FOE].conditions.values() if c.condition_id == "condition:typed.drowsy"]
 
-    end_turn(combat, table, mid)                      # that creature's own turn ends
-    while _engine(combat, mid).state.current_actor_id != FOE:
-        end_turn(combat, table, mid)                  # ... and its next turn starts
+    monkeypatch.undo()
+    failing_save(monkeypatch, roll=20)
+    end_turn(combat, table, mid)                      # that creature's own turn ends: this save holds
     engine = reload(tmp_path, mid)
     assert not [c for c in engine.state.actors[FOE].conditions.values() if c.condition_id == "condition:typed.drowsy"]
     assert not [c for c in engine.state.actors[FOE].conditions.values() if c.condition_id == "condition:typed.concentration_mode"]

@@ -283,12 +283,13 @@
       "type": "condition",
       "condition": "grappled",
       "applies_to": "target",
-      "duration": "until_end_of_your_next_turn"
+      "duration": "until_removed"
      },
      {
       "type": "deny_teleport",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "until_removed",
+      "parent_condition": "grappled"
      }
     ],
     "disadvantage_if_condition": "grappled"
@@ -508,8 +509,22 @@
     },
     "on_success": "suppress",
     "on_failure": "none",
-    "until": "actor_start",
-    "spares_secret": true
+    "spares_secret": true,
+    "parent_condition": "grappled",
+    "success_by": [
+     0,
+     [
+      {
+       "type": "mark",
+       "mark": "Lock",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "parent_condition": "grappled"
+      }
+     ]
+    ]
    }
   ],
   "options": [
@@ -517,18 +532,18 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "new"
+     "hold": "new",
+     "requires_state": "not marked 3 Lock"
     }
    },
    {
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "kept"
+     "hold": "kept",
+     "requires_state": "not marked 3 Lock"
     }
    }
   ]
@@ -563,17 +578,18 @@
       "type": "rider_menu",
       "id": "wrestling_meridian_crush",
       "count": 2,
-      "label": "Meridian-Crushing Clinch: choose two until the start of your next turn",
+      "label": "Meridian-Crushing Clinch: choose two as long as you hold it",
       "options": [
        {
         "id": "reactions",
-        "label": "It cannot take Reactions until the start of your next turn",
+        "label": "It cannot take Reactions",
         "effects": [
          {
           "type": "condition",
           "condition": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -589,8 +605,8 @@
            "no_bonus_actions": true
           },
           "turn_start_effects": [],
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -606,8 +622,8 @@
            "attacks_have": "DISADVANTAGE"
           },
           "turn_start_effects": [],
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -627,8 +643,8 @@
            }
           },
           "turn_start_effects": [],
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -637,11 +653,15 @@
         "label": "One movement limb disabled: Speed halved",
         "effects": [
          {
-          "type": "speed",
+          "type": "ongoing",
+          "condition": "meridian_crushed_limb",
+          "condition_label": "Meridian crushed: Speed halved",
           "applies_to": "target",
-          "halved": true,
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "rule": {
+           "speed_halved": true
+          },
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -659,12 +679,21 @@
             "somatic"
            ]
           },
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        }
       ]
+     },
+     {
+      "type": "mark",
+      "mark": "Lock",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "parent_condition": "grappled"
      }
     ]
    }
@@ -674,18 +703,18 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "new"
+     "hold": "new",
+     "requires_state": "not marked 3 Lock"
     }
    },
    {
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "kept"
+     "hold": "kept",
+     "requires_state": "not marked 3 Lock"
     }
    }
   ],
@@ -1094,23 +1123,31 @@
    "name": "Grandstanding",
    "effects": [
     {
-     "type": "save",
-     "ability": "cha",
-     "dc": "technique_save_dc",
-     "applies_to": "enemies_in_area",
-     "area": {
-      "shape": "emanation",
-      "size_ft": 10
-     },
-     "on_fail": [
+     "type": "rider_targets",
+     "range_ft": 10,
+     "hostile_only": true,
+     "requires_visibility": false,
+     "effects": [
       {
-       "type": "condition",
-       "condition": "frightened",
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
        "applies_to": "target",
-       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "frightened",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CHA",
+          "when": "end"
+         }
+        }
+       ],
+       "on_success": []
       }
-     ],
-     "on_success": []
+     ]
     }
    ]
   }
@@ -1447,59 +1484,65 @@
    ],
    "effects": [
     {
-     "type": "if_condition",
-     "condition": "grappled",
-     "effects": [
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       1,
+       8
+      ],
+      [
+       10,
+       40,
+       2,
+       8
+      ]
+     ],
+     "damage_types": [
+      "bludgeoning"
+     ],
+     "formula": "none",
+     "duration": "instant"
+    },
+    {
+     "type": "condition",
+     "condition": "prone",
+     "applies_to": "target"
+    },
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "type": "damage",
+       "type": "condition",
+       "condition": "stunned",
        "applies_to": "target",
-       "dice": {
-        "count": 1,
-        "sides": 8
+       "duration": "until_end_of_its_next_turn",
+       "repeat_save": {
+        "ability": "CON",
+        "when": "end"
        },
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         1,
-         8
-        ],
+       "duration_by_cl": [
         [
          10,
          40,
-         2,
-         8
+         "one_minute"
         ]
-       ],
-       "damage_types": [
-        "bludgeoning"
-       ],
-       "formula": "none",
-       "duration": "instant"
-      },
-      {
-       "type": "condition",
-       "condition": "prone",
-       "applies_to": "target"
-      },
-      {
-       "type": "save",
-       "ability": "con",
-       "dc": "technique_save_dc",
-       "applies_to": "target",
-       "on_fail": [
-        {
-         "type": "condition",
-         "condition": "stunned",
-         "applies_to": "target",
-         "expires_on": "END_OF_TARGET_NEXT_TURN"
-        }
-       ],
-       "on_success": []
+       ]
       }
-     ]
+     ],
+     "on_success": []
     }
-   ]
+   ],
+   "target_requires_state": "grappled"
   }
  },
  "tianxia.talent.wrestling.pin_action": {
@@ -1674,6 +1717,23 @@
     "second_while": "sovereign_grappling"
    },
    {
+    "type": "if_target_state",
+    "states": [
+     "not choked"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Lock",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "parent_condition": "grappled"
+     }
+    ]
+   },
+   {
     "type": "ongoing",
     "condition": "choked",
     "condition_label": "Choked: cannot breathe or speak",
@@ -1681,8 +1741,7 @@
     "rule": {
      "silenced": true
     },
-    "duration": "instant",
-    "expires_on": "END_OF_SOURCE_NEXT_TURN",
+    "duration": "until_removed",
     "rises": {
      "exhaustion_level": 1
     },
@@ -1694,18 +1753,18 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "new"
+     "hold": "new",
+     "requires_state": "choked|not marked 3 Lock"
     }
    },
    {
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "kept"
+     "hold": "kept",
+     "requires_state": "choked|not marked 3 Lock"
     }
    }
   ]
@@ -1738,8 +1797,17 @@
      "escape_checks": "DISADVANTAGE"
     },
     "turn_start_effects": [],
-    "duration": "instant",
-    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    "duration": "until_removed",
+    "parent_condition": "grappled"
+   },
+   {
+    "type": "mark",
+    "mark": "Lock",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "parent_condition": "grappled"
    }
   ],
   "options": [
@@ -1747,18 +1815,24 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "new"
+     "hold": "new",
+     "requires_state": [
+      "not hammerlock",
+      "not marked 3 Lock"
+     ]
     }
    },
    {
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "kept"
+     "hold": "kept",
+     "requires_state": [
+      "not hammerlock",
+      "not marked 3 Lock"
+     ]
     }
    }
   ]
@@ -1876,7 +1950,11 @@
       "type": "condition",
       "condition": "blinded",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
      }
     ],
     "on_success": []
@@ -1887,7 +1965,6 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
      "hold": "new"
     }
@@ -1896,7 +1973,6 @@
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
      "hold": "kept"
     }
@@ -2796,17 +2872,18 @@
       "type": "rider_menu",
       "id": "wrestling_joint_lock",
       "count": 1,
-      "label": "Joint-Locking Scripture: choose one until the start of your next turn",
+      "label": "Joint-Locking Scripture: choose one as long as you hold it",
       "options": [
        {
         "id": "reactions",
-        "label": "It cannot take Reactions until the start of your next turn",
+        "label": "It cannot take Reactions",
         "effects": [
          {
           "type": "condition",
           "condition": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -2822,8 +2899,8 @@
           "rule": {
            "weapon_attacks_have": "DISADVANTAGE"
           },
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -2842,8 +2919,8 @@
            }
           },
           "turn_start_effects": [],
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        },
@@ -2861,12 +2938,21 @@
             "two-handed"
            ]
           },
-          "duration": "instant",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "until_removed",
+          "parent_condition": "grappled"
          }
         ]
        }
       ]
+     },
+     {
+      "type": "mark",
+      "mark": "Lock",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "parent_condition": "grappled"
      }
     ],
     "on_success": [
@@ -2884,18 +2970,18 @@
     "label": "Establish the Hold",
     "economy": "bonus_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "new"
+     "hold": "new",
+     "requires_state": "not marked 3 Lock"
     }
    },
    {
     "label": "Work the Hold",
     "economy": "no_action",
     "target": {
-     "any_side": true,
      "requires_condition": "grappled",
-     "hold": "kept"
+     "hold": "kept",
+     "requires_state": "not marked 3 Lock"
     }
    }
   ],

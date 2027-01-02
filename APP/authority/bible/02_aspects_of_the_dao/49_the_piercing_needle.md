@@ -27,7 +27,7 @@
 ## Base Abilities
 
 ### Piercing Needle Training & Feint
-- **Feint (Action; becomes a Bonus Action with *Expert Feint* or automatically at CL 5+):** Choose one creature within your reach (or 30 feet once you have *Vacuum Cut*). You create a sharp micro-opening—granting **yourself Advantage** on your next attack roll against that creature before the end of your turn.
+- **Feint (Action; becomes a Bonus Action with *Expert Feint* or automatically at CL 5+):** Choose one creature within your reach (or 30 feet once you have *Vacuum Cut*). You create a sharp micro-opening—granting **yourself Advantage** on your next attack roll against that creature within 1 minute.
 - **Graceful Footwork *(Footwork)*:** Once per turn when you hit a creature you Feinted, move **5–10 feet** without provoking Opportunity Attacks from it.
 
 ### Fatal Thrust
@@ -45,6 +45,8 @@ Drive your point straight through the seam in its guard:
 ## Mortal Realm Talents (CL 1+)
 
 ### Exploit Talents *(Apply 1 Exploit per Fatal Thrust)*
+**The seam:** An Exploit leaves a seam in the creature's guard for 1 minute. Every further Exploit you drive into it there finds the same seam: it lasts 1 minute instead of its short time, with a new Constitution save at the end of each of the creature's turns.
+
 - **Ankle Strike:** Dex save or target falls **Prone** and its Speed is reduced by **10 feet** until the end of its next turn.
 - **Arm Strike:** Str or Con save (target's choice) or it drops one held weapon/focus (or has **Disadvantage** on its next attack roll if it cannot drop it).
 - **Chest Strike:** Con save or target becomes **Poisoned** (winded/nauseated) until the start of your next turn (creatures without a vulnerable chest/breath-core are immune).
@@ -54,15 +56,15 @@ Drive your point straight through the seam in its guard:
 - **Leg Slash:** Every Speed the target has is **halved** until the start of your next turn (creatures without vulnerable limbs/joints are immune).
 - **Repositioning Strike:** Slide a target no more than one size larger than you **5 feet** to another unoccupied space within your reach (no Opportunity Attacks).
 - **Skewer *(Expend Focus)*:** Apply **two different Exploits** you know to the same *Fatal Thrust* hit instead of one.
-- **To the Hilt *(Expend Focus)*:** For **`½ PB` rounds** (rounded up), the target **loses Resistance to Bludgeoning, Piercing, and Slashing** damage (does not suppress Immunity).
-- **Wide Open:** Choose one ally—the next attack roll that ally makes against the target before the start of your next turn has **Advantage**.
+- **To the Hilt *(Expend Focus)*:** For **1 minute**, the target **loses Resistance to Bludgeoning, Piercing, and Slashing** damage (does not suppress Immunity).
+- **Wide Open:** Choose one ally—the next attack roll that ally makes against the target within 1 minute has **Advantage**.
 
 ### Feint, Guard & Footwork Talents
 - **Expert Feint *(Feint)*:** Perform **Feint** as a **Bonus Action** from CL 1 onward.
 - **Fatal Opening *(Feint)*:** Attacks made with Advantage granted by your own *Feint* score a **Critical Hit on 19–20**.
 - **Double Feint *(Feint, 1 Stamina/CP)*:** Your *Feint* grants Advantage on **all** your attacks against the target until the end of your turn.
 - **Fencing Focus *(Feint)*:** After performing a *Feint* against a valid enemy or winning a Disarm attempt, use a **Bonus Action** to **regain Martial Focus**.
-- **Greater Feint *(Feint, Expend Focus)*:** When you *Feint*, target makes a Wisdom save: **Fail** = the **first attack roll made by every ally** against it before the end of your next turn has **Advantage**.
+- **Greater Feint *(Feint, Expend Focus)*:** When you *Feint*, target makes a Wisdom save: **Fail** = the **first attack roll made by every ally** against it within 1 minute has **Advantage**.
 - **Parry and Riposte *(Guard, Reaction)*:** When hit by a melee attack while holding a Needle weapon, add **`+PB` to AC** against that attack (or reduce damage by `1d10 + DEX + PB`, `2d10` CL 5, `3d10` CL 10, `4d10` CL 15, if it still hits). If the attack misses or deals 0 damage, immediately make **one melee attack** back against the attacker.
 - **Bind Weapon *(Guard)*:** When you win a Disarm attempt, bind the enemy's weapon, hand, or natural limb to your blade instead of knocking it away: while bound, the target is **Grappled** and cannot attack with the bound weapon/limb until it escapes.
 - **Traitorous Blade *(Guard)*:** When you win a Disarm with a free hand, immediately catch the disarmed weapon and (if desired) make **1 Bonus Action attack** with it.
@@ -78,8 +80,8 @@ Drive your point straight through the seam in its guard:
 
 ### Exploit, Feint & Footwork Evolutions
 **Prerequisite:** CL 5+
-- **Lung-Pierce *(Exploit, 1 Stamina/CP)*:** On a *Fatal Thrust* hit, Con save or target cannot speak/use Verbal components, loses Reactions, and rolls Concentration saves with **Disadvantage** until the start of your next turn.
-- **Vital Point *(Exploit, 2 Stamina/CP)*:** Maximize your *Fatal Thrust* bonus dice (`+12` Foundation, `+18` Core, `+24` Nascent) and target takes **`PB` Bleed** at the start of its next turn.
+- **Lung-Pierce *(Exploit, 1 Stamina/CP)*:** On a *Fatal Thrust* hit, Con save or target cannot speak/use Verbal components, loses Reactions, and rolls Concentration saves with **Disadvantage**, for up to 1 minute, with a new save at the end of each of its turns that ends it all.
+- **Vital Point *(Exploit, 2 Stamina/CP)*:** Maximize your *Fatal Thrust* bonus dice (`+12` Foundation, `+18` Core, `+24` Nascent) and target takes **`PB` Bleed** at the start of each of its turns for 1 minute or until it is healed.
 - **Three-Step Feint *(Feint, Prereq: Expert Feint)*:** When you *Feint* as a Bonus Action, Feint up to **two enemies** within reach simultaneously (each resolves saves separately).
 - **Crane-Wing Advance *(Footwork)*:** Move up to **15 feet** with *Footwork*; ending within 5 feet of a creature prevents it from making Opportunity Attacks against you for the rest of the turn.
 - **Returning Point *(Footwork)*:** 1/turn on a Needle hit with Advantage or against a Feinted foe, step **5 ft** without provoking.
@@ -91,7 +93,7 @@ Drive your point straight through the seam in its guard:
 - **Needle-Catching Reversal *(Guard, Prereq: Parry and Riposte)*:** When *Parry and Riposte* causes the triggering attack to miss or deal 0 damage, **regain Martial Focus** after your riposte.
 - **Three-Point Flurry (Action, 2 Stamina/CP):** Make **3 rapid Needle thrusts** against one Feinted target (applying *Fatal Thrust* once, and each subsequent hit deals `+PB` cumulative Piercing).
 - **Flash-Point Lunge (Action, 2 Stamina/CP):** Dash **30 feet** in a straight line (no Opportunity Attacks) and deliver a *Fatal Thrust* at the end—moving at least 15 feet grants automatic **Advantage** and **`+2d6` Piercing** (`3d6` CL 10, `4d6` CL 15).
-- **Thread the Armor (2 Stamina/CP on hit):** Ignore shields/armor bonuses (`−3` effective AC for that thrust) and inflict **`−2 AC`** until the start of your next turn.
+- **Thread the Armor (2 Stamina/CP on hit):** Ignore shields/armor bonuses (`−3` effective AC for that thrust) and inflict **`−2 AC`** for 1 minute.
 
 ---
 
@@ -107,14 +109,14 @@ Every twitch, inhale, and weight-shift inside your court becomes glaringly trans
 ### Core Needle Arts
 **Prerequisite:** CL 10+
 - **Meridian-Sealing Bind *(Guard, Prereq: Bind Weapon)*:** When a bound foe fails to escape *Bind Weapon*, choose one until the bind ends: **no Reactions**, **Disadvantage** attacking anyone other than you, or **`−2` to Concentration saves**.
-- **Shadow Strike *(Exploit)*:** On a *Fatal Thrust* hit, Con save or the target suffers **1 temporary level of Exhaustion** for **`½ PB` rounds** (max 1 stack from this talent).
-- **Soul Strike *(Exploit, Expend Focus)*:** On a *Fatal Thrust* hit, Wisdom save or target suffers **`−2` to all saving throws** for **`PB` rounds**.
-- **Bleed Air *(Exploit, CL 11+, Expend Focus)*:** Against a Bloodied/injured foe, Con save: **Fail** = roll `1d4`; after that many rounds (or immediately if hit by another *Fatal Thrust* sooner), its breath collapses—it takes **`5d8` Piercing/Force** and is **Incapacitated** until the start of its next turn.
+- **Shadow Strike *(Exploit)*:** On a *Fatal Thrust* hit, Con save or the target suffers **1 temporary level of Exhaustion** for **1 minute** (max 1 stack from this talent).
+- **Soul Strike *(Exploit, Expend Focus)*:** On a *Fatal Thrust* hit, Wisdom save or target suffers **`−2` to all saving throws** for **1 minute**.
+- **Bleed Air *(Exploit, CL 11+, Expend Focus)*:** Against a Bloodied/injured foe, Con save: **Fail** = roll `1d4`; after that many rounds (or immediately if hit by another *Fatal Thrust* sooner), its breath collapses—it takes **`5d8` Piercing/Force** and is **Incapacitated** for up to 1 minute, with a new save at the end of each of its turns.
 - **Vacuum Slice *(Realm Evolution, CL 11+, Prereq: Vacuum Cut, Bonus Action)*:** Replace a single-target *Vacuum Cut* with a **30-foot-long, 5-foot-wide line**—make one attack roll against every enemy in the line.
 - **Seven-Star Piercing Line (Action, 60-ft line, 5 ft wide, 5 Stamina/CP):** Flash through a 60-ft line of enemies (Dex save: `8d8 + key mod` Piercing + Force, half on save) and apply one *Exploit* to each enemy that fails.
-- **Sever the Guard (2 Stamina/CP on *Fatal Thrust*):** Dispel an enemy's Dodge, Guard stance, Shield spell, or non-Secret Barrier until the start of your next turn and add **`+3d8` Force**.
+- **Sever the Guard (2 Stamina/CP on *Fatal Thrust*):** Dispel an enemy's Dodge, Guard stance, Shield spell, or non-Secret Barrier for 1 minute and add **`+3d8` Force**.
 - **Heart-Needle Counter (Reaction when enemy within 30 ft casts or attacks, 4 Stamina/CP):** Interrupt with an instant *Vacuum Cut* *Fatal Thrust*—on a hit, Con save or the triggering attack has Disadvantage (or spell/technique loses Concentration).
-- **Phantom Feint (Bonus Action, 3 Stamina/CP):** Flash **25 feet** to any flanking angle around an enemy; your next *Fatal Thrust* ignores **all Cover and Resistance**.
+- **Phantom Feint (Bonus Action, 3 Stamina/CP):** Flash **25 feet** to any flanking angle around an enemy; your next *Fatal Thrust* within 1 minute ignores **all Cover and Resistance**.
 
 ---
 
@@ -130,11 +132,11 @@ Strip away every wasted inch of movement until your stance itself cuts the air (
 
 ### Sovereign Duelist Techniques
 **Prerequisite:** CL 15+
-- **Empty Hand, Open Meridian *(Exploit, Expend Focus)*:** On a *Fatal Thrust* hit, Con save: **Fail** = until the end of your next turn, the target **cannot regain HP** and **cannot regain CP** or other active resources.
+- **Empty Hand, Open Meridian *(Exploit, Expend Focus)*:** On a *Fatal Thrust* hit, Con save: **Fail** = for 1 minute, the target **cannot regain HP** and **cannot regain CP** or other active resources.
 - **Heart-Stopping Reversal *(Guard, Prereq: Parry and Riposte, Reaction, Expend Focus, 1/LR)*:** When damage from a creature you can see would drop you to **0 HP**, drop to **1 HP** instead and immediately make **one riposte *Fatal Thrust*** against that attacker (via *Vacuum Cut* if within range).
 - **No Space Between Thought and Steel *(Realm Evolution, Prereq: Vacuum Cut)*:** Increase *Vacuum Cut* reach to **60 feet** (`90 ft` in Domain/Zenith), and once per turn freely draw or swap a Needle weapon as part of the attack even if your hands were empty.
 - **Needle Through Ten Thousand Guards *(Realm Evolution, Action, Expend Focus, 1/LR)*:** Move up to your full Speed without Opportunity Attacks, striking up to **`PB` enemies** passed within reach—each suffers a full Needle attack with automatic **Advantage** and **`+4d8` Piercing/Force** plus one *Exploit*.
-- **Needle Through Ten Thousand Shields *(Action, 90 ft, 8 Stamina/CP)*:** Drive a hair-thin line straight through Barriers and cover (Dex save: **`12d10` Piercing + Force**, half on save; destroys non-Secret Barriers in its path and inflicts **Stunned** for 1 round on fail).
+- **Needle Through Ten Thousand Shields *(Action, 90 ft, 8 Stamina/CP)*:** Drive a hair-thin line straight through Barriers and cover (Dex save: **`12d10` Piercing + Force**, half on save; destroys non-Secret Barriers in its path and inflicts **Stunned** on fail for up to 1 minute, with a new Constitution save at the end of each of its turns).
 - **Zero-Distance Execution *(Action, 60 ft, 9 Stamina/CP)*:** Flash directly behind a Feinted or Bloodied enemy within 60 feet: automatic **Advantage** thrust dealing **`12d10 + key mod` Piercing** (`+4d10` if Bloodied, plus two Exploits).
 - **Unanswerable Riposte *(Reaction, 6 Stamina/CP, 1/SR)*:** Parry any single-target melee, ranged, or technique attack completely (**0 damage**) and instantly return a **guaranteed-hit** *Fatal Thrust* + *Vital Point*.
 
@@ -146,7 +148,7 @@ Strip away every wasted inch of movement until your stance itself cuts the air (
 **Prerequisite:** CL 17+, *Zero-Motion Duelist Zenith*, GM approval | **Action** | **Range:** Your full Speed (up to 120 ft) | **Cost:** Expend Martial Focus | **1/Week**
 You see the single structural flaw uniting an enemy's stance, armor, Qi, and destiny—and pass through it in one heartbeat:
 - Surge up to your **full Speed** (ignoring Difficult Terrain, Barriers, and Opportunity Attacks) to end adjacent to one target, then deliver **one supreme thrust** (automatic **Critical Hit on 15–20**, automatic **Advantage**, ignoring shields, Cover, AC reactions, and Piercing/Force Resistance).
-- **Hit:** Deal **`16d10 + key mod` Piercing + Force** (strictly single-target lethal precision), apply **three different Exploits you know** simultaneously at no cost (each uses its own printed effect, and any save it calls for is still rolled), strip all non-Secret defensive buffs, and force a Constitution save or **Stun** the target until the end of your next turn (and inflict *Empty Hand, Open Meridian* for 2 rounds).
+- **Hit:** Deal **`16d10 + key mod` Piercing + Force** (strictly single-target lethal precision), apply **three different Exploits you know** simultaneously at no cost (each uses its own printed effect, and any save it calls for is still rolled), strip all non-Secret defensive buffs, and force a Constitution save or **Stun** the target for up to 1 minute, with a new save at the end of each of its turns (and inflict *Empty Hand, Open Meridian* for 1 minute).
 - **Miss:** Still slices through the target's balance—dealing **half of the hit damage** (`16d10 + key mod` halved, rounded down) and stripping its Reactions, Shields, and Guard stances until the start of your next turn.
 
 ---
@@ -161,7 +163,7 @@ You see the single structural flaw uniting an enemy's stance, armor, Qi, and des
 
 ### Offer the Wrist *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** a creature you Feinted since the start of your last turn makes a melee attack against an ally within your reach | **Cost:** 5 CP
-Catch its weapon on your point. The attacker makes a **Dexterity save**. On a failure the attack misses and you **Grapple** the attacker as with *Bind Weapon* until the start of your next turn. On a success your ally gains `+PB` AC against the attack.
+Catch its weapon on your point. The attacker makes a **Dexterity save**. On a failure the attack misses and you **Grapple** the attacker as with *Bind Weapon* until it escapes. On a success your ally gains `+PB` AC against the attack.
 
 ---
 

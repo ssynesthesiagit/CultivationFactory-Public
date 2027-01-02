@@ -183,7 +183,7 @@ test('the tooltip says what the ground does to you', () => {
   const asFoe = zoneTooltip(ash, zoneLook(ash), {round: 1, foe: true}).lines;
   assert.ok(asFoe.includes('Difficult terrain for you'));
   assert.ok(asFoe.some(line => line.startsWith('Soot in the Lungs: Entering it or starting a turn in it (you')
-    && line.includes('Constitution save DC 16: A Smothered creature cannot take Reactions')
+    && line.includes('Constitution save DC 16: For 1 minute a Smothered creature cannot take Reactions')
     && line.includes("take Reactions on a success")));
   assert.ok(asFoe.some(line => line.startsWith('Moving more than 10 ft through it (you') && line.includes('take Reactions')));
   const asOwner = zoneTooltip(ash, zoneLook(ash), {round: 1, foe: false}).lines;

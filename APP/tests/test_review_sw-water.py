@@ -326,10 +326,11 @@ def test_thousand_faced_wax_sovereign_costs_four():
 
 
 def test_sovereign_seal_of_the_chosen_shape_reaches_sixty_feet_costs_four_and_needs_concentration():
-    _, engine = _fight("wax", ["tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent"], foe_at=(14, 6))
-    qi = _qi(engine)
-    _do(engine, "Sovereign Seal of the Chosen Shape: Shape of Truth", target=FOE)
-    assert qi - _qi(engine) == 4 and _focused(engine) and _kinds(engine, 0, "SAVE_ROLLED")
+    for shape, focused in (("Stillness", True), ("Truth", False)):  # the Shape of Truth alone lasts without Concentration
+        _, engine = _fight("wax", ["tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent"], foe_at=(14, 6))
+        qi = _qi(engine)
+        _do(engine, "Sovereign Seal of the Chosen Shape: Shape of " + shape, target=FOE)
+        assert qi - _qi(engine) == 4 and bool(_focused(engine)) == focused and _kinds(engine, 0, "SAVE_ROLLED"), shape
 
 
 def test_waxen_city_is_made_within_a_hundred_and_twenty_feet_costs_five_and_gives_a_hostile_no_temporary_hit_points():
@@ -393,16 +394,17 @@ def test_candle_procession_costs_one():
 
 
 def test_adhesive_pool_holds_a_creature_that_fails_its_strength_save():
-    # "must succeed on a Strength saving throw or have its Speed reduced to 0 until the start of its next turn": the save had no
-    # consequence before.
+    # "must succeed on a Strength saving throw or have its Speed reduced to 0" for up to a minute: the save had no consequence
+    # before.
     _, engine = _fight("wax", ["tianxia.talent.wax.adhesive_pool_mold_talent"], foe_at=(5, 6))
     _cast(engine, "Mold Wax: Soft Spread")
     assert not _speed_modifiers(engine.state.actors[FOE])
     zones.on_turn_start(engine, engine.state.actors[FOE])
-    assert [value for value, _ in _speed_modifiers(engine.state.actors[FOE])] == [-30]
+    assert engine._effective_speed(engine.state.actors[FOE]) == 0
     _, engine = _fight("wax", ["tianxia.talent.wax.adhesive_pool_mold_talent"], foe_at=(5, 6), dc=PASSES)
     _cast(engine, "Mold Wax: Soft Spread")
-    assert not _speed_modifiers(engine.state.actors[FOE])
+    zones.on_turn_start(engine, engine.state.actors[FOE])
+    assert engine._effective_speed(engine.state.actors[FOE]) == 30
 
 
 # ---- weapons -----------------------------------------------------------------------------------------------------------------

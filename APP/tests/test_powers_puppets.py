@@ -95,3 +95,11 @@ def test_a_puppet_takes_the_blow(talent, attack, marks, owner_loses, puppet_lose
     engine._resolve_attack_spec(enemy, owner, spec, intent, source_definition_id="test:attack", attack_index=1)
     assert (owner.maximum_hp - owner.current_hp, vessel.maximum_hp - vessel.current_hp) == (owner_loses, puppet_loses)
     assert (owner.position, vessel.position) == (before[::-1] if swapped else before)
+
+
+def test_the_puppet_itself_holds_what_it_grasps():
+    engine, _owner, enemy, vessel = _fight(P + "control_grapple_swarms#grasping_marionette", puppet=(9, 6), foe=(8, 6))
+    script(engine, [1])
+    _use(engine, "Grasping Marionette")
+    hold = next(held for held in enemy.conditions.values() if held.condition_id == "condition:typed.grappled")
+    assert hold.source_actor_id == vessel.entity_id  # so it lasts far from the owner, and ends with the puppet

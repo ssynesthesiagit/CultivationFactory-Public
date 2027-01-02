@@ -142,7 +142,45 @@
    "kind": "instant"
   },
   "target": null,
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "self",
+    "walked_ft": 20,
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Winded",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "to": "actor",
+    "actor": [
+     "marked Winded",
+     "unmoved"
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Winded",
+      "all": true,
+      "anyone": true,
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
  },
  "TAL_ATHLETICS_THE_STEP_TAKEN_BEFORE_INTENTION": {
   "activation": {
@@ -687,7 +725,19 @@
         "type": "condition",
         "condition": "dizzy",
         "applies_to": "target",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Winded",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
        }
       ]
      }
@@ -730,13 +780,16 @@
        "next": true,
        "vs": true
       },
-      "duration": "until_end_of_turn"
+      "duration": "one_minute"
      },
      {
-      "type": "next_attack_damage",
-      "applies_to": "target",
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "damage",
       "amount": "pb",
-      "duration": "until_end_of_turn"
+      "consume": "next",
+      "vs": "target",
+      "duration": "one_minute"
      }
     ]
    }
@@ -1519,7 +1572,11 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
        }
       ],
       "on_success": [

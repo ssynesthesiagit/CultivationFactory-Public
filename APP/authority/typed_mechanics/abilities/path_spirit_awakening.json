@@ -509,7 +509,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    },
@@ -530,7 +530,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "until_end_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -603,7 +603,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "kindled",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }

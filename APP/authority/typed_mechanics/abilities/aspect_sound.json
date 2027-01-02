@@ -11,7 +11,67 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.sound"
+    ],
+    "subject": "marked Resonance",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "exclude_first": true,
+      "within_ft_of_first": 10,
+      "range_ft": null,
+      "sight": false,
+      "requires_state": [
+       "marked Resonance"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "thunder"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "exclude_first": true,
+      "within_ft_of_first": 10,
+      "range_ft": null,
+      "sight": false,
+      "requires_state": [
+       "not marked Resonance"
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "TAL_SOUND_CARRYING_BELL": {
   "activation": {
@@ -135,7 +195,7 @@
       "mark": "Harmonic Weakness",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -309,7 +369,7 @@
             "type": "condition",
             "condition": "deafened",
             "applies_to": "target",
-            "duration": "until_start_of_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -324,7 +384,7 @@
              "next": true
             },
             "on": "next Concentration saving throw",
-            "duration": "until_start_of_next_turn"
+            "duration": "one_minute"
            }
           ]
          },
@@ -336,7 +396,7 @@
             "name": "rings_out",
             "label": "Ringing: cannot hide by sound",
             "applies_to": "target",
-            "duration": "until_start_of_next_turn",
+            "duration": "one_minute",
             "rule": {
              "hiding_denied": [
               "sound_reliance"
@@ -354,7 +414,7 @@
       "mark": "Resonance",
       "applies_to": "target",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      },
      {
@@ -582,7 +642,7 @@
        "mark": "Resonance",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_your_next_turn"
+        "kind": "one_minute"
        }
       }
      ]
@@ -599,7 +659,7 @@
        "mark": "Resonance",
        "applies_to": "target",
        "duration": {
-        "kind": "until_end_of_your_next_turn"
+        "kind": "one_minute"
        }
       }
      ]
@@ -829,23 +889,31 @@
       "result": "failed its Wisdom saving throw",
       "options": [
        {
-        "label": "Frightened of you until the start of your next turn",
+        "label": "Frightened of you for up to 1 minute",
         "effects": [
          {
           "type": "condition",
           "applies_to": "target",
           "condition": "frightened",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          }
         ]
        },
        {
-        "label": "No Reactions until the start of your next turn",
+        "label": "No Reactions for up to 1 minute",
         "effects": [
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
          }
         ]
        }
@@ -1254,14 +1322,18 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "mark",
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -1338,14 +1410,18 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        },
        {
         "type": "mark",
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -1586,7 +1662,7 @@
             "applies_to": "target",
             "mark": "Resonance",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            },
            {
@@ -1801,7 +1877,11 @@
           "type": "condition",
           "condition": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "CON",
+           "when": "end"
+          }
          }
         ]
        },
@@ -1813,24 +1893,34 @@
           "type": "speed",
           "applies_to": "target",
           "flat": -10,
-          "duration": "until_end_of_next_turn"
+          "duration": "one_minute"
          }
         ]
        },
        {
         "id": "resonance",
-        "label": "Resonance lasts to the end of your next turn",
+        "label": "One more enemy within 10 feet gains Resonance",
         "effects": [
          {
-          "type": "if_marked",
-          "mark": "Resonance",
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "choose": false,
+          "prefer": "nearest",
+          "exclude_first": true,
+          "within_ft_of_first": 10,
+          "range_ft": null,
+          "sight": false,
+          "requires_state": [
+           "not marked Resonance"
+          ],
           "effects": [
            {
             "type": "mark",
             "mark": "Resonance",
             "applies_to": "target",
             "duration": {
-             "kind": "until_end_of_your_next_turn"
+             "kind": "one_minute"
             }
            }
           ]
@@ -1891,7 +1981,7 @@
         "group": "attack"
        }
       },
-      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ],
     "on_success": []
@@ -2221,7 +2311,7 @@
           "mark": "Resonance",
           "applies_to": "target",
           "duration": {
-           "kind": "until_end_of_your_next_turn"
+           "kind": "one_minute"
           }
          }
         ],
@@ -2334,7 +2424,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -2416,7 +2506,7 @@
         "mark": "Resonance",
         "applies_to": "target",
         "duration": {
-         "kind": "until_end_of_your_next_turn"
+         "kind": "one_minute"
         }
        }
       ],
@@ -2504,7 +2594,11 @@
       "type": "condition",
       "condition": "silenced",
       "applies_to": "target",
-      "duration": "until_end_of_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -2697,8 +2791,12 @@
        "on_fail": [
         {
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "type": "reaction_denied"
+         "duration": "one_minute",
+         "type": "reaction_denied",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [],
@@ -2717,11 +2815,16 @@
        "on": "",
        "on_fail": [
         {
+         "type": "state",
          "applies_to": "target",
-         "distance_ft": 10,
-         "duration": "until_start_of_next_turn",
-         "flat": -10,
-         "type": "speed"
+         "name": "slowed",
+         "label": "Rattled bones: Speed 10 feet lower",
+         "speed_delta": -10,
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [],
@@ -2740,18 +2843,18 @@
        "on": "",
        "on_fail": [
         {
+         "type": "state",
          "applies_to": "target",
-         "duration": "until_start_of_next_turn",
-         "on": "Concentration",
-         "roll_target": {
-          "kind": "concentration",
-          "next": false,
-          "preview": {
-           "group": "concentration saving throws",
-           "kind": "save"
-          }
+         "name": "rattled_meridians",
+         "label": "Rattled meridians: Disadvantage on Concentration saving throws",
+         "rule": {
+          "concentration_mode": "DISADVANTAGE"
          },
-         "type": "disadvantage"
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "CON",
+          "when": "end"
+         }
         }
        ],
        "on_success": [],
@@ -2890,7 +2993,7 @@
     "id": "sound_shatter_vessel",
     "words": {
      "Shrapnel": "If the object is destroyed, enemies within 5 feet of it take 1d8 shrapnel damage.",
-     "Deafened": "If the object is destroyed, enemies within 5 feet of it are Deafened until the end of your next turn."
+     "Deafened": "If the object is destroyed, enemies within 5 feet of it are Deafened for 1 minute."
     },
     "name": "Shatter Vessel",
     "count": 1,
@@ -2942,7 +3045,7 @@
        "type": "condition",
        "applies_to": "target",
        "condition": "deafened",
-       "duration": "until_end_of_your_next_turn",
+       "duration": "one_minute",
        "menu": "sound_shatter_vessel",
        "option": "Deafened"
       }
@@ -3584,7 +3687,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "stunned",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -3747,7 +3854,11 @@
         "condition": "stunned",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -3891,7 +4002,11 @@
         "condition": "stunned",
         "distance_ft": 0,
         "on": "",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
        }
       ],
       "on_success": [
@@ -4133,7 +4248,7 @@
       "applies_to": "enemies_in_area",
       "mark": "Resonance",
       "duration": {
-       "kind": "until_end_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -4229,7 +4344,7 @@
       "condition": "deafened",
       "distance_ft": 0,
       "on": "",
-      "duration": "until_start_of_next_turn"
+      "duration": "one_minute"
      }
     ],
     "on_success": [
@@ -4523,11 +4638,10 @@
          "kind": "check",
          "checks": [
           "Stealth"
-         ],
-         "next": true
+         ]
         },
         "on": "Stealth",
-        "duration": "until_end_of_your_next_turn"
+        "duration": "one_minute"
        }
       ],
       "exclude_first": true
@@ -4573,7 +4687,7 @@
       "mark": "Harmonic Weakness",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "one_minute"
       }
      }
     ]
@@ -4648,14 +4762,16 @@
    "kind": "self"
   },
   "duration": {
-   "kind": "until_end_of_current_turn"
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
   },
   "effects": [
    {
     "type": "state",
     "name": "clap_in_the_dark",
     "applies_to": "self",
-    "duration": "until_end_of_current_turn",
+    "duration": "one_minute",
     "rule": {
      "senses": {
       "blindsight": 30

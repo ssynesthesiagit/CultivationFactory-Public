@@ -18,6 +18,7 @@
 ## Core Poison Rules
 
 - **Dose Marks:** Toxic residue clinging to a wound, breath, or aura. A target can hold up to **`PB` Dose Marks** from you (max 1 gained per turn, lasts 1 minute). Spend Dose Marks to fuel bursts, delayed triggers, and deeper toxins.
+- **It Is Already in the Blood:** Your **Poisoned** lasts 1 minute, with a Constitution save at the end of each of the creature's turns. Each failed save leaves another **Dose Mark**. It gets no save while it stands in your *Toxic Cloud* or Domain.
 - **Toxin Burden:** Deeply lodged poison (up to **`PB` Burden** per target; lasts until Long Rest or successful antidote treatment). Bridges combat toxins into lasting attrition.
 - **Antidote Profiles:** Created via *Appraise the Venom* (maintain up to **`PB` Profiles** until Long Rest). Empowers *Antidote Art*, *Counterdoses*, and *Black Antidote Method*.
 - **Ingrained Toxins:** Lingering cultivation poisons (max 1 per creature from you). Requires Dose Marks or Toxin Burden to implant and is answerable by Life, Alchemy, or Poison antidotes.
@@ -38,7 +39,7 @@ Launch venomous Qi, corrosive spit, poisoned needles, or a coated strike (**Cult
 - **Foundation (CL 5–9):** `2d8 + key mod` Poison or Acid
 - **Core Formation (CL 10–14):** `3d8 + key mod` Poison or Acid
 - **Nascent Soul (CL 15–19):** `4d8 + key mod` Poison or Acid
-- **Venom Secondary Effect:** On a hit, target makes a Con save or gains **1 Dose Mark** (and suffers **Poisoned** until the start of its next turn on a failed save by 5+ or when spending 1 CP).
+- **Venom Secondary Effect:** On a hit, target makes a Con save or gains **1 Dose Mark** (and is **Poisoned** on a failed save by 5+ or when spending 1 CP).
 
 ### Ingrain the Toxin
 **Action** | **Range:** 60 ft *(Touch for Body Refining)* | **Cost:** 2 CP
@@ -50,12 +51,12 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 
 - **Antidote Art (1 CP on *Appraise the Venom*):** End **Poisoned** from ordinary venom, grant an immediate repeat save vs a Toxin Effect, remove 1 Dose Mark, neutralize tainted food/weapon, or grant Advantage on the next poison save for 1 hour.
 - **Coated Weapon (Bonus Action, 1 min, 1 CP):** Coat one weapon, unarmed strike, or 10 ammo pieces—once per turn on a hit, add **`+PB` Poison or Acid** and force a Con save or apply **1 Dose Mark**.
-- **Numbing Dose (1 CP when target fails save vs *Deliver the Dose*):** Until the start of your next turn, target's **Speed is reduced by 10 feet** and it **cannot take Reactions** (`-5 ft` Speed even if it saved).
-- **Venomous Strike (1/turn on Poison/coated hit, 1 CP):** Add **`+1d6` Poison/Acid** (`+2d6` CL 10, `+3d6` CL 15) and Con save or **Poisoned** until the start of its next turn (Disadvantage on next attack even on save).
+- **Numbing Dose (1 CP when target fails save vs *Deliver the Dose*):** For 1 minute, target's **Speed is reduced by 10 feet** (`-5 ft` Speed even if it saved) and it **cannot take Reactions** (Constitution save at the end of each of its turns gives them back).
+- **Venomous Strike (1/turn on Poison/coated hit, 1 CP):** Add **`+1d6` Poison/Acid** (`+2d6` CL 10, `+3d6` CL 15) and Con save or **Poisoned** (on a save, Disadvantage on its next attack within 1 minute).
 - **Poison Sense:** Passively detect obvious poison, venom wounds, tainted food/air, and toxic residues within **30 feet**.
 - **Bitter Trace:** Forego the saving throw secondary effect on *Deliver the Dose* to place **1 subtle Dose Mark automatically on a hit** (undetected without diagnosis).
 - **Mild Inoculation:** At Initiative give yourself or one ally Advantage on the next poison save. *Appraise the Venom* grants them Poison Resistance for 1 hour.
-- **Irritating Dust (Action, 30 ft, 10-ft radius, 1 CP):** Con save or enemies lose **Reactions** and suffer Disadvantage on Perception until the start of your next turn.
+- **Irritating Dust (Action, 30 ft, 10-ft radius, 1 CP):** Con save or enemies lose **Reactions** and suffer Disadvantage on Perception for 1 minute (Con save at the end of each of their turns ends both).
 
 ---
 
@@ -63,13 +64,13 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 
 ### Toxic Cloud, Paralytic Dose & Corrosive Dose
 **Prerequisite:** CL 5+
-- **Toxic Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 3 CP):** Enemies entering or starting their turn inside make a Con save or take **`4d8` Poison/Acid** (`5d8` CL 10, `7d8` CL 15) and become **Poisoned** until the start of their next turn (half damage on save).
-- **Paralytic Dose (2 CP on failed save vs *Deliver the Dose*):** Target's **Speed becomes 0**, it **cannot take Reactions**, and it has **Disadvantage on Dexterity saves** until the start of your next turn (1 CP if the hit already spent CP).
-- **Corrosive Dose (2 CP on a Poison/Acid technique hit or coated weapon hit):** **`+2d6` Acid** (`3d6` CL 10, `4d6` CL 15); Con save or **−2 AC** and no Poison/Acid Resistance until your next turn (save: −1 AC).
+- **Toxic Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 3 CP):** Enemies entering or starting their turn inside make a Con save or take **`4d8` Poison/Acid** (`5d8` CL 10, `7d8` CL 15) and become **Poisoned** (half damage on save).
+- **Paralytic Dose (2 CP on failed save vs *Deliver the Dose*):** Target's **Speed becomes 0**, it **cannot take Reactions**, and it has **Disadvantage on Dexterity saves** for 1 minute (Con save at the end of each of its turns ends all three; 1 CP if the hit already spent CP).
+- **Corrosive Dose (2 CP on a Poison/Acid technique hit or coated weapon hit):** **`+2d6` Acid** (`3d6` CL 10, `4d6` CL 15); Con save or **−2 AC** and no Poison/Acid Resistance for 1 minute (save: −1 AC for 1 minute).
 
 ### Delayed, Lingering & Venom-Body Arts
 **Prerequisite:** CL 5+
-- **Delayed Dose (2 CP when placing a Dose Mark):** Make the mark **dormant for 1 hour**; trigger it as a **Bonus Action** within 1 mile for **`4d6` Poison/Acid** (`6d6` CL 10, `8d6` CL 15) + Poisoned 1 round (Con save for half).
+- **Delayed Dose (2 CP when placing a Dose Mark):** Make the mark **dormant for 1 hour**; trigger it as a **Bonus Action** within 1 mile for **`4d6` Poison/Acid** (`6d6` CL 10, `8d6` CL 15) + **Poisoned** (Con save for half damage only).
 - **Deepen the Burden (Bonus Action or on hit, 1 CP):** Convert **2 Dose Marks** on a target into **1 Toxin Burden** (Con save; lasts until Long Rest on fail, or end of scene on success).
 - **Lingering Meridian Venom (Prereq: *Deepen the Burden*; 1-min Procedure or Action vs Incapacitated, 3 CP):** Lodge a **7-day venom** into a target with Toxin Burden (Con save; repeats save at the end of each Long Rest to end it, or cure early via Antidote Art, Life purification, Alchemy, or rare Medicine vs Save DC): halves Short Rest Hit Die recovery and imposes `-1` on Concentration/saving throws until cured, plus one chosen venom symptom—**Meridian Numbness** (regains 1 fewer CP per recovery event, min 0), **Bitter Foundation** (Disadvantage on its first Cultivation Check each day), **Closed Channels** (cannot reduce CP costs below printed values), or **Toxin Fatigue** (1 level of Exhaustion that cannot be removed until treated).
 - **Black Antidote Method:** When *Antidote Art* purges a toxin, bank its residue until Long Rest—release it on *Deliver the Dose* for **`+PB + key mod` Poison/Acid** (`+2d8`, `3d8` CL 10, `4d8` CL 15, if you held its Antidote Profile).
@@ -86,7 +87,7 @@ Close your hand. One creature that bears your **Dose Marks** makes a Constitutio
 
 ### Core Venom Formulas & Cultivation-Severing Toxin
 **Prerequisite:** CL 10+
-- **Five-Venom Formula (Action, 60 ft, Conc 1 min, 5 CP):** Target with Dose Mark/Burden makes a Con save or suffers **two Venom Effects** (repeat Con save at end of turn; suffers 1 for 1 round even on save): *Heart-Burn* (`3d8` Poison/turn), *Tendon-Rot* (Speed halved, no Dash), *Eye-Haze* (Blinded), *Breath-Choke* (no Verbal components/Reactions), or *Weak-Pulse* (healing halved).
+- **Five-Venom Formula (Action, 60 ft, 1 min, 5 CP):** Target with Dose Mark/Burden makes a Con save or suffers **two Venom Effects** (repeat Con save at end of turn; suffers 1 for 1 round even on save): *Heart-Burn* (`3d8` Poison/turn), *Tendon-Rot* (Speed halved, no Dash), *Eye-Haze* (Blinded), *Breath-Choke* (no Verbal components/Reactions), or *Weak-Pulse* (healing halved).
 - **Thousand-Poison Immunity (Passive):** **Immunity to ordinary poison**, **Resistance to Poison and Acid**, Advantage vs Toxin Effects, harmlessly store up to **`PB` poison doses** inside your body, and 1/Short Rest convert incoming Poison damage into Temp HP (`PB + key mod`).
 - **Miasma Form (Bonus Action, Conc 1 min, 5 CP):** Shift into toxic mist: **Fly 30 ft (Hover)**, Resistance to Poison, Acid, and nonmagical B/P/S, move through creature spaces (applying 1 Dose Mark 1/turn), and Advantage to escape Grapple/Restrained.
 - **Soul Venom Method:** Infuse your Poison talents with spiritual venom—affecting spirits, ghosts, undead, and constructs cleanly and dealing **Psychic or Necrotic damage** when desired.
@@ -102,7 +103,7 @@ Each enemy in a 20-foot radius makes a Constitution save, with Disadvantage if i
 
 ### Poison Domain: Court of the Thousand Toxins *(CL 10+)*
 **Action** | **Area:** 20-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`6d8` Poison or Acid damage** (`8d8` CL 15) and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
+Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`6d8` Poison or Acid damage** (`8d8` CL 15) and become **Poisoned** (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
 
 ### Serious Ingrained Toxin Stages & Treating Serious Ingrained Toxin
 - **Serious Ingrained Toxin Stages:** At the end of each Long Rest, an afflicted target makes a Constitution save vs your Save DC (**Success:** stage drops by 1, ending below Stage 1; **Fail:** stage rises by 1, max Stage 4; max 1 active at a time). Stages progress from **Stage 1 (Biting Fatigue)** -> **Stage 2 (Weakened Meridians)** -> **Stage 3 (Organ Rot)** -> **Stage 4 (Lethal Decline)**.
@@ -115,7 +116,7 @@ Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs
 Your blood turns emerald-black and a crown of iridescent spores blankets the ground around you (grounded miasma sovereign—no flight):
 - **`+20 ft` Speed** (leave a venomous trail of Difficult Terrain behind you), **`+3 AC`**, **Immunity to Poison and Poisoned**, and **Resistance to Acid and Necrotic**.
 - **Deliver the Dose** deals **`6d10 + key mod` Poison or Acid**, ignores ordinary Poison/Acid Resistance, and applies **1 Dose Mark** plus **1 Toxin Burden**.
-- **Virulent Presence (20-ft Aura):** Enemies starting their turn within 20 feet make a Con save or suffer your choice of **`4d8` Poison/Acid**, **Poisoned**, **no Reactions**, or **halved healing** until their next turn (half damage on save).
+- **Virulent Presence (20-ft Aura):** Enemies starting their turn within 20 feet make a Con save or suffer your choice of **`4d8` Poison/Acid**, **Poisoned**, **no Reactions** until their next turn, or **halved healing** for 1 minute (half damage on save).
 
 ### Sovereign Venom Arts
 **Prerequisite:** CL 15+
@@ -129,10 +130,10 @@ Your blood turns emerald-black and a crown of iridescent spores blankets the gro
 ## Secret Inheritance (CL 17+)
 
 ### Poison That Kills the Dao
-**Prerequisite:** CL 17+, *Venom-Sovereign Incarnation*, GM approval | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 14 CP | **1/Week**
+**Prerequisite:** CL 17+, *Venom-Sovereign Incarnation*, GM approval | **Action** | **Range:** 90 ft | **Duration:** 1 minute | **Cost:** 14 CP | **1/Week**
 Target one creature carrying your Dose Mark, Toxin Burden, or Ingrained Toxin. Its very cultivation turns toxic against itself:
 - Target makes a Constitution saving throw: on a fail, it takes **`15d10` Poison/Necrotic** immediately (ignoring Resistance and treating Immunity as Resistance), loses Concentration, cannot regain HP, and for **1 minute** (repeat Con save at end of turn) takes **`5d10` Poison/Necrotic at the start of each turn** plus **`2d10` backlash** whenever it spends CP or Stamina, rolling saves against your abilities with Disadvantage.
-- On a successful save, it takes half damage and suffers the backlash until the end of its next turn. Answerable by Nascent+ Life/Alchemy/Poison purification or opposed Cultivation Check.
+- On a successful save, it takes half damage and suffers the backlash for 1 minute. Answerable by Nascent+ Life/Alchemy/Poison purification or opposed Cultivation Check.
 
 ---
 
@@ -185,5 +186,5 @@ Spend one Toxin Burden or two Dose Marks on one enemy. It exhales a 30-foot cone
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Poison or Acid (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` step silently through venom-fogs, swamps, and caustic pools at +25 ft Speed leaving invisible toxic trails | `Aura:` 30-ft colorless venom-haze strips mundane Poison Resistance from enemies and shields allies from all toxins.
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of the Thousand Toxins* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `15d10` Poison or Acid | `Effect:` 120 ft saturates with invisible alchemical toxins; enemies three or more levels below you entering or starting inside make a Constitution save or take `15d10` Poison or Acid damage (half damage on a success), become Poisoned, and cannot regain HP until leaving.
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` The smallest corruption can decide the strongest body. | `Trigger:` When an enemy inside your Dao Territory uses a Verbal technique, drinks a potion or elixir, consumes a toxin, or attempts to cleanse a Poisoned condition | `Punishment:` the toxin deepens instead of clearing—dealing `34d10` Poison or Acid damage and inflicting Poisoned plus Paralyzed for 1 round.
-- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Poison and Acid; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *Poison That Kills the Dao* loses its weekly limit, requires no Concentration, infects any enemy in your Dao Territory even without a prior Dose Mark (turning every CP, Stamina, Qi, Resonance, or Chakra Points spend by the target into Poisoned backlash for 1 minute), and scales to at least `38d10` Poison or Acid damage.
+- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Poison and Acid; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *Poison That Kills the Dao* loses its weekly limit, infects any enemy in your Dao Territory even without a prior Dose Mark (turning every CP, Stamina, Qi, Resonance, or Chakra Points spend by the target into Poisoned backlash for 1 minute), and scales to at least `38d10` Poison or Acid damage.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` a jade-green valley of iridescent lotus pools and silent serpent-shrines where one invisible drop decides empires | `World Law:` Allies inside are immune to Poison and Acid and coat their strikes in virulent Dao venom, while hostile Poison Resistance is stripped and enemies starting their turn Poisoned cannot regain HP; your Decree also applies with no saving throw (ignoring cover and lower-Realm immunities) and deals `44d10` Poison or Acid damage.

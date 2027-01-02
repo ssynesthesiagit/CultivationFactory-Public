@@ -18,6 +18,7 @@
 ## Core Guardian Rules
 
 - **Held Harm Pool (`3 × CL` max):** After applying Resistance, Immunity, and ordinary reductions, redirect any remaining damage into your **Held Harm Pool** (up to its capacity). You take **none** of it immediately. At the end of each of your turns, you take all damage stored in the pool (excess healing reduces Held Harm before it triggers; certain talents let you discharge it back at enemies).
+- **Blows owed:** When a creature you have Challenged hits someone other than you, it owes you a blow, up to three. Your next melee hit on it collects the whole debt: extra damage equal to twice your `PB` for each blow owed. The debt lasts as long as the Challenge.
 - **Guardian Practices:** Choose **Challenge Practice** or **Patrol Practice** when learning Way of the Guardian (unlock the second via *Expanded Guardian*).
 - **Zone Talent Limit:** Apply **1 Zone talent** per *Patrol* (or **2** with *Complex Patrol*).
 
@@ -47,7 +48,7 @@ Establish a Patrol Zone with a **Patrol Movement** pool equal to your Speed. Whe
 - **Deep Reservoir *(Up to 2×)*:** Increase your **Held Harm Pool** maximum by **`+CL`** each time taken.
 - **Shield Companion (Reaction):** When an adjacent ally rolls a Dexterity save for half damage, add **`+PB`** to the roll (and shift them 5 ft freely if they pass).
 - **Guardian's Focus *(Focus, 1/round)*:** Regain Martial Focus when a Challenged foe drops to 0 HP, you hit with a Patrol attack, you *Interpose*, or you succeed on a Grapple/Shove during *Patrol*.
-- **Swift Guardian *(Focus)*:** Expend Martial Focus to activate *Challenge* with **no Action**, or *Patrol* as a **Bonus Action** (or challenge up to `PB` enemies within 30 feet simultaneously at CL 10+).
+- **Swift Guardian *(Focus)*:** Expend Martial Focus to activate *Challenge* with **no Action**, or *Patrol* as a **Bonus Action** that holds for 1 minute, its Patrol Movement full again at the start of each of your turns (or challenge up to `PB` enemies within 30 feet simultaneously at CL 10+).
 - **Expanded Guardian:** Learn the Guardian Practice (*Challenge* or *Patrol*) you do not yet possess.
 
 ### Challenge & Patrol Zone Talents
@@ -64,8 +65,8 @@ Establish a Patrol Zone with a **Patrol Movement** pool equal to your Speed. Whe
 ### Rescue & Resilience Talents
 **Prerequisite:** CL 5+
 - **Bodyguard:** *Interpose* range jumps to **20 feet**, and you gain **Resistance** to the triggering attack's damage.
-- **Durable:** Reserve 10 points of empty Held Harm capacity when failing a save vs disease, Exhaustion, poison, Blinded, Charmed, Deafened, Frightened, Paralyzed, Petrified, Poisoned, or Restrained to **delay the condition** until the end of your next turn (repeats save before it lands).
-- **Cold Iron Call:** Reserve `5 × source PB` empty Held Harm capacity to delay a non-damaging supernatural effect until the end of your next turn.
+- **Durable:** Reserve 10 points of empty Held Harm capacity when failing a save vs disease, Exhaustion, poison, Blinded, Charmed, Deafened, Frightened, Paralyzed, Petrified, Poisoned, or Restrained to **delay the condition** for up to 1 minute, as long as that capacity stays reserved (repeats save before it lands).
+- **Cold Iron Call:** Reserve `5 × source PB` empty Held Harm capacity to delay a non-damaging supernatural effect for up to 1 minute, as long as that capacity stays reserved.
 - **Indomitable *(CL 7+, 1/LR, Expend Focus)*:** When reduced to 0 HP, keep fighting normally until the end of your next turn before falling Unconscious if still at 0 HP.
 
 ### Challenge Talents

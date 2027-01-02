@@ -33,7 +33,7 @@ _NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_su
 # owning zone (they may query, spend or remove it). Expand this allowlist only
 # with a table regression proving independence from separately placed state.
 _PORTABLE_ZONE_EFFECTS = {"save", "damage", "extra_damage", "half_damage", "condition", "bound_object",
-                          "reaction_denied", "deny_temp_hp"}
+                          "reaction_denied", "deny_temp_hp", "forced_movement", "if_target_state", "ongoing", "mark"}
 # These keys describe delivery/presentation, which a Base Form replaces. Every
 # other trigger key is a predicate or state contract we cannot express here;
 # fail closed, including for future predicates, rather than discarding it.
@@ -91,19 +91,20 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
                     "half": any(row.get("type") == "half_damage" for row in effect.get("on_success") or [] if isinstance(row, dict)), "own": own}
     # A persistent source's creature effect belongs to its trigger, not to the
     # zone placement. Base Forms replace delivery geometry. Carry an unambiguous
-    # repeated payload (entry/start often share identical rows), without carrying
-    # the source's zone or guessing between distinct trigger outcomes.
+    # repeated payload (entry/start often share identical rows) or the one blow
+    # among several, without carrying the source's zone or guessing between blows.
     triggers = [trigger for effect in effects if effect.get('type') == 'zone'
                 for trigger in effect.get('triggers') or []
-                if isinstance(trigger, dict) and trigger.get('effects')]
+                if isinstance(trigger, dict) and trigger.get('effects') and trigger.get('on') != ['leave']]  # who leaves the area leaves the source's own
     if any(set(trigger) - _PORTABLE_TRIGGER_KEYS
            or any(row.get('type') not in _PORTABLE_ZONE_EFFECTS for row in _walk(trigger['effects']))
            for trigger in triggers):
         return {'effects': [], 'ability': None, 'half': False, 'own': own,
                 'rejected': 'The zone trigger requires eligibility or zone state that this delivery cannot carry.'}
     triggered = {json.dumps(trigger['effects'], sort_keys=True): trigger['effects'] for trigger in triggers}
-    if len(triggered) == 1:
-        rows = next(iter(triggered.values()))
+    blows = [rows for rows in triggered.values() if len(triggered) == 1 or _damage(rows)]
+    if len(blows) == 1:
+        rows = blows[0]
         carried = payload({'effects': rows})
         # The ordinary save extractor historically retains only half damage.
         # Newly portable zone saves must also carry their other success effects,
@@ -123,6 +124,8 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
                     and row.get('duration') == 'until_start_of_next_turn'
                     and row.get('applies_to') in ('target', 'creatures_in_area', 'other_creatures_in_area', 'chosen_enemies_in_area', 'enemies_in_area')):
                 row['expires_on'] = 'START_OF_TARGET_NEXT_TURN'
+            if str((row.get('condition_data') or {}).get('lasts_while')).startswith('inside '):
+                del row['condition_data']['lasts_while']  # that area is not there
         if carried['effects']:
             return {**carried, 'own': own}
     rest = [copy.deepcopy(effect) for effect in effects if effect.get("type") not in _NOT_PAYLOAD and effect.get("applies_to") != "self"]

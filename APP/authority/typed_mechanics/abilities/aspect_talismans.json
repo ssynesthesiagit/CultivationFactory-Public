@@ -1227,6 +1227,37 @@
         10
        ]
       ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "sticking_paper",
+      "condition_label": "The paper still sticks",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ],
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "type": "escape_option",
+      "applies_to": "target",
+      "guards": [
+       "sticking_paper"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Peel the paper off"
      }
     ],
     "on_miss": []
@@ -1883,6 +1914,37 @@
            10
           ]
          ]
+        },
+        {
+         "type": "ongoing",
+         "condition": "sticking_paper",
+         "condition_label": "The paper still sticks",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "turn_start_effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 10
+           },
+           "damage_types": [
+            "$pick"
+           ],
+           "duration": "instant"
+          }
+         ]
+        },
+        {
+         "type": "escape_option",
+         "applies_to": "target",
+         "guards": [
+          "sticking_paper"
+         ],
+         "kind": "certain",
+         "help": true,
+         "name": "Peel the paper off"
         }
        ],
        "on_miss": []
@@ -2029,6 +2091,38 @@
          "radiant"
         ],
         "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "sticking_paper",
+        "condition_label": "The paper still sticks",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 10
+          },
+          "damage_types": [
+           "force",
+           "radiant"
+          ],
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "type": "escape_option",
+        "applies_to": "target",
+        "guards": [
+         "sticking_paper"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "Peel the paper off"
        },
        {
         "type": "rider_menu",
@@ -2653,6 +2747,38 @@
          "sides": 8
         },
         "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "sticking_paper",
+        "condition_label": "The paper still sticks",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "damage_types": [
+           "radiant",
+           "force"
+          ],
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "type": "escape_option",
+        "applies_to": "target",
+        "guards": [
+         "sticking_paper"
+        ],
+        "kind": "certain",
+        "help": true,
+        "name": "Peel the paper off"
        },
        {
         "type": "rider_repeat_group",
@@ -3660,7 +3786,7 @@
       "count": "any",
       "choose": false,
       "sight": false,
-      "range_ft": 1000,
+      "range_from_user": false,
       "requires_mark": "Hanging Talisman",
       "effects": [
        {
@@ -3766,10 +3892,8 @@
     "applies_to": "creatures_in_area",
     "by": "any",
     "actor": [
-     [
-      "inside no blade is drawn",
-      "not free of the law"
-     ]
+     "inside no blade is drawn",
+     "not free of the law"
     ],
     "weapon": true,
     "to": "actor",
@@ -3813,10 +3937,8 @@
     "applies_to": "creatures_in_area",
     "by": "any",
     "actor": [
-     [
-      "inside no qi is spent",
-      "not free of the law"
-     ]
+     "inside no qi is spent",
+     "not free of the law"
     ],
     "paid": true,
     "to": "actor",

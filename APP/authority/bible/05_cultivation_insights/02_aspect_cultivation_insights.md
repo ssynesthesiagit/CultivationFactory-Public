@@ -540,7 +540,7 @@ Shackling Chain, Chain Prison, Chain the Door, and Prison of Nine Gates gain:
 
 additional Hit Points equal to 5 x your Proficiency Bonus;
 
-a creature escaping one of your Chains talents cannot teleport until the start of its next turn.
+a creature escaping one of your Chains talents cannot teleport for 1 minute.
 
 
 ---
@@ -1722,7 +1722,7 @@ Whenever an Ice feature grants you Temporary Hit Points, increase that grant by 
 
 **Ability Increase (Level Selection):** Increase your Wisdom, Intelligence, or Constitution score by 1, to the maximum allowed by your current Realm.
 
-Once per turn, when one of your Lattice Spaces would end because you used Shatter Space or Shatter Bloom, you may instead set its remaining duration to the end of your next turn. If it would already end at or before that time, this Insight has no effect.
+Once per turn, when one of your Lattice Spaces would end because you used Shatter Space or Shatter Bloom, you may instead keep it and set its remaining duration to 1 minute.
 
 Razor Rime Scripture can benefit only when the affected Lattice Space was created by a non-Secret Ice feature whose Source CL is no higher than yours.
 
@@ -2206,7 +2206,7 @@ Once between Full Cultivation Sessions, you may open such a lattice as a Bonus A
 
 **Ability Increase (Level Selection):** Increase your Dexterity, Intelligence, or Charisma score by 1, to the maximum allowed by your current Realm.
 
-After you use Flash Step, your next melee attack before the end of your turn has Advantage if the target is Charged or Conductive.
+After you use Flash Step, your next melee attack within 1 minute has Advantage if the target is Charged or Conductive.
 
 If that attack hits, you may choose not to deal bonus lightning damage and instead prevent the target from taking Opportunity Attacks until the start of its next turn.
 
@@ -2851,7 +2851,7 @@ increase the damage reduction by 1d8;
 
 the protected creature gains Advantage on its next saving throw against Charmed, Frightened, possession, or corruption before the end of your next turn;
 
-if the damage is reduced to 0, the attacker becomes Dawnmarked until the start of your next turn.
+if the damage is reduced to 0, the attacker becomes Dawnmarked.
 
 ### Demon-Revealing Eyes
 **Prerequisite:** Way of Radiance, CL 8+ · **Ability Bonus (+1):** Charisma, Wisdom, Constitution

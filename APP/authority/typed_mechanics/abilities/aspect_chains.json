@@ -118,8 +118,8 @@
    "feet": 30
   },
   "duration": {
-   "kind": "until_start_of_next_turn",
-   "amount": null,
+   "kind": "minutes",
+   "amount": 1,
    "concentration": false
   },
   "target": {
@@ -136,7 +136,7 @@
     "ground": true,
     "range_ft": 30,
     "within_ft_of_first": 30,
-    "duration": "until_start_of_your_next_turn"
+    "duration": "one_minute"
    }
   ]
  },
@@ -398,9 +398,9 @@
   },
   "area": null,
   "duration": {
+   "kind": "instant",
    "amount": null,
-   "concentration": false,
-   "kind": "until_start_of_next_turn"
+   "concentration": false
   },
   "target": null,
   "effects": [
@@ -453,7 +453,11 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "restrained",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -461,7 +465,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "bound",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1075,7 +1079,7 @@
       "type": "condition",
       "condition": "bound",
       "applies_to": "target",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute"
      }
     ]
    }
@@ -1173,7 +1177,11 @@
           "condition": "restrained",
           "distance_ft": 0,
           "on": "",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "DEX",
+           "when": "end"
+          }
          }
         ],
         "on_success": [
@@ -1813,7 +1821,7 @@
           "type": "condition",
           "condition": "bound",
           "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
+          "duration": "one_minute"
          }
         ],
         "on_success": []
@@ -2046,7 +2054,7 @@
               "condition": "bound",
               "damage_types": [],
               "distance_ft": 0,
-              "duration": "until_start_of_next_turn",
+              "duration": "one_minute",
               "flat": 0,
               "formula": "none",
               "on": "",
@@ -2307,18 +2315,18 @@
        {
         "type": "condition",
         "condition": "bound",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        },
        {
         "type": "condition",
         "condition": "anchored",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute"
        },
        {
         "type": "ongoing",
         "condition": "heaven_bound",
         "condition_label": "Bound to the ground: it cannot fly or teleport",
-        "duration": "until_end_of_your_next_turn",
+        "duration": "one_minute",
         "rule": {
          "flight_disabled": true,
          "no_teleport": true
@@ -2426,7 +2434,7 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "bound",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "forced_movement",
@@ -2500,19 +2508,24 @@
       "type": "chosen_weapon",
       "effects": [
        {
-        "type": "roll_modifier",
-        "roll": "attack",
-        "consume": "until_expiry",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
-        "mode": "DISADVANTAGE"
-       },
-       {
         "type": "condition",
         "condition": "weapon_locked",
         "condition_data": {
          "label": "Weapon chained to the hand: it cannot drop or stow it"
         },
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       },
+       {
+        "type": "roll_modifier",
+        "roll": "attack",
+        "consume": "until_expiry",
+        "mode": "DISADVANTAGE",
+        "duration": "one_minute",
+        "parent_condition": "weapon_locked"
        }
       ]
      }
@@ -2827,8 +2840,7 @@
         "condition": "none",
         "damage_types": [],
         "distance_ft": 0,
-        "duration": "until_end_of_turn",
-        "expires_on": "END_OF_CURRENT_TURN",
+        "duration": "one_minute",
         "flat": -15,
         "formula": "none",
         "on": "",
@@ -2951,7 +2963,7 @@
           {
            "applies_to": "target",
            "condition": "bound",
-           "duration": "until_start_of_next_turn",
+           "duration": "one_minute",
            "type": "condition"
           }
          ],
@@ -3056,7 +3068,7 @@
         "condition": "anchored",
         "condition_label": "Anchored",
         "applies_to": "target",
-        "duration": "concentration",
+        "duration": "one_minute",
         "rule": {
          "no_teleport": true,
          "condition_immunities": [
@@ -3066,7 +3078,12 @@
        }
       ]
      }
-    ]
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    }
    },
    {
     "label": "10-foot area",
@@ -3159,19 +3176,18 @@
         "condition": "none",
         "distance_ft": 0,
         "on": "Concentration saving throws",
-        "duration": "until_start_of_next_turn"
+        "duration": "one_minute"
        },
        {
         "type": "condition",
         "condition": "meridian_chain_lock",
         "applies_to": "target",
-        "duration": "until_start_of_your_next_turn",
+        "duration": "one_minute",
         "condition_data": {
-         "label": "Meridian Chain Lock: the next CP it spends costs 2 more",
+         "label": "Meridian Chain Lock: everything it pays CP for costs 2 more",
          "rule": {
           "cost_plus": {
-           "amount": 2,
-           "only": "next"
+           "amount": 2
           }
          }
         }
@@ -3501,7 +3517,11 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "START_OF_TARGET_NEXT_TURN"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      }
     ],
     "on_success": [
@@ -3692,7 +3712,7 @@
       "type": "condition",
       "condition": "bound",
       "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      "duration": "one_minute"
      },
      {
       "type": "bound_object",
@@ -3935,7 +3955,7 @@
        {
         "type": "condition",
         "condition": "bound",
-        "duration": "concentration"
+        "duration": "one_minute"
        },
        {
         "type": "condition",
@@ -4142,20 +4162,26 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "restrained",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
      },
      {
       "type": "condition",
       "applies_to": "target",
       "condition": "cannot_teleport",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "parent_condition": "restrained"
      },
      {
       "type": "speed",
       "applies_to": "target",
       "movement_mode": "fly",
       "flat": -999,
-      "duration": "until_start_of_your_next_turn"
+      "duration": "one_minute",
+      "parent_condition": "restrained"
      }
     ],
     "on_success": [
@@ -4265,11 +4291,15 @@
           "condition": "restrained",
           "damage_types": [],
           "distance_ft": 0,
-          "duration": "until_start_of_next_turn",
+          "duration": "one_minute",
           "flat": 0,
           "formula": "none",
           "on": "",
-          "type": "condition"
+          "type": "condition",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
          }
         ],
         "on_success": [

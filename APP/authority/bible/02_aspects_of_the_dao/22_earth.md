@@ -18,7 +18,8 @@
 ## Core Earth Rules
 
 - **Foundation Spaces:** Maintain up to **`PB + key mod`** (min 3) 5-ft Foundation Spaces on solid/earthen surfaces (last 1 minute; AC `10 + PB`, HP `5 + CL`, immune to Poison/Psychic). Body Refiners without *External Foundation Breakthrough* anchor Foundations to their body, gear, or contiguous ground.
-- **Burden Marks:** Maintain up to **`PB` Burden Marks** (1 per target; lasts until end of your next turn). Spend a mark (no Action, 1/round) when a marked creature triggers an **Earth Response**.
+- **Burden Marks:** Maintain up to **`PB` Burden Marks** (1 per target; lasts 1 minute). Spend a mark (no Action, 1/round) when a marked creature triggers an **Earth Response**.
+- **The Load Settles:** A Burden Mark grows heavier. At the end of each of its turns the bearer loses 5 feet of Speed, up to 20, for as long as it bears the mark. When you spend the mark, the bearer takes `1d8` Bludgeoning damage for each turn it carried it, up to your PB.
 - **Earth Matter:** Temporary cultivated earth/stone crumbles when the duration ends and cannot be sold as permanent ore or gems.
 
 ---
@@ -49,16 +50,16 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 ## Mortal Realm Talents (CL 1+)
 
 ### Combat, Stance & Response Talents
-- **Deep Root Stance *(Body, Bonus Action)*:** Treat your space as a Foundation Space until your next turn: **Advantage** vs forced movement/Prone, reduce forced movement by **5 feet**, and any melee attacker that misses you gains **1 Burden Mark**.
+- **Deep Root Stance *(Body, Bonus Action)*:** Treat your space as a Foundation Space for 1 minute, or until you move on a later turn of yours: **Advantage** vs forced movement/Prone, reduce forced movement by **5 feet**, and any melee attacker that misses you gains **1 Burden Mark**.
 - **Load-Bearing Back *(Body)*:** Double carrying capacity; Reaction to reduce an adjacent ally's forced movement by **15 feet** (and place a Burden Mark on the source if rooted).
-- **Sinking Foot Rebuke *(Earth Response)*:** *Anchor Step* and *Drag Down* also block Dash, impose Disadvantage on the foe's next Dexterity save, or add +5 ft cost to stand from Prone.
-- **Furrow Shield *(Earth Response)*:** *Raise the Ridge* grants **Three-Quarters Cover (`+5 AC`)**; spend 1 CP to keep the ridge as a Foundation Space until your next turn.
-- **Weight-Seal Strike:** Hitting with *Weight-Seeking Clod* or melee while sharing a surface cuts Speed by 5 ft, blocks Jump, or imposes Disadvantage on the foe's next Shove/Grapple until the start of your next turn.
+- **Sinking Foot Rebuke *(Earth Response)*:** *Anchor Step* and *Drag Down* also block Dash, impose Disadvantage on the foe's next Dexterity save within 1 minute, or add +5 ft cost to stand from Prone.
+- **Furrow Shield *(Earth Response)*:** *Raise the Ridge* grants **Three-Quarters Cover (`+5 AC`)**; spend 1 CP to keep the ridge as a Foundation Space for 1 minute.
+- **Weight-Seal Strike:** Hitting with *Weight-Seeking Clod* or melee while sharing a surface cuts Speed by 5 ft or blocks Jump until the start of your next turn, or imposes Disadvantage on the foe's next Shove/Grapple within 1 minute.
 
 ### Terrain, Senses & Settlement Talents
 - **Humble Wall (Action, 30 ft, 1 min, 1 CP):** Raise two contiguous 5-ft × 3-ft stone berms (Half Cover, crossing costs 1 extra foot of movement per foot, AC 14, HP `15 + CL` each, Immune to Poison and Psychic damage).
 - **Packed Road Step:** Allies (`1` Mortal, `2` CL 5, `3` CL 10) ignore difficult terrain on your Foundation Spaces.
-- **Tremor-Listening Palm (Bonus Action):** Sense locations of all creatures touching the same continuous surface within **30 feet** (`60 ft` CL 10) until your next turn.
+- **Tremor-Listening Palm (Bonus Action):** Sense locations of all creatures touching the same continuous surface within **30 feet** (`60 ft` CL 10) for 1 minute.
 - **Earthen Handhold (Bonus Action, 1 min):** Carve climbing ridges across a 10-ft square (Advantage to climb, halving fall damage).
 - **Patient Roadmaker & Buried Trace (1 min out of combat):** Stabilize `5 × CL` muddy/rubble spaces for 1 hour (*Patient Roadmaker*); erase or preserve tracks across `PB + key mod` squares (*Buried Trace*).
 
@@ -68,18 +69,18 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 
 ### Earthbind Line & Sink the Wheel-Rut *(Foundation)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** 1 minute
-- **Earthbind Line (20-ft line, 1 CP):** Enemy difficult terrain; enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** (`6d8` CL 10, `8d8` CL 15) and **Restrained** until your next turn).
+- **Earthbind Line (20-ft line, 1 CP):** Enemy difficult terrain; enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** (`6d8` CL 10, `8d8` CL 15) and **Restrained** for up to 1 minute, repeating the save at the end of each of its turns).
 - **Sink the Wheel-Rut (CL 7+, 15-ft square, 1 CP):** Dragging clay/rubble (enemy difficult terrain); enemies entering or starting turn inside save (Strength) or take **`4d6` Bludgeoning** (`6d6` CL 10, `8d6` CL 15), Speed halved, and **Burden Marked** (half damage on success).
 
 ### Burden the Blade & The Ground Keeps Score *(Burden)*
 **Prerequisite:** CL 5+
-- **Burden the Blade *(Earth Response)*:** Spend a Burden Mark when a marked foe hits with a weapon: target gains **Resistance** to that attack's physical damage, and the attacker has **Disadvantage** on its next attack with that weapon/limb.
+- **Burden the Blade *(Earth Response)*:** Spend a Burden Mark when a marked foe hits with a weapon: target gains **Resistance** to that attack's physical damage, and the attacker has **Disadvantage** on its next attack with that weapon/limb within 1 minute.
 - **The Ground Keeps Score (CL 7+):** When a marked foe misses an attack or fails a STR/DEX save, bounce its **Burden Mark** to another foe touching the ground within 30 feet.
 
 ### Ox-Bearing Foundation, Mule-Shoulder & Stone Structures
 **Prerequisite:** CL 5+
 - **Ox-Bearing Foundation (*Deep Root Stance*):** Share *Deep Root Stance* with an adjacent ally, reduce damage they take by **`PB`** while sharing a surface, and step 5 ft with them if they are moved.
-- **Mule-Shoulder Method:** Resist march/labor Exhaustion (CON save); 1/Short Rest ignore difficult terrain and halve knockback for 1 round.
+- **Mule-Shoulder Method:** Resist march/labor Exhaustion (CON save); 1/Short Rest ignore difficult terrain and halve knockback for 1 minute.
 - **Stone-Lung Shelter (Action, 10 min, 1 CP):** Raise a sturdy trench/alcove sheltering up to 4 Medium creatures (Three-Quarters Cover from outside).
 - **Terraced Ascent (Action, 60 ft, 10 min, 1 CP):** Shape stairs or ramps up/down 30 feet across eight 5-ft spaces.
 - **Doorstone Seal (Action, Touch, 1 hour, 1 CP):** Seal any door, gate, or chest with earthen pressure (Strength vs Save DC to force; Disadvantage to pick).
@@ -101,7 +102,7 @@ Choose any number of your **Foundation Spaces** in range. They rise and close. E
 ### Landslide Argument & Burden the Flying Thing *(Burden)*
 **Prerequisite:** CL 10+
 - **Landslide Argument *(Earth Response)*:** Spend a Burden Mark when a foe moves 10+ ft on your Foundation/rubble: Dexterity save: **Fail** = **`6d8` Bludgeoning**, slide **15 feet**, and fall **Prone**; **Success** = half damage and slide 5 feet.
-- **Burden the Flying Thing *(Projected)*:** Spend a Burden Mark on a flying/hovering foe within 60 feet of ground (Strength save): **Fail** = **`5d8` Bludgeoning**, slammed **40 feet downward**, Prone on impact, and cannot gain altitude until your next turn; **Success** = half damage and drops 15 feet.
+- **Burden the Flying Thing *(Projected)*:** Spend a Burden Mark on a flying/hovering foe within 60 feet of ground (Strength save): **Fail** = **`5d8` Bludgeoning**, slammed **40 feet downward**, Prone on impact, and cannot gain altitude for up to 1 minute (repeats the save at the end of each of its turns); **Success** = half damage and drops 15 feet.
 
 ### Raise the Load-Bearing Wall & The Grave Refuses the Step
 **Prerequisite:** CL 10+
@@ -134,11 +135,11 @@ Become an unyielding living mountain:
 **Prerequisite:** CL 15+, *Court of Bearing Ground* | **Action** | **Area:** 60-ft-radius sphere *(120-ft for terrain control)* | **Duration:** Concentration, up to 1 minute | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Reshape an entire battlefield under sovereign weight:
 - Allies ignore all difficult terrain, gain Half Cover from rising ridges, and reduce incoming physical damage by **`PB`** once per round.
-- Enemies entering or starting their turn grounded inside save (Strength) or take **`10d8` Bludgeoning**, become **Restrained** by rising stone until their next turn, and gain a **Burden Mark** (half damage on success).
+- Enemies entering or starting their turn grounded inside save (Strength) or take **`10d8` Bludgeoning**, become **Restrained** by rising stone for as long as the valley stands (Strength save at the end of each of their turns ends it), and gain a **Burden Mark** (half damage on success).
 
 ### Burden of Ten Thousand Steps, Earth Carries the Fallen & Seal the Fault Below
 **Prerequisite:** CL 15+
-- **The Burden of Ten Thousand Steps (Reaction, 120 ft, 5 CP):** Trigger: Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations. Constitution save: **Fail** = **`12d10` Bludgeoning/Force**, Speed drops to **0** until end of its next turn, falls **Prone**, and suffers **1 temporary Exhaustion** for the encounter; **Success** = half damage and Speed halved.
+- **The Burden of Ten Thousand Steps (Reaction, 120 ft, 5 CP):** Trigger: Foe moves 30+ ft, Dashes, teleports, or crosses 3+ Foundations. Constitution save: **Fail** = **`12d10` Bludgeoning/Force**, Speed drops to **0** for up to 1 minute (Strength save at the end of each of its turns ends it), falls **Prone**, and suffers **1 temporary Exhaustion** for the encounter; **Success** = half damage and Speed halved for 1 minute.
 - **Earth Carries the Fallen (Reaction, 30 ft, 5 CP, 1/LR):** When a grounded ally (or you) would drop to 0 HP, drop to **`4 × CL` HP** instead, slide 15 ft safely along the ground, and create a Foundation Space beneath them.
 - **Seal the Fault Below (*Doorstone Seal*, Action, Touch, 24 hours, 8 CP, 1/LR):** Permanently-grade seal over any 20-ft-cube tunnel, gate, fissure, or planar tear (blocks mundane travel, burrowing, and teleportation vs Save DC).
 

@@ -22,7 +22,7 @@
   2. **Monkey Link (1/turn; 2/turn in *Great Sage*):** After an Opener, apply one Link talent (vaulting, tripping, snatching, feinting) as part of your movement or attack.
   3. **Finish:** End your Chain on a hit to trigger one **Base Finish** (or learned Finish):
      - **Slip:** Move **10 feet** without provoking Opportunity Attacks.
-     - **Laugh:** Target has **Disadvantage** on its next attack roll before the start of your next turn.
+     - **Laugh:** Target has **Disadvantage** on its next attack roll within 1 minute.
      - **Tap:** Deal **`+PB` bonus Bludgeoning damage** and push the target **5 feet**.
      - **Snatch:** Force a Str or Dex save (target's choice) or steal one small unsecured object (pouch, talisman, potion, key) from the target's belt or free hand.
 - **Monkey Ability:** Use **Dexterity** or **Strength** (your choice when learning the Aspect), or your Chakra key ability through Chakra, for Way of the Monkey Save DCs and attacks.
@@ -49,7 +49,7 @@ You are proficient with quarterstaffs, staffs, and improvised weapons (dealing a
 - **Snatch and Scatter *(Finish, 1 Stamina/CP)*:** Force a Str save or disarm one held weapon/focus and flick it **15 feet** away (or catch it in your own free hand).
 - **High Branch Guard *(Reaction)*:** When a melee attack misses you, leap **10 feet** onto an elevated perch, wall, or behind the attacker and gain **+2 AC** until the start of your next turn.
 - **Stone-Skipping Strike *(Link, or Action 30/90 ft thrown skip)*:** After hitting an enemy in melee, bounce off its shoulder **10 feet** to another enemy and make your next attack against the second target with **`+2d6` bonus damage** (`+3d6` CL 5, `+4d6` CL 10, **`+5d6`** CL 15)—or make a ranged weapon/Cultivation Attack (30/90 ft) dealing **`2d6 + key mod`** (`3d6` CL 5, `4d6` CL 10, `5d6` CL 15) Bludgeoning on a hit and optionally making a second ricochet attack against another enemy within 15 feet for **`1d6 + key mod`** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) Bludgeoning.
-- **Mischievous Feint *(Bonus Action)*:** Taunt, flip, or flick dust at an enemy within 15 feet: Wis save or it must spend its Reaction swinging at thin air (wasting Reactions until your next turn) and your next attack has **Advantage**.
+- **Mischievous Feint *(Bonus Action)*:** Taunt, flip, or flick dust at an enemy within 15 feet: Wis save or it must spend its Reaction swinging at thin air (wasting Reactions until your next turn) and your next attack within 1 minute has **Advantage**.
 - **Improvised Master:** Improvised weapons you wield deal at least **`1d8` Bludgeoning** (`1d10` at CL 10) and gain the **Thrown (30/60)** property; spending your Monkey Link on *Tap Finish* with an improvised weapon adds **`+1d6 + PB` damage**, and breaking an improvised weapon over a foe adds **`+1d10` damage**.
 - **Staff-Swing Step *(Link)*:** Plant your staff to vault **20 feet** horizontally or **15 feet** vertically without spending extra movement or provoking Opportunity Attacks.
 
@@ -59,7 +59,7 @@ You are proficient with quarterstaffs, staffs, and improvised weapons (dealing a
 
 ### Cloud-Skipping Step & Staff of the Laughing Sage
 **Prerequisite:** CL 5+
-- **Cloud-Skipping Step (Bonus Action, 1 Stamina/CP):** Kick off thin air—gain a **Fly Speed equal to your Walking Speed** until the end of your turn (if you end your turn on a solid surface, wall, or enemy's head, you do not fall; at CL 10+, you can hover on a cloud-tuft until the end of your next turn).
+- **Cloud-Skipping Step (Bonus Action, 1 Stamina/CP):** Kick off thin air—gain a **Fly Speed equal to your Walking Speed** for 1 minute (at CL 10+, you can hover on a cloud-tuft).
 - **Staff of the Laughing Sage (Bonus Action, 1 min, 0 Stamina/CP or 1 Monkey Link):** Extend your staff (or Qi-coated weapon) at will between a hidden toothpick and a **15-foot-reach** iron pillar. Your melee reach on your turn increases by **+5 feet** (`+10 ft` at CL 10; does not apply to Opportunity Attacks unless another feature says so), the weapon counts as magical, and once per turn a hit deals **`+2d6` Force/Bludgeoning** (`3d6` CL 10, `4d6` CL 15) and knocks the target **10 feet**. While *Capering Footwork* is active, once per turn on a hit you may spend a Monkey Link for one Staff Finish: **Sweeping Tail** (push the target 10 feet), **Crooked Branch** (pull the target 10 feet), **Peach-Stealing Tap** (target cannot take Reactions until the start of its next turn), or **Upside-Down Strike** (shift yourself 10 feet without provoking Opportunity Attacks from the target).
 
 ### Trickster Reversals & Stances
@@ -84,7 +84,7 @@ Floating cloud-stones, bending staff-echoes, and golden laughter turn rigid batt
 - **Hundred-Handed Trickster (Action, 20-ft radius, 5 Stamina/CP):** Spin and bounce between every enemy in 20 feet, delivering a whirlwind of staff blows: each enemy makes a Dex save (`7d8 + key mod` Bludgeoning, half on save) + you may apply *Laughing Trip* or *Snatch* to up to **`PB` targets**.
 - **Golden Hoop Staff (Passive + 4 Stamina/CP Surge):** Your staff ignores Resistance to nonmagical B/P/S and deals **double damage to Barriers and structures**. Spend **4 Stamina/CP** on a hit to swell it to pillar-size: **`+5d8` Bludgeoning** in a **15-ft-wide, 30-ft-long line** behind the target (Str save for half and knocked Prone).
 - **Monkey Catches the Moon (Reaction, 4 Stamina/CP):** Catch any ranged attack, boulder, or spell projectile aimed within 15 feet of you (reducing damage by `5d10 + key mod + CL`) and hurl it straight back at the sender using your attack roll.
-- **Heaven-Bridge Swing (Action or Capering Footwork add-on, 2 Stamina/CP):** Vault up to **60 feet** in a line on your giant staff and strike up to **3 enemies** along it for **`5d8 + key mod` Bludgeoning** each (Dex save or hurled **20 feet** back). This opens a Chain. If you then spend a Monkey Link this turn, your next melee hit deals **`+PB` Bludgeoning**.
+- **Heaven-Bridge Swing (Action or Capering Footwork add-on, 2 Stamina/CP):** Vault up to **60 feet** in a line on your giant staff and strike up to **3 enemies** along it for **`5d8 + key mod` Bludgeoning** each (Dex save or hurled **20 feet** back). This opens a Chain. Your next melee hit within 1 minute deals **`+PB` Bludgeoning**.
 - **Laughing Theft of Timing (Reaction, 4 Stamina/CP):** When an enemy within 30 feet takes a Bonus Action or prepares a reaction/stance, force a Wis save or **steal its momentum**—canceling its Bonus Action/stance and granting yourself an immediate extra **Attack** or **30-ft leap**.
 
 ---
@@ -101,7 +101,7 @@ A golden headband of wild Qi blazes around your brow and somersault-clouds gathe
 
 ### Sovereign Monkey Techniques
 **Prerequisite:** CL 15+
-- **Heaven-Uprooting Staff (Action, 30-ft radius within 60 ft, 10 Stamina/CP):** Expand your staff to mountain-pillar scale and slam it down: all enemies in the 30-ft sphere make a Str save (`13d10` Bludgeoning or Force, half on save) + knocked **Prone** + **Stunned** until the end of your next turn (not Stunned on save); deals **double damage** to structures, Barriers, and unattended objects, shattering non-Secret Barriers and fortifications.
+- **Heaven-Uprooting Staff (Action, 30-ft radius within 60 ft, 10 Stamina/CP):** Expand your staff to mountain-pillar scale and slam it down: all enemies in the 30-ft sphere make a Str save (`13d10` Bludgeoning or Force, half on save) + knocked **Prone** + **Stunned** for up to 1 minute, with a new Constitution save at the end of each of their turns (not Stunned on save); deals **double damage** to structures, Barriers, and unattended objects, shattering non-Secret Barriers and fortifications.
 - **Thousand-Monkey Uprising (Action, Conc 1 min, 9 Stamina/CP):** Pluck a fistful of hairs and blow them into **4 Monkey Clones** (AC `16`, `4 × CL` HP each, Speed 40 ft). As a Bonus Action each turn, move all clones and make **two shared Monkey Strikes** (`3d10 + key mod` each) from any clones' spaces; clones can provide flanking and trigger *Slip* or *Tap* on hits; in addition, the first time each turn an enemy within 30 feet of you moves or attacks, it makes a Wisdom save or drops one held object or takes **`3d8` Psychic or Bludgeoning damage** (your choice).
 - **Impossible Ape Reversal (Reaction, 8 Stamina/CP, 1/SR):** When an enemy hits you with an attack or forces you to fail a saving throw, vault straight *through* the impact—negate the hit or turn the failed save into a success, teleport/somersault **30 feet** behind the attacker, and immediately strike back for **`6d10 + key mod` Bludgeoning** + Prone.
 
