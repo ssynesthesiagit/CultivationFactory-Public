@@ -13,7 +13,6 @@ const TITLES = {idea: "The idea", path: "Path", dao: "Dao", origin: "Origin", bo
 const ABOUT = {path: "How you cultivate. It decides your hit points, your pool and how you fight.", dao: "The Aspects of the Dao you walk with. Your arts come from them.", origin: "Who you were before the sect took you in.",
   body: "What your body and mind are good at.", arts: "What you can do, in a fight and outside it.", gear: "What you carry when the story begins.", person: "Who people meet when they meet you."};
 const LISTS = {
-  lessons: {title: "Lessons", empty: "Your Gu are your teachers. Choose your Heart Gu and the others under Dao first."},
   aspects: {title: "Aspects", hint: "An Aspect teaches you its base arts at once, and opens the rest of its arts to you."},
   talents: {title: "Arts", hint: "Every level brings one art, and has room for five extra ones if you like. An art goes into the lowest level that can hold it.", empty: "Your arts come from your Aspects. Choose one under Dao first."},
   manuals: {title: "Martial manuals", hint: "Books that came to you on the way. Each teaches finished techniques, and owning one costs you nothing."},

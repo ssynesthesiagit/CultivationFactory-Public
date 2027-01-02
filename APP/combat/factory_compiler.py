@@ -2647,16 +2647,18 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             pool = mechanics.get(feature["id"], {}).get("pool_bonus")
             if pool in pools:
                 pools[pool] += pb
+    living_hp = 0
     if "gu" in owner_sheet and "creature" not in owner_sheet:
-        from .living_sources import INDEX, PATH
+        from .living_sources import INDEX, PATH, deep
         level = identity["path_levels"][PATH] if "path_levels" in identity else identity["cultivation_level"]
         depth = owner_sheet["path_and_subpath"].get("depth", "Middling")
         bonus = next(units for _, _, name, units in INDEX["depths"] if name == depth)
         from .inner_land import opened, honey
         from .mythic import realm
-        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level)
+        pools["nectar"] = max(level, pools["nectar"] + pb * bonus) + 2 * realm(level) + deep(owner_sheet, level, authority["gu"])
+        living_hp = deep(owner_sheet, level, authority["gu"], "hp")
         if land := opened(owner_sheet):
-            pools["honey"] = honey(land, pb)
+            pools["honey"] = honey(land, pb) + deep(owner_sheet, level, authority["gu"], "honey")
     resources = [
         ResourceDefinition(resource_id=RESOURCE_IDS[name], initial=maximum, maximum=maximum) for name, maximum in pools.items()
     ] + [
@@ -2846,7 +2848,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         values = {**(form_values if keeps else read_values)(numbers["cl"], pb), **forms}
         for source in ids:
             feature = mechanics.get(source, {})
-            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and ("grade" in feature or feature.get("subpath_id")):
+            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id") or not keeps and (feature.get("kind") == "gu" or feature.get("subpath_id")):
                 mechanics[source] = fill_form(feature, values)
     for key in ids:
         if cap := mechanics.get(key, {}).get("extra_per_strain"):
@@ -2855,7 +2857,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     roster = None
     if "gu" in owner_sheet:
         from . import living_sources
-        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["living_aspects"])
+        roster = living_sources.compile_stock(owner_sheet, ids, mechanics, numbers, mods, subpath_numbers, authority["gu"], authority["moves"])
     mechanics = with_picks(ids, mechanics, owner_sheet)
     # What a technique is made of, forged or out of a manual: the art itself, not what else its owner has built into it.
     as_printed = {**mechanics, **{key: fill_form(with_parts(mechanics[key], mechanics), values) for key in used if key in mechanics}}
@@ -2949,7 +2951,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         blocks["passives"].append(roster)
         for family in {i["family"] for i in roster["stock"].values() if i.get("cheaper")}:
             blocks["passives"].append({"block": "path_rider", "kind": "technique_cheaper", "feature_id": family,
-                "of": [i["kind"] for i in roster["stock"].values() if i["family"] == family],
+                "of": [i["kind"] if i.get("aspect") else f"{i['base']}@{slot}" for slot, i in roster["stock"].items() if i["family"] == family],
                 "pools": [living_sources.POOL], "amount": 1, "minimum": 1})
     if circuit:
         blocks["passives"].append(circuit)
@@ -4304,7 +4306,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         armor_class=armour.armor_class(base_ac, kit, mods, diagnostics=diagnostics, owner_items=owner_items,
                                       always_on=always_on_ac, choice_ac=armor_choice_ac, calculations=alternate_ac, breakdown=armor_terms, shield_override=shield_ac, magic_bonuses=equipment_magic) + ((2 if int(numbers.get("cl") or 1) >= 10 else 1) if "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING" in ids
                                                                    and _qualifying_pair(weapons[:own_count], pairable, mixed, int(body_twin_ok)) and not _carries_shield(kit, owner_items) else 0),
-        maximum_hp=maximum_hp(trades, hp_maximum, int(numbers["cl"])), speed_ft=speed_ft,
+        maximum_hp=maximum_hp(trades, hp_maximum + living_hp, int(numbers["cl"])), speed_ft=speed_ft,
         initial_hp=initial_hp if initial_hp != hp_maximum else None,
         # Independent source-sheet movement facts survive native build/import.
         **{mode + '_speed_ft': (_json(stats.get('speed')) or {}).get(key, 0)

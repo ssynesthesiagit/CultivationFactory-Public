@@ -278,14 +278,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Brood": [
     {
-      "source": "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.brood_substitution",
-      "name": "Brood Substitution",
-      "text": "CL10 - Brood Substitution\nReaction\nTrigger: You are hit by an attack or fail a Dexterity or Constitution save against a damaging effect.\nCost: 2 Brood\nLimit: Once per round\nReduce damage by 4d8 + your Body Refining key ability modifier, move 10 feet without provoking, and leave a swarm-shell in your original space until the start of your next turn.\nSwarm-Shell\n- AC: Your Cultivation Save DC\n- Hit Points: 2 x CL\n- Immunity: Poison and Psychic\n- Vulnerability: Fire and Radiant\n- Space: 5 feet; creatures move through as difficult terrain"
+      "source": "tianxia.gu.alarm_brood",
+      "name": "Alarm Brood",
+      "text": "Alarm Brood\nReaction\nRange: 1000 ft\nCost: 3 Honey\nWhen an ally takes damage: The attacker makes a Wisdom save. On a failure it is Frightened for 1 minute (it repeats the save at the end of each of its turns), has Disadvantage on attack rolls for 1 minute and loses Concentration. Once per scene."
     },
     {
-      "source": "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.internal_brood",
-      "name": "Internal Brood",
-      "text": "CL3 - Internal Brood\nGain Resistance to Poison damage and Advantage against disease.\nAt the start of your turn, spend 1 Brood to regain 1d8 + your Body Refining key ability modifier Hit Points, increasing to 2d8 at CL11 and 3d8 at CL17. This requires no action, functions once per turn, and cannot heal you at 0 Hit Points.\nInfesting Strike\nTrigger: You hit with an unarmed strike.\nCost: 1 Brood\nLimit: Once per turn\nSaving Throw: Constitution\nDeal an additional 1d8 Poison or Necrotic damage. On a failed save, the target becomes Infested until the end of your next turn."
+      "source": "tianxia.gu.lantern_brood",
+      "name": "Lantern Brood",
+      "text": "Lantern Brood\nAction\nRange: 60 ft\nCost: 5 Nectar\n3 bodies appear in free spaces in range for 1 minute: Spark Fly, Armor Class 12 + your PB, 20 Hit Points each, Speed 40 feet, Fly Speed 40 feet. Each strikes once a turn for 1d8 Fire damage. One Bonus Action commands everything your Gu have called within 120 feet."
     }
   ],
   "Bud": [
@@ -958,14 +958,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Glaze": [
     {
+      "source": "tianxia.gu.jade_glaze",
+      "name": "Jade Glaze",
+      "text": "Jade Glaze\nBonus Action\nRange: Self\nCost: 1 Nectar\nYou gain +1 Armor Class for 1 minute."
+    },
+    {
       "source": "foundation.cracked_jade_vessel.refined_glaze_the_break",
       "name": "Refined: Glaze the Break",
       "text": "Features\n - Refined: Glaze the Break: After resolving Tip the Vessel, regain Hit Points equal to your Proficiency Bonus."
-    },
-    {
-      "source": "tianxia.subpath.qi.kiln_cultivator.feature.glazed_reinforcement",
-      "name": "Glazed Reinforcement",
-      "text": "CL6 — Glazed Reinforcement\nLearn one additional Formula. After preparing Vessels, apply one Glaze to up to two. At CL14, glaze up to three. A vessel bears one Glaze.\n- Jade Glaze: Healing or Temporary Hit Points increase by PB.\n- Iron Glaze: Either AC +4 and HP become CL, or an activation granting Resistance, reduction, or THP also grants +1 AC until your next turn.\n- Ember Glaze: If it deals damage, add 1d6 Fire to one damage roll.\n- Frost Glaze: One damaged creature’s Speed is reduced by 10 feet until your next turn, once per activation.\n- Spirit Glaze: Range +30 feet or radius +5 feet.\n- Cracked Glaze: An Action activation becomes a Bonus Action; afterward you take 1d6 irreducible Force damage. Does not alter Reactions."
     }
   ],
   "Glazed Vessel": [
@@ -2042,14 +2042,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Shroud": [
     {
+      "source": "tianxia.gu.shroud_coat",
+      "name": "Shroud Coat",
+      "text": "Shroud Coat\nWhile it is awake you have +2 Armor Class, Resistance to Necrotic damage and Advantage on saves against frightened."
+    },
+    {
       "source": "tianxia.talent.weather.lingering_mantle_persistent_shroud_2_cp",
       "name": "Lingering Mantle & Persistent Shroud",
       "text": "- Lingering Mantle & Persistent Shroud (+2 CP): Maintain 1 Sky Mantle or 1 Cloud Shroud without Concentration (Shroud ends after target passes 3 saves)."
-    },
-    {
-      "source": "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud",
-      "name": "Pressure-Cracking Shroud",
-      "text": "Core Stormlord Arts\nRequires: CL 10+\n- Pressure-Cracking Shroud (2 CP): Spend 2 CP on a failed Shroud save inside matching gathered weather to strip enemy Resistance to that damage type for 1 round."
     }
   ],
   "Signal": [
@@ -2460,14 +2460,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Treasury": [
     {
+      "source": "tianxia.gu.treasury_eye",
+      "name": "Treasury Eye",
+      "text": "Treasury Eye\nOutside fights. Cost: 1 Honey. Once a day it bathes a vault up to a mile across in light for an hour. Every treasure shines in the colour of its strongest power, and the keeper can read the fair price of each in Spirit Stones."
+    },
+    {
       "source": "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury",
       "name": "Throne of Borrowed Bones, Black Procession Road & Soul Treasury",
       "text": "Throne of Borrowed Bones, Black Procession Road & Soul Treasury\nRequires: CL 15+\n- Throne of Borrowed Bones (Bone General, Bonus Action, 60 ft, 1 min, 6 CP): Perceive, speak, and originate Death talents from one Corpse Servant or Grave Formation.\n- Black Procession Road (Deathly Passage, Action, 1 mile, Conc 1 min, 10 CP): Link two grave-signs/corpses/servants up to 1 mile apart as a bidirectional death-road portal for you, allies, and servants.\n- Soul Treasury (Forbidden, Reaction, 60 ft, 10 CP, 1/LR): When a creature falls to 0 HP, hold its soul for 24 hours. It cannot pass on or return; ask it up to 3 questions."
-    },
-    {
-      "source": "tianxia.talent.scoundrel.heaven_s_treasury_was_never_locked",
-      "name": "Heaven's Treasury Was Never Locked",
-      "text": "Heaven's Treasury Was Never Locked\nRequires: CL 17+, Sovereign of Ten Thousand Empty Sleeves, GM approval\nAction\nRange: 90 ft\nCost: Expend Martial Focus\n1/Week\nYou reach past steel and armor and rob a sovereign of the very reasons their power works. Make a Scoundrel Check with Advantage against one target's Cultivation Save DC:\n- Success: Steal 3 different Reliances until the end of your next turn (plus 10d10 Psychic/Force ego-shatter):\n - Steal Reaction (no Reactions), Steal Footing (Speed 0), Steal Defense (rip away 1 Resistance and gain it yourself), Steal Awareness (take 1 special sense for yourself), Steal Equipment (strip any 1 held/worn non-artifact item including armor), or Steal the Next Answer (target's next Action/Technique fails unless it wins an opposed check).\n- Failure: Still steal 1 Reliance (other than Steal the Next Answer), deal half damage (5d10), and shift half your Speed freely."
     }
   ],
   "Tribulation Scar": [

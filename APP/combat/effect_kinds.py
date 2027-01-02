@@ -1589,6 +1589,18 @@ def combine_bursts(ctx, row):
             run_effects(ctx.on_hit_context(hits[chosen[0]]), option['one_hit'])
 
 
+def gather(ctx, row):
+    """The user's called bodies of this kind come together and are used up; every dice of the effects is rolled once for each of them."""
+    from .living_sources import more_dice
+    from .summons import dismiss, in_command
+    from .typed_executor import run_effects
+
+    bodies = in_command(ctx.engine, ctx.actor, row["summon"])
+    for body in bodies:
+        dismiss(ctx.engine, body, "USED")
+    run_effects(ctx, more_dice(row["effects"], len(bodies)))
+
+
 def replace_conditions(ctx, row):
     """Release each enemy from the user's named condition of this ability, resolving one replacement on each."""
     from .effect_endings import remove_instance
@@ -2669,6 +2681,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "read_creature": information_results.read_creature,
     "return_to_start": movement_history.return_to_start,
     "restore_use": living_sources.restore_use,
+    "call_together": living_sources.call_together,
     "exchange_stock": living_sources.exchange,
     "transfer_pool": living_sources.transfer,
     "fence_step": living_sources.fence_step,
@@ -2792,6 +2805,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "rebuild_wall": effect_cover.rebuild_wall,
     "move_marks": mark_limits.move_marks,
     "combine_bursts": combine_bursts,
+    "gather": gather,
     "replace_conditions": replace_conditions,
     "each_area": each_area,
     "sever_calls": sever_calls,

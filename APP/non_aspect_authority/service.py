@@ -1484,7 +1484,6 @@ class NonAspectAuthorityService:
         "MILESTONE_LOCKED_REALM_BOUNDARY_VIOLATION",
         "OWNER_DISTRIBUTED_REALM_MINIMUM_VIOLATION",
         "METHOD_ALLOCATION_RULE_UNSUPPORTED",
-        "OWNER_DISTRIBUTED_MINIMUM_AUTHORITY_UNRESOLVED",
         "ALL_METHOD_AP_RULE_AUTHORITY_AMBIGUOUS",
         "BACKGROUND_ROUTE_FIELD_UNKNOWN",
         "BACKGROUND_ROUTE_ID_UNKNOWN",
@@ -2233,9 +2232,6 @@ class NonAspectAuthorityService:
                 if values and max(values) >= boundary and min(values) < boundary:
                     blockers.append({"code": "MILESTONE_LOCKED_REALM_BOUNDARY_VIOLATION", "method_id": method["method_id"], "boundary": boundary, "method_earned_attainment": granted_values})
         elif rule == "OWNER_DISTRIBUTED":
-            text = " ".join(str(row.get("minimum_commitment") or "") for row in grants)
-            if "At least 1 AP to each" not in text:
-                blockers.append({"code": "OWNER_DISTRIBUTED_MINIMUM_AUTHORITY_UNRESOLVED", "method_id": method["method_id"]})
             for boundary in REALM_BOUNDARIES:
                 if values and max(values) >= boundary and min(values) < boundary:
                     blockers.append({"code": "OWNER_DISTRIBUTED_REALM_MINIMUM_VIOLATION", "method_id": method["method_id"], "boundary": boundary, "method_earned_attainment": granted_values})

@@ -4,7 +4,7 @@ Past the last mapped river the mountains eat people, and the people who live the
 
 A **Gu** is an insect or a worm in which one small law of the world has become a living thing: a beetle that is weight, a moth that is smoke, a leech that is a debt. You carry yours in your **dantian**. Your level gives you room and knowledge. The Gu you own give you the power.
 
-**Gu and nothing else.** This Path teaches no Aspects, no Aspect talents and no Immortal Arts, and a keeper can't train them. Wherever another rule would give you an Aspect or a talent, or both together, take one lesson instead. Where it would give you an Immortal Art slot, you can know one more Joined Move. You can't take an Insight that grants or unlocks an Aspect. What you can do is what your Gu can do. If you own nothing that heals, you don't heal. If you own nothing that flies, you walk.
+**Gu and nothing else.** This Path teaches no Aspects, no Aspect talents and no Immortal Arts, and a keeper can't train them. Wherever another rule would give you an Aspect or a talent, or both together, take one Gu instead. Where it would give you an Immortal Art slot, you can know one more Joined Move. You can't take an Insight that grants or unlocks an Aspect. What you can do is what your Gu can do. If you own nothing that heals, you don't heal. If you own nothing that flies, you walk.
 
 So every keeper is lopsided. One can stop an army and cannot see in the dark. Another can't be found and can't win a fight. Nobody in the Wilds thinks this strange, since everyone they have ever met is the same. They ask what you are missing, and find out before you tell them. Only a foreigner who kept an older Path has both, and very few foreigners have come this far alive.
 
@@ -27,7 +27,7 @@ A dantian opens to living things only at certain springs in the Gu Wilds, and a 
 
 Every clan of the Wilds walks its young people down to the spring once. Most come back as they went. The others have a Gu in them, a room in the clan house and a debt.
 
-If you begin play in the Gu Wilds you may start at **Gu CL 1**. Your Background talent, Sect-Trial talent and level talents are lessons. Your first Method is one a clan of the Wilds teaches. At CL 5 you take a Foundation like everyone else, from those open to any Path or to Gu.
+If you begin play in the Gu Wilds you may start at **Gu CL 1**. Your Background talent, Sect-Trial talent and level talents are Gu. Your first Method is one a clan of the Wilds teaches. At CL 5 you take a Foundation like everyone else, from those open to any Path or to Gu.
 
 ### Come Late
 
@@ -59,16 +59,16 @@ Once it is open, choose one of two roads.
 
 - **What sleeps.** Your other Paths stop working: their features, CP pools, Subpaths, Aspects and talents. Sleeping Aspects give no Dao Weight.
 - **What stays.** Your Overall CL, Hit Points, Proficiency Bonus, ability scores, skills, Origin, Cultivation Insights and Foundation traits that need no sleeping Path.
-- **What hatches.** Choose one Aspect you know. Your Heart Gu hatches from it. It is the only one of its kind: its base ability is one base ability of that Aspect, scaled by your Gu CL, and it carries up to **five** of the Aspect's talents that you know in place of lessons. You call them with Nectar and your Gu key ability. Each needs a Gu CL equal to its Realm or printed CL prerequisite.
+- **What hatches.** Choose one Aspect you know. Your Heart Gu hatches from it. It is the only one of its kind: its base ability is one base ability of that Aspect, scaled by your Gu CL, and it carries up to **five** of the Aspect's talents that you know. You call them with Nectar and your Gu key ability. Each needs a Gu CL equal to its Realm or printed CL prerequisite.
 - **The short road.** Until your Gu CL reaches your Overall CL, each Gu level costs half its AP.
 
 You may wake the sleeping Paths later with a week at any Spirit Site. Your Heart Gu then loses the talents it carried and the short road ends.
 
-**New Levels, New Lessons.** Every Gu level you reach gives you one lesson and lets you train up to five more, even while it is below your Overall CL. This is the one exception to the rule that catching up repeats no character-level grants. These choices buy lessons only.
+**New Levels, New Gu.** Every Gu level you reach brings you one Gu, and you can win up to five more at the price others pay to train a talent, even while it is below your Overall CL. This is the one exception to the rule that catching up repeats no character-level grants. These choices buy Gu only.
 
 ### How Deep It Goes
 
-A dantian has a **depth**, and nobody chooses it. The clan elders read it at the spring before you have dried your feet, and from then on everybody knows what you are worth to them. Roll a d20, or take Middling. Depth and Method never bring your maximum Nectar below your Gu CL.
+A dantian has a **depth**, and nobody chooses it. The clan elders read it at the spring before you have dried your feet, and from then on everybody knows what you are worth to them. Roll a d20, take Middling, or agree on another with the GM. Depth and Method never bring your maximum Nectar below your Gu CL.
 
 | d20 | Depth | In play | In the clan |
 |---:|---|---|---|
@@ -83,7 +83,7 @@ A dantian has a **depth**, and nobody chooses it. The clan elders read it at the
 
 There is a mark below Bottomless. The elders do not read it out. The one with the lamp stops, looks at the other elders, and somebody quietly closes the door of the spring.
 
-A **Brimming** child has a dantian with no floor, and a body that belongs to one whole family of Gu. Every clan in the Wilds keeps a list of the twelve kinds, and no clan has ever had two of them alive at once. Most are dead at sixteen. The tide that makes them rises on its own, never stops, and does not care that the jar is only skin.
+A **Brimming** child has a dantian with no floor, and a body that belongs to one whole family of Gu. Every clan in the Wilds keeps a list of the twelve bodies, and no clan has ever had two of them alive at once. Most are dead before twenty. The tide that makes them rises on its own, never stops, and does not care that the jar is only skin.
 
 A living one can win a war. So the choice before the clan is always the same: hide the child, sell the child, or put the child to use quickly.
 
@@ -91,10 +91,23 @@ A living one can win a war. So the choice before the clan is always the same: hi
 
 - **How rare.** Nobody rolls for it. It is a Spiritual Body (Chapter 2) that only a keeper can have, chosen with the GM or met in play.
 - **No floor.** Your depth is **Brimming**: your maximum Nectar is higher by three times your PB. In combat you regain Nectar equal to your PB at the start of each of your turns.
-- **Kin.** Your body names one family of Gu. Your calls of that family count as one grade higher for **Old Lessons, Grown Gu**. Its wild Gu come to your hand: you succeed when you win one over.
+- **Kin.** Your body names one family of Gu. Your calls of that family grow as if their Gu had been raised one rank higher than it is. Its wild Gu come to your hand: you succeed when you win one over.
 - **Overflow.** Once on each of your turns, when you call a Gu, you can pay its printed Nectar a second time, also when the call itself is free. It then rolls half again as many dice for its damage, its healing and whatever it holds back. Not with a Joined Move or Burn Bright.
 - **The Tide.** When you end your turn in combat with more than half your maximum Nectar and did not Overflow this turn, you lose Hit Points equal to half your Gu CL (rounded up). Nothing reduces this. Those who live learn to spend.
-- **The Rising.** Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution checks (DC 10 + the new Gu CL). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family at the highest grade you can wake gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.
+- **The short life.** Every half year the tide pushes you up one Gu CL, whether you want it or not.
+- **The Rising.** Before you gain Gu CL 5, 10, 15 and 21, the tide comes up to the throat. Spend a night at a spirit spring and make three Constitution saves (DC 10 + half the new Gu CL, rounded up). Two successes and you go on. With fewer, you burst: you die, and every creature within 30 feet takes 10d10 force damage, or half on a Dexterity save against the same DC. A Heart Gu of your own family gives you Advantage. So does a keeper of a higher Realm who holds your wrists all night, and can die with you.
+- **Tamed.** Whoever lives past Gu CL 21 has tamed the tide. It brings no more levels, and there is no more Rising.
+
+### Winning time
+
+A keeper who does nothing has ten years at most. The clans know four ways to win more, and sell none of them cheaply.
+
+| Way | What you do | What it gives | What it costs |
+|---|---|---|---|
+| **Let it out** | Work for a month at a spirit spring. | You lose one Gu CL, and the next half year starts again. You can do it more than once. | Gu too strong for you sleep. Each half year brings one lost level back as it was, and the Rising of a level you pass again comes again. |
+| **Feed it** | Give the tide one of your Gu of your own rank or above, but no Heart Gu. | The next level comes half a year later. | The Gu is gone. |
+| **Have it sealed** | Find a keeper a whole Realm above you who will hold it down. | The tide stands still for a year. | Your rare body sleeps, your depth is one step shallower, and you gain no levels. Whoever sealed you can let go at any time. |
+| **Turn the body** | Use a **Dusk Clasp** or a **Dawn Clasp**. A **Double Clasp** is both. A man wakes as a woman, a woman as a man. | The tide lies still for good. | The clasp is gone, your rare body sleeps for good, and your depth is one step shallower. Turning back costs the same again. |
 
 ### The twelve
 
@@ -103,17 +116,17 @@ Each has one **gift**, a call that needs no Gu and no Nectar. At Gu CL 15 it can
 | Family | Body | Sign | The gift (once per scene) |
 |---|---|---|---|
 | **Blood** | **Red Spring** | Your cuts close before they can drip. The midwife kept the sheet. | **Every Drop Home.** No Action, on your turn. Until the start of your next turn you regain Hit Points equal to half the damage your calls deal. |
-| **Bone & Sinew** | **Second Skeleton** | You lose each tooth twice. | **The One Underneath.** No Action, when you drop to 0 Hit Points. You stand at Hit Points equal to three times your Gu CL instead. Once per Long Rest at every level. |
-| **Ember** | **Chimney Child** | Snow will not lie on your roof. | **Every Door Open.** No Action, on your turn. Until the end of this turn, damage of your calls ignores Resistance and Immunity, and a creature that takes damage from one burns at the start of its next turn: 1d10 fire damage for every two Gu CL. |
-| **Hours & Luck** | **Born on No Day** | The clan's book has your name and a blank beside it. | **The Hour Nobody Counted.** No Action, on your turn. You gain one more Action this turn, only to call a Gu. Once per Long Rest at every level. |
-| **Jar & Venom** | **Mother Jar** | Flies that land on you forget how to leave. | **Lift the Lid.** Bonus Action. Each enemy within 30 feet makes a Constitution save. On a failure it takes 1d8 poison damage per Gu CL and is Poisoned until the end of its next turn, or takes half as much on a success. This ignores Resistance, and Immunity counts as Resistance. |
-| **Lamp** | **Seven Wicks** | You have more shadows than there are lights. | **All Seven.** Bonus Action. Each enemy within 60 feet makes a Constitution save or is Blinded until the end of its next turn. None of them can be hidden or Invisible until then. |
+| **Bone** | **Second Skeleton** | You lose each tooth twice. | **The One Underneath.** No Action, when you drop to 0 Hit Points. You stand at Hit Points equal to three times your Gu CL instead. Once per Long Rest at every level. |
+| **Fire** | **Chimney Child** | Snow will not lie on your roof. | **Every Door Open.** No Action, on your turn. Until the end of this turn, damage of your calls ignores Resistance and Immunity, and a creature that takes damage from one burns at the start of its next turn: 1d10 fire damage for every two Gu CL. |
+| **Time** | **Born on No Day** | The clan's book has your name and a blank beside it. | **The Hour Nobody Counted.** No Action, on your turn. You gain one more Action this turn, only to call a Gu. Once per Long Rest at every level. |
+| **Poison** | **Mother Jar** | Flies that land on you forget how to leave. | **Lift the Lid.** Bonus Action. Each enemy within 30 feet makes a Constitution save. On a failure it takes 1d8 poison damage per Gu CL and is Poisoned until the end of its next turn, or takes half as much on a success. This ignores Resistance, and Immunity counts as Resistance. |
+| **Light** | **Seven Wicks** | You have more shadows than there are lights. | **All Seven.** Bonus Action. Each enemy within 60 feet makes a Constitution save or is Blinded until the end of its next turn. None of them can be hidden or Invisible until then. |
 | **Silk** | **Loom Ribs** | Your first hair was white, a yard long, and did not burn. | **The Whole Web.** Bonus Action. Up to three creatures within 60 feet each make a Strength save or are Restrained until the end of your next turn. |
-| **Smoke & Dream** | **Never Quite Woken** | People remember meeting you, and not where. | **Somebody Else's Dream.** Bonus Action. Until the start of your next turn all damage to you is halved and attacks against you have Disadvantage. |
-| **Stone** | **Quarry Heart** | The cradle broke, and the next one. | **The Mountain Was Not Told.** Reaction, when you take damage. You take none of it. Your Speed is 0 until the end of your next turn. |
-| **Tide & Frost** | **Drowned Well** | You were silent for a day, and then you coughed up a cup of sea. | **High Water.** Bonus Action. Regain a third of your maximum Nectar. The Tide does not hurt you this turn, and your next call that deals damage this turn rolls its dice twice and keeps the higher total. |
-| **Voice** | **The Unsaid Word** | The dogs of the valley answered your first cry. | **Say It.** Bonus Action. One creature within 60 feet that can hear you makes a Wisdom save or is Stunned until the end of its next turn. Once per Long Rest at every level. |
-| **Wing & Wind** | **Hollow Child** | They tied you to the cradle. | **Already There.** No Action, when you roll Initiative. Add 10 to the roll, and fly up to 60 feet without provoking. Your Fly Speed always equals your Speed. |
+| **Dreams** | **Never Quite Woken** | People remember meeting you, and not where. | **Somebody Else's Dream.** Bonus Action. Until the start of your next turn all damage to you is halved and attacks against you have Disadvantage. |
+| **Earth** | **Quarry Heart** | The cradle broke, and the next one. | **The Mountain Was Not Told.** Reaction, when you take damage. You take none of it. Your Speed is 0 until the end of your next turn. |
+| **Water & Ice** | **Drowned Well** | You were silent for a day, and then you coughed up a cup of sea. | **High Water.** Bonus Action. Regain a third of your maximum Nectar. The Tide does not hurt you this turn, and your next call that deals damage this turn rolls its dice twice and keeps the higher total. |
+| **Sound** | **The Unsaid Word** | The dogs of the valley answered your first cry. | **Say It.** Bonus Action. One creature within 60 feet that can hear you makes a Wisdom save or is Stunned until the end of its next turn. Once per Long Rest at every level. |
+| **Wind** | **Hollow Child** | They tied you to the cradle. | **Already There.** No Action, when you roll Initiative. Add 10 to the roll, and fly up to 60 feet without provoking. Your Fly Speed always equals your Speed. |
 
 ### Mastering the Tide
 
@@ -138,48 +151,53 @@ Each body can be mastered by one deed, once in a life. From then on the Tide tak
 
 Use **Gu CL** for these features and **Overall CL** for Ability Score Improvements or Cultivation Insights.
 
-| CL | Places | Highest Grade | Features |
+| CL | Places | Rank, Stage | Features |
 |---:|---:|---|---|
-| **1** | 4 | Wild | The Open Dantian, Heart Gu, Shed Husk, Keeper's Ear |
-| **2** | 4 | Wild | Quick Jar |
-| **3** | 4 | Wild | **Gu Subpath** |
-| **4** | 4 | Wild | Ability Score Improvement or Cultivation Insight |
-| **5** | 6 | Tended | Second Call, Burn Bright, Family Ties |
-| **6** | 6 | Tended | **Subpath Feature** |
-| **7** | 6 | Tended | Joined Moves (one supporter) |
-| **8** | 6 | Tended | Ability Score Improvement or Cultivation Insight |
-| **9** | 6 | Tended | Brood Jar |
-| **10** | 8 | Crowned | Crowned Heart, **Subpath Feature** |
-| **11** | 8 | Crowned | Third Call |
-| **12** | 8 | Crowned | Ability Score Improvement or Cultivation Insight, two supporters |
-| **13** | 8 | Crowned | Far Mouth |
-| **14** | 8 | Crowned | **Subpath Feature** |
-| **15** | 10 | Ancient | Two Hearts, three supporters |
-| **16** | 10 | Ancient | Ability Score Improvement or Cultivation Insight |
-| **17** | 10 | Ancient | Perfected Heart, Old Companions |
-| **18** | 10 | Ancient | **Subpath Feature** |
-| **19** | 10 | Ancient | Ability Score Improvement or Cultivation Insight |
-| **20** | 12 | Ancient | Immortal of the Wilds, four supporters |
+| **1** | 4 | 1, early | The Open Dantian, Heart Gu, Shed Husk, Keeper's Ear |
+| **2** | 4 | 1, middle | Quick Jar |
+| **3** | 4 | 1, upper | **Gu Subpath** |
+| **4** | 4 | 1, peak | Ability Score Improvement or Cultivation Insight |
+| **5** | 8 | 2, early | Second Call, Burn Bright, Family Ties |
+| **6** | 8 | 2, middle | **Subpath Feature** |
+| **7** | 8 | 2, upper | Joined Moves (one supporter) |
+| **8** | 8 | 2, peak | Ability Score Improvement or Cultivation Insight |
+| **9** | 11 | 3, early | Brood Jar |
+| **10** | 11 | 3, middle | Crowned Heart, **Subpath Feature** |
+| **11** | 11 | 3, upper | Third Call |
+| **12** | 11 | 3, peak | Ability Score Improvement or Cultivation Insight, two supporters |
+| **13** | 14 | 4, early | Far Mouth |
+| **14** | 14 | 4, middle | **Subpath Feature** |
+| **15** | 14 | 4, upper | Two Hearts, three supporters |
+| **16** | 14 | 4, peak | Ability Score Improvement or Cultivation Insight |
+| **17** | 17 | 5, early | Perfected Heart, Old Companions |
+| **18** | 17 | 5, middle | **Subpath Feature** |
+| **19** | 17 | 5, upper | Ability Score Improvement or Cultivation Insight |
+| **20** | 17 | 5, peak | Immortal of the Wilds, four supporters |
 
 ---
 
 ## Living with Gu
 
-### Kinds, Grades and Lessons
+### One Gu, One Thing
 
-- A **kind** is a sort of Gu, such as the Anvil Beetle. Each kind has a **base ability**, six **lessons**, a **Part** it plays in Joined Moves, and a food.
-- A Gu's **grade** is Wild, Tended (Gu CL 5), Crowned (Gu CL 10), Ancient (Gu CL 15) or Undying (Gu CL 21). A Gu above your highest grade does not wake for you. Base abilities grow with the grade of the Gu.
-- A **lesson** is your own knowledge of one kind. You can use it while a Gu of that kind is awake and at least of the lesson's grade. The lesson stays with you when the Gu dies, and the next Gu of that kind already obeys it.
-- **Old Lessons, Grown Gu.** A lesson grows with the Gu that performs it. For each grade your Gu stands above the lesson's grade, every roll the lesson makes has half its printed dice more (rounded up). An Ancient Kiln Grub throws the Tended lesson *Open the Flue* with 12d8 instead of 6d8. A lesson that prints its dice for each grade, or uses the dice of its Gu's base call, already grows that way.
+- A Gu does **one thing**. A beetle that throws a stone throws a stone, and whoever wants a wall as well needs a second beetle. So a keeper's whole strength is a collection, and every one of them collects something else.
+- Each **kind** of Gu has its **call**, the **Part** it plays in Joined Moves, and a food. Some kinds have **breeds**. A breed eats and helps like its kind, does only the one thing printed for it, and counts as a different Gu.
+- Keepers and Gu climb the same ladder of **ranks**. Ranks 1 to 5 are mortal and take a keeper four levels each: the early, middle, upper and peak stage of the rank. Ranks 6 to 9 are immortal and begin at Gu CL 21, 26, 31 and 36 (Chapter 6C).
+- Every Gu is printed at the rank it is found at. Yours can be **raised** above it, up to rank 5.
 - Each Gu has a **temper**, rolled when you get it. No two are quite alike.
+- What you win at a level is a Gu. Where others learn a talent at a level, a Gu of a rank you can wake comes to you, and where others train more talents, you win more Gu at the same price.
+
+**Grown Gu.** For each rank a Gu stands above its printed one, every roll of its call has half its printed dice more (rounded up). A Kiln Grub that throws *Open the Flue* with 6d8 at rank 2 throws it with 12d8 at rank 4. A call that prints a row of values, one for each rank, already grows that way.
 
 ### Places
 
 Your table shows how many Gu can be **awake** in your dantian. The others sleep in jars. When you finish a Short or Long Rest you may change which are awake.
 
+**Reaching up.** One Gu you have awake may stand one rank above your own, up to rank 5. It takes two Places, and its calls cost twice their Nectar.
+
 ### Calling
 
-To **call** a Gu is to use its base ability or a lesson you know for it. Add your Proficiency Bonus and key ability modifier to its Cultivation Attacks. Your **Gu Save DC** is `8 + PB + that modifier`. Nectar feeds Gu and nothing else. Aspects you power through other Paths keep their own pools.
+To **call** a Gu is to make it do its one thing. Add your Proficiency Bonus and key ability modifier to its Cultivation Attacks. Your **Gu Save DC** is `8 + PB + that modifier`. Nectar feeds Gu and nothing else. Aspects you power through other Paths keep their own pools.
 
 Gu work in seven manners:
 
@@ -191,13 +209,13 @@ Gu work in seven manners:
 | **Worn** | Works as long as it is awake. |
 | **Set out** | Put on a space or an object, and works there. |
 | **Spent** | Dies when it acts. |
-| **Grown in** | Swallowed, and changes one part of your body for good. You can have one for each of skin, bone, blood, eye and voice. It takes no Place, counts as awake, and keeps its lessons and its Part. You can raise it where it sits. |
+| **Grown in** | Swallowed, and changes one part of your body for good. You can have one for each of skin, bone, blood, eye and voice. It takes no Place, counts as awake, and keeps its Part. You can raise it where it sits. |
 
 ### Food
 
 Each kind eats one thing. You feed your Gu as part of any rest or Full Cultivation Session, as long as you carry the food or can buy or gather it where you are. A Gu asleep in a jar eats nothing.
 
-Only when its food cannot be had does a Gu go without. A Wild Gu lasts a week, a Tended a month, a Crowned a season and an Ancient a year.
+Only when its food cannot be had does a Gu go without. A Gu of rank 1 lasts a week, of rank 2 a month, of rank 3 a season, of rank 4 half a year and of rank 5 a year.
 
 - **Hungry** (that time has passed): its calls cost 1 more Nectar.
 - **Starved** (three times that long): it sleeps until fed. It does not die of it.
@@ -213,15 +231,15 @@ Crush a drop of amber and regain Nectar equal to your PB. A drop costs 1 Gold Ta
 
 ### Where Gu Come From
 
-A clan gives them, and expects something for it. You catch them, trade for them, breed them, inherit them, steal them, make them or find them. When a keeper dies, roll any die for each of their Gu: on an even number it lives and can be taken. One that nobody has jarred by nightfall crawls into the nearest strong beast. Gu do not enter people who have not invited them, and whoever takes one gets its temper with it.
+A clan gives them, and expects something for it. You catch them, trade for them, breed them, inherit them, steal them, make them or find them. When a keeper dies, roll any die for each of their Gu: on an even number it lives and can be taken. A keeper always has empty jars along, as many as their PB. One that nobody has jarred by nightfall crawls into the nearest strong beast. Gu do not enter people who have not invited them, and whoever takes one gets its temper with it.
 
-**Winning one over.** A wild Gu has a will, and so has one that still remembers another keeper. Spend a Full Cultivation Session and make a Cultivation Check against DC 10 for Wild, 14 for Tended, 18 for Crowned or 22 for Ancient, 4 higher if its former keeper is alive. On a success it is yours. If you fail by 10 or more, it bites and is gone.
+**Winning one over.** A wild Gu has a will, and so has one that still remembers another keeper. Spend a Full Cultivation Session and make a Cultivation Check against DC `7 + 3 × its rank`, 4 higher if its former keeper is alive. On a success it is yours. If you fail by 10 or more, it bites and is gone.
 
-**Raising.** In a Full Cultivation Session, join two Gu of one kind and one grade with a fitting material. Make a Cultivation Check against DC 12 for Tended, 16 for Crowned or 20 for Ancient. On a success they become one Gu of the next grade, with the temper of your choice of the two. On a failure the material is lost. If you fail by 10 or more, one of the Gu dies as well.
+**Raising.** In a Full Cultivation Session, join two Gu that are alike, of one rank, with a fitting material. Make a Cultivation Check against DC `7 + 3 × the new rank`. On a success they become one Gu of the next rank, with the temper of your choice of the two. You can raise a Gu as high as your own rank, and never above rank 5. Some Gu have a **next form**. Raised to its rank they become it, and do what it does. On a failure the material is lost. If you fail by 10 or more, one of the Gu dies as well.
 
-**Recipes.** Some kinds do not live in the wild. Somebody made the first one out of others, wrote down how, and then hid what they had written. A **recipe** names the Gu and materials that go in, the DC and what comes out. Failure costs what Raising costs. A recipe is worth more than the Gu it makes, and people are killed for the missing half of one.
+**Recipes.** Some kinds do not live in the wild. Somebody made the first one out of others, wrote down how, and then hid what they had written. A **recipe** names the Gu and materials that go in and what comes out. Where it prints no DC, the DC is that of raising a Gu to the rank of what comes out. Failure costs what Raising costs. A recipe is worth more than the Gu it makes, and people are killed for the missing half of one.
 
-**A keeper's first Gu.** At Gu CL 1 you have four Gu of Wild grade, and one of them is your Heart Gu. A clan gives what it breeds: if you were born in the Wilds, at least three of the four come from the two families your clan keeps. That leaves one Place open for the first Gu you win yourself. A character made at a higher Gu CL has enough Gu to fill every Place: two of the highest grade it can wake, the others one grade lower or more. Its Heart Gu comes on top.
+**A keeper's first Gu.** At Gu CL 1 you have seven Gu of rank 1. One is your Heart Gu. Three come from the two families your clan keeps, since a clan gives what it breeds. One came with your Background, one from the trial, and one is the first you won yourself. Four of the six can be awake beside your Heart. A character made at a higher Gu CL has what every level up to it brought.
 
 ---
 
@@ -233,10 +251,10 @@ You can carry Gu, feed them Nectar and call them. You understand what a Gu of yo
 
 ### CL 1 — Heart Gu
 
-Bind one of your Gu to your heart. It takes no Place, never starves and always has the highest grade you can wake.
+Bind one of your Gu to your heart. It takes no Place, never starves and always has your own rank, up to rank 5.
 
 - Once per scene, call it without paying its Nectar.
-- If it dies, your maximum Nectar is halved until you finish a Long Rest with another Gu bound in its place. The new one starts Wild and gains one grade with each Long Rest until it reaches yours.
+- If it dies, your maximum Nectar is halved until you finish a Long Rest with another Gu bound in its place. The new one starts at rank 1 and climbs one rank with each Long Rest until it reaches yours.
 
 ### CL 1 — Shed Husk
 
@@ -245,7 +263,7 @@ An empty skin takes the worst of it. Add your PB to the roll. A save can include
 
 ### CL 1 — Keeper's Ear
 
-You hear Gu and insects within 30 feet, even through walls. You know the family and grade of each Gu, and whether it is awake.
+You hear Gu and insects within 30 feet, even through walls. You know the family and rank of each Gu, and whether it is awake.
 
 **Bonus Action** | **Range:** 30 ft
 Listen to one creature you can see. Learn whether it is Poisoned, diseased or possessed, and every Gu awake inside it.
@@ -262,35 +280,37 @@ Choose **Swarm Keeper**, **Jar Physician** or **Host**. Gain its features at CL 
 ### CL 5 — Second Call
 
 **Bonus Action** | **Trigger:** You called a Gu with your Action this turn
-Call a different Gu that needs an Action. It must be of a lower grade than the first, and you pay its cost.
+Call a different Gu that needs an Action. It must be of a lower rank than the first, and you pay its cost.
 
 ### CL 5 — Burn Bright
 
-**No Action** | **Trigger:** You call a Gu other than your Heart Gu | **Use Limit:** Once per turn
+**No Action** | **Trigger:** You call a Gu that costs Nectar and is not your Heart Gu | **Use Limit:** Once per turn
 Let it burn. The call costs no Nectar, and it rolls twice as many dice for its damage, its healing and whatever it holds back. The Gu dies.
 
 ### CL 5 — Family Ties
 
-Every kind belongs to a **family**, such as Stone or Silk. The more lessons you know in one family, the more its Gu treat you as one of their own. Count lessons only for kinds you have owned.
+Every Gu belongs to a **family**, such as Earth or Silk. Your **standing** in a family is the number of different Gu of it you have ever owned, also those that died. The higher it is, the more its Gu treat you as one of their own.
 
-- **6 lessons.** Once per turn a call from this family costs 1 less Nectar, to a minimum of 1.
-- **12 lessons.** Calls from this family ignore Resistance to their damage.
-- **20 lessons.** Your Gu Save DC for this family rises by 1, and its Gu need no will broken: you succeed when you win one over.
+- **Standing 6.** Once per turn a call from this family costs 1 less Nectar, to a minimum of 1.
+- **Standing 12.** Calls from this family ignore Resistance to their damage.
+- **Standing 20.** Your Gu Save DC for this family rises by 1, and its Gu need no will broken: you succeed when you win one over.
 
 ### CL 7 — Joined Moves
 
 Keepers are judged by the move they invented themselves. You build yours out of the Gu you own.
 
-**Building one.** In a Full Cultivation Session choose a **lead**: one call you know that needs an Action. Then choose **supporters**, each a different kind you own: one at CL 7, up to two at CL 12, three at CL 15 and four at CL 20. Each supporter lends the lead its strength and adds its printed **Part** to the call. Give the move a name. You can know a number of Joined Moves equal to your PB, plus one for each Immortal Art slot others would have, and you can take one apart to build another.
+**Building one.** In a Full Cultivation Session choose a **lead**: one Gu you own whose call needs an Action. Then choose **supporters**, each a different Gu you own: one at CL 7, up to two at CL 12, three at CL 15 and four at CL 20. Each supporter lends the lead its strength and adds its printed **Part** to the call. Give the move a name. You can know a number of Joined Moves equal to your PB, plus one for each Immortal Art slot others would have, and you can take one apart to build another.
 
-**Action** | **Cost:** The lead's cost + 1 Nectar for each Wild or Tended supporter, 2 for each higher one | **Use Limit:** Each Joined Move once per scene
-All its Gu must be awake. Resolve the lead's call with every Part added. For its damage, its healing and whatever it holds back, the call rolls half again as many dice for each supporter: twice as many with two, three times as many with four. A Part that rolls dice rolls them once more for each grade its Gu stands above the grade its kind begins with. If a Part calls for a save and the lead's call has one, the target makes only the lead's save. A supporter is not called: a Spent Gu dies only when it leads. A Joined Move counts as a call of its lead for Second Call, and none of its Gu can be called again this turn. You can't use Burn Bright on it.
+**Action** | **Cost:** The lead's cost + 1 Nectar for each supporter of rank 1 or 2, 2 for each higher one | **Use Limit:** Each Joined Move once per scene
+All its Gu must be awake. Resolve the lead's call with every Part added. For its damage, its healing and whatever it holds back, the call rolls half again as many dice for each supporter: twice as many with two, three times as many with four. A Part that rolls dice rolls them once more for each rank its Gu stands above its printed one. If a Part calls for a save and the lead's call has one, the target makes only the lead's save. A supporter is not called: a Spent Gu dies only when it leads. A Joined Move counts as a call of its lead for Second Call, and none of its Gu can be called again this turn. You can't use Burn Bright on it.
 
 A Joined Move can be written down, taught, sold and stolen. Whoever holds the page can build it without inventing it, if they have the Gu.
 
+**Written moves.** Some moves are older than every clan. The Book of Jars names them, with the Gu each one needs. If you own those Gu, you can know a written move as one of your Joined Moves. It does what is printed for it, at the printed cost, once per scene, while all its Gu are awake. None of them can be called again that turn.
+
 ### CL 9 — Brood Jar
 
-When you finish a Long Rest, you may breed one more Gu of a **Spent** kind you own, of a grade at least one below your highest. You can keep up to your PB of these.
+When you finish a Long Rest, you may breed one more of a **Spent** Gu you own, if its rank is below yours. You can keep up to your PB of these.
 
 ### CL 10 — Crowned Heart
 
@@ -303,7 +323,7 @@ Your Heart Gu grows a crown. Choose one. You may change it at CL 15.
 ### CL 11 — Third Call
 
 **No Action** | **Trigger:** You use Second Call | **Use Limit:** Once per round
-Call a third Gu that needs an Action or a Bonus Action. It must be at least two grades lower than the first, and you pay its cost.
+Call a third Gu that needs an Action or a Bonus Action. It must be at least two ranks lower than the first, and you pay its cost.
 
 ### CL 13 — Far Mouth
 
@@ -322,15 +342,15 @@ One of your awake Gu takes it for you. You succeed, and that Gu falls asleep. A 
 ### CL 17 — Perfected Heart, Old Companions
 
 - **Perfected Heart.** Crown of Hunger regains 2 Nectar, and twice your PB for a foe brought down. Crown of Shells reduces damage by twice your PB. Crown of Voices works twice per scene. Calls of a Heart Gu, and Joined Moves it leads, roll half again as many dice for their damage, their healing and whatever they hold back.
-- **Old Companions.** Your Wild and Tended Gu cost no Nectar when you call them with Second Call or Third Call.
+- **Old Companions.** Your Gu of rank 1 and 2 cost no Nectar when you call them with Second Call or Third Call.
 
 ### CL 20 — Immortal of the Wilds
 
 - Regain **5 Nectar** at the start of each of your turns in combat.
-- Second Call may be a Gu of the same grade as the first.
+- Second Call may be a Gu of the same rank as the first.
 - Somebody Else Pays has no limit but the Gu you have awake.
 - Burn Bright no longer kills a Gu you have owned for a year. It sleeps until your next Long Rest.
-- You stop aging, need no food, and no insect or Gu of Wild grade harms you.
+- You stop aging, need no food, and no insect or Gu of rank 1 harms you.
 
 ### CL 21 and Beyond
 
@@ -338,7 +358,7 @@ A keeper does not become a Dao. What happens instead is told in Chapter 6C, *The
 
 ---
 
-Your Subpaths are in Book 3, the Methods of the Wilds in Book 4, and the kinds, tempers and recipes in the Book of Jars.
+Your Subpaths are in Book 3, the Methods of the Wilds in Book 4, and the Gu, their tempers, the written moves and the recipes in the Book of Jars.
 
 ## Realm Names of the Wilds
 

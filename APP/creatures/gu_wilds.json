@@ -33,13 +33,9 @@
         ],
         "sign": "A pair of red coals shines through the thin skin of this jerboa’s heels. Colonies hop from vent to vent at night and leave a row of little glass cups in the ash.",
         "approach": "Kick the nearest enemy beside a vent or the closest enemy if none is beside a vent, then use Heel Print to jump behind another Coal Heel. At 14 Hit Points or fewer flee underground.",
-        "take": "Char leather from the heel pads for Ash Weevil and save a glass print for Raising a Wild Hearth Cricket.",
+        "take": "Char leather from the heel pads for Ash Weevil and save a glass print for Raising a rank 1 Hearth Cricket.",
         "village": "Potter families set out trays of sifted ash and sell the little cups in sets of six.",
-        "gu": {
-          "born": {"name": "Hearth Cricket", "grade": "Wild", "lesson": "Hand Warmer"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.hearth_cricket.hand_warmer"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "bonus_actions": "Heel Print. Bonus Action | Self | Once per scene. Leap to an open surface within 15 feet without provoking Opportunity Attacks. The first creature to enter the space the jerboa left before the start of its next turn takes 1d6 Fire damage."
@@ -67,13 +63,9 @@
         ],
         "sign": "Black scales grow up the legs of this long-legged hunting bird and button together over the knee. It stamps through crusts of cooling rock to get at jerboas warming their feet underneath.",
         "approach": "Stamp the enemy with the fewest Hit Points, pin it on the first hit and use Drink Deep if it regains Hit Points. Fly away at 45 Hit Points or fewer.",
-        "take": "Dry the long knee tendons for Springtail and cut a button scale for Raising a Tended Hearth Cricket.",
+        "take": "Dry the long knee tendons for Springtail and cut a button scale for Raising a rank 2 Hearth Cricket.",
         "village": "Charcoal burners set a row of red beans on a drumskin to hear the bird coming.",
-        "gu": {
-          "born": {"name": "Thirst Tick", "grade": "Tended", "lesson": "Drink Deep"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.thirst_tick.drink_deep"]},
         "multiattack": "Make two Stamp attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -102,13 +94,9 @@
         ],
         "sign": "The tuft at the end of this jerboa’s long tail burns a clean hole through the crust wherever it rests. The colony jumps the swinging tail in single file to get at the hot seeds below.",
         "approach": "Open Winter Kitchen beside the largest group of Coal Heels and send them Over the Rope toward the nearest enemy, then lash it. Flee underground at 38 Hit Points or fewer.",
-        "take": "Lampblack from the tail feeds Soot Mite and the tuft suits Raising a Crowned Hearth Cricket.",
+        "take": "Lampblack from the tail feeds Soot Mite and the tuft suits Raising a rank 3 Hearth Cricket.",
         "village": "Farmers wait for the tail to swing low before lifting the lids off their seed pits.",
-        "gu": {
-          "born": {"name": "Hearth Cricket", "grade": "Ancient", "lesson": "Winter Kitchen"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.hearth_cricket.winter_kitchen"]},
         "multiattack": "Make two Lash attacks.",
         "attack_key": "DEX",
         "dc_key": "DEX",
@@ -138,21 +126,9 @@
         ],
         "sign": "A blind, ringed caecilian has a single glowing filament running the length of its spine. It follows the buried fires from west to east each winter and the bathhouses open in the same order.",
         "approach": "Open a Spring under three or more enemies and put Dry Well on the same spot, otherwise close on the nearest creature sensed on the ground and use Multiattack. Burrow away at 63 Hit Points or fewer, slipping the skin if held.",
-        "take": "Char its hide into leather for Ash Weevil and wind the spine light on a bobbin for Raising a Crowned Thirst Tick.",
+        "take": "Char its hide into leather for Ash Weevil and wind the spine light on a bobbin for Raising a rank 3 Thirst Tick.",
         "village": "The bathhouse keeper takes payment a month ahead and refunds it if the worm turns back.",
-        "gu": {
-          "born": {"name": "Thirst Tick", "grade": "Ancient", "lesson": "Dry Well"},
-          "stage": ["Hive"],
-          "further": [
-            {"name": "Hearth Cricket", "grade": "Ancient", "lesson": "Hot Handle"},
-            {"name": "Ash Weevil", "grade": "Ancient", "lesson": "Grey Coat"},
-            {"name": "Soot Mite", "grade": "Ancient", "lesson": "Wet Soot"},
-            {"name": "Noon Beetle", "grade": "Ancient", "lesson": "Short Shadow"},
-            {"name": "Rib Slug", "grade": "Ancient", "lesson": "Hold Fast"},
-            {"name": "Clot Beetle", "grade": "Ancient", "lesson": "Clean Cut"},
-            {"name": "Wall Louse", "grade": "Ancient", "lesson": "Trip the Runner"}
-          ]
-        },
+        "gu": {"stage": "hive", "own": ["tianxia.gu.thirst_tick.dry_well", "tianxia.gu.hearth_cricket.hot_handle", "tianxia.gu.ash_weevil.grey_coat", "tianxia.gu.soot_mite.wet_soot", "tianxia.gu.noon_beetle.short_shadow", "tianxia.gu.rib_slug.hold_fast", "tianxia.gu.clot_beetle.clean_cut", "tianxia.gu.wall_louse.trip_the_runner"]},
         "multiattack": "Make one Bite and two Coil attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -182,13 +158,9 @@
         ],
         "sign": "These fat marmots wear a second pair of cheeks under the chin that turns inside out in a yellow puff. They graze by the dozen on sunflower heads and sleep nose down in the moss.",
         "approach": "Pull the closest enemy within 30 feet closer with Inhale, then bite it once in reach. At 14 Hit Points or fewer shake the bib toward the nearest pursuer and flee.",
-        "take": "Sunflower pollen feeds Noon Beetle and a cheek pouch suits Raising a Wild Bellows Flea.",
+        "take": "Sunflower pollen feeds Noon Beetle and a cheek pouch suits Raising a rank 1 Bellows Flea.",
         "village": "Seed sellers keep the good heads on poles greased all the way to the hook.",
-        "gu": {
-          "born": {"name": "Bellows Flea", "grade": "Wild", "lesson": "Inhale"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.bellows_flea.inhale"]},
         "attack_key": "STR",
         "dc_key": "STR",
         "bonus_actions": "Shake the Bib. Bonus Action | 10-foot Cone | Each creature in the Cone | Once per scene. On a failed Constitution save a creature sneezes and cannot take Reactions until the start of its next turn."
@@ -216,13 +188,9 @@
         ],
         "sign": "A little white mushroom grows through the hook of this grey bird’s beak. It sits with its bill through a tuft of moss for hours until a marmot tries to pick it.",
         "approach": "Hook the nearest Poisoned enemy and use Second Swallow on it, otherwise hook the nearest enemy and break the cap on the first melee miss within reach. Fly away at 20 Hit Points or fewer.",
-        "take": "Dry the leg tendon for Springtail and keep the gills of the cap for Raising a Tended Bitter Gnat. A surviving Bitter Gnat goes into Pickle Louse.",
+        "take": "Dry the leg tendon for Springtail and keep the gills of the cap for Raising a rank 2 Bitter Gnat. A surviving Bitter Gnat goes into Pickle Louse.",
         "village": "Pickers flick each white cap with a switch from well beyond a beak’s reach.",
-        "gu": {
-          "born": {"name": "Bitter Gnat", "grade": "Tended", "lesson": "Second Swallow"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.bitter_gnat.second_swallow"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "reactions": "Break the Cap. Reaction | Reach 5 ft | One creature that misses the shrike in melee | Once per scene. The cap bursts in its face. On a failed Constitution save it is Blinded until the end of its next turn."
@@ -250,13 +218,9 @@
         ],
         "sign": "This old marmot’s throat pouches hang to the ground and root wherever it sleeps. At dusk it walks the length of the colony trailing two long strips of fresh moss.",
         "approach": "Roll the Turf toward the nearest enemy and rake it, using Clean Break on the first Dust Bib cut within range. Flee at 50 Hit Points or fewer.",
-        "take": "Sour its milk for Milk Maggot and save the rooted fringe for Raising a Crowned Gate Snail.",
+        "take": "Sour its milk for Milk Maggot and save the rooted fringe for Raising a rank 3 Gate Snail.",
         "village": "A wedding party cuts its first sleeping mat where the king lay the night before.",
-        "gu": {
-          "born": {"name": "Milk Maggot", "grade": "Ancient", "lesson": "Clean Break"},
-          "stage": ["Riddled"],
-          "further": []
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.milk_maggot.clean_break"]},
         "multiattack": "Make two Rake attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -285,21 +249,9 @@
         ],
         "sign": "The pits on the back of this great brown slug open into gills full of tiny morels. Its trail flowers a fortnight after it passes and all the hungry things on Bloom follow two weeks behind.",
         "approach": "Seed the largest cluster of enemies and lash the nearest, using Empty Cup on the first enemy to regain Hit Points once it comes within 60 feet on the slug’s turn. Climb away at 63 Hit Points or fewer.",
-        "take": "Clear spring water caught in the gills feeds Glass Snail and a strip of the rasp suits Raising a Crowned Bitter Gnat.",
+        "take": "Clear spring water caught in the gills feeds Glass Snail and a strip of the rasp suits Raising a rank 3 Bitter Gnat.",
         "village": "The mushroom market travels on sledges exactly thirteen days behind her.",
-        "gu": {
-          "born": {"name": "Bitter Gnat", "grade": "Ancient", "lesson": "Empty Cup"},
-          "stage": ["Hive"],
-          "further": [
-            {"name": "Pillow Grub", "grade": "Ancient", "lesson": "Turn Over"},
-            {"name": "Milk Maggot", "grade": "Ancient", "lesson": "Clotted Milk"},
-            {"name": "Wake Moth", "grade": "Ancient", "lesson": "Missed Stair"},
-            {"name": "Soot Mite", "grade": "Ancient", "lesson": "Wet Soot"},
-            {"name": "Cradle Spider", "grade": "Ancient", "lesson": "Scatter"},
-            {"name": "Bellows Flea", "grade": "Ancient", "lesson": "Inhale"},
-            {"name": "Clot Beetle", "grade": "Ancient", "lesson": "Clean Cut"}
-          ]
-        },
+        "gu": {"stage": "hive", "own": ["tianxia.gu.bitter_gnat.empty_cup", "tianxia.gu.pillow_grub.turn_over", "tianxia.gu.milk_maggot.clotted_milk", "tianxia.gu.wake_moth.missed_stair", "tianxia.gu.soot_mite.wet_soot", "tianxia.gu.cradle_spider.scatter", "tianxia.gu.bellows_flea.inhale", "tianxia.gu.clot_beetle.clean_cut"]},
         "multiattack": "Make two Tongue attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -328,13 +280,9 @@
         ],
         "sign": "A pair of pink gums runs down the belly of this round, short-eared pika. Families take turns sitting over young teeth in the scree until the roots loosen enough to pull.",
         "approach": "Spit at the nearest enemy beside another pika and gnaw it, otherwise gnaw the nearest enemy. At 9 Hit Points or fewer use Unbend to flee, passing under a larger enemy if it blocks the way.",
-        "take": "Dry the heel tendon for Springtail and save the gum pearls for Raising a Wild Clot Beetle. A surviving Springtail goes into Ladder Centipede.",
+        "take": "Dry the heel tendon for Springtail and save the gum pearls for Raising a rank 1 Clot Beetle. A surviving Springtail goes into Ladder Centipede.",
         "village": "Children put a basket over each warm patch in the scree and wait for it to sneeze.",
-        "gu": {
-          "born": {"name": "Springtail", "grade": "Wild", "lesson": "Roll Under"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.springtail.roll_under"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "bonus_actions": "Spit a Root. Bonus Action | Range 15 ft | One creature | Once per scene. On a failed Dexterity save the root wedges under its heel. Its Speed drops by 10 feet until the start of the pika’s next turn."
@@ -362,13 +310,9 @@
         ],
         "sign": "The long bones of this brown hawk slide out through its toes when it closes a fist. It takes the last pika in a file and leaves the skin threaded on a tooth to dry.",
         "approach": "Use Shut the Ribs on itself, then skewer and seize the enemy farthest from its nearest ally, carrying it straight up. At 35 Hit Points or fewer release the prey and fly away.",
-        "take": "Breast down feeds Kite Mite and a sliding toe bone suits Raising a Tended Knuckle Borer.",
+        "take": "Breast down feeds Kite Mite and a sliding toe bone suits Raising a rank 2 Knuckle Borer.",
         "village": "The last porter in a file carries an open basket of thorn cuttings on his head.",
-        "gu": {
-          "born": {"name": "Rib Slug", "grade": "Tended", "lesson": "Latch"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.rib_slug.latch"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "bonus_actions": "Fold the Toes. Bonus Action | Reach 10 ft | One Large or smaller creature hit by Skewer this turn. On a failed Strength save the target is Grappled until the start of the harrier’s next turn. While holding it the harrier’s Fly Speed is 20 feet."
@@ -396,13 +340,9 @@
         ],
         "sign": "The lower incisors of the oldest pika in the colony grow sideways across its cheeks. It pares the white slopes into terraces and raps out work orders through the roots.",
         "approach": "Send the pikas to the nearest enemy, then plane it, using Close Every Wound instead if at least two pikas within 30 feet are below half Hit Points. Flee underground at 38 Hit Points or fewer.",
-        "take": "Pick scabs from the cheeks for Clot Beetle and keep an incisor for Raising a Crowned Knuckle Borer.",
+        "take": "Pick scabs from the cheeks for Clot Beetle and keep an incisor for Raising a rank 3 Knuckle Borer.",
         "village": "Farmers sow beans on last year’s terraces and leave the top row for the diggers.",
-        "gu": {
-          "born": {"name": "Clot Beetle", "grade": "Ancient", "lesson": "Close Every Wound"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.clot_beetle.close_every_wound"]},
         "multiattack": "Make two Plane attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -432,21 +372,9 @@
         ],
         "sign": "A white spoonbill wades the ridge on black legs, its bill hinged all the way back to the hips. Each autumn it scoops the marrow out of one valley and the ground settles a house deep.",
         "approach": "Sift three or more enemies together, otherwise close on the enemy with the most Hit Points and use Multiattack, answering the first healing in range with Swallow Dust. Fly away at 60 Hit Points or fewer.",
-        "take": "Its jaw gristle feeds Kennel Cricket and the hinge pin suits Raising a Crowned Rib Slug.",
+        "take": "Its jaw gristle feeds Kennel Cricket and the hinge pin suits Raising a rank 3 Rib Slug.",
         "village": "A surveyor sleeps beside each valley spring and sends the families uphill the morning the water turns pink.",
-        "gu": {
-          "born": {"name": "Thirst Tick", "grade": "Ancient", "lesson": "Swallow Dust"},
-          "stage": ["Hive"],
-          "further": [
-            {"name": "Knuckle Borer", "grade": "Ancient", "lesson": "Fistful of Teeth"},
-            {"name": "Springtail", "grade": "Ancient", "lesson": "Bad Landing"},
-            {"name": "Rib Slug", "grade": "Ancient", "lesson": "Hold Fast"},
-            {"name": "Debt Leech", "grade": "Ancient", "lesson": "Settle in Full"},
-            {"name": "Clot Beetle", "grade": "Ancient", "lesson": "Scab Over"},
-            {"name": "Bellows Flea", "grade": "Ancient", "lesson": "Blow Clear"},
-            {"name": "Anvil Beetle", "grade": "Ancient", "lesson": "Stamp Mill"}
-          ]
-        },
+        "gu": {"stage": "hive", "own": ["tianxia.gu.thirst_tick.swallow_dust", "tianxia.gu.knuckle_borer.fistful_of_teeth", "tianxia.gu.springtail.bad_landing", "tianxia.gu.rib_slug.hold_fast", "tianxia.gu.debt_leech.settle_in_full", "tianxia.gu.clot_beetle.scab_over", "tianxia.gu.bellows_flea.blow_clear", "tianxia.gu.anvil_beetle.stamp_mill"]},
         "multiattack": "Make two Bill attacks and one Stamp.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -477,11 +405,7 @@
         "approach": "Call Turn the Shaft and probe the enemy closest to another snipe, otherwise the nearest enemy. At 8 Hit Points or fewer fly away toward the flock.",
         "take": "Gather pollen from the bill for Bellows Flea and a shed tail feather from its cliff nest for Tailcoat Flea.",
         "village": "Ferry hands pay a child to name the pass by ear before they push off into the fog.",
-        "gu": {
-          "born": {"name": "Sleeve Gnat", "grade": "Wild", "lesson": "Skip"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.sleeve_gnat.skip"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "reactions": "False Note. Reaction | Range 30 ft | One enemy that hears the snipe and targets another Whistle Snipe with an attack | Once per scene. Before the attack roll the enemy makes a Wisdom save. On a failure it has Disadvantage on that roll."
@@ -509,13 +433,9 @@
         ],
         "sign": "A nightjar’s mouth opens to the full width of its outstretched wings. It glides down a gully taking in fog until it hears a whistle inside its own head.",
         "approach": "Draw the nearest flying enemy into reach and bite it, choosing the nearest grounded enemy if none flies. At 30 Hit Points or fewer use Stop the Mouth on the closest enemy in range and fly away.",
-        "take": "Tongue scrapings feed Caller’s Tick and the hinge skin suits Raising a Tended Bellows Flea.",
+        "take": "Tongue scrapings feed Caller’s Tick and the hinge skin suits Raising a rank 2 Bellows Flea.",
         "village": "A ridge watchman strikes a gong whenever the fog begins to travel uphill against the wind.",
-        "gu": {
-          "born": {"name": "Cork Earwig", "grade": "Tended", "lesson": "Stop the Mouth"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.cork_earwig.stop_the_mouth"]},
         "attack_key": "STR",
         "dc_key": "STR",
         "bonus_actions": "Draw Fog. Bonus Action | 30-foot Cone | Each creature in the Cone | Once per scene. Clear fog from the Cone. Each creature there makes a Strength save or is pulled up to 20 feet toward the bird."
@@ -543,13 +463,9 @@
         ],
         "sign": "A single long pipe coils round the tail of this white snipe like a hunting horn. Its flock can turn a corner in fog so dense that the front bird still has frost on its breast when the last one lands in sunshine.",
         "approach": "Open with Roll Call, then wheel the flock onto the farthest enemy in the echo and lance it, choosing the nearest visible enemy if the echo is empty. Fly away at 44 Hit Points or fewer.",
-        "take": "Render the fat into tallow for Wick Louse and keep the pipe for Raising a Crowned Caller’s Tick.",
+        "take": "Render the fat into tallow for Wick Louse and keep the pipe for Raising a rank 3 Caller’s Tick.",
         "village": "The pass closes when the major whistles from below the road.",
-        "gu": {
-          "born": {"name": "Caller’s Tick", "grade": "Ancient", "lesson": "Roll Call"},
-          "stage": ["Riddled"],
-          "further": []
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.callers_tick.roll_call"]},
         "multiattack": "Make three Lance attacks.",
         "attack_key": "DEX",
         "dc_key": "DEX",
@@ -579,18 +495,9 @@
         ],
         "sign": "The skin between this great gliding mammal’s wrists and ankles hangs in deep pleats full of wind. It sleeps against the cliff for months and the rain falls on whichever side it leaves uncovered.",
         "approach": "Ride Thermal above the highest enemy, glide down beside it and use Multiattack, shaking out the folds when at least three enemies are close. At 65 Hit Points or fewer use Find the Updraught to fly away, climbing if the flight ends.",
-        "take": "Cut dried tendon from the wrists for Springtail and a pleat of skin for Raising a Crowned Kite Mite.",
+        "take": "Cut dried tendon from the wrists for Springtail and a pleat of skin for Raising a rank 3 Kite Mite.",
         "village": "Each family keeps a rice plot on one slope and a millet plot on the other and swaps the seed at the first stirring of the quilt.",
-        "gu": {
-          "born": {"name": "Kite Mite", "grade": "Ancient", "lesson": "Thermal"},
-          "stage": ["Riddled"],
-          "further": [
-            {"name": "Bellows Flea", "grade": "Ancient", "lesson": "Empty the Hall"},
-            {"name": "Sleeve Gnat", "grade": "Ancient", "lesson": "Give It Back"},
-            {"name": "Caller’s Tick", "grade": "Ancient", "lesson": "Throw the Click"},
-            {"name": "Cork Earwig", "grade": "Ancient", "lesson": "One Ear Open"}
-          ]
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.kite_mite.thermal", "tianxia.gu.bellows_flea.empty_the_hall", "tianxia.gu.sleeve_gnat.give_it_back", "tianxia.gu.callers_tick.throw_the_click", "tianxia.gu.cork_earwig.one_ear_open"]},
         "multiattack": "Make two Fold attacks and one Bite.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -620,13 +527,9 @@
         ],
         "sign": "The shafts of a basket quail’s tail feathers grow together into a deep cup. Whole coveys queue at the warm nests to carry the first hatchlings down to the millet.",
         "approach": "Carry the nearest adjacent Unconscious quail away from enemies with Take My End, otherwise spur the nearest enemy. Fly away at 8 Hit Points or fewer.",
-        "take": "Millet husks in the crop feed Pack Ant and the woven quills suit Raising a Wild Hem Moth.",
+        "take": "Millet husks in the crop feed Pack Ant and the woven quills suit Raising a rank 1 Hem Moth.",
         "village": "Gleaners run string across the bottoms of their baskets so a tired quail can perch.",
-        "gu": {
-          "born": {"name": "Pack Ant", "grade": "Wild", "lesson": "Stretcher"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.pack_ant.stretcher"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "reactions": "Catch a Chick. Reaction | Range 10 ft | One Small or smaller ally that starts to fall. The quail flies to an open space beside the ally and they descend together up to 30 feet without falling damage. Subtract that distance from any remaining fall."
@@ -654,13 +557,9 @@
         ],
         "sign": "A striped tenrec can turn its hard palate inside out on the end of its tongue. In a hatch year it scoops a moving chick out from under its mother without stirring a feather.",
         "approach": "Rasp and lift the smallest enemy, using Grey Coat when Lightly Obscured. At 25 Hit Points or fewer flee up the nearest climbable surface.",
-        "take": "Its stomach holds ant eggs for Cradle Spider and its palate suits Raising a Tended Pack Ant.",
+        "take": "Its stomach holds ant eggs for Cradle Spider and its palate suits Raising a rank 2 Pack Ant.",
         "village": "Nest guards hang little clay cups in the grass where a sweeping tongue will catch them.",
-        "gu": {
-          "born": {"name": "Ash Weevil", "grade": "Tended", "lesson": "Grey Coat"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.ash_weevil.grey_coat"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "bonus_actions": "Lift from the Nest. Bonus Action | Reach 15 ft | One Medium or smaller creature hit by Rasp this turn. The target makes a Dexterity save. On a failure pull it to an open space beside the tenrec and prevent it from taking Reactions until the start of its next turn."
@@ -688,13 +587,9 @@
         ],
         "sign": "A wheaten quail has a bare patch under each wing where a hundred little hearts beat visibly through her skin. She takes the first egg of each nest and sits on the lot until the mountain hatches together.",
         "approach": "Use Keep Time on the nearest quail and spur the enemy nearest that twin, calling Under Wing when two quail in range are wounded. At 45 Hit Points or fewer flee with the twin, using Second Heartbeat if it would fall.",
-        "take": "Render the hen’s fat into tallow for Wick Louse and keep the hen’s breast skin for Raising a Crowned Red Twin.",
+        "take": "Render the hen’s fat into tallow for Wick Louse and keep the hen’s breast skin for Raising a rank 3 Red Twin.",
         "village": "The tax clerk counts the shadows under her wings before he sets the price of millet.",
-        "gu": {
-          "born": {"name": "Red Twin", "grade": "Ancient", "lesson": "Second Heartbeat"},
-          "stage": ["Riddled"],
-          "further": []
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.red_twin.second_heartbeat"]},
         "multiattack": "Make three Spur attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -723,18 +618,9 @@
         ],
         "sign": "A shovel-footed mole cricket wears last summer’s forelegs inside the new pair, nine sets deep. Every ninth year it digs up the whole south face in a night and the waiting eggs open in its furrows.",
         "approach": "Open the Beds through two or more enemies, otherwise dig toward the nearest grounded enemy and strike it, tripping the first enemy that Dashes on stone. Burrow away at 70 Hit Points or fewer.",
-        "take": "Scrape pollen from its coat for Bellows Flea and split out the innermost spade for Raising a Crowned Wall Louse.",
+        "take": "Scrape pollen from its coat for Bellows Flea and split out the innermost spade for Raising a rank 3 Wall Louse.",
         "village": "Children born the morning after the digging get a new roof beam for their ninth birthday.",
-        "gu": {
-          "born": {"name": "Wall Louse", "grade": "Ancient", "lesson": "Trip the Runner"},
-          "stage": ["Riddled"],
-          "further": [
-            {"name": "Cradle Spider", "grade": "Ancient", "lesson": "Cling Tight"},
-            {"name": "Spindle Worm", "grade": "Ancient", "lesson": "Cross the Strings"},
-            {"name": "Hem Moth", "grade": "Ancient", "lesson": "Loose Seam"},
-            {"name": "Bitter Gnat", "grade": "Ancient", "lesson": "Sour Breath"}
-          ]
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.wall_louse.trip_the_runner", "tianxia.gu.cradle_spider.cling_tight", "tianxia.gu.spindle_worm.cross_the_strings", "tianxia.gu.hem_moth.loose_seam", "tianxia.gu.bitter_gnat.sour_breath"]},
         "multiattack": "Make three Spade attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -763,13 +649,9 @@
         ],
         "sign": "This silver archerfish has an upside-down mouth on the crown of its head. Shoals hang under the skin of a lake suspended between two peaks and shoot insects off the roofs below.",
         "approach": "Shoot the nearest enemy holding an object and knock it loose, otherwise shoot the nearest enemy. At 12 Hit Points or fewer use Cross Dry to slide away along the lake and swim for the shoal.",
-        "take": "Duckweed in its gills feeds Ferry Louse and the jet tube suits Raising a Wild Bellows Flea.",
+        "take": "Duckweed in its gills feeds Ferry Louse and the jet tube suits Raising a rank 1 Bellows Flea.",
         "village": "The schoolmaster makes every pupil tie the brush to the wrist before lessons on the veranda.",
-        "gu": {
-          "born": {"name": "Ferry Louse", "grade": "Wild", "lesson": "Towrope"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.ferry_louse.towrope"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "ranged": true,
@@ -798,13 +680,9 @@
         ],
         "sign": "A diving beetle’s wing cases enclose a bubble big enough to ring when struck. It drops from one lake into the next with a fish between its hooked feet and a whole bell of air to spare.",
         "approach": "Hook the enemy nearest the water’s edge and ring the bubble when hit if an enemy is within 10 feet. At 33 Hit Points or fewer dive away, turning the first push sideways with Loose Board.",
-        "take": "Scrape lime scale from the wing cases for Lock Snail and keep a case for Raising a Tended Cork Earwig.",
+        "take": "Scrape lime scale from the wing cases for Lock Snail and keep a case for Raising a rank 2 Cork Earwig.",
         "village": "Boatmen spread a net across the current and let the water push the diver clear.",
-        "gu": {
-          "born": {"name": "Lock Snail", "grade": "Tended", "lesson": "Loose Board"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.lock_snail.loose_board"]},
         "attack_key": "STR",
         "dc_key": "STR",
         "reactions": "Ring the Bubble. Reaction | 10-foot radius around the diver | When it takes Bludgeoning damage | Once per scene. Each other creature in the area makes a Constitution save, taking 4d8 Thunder damage and losing its Reactions until the end of its next turn on a failure or taking half damage only on a success."
@@ -832,13 +710,9 @@
         ],
         "sign": "The roof of this archerfish’s mouth is pierced by a row of spouts the width of a fist. The young line up behind it to learn the order in which to shoot the legs out from under a water strider.",
         "approach": "Shoot the enemy in range of the most Eave Spitters and call Fire in Order on the first hit, using Last Boat to carry the shoal clear of the first damaging area. At 52 Hit Points or fewer swim away from the nearest enemy.",
-        "take": "Its throat gristle feeds Kennel Cricket and a pierced mouth plate suits Raising a Crowned Ferry Louse.",
+        "take": "Its throat gristle feeds Kennel Cricket and a pierced mouth plate suits Raising a rank 3 Ferry Louse.",
         "village": "Roofers charge by the hole until a shoal arrives, then by the hour.",
-        "gu": {
-          "born": {"name": "Ferry Louse", "grade": "Ancient", "lesson": "Last Boat"},
-          "stage": ["Riddled"],
-          "further": []
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.ferry_louse.last_boat"]},
         "multiattack": "Make three Spout attacks.",
         "attack_key": "DEX",
         "dc_key": "DEX",
@@ -869,18 +743,9 @@
         ],
         "sign": "A black tapir’s snout widens at the tip into a flat disc big enough to seal the drain of a hanging lake. It sleeps there through the dry season and rolls over once just before planting.",
         "approach": "Pull the Plug through three or more enemies, otherwise close on the nearest enemy and use Multiattack, sealing its mouth on a hit. Swim away at 70 Hit Points or fewer.",
-        "take": "Dry the leg tendon for Springtail and cut the rim off the nose disc for Raising a Crowned Lock Snail.",
+        "take": "Dry the leg tendon for Springtail and cut the rim off the nose disc for Raising a rank 3 Lock Snail.",
         "village": "The miller sleeps with a string from one big toe to the float in the headrace.",
-        "gu": {
-          "born": {"name": "Lock Snail", "grade": "Ancient", "lesson": "Ice Collar"},
-          "stage": ["Riddled"],
-          "further": [
-            {"name": "Ferry Louse", "grade": "Ancient", "lesson": "Wrong Bank"},
-            {"name": "Rime Flea", "grade": "Ancient", "lesson": "Winter Boot"},
-            {"name": "Clot Beetle", "grade": "Ancient", "lesson": "Scab Over"},
-            {"name": "Millrace Worm", "grade": "Ancient", "lesson": "Draw Under"}
-          ]
-        },
+        "gu": {"stage": "riddled", "own": ["tianxia.gu.lock_snail.ice_collar", "tianxia.gu.ferry_louse.wrong_bank", "tianxia.gu.rime_flea.winter_boot", "tianxia.gu.clot_beetle.scab_over", "tianxia.gu.millrace_worm.draw_under"]},
         "multiattack": "Make one Snout attack and two Tread attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -910,13 +775,9 @@
         ],
         "sign": "A wick of stiff black hair sticks out of the oil gland on this cave bird’s rump. Flocks sleep in the innermost cave and leave a dotted line of grease on every ceiling between there and the fruit trees.",
         "approach": "Oil the space under the nearest enemy on the ground and peck it, otherwise peck the nearest flyer. At 10 Hit Points or fewer draw the shade and flee toward the nearest allied light.",
-        "take": "Render its fat into tallow for Wick Louse and keep the wick for Raising a Wild Porch Moth.",
+        "take": "Render its fat into tallow for Wick Louse and keep the wick for Raising a rank 1 Porch Moth.",
         "village": "Guides run a finger along the ceiling at each fork and take the greasy way out.",
-        "gu": {
-          "born": {"name": "Porch Moth", "grade": "Wild", "lesson": "Draw the Shade"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.porch_moth.draw_the_shade"]},
         "attack_key": "DEX",
         "dc_key": "DEX",
         "bonus_actions": "Drip Oil. Bonus Action | Range 15 ft | One ground space below the chick | Once per scene. For 1 minute the first creature to enter that space or start its turn there must pass a Dexterity save or fall Prone. The oil is then spent."
@@ -944,13 +805,9 @@
         ],
         "sign": "The two slime nozzles beside this blue velvet worm’s mouth turn like a pair of eyes. It hangs in the little cave inside a stalactite and stitches passing wings together.",
         "approach": "Cross the Jets on the nearest flyer, otherwise the nearest enemy, then shear it in reach or use Twist the Wrist with Ankle Loop at range. Climb away at 24 Hit Points or fewer.",
-        "take": "Pick houseflies from the lace for Door Spider and keep a nozzle for Raising a Tended Spindle Worm. A surviving Spindle Worm goes into Buttonhole Worm.",
+        "take": "Pick houseflies from the lace for Door Spider and keep a nozzle for Raising a rank 2 Spindle Worm. A surviving Spindle Worm goes into Buttonhole Worm.",
         "village": "Fruit gatherers pull a feather through each opening on a string before putting a hand through.",
-        "gu": {
-          "born": {"name": "Spindle Worm", "grade": "Tended", "lesson": "Ankle Loop"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.spindle_worm.ankle_loop"]},
         "attack_key": "STR",
         "dc_key": "STR",
         "bonus_actions": "Cross the Jets. Bonus Action | Range 30 ft | One Large or smaller creature | Once per scene. On a failed Dexterity save the target is Restrained until the end of its next turn. It or a creature within 5 feet can use an Action to tear off the lace and end the effect early."
@@ -978,13 +835,9 @@
         ],
         "sign": "The oil gland of this bull oilbird hangs below the tail in a clear globe. It walks its chicks from chamber to chamber under the glow, stopping at each lip to count their echoes.",
         "approach": "Use Every Boat In when two or more chicks within range are below half Hit Points, otherwise strike with the bill against the enemy nearest a chick or the closest enemy if alone. Douse the row on the first ranged attack against a chick and flee at 40 Hit Points or fewer.",
-        "take": "The beeswax sealing its nest feeds Porch Moth and the empty globe suits Raising a Crowned Wick Louse.",
+        "take": "The beeswax sealing its nest feeds Porch Moth and the empty globe suits Raising a rank 3 Wick Louse.",
         "village": "Lost children learn to sit still and whistle until the light comes back to count them.",
-        "gu": {
-          "born": {"name": "Porch Moth", "grade": "Ancient", "lesson": "Every Boat In"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.porch_moth.every_boat_in"]},
         "multiattack": "Make two Bill attacks.",
         "attack_key": "DEX",
         "dc_key": "DEX",
@@ -1014,21 +867,9 @@
         ],
         "sign": "This land nautilus has a wet brown eye in the wall of every chamber of its shell. It plugs the mouth of the lower caverns all winter and the villages inside spend five months in the dark.",
         "approach": "Set Spider’s House at its feet if an enemy turns Invisible, otherwise lash the nearest enemy twice, draw it inside and bite it. At 60 Hit Points or fewer retreat down the nearest passage.",
-        "take": "Lime scale on the chamber walls feeds Lock Snail and a spiral partition suits Raising a Crowned Door Spider.",
+        "take": "Lime scale on the chamber walls feeds Lock Snail and a spiral partition suits Raising a rank 3 Door Spider.",
         "village": "Each house puts a season’s lamp oil by the door before the first frost.",
-        "gu": {
-          "born": {"name": "Door Spider", "grade": "Ancient", "lesson": "Spider’s House"},
-          "stage": ["Hive"],
-          "further": [
-            {"name": "Wall Louse", "grade": "Ancient", "lesson": "Whole Courtyard"},
-            {"name": "Gate Snail", "grade": "Ancient", "lesson": "Ring Wall"},
-            {"name": "Anvil Beetle", "grade": "Ancient", "lesson": "Hang the Bell"},
-            {"name": "Second Pulse", "grade": "Ancient", "lesson": "Steady Hand"},
-            {"name": "Loaded Weevil", "grade": "Ancient", "lesson": "Bad Throw"},
-            {"name": "Late Bell Spider", "grade": "Ancient", "lesson": "Quiet Interval"},
-            {"name": "Rib Slug", "grade": "Ancient", "lesson": "Latch"}
-          ]
-        },
+        "gu": {"stage": "hive", "own": ["tianxia.gu.door_spider.spiders_house", "tianxia.gu.wall_louse.whole_courtyard", "tianxia.gu.gate_snail.ring_wall", "tianxia.gu.anvil_beetle.hang_the_bell", "tianxia.gu.second_pulse.steady_hand", "tianxia.gu.loaded_weevil.bad_throw", "tianxia.gu.late_bell_spider.quiet_interval", "tianxia.gu.rib_slug.latch"]},
         "multiattack": "Make two Tentacle attacks and one Beak attack.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -1058,13 +899,9 @@
         ],
         "sign": "A copper disc grows in the bare patch between this hyrax’s shoulders. A dozen will wedge themselves in a crack with their backs out to catch the morning sun.",
         "approach": "Use Mind the Step on the first enemy to climb in range and tusk the nearest enemy in reach, using Sit Down if none is in reach. At 13 Hit Points or fewer flee toward the nearest other Penny Back.",
-        "take": "Scrape worn stair grit from its pads for Wall Louse and keep the copper disc for Raising a Wild Anvil Beetle.",
+        "take": "Scrape worn stair grit from its pads for Wall Louse and keep the copper disc for Raising a rank 1 Anvil Beetle.",
         "village": "Quarry children count the pennies at dawn to see which cracks have widened overnight.",
-        "gu": {
-          "born": {"name": "Anvil Beetle", "grade": "Wild", "lesson": "Mind the Step"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.anvil_beetle.mind_the_step"]},
         "attack_key": "STR",
         "dc_key": "STR",
         "reactions": "Show Copper. Reaction | Range 5 ft | One adjacent ally targeted by a ranged attack | Once per scene. Before the roll, the hyrax turns its back to grant that ally Three-Quarters Cover against the attack."
@@ -1092,13 +929,9 @@
         ],
         "sign": "Twenty pink feelers fringe the snout of this black mole and each ends in a little diamond. It listens for a foot on the thin crust over a pocket of gas and punches up through both.",
         "approach": "Emerge by the slowest enemy sensed through stone, otherwise the nearest enemy, and use Vent if surrounded by at least three enemies before closing to drill. Burrow away at 40 Hit Points or fewer.",
-        "take": "Knuckle cartilage feeds Knuckle Borer and a diamond feeler suits Raising a Tended Wall Louse.",
+        "take": "Knuckle cartilage feeds Knuckle Borer and a diamond feeler suits Raising a rank 2 Wall Louse.",
         "village": "Miners tap the floor ahead of the drill gang with a long pole from the safety of a timber platform.",
-        "gu": {
-          "born": {"name": "Wall Louse", "grade": "Tended", "lesson": "Count the Boots"},
-          "stage": ["Bitten"],
-          "further": []
-        },
+        "gu": {"stage": "bitten", "own": ["tianxia.gu.wall_louse.count_the_boots"]},
         "multiattack": "Make two Drill attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -1127,13 +960,9 @@
         ],
         "sign": "The copper of this old hyrax has grown over its shoulders into a green bell. One knock brings the colony out of the rocks with every tusk turned the same way.",
         "approach": "Raise Ring Wall around the nearest pair of Penny Backs within 20 feet of each other if an enemy more than 40 feet from the pair made a ranged attack last turn, otherwise butt the closest enemy and knock when two allies can strike. Climb away at 35 Hit Points or fewer.",
-        "take": "Earwax feeds Cork Earwig and the bell lip suits Raising a Crowned Gate Snail.",
+        "take": "Earwax feeds Cork Earwig and the bell lip suits Raising a rank 3 Gate Snail.",
         "village": "The shift bell is made of wood after a green buck emptied a quarry at noon.",
-        "gu": {
-          "born": {"name": "Gate Snail", "grade": "Ancient", "lesson": "Ring Wall"},
-          "stage": ["Nested"],
-          "further": []
-        },
+        "gu": {"stage": "nested", "own": ["tianxia.gu.gate_snail.ring_wall"]},
         "multiattack": "Make two Butt attacks.",
         "attack_key": "STR",
         "dc_key": "STR",
@@ -1162,21 +991,9 @@
         ],
         "sign": "The two shells of this fan-shaped clam meet along a single seam of clear quartz a cart can drive through. When it snaps shut every loose stone on the mountain jumps and the miners go looking for new veins.",
         "approach": "Use Break the Bell on three or more enemies in a Cone, then Split the Seam on two or more in a Line, otherwise crush the nearest enemy and use Find the Crack beyond reach. Burrow away at 55 Hit Points or fewer.",
-        "take": "File bronze from old picks in the hinge for Pot Cicada and save a quartz lip for Raising a Crowned Anvil Beetle.",
+        "take": "File bronze from old picks in the hinge for Pot Cicada and save a quartz lip for Raising a rank 3 Anvil Beetle.",
         "village": "Miners wedge a willow stick across the cart road and turn back if it bows.",
-        "gu": {
-          "born": {"name": "Pot Cicada", "grade": "Ancient", "lesson": "Break the Bell"},
-          "stage": ["Hive"],
-          "further": [
-            {"name": "Anvil Beetle", "grade": "Ancient", "lesson": "Heel Stamp"},
-            {"name": "Gate Snail", "grade": "Ancient", "lesson": "Bent Corner"},
-            {"name": "Wall Louse", "grade": "Ancient", "lesson": "Whole Courtyard"},
-            {"name": "Noon Beetle", "grade": "Ancient", "lesson": "Flash in the Pan"},
-            {"name": "Wick Louse", "grade": "Ancient", "lesson": "Snuff"},
-            {"name": "Lock Snail", "grade": "Ancient", "lesson": "Shut the Gate"},
-            {"name": "Hem Moth", "grade": "Ancient", "lesson": "Catch the Blade"}
-          ]
-        },
+        "gu": {"stage": "hive", "own": ["tianxia.gu.pot_cicada.break_the_bell", "tianxia.gu.anvil_beetle.heel_stamp", "tianxia.gu.gate_snail.bent_corner", "tianxia.gu.wall_louse.whole_courtyard", "tianxia.gu.noon_beetle.flash_in_the_pan", "tianxia.gu.wick_louse.snuff", "tianxia.gu.lock_snail.shut_the_gate", "tianxia.gu.hem_moth.catch_the_blade"]},
         "multiattack": "Make two Valve attacks.",
         "attack_key": "STR",
         "dc_key": "STR",

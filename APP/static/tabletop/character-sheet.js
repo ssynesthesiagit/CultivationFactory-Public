@@ -231,13 +231,13 @@ export function createFight(sheet, {press, presets, saveReactions, savePools, op
     const update = () => ways.forEach(way => {
       paintWay(way);
       const row = way.now.row;
-      put(way.note, [row.detail?.grade, way.own, row.detail?.range, liveCost(row)].filter(Boolean).join(" · "));
+      put(way.note, [row.detail?.rank, way.own, row.detail?.range, liveCost(row)].filter(Boolean).join(" · "));
     });
     return {node, update, show(rows) {
       if (shown === (shown = rows.map(row => row.id).join())) return;
       ways = rows.map(row => {
         const way = {rows: [row]}, ways = entryOf(row).ways || [], own = ways.length > 1 && ways.find(each => each.rows.includes(byId.get(row.id))).label;
-        way.own = row.detail?.grade ? "" : own;
+        way.own = row.detail?.rank ? "" : own;
         way.note = h("small");
         way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, h("span", null, row.label), way.note);
         return way;
@@ -324,7 +324,7 @@ export function createFight(sheet, {press, presets, saveReactions, savePools, op
       });
       entry.open = h("div", {class: "ways", role: "group", "aria-label": `Ways to use ${entry.name}`}, chips, ready);
       parts.push(entry.open);
-      if (ways[0].rows[0].detail?.grade) {
+      if (ways[0].rows[0].detail?.rank) {
         ways.forEach(way => way.node.append(way.why));
         entry.rest = h("details", {class: "ways-rest", hidden: true}, h("summary"), h("div", {class: "ways"}));
         parts.push(entry.rest);
@@ -389,7 +389,7 @@ export function createFight(sheet, {press, presets, saveReactions, savePools, op
       way.node.classList.toggle("is-refused", Boolean(refusal));
       if (refusal) way.node.setAttribute("aria-description", `Not available: ${refusal}`); else way.node.removeAttribute("aria-description");
     }
-    if (row.detail?.grade && way.facts) {
+    if (row.detail?.rank && way.facts) {
       put(way.why, refusal && !refuse.waiting ? refusal : "");
     }
     if (way.on !== on) {

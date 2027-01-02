@@ -13,6 +13,7 @@ sys.path.insert(0, str(APP))
 
 from non_aspect_authority.subpath_excerpts import bible_section, bible_section_at_line, bible_sections
 from combat.typed_executor import slug
+from tools import gu_lines
 from tools.typed_mechanics_helpers import CATALOG, heading_tags, sources
 
 NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
@@ -184,7 +185,7 @@ def check_area_recipients(key, node, inherited=False):
                                   (area and name in ("options", "answers", "upgrades")))
 
 
-def build(rows: list[dict], texts: dict[str, str]) -> dict:
+def build(rows: list[dict], texts: dict[str, str], gu: tuple) -> dict:
     catalog = json.loads(CATALOG.read_bytes())
     aspect_names = {row["canonical_aspect_id"]: row["canonical_aspect_name"] for row in catalog["memberships"]}
     records = {}
@@ -194,22 +195,14 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
             raise ValueError(f"Duplicate abilities in {path.name}: {sorted(duplicates)}")
         records.update(book)
 
-    living = json.loads((DATA / "living_aspects.json").read_bytes())
-    for aspect, entry in living.items():
-        aspect_names[aspect] = entry["name"]
-        section = bible_section(entry["book"], entry["heading"].removeprefix("### "))
-        for key in [entry["base"], *entry["lessons"]]:
-            name = records[key]["name"]
-            records[key]["family"] = entry["family"]
-            line = (section.text.split("\n\n")[1] if key == entry["base"] else
-                    next(line for line in section.text.splitlines() if line.startswith(f"- **{name}**")))
-            # "- **Heavy Hand** *(Wild)* **Action** | **Range:** 30 ft. When ...": a record of its own has its name and its fields on top.
-            own = re.sub(r"^(?:- )?\*\*.+?\*\* \*\(.+?\)\* ", "", line)
-            texts[key] = f"### {name}\n" + re.sub(r"^(.*\| \*\*\w+:\*\* [^.|\n]+)\. ", r"\1\n", own)
-            rows.append({"id": key, "name": name, "kind": "base_ability" if key == entry["base"] else "talent",
-                         "aspect_id": aspect, "text": texts[key], "bible": True,
-                         "source": {"path": "authority/bible/" + entry["book"], "line": section.line_start,
-                                    "end_line": section.line_end, "text_sha256": section.section_sha256}})
+    lines, living, words, places, moves = gu
+    records.update(lines)
+    for key, (book, heading) in places.items():
+        section = bible_section(book, heading)
+        texts[key] = f"### {living[key]['name']}\n" + re.sub(r"^(.*\| \*\*\w+:\*\* [^.|\n]+)\. ", r"\1\n", words[key])
+        rows.append({"id": key, "name": records[key]["name"], "kind": "gu", "aspect_id": None, "text": texts[key], "bible": True,
+                     "source": {"path": "authority/bible/" + book, "line": section.line_start,
+                                "end_line": section.line_end, "text_sha256": section.section_sha256}})
     identities = {}
     for row in rows:
         identity = row.copy()
@@ -262,7 +255,8 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
     return {
         "release": "R1",
         "aspect_names": dict(sorted(aspect_names.items())),
-        "living_aspects": living,
+        "gu": living,
+        "moves": moves,
         "resources": json.loads((DATA / "resources.json").read_bytes()),
         "talents_without_source_text": sorted(row["canonical_talent_id"] for row in catalog["talents"]
                                               if not texts.get(row["canonical_talent_id"])),
@@ -271,13 +265,14 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
 
 
 def main() -> int:
+    gu = gu_lines.build()  # first: it writes Book 8, which everything below reads
     sections = {}
     native_texts = native_path_texts(sections)
     compile_catalog_sections(sections)
     rows = sources()
     texts = bible_rules_texts(rows, native_texts)
     add_granted_sections(rows, texts)
-    data = build(rows, texts)
+    data = build(rows, texts, gu)
     payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     OUTPUT.write_bytes(payload)
     (APP / "combat/rules/bible_sections.json").write_text(

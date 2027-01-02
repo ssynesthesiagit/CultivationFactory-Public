@@ -1047,37 +1047,37 @@
     "3": {
       "line_start": 3,
       "line_end": 12,
-      "source_file_sha256": "291c1f12dc2b399b6fde5e2b75f259c0dfb5ed684b2fb1a1ba003087ce855969",
-      "section_sha256": "62e20b892d11d98a753bcc799a937159bdaf02269c43e2a1b33b7a29028a9513",
-      "text": "### METHOD-143 — The Open Jar Method\n**Granted Path(s):** Gu · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Any keeper at a spring\n\n- **Resource Shape:** Neutral, no modifier\n- **Breakthrough Shape:** Baseline, no modifier\n- **Foundation Shape:** Open, no specific Foundation theme\n- **Circulation: First Out of the Jar:** When you roll Initiative, call one Wild Gu that affects only you or an ally, for no action and no Nectar.\n- **Great Circulation: The Lid Stays Off:** From level 10 that Gu may be Tended, and you also use Quick Jar once for free.\n\nThe first lesson is to sit still while something walks over your face and decides."
+      "source_file_sha256": "dc178fb0bc6056a51b3aef6f0ad0d424f899a3d93ee0f6dc2519cf2864e1a09e",
+      "section_sha256": "481dc82d372547bbd31de426c0c0cfe587aa904388e88f77d398eeeb2704a754",
+      "text": "### METHOD-143 — The Open Jar Method\n**Granted Path(s):** Gu · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Any keeper at a spring\n\n- **Resource Shape:** Neutral, no modifier\n- **Breakthrough Shape:** Baseline, no modifier\n- **Foundation Shape:** Open, no specific Foundation theme\n- **Circulation: First Out of the Jar:** When you roll Initiative, call one Gu of rank 1 that affects only you or an ally, for no action and no Nectar.\n- **Great Circulation: The Lid Stays Off:** From level 10 that Gu may be of rank 2, and you also use Quick Jar once for free.\n\nThe first lesson is to sit still while something walks over your face and decides."
     },
     "14": {
       "line_start": 14,
       "line_end": 23,
-      "source_file_sha256": "291c1f12dc2b399b6fde5e2b75f259c0dfb5ed684b2fb1a1ba003087ce855969",
+      "source_file_sha256": "dc178fb0bc6056a51b3aef6f0ad0d424f899a3d93ee0f6dc2519cf2864e1a09e",
       "section_sha256": "91b5a806bdf904ccc8ee9a3c49ad2257ae334b2b3491be4313125f06063aef74",
       "text": "### METHOD-144 — The Night Kitchen Method\n**Granted Path(s):** Gu · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** A clan that breeds Gu for others\n\n- **Resource Shape:** Deep Reservoir, increase maximum Nectar by PB\n- **Breakthrough Shape:** Stable, +PB to Gu breakthrough checks while none of your awake Gu is Hungry\n- **Foundation Shape:** Compatible: Life, Medicine, Poison, Hunger\n- **Circulation: Table Scraps:** Once per round when one of your Gu dies or is Spent, regain Nectar equal to your PB.\n- **Great Circulation: Nothing Is Wasted:** From level 10 Table Scraps also gives one ally within 30 feet `PB d4` Temporary Hit Points.\n\nYou cook for forty guests. None of them eats the same thing, and two would like to eat the cook."
     },
     "25": {
       "line_start": 25,
       "line_end": 34,
-      "source_file_sha256": "291c1f12dc2b399b6fde5e2b75f259c0dfb5ed684b2fb1a1ba003087ce855969",
+      "source_file_sha256": "dc178fb0bc6056a51b3aef6f0ad0d424f899a3d93ee0f6dc2519cf2864e1a09e",
       "section_sha256": "0762d26b448108f9a21b8fd789e6c5dc922a3e39d96b2d6ced4643dc6354fc90",
       "text": "### METHOD-145 — The Red Ledger Method\n**Granted Path(s):** Gu · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Outcasts, and clans that deny it\n\n- **Resource Shape:** Burst, decrease maximum Nectar by PB\n- **Breakthrough Shape:** Volatile, +5 to Gu breakthrough checks, and a failure costs half your current Hit Points\n- **Foundation Shape:** Compatible: Blood, Death, Ruin\n- **Circulation: Written in Your Own Hand:** You may pay the Nectar cost of a call with Hit Points instead, 3 for each point. Nothing reduces this loss, and it cannot bring you below 1 Hit Point.\n- **Great Circulation: Collected from Theirs:** From level 10, once per turn when a call you paid for this way damages a creature, regain half the Hit Points you paid.\n\nEvery page lists who was owed, how much, and where they are buried."
     },
     "36": {
       "line_start": 36,
       "line_end": 45,
-      "source_file_sha256": "291c1f12dc2b399b6fde5e2b75f259c0dfb5ed684b2fb1a1ba003087ce855969",
+      "source_file_sha256": "dc178fb0bc6056a51b3aef6f0ad0d424f899a3d93ee0f6dc2519cf2864e1a09e",
       "section_sha256": "1516e4faba4df088268d4b191de200fa438a3319b527c741764c2a2e7fafe980",
       "text": "### METHOD-146 — The Long Fence Method\n**Granted Path(s):** Gu · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Border clans and caravan guards\n\n- **Resource Shape:** Neutral, no modifier\n- **Breakthrough Shape:** Guarded, a failed Gu breakthrough keeps three quarters of the required AP in place of half\n- **Foundation Shape:** Compatible: Earth, Protection, Traps\n- **Circulation: Mind the Gap:** Gu you have set out have twice their range or radius, to a limit of 30 feet more.\n- **Great Circulation: Somebody Is at the Fence:** From level 10, when an enemy first enters the area of a Gu you have set out, you may move up to 15 feet without provoking Opportunity Attacks and have Advantage on your next attack against it before your next turn ends.\n\nThree generations built the fence. The fourth learned what it was for."
     },
     "47": {
       "line_start": 47,
       "line_end": 56,
-      "source_file_sha256": "291c1f12dc2b399b6fde5e2b75f259c0dfb5ed684b2fb1a1ba003087ce855969",
-      "section_sha256": "1a7fda87b512cee381ec6ea2d6f1f8e9c9169a579534d375d376be46d6c44fc2",
-      "text": "### METHOD-147 — The Two Lamps Method\n**Granted Path(s):** Gu and one other Path you have (at least 1 AP to each Path per Realm) · **Routing:** Parallel · **AP Cost:** 3× dual-Path advancement · **Access:** A keeper who came late and kept both fires\n\n- **Resource Shape:** Neutral, no modifier\n- **Breakthrough Shape:** Baseline, no modifier\n- **Foundation Shape:** Open, no specific Foundation theme\n- **Circulation: Feed One from the Other:** Once per Short or Long Rest, as a Bonus Action, move up to PB points from one of the two pools into the other. This leaves at least 1 point in the first and cannot fill the second above its maximum.\n- **Great Circulation: Both Burn:** From level 10, once per turn when you use a technique of the other Path with your Action, you may use Second Call as if you had called a Gu one grade below your highest.\n\nOne flame is for reading and the other is so that nobody sees which book."
+      "source_file_sha256": "dc178fb0bc6056a51b3aef6f0ad0d424f899a3d93ee0f6dc2519cf2864e1a09e",
+      "section_sha256": "aa4eec85872dd1c584dbd51595f9c2c14f60398875717dffa77ceabd3030150d",
+      "text": "### METHOD-147 — The Two Lamps Method\n**Granted Path(s):** Gu and one other Path you have (at least 1 AP to each Path per Realm) · **Routing:** Parallel · **AP Cost:** 3× dual-Path advancement · **Access:** A keeper who came late and kept both fires\n\n- **Resource Shape:** Neutral, no modifier\n- **Breakthrough Shape:** Baseline, no modifier\n- **Foundation Shape:** Open, no specific Foundation theme\n- **Circulation: Feed One from the Other:** Once per Short or Long Rest, as a Bonus Action, move up to PB points from one of the two pools into the other. This leaves at least 1 point in the first and cannot fill the second above its maximum.\n- **Great Circulation: Both Burn:** From level 10, once per turn when you use a technique of the other Path with your Action, you may use Second Call as if you had called a Gu one rank below your highest.\n\nOne flame is for reading and the other is so that nobody sees which book."
     }
   },
   "authority/bible/01_cultivators_handbook/13_backgrounds.md": {

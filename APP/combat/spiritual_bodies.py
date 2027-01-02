@@ -11,8 +11,8 @@ def options():
     for mastered in (False, True):
         for key, row in BODIES.items():
             yield {"id": key + (":mastered" if mastered else ""), "name": row["name"] + (" (mastered)" if mastered else ""),
-                   "group": "After the ordeal" if mastered else "By birth or discovery",
-                   "line": row["always"] + " " + row["price"]}
+                   "group": "After the ordeal" if mastered else "The Brimming" if row.get("kin") else "By birth or discovery",
+                   "line": f"{row['kin']}. {row['gift']}" if row.get("kin") else row["always"] + " " + row["price"]}
 
 
 def abilities(being, cl, hp, *, gu_cl=None, pb=None):

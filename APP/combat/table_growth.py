@@ -161,10 +161,10 @@ def insight_status(record: dict[str, Any], stands: dict[str, Any], *, choice: st
     """Whether a character that stands there may take this Insight now, and what it lacks."""
     rule, key = insight_rule(record), record["canonical_insight_id"]
     picked = insight_choice(key, stands["resources"], choice)
-    from factory_authoring.path_access import lessons_only
+    from factory_authoring.path_access import gu_only
     from .typed_numbers import authority_mechanics
     reasons = picked["reasons"]
-    if lessons_only(stands["owned"].keys() & PATHS.keys()) and authority_mechanics().get(key, {}).get("grants_aspect"):
+    if gu_only(stands["owned"].keys() & PATHS.keys()) and authority_mechanics().get(key, {}).get("grants_aspect"):
         reasons.append("A keeper with no other Path cannot take an Insight that grants access to an Aspect.")
     if stands["cl"] < rule["minimum_cl"]:
         reasons.append(f"Needs cultivation level {rule['minimum_cl']}.")

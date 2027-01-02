@@ -27,10 +27,10 @@
     "weapon_training": "Simple weapons",
     "skills": "Choose 2: Animal Handling, Insight, Investigation, Medicine, Nature, Perception, Stealth, Survival",
     "background_access": false,
-    "primary_roles": "Keep living insects in your dantian. Call those awake and learn their lessons.",
+    "primary_roles": "Keep living insects in your dantian. Call those awake, and grow or trade for better ones.",
     "starting_kit": "Spirit",
     "starting_region": "Gu Wilds",
-    "lessons_only": true
+    "gu_only": true
   },
   "resource_rules": {
     "canonical_id": "tianxia.resource.nectar",
@@ -273,7 +273,7 @@
         },
         {
           "canonical_id": "tianxia.path.gu.feature.undying_gu",
-          "display_name": "Undying Gu"
+          "display_name": "Immortal Gu"
         }
       ]
     },
@@ -841,7 +841,7 @@
     },
     {
       "canonical_id": "tianxia.path.gu.feature.undying_gu",
-      "display_name": "Undying Gu",
+      "display_name": "Immortal Gu",
       "aliases": [],
       "feature_kind": "path_gift",
       "minimum_cl": 21,
@@ -851,7 +851,7 @@
       "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
       "source_sections": [
         {
-          "source_heading": "5. Undying Gu",
+          "source_heading": "5. Immortal Gu",
           "factory_path": "authority/bible/01_cultivators_handbook/06c_gu_inner_land.md"
         }
       ],
@@ -1004,18 +1004,12 @@
     "progression_levels": 31,
     "unique_feature_records": 31
   },
-  "grades": {
-    "Wild": 1,
-    "Tended": 5,
-    "Crowned": 10,
-    "Ancient": 15
-  },
   "places": {
     "1": 4,
-    "5": 6,
-    "10": 8,
-    "15": 10,
-    "20": 12
+    "5": 8,
+    "9": 11,
+    "13": 14,
+    "17": 17
   },
   "depths": [
     [
@@ -1099,36 +1093,71 @@
   },
   "mountains": {
     "bone": [
-      "Bone & Sinew",
+      "Bone",
+      "Strength",
+      "Undead",
       "Blood"
     ],
     "brood": [
       "Silk",
-      "Jar & Venom"
+      "Poison",
+      "Beasts",
+      "Food"
     ],
     "bloom": [
-      "Smoke & Dream",
-      "Jar & Venom"
+      "Dreams",
+      "Wood",
+      "Feelings",
+      "Will"
     ],
     "vein": [
-      "Stone",
-      "Lamp"
+      "Earth",
+      "Metal",
+      "Light",
+      "Refining"
     ],
     "breath": [
-      "Wing & Wind",
-      "Voice"
+      "Wind",
+      "Sound",
+      "Lightning",
+      "Scouting"
     ],
     "hollow": [
-      "Stone",
-      "Hours & Luck"
+      "Space",
+      "Time",
+      "Soul",
+      "Wisdom"
     ],
     "flood": [
-      "Tide & Frost",
-      "Blood"
+      "Water & Ice",
+      "Moon & Stars",
+      "Transformation",
+      "Luck"
     ],
     "ash": [
-      "Ember",
-      "Lamp"
+      "Fire",
+      "War",
+      "Blades",
+      "Seals"
     ]
+  },
+  "ranks": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    26,
+    31,
+    36
+  ],
+  "immortal_places": {
+    "1": 0,
+    "21": 2,
+    "26": 3,
+    "31": 4,
+    "36": 5,
+    "40": 6
   }
 }

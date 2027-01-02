@@ -23,7 +23,7 @@ The Cloud has a 20-foot radius. You can see and hear from any space in it, and F
 Action, 12 Nectar, once per Long Rest, 1 minute. The Cloud has a 60-foot radius. Each enemy that starts its turn in it takes `8d8` Piercing damage and cannot regain Hit Points until its next turn. A Constitution save halves the damage.
 #### CL 23 — Every Crack in the Wall
 
-The Cloud passes through any gap and around Total Cover. Once per round, when an enemy leaves the Cloud on its own turn, call one Wild or Tended Gu against it for no action and no Nectar.
+The Cloud passes through any gap and around Total Cover. Once per round, when an enemy leaves the Cloud on its own turn, call one Gu of rank 1 or 2 against it for no action and no Nectar.
 #### CL 33 — Which One Was You
 
 While the Cloud is out, keep a second body of insects in any space of it. Your calls may start from either body. Once per round when an attack hits you, you were the other one: the attack misses, and the two of you change places.

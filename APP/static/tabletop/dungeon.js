@@ -305,6 +305,7 @@ function showBag({bag, known, party}, act) {
     ...bag.treasures.map(row => h("div", {class: "treasure"},
       h("details", {}, h("summary", {}, h("b", {}, row.name), h("span", {class: "tt-muted"}, row.holder ? ` · ${holder(row.holder)}` : " · In the bag")), h("p", {}, row.text)),
       pick("Give to", row.give, give), pick("Use on", row.use, use(row)))),
+    bag.jars && h("p", {}, `In jars: ${bag.jars}. You can win them over when you camp, or at home.`),
     bag.curios.length > 0 && h("details", {open: bag.curios.some(row => row.wanted)}, h("summary", {}, `Small things to sell · ${bag.curios.reduce((sum, row) => sum + row.worth, 0)} silver`),
       h("ul", {}, bag.curios.map(row => h("li", {}, `${row.name} · ${row.worth}`, row.wanted && h("b", {}, " · Somebody here wants this"))))),
     known.length > 0 && h("details", {open: true}, h("summary", {}, "What you know"), h("ul", {}, known.toReversed().map(text => h("li", {}, text))))].filter(Boolean));

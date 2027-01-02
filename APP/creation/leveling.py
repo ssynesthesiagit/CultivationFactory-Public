@@ -10,7 +10,7 @@ from combat import table_advance
 from combat.realm_bands import TOP
 from story import models
 
-from . import advice, climb
+from . import advice, climb, tide
 from .drafts import Drafts
 from .sheet import summed
 from .ways import Ways
@@ -59,8 +59,8 @@ class Leveling:
         if not kept or not fires and kept["level"] <= start:
             kept = {"level": start + 1, "choices": {}}
         who = {"id": project_id, "name": identity["display_name"], "from": start, "top": TOP, "ai": "ready" if models.ready(self.creation.writer()) else "asleep"}
-        if start >= TOP and not fires:
-            return {**who, "level": start}
+        if tide.holds(sheet) or start >= TOP and not fires:
+            return {**who, "level": start, "top": start}
         draft = self.draft(project_id, sheet, kept["level"], kept["choices"], kept.get("designs"))
         if fill:
             draft = climb.fill(rules, now, draft)

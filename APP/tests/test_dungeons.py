@@ -3,7 +3,7 @@ import json
 from types import SimpleNamespace
 
 from combat.land import build
-from dungeons import STYLES, bag, events, foes, generate, parties, plots, run, things
+from dungeons import STYLES, bag, events, foes, generate, jars, parties, plots, run, things
 
 
 def _expedition(floor, party, **more):
@@ -231,7 +231,7 @@ def test_a_deleted_fight_starts_over_and_a_drawn_one_sends_the_party_back_a_room
     floor = things.furnish(generate("kiln", "fire", 3, 7))
     held = next(r for r in floor["rooms"].values() if r["kind"] == "battle")
     before, other = [key for key in held["exits"].values() if key != floor["end"]]
-    hero = dict(id="scout-01", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}), data={"project": "scout-01"})
+    hero = dict(id="scout-01", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}, paths={}), data={"project": "scout-01"})
     saved = _expedition(floor, [hero], seen=[floor["entrance"], before, other], here=before, solved=[other])
     result = SimpleNamespace(winning_team_id=None, reason="Maximum round limit reached.")
     engine = SimpleNamespace(state=SimpleNamespace(actors={}, terminal_result=result))
@@ -276,6 +276,40 @@ def test_finds_reach_the_heros_sheet_and_go_down_with_the_party(tmp_path, monkey
     saved = json.loads(run._file(state, "r").read_text()) | dict(status="exploring")
     run._fallen(state, saved)
     assert not owned() and saved["bag"]["coin"] == 0 and saved["status"] == "lost"
+
+
+def test_living_gu_of_the_fallen_go_home_with_a_keeper():
+    from creation.gu import KINDS
+    ranks = [[key for key, row in KINDS.items() if row["rank"] == rank][0] for rank in (1, 2, 3, 4)]
+    stock = {str(i): dict(kind=key, unique=False) for i, key in enumerate(ranks)}
+    beast = SimpleNamespace(entity_id="beast", team_id=run.arena.TEAMS[1], current_hp=0)
+    engine = SimpleNamespace(state=SimpleNamespace(actors={"beast": beast}), typed_passive_rows={"beast": [dict(block="living_sources", stock=stock)]})
+    given = []
+    state = SimpleNamespace(combat=SimpleNamespace(_factory_owner_sheet=lambda pid: {}),
+                            agent_seats=SimpleNamespace(table=SimpleNamespace(give_gu=lambda pid, body: given.extend(body["ids"]))))
+    keeper = dict(id="k", name="Keeper", data={}, body=dict(level=9, pb=3, key="WIS", skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 30), paths={jars.PATH: {}}))
+    saved = dict(party=[keeper], bag={})
+    everyone_lives = SimpleNamespace(randrange=lambda n: 0)
+    assert jars.catch(saved, engine, everyone_lives) == ranks[:0:-1]  # three jars for PB 3, and the strongest go in first
+    assert jars.home(state, saved) and not saved["bag"]["jars"] and set(given) <= set(ranks[1:])
+    saved = dict(party=[dict(keeper, body=dict(keeper["body"], paths={}))], bag={})
+    assert jars.catch(saved, engine, everyone_lives) == []  # nobody there knows how
+
+
+def test_an_awake_lotus_fills_its_keeper_again():
+    """Nectar that a fight has used was gone until the next camp, whatever lotus the keeper bore."""
+    from creation.gu import KINDS
+    lotus = {row["refills"]: dict(kind=key, rank=row["rank"], awake=True, heart=False) for key, row in KINDS.items() if "refills" in row}
+    sheet = dict(gu=[lotus[2]], identity=dict(cultivation_level=17))
+    state = SimpleNamespace(combat=SimpleNamespace(_factory_owner_sheet=lambda pid: sheet))
+    keeper = dict(id="k", name="Keeper", data={}, body=dict(level=17, paths={jars.PATH: {}}))
+
+    def filled(rest):
+        keeper["data"]["spent"] = {"Nectar": 9}
+        return bool(jars.lotus(state, dict(party=[keeper]), rest)) and not keeper["data"]["spent"]
+    assert [filled(False), filled(True), filled(True), filled(True)] == [False, True, True, False]  # twice a day, in a rest
+    sheet.update(gu=[lotus["scene"]], identity=dict(cultivation_level=25))
+    assert filled(False)  # the greatest, after every fight
 
 
 def test_an_elixir_gives_back_what_the_catalog_says():

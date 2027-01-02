@@ -3210,19 +3210,6 @@ def _effect_scopes(ctx: Context, effect: dict[str, Any]) -> list[Any]:
 
 
 def block_attack(ctx: Context, effect: dict[str, Any]) -> None:
-    if menu := effect.get("variants"):
-        from .effect_choose_from import picked_options
-        # A learned alternative changes this strike before its roll. Copies carried
-        # at different grades have separate sets of legal alternatives.
-        slot = ctx.action.parameters.get("stock")
-        options = [{"label": menu["name"], "effects": effect["on_hit"]}]
-        for option in menu["options"]:
-            if slot is None or option["rider"].endswith("@" + slot):
-                options.append({**option, "effects": option["effects"][0]["on_hit"]})
-        if len(options) > 1:
-            chosen = picked_options(ctx, {**menu, "options": options})
-            if chosen:
-                effect = {**effect, "on_hit": chosen[0]["effects"]}
     if pair := effect.get("pair_marks"):
         from .mark_limits import paired, count
         from .save_context import pick
@@ -11016,7 +11003,7 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
     """`holds: {"options_of": [...]}` counts distinct live benefits of those buttons, grouping variants after a colon.
     ``records`` keeps up to ``most`` distinct techniques behind the target's matching effects (end_effect selectors), newest last."""
     from .movement_budget import speed_changed
-    from .movement_speeds import MODES, land_speed_grant
+    from .movement_speeds import as_fast_as_it_walks
 
     if eff.get("declares_only"):
         return  # a declaration only: another ability owns this state (see the module docstring).
@@ -11148,8 +11135,7 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
                                       # and the one weapon it is about (chosen_weapon).
                                       **{key: eff[key] for key in ("weapon", "weapons", "soak_die", "soak_twice", "soak_top", "anchored", "on_expire", "also_on_removal", "ends_with_scene", "leap_ft", "jump_times", "passive_traits", "unarmed_die", "unarmed_types", "unarmed_step_to", "attack_types", "swap_types", "area_for", "weapon_types", "speed_delta", "fly_speed_ft", "flight_hover", "climb_speed_ft", "climb_ceiling", "swim_speed_ft", "burrow_speed_ft", "holds", "trail") if eff.get(key)},
                                       **{key: eff[key] if isinstance(eff[key], int) else ctx.formula(eff[key]) for key in ("fall_damage_less", "soak_least") if eff.get(key)},
-                                      **{key: feet for mode in MODES[1:] if eff.get(mode + "_speed_ft") == "walk"  # "equal to your Speed": in feet, as readers take it
-                                         for key, feet in land_speed_grant(ctx.engine, subject, mode).items()},
+                                      **as_fast_as_it_walks(ctx.engine, subject, eff),
                                       **({"on_failed_save": ctx.typed["on_failed_save"]} if eff.get("on_expire") and "on_failed_save" in ctx.typed else {}),
                                       "numbers": {"pb": int(ctx.numbers.get("pb") or 0), "cl": int(ctx.numbers.get("cl") or 1),
                                                   **({k: ctx.numbers[k] for k in ("save_dc", "key_mod") if k in ctx.numbers} if eff.get("on_expire") else {}),

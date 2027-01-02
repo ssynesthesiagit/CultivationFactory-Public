@@ -264,7 +264,7 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
     if key.startswith("tianxia.path."):
         from path_keys import PATHS
         path = PATHS.get(key.partition(".feature.")[0])
-        if path and ("wheels" in path["index"] or "grades" in path["index"]):
+        if path and ("wheels" in path["index"] or "ranks" in path["index"]):
             index = path["index"]
             section = next(row["source_sections"][0] for row in index["features"] if row["canonical_id"] == key)
             source = section.get("factory_path", index["source"]["factory_path"])

@@ -763,6 +763,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 weapon = weapon_identity(engine, aid, typed, action.parameters, owner_id=action.owner_id)
                 surer = standing(engine, actor, "attack", weapon)
                 damage += standing(engine, actor, "damage", weapon) * sum(int(e.get("count") or 1) for e in effects if e.get("type") == "attack")
+            if gathers := next((e["summon"] for e in effects if e.get("type") == "gather"), None):  # every dice once for each body
+                from .summons import in_command
+                damage *= len(in_command(engine, actor, gathers))
             non_damage_zone = "zone" in kinds and _plain_zone_effects(typed)
             lies_in_wait = damage if any(e.get("trap") for e in effects) else 0
             if spread := next((e["count"] for e in effects if e.get("ask_place") and e.get("triggers") and e.get("count")), 0):

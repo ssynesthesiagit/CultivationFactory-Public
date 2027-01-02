@@ -1020,7 +1020,7 @@ class TabletopService:
                     elif action.parameters.get("joined"):
                         unavailable[key] = "Needs an Action"
                     elif living_sources.offer(engine, actor, action).parameters.get("step", 1) == 1:
-                        unavailable[key] = "Grade too high"
+                        unavailable[key] = "Rank too high"
         self._rank_menu(menu, engine, combat=self.combat, session=session, refused=unavailable)
         if engine is not None:
             # Named terrain painted on the map (combat/zones.py map_zones): read from the arena, not the
@@ -1480,9 +1480,8 @@ class TabletopService:
                             rules = living_sources.rules_for(engine, owner)
                             first = owner.turn_flags["lead_call"][0]
                             rank = rules["proxy_rank"] if first is None else rules["stock"][first]["rank"]
-                            grade = list(living_sources.GRADES)[rank - 1]
-                            menu["follow_call"] = (f"Second Call · Bonus Action · below {grade}" if action.parameters["step"] == 2
-                                                   else f"Third Call · No action · two grades below {grade} or lower")
+                            menu["follow_call"] = (f"Second Call · Bonus Action · below rank {rank}" if action.parameters["step"] == 2
+                                                   else f"Third Call · No action · two ranks below rank {rank} or lower")
                     row, text, card = _own_words(action.model_dump_json())
                     group["economy"] = str(action.economy)
                     # A positive typed fact that pressing only stores a setting; the table may show it before the commit.
@@ -2687,7 +2686,7 @@ class TabletopService:
 
     def sheet(self, project_id: str) -> dict[str, Any]:
         _sheet, bundle, summary = self._bundle_and_summary(project_id)
-        from creation import gu
+        from creation import gu, tide
         from .settings_service import sheet_rows
         from .trades.workshop import owned
         from .display_values import armor_class_display
@@ -2760,7 +2759,7 @@ class TabletopService:
         return {
             "schema": "TianxiaTabletopSheet.v1",
             "lifetime_marks": _sheet.get("lifetime_marks", []),
-            **({"gu": gu.jars(_sheet)} if "gu" in _sheet and not creature else {}),
+            **({"gu": {**gu.jars(_sheet), "tide": tide.page(_sheet)}} if "gu" in _sheet and not creature else {}),
             "trades": [] if creature else owned(_sheet),
             "library": library,
             "choices": feature_choices.shown(_sheet),
@@ -2806,8 +2805,7 @@ class TabletopService:
         level = sheet["identity"]["cultivation_level"]
         action = body["do"]
         if action == "bench":
-            bench = gu.Joined(gu.level_of(sheet), sheet["gu"], sheet["aspects_and_talents"]["learned_talent_record_ids"], gu.inner_land.opened(sheet))
-            bench.places += sheet.get("joined_moves", 0)
+            bench = gu.Joined(gu.level_of(sheet), sheet["gu"], gu.inner_land.opened(sheet), sheet.get("joined_moves", 0))
             return bench.answer(body.get("design"), job=body.get("job"), have=sheet["path_and_subpath"].get("joined_moves", []))
         if action in ("field", "law", "open"):
             saved["land"] = gu.alter(sheet, action, body)
@@ -2820,18 +2818,24 @@ class TabletopService:
 
     @serialized_write
     def give_gu(self, project_id, body):
-        """For practice: a lesson, a Gu or a higher grade for nothing. The phone relay does not pass its address."""
-        from creation import gu
+        """For practice: a Gu or a higher rank for nothing, and a rare body's time. The phone relay does not pass its address."""
+        from creation import gu, tide
         from . import table_advance
+        if body["do"] == "shelf":
+            return {"shelf": gu.shelf()}
         sheet = self.combat._factory_owner_sheet(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         if body["do"] == "spring":
             saved = gu.come_late(sheet, body["road"], body["guest"], saved=saved, base=body.get("base"),
                                  key=body.get("key", "WIS"), talents=body.get("talents"))
-        elif body["do"] == "learn":
-            saved["talents"].append({"id": body["ids"][0], "cl": sheet["identity"]["cultivation_level"], "source": "campaign", "gm": False, "at": table_advance.now()})
+        elif body["do"] == "tide":
+            told, rises = tide.act(sheet, saved, body["way"], body.get("pick"))
+            self._save_campaign_growth(project_id, saved)
+            return {**self.sheet(project_id), "told": told, "rises": rises}
         else:
             saved["gu"], saved["joined_moves"] = gu.change(sheet, body["do"], body["ids"], body.get("temper"))
+            owned = {row["kind"] for row in saved["gu"] if not row.get("aspect")} - {*sheet["aspects_and_talents"]["learned_talent_record_ids"]}
+            saved["talents"] += [{"id": kind, "cl": sheet["identity"]["cultivation_level"], "source": "campaign", "gm": False, "at": table_advance.now()} for kind in sorted(owned)]
         self._save_campaign_growth(project_id, saved)
         return self.sheet(project_id)
 
@@ -2999,8 +3003,8 @@ class TabletopService:
         by_id = {row.get("canonical_talent_id"): row for row in talents}
         gu_only = "gu" in sheet and len(have["paths"]) == 1
         if "gu" in sheet:
-            from creation.gu import lessons
-            by_id.update({row["id"]: {"display_name": row["name"]} for row in lessons()})
+            from creation.gu import KINDS
+            by_id.update({key: {"display_name": row["name"]} for key, row in KINDS.items()})
             if gu_only:
                 names = {}
         from . import table_growth

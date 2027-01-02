@@ -21,7 +21,7 @@ def form_values(cl, pb):
 
 
 def rank_values(rank):
-    """What a call of this rank prints, Wild being 1."""
+    """What a call of this rank prints, rank 1 being 1."""
     return {"$rank": rank, "$reach": rank * 10, "$length": rank * 5, "$less": rank - 1, "$twice": 2 * (rank - 1), "$distance": 20 * (rank - 1)}
 
 

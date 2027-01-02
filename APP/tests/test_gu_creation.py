@@ -30,35 +30,32 @@ def test_keeper_survives_creation(catalog_environment, monkeypatch, cl):
     project = state.creation.make(made)
     saved = Leveling(state.creation).stand(project)["sheet"]
     table = state.agent_seats.table
-    assert table.sheet(project)["gu"]["places"]["used"] == (3 if cl == 1 else gu.places(cl))
+    used, room = table.sheet(project)["gu"]["title"].split(",")[0].removeprefix("Places ").split("/")
+    assert int(used) == int(room) >= 4
     assert not table.advancement(project)["aspects"]
     if cl >= 7:
         assert saved["path_and_subpath"]["joined_moves"]
     assert saved["path_and_subpath"]["depth"] == gu.reading("jars")
     assert not saved["aspects_and_talents"]["aspect_record_ids"]
-    assert len(saved["aspects_and_talents"]["learned_talent_record_ids"]) >= cl + 2
-    assert sum(not row["heart"] for row in saved["gu"]) == (3 if cl == 1 else gu.places(cl))
+    assert len(saved["gu"]) >= cl + 6  # the Heart, three of the clan, three more, then one a level
     assert sum(row["heart"] for row in saved["gu"]) == 1 + (cl >= 15)
 
 
-def test_the_clan_fills_the_places_at_each_grade(catalog_environment):
+def test_what_a_keeper_is_born_with(catalog_environment):
     from creation.dice import Dice
     from creation.walk import Walk
 
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
-    for level in range(1, 21):
+    for level in (1, 15):
         walk = Walk.__new__(Walk)
-        walk.level, walk.draft, walk.dice = level, draft(level), Dice(level)
+        walk.level, walk.draft, walk.dice, walk.menus = level, draft(level), Dice(level), rules.menus
         walk.fills, walk.finished, walk.quiet = ["dao"], set(), True
-        walk.wanted, walk.choices, walk.missing = walk.draft["choices"], {}, []
+        walk.wanted, walk.choices, walk.missing, walk.have, walk.features = walk.draft["choices"], {"path": [PATH]}, [], {"talents": set()}, []
         gu.first(walk)
-        stock = walk.draft["gu"]
-        assert gu.awake_places(stock) == (3 if level == 1 else gu.places(level))
-        assert sum(row["heart"] for row in stock) == 1 + (level >= 15)
-        if level == 1:
-            assert sum(gu.KINDS[row["kind"]]["family"] in walk.choices["clan_families"] for row in stock) >= 3
-        if level >= 5:
-            assert sum(row["grade"] == gu.highest(level) and not row["heart"] for row in stock) == 2
+        assert len(walk.choices["heart"]) == 1 + (level >= 15)
+        assert all(gu.KINDS[key]["family"] in walk.choices["clan_families"] and gu.KINDS[key]["rank"] == 1 for key in walk.choices["clan_gu"])
+        assert len(walk.choices["clan_gu"]) == 3
+    assert gu.birth({"choices": {"depth": ["Bottomless"]}})["depth"] == "Bottomless"
 
 
 def test_raise_keeps_the_chosen_temper_and_the_joined_move():
@@ -67,7 +64,7 @@ def test_raise_keeps_the_chosen_temper_and_the_joined_move():
     sheet["gu"].append(insect("anvil_beetle", temper="Lame"))
     sheet["path_and_subpath"].update(depth="Middling", joined_moves=[{"lead": 4, "supporters": [1]}])
     stock, moves = gu.change(sheet, "raise", [4, 2], "Lame")
-    assert stock[2]["grade"] == "Tended" and stock[2]["temper"] == "Lame"
+    assert stock[2]["rank"] == 2 and stock[2]["temper"] == "Lame"
     assert moves == [{"lead": 2, "supporters": [1]}]
     assert len(sheet["gu"]) == 5
 
@@ -78,23 +75,23 @@ def test_sleep_wake_and_a_heart_that_takes_no_place():
     sheet["path_and_subpath"]["depth"] = "Deep"
     sheet["gu"], _ = gu.change(sheet, "sleep", [1])
     jars = gu.jars(sheet)
-    assert jars["places"] == {"used": 1, "of": 10}
+    assert jars["title"] == "Places 1/14"
     assert "action" not in jars["list"][0] and jars["list"][1]["action"] == "wake"
     sheet["gu"], _ = gu.change(sheet, "wake", [1])
-    assert gu.jars(sheet)["places"]["used"] == 2
+    assert gu.jars(sheet)["title"] == "Places 2/14"
 
 
 def test_bench_prices_two_supporters_and_runs_the_move():
     from tests.test_gu import keeper, insect, bout, names
     from tests import h1_support as h
     sheet = keeper(12)
-    sheet["gu"][3] = insect("gate_snail", "Crowned")
-    bench = gu.Joined(12, sheet["gu"], sheet["aspects_and_talents"]["learned_talent_record_ids"])
-    move = {"lead": 0, "call": "tianxia.talent.anvil_beetle.heel_stamp", "supporters": [1, 3], "name": "The Bell"}
+    sheet["gu"][3] = insect("gate_snail", 3)
+    bench = gu.Joined(12, sheet["gu"])
+    move = {"lead": 0, "supporters": [1, 3], "name": "The Bell"}
     assert bench.answer(move)["design"]["cost"] == "6 Nectar: 3 + 1 + 2"
     offers = bench.answer()["suggestions"]
     assert len(offers) == 3 and all(len(one["supporters"]) == 2 for one in offers)
-    assert bench.why_not({**move, "supporters": [2]})
+    assert bench.why_not({**move, "supporters": [0]})
     sheet["path_and_subpath"]["joined_moves"] = [move]
     engine, _ = bout(sheet)
     assert "The Bell" in names(engine)
@@ -107,6 +104,8 @@ def test_jars_and_saved_move_follow_the_keeper_up_a_level(catalog_environment):
     made = core.fill(state.creation.rules(), draft(14), seed=7)
     project = state.creation.make(made)
     table = state.agent_seats.table
+    _, bundle, summary = table._bundle_and_summary(project)  # the sheet shows the Nectar a fight starts with: depth, realm and Gu that hold more
+    assert summary["resources"][0]["maximum"] == next(row["maximum"] for row in bundle["actor_template"]["resources"] if row["resource_id"] == "resource:core.nectar") != summary["resource"]["maximum"]
     jars = table.gu(project, {"do": "sleep", "ids": [1]})["gu"]
     assert not jars["list"][1]["awake"]
     move = {**made["designs"]["joined"][0], "name": "The bell at sunset"}
@@ -118,8 +117,8 @@ def test_jars_and_saved_move_follow_the_keeper_up_a_level(catalog_environment):
     assert sum(row["heart"] for row in sheet["gu"]["list"]) == 2
     assert not sheet["gu"]["list"][1]["awake"]
     assert sheet["gu"]["joined"]["designs"][0]["name"] == move["name"]
-    assert any(row["label"] == move["name"] and row["gu_rank"] == -10 for row in sheet["buttons"])
-    given = table.give_gu(project, {"do": "add", "ids": [sheet["gu"]["kinds"][0]["id"]]})["gu"]["list"]
+    assert any(row["label"] == move["name"] and row["gu_rank"] == -11 for row in sheet["buttons"])
+    given = table.give_gu(project, {"do": "add", "ids": [gu.kinds(1)[0]["id"]]})["gu"]["list"]
     assert len(given) == len(sheet["gu"]["list"]) + 1
 
 
@@ -136,17 +135,17 @@ def test_level_into_the_land_and_into_the_valley(catalog_environment):
         assert land["fields"]
 
 
-def test_undying_at_the_bench_and_replanting_a_field(catalog_environment):
+def test_immortal_gu_at_the_bench_and_replanting_a_field(catalog_environment):
     state = create_app(catalog_environment["settings"]).state
     form = draft(26)
-    call = "undying.the_last_coal_of_winter"
-    form["choices"].update({"undying:21": [call], "undying:26": ["undying.grandfather_doorstep"]})
+    first, second = [row["id"] for row in gu.immortals() if row["rank"] == 6 and gu.CALLS[row["id"]]["activation"]["economy"] == "action"][:2]
+    form["choices"].update({"immortal_gu:21": [first], "immortal_gu:26": [second]})
     made = core.fill(state.creation.rules(), form, seed=13)
     project = state.creation.make(made)
     table = state.agent_seats.table
     level = Leveling(state.creation)
-    lead = len(level.stand(project)["sheet"]["gu"])
-    move = {"lead": lead, "call": call, "supporters": [lead + 1]}
+    kinds = [row["kind"] for row in level.stand(project)["sheet"]["gu"]]
+    move = {"lead": kinds.index(first), "supporters": [kinds.index(second)]}
     answer = table.gu(project, {"do": "bench", "design": move})
     assert "Honey" in answer["design"]["cost"]
     table.gu(project, {"do": "field", "index": 0, "value": "Wild Corner"})
@@ -179,7 +178,7 @@ def test_spring_preserves_the_character_and_only_the_chosen_fires(catalog_enviro
         assert sheet["identity"]["cultivation_level"] == cl and gu.level_of(sheet) == 1
         for field in ("hit_points", "abilities", "skills"):
             assert sheet["ability_scores_and_statistics"][field] == before["ability_scores_and_statistics"][field]
-        assert sheet["gu"][0]["kind"] == guest and gu.awake_places(sheet["gu"]) == 3
+        assert sheet["gu"][0]["kind"] == guest and sum(row["awake"] and not row["heart"] for row in sheet["gu"]) == 4
         heart, = [row for row in sheet["gu"] if row["heart"]]
         assert record["levels"][-1]["path_levels"] == {original: cl, PATH: 1}
         pools = sheet["ability_scores_and_statistics"]["primary_resource"]["definitions"]
@@ -199,7 +198,7 @@ def test_each_step_after_the_spring_feeds_one_path(catalog_environment, road):
     state = create_app(catalog_environment["settings"]).state
     qi, rules, table, leveling = "tianxia.path.qi_cultivation", state.creation.rules(), state.agent_seats.table, Leveling(state.creation)
     made = state.creation.make(core.fill(rules, {**draft(5), "choices": {"path": [qi]}}, seed=3))
-    table.give_gu(made, {"do": "spring", "road": road, "guest": gu.kinds("Wild")[0]["id"]})
+    table.give_gu(made, {"do": "spring", "road": road, "guest": gu.kinds(1)[0]["id"]})
 
     def step(path, **wanted):
         seen = leveling.look(made, 0, {"advance_path": [path], **wanted}, fill=True)
@@ -213,7 +212,7 @@ def test_each_step_after_the_spring_feeds_one_path(catalog_environment, road):
     assert (first["from"], first["level"], first["top"]) == (1, 2, 2) and first["name"].endswith("Gu")
     offered, = (row for row in first["steps"] if row["slot"] == "advance_path") if road == "keep" else [None]
     assert road == "pour" or [row["id"] for row in offered["options"]] == [PATH, qi]
-    for level in range(2, 6):  # the fire that lies behind catches up: lessons, and nothing of the character's own
+    for level in range(2, 6):  # the fire that lies behind catches up: Gu, and nothing of the character's own
         seen, sheet, who = step(PATH)
         assert (who["path_levels"][PATH], who["cultivation_level"]) == (level, 5)
         assert not any(slot.startswith(("rise:", "talent:", "training:")) for slot in seen["choices"])
@@ -227,7 +226,16 @@ def test_each_step_after_the_spring_feeds_one_path(catalog_environment, road):
     assert who["path_levels"][PATH] == 6 == who["cultivation_level"]
     seen, sheet, who = step(PATH)
     assert who["path_levels"][PATH] == 7 == who["cultivation_level"]
-    lessons = [key for key in sheet["aspects_and_talents"]["learned_talent_record_ids"] if gu.CALLS.get(key, {}).get("aspect_id") in gu.KINDS]
-    assert len(lessons) >= 7 and bool(sheet["path_and_subpath"].get("joined_moves")) in (True, False)
+    assert len(sheet["gu"]) >= 7
     table.undo_level(made)
     assert leveling.stand(made)["sheet"]["identity"]["cultivation_level"] == 6
+
+
+def test_a_recipe_uses_up_its_gu_and_the_moves_that_had_them():
+    row = lambda kind, rank=1, heart=False: {"kind": f"tianxia.gu.{kind}", "rank": rank, "heart": heart, "awake": False, "temper": "Bold"}
+    sheet = {"gu": [row("anvil_beetle", heart=True), row("little_lens"), row("blue_sickle"), row("gate_snail"), row("little_lens"), row("soot_mite")],
+             "identity": {"cultivation_level": 9, "path_levels": {gu.PATH: 9}},
+             "path_and_subpath": {"joined_moves": [{"lead": 2, "supporters": [3]}, {"lead": 0, "supporters": [3, 5]}]}}
+    stock, moves = gu.change(sheet, "combine", ["tianxia.gu.silver_sickle"])
+    assert [each["kind"].split(".")[-1] for each in stock] == ["anvil_beetle", "gate_snail", "soot_mite", "silver_sickle"]
+    assert moves == [{"lead": 0, "supporters": [1, 2]}]

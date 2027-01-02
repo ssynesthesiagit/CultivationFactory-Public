@@ -100,7 +100,7 @@ class Walk:
 
     @property
     def keeper(self):
-        return path_access.lessons_only(self.have["paths"])
+        return path_access.gu_only(self.have["paths"])
 
     def steps(self) -> None:
         """The whole life of a new character. A level-up walks only the end of it (climb.py)."""
@@ -238,8 +238,17 @@ class Walk:
             self.rise("origin", "background_ability", "Ability scores the Background raises", abilities, {})
         origin = self.slot("origin", "origin", "Origin Insight", self.menus.origins, shared="origins")
         if origin:
-            self.one_or_ask("origin", "origin_skill", "Trained by the Origin Insight", [{"id": name, "name": name[:1].upper() + name[1:]} for name in self.menus.origin_skills(origin[0])])
-        self.menus.spiritual_body(self)
+            options = [{"id": name, "name": name[:1].upper() + name[1:]} for name in self.menus.origin_skills(origin[0])]
+            ways = self.ways_train(options, 1)
+            self.one_or_ask("origin", "origin_skill", "Trained by the Origin Insight", options, why=lambda name: f"Already trained by {ways[name]}." if name in ways else None)
+        if not self.keeper:
+            self.menus.spiritual_body(self)
+
+    def ways_train(self, options: list[Option], needs: int) -> dict[str, str]:
+        """What a Way of the draft trains is not rolled as well, where enough is left."""
+        trains = {choice for slot, picks in self.wanted.items() if slot.startswith("pick:") for choice in picks}
+        ways = {row["id"]: "a Way" for row in options if row["id"].lower().replace(" ", "_") in trains}
+        return ways if self.dice and len(options) - len(ways) >= needs else {}
 
     def body(self) -> None:
         scores = numbers(self.wanted.get("scores", []))
@@ -260,6 +269,7 @@ class Walk:
         held.update({name: "the Origin Insight" for name in self.choices.get("origin_skill", []) if name not in held})
         for path_id in self.have["paths"]:
             options = [{"id": name, "name": name} for name in self.menus.path_skills(path_id)]
+            held.update(self.ways_train([row for row in options if row["id"] not in held], 2))
             picked = self.slot("body", f"skills:{path_id}", f"Skills from {path_keys.path_name(path_id)}", options, needs=2,
                                why=lambda name: f"Already trained by {held[name]}." if name in held else None)
             held.update({name: path_keys.path_name(path_id) for name in picked})
@@ -290,7 +300,7 @@ class Walk:
         self.talent_slot("arts", f"talent:{cl}", f"Talent of level {cl}", cl)
 
     def keep(self) -> None:
-        """A level of Gu brings lessons, and from 21 on something for the Inner Land."""
+        """A level of Gu brings Gu, and from 21 on something for the Inner Land."""
         level = self.stood[gu.PATH]
         gu.teach(self, level)
         if level >= 21:
@@ -824,13 +834,9 @@ class Walk:
             lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, stands)) for key in self.menus.insights},
                                  **{row["id"]: state(row["id"], self.why_inheritance) for row in self.menus.inheritances}}
         if self.keeper:
-            lists["lessons"] = {}
-            for row in gu.lessons():
-                kind = gu.CALLS[row["id"]]["aspect_id"]
-                reason = f"Needs {gu.KINDS[kind]['name']}." if kind not in self.owned else f"Needs level {row['cl']}." if row["cl"] > self.level else None
-                if reason:
-                    lists["lessons"][row["id"]] = {"legal": False, "why_not": reason}
-            lists["backgrounds"] = {row["id"]: {"line": row["line"].split("Teaches ")[0] + "Teaches one lesson."} for row in self.menus.backgrounds}
+            for name in ("gu", "immortal_gu"):
+                lists[name] = {row["id"]: {"legal": False, "why_not": f"Needs level {row['cl']}."} for row in self.menus.lists[name] if row["cl"] > self.level}
+            lists["backgrounds"] = {row["id"]: {"line": row["line"].split("Teaches ")[0] + "Brings one Gu."} for row in self.menus.backgrounds}
             for key in ("aspects", "talents", "manuals", "techniques"):
                 del lists[key]
         elif self.have["paths"]:

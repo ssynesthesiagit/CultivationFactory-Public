@@ -97,6 +97,22 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         mind.imagine(rules, draft, heard.append, deepseek)
 
 
+def test_what_the_ai_designs_for_a_gu_keeper_is_legal_whole_and_has_moves_of_several_gu(catalog_environment, monkeypatch):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    qwen, deepseek = (next(row for row in models.DEFAULTS if row["id"] == name) for name in ("qwen4-tabik", "deepseek"))
+    for level, model, hand in ((9, qwen, writer), (33, deepseek, careless)):
+        random.seed(level)
+        monkeypatch.setattr(models, "ask", hand(random.Random(level)))
+        draft = {"id": "x", "level": level, "power": "supporting", "idea": "a Gu keeper who cooks", "name": "", "title": "", "story": {}, "choices": {}, "kept": []}
+        heard = []
+        made = mind.imagine(rules, draft, heard.append, model)
+        walk = Walk(rules, rules.menus, made)
+        assert not walk.missing and not walk.dropped
+        assert {slot: picks for event in heard for slot, picks in event["choices"].items()} == made["choices"]
+        bench = core.bench(walk)
+        assert made["designs"]["joined"] and not any(map(bench.why_not, made["designs"]["joined"]))
+
+
 def test_the_ideas_to_begin_from_are_new_people_whatever_the_model_writes_around_them(catalog_environment, monkeypatch):
     rules, asked = create_app(catalog_environment["settings"]).state.creation.rules(), []
     monkeypatch.setattr(models, "ask", lambda row, system, talk, **how: asked.append(talk[0]) or "Here they are:\n\n1 | A ferryman whose oar comes when he calls.\n**2.** A laundress with a knife in every sleeve\n3) A beggar, rich in bees\n4 | The hangman's shy son")

@@ -229,7 +229,7 @@ def draft(rules, foe):
     if aspect:
         choices.update(aspect=[dao.aspects()[aspect]["record"]], method=[rng.choice(dao.suited(aspect, path))["id"]])
     if "mountain" in foe:
-        choices.update({"clan_families": gu.INDEX["mountains"][foe["mountain"].lower()],
+        choices.update({"clan_families": rng.sample([family for family in gu.INDEX["mountains"][foe["mountain"].lower()] if family in {row["group"] for row in gu.kinds(1)}], 2),
                         f"subpath:{body._id(path)}": ["tianxia.subpath.gu." + foe["subpath"]]})
     if foe["role"] == "archer":
         from factory_authoring import treasure_weapons
