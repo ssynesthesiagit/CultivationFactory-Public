@@ -238,15 +238,28 @@ def test_the_question_names_who_uses_what_on_whom_and_a_free_step_is_none():
 
     engine = _table([_row("technique_used", [{"type": "damage", "flat": 1, "applies_to": "target"}], name="Needle", range_ft=60)], "Needle")
     foe, ally = (engine.state.actors[key].display_name for key in (FOE, ALLY))
+    actions = []
     for effects, kind, whom in (([{"type": "damage", "flat": 9, "applies_to": "target"}], "HOSTILE_ENTITY", ALLY),
                                 ([{"type": "movement", "applies_to": "self", "distance_ft": 0, "no_opportunity_attacks": True}], "SELF", FOE)):
-        action = _typed_action(engine, FOE, effects, kind)
+        actions.append(_typed_action(engine, FOE, effects, kind))
         engine.state.actors[FOE].action_available = True
-        _use(engine, FOE, action, whom)
-    assert [asked["title"] for asked in engine.asked] == [f"{foe} uses {action.display_name} on {ally}"]
+        _use(engine, FOE, actions[-1], whom)
+    assert [(asked["title"], asked["cause"]) for asked in engine.asked] == [
+        (f"{foe} uses {actions[0].display_name} on {ally}", actions[0].source_definition_id)]
 
 
 def test_damage_that_is_put_off_says_when_it_lands():
     engine = _table([_row("damaged", [{"type": "defer_damage", "applies_to": "self"}], name="Later")])
     _blow(engine, 10)
     assert engine.asked[0]["answers"][0]["does"] == "None of it lands now. It comes at the end of your next turn instead."
+
+
+def test_a_save_that_stops_the_technique_says_so():
+    """What the save decides has no words of its own there: the answer's printed rule is told with it."""
+    from tests.test_reaction_effects_r6 import _typed_action, _use
+
+    engine = _table([_row("technique_used", [{"type": "save", "ability": "charisma", "on_fail": [{"type": "pending_technique_result", "cancel": True}]}],
+                          name="Return to Zero", feature_id="tianxia.talent.void.core_void_nullification#return_to_zero", range_ft=60, numbers={"save_dc": 19})])
+    _use(engine, FOE, _typed_action(engine, FOE, [{"type": "damage", "flat": 9, "applies_to": "target"}]), ALLY)
+    does = engine.asked[0]["answers"][0]["does"]
+    assert "Charisma saving throw against DC 19." in does and "fails to take effect" in does

@@ -23,7 +23,7 @@ class Sheets:
 
     def __init__(self, folder):
         self.ways = Ways(folder / "ways")
-        self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = {}, [], [], {}, {"won": 0}, {}, [], {}
+        self.deleted, self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = (), {}, [], [], {}, {"won": 0}, {}, [], {}
 
     def offer(self, background, ways, trained=()):
         return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "firsts": dict.fromkeys(self.ARTS, []), "trains": [], "homes": ["HOME"]} for path in dao.PATHS} for way in ways}, "asks": dict.fromkeys(dao.PATHS, {})}
@@ -150,6 +150,9 @@ class Sheets:
         assert all(self.of(one) for side in sides for one in side)
         self.fights.append((*([one["name"] for one in side] for side in sides[:2]), ground["plan"]["name"], by_hand))
         return f"MATCH-{len(self.fights)}"
+
+    def there(self, match):
+        return match not in self.deleted
 
     def over(self, match):
         return False

@@ -196,6 +196,7 @@ def _roll_change(m: Any, row: dict[str, Any], me: Any) -> str:
 def does(m: Any, answer: Any) -> str:
     """What the answer does here; empty where only the printed rule says it."""
     from .action_text import _join, _outcomes
+    from .status_text import printed_rules
     from .typed_reactions import _ac_amount, _amount_terms, _state_effects, soak_dice
 
     engine, row, me = m.engine, answer.row, answer.reactor
@@ -245,11 +246,16 @@ def does(m: Any, answer: Any) -> str:
     other = next((one for key in ("actor_id", "target_id") if (one := engine.state.actors.get(m.event.get(key))) and one is not me), None)
     who = name(engine, me, other) if other else "you"
     numbers = row.get("numbers") or {}
-    rest = [line for line in _outcomes([effect for effect in effects if effect.get("type") not in told], {"numbers": numbers, "brief": True, **row}, who=_WHO if other else who)
-            if not line.startswith("Printed ") and "$" not in line]
-    if rest:
-        line = _join(rest).replace("your Cultivation Save DC", f"DC {numbers.get('save_dc')}").replace(_WHO, who)
+    def outcomes(some: list[dict[str, Any]]) -> list[str]:
+        return [line for line in _outcomes(some, {"numbers": numbers, "brief": True, **row}, who=_WHO if other else who)
+                if not line.startswith("Printed ") and "$" not in line]
+
+    rest = [effect for effect in effects if effect.get("type") not in told]
+    if lines := outcomes(rest):
+        line = _join(lines).replace("your Cultivation Save DC", f"DC {numbers.get('save_dc')}").replace(_WHO, who)
         said.append(line[:1].upper() + line[1:] + ("" if line.endswith(".") else "."))
+    if any(effect.get("type") == "save" and not outcomes([*(effect.get("on_fail") or ()), *(effect.get("on_success") or ())]) for effect in rest):
+        said.append(printed(printed_rules().get(row["feature_id"], ""), answer.name or str(row.get("name") or "")))  # only the printed rule says what the save decides
     return " ".join(said)
 
 
@@ -271,6 +277,9 @@ def window(m: Any, me: Any) -> dict[str, Any]:
         said["to_act"] = sum(1 for key in before if state.actors[key].active and relation(engine, me, state.actors[key]) == ENEMY)
     if title := getattr(m, "title", ""):
         said["title"] = title
+    cause = m.event.get("action_id") or m.event.get("source_id")
+    if m.event.get("actor_id") != me.entity_id and cause in engine.action_catalog:
+        said["cause"] = cause  # the page shows its card; of their own ability the reactor knows it
     if (step := STEPS.get(m.checkpoint)) is None or not hasattr(m, "target"):
         return said
     said["step"] = step

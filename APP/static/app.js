@@ -926,31 +926,12 @@ async function loadFactoryFighters() {
 }
 
 async function loadCombatMatches() {
-  loadFactoryFighters();
-  const rows = await api("/api/combat/matches");
-  const host = document.getElementById("combatMatchList");
-  clearNode(host);
-  if (!rows.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "No saved fights yet.";
-    host.appendChild(empty);
-    return rows;
-  }
-  for (const row of rows) {
-    const card = document.createElement("div"); card.className = "match-card";
-    const copy = document.createElement("div");
-    const title = document.createElement("strong"); title.textContent = row.display_name || row.match_id;
-    const detail = document.createElement("div"); detail.className = "field-help";
-    detail.textContent = row.unavailable_message || (row.state_version == null ? "Saved fight"
-      : row.status === "ACTIVE" ? "In progress" : row.status ? friendlyLabel(row.status.toLowerCase()) : "Saved fight");
-    copy.append(title, detail);
-    const table = Object.assign(document.createElement("a"), {href: `/tabletop?match=${encodeURIComponent(row.match_id)}`, className: "button-link", textContent: "Open on table"});
-    card.append(copy, table); host.appendChild(card);
-  }
-  return rows;
+  const {showSavedFights} = await import("/static/tabletop/saved-fights.js");
+  showSavedFights(document.getElementById("combatMatchList"), await api("/api/combat/matches"), {api, failed: combatError,
+    open: id => location.assign(`/tabletop?match=${encodeURIComponent(id)}`), changed: loadCombatMatches});
 }
 
 for (const button of document.querySelectorAll('nav button[data-screen="combat"]')) {
-  button.addEventListener("click", () => { loadCombatMatches().catch(combatError); });
+  button.addEventListener("click", () => { loadFactoryFighters(); loadCombatMatches().catch(combatError); });
 }
 

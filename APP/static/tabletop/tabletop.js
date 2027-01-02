@@ -43,6 +43,7 @@ import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
 import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=gu1";
 import {openNewMap} from "./new-map.js";
+import {showSavedFights} from "./saved-fights.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
 import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=loslines3f8';
 import {DEFAULT_FOG_VIEW, NO_FOG_VIEW, fogOn, fogView, fogViewers} from "./fog_view.js?v=uirel-1";
@@ -3878,76 +3879,15 @@ function renderPip() {
 }
 
 // ------------------------------------------------------------------ lobby: saved fights and the fight builder
-// A saved fight keeps its own name; a save that can't be opened still gets a plain
-// label instead of the internal logical ID (never show "match:..." to a player).
-function savedFightLabel(row) {
-  const name = row && typeof row.display_name === "string" ? row.display_name.trim() : "";
-  return name && !name.startsWith("match:") ? name : "Saved fight";
-}
-
-// "played 5 min ago" / "played yesterday": the fight list's plain-words activity time (last_played_at, UTC ISO).
-function playedAgo(iso, now = Date.now()) {
-  const when = iso ? new Date(iso) : null;
-  if (!when || Number.isNaN(when.getTime())) return "";
-  const seconds = Math.max(0, Math.round((now - when.getTime()) / 1000));
-  if (seconds < 60) return "played just now";
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `played ${minutes} min ago`;
-  const midnight = new Date(now);
-  midnight.setHours(0, 0, 0, 0);
-  if (when >= midnight) {
-    const hours = Math.floor(minutes / 60);
-    return `played ${hours} hour${hours === 1 ? "" : "s"} ago`;
-  }
-  const yesterday = new Date(midnight);
-  yesterday.setDate(yesterday.getDate() - 1);
-  if (when >= yesterday) return "played yesterday";
-  const days = Math.max(2, Math.floor(seconds / 86400));
-  if (days < 7) return `played ${days} days ago`;
-  return `played on ${when.toLocaleDateString(undefined, {month: "short", day: "numeric"})}`;
-}
-
 async function openLobby() {
   const dialog = $("#ttLobby");
   if (!dialog.open) dialog.showModal();
   const saved = $("#ttSaved");
-  saved.innerHTML = `<p class="tt-muted">Loading…</p>`;
   try {
     const rows = await api("/api/combat/matches");
     fighterPicker.rememberFights(rows);  // "Recent" in the fighter picker counts the fights each character played
-    saved.replaceChildren();
-    if (!rows.length) saved.innerHTML = `<p class="tt-muted">No fights yet.</p>`;
-    for (const row of rows) {  // the API lists fights newest-played first
-      const line = document.createElement("div");
-      line.className = "tt-saved-row";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "tt-tile";
-      button.innerHTML = `<b></b><small></small>`;
-      const label = savedFightLabel(row);
-      button.firstChild.textContent = label;
-      const status = row.unavailable_message || (row.status === "COMPLETE" || row.status === "COMPLETED"
-        ? "finished" : "");
-      button.lastChild.textContent = [status, playedAgo(row.last_played_at)].filter(Boolean).join(" · ");
-      button.addEventListener("click", () => { dialog.close(); loadMatch(row.match_id); });
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "tt-saved-delete";
-      remove.textContent = "Delete";
-      remove.setAttribute("aria-label", `Delete ${label}`);
-      remove.addEventListener("click", async () => {
-        if (remove.disabled) return;
-        if (!confirm(`Delete the saved fight “${label}”? This cannot be undone.`)) return;
-        remove.disabled = true;
-        try {
-          await api(`/api/tabletop/matches/${enc(row.match_id)}`, {method: "DELETE"});
-          line.remove();
-          if (app.matchId === row.match_id) location.href = "/tabletop";
-        } catch (error) { toast(error.message, true); remove.disabled = false; }
-      });
-      line.append(button, remove);
-      saved.appendChild(line);
-    }
+    showSavedFights(saved, rows, {api, open: id => { dialog.close(); loadMatch(id); }, failed: error => toast(error.message, true),
+      changed: gone => { if (gone.includes(app.matchId)) location.href = "/tabletop"; else openLobby(); }});
   } catch (error) { saved.textContent = error.message; }
   await buildFightBuilder();
 }

@@ -1,0 +1,14 @@
+/* The saved fights, on the table and on the Combat page. */
+.saved-list { display: grid; gap: var(--space-2); }
+.saved-list .none { margin: 0; color: var(--cf-muted); }
+.saved-list label { display: flex; gap: var(--space-3); align-items: center; padding: 0 var(--space-3); cursor: pointer; }
+.saved-list input { flex: none; width: 18px; height: 18px; margin: 0; }
+.saved-list .pick { display: flex; justify-content: space-between; min-height: 44px; }
+.saved-list .delete { padding: 0 var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: none; color: var(--cf-danger-text); font: inherit; cursor: pointer; }
+.saved-list .delete:hover { background: var(--cf-danger-bg); }
+.saved-list .delete:disabled { opacity: .5; background: none; cursor: default; }
+.saved-list .fight { display: grid; grid-template-columns: auto minmax(0, 1fr); border-radius: var(--cf-radius); background: var(--cf-panel); }
+.saved-list .fight:hover { background: var(--cf-tile); }
+.saved-list .open { display: grid; gap: 0; align-content: center; justify-content: stretch; min-height: 48px; padding: var(--space-2) var(--space-3) var(--space-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.saved-list b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-list small { color: var(--cf-muted); font-size: var(--text-xs); }

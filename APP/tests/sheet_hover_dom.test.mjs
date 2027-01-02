@@ -19,6 +19,7 @@ class Element {
   removeEventListener(k, fn) { this.listeners[k] = (this.listeners[k] || []).filter(listener => listener !== fn); }
   append(...kids) { for (const kid of kids.flat()) { if (kid instanceof Element) kid.parentElement = this; this.children.push(kid); } }
   appendChild(kid) { this.append(kid); return kid; }
+  get parentNode() { return this.parentElement; }
   prepend(...kids) { const children = this.children; this.children = []; this.append(...kids, ...children); }
   set innerHTML(html) {
     this.replaceChildren();

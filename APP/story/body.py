@@ -526,6 +526,10 @@ class Bodies:
     def over(self, match: str) -> bool:
         return arena.over(self.state.combat, match)
 
+    def there(self, match: str) -> bool:
+        """Whether a fight on the board still stands among the saved fights."""
+        return self.state.combat._match_dir(match).is_dir()
+
     def by_hand(self, match: str) -> set[str]:
         """Whom of those on the board (``actor``) a player still plays."""
         return arena.by_hand(self.state.combat, match)
