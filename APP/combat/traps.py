@@ -252,7 +252,7 @@ def _kinds(ctx: Any) -> dict[str, Any]:
 
 def _built(action: Any) -> dict[str, Any] | None:
     spec = ((action.parameters or {}).get("typed") or {}).get("zone_spec") or {}
-    return spec if spec.get("trap") and not spec["trap"].get("kind") else None
+    return spec if spec.get("trap") and spec["triggers"] and not spec["trap"].get("kind") else None  # a bare line has nothing to lend
 
 
 def _layer(ctx: Any, trap: dict[str, Any], own: str | None, place: str) -> None:

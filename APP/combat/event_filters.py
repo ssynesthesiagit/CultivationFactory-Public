@@ -651,14 +651,14 @@ def _short(engine: Any, who: Any, less: int) -> bool:
                if foe.active and opposed(foe, who))
 
 
-def last_turn(engine: Any, actor: Any, ago: int = 1) -> set[str]:
-    """The buttons the creature pressed on its previous turn (``ago`` 0: on its latest one)."""
-    turns, pressed = 0, set()
+def last_turn(engine: Any, actor: Any, ago: int = 1, *, done: bool = False) -> set[str]:
+    """The buttons the creature pressed on its previous turn (``ago`` 0: on its latest one; ``done``: without the act under way)."""
+    turns, pressed, now = 0, set(), getattr(done and engine._active_intent, "candidate_id", None)
     for one in reversed(engine.events):
         turns += one.event_type == "TURN_STARTED" and one.actor_id == actor.entity_id
         if turns > ago:
             break
-        if turns == ago and one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id:
+        if turns == ago and one.event_type == "INTENT_ACCEPTED" and one.actor_id == actor.entity_id and one.payload["candidate_id"] != now:
             pressed.add(one.source_definition_id)
     return pressed
 
@@ -670,8 +670,8 @@ def technique(action: Any) -> str | None:
 
 
 def techniques_used(engine: Any, actor: Any) -> set[str]:
-    """The techniques its Actions were on this turn."""
-    used = (engine.action_catalog.get(key) for key in last_turn(engine, actor, 0))
+    """The techniques its Actions were on this turn; one that it only begins is not used yet."""
+    used = (engine.action_catalog.get(key) for key in last_turn(engine, actor, 0, done=True))
     return {technique(action) for action in used if action is not None and action.economy == "ACTION"} - {None}
 
 

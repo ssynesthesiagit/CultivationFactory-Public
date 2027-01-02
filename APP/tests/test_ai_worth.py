@@ -508,6 +508,30 @@ def test_taking_note_of_a_venom_is_not_worth_a_turn_of_the_fight():
     assert planned(engine)[1].display_name == "Deliver the Dose"
 
 
+def test_a_blow_that_hangs_on_a_contest_is_worth_its_damage():
+    """Catches: a computer that never shoves, because what the won contest deals counts for nothing."""
+    from tests.h1_support import duel
+
+    shove = next(move for move in duel("BRUTE_BASE_BRUTAL_SHOVE", cl=10).legal_candidates() if move.display_name == "Brutal Shove")
+    assert shove.metadata["expected_damage"] >= 10  # 3d6 at Cultivation Level 10
+
+
+def test_a_mark_is_worth_what_it_adds_to_later_blows_and_opens_beyond_what_is_at_hand():
+    """Catches: a turn given to a mark because of the whole art it makes possible, or a mark that is worth nothing."""
+    from tests.h1_support import FOE, duel
+    from tests.test_sol175_search import context
+
+    engine = duel(["HARVESTING_GATHERING_BASE_READ_THE_SIGN", *("tianxia.talent.harvesting_gathering." + art for art in (
+        "what_the_hill_was_holding", "nothing_left_but_the_pit"))], cl=17)
+    beast = engine.state.actors[FOE]
+    beast.creature_types, beast.current_hp = ("Beast",), 100
+    beast.maximum_hp = 100
+    view = context(engine)
+    worth = {move.display_name.split(":")[0]: sum(Worth(view).ability(move).values()) for move in view.legal_candidates if move.target_ids == (FOE,)}
+    assert worth["Read the Sign"] > worth["Reaping Stroke"]
+    assert planned(engine)[1].display_name.startswith("What the Hill Was Holding")
+
+
 def test_shelter_is_sought_only_from_what_an_enemy_has_shown():
     """Catches: turns and points spent on Resistance to acid against a swordsman, or on giving an enemy Advantage against poison."""
     from combat.gate4_policy import PolicyLibrary

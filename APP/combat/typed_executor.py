@@ -7419,9 +7419,7 @@ def block_escape_grapple(ctx: Context, effect: dict[str, Any]) -> None:
         if resolve_escape_save(ctx.engine, ctx.actor, ability, dc, ctx.source,
                                [condition for _, condition in grips]):
             for iid, condition in grips:
-                del ctx.actor.conditions[iid]
-                ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
-                                         payload={"condition_id": condition.condition_id, "instance_id": iid})
+                ctx.engine._remove_condition_instance(ctx.actor, iid, ctx.source, actor_id=ctx.actor.entity_id, expected=condition)
             _escaped(ctx, [condition for _, condition in grips], ability, "save")
         return
     from .ability_checks import resolve_escape_check
@@ -7431,9 +7429,7 @@ def block_escape_grapple(ctx: Context, effect: dict[str, Any]) -> None:
     if resolve_escape_check(ctx, effect, dc, [condition for _, condition in grips],
                             ("grappled", "restrained") if held("pinned") else ("grappled",)):
         for iid, condition in grips:
-            del ctx.actor.conditions[iid]
-            ctx.engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=ctx.actor.entity_id, target_ids=(ctx.actor.entity_id,),
-                                     payload={"condition_id": condition.condition_id, "instance_id": iid})
+            ctx.engine._remove_condition_instance(ctx.actor, iid, ctx.source, actor_id=ctx.actor.entity_id, expected=condition)
         _escaped(ctx, [condition for _, condition in grips], "STR", "check")  # Athletics or Acrobatics: physical
 
 
@@ -7614,7 +7610,7 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
         return
     focused = free or ctx.actor.resources.get("resource:core.martial_focus", 0)
     if effect.get("of_last") == "exchange":
-        if previous := ctx.actor.turn_flags.get("drawn", {}).get(weapon["key"]):
+        if previous := ctx.actor.turn_flags.get("drawn", {}).get(weapon.get("key")):
             old = _typed(ctx.engine, previous)
             strike = {"weapon_methods": dict.fromkeys([*strike.get("weapon_methods", ()), *old.get("weapon_methods", ())])}
     elif effect.get("of_last"):
@@ -10486,11 +10482,10 @@ def moved_out_of_reach(engine, event_type, kwargs):
             source = engine.state.actors.get(held.source_actor_id)
             if source is None or engine._distance_actor_to_actor(source, target) <= reach:
                 continue
-            del target.conditions[iid]
-            engine._append_event("CONDITION_REMOVED", held.source_definition_id,
-                                 actor_id=held.source_actor_id, target_ids=(target.entity_id,),
-                                 payload={"instance_id": iid, "condition_id": held.condition_id,
-                                          "reason": "OUT_OF_REACH"})
+            # An answer to another hold's end (a free step) may already have ended this one.
+            if not engine._remove_condition_instance(target, iid, held.source_definition_id, actor_id=held.source_actor_id,
+                                                     payload={"reason": "OUT_OF_REACH"}, expected=held):
+                continue
             if moved == target.entity_id:  # the held creature was moved out: an escape (combat/posture.py)
                 from .posture import escaped, movement_how
 

@@ -947,3 +947,23 @@ def test_passage_needs_enough_travel_to_reach_a_free_square_beyond_the_blocker()
         tumble = next(c for c in ctx.legal_candidates if c.display_name.endswith(": Tumble"))
         assert (blocker in ctx.tactics["actions"][tumble.source_definition_id]["crossings"]) == reachable
         assert (technique(Turn(ctx, 5), tumble).total > 0) == reachable
+
+
+def test_the_computer_weighs_every_turn_it_can_take():
+    """Catches: a fight that ends at the computer's first decision over a law beside an area without a name of its own, over a
+    gift of more blows while a comrade has no blow to strike, or before a foe it has hurt that only
+    its true sight still finds."""
+    from tests.h1_support import duel, ALLY, FOE
+    from tests.test_sol175_search import context
+
+    talisman, noon = "tianxia.talent.talismans.", "tianxia.talent.yang.twice_before_noon"
+    law = duel([talisman + "the_law_of_this_street", talisman + "talisman_spirits_bombs_permanent_jade#talisman_wall"], cl=17)
+    gift = duel(noon, cl=17, ally_mids=[noon])
+    gift.action_catalog = {key: action for key, action in gift.action_catalog.items() if action.owner_id != ALLY}
+    gift.state.actors[ALLY].action_ids = ()
+    unseen = duel([noon, "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight"], cl=17)
+    foe = unseen.state.actors[FOE]
+    unseen._commit_damage(foe, 5, "POISON", "test", unseen.state.current_actor_id, None, reaction_depth=0)
+    unseen._apply_condition(foe, "condition:typed.invisible", "test:concealment", FOE, expires_on=None)
+    for engine, name in ((law, "Talisman Wall"), (gift, "Twice Before Noon"), (unseen, "Twice Before Noon")):
+        assert any(name in engine.action_catalog[key].display_name for key in context(engine).tactics["actions"])
