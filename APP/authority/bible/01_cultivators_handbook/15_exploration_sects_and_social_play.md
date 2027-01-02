@@ -26,6 +26,26 @@ Outside initiative, time runs in **Journey Activities** (minutes, hours, or days
 
 ---
 
+## Crossing the Sky
+
+Outside Initiative, a cultivator who is far enough along crosses the land through the air.
+
+| CL | Who | A Day Aloft |
+|---|---|---|
+| **7–9** | Anyone who practices Air, Weather, Lightning, Stars, Space or Gravity; Sword, standing on a sword of their own; a Cloud Walker; Beastmastery, on the back of a winged Beast Ally | **200 miles** |
+| **10–14** | Every Qi, Spirit and Chakra cultivator as well | **600 miles** |
+| **15–20** | Every Body cultivator as well | **2,000 miles** |
+| **21+** | Everyone | **6,000 miles** |
+
+- **A Day Aloft** is 8 hours in a straight line. You land with half of your CP spent. Flying on through the night doubles the distance and costs 1 level of Exhaustion.
+- **Company:** You can take up to PB willing people with you. Then you cover half the distance.
+- **Gu keepers** fly when one of their Gu does, as far as their own CL allows.
+- **Treasures** carry anyone, of any Dao and any CL, for no CP. Each one prints how many it carries and how far it goes in a day.
+- **Gates are for feet.** City domes, sect grounds and forbidden lands turn a flyer away: you come down outside and walk in. Everyone below sees you pass, and so does everything that lives up there.
+- **In a fight** this rule gives you nothing. Only a Fly Speed of your own keeps you in the air; without one you are on the ground when Initiative is rolled.
+
+---
+
 ## Sects, Standing & Institutional Play
 
 Most cultivators live within—or clash against—sects, martial clans, imperial bureaus, temples, or wandering alliances.

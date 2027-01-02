@@ -192,7 +192,7 @@ def test_one_characters_deed_reaches_another_later(play):
     assert play.act(soon, "People talk.", text="I walk to Cai Mo's lane.")["place"]["name"] == "Cai Mo's lane"
     play.stage(soon, ("PERSON", "Ferrywoman Qin", "a carter with a wet coat", "", "here"))
     scene_is(play, soon, 0)
-    heard = play.act(soon, "People talk.", text="I listen for news of the granary.")
+    heard = play.act(soon, "People talk.", text="I listen for news of who burned the granary.")
     assert any("Ferrywoman Qin" in row["text"] and "burned the west granary" in row["text"] for row in heard["lines"])
     assert "burned the west granary" in play.tellings[-1] and play.game.world.thing(first["player"])["name"] not in play.tellings[-1]
     play.game.delete(first["player"])

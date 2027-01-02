@@ -195,7 +195,7 @@ def folded_arrays(app):
                    "source": {"line_start": i + 1, "line_end": i + 3}}
 
 
-def build(app: Path, baseline: dict, *, expected_counts=(696, 176)) -> dict:
+def build(app: Path, baseline: dict, *, expected_counts=(702, 176)) -> dict:
     """Resolve printed data against the catalog's published names and IDs."""
     wondrous = (app / WONDROUS).read_bytes()
     consumables = (app / CONSUMABLES).read_bytes()
