@@ -31,7 +31,7 @@
 - **Set Trap *(1-min Ritual for 1-hour duration, 0 Focus; OR Action + expend Martial Focus for 1-min combat duration)*:** Anchor a temporary trap in an unoccupied legal space within reach using Thieves' Tools.
 
 ### The Three Base Trap Patterns
-1. **Dart Mechanism *(Dart)*:** Fires a dart/blade/bolt up to **90 feet** in a set line when triggered (ranged **Cultivation Attack**): **`1d6 + key mod` Piercing** (`2d6` CL 5, `3d6` CL 11, `4d6` CL 17; carries coated poisons like a weapon).
+1. **Dart Mechanism *(Dart)*:** Fires a dart/blade/bolt up to **90 feet** in a set line when triggered (ranged **Cultivation Attack**): **`1d6 + key mod` Piercing** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15; carries coated poisons like a weapon).
 2. **Tripwire *(Snare)*:** Dex save or creature entering falls **Prone** (stays intact after triggering; aware creatures save with Advantage).
 3. **Activation Trap *(Snare)*:** Rigs an ordinary consumable (*Alchemist's Fire, Acid, Caltrops, Ball Bearings, Smoke Pellet, Alchemy bomb*) to fire directly at the triggering creature or center on its space.
 
@@ -50,7 +50,7 @@
 - **Flash Trap *(Snare)*:** Creatures within 5 feet make a Dex save or are **Blinded** until the end of their next turn.
 - **Noose *(Snare)*:** Dex save or **Restrained** and **cannot speak, breathe, or use Verbal components** until escaping.
 - **Terrain Trap *(Snare)*:** Bursts into a **10-ft-radius Difficult Terrain** field of wire/caltrops for 1 minute (may trigger immediately on placement).
-- **Razor Wire *(Snare)*:** Adds **`1d6` Slashing** (`2d6` CL 5, `3d6` CL 11, `4d6` CL 17) to *Tripwire* failures.
+- **Razor Wire *(Snare)*:** Adds **`1d6` Slashing** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) to *Tripwire* failures.
 - **False Trigger *(Trigger)*:** First trigger clicks loudly without firing—the second trigger fires with **Advantage on attacks** and **Disadvantage on saves**.
 - **Remote Trigger *(Trigger, Reaction within 30 ft)*:** Manually snap a trap when any foe approaches within 30 feet (if legal), **or** impose **Disadvantage** on a foe's Dex save against your trap.
 - **Warning Trigger *(Trigger)*:** Warned allies safely step over your traps without triggering them.

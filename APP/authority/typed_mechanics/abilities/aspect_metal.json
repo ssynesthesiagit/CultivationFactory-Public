@@ -697,7 +697,27 @@
            "count": 3,
            "sides": 8
           },
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          }
         ],
         "on_success": [
@@ -819,12 +839,32 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 4,
        "sides": 8,
        "bonus_formula": "key_ability_modifier"
       },
       "damage_types": [
        "piercing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
       ]
      },
      {
@@ -923,10 +963,30 @@
        "piercing"
       ],
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -994,14 +1054,28 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 3,
+       "count": 6,
        "sides": 8
       },
       "damage_types": [
        "slashing",
        "piercing"
       ],
-      "formula": "key_ability_modifier"
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
      }
     ],
     "on_miss": []
@@ -1258,10 +1332,24 @@
          "bludgeoning"
         ],
         "dice": {
-         "count": 3,
+         "count": 5,
          "sides": 8
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ]
      },
@@ -1396,10 +1484,24 @@
            "slashing"
           ],
           "dice": {
-           "count": 3,
-           "sides": 6
+           "count": 4,
+           "sides": 8
           },
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
          }
         ],
         "on_success": [],
@@ -1425,10 +1527,24 @@
           "slashing"
          ],
          "dice": {
-          "count": 3,
-          "sides": 6
+          "count": 4,
+          "sides": 8
          },
-         "duration": "instant"
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           14,
+           4,
+           8
+          ],
+          [
+           15,
+           40,
+           6,
+           8
+          ]
+         ]
         }
        ],
        "on_success": [],
@@ -3128,12 +3244,12 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         8
        ],
        [
-        11,
+        10,
         40,
         3,
         8
@@ -3171,12 +3287,12 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         8
        ],
        [
-        11,
+        10,
         40,
         3,
         8

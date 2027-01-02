@@ -147,6 +147,8 @@ def test_wave_burst_bursts_when_it_is_made_not_again_at_the_foes_turn():
     # "Wave Burst (Action, 15-ft cone or 10-ft radius around a Basin, 0 CP): Str save ... + pushed 10 feet + Soaked"
     # (79_water.md:47): one burst, made with its own Action.
     _, engine = _fight("water", ["WATER_BASE_SHAPE_CURRENT", "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp"], foe_at=(7, 6), dc=FAILS)
+    foe = engine.state.actors[FOE]
+    foe.maximum_hp = foe.current_hp = 200  # it must live to be Soaked
     _cast(engine, "Shape Current: Cleansing Basin")
     engine.state.actors[ME].action_available = True
     _cast(engine, "Wave Burst: Around a Basin")
@@ -209,7 +211,7 @@ def test_when_the_sea_forgets_the_shore_costs_eight():
 
 
 def test_water_shield_scales_with_cultivation_level_and_pushes_the_attacker(tmp_path):
-    # "Reduce triggering damage by 2d8 + key mod (3d8 CL 11, 4d8 CL 17) ... and push an adjacent melee attacker 10 feet."
+    # "Reduce triggering damage by 2d8 + key mod (3d8 CL 10, 4d8 CL 15) ... and push an adjacent melee attacker 10 feet."
     # Fresh Shield rows are generic ally_damaged reactions: consent rides
     # reaction:typed.<feature> and _generic_amount rolls GENERIC_AMOUNT:<feature>.
     # The stripped water_defenses add-on's needle prompt and WATER_SHIELD_REDUCTION
@@ -220,8 +222,8 @@ def test_water_shield_scales_with_cultivation_level_and_pushes_the_attacker(tmp_
     from tests.test_carry import KIT
     # One table commit; the other two realm dice come off the compiled row through the engine's own selector.
     row = compile_character(sheet(["tianxia.talent.water.living_current_water_pressure#water_shield"], cl=17), actor_id=OWNER)["typed_reactions"][0]
-    assert [effect_dice(row["effects"][0], {"cl": cl})["count"] for cl in (10, 17)] == [2, 4]
-    for cl, dice in ((11, "3d8"),):
+    assert [effect_dice(row["effects"][0], {"cl": cl})["count"] for cl in (9, 15)] == [2, 4]
+    for cl, dice in ((10, "3d8"),):
         data = tmp_path / str(cl)
         combat, table, mid = fixture(data, ["tianxia.talent.water.living_current_water_pressure#water_shield"], cl=cl,
             foe_position={'x':3,'y':5}, foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},
@@ -239,8 +241,8 @@ def test_water_shield_scales_with_cultivation_level_and_pushes_the_attacker(tmp_
 
 
 def test_restorative_waters_heals_more_at_higher_levels():
-    # 79_water.md:64: 3d8 + key modifier, 5d8 at CL 11, 7d8 at CL 17.
-    for cl, dice in ((10, "3d8"), (11, "5d8"), (17, "7d8")):
+    # 79_water.md:64: 3d8 + key modifier, 5d8 at CL 10, 7d8 at CL 15.
+    for cl, dice in ((9, "3d8"), (10, "5d8"), (15, "7d8")):
         _, engine = _fight("water", ["tianxia.talent.water.living_current_water_pressure#restorative_waters"], foe_at=(5, 6), cl=cl, ally=True)
         engine.state.actors[FOE].current_hp = 1
         since = len(engine.events)

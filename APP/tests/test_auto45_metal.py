@@ -80,8 +80,8 @@ def _damage_rows(node):
             yield from _damage_rows(value)
 
 
-def test_meridian_nail_prints_three_d8_plus_key_modifier():
-    """The printed hit the Metal talent promises: `3d8 + key mod` Piercing (bible 46_metal.md line 66).
+def test_meridian_nail_prints_four_d8_plus_key_modifier():
+    """The printed hit the Metal talent promises: `4d8 + key mod` Piercing (bible 46_metal.md line 66).
 
     The engine test above only watches the seal choices, so a silent edit to the damage
     (or to the key-ability bonus) would have changed the attack without any test saying so.
@@ -89,7 +89,7 @@ def test_meridian_nail_prints_three_d8_plus_key_modifier():
     hits = list(_damage_rows({'e': AUTH[N]['effects']}))
     hit, pulled_out = hits  # pulling the nail out costs 1d8
     assert pulled_out['applies_to'] == 'self' and pulled_out['dice']['sides'] == 8
-    assert hit['dice']['count'] == 3 and hit['dice']['sides'] == 8
+    assert hit['dice']['count'] == 4 and hit['dice']['sides'] == 8
     assert hit['dice']['bonus_formula'] == 'key_ability_modifier'
     assert hit['damage_types'] == ['piercing']
 

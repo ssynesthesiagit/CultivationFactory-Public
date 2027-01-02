@@ -51,10 +51,10 @@ Choose one: reduce forced movement by **15 feet**, grant **Advantage** vs Prone,
 
 ### Binding Chain *(Tether)*
 **Action** | **Range:** 30 ft | **Cost:** 2 CP
-Strength save: **Fail** = **Restrained** until the start of your next turn (and takes **`1d8 + key mod` Bludgeoning**); **Success** = **Bound** until your next turn.
+Strength save: **Fail** = **Restrained** until the start of your next turn (and takes **`2d8 + key mod` Bludgeoning** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15)); **Success** = **Bound** until your next turn.
 
 ### Pulling Chain & Restraining Hook *(Tether, Lash)*
-- **Pulling Chain (Action, 60 ft, 1 CP):** Str save: pull 15 ft to you, **`1d8 + key mod`** damage, no Reactions until its turn; save: pull 5 ft only.
+- **Pulling Chain (Action, 60 ft, 1 CP):** Str save: pull 15 ft to you, **`2d8 + key mod`** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) damage, no Reactions until its turn; save: pull 5 ft only.
 - **Restraining Hook (Reaction, 30 ft, 1 CP):** Trigger: An enemy moves 10+ feet or leaves your reach/Tether. Strength save: **Fail** = Speed drops to **0** this turn; **Success** = `−10 ft` remaining Speed.
 
 ### Iron Link Guard & Hooked Step
@@ -74,7 +74,7 @@ Strength save: **Fail** = **Restrained** until the start of your next turn (and 
 
 ### Shackling Chain *(Tether, Prison)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
-Strength save: **Fail** = **`3d8` Bludgeoning/Slashing** and **Restrained** for 1 minute (repeats save end of turn); **Success** = half damage and **Bound** until your next turn.
+Strength save: **Fail** = **`5d8` Bludgeoning/Slashing** (`7d8` CL 10, `9d8` CL 15) and **Restrained** for 1 minute (repeats save end of turn); **Success** = half damage and **Bound** until your next turn.
 
 ### Grappling Chain & Chain Counter *(Lash)*
 **Prerequisite:** CL 5+
@@ -88,7 +88,7 @@ Strength save: **Fail** = **`3d8` Bludgeoning/Slashing** and **Restrained** for 
 
 ### Drag Down the Flying Crane & Lock the Weapon Hand
 **Prerequisite:** CL 5+
-- **Drag Down the Flying Crane (Action, 60 ft, 3 CP):** Target a flying creature (Strength save): **Fail** = **`4d8` Bludgeoning**, dragged **30 feet** downward, **Bound**, and knocked **Prone** if it hits the ground; **Success** = half damage and drops 10 feet.
+- **Drag Down the Flying Crane (Action, 60 ft, 3 CP):** Target a flying creature (Strength save): **Fail** = **`5d8` Bludgeoning** (`7d8` CL 10, `9d8` CL 15), dragged **30 feet** downward, **Bound**, and knocked **Prone** if it hits the ground; **Success** = half damage and drops 10 feet.
 - **Lock the Weapon Hand (Trigger: *Chain Lash* hit, 2 CP):** Target saves (Strength) or has **Disadvantage** with one held weapon/focus and cannot drop or stow it until your next turn.
 
 ### Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal
@@ -105,12 +105,12 @@ Strength save: **Fail** = **`3d8` Bludgeoning/Slashing** and **Restrained** for 
 ### Chains Domain: Court of the Ten Thousand Links *(Chains Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage vs forced movement/Prone, reduce forced movement by **15 feet**, climb chains freely, and step 5 feet freely after resisting forced movement.
-- **Enemies:** Difficult terrain, cannot Dash without passing a Strength save, Disadvantage escaping your restraints. At the start of each enemy's turn inside, Strength save: **Fail** = **`3d8` Bludgeoning/Slashing** and **Bound** (or pulled 10 feet); **Success** = half damage only.
+- **Enemies:** Difficult terrain, cannot Dash without passing a Strength save, Disadvantage escaping your restraints. At the start of each enemy's turn inside, Strength save: **Fail** = **`5d8` Bludgeoning/Slashing** (`7d8` CL 15) and **Bound** (or pulled 10 feet); **Success** = half damage only.
 
 ### Chain Prison & Chain Web *(Prison)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
-- **Chain Prison:** One creature makes a Strength save: **Fail** = **`6d8` Bludgeoning/Slashing**, **Restrained**, **Anchored**, **cannot take Reactions**, and **cannot teleport** without passing a Charisma save (repeats Strength save end of turn); **Success** = half damage and **Bound**.
-- **Chain Web (20-ft-radius sphere):** Difficult terrain. Enemies entering or starting their turn inside make a Dexterity save: **Fail** = **`4d8` Bludgeoning/Slashing** and **Restrained** until their next turn; **Success** = half damage.
+- **Chain Prison:** One creature makes a Strength save: **Fail** = **`7d8` Bludgeoning/Slashing** (`9d8` CL 15), **Restrained**, **Anchored**, **cannot take Reactions**, and **cannot teleport** without passing a Charisma save (repeats Strength save end of turn); **Success** = half damage and **Bound**.
+- **Chain Web (20-ft-radius sphere):** Difficult terrain. Enemies entering or starting their turn inside make a Dexterity save: **Fail** = **`5d8` Bludgeoning/Slashing** (`7d8` CL 15) and **Restrained** until their next turn; **Success** = half damage.
 
 ### Drag the Mountain Gate
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 6 CP
@@ -146,7 +146,7 @@ Anchor yourself to the earth with radiating iron-and-gold links that haul the sk
 ### Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates
 **Prerequisite:** CL 15+
 - **Chain the Falling Star (Reaction, 120 ft, 6 CP):** Catch up to 5 willing allies or 1 Huge vehicle/object falling or being displaced—halt all fall/displacement damage and pull them up to 30 feet to safety.
-- **Seal the Crossing Gate (Action, 120 ft, 20-ft sphere, Conc 1 min, 10 CP):** Foes inside cannot Dash. To teleport they must pass a Charisma save or stay put and take **`5d8` Force**.
+- **Seal the Crossing Gate (Action, 120 ft, 20-ft sphere, Conc 1 min, 10 CP):** Foes inside cannot Dash. To teleport they must pass a Charisma save or stay put and take **`7d8` Force**.
 - **Prison of Nine Gates *(Project, 30 days, 15 CP + 2,500 GT / 25 LSS)*:** Construct a permanent sect dungeon, containment vault, or oath-bound prison compound.
 - **Thousand-Mile Prisoner Line *(Ritual, Touch, 7 days, 10 CP)*:** Brand a restrained/condemned captive (Charisma save) to track their exact direction and distance across the plane.
 

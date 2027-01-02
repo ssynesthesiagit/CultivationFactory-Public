@@ -57,12 +57,12 @@ Wisdom save: **Fail** = target **cannot take Reactions** and loses **10 ft Speed
 ### Envious Glance
 **Action** | **Range:** 60 ft | **Target:** One marked creature | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP
 Twist admiration into bitter focus (Wisdom save):
-- **Fail:** Takes **`2d8` Psychic damage** and is **Captivated** for the duration, with **Disadvantage** on its first attack each turn against anyone other than you (repeats save at end of each turn).
+- **Fail:** Takes **`2d8` Psychic damage** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) and is **Captivated** for the duration, with **Disadvantage** on its first attack each turn against anyone other than you (repeats save at end of each turn).
 
 ### Red Lip Command
 **Action** | **Range:** 30 ft | **Target:** One Charmed or marked creature | **Cost:** 1 CP
 Issue a crisp non-suicidal command (*Stop, Kneel, Drop, Wait, Look at Me*) (Wisdom save):
-- **Fail:** Target obeys on its next turn (forfeiting normal hostile action if commanded to stop/kneel) and takes **`1d8 + key mod` Psychic** if it resists your poise.
+- **Fail:** Target obeys on its next turn (forfeiting normal hostile action if commanded to stop/kneel) and takes **`2d8 + key mod` Psychic** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) if it resists your poise.
 
 ### Tears Like Pearls
 **Action** | **Range:** 60 ft | **Cost:** 1 CP
@@ -108,7 +108,7 @@ Wisdom save:
 
 ### Court of One & Lotus Gaze Pacification
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Cost:** 2 CP
-- **Court of One (Conc, 1 min):** Marked target makes a Wisdom save or takes **`4d8` Psychic**, becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
+- **Court of One (Conc, 1 min):** Marked target makes a Wisdom save or takes **`4d8` Psychic** (`6d8` CL 10, `8d8` CL 15), becomes **Charmed**, and has **Disadvantage** on all attacks against anyone except you (repeats save end of turn).
 - **Lotus Gaze Pacification (1 min):** Target makes a Wisdom save or becomes **Charmed** and **cannot attack** unless it or an ally was damaged since its last turn (repeats save end of turn).
 
 ### Beloved Voice, Perfect Entrance, Imperial Face & Unforgettable Face
@@ -125,7 +125,7 @@ Wisdom save:
 ### Lotus Court Aura *(Beauty Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
 Turn the space around you into a luminous court where violence falters:
-- Enemies starting their turn in the aura make a Wisdom save: **Fail** = **`3d8` Psychic damage**, **Beauty Mark**, and **Disadvantage** on their first attack unless it targets you (and attacking you triggers *Turn the Blade Aside* for **0 CP** once per round).
+- Enemies starting their turn in the aura make a Wisdom save: **Fail** = **`4d8` Psychic damage** (`6d8` CL 15), **Beauty Mark**, and **Disadvantage** on their first attack unless it targets you (and attacking you triggers *Turn the Blade Aside* for **0 CP** once per round).
 - Allies in the aura gain **`+2` to saving throws** against Charmed, Frightened, and humiliation effects, and **Advantage** on Performance/Acrobatics/Persuasion.
 
 ### Beauty That Judges
@@ -142,7 +142,7 @@ Wisdom save:
 
 ### Aura of Unapproachable Elegance & Jewel-Mind Reflection
 **Prerequisite:** CL 10+
-- **Aura of Unapproachable Elegance (Bonus Action, 1 min, 3 CP):** Spaces within 10 feet are difficult terrain for marked foes; entering or starting there forces a Wisdom save or they cannot willingly attack you and take **`2d8` Psychic**.
+- **Aura of Unapproachable Elegance (Bonus Action, 1 min, 3 CP):** Spaces within 10 feet are difficult terrain for marked foes; entering or starting there forces a Wisdom save or they cannot willingly attack you and take **`4d8` Psychic** (`6d8` CL 15).
 - **Jewel-Mind Reflection (Reaction, 2 CP):** When you succeed on a save vs Charmed, Frightened, possession, or mental compulsion, force the source to save (Wisdom) or take **`4d8` Psychic**, gain your **Beauty Mark**, and become **Captivated**.
 
 ### World-Adorning Gesture, Radiant Rivalry & Name Written in Silk

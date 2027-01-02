@@ -105,7 +105,7 @@ Opaque cloak blocks all sunlight vulnerabilities, grants **Advantage** vs Light/
 ### Umbral Rupture
 **Prerequisite:** CL 5+ | **Action** | **Range:** 90 ft | **Area:** 20-ft-radius sphere (inside or creating Darkness) | **Cost:** 4 CP
 Collapse shadow inward with freezing Yin force. Enemies in the sphere make a Constitution save:
-- **Fail:** Take **`6d6` Cold or Necrotic damage** (`8d6` CL 10, `10d6` CL 15) and become **Blinded** until the start of your next turn.
+- **Fail:** Take **`6d8` Cold or Necrotic damage** (`8d8` CL 10, `10d8` CL 15) and become **Blinded** until the start of your next turn.
 - **Success:** Half damage only.
 
 ---
@@ -118,7 +118,7 @@ Once per Short Rest, activate **Meld** as a **Bonus Action** instead of an Actio
 ### Court of Endless Night *(Darkness Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura of *Pure Darkness* | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 - **Allies:** Gain *Clearsight* and *Step Through Darkness* (free 15-ft shadow step once per turn).
-- **Enemies:** Starting turn inside make a Constitution save or take **`3d8` Cold/Necrotic damage** and suffer **Disadvantage** on attacks against targets more than 10 feet away (half damage on success).
+- **Enemies:** Starting turn inside make a Constitution save or take **`5d8` Cold/Necrotic damage** (`7d8` CL 15) and suffer **Disadvantage** on attacks against targets more than 10 feet away (half damage on success).
 
 ### One With The Night
 **Prerequisite:** CL 10+, *Step Through Darkness* | **Action** | **Duration:** Concentration, up to 10 minutes | **Cost:** 2 CP

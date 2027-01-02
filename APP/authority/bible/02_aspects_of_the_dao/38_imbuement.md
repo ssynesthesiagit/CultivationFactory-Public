@@ -46,10 +46,10 @@
 - **Tempered Equipment:** *Imbue (Temper):* Weapon/unarmed counts as magical with **`+½ PB`** to hit and damage; armor/shield gains **`+½ PB` AC**. *Fray (Untemper):* Reduce non-artifact weapon/armor bonuses by `½ PB` (min `−1`).
 - **Sharpen and Dull:** *Imbue (Sharpen):* Weapon crits on **19–20**, adds **`+PB` damage** (1/turn), or counts as silvered/jade/cold iron. *Fray (Dull):* Target weapon deals **`−PB` damage** (1/turn) and cannot score critical hits.
 - **Harden and Brittle:** *Imbue (Harden):* Object/armor/shield gains physical Resistance; wearer gains **`PB` Temp HP** at start of each turn. *Fray (Brittle):* Object/construct/armor loses physical Resistance, gains **Vulnerability to physical damage** against the next hit (or takes **`+1d8` Force**, `+2d8` CL 10).
-- **Elemental Mantle:** *Imbue:* Weapon/unarmed adds **`+1d6`** Acid, Cold, Fire, Lightning, Necrotic, Radiant, or Thunder once per turn (`+2d6` CL 5, `+3d6` CL 11, `+4d6` CL 17). *Fray (Elemental Fray):* Suppress one non-artifact elemental Resistance for 1 round.
+- **Elemental Mantle:** *Imbue:* Weapon/unarmed adds **`+1d6`** Acid, Cold, Fire, Lightning, Necrotic, Radiant, or Thunder once per turn (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15). *Fray (Elemental Fray):* Suppress one non-artifact elemental Resistance for 1 round.
 - **Quiet and Resound:** *Imbue (Quiet):* Muffle sound (Advantage Stealth; Disadvantage to hear). *Fray (Resound):* Amplify sound (Disadvantage Stealth; **`+1d8` Thunder** on next sonic/impact hit).
-- **Lighten and Burden:** *Imbue (Lighten):* Halve weight, double carry capacity, Advantage jumping/climbing (weightless Tiny CL 5 / Small CL 11). *Fray (Burden):* Double weight, `−10 ft` Speed, Disadvantage Athletics/Acrobatics.
-- **Quicken and Slow:** *Imbue (Quicken):* **`+10 ft` Speed** (`+15` CL 5, `+20` CL 11, `+25` CL 17). *Fray (Slow):* Halve one Speed (**+1 CP** blocks Dash and Reactions).
+- **Lighten and Burden:** *Imbue (Lighten):* Halve weight, double carry capacity, Advantage jumping/climbing (weightless Tiny CL 5 / Small CL 10). *Fray (Burden):* Double weight, `−10 ft` Speed, Disadvantage Athletics/Acrobatics.
+- **Quicken and Slow:** *Imbue (Quicken):* **`+10 ft` Speed** (`+15` CL 5, `+20` CL 10, `+25` CL 15). *Fray (Slow):* Halve one Speed (**+1 CP** blocks Dash and Reactions).
 - **Clarify and Cloud:** *Imbue (Clarify):* Advantage on INT, WIS, or CHA checks + treat one roll < 10 as 10. *Fray (Cloud):* Disadvantage on INT, WIS, and CHA checks and Concentration saves.
 - **Physique and Weakness:** *Imbue (Physique):* Advantage on STR, DEX, or CON checks. *Fray (Weakness):* Disadvantage on STR, DEX, and CON checks.
 - **Reflex Edict:** *Imbue (Ready Reflex):* Advantage on Initiative and **1 free Opportunity Attack/round** without Reaction. *Fray (Lagging Reflex):* **No Reactions** and `−PB` Initiative.
@@ -84,7 +84,7 @@
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura | **Duration:** 1 minute (no Concentration) | **Cost:** 3 CP | **Use Limit:** Once per Short Rest
 Choose one Mandate family when activating:
 - At the start of each turn, apply **1 free Imbue or Fray** from that family to a Vessel inside.
-- Allies inside wielding imbued gear deal **`+1d8` Force** once per turn; enemies carrying Frayed gear take **`3d8` Force** at the start of their turn (Wisdom save for half).
+- Allies inside wielding imbued gear deal **`+1d8` Force** once per turn; enemies carrying Frayed gear take **`4d8` Force** (`6d8` CL 15) at the start of their turn (Wisdom save for half).
 
 ### Mass Mandate, True Tempering & Heavy-Light Field
 **Prerequisite:** CL 10+
@@ -168,7 +168,7 @@ End one of your active Fray Mandates on an enemy in range. That enemy and each e
 
 - **Careful Inscription** *(Imbuement, CL 4+):* Double out-of-combat Mandate duration (up to 1 hr); Advantage inspecting Mandates.
 - **Vessel-Body Scripture** *(Body Refining, Imbuement, CL 6+):* Extend Body Imbuement to 15 ft along physical links (weapons/chains/thrown items).
-- **Efficient Mandate** *(Imbuement, CL 6+):* 1/Short Rest (`2/SR` CL 11) cut a Set Mandate cost by 1 CP (min 0).
+- **Efficient Mandate** *(Imbuement, CL 6+):* 1/Short Rest (`2/SR` CL 10) cut a Set Mandate cost by 1 CP (min 0).
 - **Hidden Command** *(Imbuement, Quiet/Read the Vessel, CL 8+):* Conceal Mandates from casual sight (requires Study to notice).
 - **Dual Mandate Adept** *(Layered Mandate, CL 8+):* **Mandate Load +1**; *Layered Mandate* costs 1 fewer CP (min 0).
 - **Awakener of Tools** *(Animate/Speak to Vessel, CL 8+):* Keep 1 non-combat Tiny/Small helper animated outside Mandate Load.

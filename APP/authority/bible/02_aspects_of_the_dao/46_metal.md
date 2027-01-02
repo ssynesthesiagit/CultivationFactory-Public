@@ -43,7 +43,7 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Tempered Edge (0 CP on weapon or Metal hit):** Add **`+1d8` Slashing/Piercing** (`+2d8` CL 5, `+3d8` CL 11) and ignore nonmagical Resistance to Slashing/Piercing.
+- **Tempered Edge (0 CP on weapon or Metal hit):** Add **`+1d8` Slashing/Piercing** (`+2d8` CL 5, `+3d8` CL 10) and ignore nonmagical Resistance to Slashing/Piercing.
 - **Iron Skin Moment (Reaction when hit, 1 CP):** Flash bronze-iron sheen over your skin—gain **+3 AC** against the triggering attack (`+4` CL 10) and reduce damage taken by **`PB`** even if it still hits.
 - **Loadstone Tug (Bonus Action, 30 ft, 1 CP):** Force one enemy carrying metal or wearing metal armor to make a Str save or be **pulled/pushed 15 feet** (or drop one unsecured metal weapon on a failed save by 5+).
 - **Ring the Flaw (Action, 30 ft, 0 CP):** Strike a tuning resonance at an enemy's armor, weapon, or construct shell: Con save or **`2d6` Thunder** + **-2 AC** until the start of your next turn (constructs have Disadvantage).
@@ -62,12 +62,12 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 
 ### Control, Magnetism & Resonance Arts
 **Prerequisite:** CL 5+
-- **Iron Filings Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 2 CP):** Fill the air with whirling magnetized iron dust (lightly obscured): enemies entering or starting their turn inside take **`3d8` Slashing** (Dex save for half) and have Speed halved.
-- **Meridian Nail (Action, 60 ft, 2 CP):** Ranged Cultivation Attack (`3d8 + key mod` Piercing) + Con save or target's **Speed becomes 0** and it cannot benefit from flying/teleportation until it spends a Bonus Action to pull the nail out (taking `1d8` Piercing).
+- **Iron Filings Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 2 CP):** Fill the air with whirling magnetized iron dust (lightly obscured): enemies entering or starting their turn inside take **`3d8` Slashing** (`5d8` CL 10, `7d8` CL 15) (Dex save for half) and have Speed halved.
+- **Meridian Nail (Action, 60 ft, 2 CP):** Ranged Cultivation Attack (`4d8 + key mod` Piercing, `6d8` CL 10, `8d8` CL 15) + Con save or target's **Speed becomes 0** and it cannot benefit from flying/teleportation until it spends a Bonus Action to pull the nail out (taking `1d8` Piercing).
 - **Armor-Splitting Cut (1 CP on hit):** Add **`+3d6` Slashing**, **ignore Resistance to Slashing or Piercing damage** from mundane armor, hide, shell, shield, or non-artifact objects on the triggering hit, and permanently crack non-artifact armor/shields (`-2 AC` until repaired) or strip **-2 AC** from natural armor/Barriers until the end of your next turn.
 - **Magnet Step (Bonus Action, 1 CP):** Launch yourself up to **30 feet** straight toward or away from a creature in metal armor or wielding metal, without provoking Opportunity Attacks.
 - **Bell-Metal Counter (Reaction when attacked in melee, 2 CP):** Ring a golden-bell shockwave: reduce triggering damage by **`2d8 + key mod`** and force enemies within 10 feet to make a Con save or take **`3d6` Thunder** and be pushed 10 feet.
-- **Ore-Root Snare (Action, 60 ft, 15-ft radius, 2 CP):** Spike iron-ore roots up from stone or earth: Str save or **Restrained** for 1 min (repeat Str save at end of turn) and **`2d8` Piercing**.
+- **Ore-Root Snare (Action, 60 ft, 15-ft radius, 2 CP):** Spike iron-ore roots up from stone or earth: Str save or **Restrained** for 1 min (repeat Str save at end of turn) and **`3d8` Piercing** (`5d8` CL 10, `7d8` CL 15).
 
 ---
 
@@ -76,10 +76,10 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 ### Core Metal Supremacy
 **Prerequisite:** CL 10+
 - **Thousand-Edge Rain (Action, 120 ft, 25-ft radius, 4 CP):** Call a sky-blotting hail of spirit swords and needles: Dex save (`8d8` Piercing/Slashing, half on save) + terrain becomes razor-metal Difficult Terrain for 1 minute.
-- **Loadstone Prison (Action, 60 ft, Conc 1 min, 4 CP):** Lock a Huge or smaller creature in crushing magnetic rings: Str save or **Restrained** + dragged **15 feet** toward the ground/center + **`3d8` Bludgeoning** at the start of each turn (targets in metal armor save with Disadvantage).
+- **Loadstone Prison (Action, 60 ft, Conc 1 min, 4 CP):** Lock a Huge or smaller creature in crushing magnetic rings: Str save or **Restrained** + dragged **15 feet** toward the ground/center + **`5d8` Bludgeoning** (`7d8` CL 15) at the start of each turn (targets in metal armor save with Disadvantage).
 - **White Tiger Severance (Action, 60-ft line, 5 ft wide, 4 CP):** Manifest the killing gleam of the Western White Tiger: Dex save (`9d8` Slashing, half on save). Targets below half HP take **`+3d8` extra Slashing** and lose Resistance to Slashing until the start of your next turn.
-- **Metal Body Formation (Action, 30-ft Emanation, Conc 1 min, 4 CP):** Establish a **Metal Domain**: you and chosen allies gain **+2 AC** and **+PB Slashing/Piercing** on weapon hits; enemies entering or moving inside make a Dex save or take **`3d6` Slashing** from floating blade-shards.
-- **Command the Hidden Blade (Bonus Action 3 CP, or Reaction 4 CP; 60 ft):** **Active Strike (Bonus Action, 3 CP):** Hurl one unattended Small or smaller metal object or placed/thrown metal weapon along a straight or curved path to make a Metal Cultivation Attack dealing **`3d8 + Metal key mod` Slashing or Piercing** on a hit. **Intercept (Reaction, 4 CP):** Seize a metal weapon or projectile attacking you or an ally—the attacker makes a Str save or the attack **misses automatically** and strikes another enemy within 10 feet of the attacker instead.
+- **Metal Body Formation (Action, 30-ft Emanation, Conc 1 min, 4 CP):** Establish a **Metal Domain**: you and chosen allies gain **+2 AC** and **+PB Slashing/Piercing** on weapon hits; enemies entering or moving inside make a Dex save or take **`4d8` Slashing** (`6d8` CL 15) from floating blade-shards.
+- **Command the Hidden Blade (Bonus Action 3 CP, or Reaction 4 CP; 60 ft):** **Active Strike (Bonus Action, 3 CP):** Hurl one unattended Small or smaller metal object or placed/thrown metal weapon along a straight or curved path to make a Metal Cultivation Attack dealing **`6d8 + Metal key mod` Slashing or Piercing** (`8d8` CL 15) on a hit. **Intercept (Reaction, 4 CP):** Seize a metal weapon or projectile attacking you or an ally—the attacker makes a Str save or the attack **misses automatically** and strikes another enemy within 10 feet of the attacker instead.
 - **Dissonant Bell Break (Action, 30-ft radius, 4 CP):** Toll a massive bronze spirit-bell: enemies make a Con save or take **`7d8` Thunder** + **Stunned** until the end of your next turn (half damage, not Stunned on save); shatters non-magical glass, locks, and weakened Barriers.
 - **Iron Sand River (Action, 90-ft line, 10 ft wide, Conc 1 min, 4 CP):** Sweep a roaring tide of razor iron sand (`6d8` Slashing + pushed 20 ft on failed Str save); move the river 30 feet as a Bonus Action each turn.
 

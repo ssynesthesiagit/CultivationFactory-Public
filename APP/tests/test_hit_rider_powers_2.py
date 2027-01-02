@@ -84,7 +84,7 @@ def test_hit_riders():
         if "cutting_current" in feature:
             blow, = [e.payload for e in f.e.events[since:] if e.event_type == "DAMAGE_COMMITTED"]
             extra, = [p for p in blow["damage_components"] if p.get("source_id") == feature]
-            assert (extra["damage_type"], extra["dealt"]) == ("SLASHING", 1)
+            assert (extra["damage_type"], extra["dealt"]) == ("SLASHING", 2)
         if "shove_cut" in feature:
             assert f.foe.position.x == 2, "pushed 10 ft"
         if "part_breaker" in feature:
@@ -118,7 +118,7 @@ def spend_waning_mark(f):
 
 def stillness_bites(f):
     spend_waning_mark(f)
-    assert f.foe.current_hp == 1994  # PB + key
+    assert f.foe.current_hp == 1990  # PB + key, and a die that reads 4 from CL 10
 
 
 def marked_turn(f):

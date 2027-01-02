@@ -57,7 +57,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 
 ### Terrain, Senses & Settlement Talents
 - **Humble Wall (Action, 30 ft, 1 min, 1 CP):** Raise two contiguous 5-ft × 3-ft stone berms (Half Cover, crossing costs 1 extra foot of movement per foot, AC 14, HP `15 + CL` each, Immune to Poison and Psychic damage).
-- **Packed Road Step:** Allies (`1` Mortal, `2` CL 5, `3` CL 11) ignore difficult terrain on your Foundation Spaces.
+- **Packed Road Step:** Allies (`1` Mortal, `2` CL 5, `3` CL 10) ignore difficult terrain on your Foundation Spaces.
 - **Tremor-Listening Palm (Bonus Action):** Sense locations of all creatures touching the same continuous surface within **30 feet** (`60 ft` CL 10) until your next turn.
 - **Earthen Handhold (Bonus Action, 1 min):** Carve climbing ridges across a 10-ft square (Advantage to climb, halving fall damage).
 - **Patient Roadmaker & Buried Trace (1 min out of combat):** Stabilize `5 × CL` muddy/rubble spaces for 1 hour (*Patient Roadmaker*); erase or preserve tracks across `PB + key mod` squares (*Buried Trace*).
@@ -68,8 +68,8 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 
 ### Earthbind Line & Sink the Wheel-Rut *(Foundation)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** 1 minute
-- **Earthbind Line (20-ft line, 1 CP):** Enemy difficult terrain; enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** and **Restrained** until your next turn).
-- **Sink the Wheel-Rut (CL 7+, 15-ft square, 1 CP):** Dragging clay/rubble (enemy difficult terrain); enemies entering or starting turn inside save (Strength) or take **`4d6` Bludgeoning**, Speed halved, and **Burden Marked** (half damage on success).
+- **Earthbind Line (20-ft line, 1 CP):** Enemy difficult terrain; enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** (`6d8` CL 10, `8d8` CL 15) and **Restrained** until your next turn).
+- **Sink the Wheel-Rut (CL 7+, 15-ft square, 1 CP):** Dragging clay/rubble (enemy difficult terrain); enemies entering or starting turn inside save (Strength) or take **`4d6` Bludgeoning** (`6d6` CL 10, `8d6` CL 15), Speed halved, and **Burden Marked** (half damage on success).
 
 ### Burden the Blade & The Ground Keeps Score *(Burden)*
 **Prerequisite:** CL 5+
@@ -91,7 +91,7 @@ Claim solid/earthen ground as **Foundation Spaces** (difficult terrain for enemi
 ### Earth Domain: Court of Bearing Ground *(Earth Domain)*
 **Prerequisite:** CL 10+ | **Bonus Action** | **Area:** 30-ft aura | **Duration:** 1 minute (no Concentration) | **Cost:** 5 CP | **Use Limit:** Once per Short Rest
 - The entire 30-ft aura counts as your **Foundation**; enemy difficult terrain; allies gain Advantage vs forced movement/Prone and `+1 AC` while grounded.
-- Enemies starting their turn grounded inside save (Strength) or take **`3d8` Bludgeoning**, gain a **Burden Mark**, and cannot Dash (half damage on success).
+- Enemies starting their turn grounded inside save (Strength) or take **`5d8` Bludgeoning** (`7d8` CL 15), gain a **Burden Mark**, and cannot Dash (half damage on success).
 - You may trigger **two** Earth Responses per round instead of one.
 
 ### Landslide Argument & Burden the Flying Thing *(Burden)*

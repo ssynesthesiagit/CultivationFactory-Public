@@ -76,7 +76,7 @@
 **Prerequisite:** CL 10+ | **Action** | **60-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 Heaven itself pivots around your breath:
 - Fill **60 feet** with **Severity 2** weather (upgradable to Severity 3 via *Core Weather Field*).
-- At the start of each turn (0 Actions), shift the Sign, boost allies' Mantles (`+1 AC` & `+10 ft` Speed), **or** lash every enemy inside with **`3d8` Sign damage** (Dexterity save for Wind/Rain/Thunder, Constitution save for Cold/Heat/Dry; half damage on success).
+- At the start of each turn (0 Actions), shift the Sign, boost allies' Mantles (`+1 AC` & `+10 ft` Speed), **or** lash every enemy inside with **`5d8` Sign damage** (`7d8` CL 15) (Dexterity save for Wind/Rain/Thunder, Constitution save for Cold/Heat/Dry; half damage on success).
 
 ### Core Stormlord Arts
 **Prerequisite:** CL 10+
@@ -94,8 +94,8 @@ Heaven itself pivots around your breath:
 ### Nascent Weather Mandate & Calamity Gates
 **Prerequisite:** CL 15+
 - **Nascent Weather Mandate *(Prereq: Core Weather Field)*:** Combat *Gather Weather* expands to **120-ft radius**; spend `+8 CP` for **Severity 4 Calamity Weather** (automatically shelter up to **`PB` allies**).
-- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `5d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `5d8` Slashing + Blinded 1 round; half damage on save).
-- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `5d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `5d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
+- **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `7d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `7d8` Slashing + Blinded 1 round; half damage on save).
+- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `7d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `7d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
 - **Heaven Breaks the Banner *(Prereq: Stormlord's Finger, +6 CP in Severity 3+ Storm)*:** Drop a sky-splitting bolt in a 10-ft radius—Dex save (`15d10` Lightning/Thunder, half on save; **double damage** to objects, siege engines, ordinary buildings, and unattended metal structures) + **Stunned** until end of next turn.
 - **Four-Season Reversal *(Prereq: Twin-Season Conjunction, Reaction, 1/LR)*:** Negate the hit of an element or the weather and burst its opposite back at everyone else within 20 ft for **`6d10`**: Cold turns to Fire, Fire to Cold, Necrotic to Cold or Bludgeoning, Lightning, Thunder or wind to Force.
 - **Decree of Clear Heaven *(Action, 300 ft, 120-ft radius, 9 CP)*:** Drop any weather category by **3 severity steps** instantly (contesting hostile Weather casters cleanly) and clear the skies.

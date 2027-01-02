@@ -71,12 +71,12 @@ Wisdom save:
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Target:** One Seeded or Drowsy foe | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Wisdom save:
 - **Fail:** Falls into **Dream Sleep** (repeats save end of turn; damage or Action shake wakes it).
-- **Success:** Takes **`3d8` Psychic damage** and becomes **Drowsy** until your next turn.
+- **Success:** Takes **`3d8` Psychic damage** (`5d8` CL 10, `7d8` CL 15) and becomes **Drowsy** until your next turn.
 
 ### Nightmare Chain *(Nightmare)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Target:** One Seeded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 Wisdom save:
-- **Fail:** At the start of each of its turns, takes **`3d8` Psychic damage** (`4d8` CL 10, `5d8` CL 15), becomes **Drowsy**, and has **Disadvantage** on its next attack roll (repeats save end of turn).
+- **Fail:** At the start of each of its turns, takes **`4d8` Psychic damage** (`6d8` CL 10, `8d8` CL 15), becomes **Drowsy**, and has **Disadvantage** on its next attack roll (repeats save end of turn).
 - **Success:** Half of one tick and Drowsy for 1 round.
 
 ### Dream Mirror & False Awakening
@@ -97,12 +97,12 @@ Wisdom save:
 ### Court of the Half-Waking Moon *(Dreams Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage vs Charmed, Frightened, and *Dream Sleep*; **Resistance to Psychic damage**; silent symbolic communication.
-- **Enemies:** Count as bearing your **Dream Seed** while inside; enemies starting their turn inside save (Wisdom) or take **`3d8` Psychic damage**, become **Drowsy**, and cannot benefit from Advantage on attacks against you (half damage on success).
+- **Enemies:** Count as bearing your **Dream Seed** while inside; enemies starting their turn inside save (Wisdom) or take **`5d8` Psychic damage** (`7d8` CL 15), become **Drowsy**, and cannot benefit from Advantage on attacks against you (half damage on success).
 
 ### Dream Prison *(Slumber)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft | **Target:** One Seeded foe | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Trap the target in a looping waking dream (Wisdom save):
-- **Fail:** **`5d8` Psychic damage**, Speed becomes **0**, **cannot take Reactions**, and **cannot target creatures more than 10 feet away** (repeats save end of turn).
+- **Fail:** **`7d8` Psychic damage** (`9d8` CL 15), Speed becomes **0**, **cannot take Reactions**, and **cannot target creatures more than 10 feet away** (repeats save end of turn).
 - **Success:** Half damage and **Drowsy** for 1 round.
 
 ### Dream Beast

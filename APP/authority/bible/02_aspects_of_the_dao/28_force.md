@@ -48,7 +48,7 @@ Place **1 external Pressure Anchor** (`2` with *Anchored Passage*) on a willing 
 ## Mortal Realm Talents (CL 1+)
 
 ### Impact & Anchor Talents
-- **Shockwave (Action, Origin: Self or Anchor within 60 ft, 10-ft sphere, enemies only, 2 CP):** Strength save: **Fail** = **`3d6` Force/Bludgeoning** (`5d6` CL 5, `7d6` CL 10, `9d6` CL 15) and pushed **10 feet**; **Success** = half damage only.
+- **Shockwave (Action, Origin: Self or Anchor within 60 ft, 10-ft sphere, enemies only, 2 CP):** Strength save: **Fail** = **`3d8` Force/Bludgeoning** (`5d8` CL 5, `7d8` CL 10, `9d8` CL 15) and pushed **10 feet**; **Success** = half damage only.
 - **Hammerfall *(Impact Augment, +1 CP)*:** `+5 ft` push on *Impact*, `+PB` Bludgeoning on wall collision, and Strength save or fall **Prone**.
 - **Sundering Pressure *(Impact Augment, +1 CP)*:** Deal **`+2` extra damage dice** vs objects, structures, Barriers, and Constructs, ignoring mundane hardness and ordinary Resistance on objects and structures.
 - **Body-Conducted Impact (1/turn on melee hit, 1 CP):** Push 5 ft, add **`+PB` Force or Bludgeoning**, or deal double damage to an object/Barrier.
@@ -78,8 +78,8 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 
 ### Compression Field, Pressure Pin & Force Wall
 **Prerequisite:** CL 5+ | **Action** | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
-- **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`3d8` Force** and lose 10 ft Speed (half damage on success).
-- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`4d8` Force** and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Compression Field (15-ft sphere around Self/Anchor):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`4d8` Force** (`6d8` CL 10, `8d8` CL 15) and lose 10 ft Speed (half damage on success).
+- **Pressure Pin (10 ft from Self/Anchor):** One foe saves (Strength): **Fail** = **`5d8` Force** (`7d8` CL 10, `9d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
 - **Force Wall (Origin: Self/Anchor):** Raise up to **30 ft long × 10 ft high** contiguous 5-ft Force panels (`AC 15 + PB`, `HP 6 × CL` per panel, Immune to Poison and Psychic damage).
 
 ### Force Mantle, Anchored Passage & Rising Step
@@ -96,11 +96,11 @@ When *Counterpressure* reduces physical/kinetic damage from a creature within 60
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **You:** Every solid surface in the aura acts as your **Pressure Anchor**; use *Pressure Step* for **0 CP** once per turn.
 - **Allies:** Advantage vs forced movement/Prone, reduce fall/collision damage by `PB`, and step 5 ft freely when missed in melee.
-- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success).
+- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`5d8` Force or Bludgeoning** (`7d8` CL 15) plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success).
 
 ### Invisible Mountain, Rampart of Still Air & Meridian of Impact
 **Prerequisite:** CL 10+ | **Action** | **Origin:** Self or Anchor within 90–120 ft
-- **Invisible Mountain (*Compression Field*, centered on self or a Pressure Anchor within 90 ft, 20-ft sphere, Conc 1 min, 7 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` at CL 17–20), fall **Prone**, and cannot fly higher (half damage on success).
+- **Invisible Mountain (*Compression Field*, centered on self or a Pressure Anchor within 90 ft, 20-ft sphere, Conc 1 min, 7 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`5d8` Force** (`6d8` at CL 15–20), fall **Prone**, and cannot fly higher (half damage on success).
 - **Rampart of Still Air (*Force Wall*, Conc 1 min, 7 CP):** Hemispherical dome or sphere up to **15-ft radius** (`AC 16 + PB`, `HP 8 × CL`, Resistance to all damage except Force/Void).
 - **Meridian of Impact (*Ground-Answering Palm*, 60-ft × 10-ft line, 6 CP):** Dexterity save: **Fail** = **`8d8` Force/Bludgeoning** and **Prone** (double vs structures/Barriers); **Success** = half damage.
 

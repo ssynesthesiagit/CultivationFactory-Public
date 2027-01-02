@@ -181,7 +181,7 @@ Make a weapon attack against that foe with Advantage. On a hit deal `34d10` Pier
 - **Spirit Awakening (Opening-Sense Spirit):** Use **Wisdom** for Needle Save DCs; your *Feint* reveals the target's lowest saving throw and active defensive buffs, and your *Fatal Thrust* strikes incorporeal spirits as solid flesh.
 
 ### Cultivation Insights
-- **Empty-Hand Needle Form (The Piercing Needle):** Treat your finger-strikes and Unarmed Strikes as **Needle Weapons** (`1d8` Piercing/Bludgeoning minimum; scales to `1d10` at CL 5, `1d12` at CL 11).
+- **Empty-Hand Needle Form (The Piercing Needle):** Treat your finger-strikes and Unarmed Strikes as **Needle Weapons** (`1d8` Piercing/Bludgeoning minimum; scales to `1d10` at CL 5, `1d12` at CL 10).
 - **Duelist's Patience (The Piercing Needle, CL 4+):** Gain **`+PB` to Initiative** in duels or when you can see an armed opponent; your first *Feint* each encounter costs no action.
 - **Bloodless Precision (The Piercing Needle, CL 5+):** You may always choose to leave a creature at 1 HP (Unconscious/surrendered) with *Fatal Thrust*, and *Arm Strike* automatically catches the disarmed weapon in your off-hand if free.
 - **Thread-the-Eye Master (The Piercing Needle, CL 8+):** Your *Fatal Thrust* crits on **19–20** permanently, and whenever you score a critical hit, immediately regain **2 Stamina/CP** and one extra **Feint**.

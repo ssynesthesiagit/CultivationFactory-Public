@@ -2781,7 +2781,7 @@ def test_bell_ringing_on_event_fires_only_on_counter_palm_hits_against_opened_fo
 
 def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     # Bible 83_wrestling.md:51 Piledriver: expend Focus before the roll on an Unarmed Strike
-    # against a Grappled foe; on hit +1d8 Bludgeoning (+2d8 CL 11), Prone, Con save or Stunned.
+    # against a Grappled foe; on hit +1d8 Bludgeoning (+2d8 CL 10), Prone, Con save or Stunned.
     # The rows are the real record's sealed modifier rows (extra_damage carries the builder's
     # on_hit_bonus), with the paid/optional/precondition shape asserted from the same record.
     import copy
@@ -2793,13 +2793,13 @@ def test_piledriver_rows_deal_scaled_damage_prone_and_con_save_stun():
     assert [row["condition"] for row in modifier["effects"]] == ["grappled"]
     extra = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "damage")
                  if row.get("damage_types") == ["bludgeoning"])
-    assert extra["dice_by_cl"] == [[1, 10, 1, 8], [11, 40, 2, 8]]
+    assert extra["dice_by_cl"] == [[1, 9, 1, 8], [10, 40, 2, 8]]
     prone = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "condition")
                  if row.get("condition") == "prone" and row.get("applies_to") == "target")
     save = next(row for row in _named_c_rows(mechanics, _PILEDRIVER, "save")
                 if row.get("ability") == "con" and row.get("dc") == "technique_save_dc")
     assert any(row.get("condition") == "stunned" for row in _named_c_walk(save.get("on_fail") or []))
-    for cl, want in ((10, "1d8"), (11, "2d8")):
+    for cl, want in ((9, "1d8"), (10, "2d8")):
         engine = factory_engine(f"PILEDRIVER-{cl}")
         actor = engine.state.actors[engine.state.current_actor_id]
         foe = next(row for row in engine.state.actors.values() if row.active and row.entity_id != actor.entity_id)
@@ -2910,13 +2910,13 @@ def test_retype16_crackling_arrow_spends_charge_and_arcs_pb_lightning_to_second_
     assert not any(row.get("type") in ("if_marked", "spend_mark") for row in rows)  # no mark is printed as a requirement
     extra = next(row for row in rows if row.get("type") == "extra_targets")
     assert extra["count"] == 1 and extra["within_ft_of_first"] == 5 and extra["range_from_user"] is False
-    # RETYPE16F1: the printed CL 11 widening is typed data (within_ft_of_first_by_cl), not a rider,
+    # RETYPE16F1: the printed CL 10 widening is typed data (within_ft_of_first_by_cl), not a rider,
     # and the choice prompt names the triggering attack and the creature it hit.
-    assert extra["within_ft_of_first_by_cl"] == [[11, 40, 15]]
+    assert extra["within_ft_of_first_by_cl"] == [[10, 40, 15]]
     assert "{action}" in extra["choice_prompt"] and "{first}" in extra["choice_prompt"]
     assert extra["effects"][0]["formula"] == "pb" and extra["effects"][0]["damage_types"] == ["lightning"]
 
-    def run(cl=10, second_x=2):
+    def run(cl=9, second_x=2):
         engine, actor, others = _duetrt_arena("RETYPE16-CRACKLING")
         foe, second = others[0], others[1]
         actor.position = Position(x=0, y=0, z=0)
@@ -2936,12 +2936,12 @@ def test_retype16_crackling_arrow_spends_charge_and_arcs_pb_lightning_to_second_
     assert before[0] - after[0] >= 1
     assert before[1] - after[1] == 3
 
-    # CL 11 widening (Bible: "within 5 feet (15 feet at CL 11)"): a second creature 10 feet from the
-    # target is inside the arc at CL 11 but outside it at CL 10, so only the CL 11 run damages it.
+    # CL 10 widening (Bible: "within 5 feet (15 feet at CL 10)"): a second creature 10 feet from the
+    # target is inside the arc at CL 10 but outside it at CL 9, so only the CL 10 run damages it.
     # Positions are grid squares (5 feet each): target x=1, second x=3 is 2 squares = 10 feet.
-    _, _, _, before, after = run(cl=11, second_x=3)
-    assert before[1] - after[1] == 3
     _, _, _, before, after = run(cl=10, second_x=3)
+    assert before[1] - after[1] == 3
+    _, _, _, before, after = run(cl=9, second_x=3)
     assert before[1] - after[1] == 0
 
 
@@ -4113,7 +4113,7 @@ def _probe_retype124_court_start_save(tmp_path):
     save, = trigger["effects"]
     assert save["type"] == "save" and save["ability"] == "str", save
     damage, = [row for row in save["on_fail"] if row.get("type") == "damage"]
-    assert damage["dice"] == {"count": 3, "sides": 8}, damage
+    assert damage["dice"] == {"count": 5, "sides": 8}, damage
     assert damage["damage_types"] == ["bludgeoning"], damage
     assert any(row.get("type") == "mark" and row.get("mark") == "Burden Mark" for row in save["on_fail"]), save["on_fail"]
     assert any(row.get("type") == "condition" and row.get("condition") == "no_dash" for row in save["on_fail"]), save["on_fail"]
@@ -6130,16 +6130,16 @@ def test_two_questions_under_one_name_get_their_own_answers():
     assert len(asked) == 2  # the first question came up again and kept its answer
 
 
-def test_cover_ally_ac_bonus_scales_at_cl11_in_play():
+def test_cover_ally_ac_bonus_scales_at_cl10_in_play():
     """OLDDATAODRC4F1 (Bible 62_shield.md:31,46): Cover Ally grants the Active Defense
-    AC increase, +3 from CL 11, at both amount readers (the triggering-reaction
+    AC increase, +3 from CL 10, at both amount readers (the triggering-reaction
     amount and the executor's ac_bonus block)."""
     row = authority_mechanics()["TAL_SHIELD_COVER_ALLY"]["effects"][0]
     engine, _, reactor = _reactor("COVER-ALLY", [])
-    for cl, want in ((10, 2), (11, 3)):
+    for cl, want in ((9, 2), (10, 3)):
         amount = typed_reactions._ac_amount(engine, reactor, {"feature_id": "test.cover", "numbers": {"cl": cl}}, row)
         assert amount == want, cl
-    for cl, want in ((10, 2), (11, 3)):
+    for cl, want in ((9, 2), (10, 3)):
         engine = _move_engine()
         giver, ally = engine.state.actors[MOVE_MOVER], engine.state.actors[FOE]
         ctx = _move_context(engine, giver, ally)

@@ -26,7 +26,7 @@
   - **Shelter (1 Mark):** Grant an ally touching a Living Medium **Half Cover**, **`PB` Temp HP**, or **Lightly Obscured** foliage until your next turn.
   - **Climb (1 Mark):** Sprout a natural vine-ladder along a surface/wall until end of next turn.
   - **Bloom (1 Mark):** Grant an ally Advantage on Perception/Survival/Nature/Medicine OR puff luminous pollen revealing 1 Invisible creature in that square.
-  - **Thorn (1 Mark):** Deal **`PB` Piercing** (`1d6 + PB` CL 5, `2d6 + PB` CL 11, `3d6 + PB` CL 17) to a foe touching plants/soil/wood/Claim.
+  - **Thorn (1 Mark):** Deal **`PB` Piercing** (`1d6 + PB` CL 5, `2d6 + PB` CL 10, `3d6 + PB` CL 15) to a foe touching plants/soil/wood/Claim.
 
 ---
 
@@ -66,7 +66,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 ### Rooted Lineage, Overgrowth & Medicinal Grafts
 **Prerequisite:** CL 5+
 - **Rooted Lineage Scripture *(Realm Evolution)*:** Your Claims, Canopy, Overgrowth and Grove hold Growth Marks. Marked foes starting on a Claim lose **5 ft Speed**.
-- **Cultivated Overgrowth *(Projected, Action, 60 ft, 20-ft square, Conc 1 min, 2 CP)*:** Difficult Terrain for enemies—enemies entering/starting turn automatically gain **1 Growth Mark** (and take `2d6` Piercing thorns if they dash).
+- **Cultivated Overgrowth *(Projected, Action, 60 ft, 20-ft square, Conc 1 min, 2 CP)*:** Difficult Terrain for enemies—enemies entering/starting turn automatically gain **1 Growth Mark** (and take `2d8` Piercing thorns (`4d8` CL 10, `6d8` CL 15) if they dash).
 - **Bramble Refusal *(Thorn, Reaction/No Action, 1 Mark)*:** When a marked foe attacks you or an ally near a Living Claim, deal **`1d8 + PB` Piercing** and Dex save or **Disadvantage** on the attack.
 - **Graft the Wound Shut *(Bloom, Action Touch, 1 CP)*:** Willing ally spends 1 Hit Die (`+key mod` HP, plus **`+PB`** if touching a Living Claim or Medium) and stabilizes immediately.
 - **Vine Bridge *(Action, 60 ft, 1 min, 1 CP)*:** Grow a 30×5-ft living vine bridge between two anchor points (`AC 12`, `10` HP/section).
@@ -82,7 +82,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 **Prerequisite:** CL 10+ | **Bonus Action** | **30-ft Emanation** | **Duration:** 1 minute | **Cost:** 5 CP | **1/Short Rest**
 Roots burst across stone and blossoms open overhead:
 - Every ground square in 30 feet counts as a **Living Medium** and **Difficult Terrain for enemies**; at the start of each turn, plant **1 free Living Claim** inside the Domain.
-- You may trigger **2 Verdant Responses per turn**, and enemies starting their turn touching your Claims automatically gain **1 Growth Mark** and take **`2d8` Piercing/Bludgeoning**.
+- You may trigger **2 Verdant Responses per turn**, and enemies starting their turn touching your Claims automatically gain **1 Growth Mark** and take **`4d8` Piercing/Bludgeoning** (`6d8` CL 15).
 
 ### Core Botanical Mastery
 **Prerequisite:** CL 10+
@@ -108,7 +108,7 @@ Ironwood bark, golden blossoms, and living emerald roots crown your frame:
 ### Sovereign Grove Arts
 **Prerequisite:** CL 15+
 - **Forest Without Center *(Prereq: Grove Domain)*:** Designate up to **3 Grove Nodes** inside your Domain—originate any Verdant talent or Response from any Node.
-- **Thousand-Root Prison *(Prereq: Deep Root Holds the Gate, Action, 90 ft, target with 3+ Marks, 5 CP)*:** Str save or **Restrained for 1 minute** (repeat Str save at end of turn), taking **`5d8` Bludgeoning/Piercing** each turn (**Grappled** even on save). If the target teleports out, the roots tear away and the effect ends, dealing **`4d10` Piercing damage**.
+- **Thousand-Root Prison *(Prereq: Deep Root Holds the Gate, Action, 90 ft, target with 3+ Marks, 5 CP)*:** Str save or **Restrained for 1 minute** (repeat Str save at end of turn), taking **`7d8` Bludgeoning/Piercing** each turn (**Grappled** even on save). If the target teleports out, the roots tear away and the effect ends, dealing **`4d10` Piercing damage**.
 - **Spring After Calamity *(Prereq: Orchard of Bitter Medicine, Action, 60 ft, 30-ft radius, 6 CP, 1/LR)*:** Up to **6 allies** each spend up to **2 Hit Dice** (`+key mod + PB`), end **Poisoned**, stand Prone free, and gain **`20` Temp HP**.
 - **Wood Dragon Climbs the Sky *(Bonus Action, 120 ft, Conc 1 min, 5 CP)*:** Launch a colossal 120×10-ft curving spirit-tree highway through the air (`AC 16`, `15 × CL` HP), carrying allies cleanly across chasms and walls—or smashing enemies along its path for **`6d8` Bludgeoning** (Dex save for half).
 - **Inheritance Orchard Preparation *(Downtime Project)*:** Grow a permanent living medicinal grove, archive-tree, or sect sanctuary.

@@ -406,11 +406,12 @@ def test_dropping_or_picking_up_gear_mid_turn_changes_the_movement_left_at_once(
 # ------------------------------------------------------------------------------------------------ 7. Dreamscape and Fragrance
 def test_court_of_the_half_waking_moon_zone_save_branches():
     # Bible 19_dreams.md:97-100: enemies starting their turn inside the Court save (Wisdom) or take
-    # 3d8 Psychic damage and become Drowsy; a success takes half damage and does not become Drowsy.
+    # 5d8 Psychic damage (7d8 at CL 15) and become Drowsy; a success takes half damage and does not become Drowsy.
     sheet = _sheet(["tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain"], ["tianxia.aspect.dreams"])
     for bonus, expect_drowsy in ((-100, True), (100, False)):
         engine = _fight(sheet, foe_at=(6, 6), seed="ODRC34-COURT")
         foe = engine.state.actors[FOE]
+        foe.maximum_hp = foe.current_hp = 200  # it must live to grow Drowsy
         candidate = next(c for c in engine.legal_candidates() if "Half-Waking Moon" in c.display_name)
         engine.execute_intent(ActionIntent(intent_id="court", decision_id=candidate.decision_id,
                                            candidate_id=candidate.candidate_id, state_version=candidate.state_version,

@@ -48,13 +48,13 @@ Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP
 
 ### Undead Servant Reference Stat Blocks
 - **Lesser Corpse Servant Stat Block:** Small/Medium Undead · **AC** `10 + PB` · **HP** `3 × CL + key mod` · **Speed** `25 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `1d6 + key mod` Bludgeoning, Slashing, or Necrotic · **Inert Servant:** If uncommanded, it takes the Dodge action.
-- **Corpse Servant Stat Block:** Small/Medium Undead · **AC** `12 + PB` · **HP** `5 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic (`2d10 + key mod` at CL 11) · **Grave Body:** Advantage on saving throws against effects that would Exhaust, Poison, or Frighten it.
+- **Corpse Servant Stat Block:** Small/Medium Undead · **AC** `12 + PB` · **HP** `5 × CL + key mod` · **Speed** `30 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Strike*: Cultivation Attack, `2d6 + key mod` Bludgeoning, Slashing, or Necrotic (`2d10 + key mod` at CL 10) · **Grave Body:** Advantage on saving throws against effects that would Exhaust, Poison, or Frighten it.
 - **Grave Formation Stat Block:** Large/Huge Undead · **AC** `12 + PB` · **HP** `10 × CL` · **Speed** `20 ft` · Immune to Poison, Charmed, Frightened, Poisoned · Darkvision 60 ft · *Grave Assault*: Cultivation Attack, `4d8 + key mod` Bludgeoning, Slashing, or Necrotic (2 attacks at CL 15+) · **Mass of Dead:** Occupies spaces as a Large or Huge creature and cannot squeeze through spaces too tight for its mass of remains · **Corpse Engine:** Starting its turn within 10 feet of a corpse restores `PB` HP (cannot heal it past half its maximum HP unless another talent allows it).
 
 ## Mortal Realm Talents (CL 1+)
 
 ### Grave Chill & Mark for the Grave *(Withering)*
-- **Grave Chill (Action, 60 ft, 2 CP):** Constitution save: **Fail** = **`2d8` Necrotic** (`4d8` CL 5, `6d8` CL 10, `8d8` CL 15) and **cannot regain HP** until your next turn; **Success** = half damage and healing reduced by `PB`.
+- **Grave Chill (Action, 60 ft, 2 CP):** Constitution save: **Fail** = **`3d8` Necrotic** (`5d8` CL 5, `7d8` CL 10, `9d8` CL 15) and **cannot regain HP** until your next turn; **Success** = half damage and healing reduced by `PB`.
 - **Mark for the Grave (Bonus Action, 60 ft, Conc 1 min, 2 CP):** Place a **Grave Mark**: add **`+PB`** to the first Necrotic damage roll from you or your servants each turn, and Disadvantage on death saves.
 - **Rotting Grasp (Replace 1 melee attack, 1 CP):** Deal *Withering Hand* damage and impose **Disadvantage** on the target's next Strength or Constitution save (or deal double damage to mundane nonmagical objects).
 
@@ -65,7 +65,7 @@ Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP
 ### Orthodox Rites & Utility
 - **Speak with the Departed (10 min, Touch, 1 CP):** Ask up to 3 brief questions of a corpse, skull, or death echo.
 - **Funerary Preservation (10 min, Touch, 7 days, 1 CP):** Halt decay, block ordinary animation (Save DC), and grant Advantage to *Speak with the Departed*.
-- **Quiet Burial (Action or 10 min, Touch, 1 CP):** End a minor haunting, block animation for 24 hours, or deal **`2d8 + key mod` Radiant/Necrotic** to an undead/ghost disrupting a grave.
+- **Quiet Burial (Action or 10 min, Touch, 1 CP):** End a minor haunting, block animation for 24 hours, or deal **`2d8 + key mod` Radiant/Necrotic** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) to an undead/ghost disrupting a grave.
 - **Death Mask (Action, Self/Touch, 1 hour, 1 CP):** Feign death and hide life signs from unintelligent undead (contested by Investigation/Medicine vs Save DC).
 - **Corpse Courier:** Grant *Lesser Corpse Servants* Climb/Swim speed, `2×` carry load, 1-mile patrol routes, or repetitive labor.
 
@@ -79,15 +79,15 @@ Animate one Common corpse as a **Lesser Corpse Servant** (**AC `10 + PB`**, **HP
 
 ### Corpse Servant *(Corpse, Command)*
 **Prerequisite:** CL 5+ | **Procedure (1 hour)** | **Duration:** Until destroyed | **Cost:** 4 CP | **Control Load:** 1
-Animate a Common or Notable corpse (**AC `12 + PB`**, **HP `5 × CL + key mod`**, Speed 30 ft, Darkvision 60 ft; **Grave Strike:** `2d6 + key mod` Bludgeoning, Slashing, or Necrotic, scaling to `2d10 + key mod` at CL 11).
+Animate a Common or Notable corpse (**AC `12 + PB`**, **HP `5 × CL + key mod`**, Speed 30 ft, Darkvision 60 ft; **Grave Strike:** `2d6 + key mod` Bludgeoning, Slashing, or Necrotic, scaling to `2d10 + key mod` at CL 10).
 
 ### Deathless Guard *(Corpse, Command)*
 **Prerequisite:** CL 5+, *Corpse Servant*
-Your Corpse Servant can take the Guard action to use its Reaction reducing damage to an adjacent ally by **`3d8 + PB`** (`2d10` CL 11).
+Your Corpse Servant can take the Guard action to use its Reaction reducing damage to an adjacent ally by **`3d8 + PB`** (`2d10` CL 10).
 
 ### Withering Field & Corpse Explosion
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Withering Field (15-ft sphere, Conc 1 min, 4 CP):** Enemies entering or starting turn inside save (Constitution): **Fail** = **`4d6` Necrotic** (`6d6` CL 10, `8d6` CL 15) and **healing halved** until leaving; **Success** = half damage.
+- **Withering Field (15-ft sphere, Conc 1 min, 4 CP):** Enemies entering or starting turn inside save (Constitution): **Fail** = **`4d8` Necrotic** (`6d8` CL 10, `8d8` CL 15) and **healing halved** until leaving; **Success** = half damage.
 - **Corpse Explosion *(Forbidden, 15-ft sphere centered on a corpse or your servant, 3 CP)*:** Rupture the corpse (Dexterity save): **Fail** = **`6d6` Necrotic or Piercing** (`8d6` CL 10, `10d6` CL 15); **Success** = half damage.
 
 ### Bone Bastion, Ghost Lantern, Deathly Passage & Soul Hook
@@ -95,7 +95,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 - **Bone Bastion (*Bone Ward*, Action, 30 ft, Conc 1 min, 3 CP):** Raise a 15-ft-long, 10-ft-high bone barricade (Three-Quarters Cover, AC 15, HP `5 × CL`).
 - **Ghost Lantern (Action, 30 ft, 1 hour, 3 CP):** Floating lantern (`AC 14`, `1 HP`, Speed 30 ft, Immune to Poison and Psychic damage; Bonus Action moves 30 ft; 20-ft Dim Light) reveals invisible ghosts, possession signs, and undead traces; Advantage on saves vs Frightened inside.
 - **Deathly Passage (Bonus Action, 60 ft, 2 CP):** Teleport adjacent to any corpse, undead, 0-HP creature, your *Ghost Lantern*, or your servant within range.
-- **Soul Hook *(Forbidden, Action, 60 ft, Conc 1 min, 4 CP)*:** Ghost, undead or possessing spirit saves (Charisma) or takes **`4d8` Necrotic** and loses Speed, teleportation and Reactions (repeat at turn end).
+- **Soul Hook *(Forbidden, Action, 60 ft, Conc 1 min, 4 CP)*:** Ghost, undead or possessing spirit saves (Charisma) or takes **`6d8` Necrotic** (`8d8` CL 10, `10d8` CL 15) and loses Speed, teleportation and Reactions (repeat at turn end).
 
 ---
 
@@ -104,7 +104,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 ### Court of the Ninth Grave *(Death Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **You & Servants:** Automatic *Grave Sense*; your undead gain **`+2 AC`** and **`+1d8` Necrotic** on hits; allies gain Resistance to Necrotic and Advantage on death saves.
-- **Enemies:** Healing received inside is **halved**; enemies starting turn inside save (Constitution) or take **`3d8` Necrotic** and gain a **Grave Mark** (half damage on success).
+- **Enemies:** Healing received inside is **halved**; enemies starting turn inside save (Constitution) or take **`5d8` Necrotic** (`7d8` CL 15) and gain a **Grave Mark** (half damage on success).
 
 ### Grave Formation & Bone General *(Corpse, Command)*
 **Prerequisite:** CL 10+, *Corpse Servant*
@@ -113,7 +113,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 
 ### Mortality Seal, Soul Funeral & Command the Unquiet
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft
-- **Mortality Seal (Conc 1 min, 6 CP):** Constitution save: **Fail** = **`5d8` Necrotic**, no healing, Temp HP, regeneration or cheating death (repeat at turn end); **Success** = half damage and no healing until your next turn.
+- **Mortality Seal (Conc 1 min, 6 CP):** Constitution save: **Fail** = **`7d8` Necrotic** (`9d8` CL 15), no healing, Temp HP, regeneration or cheating death (repeat at turn end); **Success** = half damage and no healing until your next turn.
 - **Soul Funeral (Action, 60 ft, 5 CP):** An undead, ghost or possessing entity saves (Charisma): **Fail** = **`8d8` Radiant or Necrotic**, fall **Prone**, lose Reactions until your next turn and leave any possessed host; **Success** = half damage.
 - **Command the Unquiet (Conc 1 min, 6 CP):** Target undead or ghost saves (Charisma; contested check if controlled by another) or becomes **Charmed** and obeys your commands.
 

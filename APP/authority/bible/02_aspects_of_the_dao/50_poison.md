@@ -94,7 +94,7 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 
 ### Poison Domain: Court of the Thousand Toxins *(CL 10+)*
 **Action** | **Area:** 20-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`3d8` Poison or Acid damage** and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
+Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`5d8` Poison or Acid damage** (`7d8` CL 15) and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
 
 ### Serious Ingrained Toxin Stages & Treating Serious Ingrained Toxin
 - **Serious Ingrained Toxin Stages:** At the end of each Long Rest, an afflicted target makes a Constitution save vs your Save DC (**Success:** stage drops by 1, ending below Stage 1; **Fail:** stage rises by 1, max Stage 4; max 1 active at a time). Stages progress from **Stage 1 (Biting Fatigue)** -> **Stage 2 (Weakened Meridians)** -> **Stage 3 (Organ Rot)** -> **Stage 4 (Lethal Decline)**.

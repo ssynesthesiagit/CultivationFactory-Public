@@ -40,7 +40,7 @@ Learn **Applying a Slam** + **1 Mortal Slam talent**, and use your Wrestling Sav
 
 ### Slam Talents *(Apply via Establish/Work the Hold)*
 - **Choke Hold:** Target cannot breathe, speak, or supply Verbal components; consecutive rounds choke it for **+1 temporary Exhaustion** per turn (clears once able to breathe).
-- **Hard Whip *(Throw)*:** Release the grapple to hurl the target **10 feet** (`15 ft` CL 5, `20 ft` CL 11) in any horizontal direction (no Opportunity Attacks; add **`PB` Bludgeoning** if slammed into a wall/foe).
+- **Hard Whip *(Throw)*:** Release the grapple to hurl the target **10 feet** (`15 ft` CL 5, `20 ft` CL 10) in any horizontal direction (no Opportunity Attacks; add **`PB` Bludgeoning** if slammed into a wall/foe).
 - **Hammerlock:** Target suffers **Disadvantage on checks to escape your grapple** until your next turn.
 - **Heel Tactics *(expend Focus)*:** Dex save or **Blinded** until the start of your next turn.
 - **Living Weapon *(Throw)*:** Swing a Grappled foe no larger than you at another enemy within 5 ft. On an Unarmed hit roll `2d6 + STR` Bludgeoning separately for each (`3d6 + STR` with both hands free).
@@ -48,7 +48,7 @@ Learn **Applying a Slam** + **1 Mortal Slam talent**, and use your Wrestling Sav
 ### Hold, Capture & Focus Talents
 - **Pummeler:** Gain **Advantage on all attack rolls** against creatures Grappled by you.
 - **Pin *(Action)*:** Str/Dex save or Grappled foe becomes **Restrained** until the grapple ends (ready to tie up with Rope/Chains/Manacles on your next turn).
-- **Piledriver *(expend Focus on Unarmed attack vs Grappled foe)*:** On hit, deal **`+1d8` Bludgeoning** (`+2d8` CL 11), knock **Prone**, and Con save or **Stunned** until end of next turn.
+- **Piledriver *(expend Focus on Unarmed attack vs Grappled foe)*:** On hit, deal **`+1d8` Bludgeoning** (`+2d8` CL 10), knock **Prone**, and Con save or **Stunned** until end of next turn.
 - **Ground Game *(Bonus Action on turn start / Reaction when Grappled)*:** Str/Dex save or knock your Grappled foe (or a creature that just Grappled you) **Prone**.
 - **Iron Clinch:** Against a foe you hold, gain `+1 AC` and Advantage on saves against its forced movement. Each failed escape deals it `PB` Bludgeoning.
 - **Impale / Opening Strike / Tackle:** Bonus Action Grapple after hitting with a two-handed weapon (*Impale*—holds grapple with the blade), any weapon (*Opening Strike*), or taking **Dash** (*Tackle*).
@@ -67,7 +67,7 @@ Learn **Applying a Slam** + **1 Mortal Slam talent**, and use your Wrestling Sav
 - **Body Lock:** Drag/carry a Grappled foe at **full Speed** (no half-speed penalty) when smaller, holding Focus, or moving ≤ half Speed.
 - **Joint-Locking Scripture *(Slam)*:** Con save or choose: **no Reactions**, **Disadvantage on weapon attacks**, **Disadvantage on Str/Dex saves**, or **cannot use two-handed weapons** (no Reactions even on save).
 - **Clinch Reversal *(Reaction when missed in melee or enemy fails Grapple/Shove, expend Focus)*:** Immediately attempt to **Grapple** the attacker.
-- **Mountain-Crashing Suplex *(CL 7+, Action, expend Focus)*:** End the grapple and slam the foe into a space within 10 ft for **`3d8 + key mod` Bludgeoning** (`5d8` CL 11, `7d8` CL 17) and **Prone** (`+1d8` if it hits a wall, pillar or creature).
+- **Mountain-Crashing Suplex *(CL 7+, Action, expend Focus)*:** End the grapple and slam the foe into a space within 10 ft for **`3d8 + key mod` Bludgeoning** (`5d8` CL 10, `7d8` CL 15) and **Prone** (`+1d8` if it hits a wall, pillar or creature).
 - **Soul-Clinch Seed *(CL 7+)*:** Your hands count as magical to **Grapple ghosts, spirits, incorporeal beings, and possessing entities** cleanly.
 - **Capture Specialist *(Prereq: Pin, CL 7+)*:** Draw and tie Rope/Chains/Manacles onto a Pinned foe as a **Bonus Action with Advantage**.
 - **Earth-Shattering Slam *(Prereq: Berserker Shatter Earth, Living Weapon)*:** Slam a *Living Weapon* straight into broken ground—Dex save or **Restrained** in rubble (Prone on save).
@@ -85,7 +85,7 @@ Learn **Applying a Slam** + **1 Mortal Slam talent**, and use your Wrestling Sav
 - **Meridian-Crushing Clinch *(Prereq: Joint-Locking Scripture, Slam)*:** Con save or choose **two** until your next turn: **no Bonus Actions**, **no Reactions**, **Disadvantage on attacks**, **Disadvantage on Str/Dex/Con saves**, disable 1 movement limb, or **block Somatic components**.
 - **Meridian-Wrenching Lock *(Prereq: Pin, Slam, 1/SR per foe)*:** Str save on a Pinned foe to disable 1 limb/channel (Arm: attack Disadvantage/no two-hand; Leg: half Speed; Throat: no Verbal) until healed or rested.
 - **Cultivation-Suppressing Grip *(Slam)*:** Roll Cultivation Check vs `10 + effect rank` to **suppress 1 active non-Secret buff, aura, or flight** on a Grappled foe until your next turn.
-- **Tombstone Burial *(Prereq: Earth-Shattering Slam)*:** Drive an Earth-Shattered foe **10 feet underground** (`20 ft` CL 17) into soil, stone, or wood.
+- **Tombstone Burial *(Prereq: Earth-Shattering Slam)*:** Drive an Earth-Shattered foe **10 feet underground** (`20 ft` CL 15) into soil, stone, or wood.
 
 ---
 

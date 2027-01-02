@@ -31,7 +31,7 @@ Gain proficiency in **Medicine** or **Sleight of Hand** (or a bonus Mortal Point
 
 ### Precision Contact & Touch the Point
 **Action** *(replaces 1 attack of the Attack action)* | **Range:** Melee Reach *(15 ft with Meridian Flick)* | **Cost:** 0 CP
-Make a melee attack with an **Unarmed Strike**, a **Light/Finesse weapon**, or a **pressure tool** (acupuncture needle, iron finger-pin, fan spine, jade rod). Deals normal attack damage (`1d6 + mod` minimum for needles/unarmed, scaling to `1d8` CL 5, `1d10` CL 11, `1d12` CL 17) AND triggers **Touch the Point** (1/turn):
+Make a melee attack with an **Unarmed Strike**, a **Light/Finesse weapon**, or a **pressure tool** (acupuncture needle, iron finger-pin, fan spine, jade rod). Deals normal attack damage (`1d6 + mod` minimum for needles/unarmed, scaling to `1d8` CL 5, `1d10` CL 10, `1d12` CL 15) AND triggers **Touch the Point** (1/turn):
 - **Apply a Point:** Apply one Point talent you know (e.g., *Numbing Point*).
 - **Close a Seal:** Consume 1 existing Point on the target to trigger one Seal talent you know.
 - **Read the Body (*Reading Touch*):** Instantly learn if the target is Bloodied, afflicted by conditions/Exhaustion, impaired, or running active physical/Qi buffs—and gain **+1d4** to your next Pressure Points attack or Save DC against it before your next turn.
@@ -83,7 +83,7 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 - **Stolen Pulse Step *(Point)*:** Move **10 feet** (or half Speed if target already bore your Point) without provoking Opportunity Attacks from the target.
 - **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or the target is disarmed and has **`−2 AC`** until the end of its next turn.
 - **Interrupting Point *(Counterpoint, Reaction within 30 ft when marked foe casts/activates an ability, expend Focus)*:** Con save or its activation **stutters and delays** until after the current turn—disrupting timing and wasting combo windows (`+2d6` Psychic nerve-jolt on fail).
-- **Needle Meets Blade *(Counterpoint, Reaction when marked foe hits you in melee, expend Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17); if reduced to 0, apply 1 Point to the attacker.
+- **Needle Meets Blade *(Counterpoint, Reaction when marked foe hits you in melee, expend Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15); if reduced to 0, apply 1 Point to the attacker.
 
 ---
 

@@ -417,11 +417,37 @@
        "bludgeoning"
       ],
       "dice": {
-       "count": 1,
+       "count": 2,
        "sides": 8
       },
       "duration": "instant",
-      "formula": "key_ability_modifier"
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -948,10 +974,24 @@
        "slashing"
       ],
       "dice": {
-       "count": 6,
+       "count": 7,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -1071,7 +1111,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "count_formula": null,
            "sides": 8,
            "bonus": null,
@@ -1087,7 +1127,21 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "condition",
@@ -1324,7 +1378,7 @@
            "force"
           ],
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "duration": "instant"
@@ -1953,14 +2007,28 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "bludgeoning",
            "slashing"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "choose_effects",
@@ -2328,10 +2396,30 @@
        "bludgeoning"
       ],
       "dice": {
-       "count": 4,
+       "count": 5,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -3348,12 +3436,38 @@
       "formula": "key_ability_modifier",
       "flat": 0,
       "dice": {
-       "count": 1,
+       "count": 2,
        "count_formula": null,
        "sides": 8,
        "bonus": null,
        "bonus_formula": null
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "reaction_denied",
@@ -3465,10 +3579,30 @@
        "slashing"
       ],
       "dice": {
-       "count": 3,
+       "count": 5,
        "sides": 8
       },
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",

@@ -68,8 +68,8 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 
 ### Weakening Sickness & Parasite Seed *(Symptom)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute
-- **Weakening Sickness (3 CP):** Constitution save: **Fail** = **`3d8` Necrotic/Poison/Psychic** and apply 1 chosen symptom (*Sickened, Feverish Disadvantage on attacks, Trembling `−15 ft` Speed & no Reactions, or Exhausting Disadvantage on STR/DEX/CON checks*) for 1 minute (repeats save end of turn); **Success** = half damage and symptom for 1 round.
-- **Parasite Seed (4 CP):** Constitution save: **Fail** = takes **`4d6` Necrotic, Poison, or Psychic** and gains **1 Contagion Token** at the start of each of its turns (repeats save end of turn); **Success** = takes **`4d6` Necrotic, Poison, or Psychic** once and does not gain the parasite.
+- **Weakening Sickness (3 CP):** Constitution save: **Fail** = **`5d8` Necrotic/Poison/Psychic** (`7d8` CL 10, `9d8` CL 15) and apply 1 chosen symptom (*Sickened, Feverish Disadvantage on attacks, Trembling `−15 ft` Speed & no Reactions, or Exhausting Disadvantage on STR/DEX/CON checks*) for 1 minute (repeats save end of turn); **Success** = half damage and symptom for 1 round.
+- **Parasite Seed (4 CP):** Constitution save: **Fail** = takes **`4d8` Necrotic, Poison, or Psychic** (`6d8` CL 10, `8d8` CL 15) and gains **1 Contagion Token** at the start of each of its turns (repeats save end of turn); **Success** = takes **`4d8` Necrotic, Poison, or Psychic** (`6d8` CL 10, `8d8` CL 15) once and does not gain the parasite.
 
 ### Veil & Outbreak Talents
 **Prerequisite:** CL 5+
@@ -91,12 +91,12 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 ### Court of the Crawling Fever *(Disease Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Advantage vs Disease, Resistance to Poison/Necrotic, Immunity to Sickened and Diseased.
-- **Enemies:** Starting turn inside save (Constitution) or take **`3d8` Necrotic/Poison/Psychic**, gain **1 Contagion Token**, and become **Sickened** (half damage on success).
+- **Enemies:** Starting turn inside save (Constitution) or take **`5d8` Necrotic/Poison/Psychic** (`7d8` CL 15), gain **1 Contagion Token**, and become **Sickened** (half damage on success).
 
 ### Epidemic Surge, Symptom Cascade & Plague Eruption
 **Prerequisite:** CL 10+
-- **Epidemic Surge (Bonus Action, 90 ft, 4 CP):** Spend 1 Contagion Token from up to `PB` enemies (Constitution save): **Fail** = **`5d8` Necrotic/Poison/Psychic** and **Sickened**; **Success** = half damage.
-- **Symptom Cascade (Action, 60 ft, Conc 1 min, 5 CP):** Constitution save: **Fail** = **`5d8` damage** and apply **two** *Weakening Sickness* symptoms for 1 minute (choosing **Fever** deals **`2d8` Necrotic damage** at the start of each of its turns while afflicted; repeats save end of turn); **Success** = half damage and 1 symptom for 1 round.
+- **Epidemic Surge (Bonus Action, 90 ft, 4 CP):** Spend 1 Contagion Token from up to `PB` enemies (Constitution save): **Fail** = **`7d8` Necrotic/Poison/Psychic** (`9d8` CL 15) and **Sickened**; **Success** = half damage.
+- **Symptom Cascade (Action, 60 ft, Conc 1 min, 5 CP):** Constitution save: **Fail** = **`7d8` damage** (`9d8` CL 15) and apply **two** *Weakening Sickness* symptoms for 1 minute (choosing **Fever** deals **`2d8` Necrotic damage** at the start of each of its turns while afflicted; repeats save end of turn); **Success** = half damage and 1 symptom for 1 round.
 - **Plague Eruption (Action, 90 ft, 20-ft sphere, Conc 1 min, 6 CP):** Enhanced Outbreak Veil dealing **`7d6` damage**; spend 1 token on a failing foe for **`+3d6` bonus damage**.
 
 ### Living Plague & Soul Plague Method

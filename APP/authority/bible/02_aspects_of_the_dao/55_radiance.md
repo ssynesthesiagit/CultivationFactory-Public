@@ -43,13 +43,13 @@ Hurl a lance or strike with a palm of blinding morning Qi (**Cultivation Attack*
 ## Mortal Realm Talents (CL 1+)
 
 - **Blinding Flash *(Aura, Action, 15-ft cone or 10-ft Emanation, 2 CP)*:** Con save or **Blinded** until the end of your next turn (no Reactions on save).
-- **Solar Flare *(Aura, Action, 60 ft, 10-ft radius, 1 CP)*:** Dex save or **`2d6` Radiant** (`4d6` CL 5, `6d6` CL 11, `8d6` CL 15) + Dawnmark (half damage on save).
+- **Solar Flare *(Aura, Action, 60 ft, 10-ft radius, 1 CP)*:** Dex save or **`2d6` Radiant** (`4d6` CL 5, `6d6` CL 10, `8d6` CL 15) + Dawnmark (half damage on save).
 - **Revealing Light *(Revelation, Action, 30-ft Emanation, 1 CP)*:** Expose invisible foes, magical disguises, and mundane illusions for 1 round (opposed Cultivation Check vs magical concealment).
 - **Dawn Ward *(Ward, Reaction when you or ally within 30 ft is hit, 1 CP)*:** Flash a shield of light—reduce damage by **`1d10 + key mod`** (`3d8` CL 10) and impose Disadvantage on the attacker's next attack if Unclean.
 - **Gentle Dawn *(Purification, Action, 30 ft, 1 CP)*:** Soothe a willing ally—end **Frightened** or grant **`1d8 + key mod` Temp HP** + immediate repeat save vs Charmed/Poisoned.
 - **Expose False Form *(Mark, Revelation, 1 CP on Dawnmark)*:** Force a shapeshifted, disguised, or possessed target to make a Wis save or briefly reveal its true nature/outline until your next turn.
 - **Mercy of Morning *(Ward, Bonus Action, 30 ft, 1 CP)*:** Grant an ally **+2 AC** against Unclean foes and Resistance to Necrotic damage until the start of your next turn.
-- **Dawnlit Rebuke *(Mark, Reaction, 1 CP)*:** When a Dawnmarked enemy attacks an ally within 60 feet, deal **`1d8 + key mod` Radiant** to it immediately (`2d8` CL 5, `3d8` CL 11).
+- **Dawnlit Rebuke *(Mark, Reaction, 1 CP)*:** When a Dawnmarked enemy attacks an ally within 60 feet, deal **`1d8 + key mod` Radiant** to it immediately (`2d8` CL 5, `3d8` CL 10).
 - **Consecrated Lantern *(Revelation, 10-min Ritual, 0 CP)*:** Fill a lantern or talisman with steady Dawnlight for 8 hours—warns with a warm chime when Unclean creatures or demonic Qi enter 60 feet.
 - **Searing Halo *(Aura, Bonus Action, Conc 1 min, 1 CP)*:** Orbit yourself with bright rings—once per turn when *Radiance Strike* hits, add **`+1d8` Radiant damage**, and melee attackers hitting you within 5 feet or enemies ending their turn within 5 feet take **`PB` Radiant** (double vs Unclean).
 
@@ -60,17 +60,17 @@ Hurl a lance or strike with a palm of blinding morning Qi (**Cultivation Attack*
 ### Dawnmark Scripture & Purifying Radiance
 **Prerequisite:** CL 5+
 - **Dawnmark Scripture *(Realm Evolution)*:** Your Dawnmarks last until the **end of your next turn**, shed Bright Light (`5 ft`), once per turn when you damage an Unclean creature bearing your Dawnmark add **`+1d8` Radiant damage**, and once per turn when a Dawnmarked foe starts its turn you may flare the mark to **deny its Reactions** (`+PB` Radiant vs Unclean).
-- **Purifying Radiance *(Purification, Action, 30 ft, 2 CP)*:** Either cleanse an ally of **1 curse, Poisoned, Blinded, Frightened, or possession pressure** (Cultivation Check vs magical effects; **Burning Purification [+1 CP]:** also blast Unclean foes within 10 feet of the cleansed ally for **`8d8` Radiant**, Con save for half), **or** fire a purifying ray (ranged Cultivation Attack) dealing **`4d8` Radiant** (`6d8` CL 11, `8d8` CL 17) and imposing Disadvantage on the target's attacks until the start of your next turn.
+- **Purifying Radiance *(Purification, Action, 30 ft, 2 CP)*:** Either cleanse an ally of **1 curse, Poisoned, Blinded, Frightened, or possession pressure** (Cultivation Check vs magical effects; **Burning Purification [+1 CP]:** also blast Unclean foes within 10 feet of the cleansed ally for **`8d8` Radiant**, Con save for half), **or** fire a purifying ray (ranged Cultivation Attack) dealing **`4d8` Radiant** (`6d8` CL 10, `8d8` CL 15) and imposing Disadvantage on the target's attacks until the start of your next turn.
 
 ### Foundation Exorcism & Dawn Arts
 **Prerequisite:** CL 5+
 - **Daybreak Seal *(Mark, Purification, 2 CP on Dawnmark)*:** Wis save or target cannot teleport, turn invisible, or use Shadow/Darkness travel until the end of your next turn.
-- **Radiant Exorcism Palm *(Purification, Action Touch, 3 CP)*:** Melee Cultivation Attack dealing **`5d8 + key mod` Radiant** (`+2d8` vs Unclean); if the target is possessed, force a Cha save or **eject the possessing spirit** immediately.
+- **Radiant Exorcism Palm *(Purification, Action Touch, 3 CP)*:** Melee Cultivation Attack dealing **`5d8 + key mod` Radiant** (`7d8` CL 10, `9d8` CL 15) (`+2d8` vs Unclean); if the target is possessed, force a Cha save or **eject the possessing spirit** immediately.
 - **Dawn Step *(Realm Evolution, Bonus Action, 1 CP)*:** Flash as a beam of morning light up to **40 feet** to a sunlit or lit space (or adjacent to a Dawnmarked foe)—no Opportunity Attacks, leaving a blinding shimmer (`+2 AC` vs next attack).
 - **Judgment Ray *(Strike, Action, 120-ft line, 5 ft wide, 3 CP)*:** Dex save (`5d8` Radiant, half on save; `7d8` CL 10, `9d8` CL 15; Dawnmarks every enemy hit).
 - **Radiant Aegis of the Heart *(Ward, Action, 30 ft, Conc 1 min, 2 CP)*:** Protected ally gains **Resistance to Necrotic and Psychic**, **Immunity to Frightened and Possession**, and Advantage on saves vs curses.
 - **Mirror of Clean Dawn *(Revelation, Reaction, 2 CP)*:** When an enemy targets you with a gaze, illusion, Necrotic attack, or Way of Darkness attack, reflect a flare back—granting yourself Advantage on the save and dealing **`3d8` Radiant** to the caster if you succeed.
-- **Consecrated Boundary *(Aura, Action, 20-ft radius, Conc 1 min, 3 CP)*:** Sanctify ground—Unclean foes take **`2d8` Radiant** on entry/turn start and have Disadvantage on attacks inside; corpses inside cannot be raised as undead.
+- **Consecrated Boundary *(Aura, Action, 20-ft radius, Conc 1 min, 3 CP)*:** Sanctify ground—Unclean foes take **`3d8` Radiant** (`5d8` CL 10, `7d8` CL 15) on entry/turn start and have Disadvantage on attacks inside; corpses inside cannot be raised as undead.
 - **Unhidden Stain Sight *(Revelation, Passive)*:** Permanent **60-ft Darkvision** (piercing ordinary magical Darkness up to 30 ft) and automatic awareness of demonic corruption, curses, and necrotic stains in sight.
 
 ---
@@ -82,16 +82,16 @@ Hurl a lance or strike with a palm of blinding morning Qi (**Cultivation Attack*
 Unbroken golden morning fills the battlefield, burning away every lie and shadow:
 - All magical Darkness, non-Secret illusions, and invisibility inside the Domain are **automatically dispelled** (Secret effects contested by Cultivation Check).
 - You and chosen allies gain **Resistance to Necrotic and Radiant**, **Immunity to Blinded and Frightened**, and **`+1d8` Radiant** on one attack per turn.
-- Enemies starting their turn inside are automatically **Dawnmarked** and take **`3d8` Radiant** (`4d8` vs Unclean; Con save for half).
+- Enemies starting their turn inside are automatically **Dawnmarked** and take **`5d8` Radiant** (`7d8` CL 15) (`6d8`, `8d8` CL 15, vs Unclean; Con save for half).
 
 ### Core Solar & Exorcism Arts
 **Prerequisite:** CL 10+
-- **Solar Radiance Form *(Realm Evolution, Bonus Action, Conc 1 min, 5 CP)*:** Surround yourself in blazing golden armor: **Fly 45 ft (Hover)**, **+2 AC**, **Resistance to Radiant, Fire, and Necrotic**, *Radiance Strike* deals **`+1d8` Radiant damage**, creatures hitting you in melee within 10 feet take **`2d6` Radiant damage**, and once per turn your *Radiance Strike* jumps to a second enemy within 15 feet.
-- **Dawn-Cleansing Wave *(Purification, Action, 30-ft Emanation, 5 CP)*:** Wash allies in healing light—each ally regains **`4d8 + key mod` HP** and ends 1 curse/Frightened/Blinded/Poisoned condition, while enemies take **`6d8` Radiant** (Con save for half).
+- **Solar Radiance Form *(Realm Evolution, Bonus Action, Conc 1 min, 5 CP)*:** Surround yourself in blazing golden armor: **Fly 45 ft (Hover)**, **+2 AC**, **Resistance to Radiant, Fire, and Necrotic**, *Radiance Strike* deals **`+1d8` Radiant damage**, creatures hitting you in melee within 10 feet take **`3d8` Radiant damage** (`4d8` CL 15), and once per turn your *Radiance Strike* jumps to a second enemy within 15 feet.
+- **Dawn-Cleansing Wave *(Purification, Action, 30-ft Emanation, 5 CP)*:** Wash allies in healing light—each ally regains **`4d8 + key mod` HP** and ends 1 curse/Frightened/Blinded/Poisoned condition, while enemies take **`7d8` Radiant** (`9d8` CL 15) (Con save for half).
 - **Halo of the Merciful Sovereign *(Ward, Action, 30 ft, Conc 1 min, 4 CP)*:** Orbit an ally with a sovereign halo—granting **`+2 AC`**, Resistance to all damage from Unclean foes, and absorbing the first `25` damage they would take.
 - **Scour the Unclean *(Mark, Action, 60 ft, 3 CP)*:** Detonate every active **Dawnmark** within 60 feet—each marked foe makes a Con save or takes **`6d8` Radiant** (`8d8` vs Unclean) and is **Blinded** for 1 round (half damage on save).
 - **Dawn Gate Ward *(Aura, Action, 60 ft, Conc 1 min, 4 CP)*:** Erect a 20-ft shimmering archway of pure sunlight—allies passing through cleanse 1 debuff and gain `15` Temp HP; Unclean foes must pass a Cha save or cannot pass through.
-- **Heaven-Reading Dawnbeam *(Revelation, Action, 120-ft line, 10 ft wide, 5 CP)*:** Piercing pillar of truth—Dex save (`7d8` Radiant, half on save), dispels illusions/darkness along the line, and forces shapeshifters back to true form (Wis save).
+- **Heaven-Reading Dawnbeam *(Revelation, Action, 120-ft line, 10 ft wide, 5 CP)*:** Piercing pillar of truth—Dex save (`8d8` Radiant, `10d8` CL 15, half on save), dispels illusions/darkness along the line, and forces shapeshifters back to true form (Wis save).
 - **Sun-White Judgment Spear *(Strike, Action, 120 ft, 5 CP)*:** Hurl a colossal spear of compressed dawn: ranged Cultivation Attack dealing **`8d10 + key mod` Radiant** (`+3d10` vs Unclean) + explodes in a 15-ft radius (`4d8` Radiant, Dex save for half).
 - **Consecrated Recovery *(Passive)*:** Whenever you reduce an Unclean foe to 0 HP or end a major curse/possession, immediately regain **`2 CP`** (1/round) and **`PB` HP**.
 
@@ -109,7 +109,7 @@ Transform into an incarnation of sovereign dawn for the duration:
 
 ### Sovereign Dawn Arts
 **Prerequisite:** CL 15+
-- **World of Revealed Morning *(Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Flood an entire battlefield in true morning—dispels all non-Secret Darkness/Illusions, prevents Stealth/Invisibility for enemies, grants allies **+2 AC and +2 saves**, and forces enemies starting their turn inside to make a Constitution save: **Fail** = **`6d8` Radiant** and **Blinded** until the start of their next turn; **Success** = **half damage** and cannot take Reactions until the start of their next turn.
+- **World of Revealed Morning *(Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Flood an entire battlefield in true morning—dispels all non-Secret Darkness/Illusions, prevents Stealth/Invisibility for enemies, grants allies **+2 AC and +2 saves**, and forces enemies starting their turn inside to make a Constitution save: **Fail** = **`7d8` Radiant** and **Blinded** until the start of their next turn; **Success** = **half damage** and cannot take Reactions until the start of their next turn.
 - **Sever the Possessing Shadow *(Purification, Action, 60 ft, 8 CP)*:** Automatically rip any non-Secret possessing spirit, parasitic curse, or demonic tether out of a host (opposed Cultivation Check vs Secret entities) and blast the ejected entity for **`10d10` Radiant** (Cha save for half).
 - **Heaven-Opening Judgment *(Action, 150 ft [25-ft radius] or 300-ft × 10-ft line, 10 CP)*:** Call a sky-splitting pillar or lance of noon sun (ignoring ordinary Radiant Resistance): Con save (`15d10` Radiant, `+4d10` vs Unclean; half on save; **double damage** to structures and unattended objects) + **Blinded**, **Stunned** for 1 round, **Dawnmarked** until the end of your next turn, and unable to regain HP until the start of your next turn on a fail.
 - **Crown of the Unblinking Sun *(Bonus Action, Conc 1 min, 8 CP)*:** Gain **120-ft Truesight**, Immunity to illusions and mind-fog, and Advantage on all Radiant attack rolls.

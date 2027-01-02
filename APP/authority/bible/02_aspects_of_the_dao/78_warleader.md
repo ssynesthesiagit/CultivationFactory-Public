@@ -52,8 +52,8 @@
 - **Call Attention *(Shout)*:** Allies gain Stealth Advantage and the first foe attacking an ally instead of you has **Disadvantage**.
 - **Focusing Cry *(Shout, expend Focus)*:** Up to **`PB/2` (rounded up) allies** immediately **regain Martial Focus**.
 - **Rallying Speech / Harangue / Rousing Claxon *(Shouts, expend Focus, 1/SR per ally)*:** 1-min Advantage vs Charmed/Frightened (*Rallying*); immediate repeat save vs an ongoing effect (*Harangue*); **`PB` Temp HP** + treat Exhaustion 1 level lower for 1 hour (*Rousing*).
-- **Frightful Roar *(Shout, expend Focus)*:** Enemies make a Wis save or are **Frightened** until end of next turn and must flee (`1 min` at CL 11 if already Frightened).
-- **Breath Support:** Shape Shouts as a 20-ft cone or 30-ft line (`30/60 ft` CL 11).
+- **Frightful Roar *(Shout, expend Focus)*:** Enemies make a Wis save or are **Frightened** until end of next turn and must flee (`1 min` at CL 10 if already Frightened).
+- **Breath Support:** Shape Shouts as a 20-ft cone or 30-ft line (`30/60 ft` CL 10).
 - **Quick Commands *(Expend Focus)*:** Expend Focus to **Bonus-Action Shout** OR lock your active Standard for **1 minute** with 0 Bonus Actions.
 - **Focusing Tactics *(1/SR per ally)*:** A Commanded ally can use its Action to restore your Martial Focus if absent.
 

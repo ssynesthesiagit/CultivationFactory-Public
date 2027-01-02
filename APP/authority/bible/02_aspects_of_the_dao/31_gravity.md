@@ -38,7 +38,7 @@ Toggle between three modes (reverts to Neutral if Incapacitated):
 
 ### External Weight Shift *(Field Art)*
 **Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 1 CP or Stamina
-Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing targets gain *Body Lightening* or *Body Heavying*. Unwilling targets save (Strength):
+Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 10). Willing targets gain *Body Lightening* or *Body Heavying*. Unwilling targets save (Strength):
 - **Burden:** `−10 ft` Speed, jump halved, Disadvantage on Acrobatics/jump checks, and Fly Speed halved (repeats save end of turn).
 - **Uplift:** Floats 5–10 ft off the ground, Disadvantage on STR checks/melee leverage, pushed +5 ft further by forced movement (repeats save end of turn).
 
@@ -52,13 +52,13 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 - **Mountain Body:** While Heavy, carry **`4×`** as much, add **`PB` Bludgeoning** to your first Unarmed hit or successful Shove each turn and brace with Advantage.
 - **Heavy Weapon Body:** *Heavying Blow* dice upgrade from `d6` to **`d8`** with two-handed weapons or grounded Unarmed Strikes.
 - **Light-Body Flurry:** After moving 10+ ft in *Body Lightening*, use *Lightening Blow* for **0 CP** (1/Short Rest; refreshes on Initiative at CL 5+).
-- **Falling Hammer:** Falling/descending 10+ ft before a melee hit triggers *Weighted Strike* freely with **`+1d6` Force** (`+2d6` CL 11) and ignores the first 30 ft of fall damage.
+- **Falling Hammer:** Falling/descending 10+ ft before a melee hit triggers *Weighted Strike* freely with **`+1d6` Force** (`+2d6` CL 10) and ignores the first 30 ft of fall damage.
 - **Weight-Borrowing Throw (1 CP/Stamina):** Successful Shove/Grapple in *Body Heavying* slides target 5 ft (`10 ft` if Grappled) or knocks **Prone**.
 - **Orbiting Guard (Bonus Action, 1 min, 1 CP):** **`+1 AC`** (`+2 AC` CL 5); once per round when missed in melee, shift 5 ft freely.
 
 ### Field Arts
-- **Falling Line (Action, 60 ft, 30-ft line, 1 CP):** Dexterity save: **Fail** = **`1d8 + key mod` Force** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and pulled **10 feet** along the line; **Success** = half damage. *(Usable as a 0-CP single-target gravitic bolt if targeting 1 foe only.)*
-- **Gravitic Pull & Gravitic Push (Action, 60 ft, 1 CP):** Target (Large -> Huge CL 5 -> Gargantuan CL 11) saves (Strength): **Fail** = pull/push **15 feet** (`20 ft` CL 10); **Success** = 5 feet.
+- **Falling Line (Action, 60 ft, 30-ft line, 1 CP):** Dexterity save: **Fail** = **`2d8 + key mod` Force** (`3d8` CL 5, `5d8` CL 10, `7d8` CL 15) and pulled **10 feet** along the line; **Success** = half damage. *(Against one foe only it can instead be a 0-CP gravitic bolt: `1d8 + key mod`, `2d8` CL 5, `3d8` CL 10, `4d8` CL 15.)*
+- **Gravitic Pull & Gravitic Push (Action, 60 ft, 1 CP):** Target (Large -> Huge CL 5 -> Gargantuan CL 10) saves (Strength): **Fail** = pull/push **15 feet** (`20 ft` CL 10); **Success** = 5 feet.
 - **Gravity Sense:** Sense supernatural weight shifts, flight, orbits, and Gravity Domains within **120 feet** (`+2` on Gravity Cultivation Checks).
 
 ---
@@ -67,9 +67,9 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 
 ### Crushing Field, Gravity Well & Weight of the Mountain *(Field Arts)*
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Crushing Field (15-ft sphere, Conc 1 min, 4 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`4d6` Force** (`6d6` CL 10, `8d6` CL 15) and fall **Prone** (half damage on success).
-- **Gravity Well (20-ft sphere, enemies only, 3 CP):** Strength save: **Fail** = pulled **20 feet** to center, take **`4d6` Force** (`6d6` CL 10), and Dexterity save or fall **Prone**; **Success** = pulled 5 ft and half damage.
-- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`4d8` Force** and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
+- **Crushing Field (15-ft sphere, Conc 1 min, 4 CP):** Enemy difficult terrain; enemies entering or starting turn inside save (Strength) or take **`4d8` Force** (`6d8` CL 10, `8d8` CL 15) and fall **Prone** (half damage on success).
+- **Gravity Well (20-ft sphere, enemies only, 3 CP):** Strength save: **Fail** = pulled **20 feet** to center, take **`5d8` Force** (`7d8` CL 10, `9d8` CL 15), and Dexterity save or fall **Prone**; **Success** = pulled 5 ft and half damage.
+- **Weight of the Mountain (Conc 1 min, 4 CP):** Huge or smaller foe saves (Strength): **Fail** = **`5d8` Force** (`7d8` CL 10, `9d8` CL 15) and **Restrained** (repeats save end of turn); **Success** = half damage and `−10 ft` Speed.
 - **Flight Suppression (120 ft, 30-ft sphere, Conc 1 min, 5 CP):** Flying foes starting turn inside save (Strength): **Fail** = **Fly Speed 0** (falls immediately); **Success** = Fly Speed halved.
 
 ### Weight Arts & Counters
@@ -79,7 +79,7 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 - **Mountain-Crushing Step (*Mountain Body*, 1 CP):** Ignore rubble/ground difficult terrain during *Body Heavying*; first melee hit after moving 10+ ft forces Strength save or **Prone**/pushed 10 ft.
 - **Anchor-Breaking Palm:** *Heavying Blow* forces Strength save to strip non-Secret forced-movement immunity/resistance until your next turn.
 - **Moon-Falling Counter (Reaction, 1 CP when missed in melee during *Body Lightening*):** Shift 10 ft freely and counterattack with a free *Lightening Blow*.
-- **Shared Weight (+1 CP):** Share your *Weight Shift* with 1 willing touched ally (`2` at CL 11).
+- **Shared Weight (+1 CP):** Share your *Weight Shift* with 1 willing touched ally (`2` at CL 10).
 
 ---
 
@@ -87,14 +87,14 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 
 ### Gravity Domain — Sovereign Weight *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
-- **Enemies:** Difficult terrain, **cannot fly** unless able to Hover, Disadvantage on STR/DEX saves vs Gravity, and starting turn inside saves (Strength) or takes **`3d8` Force** and falls **Prone** (half damage on success).
+- **Enemies:** Difficult terrain, **cannot fly** unless able to Hover, Disadvantage on STR/DEX saves vs Gravity, and starting turn inside saves (Strength) or takes **`5d8` Force** (`7d8` CL 15) and falls **Prone** (half damage on success).
 - **Allies:** Excluded from penalties; gain `+10 ft` Speed and ignore fall damage inside.
 
 ### Singularity Seed, Local Down & Black-Star Grip *(Field Arts)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60–90 ft | **Cost:** 6 CP
-- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`8d6` Force**, and **Restrained** until your next turn; **Success** = half damage and pulled 10 ft.
+- **Singularity Seed (90 ft, 15-ft sphere, enemies only):** Strength save: **Fail** = pulled to center, **`8d8` Force** (`10d8` CL 15), and **Restrained** until your next turn; **Success** = half damage and pulled 10 ft.
 - **Local Down (90 ft, 20-ft sphere, Conc 1 min):** Redefine "down" inside the sphere; chosen targets entering/starting turn save (Strength) or fall in that direction (taking collision/fall damage).
-- **Black-Star Grip (60 ft, Conc 1 min):** Strength save: **Fail** = Grappled by crushing gravity (`3d8 + PB` Force at start of each turn, cannot move away; Athletics/Acrobatics vs Save DC to escape).
+- **Black-Star Grip (60 ft, Conc 1 min):** Strength save: **Fail** = Grappled by crushing gravity (`5d8 + PB` Force (`7d8` CL 15) at start of each turn, cannot move away; Athletics/Acrobatics vs Save DC to escape).
 
 ### Meteoric Descent, Gravitic Armor & Orbit-Breaking Guard *(Weight Arts)*
 **Prerequisite:** CL 10+

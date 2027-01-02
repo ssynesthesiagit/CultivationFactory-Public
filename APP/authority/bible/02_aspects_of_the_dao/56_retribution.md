@@ -19,7 +19,7 @@
 
 - **Martial Focus:** Way of Retribution uses **Martial Focus** (hold 1 at a time; expend without an Action for high-impact counters; regain via *Counter Focus*, *Patient Breath*, or Short Rest).
 - **Counterstrike:** Replace **1 attack** of your Attack action (or use your Action) to prepare **1 melee weapon attack or Unarmed Strike** until the start of your next turn, choosing **1 Counter talent** and a number of **triggers** scaling by Realm:
-  - **Mortal (CL 1–4):** 1 trigger · **Foundation (CL 5–10):** 2 triggers · **Core Formation (CL 11–16):** 3 triggers · **Nascent Soul (CL 17–20):** 4 triggers.
+  - **Mortal (CL 1–4):** 1 trigger · **Foundation (CL 5–9):** 2 triggers · **Core Formation (CL 10–14):** 3 triggers · **Nascent Soul (CL 15–20):** 4 triggers.
   - **Valid Triggers:** A hostile creature begins an attack roll, makes an opposed check, willingly leaves its space, casts a spell/activates an Aspect technique, takes a Bonus Action/item use, or targets an ally within reach.
   - **Resolving Counterstrike:** When a trigger begins, spend your **Reaction** to make the prepared attack *before* the triggering action finishes. **On a hit, you regain your Reaction** (so a master counter-striker isn't left defenseless—max 1 Counterstrike per round until *Two Answers Within One Breath*).
 
@@ -39,7 +39,7 @@ When you learn Way of Retribution, you gain **Counterstrike** and choose **1 Mor
 - **Dug-In Blow:** On a hit, gain **Resistance** to the next Bludgeoning, Piercing, or Slashing damage instance the target deals to you before your next turn.
 - **Haymaker:** Aim for throat/jaw/breath—on a hit, Dex save or target's breath/voice is damaged until healed or rested (must pass Con save DC 10 or fail Verbal components, breath weapons, or bites; ends after 1 round on successful save).
 - **Liver Shot:** On a hit, reduce **all of the target's Speeds to 5 feet** until the end of its next turn (no save against anatomy-bearing foes).
-- **Powerful Counter *(Prereq: Extra Attack)*:** Forgo remaining Extra Attacks when preparing *Counterstrike* to add **`+1d8` damage per forgone attack** (`+1d10` at CL 11); expend Focus for **Advantage** on the Counterstrike.
+- **Powerful Counter *(Prereq: Extra Attack)*:** Forgo remaining Extra Attacks when preparing *Counterstrike* to add **`+1d8` damage per forgone attack** (`+1d10` at CL 10); expend Focus for **Advantage** on the Counterstrike.
 - **Raging Bull:** When your trigger begins, charge up to **half your Speed** in a straight line to bring the triggering foe into reach before striking.
 - **Terrifying Hook:** On a hit, Wis save or target is **Frightened** of you until the end of its next turn.
 
@@ -50,7 +50,7 @@ When you learn Way of Retribution, you gain **Counterstrike** and choose **1 Mor
 - **Intercepting Strike *(Guard)*:** Prepare *Counterstrike* to intercept a melee attack or physical projectile within reach—roll your attack against the incoming attack roll; if equal or higher, **negate the attack completely**. **Reactive Interception:** Expend Martial Focus to use *Intercepting Strike* as a Reaction without preparing *Counterstrike* first.
 - **Set Up:** When preparing *Counterstrike*, make 1 zero-damage feint attack against a foe in reach—on a hit, it must end any willing movement adjacent to you until your next turn (Bonus Action Athletics/Acrobatics contest to break free).
 - **Sucker Punch *(Focus)*:** Expend Martial Focus on any Opportunity Attack to treat it as a **Counterstrike** with one Counter talent you know.
-- **Tight Guard *(Guard)*:** Preparing *Counterstrike* or Dodging grants **`+1 AC`** (`+2 AC` CL 11) until your next turn (stacks cleanly if you aren't wielding a Shield).
+- **Tight Guard *(Guard)*:** Preparing *Counterstrike* or Dodging grants **`+1 AC`** (`+2 AC` CL 10) until your next turn (stacks cleanly if you aren't wielding a Shield).
 - **Violent Pressure *(Bonus Action when preparing Counterstrike)*:** One enemy within 30 feet makes a Wis save or is **Frightened** until the end of its next turn (1/LR per target).
 
 ---

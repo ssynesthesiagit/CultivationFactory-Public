@@ -180,7 +180,7 @@ def _thrown(land: str, country: str) -> tuple[dict, int]:
             level = max(level, build["cl"])
     if dice.random() < MADE and not build.get("cl"):
         build["template"] = dice.choice(list(beast.TEMPLATES))
-        level += 1 + beast.TEMPLATES[build["template"]]["hd"] // 4  # what its many hit points are worth, measured in fights against people
+        level += beast.worth(beast.TEMPLATES[build["template"]])
     return build, level
 
 

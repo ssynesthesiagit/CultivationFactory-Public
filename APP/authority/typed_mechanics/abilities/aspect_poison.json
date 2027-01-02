@@ -2487,14 +2487,28 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "poison",
            "acid"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "condition",

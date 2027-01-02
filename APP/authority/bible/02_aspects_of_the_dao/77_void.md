@@ -50,7 +50,7 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 - **Hollow Touch *(Action, 60 ft, 2 CP/Stamina)*:** Con save or **Hollowed** until the start of your next turn (blocks Temp HP even on save).
 - **Empty Step *(Bonus Action, 20 ft, 1 CP/Stamina)*:** Teleport up to **20 feet** to a visible unoccupied space.
 - **Erode Technique *(Reaction, 60 ft, 1 CP/Stamina)*:** When a foe gains Temp HP or uses a buff, cut Temp HP or DR by `PB`, inflict `−1 AC` or `−10 ft` Speed, or suppress a temporary Resistance, Invisibility or cost reduction for 1 round.
-- **Void Ward *(Reaction when you/ally within 30 ft takes damage, 1 CP/Stamina)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17; add `+PB` vs Cultivation Attacks, Force, Necrotic, Psychic, or area effects).
+- **Void Ward *(Reaction when you/ally within 30 ft takes damage, 1 CP/Stamina)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15; add `+PB` vs Cultivation Attacks, Force, Necrotic, Psychic, or area effects).
 - **Quiet Gap *(Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP/Stamina)*:** Muffle sound, dim Bright Light to Dim Light, impose Disadvantage on sight/hearing Perception, and hamper vocal calls past 10 ft.
 - **Cost-Denying Needle & Barrier Gnaw:** *Cost Lock* also blocks temporary CP/Stamina recovery; *Void Needle* adds **`+PB`** vs Barriers, constructs, Force objects, and Formation Anchors (stacks with *Fray Barrier*).
 - **Hollow Rebuke *(Reaction when Hollowed foe hits you/ally within 60 ft, 1 CP/Stamina)*:** Reduce damage by **`PB`** and deny attacker's **Reactions** until your next turn.
@@ -62,9 +62,9 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 
 ### Nullifying Strikes, Barrier Erasure & Spell Consumption
 **Prerequisite:** CL 5+
-- **Nullifying Strike *(on Void Needle, unarmed, or melee hit, 2 CP/Stamina)*:** Add **`+2d6`** (`3d6` CL 11, `4d6` CL 17) **Force, Necrotic, or Psychic damage** + Con save or **Hollowed** and **suppress one ordinary temporary Resistance** until the start of your next turn.
-- **Unmake Barrier *(Action, 60 ft, 3 CP/Stamina)*:** Ranged Cultivation Attack against a temporary Barrier, wall, ward, construct, Force object, Formation Anchor, structure section, or summoned object: **`5d8` Force/Necrotic** (`7d8` CL 11, `9d8` CL 17); ignores ordinary object Damage Thresholds and deals **double damage** to temporary supernatural Barriers.
-- **Void Field *(Action, 60 ft, 15-ft radius, Conc 1 min, 4 CP/Stamina)*:** Enemies entering/starting turn make a Con save or take **`3d8` Force, Necrotic, or Psychic damage** (`5d8` CL 11, `7d8` CL 17) and become **Hollowed** (half damage on save).
+- **Nullifying Strike *(on Void Needle, unarmed, or melee hit, 2 CP/Stamina)*:** Add **`+2d6`** (`3d6` CL 10, `4d6` CL 15) **Force, Necrotic, or Psychic damage** + Con save or **Hollowed** and **suppress one ordinary temporary Resistance** until the start of your next turn.
+- **Unmake Barrier *(Action, 60 ft, 3 CP/Stamina)*:** Ranged Cultivation Attack against a temporary Barrier, wall, ward, construct, Force object, Formation Anchor, structure section, or summoned object: **`5d8` Force/Necrotic** (`7d8` CL 10, `9d8` CL 15); ignores ordinary object Damage Thresholds and deals **double damage** to temporary supernatural Barriers.
+- **Void Field *(Action, 60 ft, 15-ft radius, Conc 1 min, 4 CP/Stamina)*:** Enemies entering/starting turn make a Con save or take **`3d8` Force, Necrotic, or Psychic damage** (`5d8` CL 10, `7d8` CL 15) and become **Hollowed** (half damage on save).
 - **Void Shell *(Bonus Action, Conc 1 min, 4 CP/Stamina)*:** Gain **`+1 AC`**, **Resistance to Force and Necrotic**, Advantage vs teleportation/banishment/forced polymorph, and melee Cultivation attackers take **`PB` Force** recoil (1/turn).
 - **Consume Spellwork *(Reaction within 60 ft when a spell/technique targets only you, 3 CP/Stamina)*:** Roll Cultivation Check vs `10 + CP/spell level + caster PB`—on success, **negate the effect or halve its damage and regain `1d4` CP/Stamina**.
 - **Nullification Seal *(Action, 60 ft, Conc 1 min, 5 CP/Stamina)*:** Cha save or **suppress 1 active temporary buff** (AC bonus, Speed bonus, Resistance, Flight, aura) while you concentrate.

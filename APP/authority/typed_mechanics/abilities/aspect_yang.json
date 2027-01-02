@@ -217,18 +217,18 @@
      ],
      [
       5,
-      10,
+      9,
       2,
       6
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3,
       6
      ],
      [
-      17,
+      15,
       40,
       4,
       6
@@ -285,12 +285,12 @@
     "dice_by_cl": [
      [
       1,
-      10,
+      9,
       1,
       4
      ],
      [
-      11,
+      10,
       40,
       1,
       6
@@ -343,14 +343,14 @@
     "type": "speed",
     "applies_to": "target",
     "flat": 10,
-    "max_cl": 10,
+    "max_cl": 9,
     "duration": "until_end_of_turn"
    },
    {
     "type": "speed",
     "applies_to": "target",
     "flat": 15,
-    "min_cl": 11,
+    "min_cl": 10,
     "duration": "until_end_of_turn"
    },
    {
@@ -654,18 +654,18 @@
      ],
      [
       5,
-      10,
+      9,
       2,
       6
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3,
       6
      ],
      [
-      17,
+      15,
       40,
       4,
       6
@@ -1568,16 +1568,11 @@
       "flat_by_cl": [
        [
         10,
-        10,
-        12
-       ],
-       [
-        11,
-        16,
+        14,
         18
        ],
        [
-        17,
+        15,
         40,
         24
        ]
@@ -1672,7 +1667,7 @@
       "type": "speed",
       "applies_to": "target",
       "flat": 10,
-      "max_cl": 10,
+      "max_cl": 9,
       "duration": "until_end_of_turn",
       "expires_on": "START_OF_TARGET_NEXT_TURN"
      },
@@ -1680,7 +1675,7 @@
       "type": "speed",
       "applies_to": "target",
       "flat": 15,
-      "min_cl": 11,
+      "min_cl": 10,
       "duration": "until_end_of_turn",
       "expires_on": "START_OF_TARGET_NEXT_TURN"
      },
@@ -1895,18 +1890,18 @@
     "dice_by_cl": [
      [
       1,
-      10,
+      9,
       1,
       8
      ],
      [
-      11,
-      16,
+      10,
+      14,
       2,
       8
      ],
      [
-      17,
+      15,
       40,
       3,
       8
@@ -2350,7 +2345,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 5,
+           "count": 7,
            "sides": 8
           },
           "damage_types": [
@@ -3543,14 +3538,34 @@
           "type": "damage",
           "applies_to": "enemies_in_area",
           "dice": {
-           "count": 2,
-           "sides": 6
+           "count": 3,
+           "sides": 8
           },
           "flat": 0,
           "formula": "none",
           "damage_types": [
            "radiant",
            "piercing"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
           ]
          }
         ]
@@ -3652,12 +3667,26 @@
         "type": "damage",
         "applies_to": "enemies_in_area",
         "dice": {
-         "count": 2,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
          "fire",
          "radiant"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          6,
+          8
+         ]
         ]
        }
       ]

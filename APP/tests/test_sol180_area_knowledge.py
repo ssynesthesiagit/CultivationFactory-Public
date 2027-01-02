@@ -88,14 +88,14 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(hidd
     # The preview counts the remembered footprint at (15,11), not the live (16,11).
     caught, safety, _ = area_safety.preview(engine, actor, action_of(engine), Position(x=11, y=11))
     assert caught == 1
-    assert safety['hostile_damage_by_id'] == {RIGHT: 28}
+    assert safety['hostile_damage_by_id'] == {RIGHT: 40}
     # The AI picker expands to the same legal squares under observed knowledge.
     picker = next(c for c in area_context(engine, FIRE) if c.metadata.get('placement_picker') and 'Overheat' not in c.display_name)
     with candidate_knowledge.query(engine):
         rows = [(c.destination, c.metadata) for c in placement_menu.cells(engine, picker)]
     option = next(m for destination, m in rows if destination == Position(x=11, y=11))
     assert option['hostiles_in_area'] == 1
-    assert option['expected_damage'] == 28
+    assert option['expected_damage'] == 40
     assert not area_knowledge.origin_allowed(engine, actor, action_of(engine), Position(x=15, y=11))
 
 

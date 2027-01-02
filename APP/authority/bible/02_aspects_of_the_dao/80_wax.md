@@ -148,7 +148,7 @@ Your Set Wax, Wax Seals, and Wax shells lose their **Vulnerability to Fire**, ga
 ### Wax Effigy *(Effigy Talent)*
 **Prerequisite:** CL 5+ | **Action** *(combat)* or **10 Minutes** *(ritual)* | **Cost:** 2 CP | **Duration:** 1 minute *(combat)* or 24 hours *(ritual)*
 Sculpt a palm-sized likeness that fits any **Impression** you hold (or a place or object in a rite):
-- **Combat Sympathy (Bonus Action on your turns):** Pierce, squeeze, or heat the effigy while the Impressed target is within 60 feet. Target makes a Constitution save or takes **`2d8` Fire or Psychic damage** (`3d8` at CL 10, `4d8` at CL 15) and suffers **Disadvantage on its next saving throw** against a Wax talent before the end of your turn.
+- **Combat Sympathy (Bonus Action on your turns):** Pierce, squeeze, or heat the effigy while the Impressed target is within 60 feet. Target makes a Constitution save or takes **`4d8` Fire or Psychic damage** (`6d8` at CL 10, `8d8` at CL 15) and suffers **Disadvantage on its next saving throw** against a Wax talent before the end of your turn.
 - **Ritual Vessel:** Functions as a Memory Vessel (Advantage on recall/investigation), Message Vessel (stores a spoken/sensory message), or sympathetic Ritual Focus for Spirit, Fate, Blood, or Formation rites.
 
 ### Flowing Wax Step
@@ -180,7 +180,7 @@ Summon **6 floating candles** you can move 30 feet each as a Bonus Action. Allie
 Fill the battlefield with floating wax seals, candlelight, and shifting pools of molten wax.
 - **You and Allies:** Ignore Wax difficult terrain, reduce forced movement by **15 feet**, and start each turn inside with **Temporary HP equal to `2 × PB`**.
 - **Enemies:** Treat the area as **Soft Wax** (difficult terrain; automatically **Impressed**). When an enemy starts its turn inside, it makes a Dexterity save:
-  - **Fail:** Take **`3d8` Fire damage**, receive an automatic **Clinging Seal** (0 CP), and have **Speed reduced by 15 feet** until the start of its next turn.
+  - **Fail:** Take **`5d8` Fire damage** (`7d8` CL 15), receive an automatic **Clinging Seal** (0 CP), and have **Speed reduced by 15 feet** until the start of its next turn.
   - **Success:** Half damage only.
 
 ### Wax Tomb *(Seal Talent)*
@@ -201,14 +201,14 @@ Ignite all your Wax Seals in range, all your Candles and Wax forms, or both. Eve
 Turn your own body into cultivated wax. Pick one stance on activation (switch stance as a Bonus Action for 0 CP):
 - **Soft Body:** Pass through 1-inch gaps, **Immunity to Grappled and Restrained**, and **Resistance to Bludgeoning and Piercing damage**.
 - **Set Body:** Gain **`3 × CL` Temporary HP** (refreshes `PB` at start of each turn), **+2 AC**, and **Immunity to forced movement and Prone**.
-- **Wick Body:** Enemies hitting you in melee take **`2d8 + key mod` Fire damage** and become **Impressed**; your *Scalding Wax* adds `+2d8` Fire damage.
+- **Wick Body:** Enemies hitting you in melee take **`3d8 + key mod` Fire damage** (`4d8` CL 15) and become **Impressed**; your *Scalding Wax* adds `+3d8` Fire damage (`+4d8` CL 15).
 
 ### Procession of Wax Attendants *(Effigy Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 10 minutes *(or 1 hour outside combat)* | **Cost:** 3 CP
 Shape **3 Small combat-capable wax attendants** (act immediately after your turn; one Bonus Action commands all three to Attack, Help, Dash, Disengage, place a seal, or carry objects).
 - **Stats (each):** AC `13 + PB` · HP `3 × CL` · Speed `30 ft`.
 - **Wax Grasp:** Cultivation Attack; Hit deals `1d10 + key mod` Fire or Bludgeoning damage and applies **Impressed**.
-- **Molten Burst:** When destroyed or kindled, explodes in a 10-foot radius (`3d6` Fire, Dex save half).
+- **Molten Burst:** When destroyed or kindled, explodes in a 10-foot radius (`5d8` Fire, `7d8` CL 15, Dex save half).
 
 ### Palace Raised From One Drip, Effigy of the Absent, Unmelting Scripture & Sealed Archive
 **Prerequisite:** CL 10+

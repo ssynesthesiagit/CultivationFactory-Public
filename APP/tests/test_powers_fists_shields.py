@@ -75,7 +75,7 @@ def test_answers_to_a_miss(ability):
         assert has(f.foe, "prone") and lost == 4 + 4 + 2  # 2d8 + key modifier
 
 
-@pytest.mark.parametrize("ability,bonus", [("shield_flight_rescue", 2), ("ten_thousand_reflections", 3)])
+@pytest.mark.parametrize("ability,bonus", [("shield_flight_rescue", 3), ("ten_thousand_reflections", 3)])
 def test_ally_ac_answers(ability, bonus):
     ident = (FOUND if ability == "shield_flight_rescue" else SOV) + ability
     ac = {}

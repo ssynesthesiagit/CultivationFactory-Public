@@ -46,7 +46,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ## Mortal Realm Talents (CL 1+)
 
-### Edicts *(Action, Conc 1 min, 10-ft aura -> 15 ft CL 5, 20 ft CL 11, 25 ft CL 17, 2 CP)*
+### Edicts *(Action, Conc 1 min, 10-ft aura -> 15 ft CL 5, 20 ft CL 10, 25 ft CL 15, 2 CP)*
 - **Serendipity Edict:** Once per round, an ally inside adds **`+1d4`** after rolling an attack or save.
 - **Misfortune Edict *(Curse)*:** Hostiles entering or starting turn inside save (Charisma) or subtract **`1d4`** from their first attack or save before next turn.
 - **Consequence Edict *(Curse)*:** Once per round, undesignated creatures inside that damage another take **`PB` Psychic damage** (designate up to `PB` immune allies).
@@ -56,7 +56,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ### Auspices *(Action in combat or 10-min Rite, Touch, Conc 1 hour, 1 CP)*
 - **Moving Star Auspice:** Advantage vs Incapacitated, Paralyzed, Stunned, and Unconscious. **Release:** Instantly end or ignore one of those conditions until the end of your next turn (usable even while Incapacitated).
-- **Jade Seal Auspice:** Reduce numeric penalties to attacks, damage, saves, or checks by `1` (`2` at CL 5, `3` at CL 11, `4` at CL 17). **Release:** Turn one penalty on a roll into an equal bonus instead.
+- **Jade Seal Auspice:** Reduce numeric penalties to attacks, damage, saves, or checks by `1` (`2` at CL 5, `3` at CL 10, `4` at CL 15). **Release:** Turn one penalty on a roll into an equal bonus instead.
 - **Empress of Hidden Growth Auspice:** Grants 1 Inspiration token (spend for Advantage). **Release:** Turn a missed attack/check into a reroll with `+Fate Die`.
 - **Empty Road Auspice:** Target has Disadvantage on saves, **but `+5` to all saves**. **Release:** Reroll a failed save without Disadvantage.
 - **Lone Lantern Auspice:** While no creature is within 5 feet, Bonus Action **Help** yourself. **Release:** For 1 minute, gain Advantage on attacks against isolated enemies (no allies within 5 ft of them).
@@ -96,7 +96,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 - **Clear Mirror Judge Auspice *(2 CP)*:** Cannot be Surprised; unseen foes gain no Advantage. **Release:** Truesight 60 ft until end of next turn.
 - **Guiding Star Auspice *(2 CP)*:** Attacks against target during its turn have Disadvantage. **Release:** No Opportunity Attacks for 1 minute.
 - **Harmonizing Cup Auspice *(2 CP)*:** Reroll natural 1s (1/round). **Release:** Force any creature within 30 feet to reroll an attack, check, or save (must use new result).
-- **Turning Wheel Auspice *(2 CP)*:** Roll `1d6` (`1–2`: `+1` hit/damage; `3–4`: `+1` saves; `5–6`: `+1` checks; scales `+2` CL 11, `+3` CL 17). **Release:** Double the current bonus for one roll.
+- **Turning Wheel Auspice *(2 CP)*:** Roll `1d6` (`1–2`: `+1` hit/damage; `3–4`: `+1` saves; `5–6`: `+1` checks; scales `+2` CL 10, `+3` CL 15). **Release:** Double the current bonus for one roll.
 - **Coincidental Discovery *(Rite, 2 CP)*:** Cultivation Check to produce a plausible clue, shortcut, or timely local contact.
 - **Red Thread Knot *(Rite, Touch, 24 hours, 3 CP)*:** Link two targets across the plane (sense direction; once within 60 ft add `+Fate Die` to a failed save).
 
@@ -107,7 +107,7 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 ### Court of the Heavenly Ledger *(Fate Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** **`+1 AC`**, **`+1` to saves**, cannot be Surprised; once per round roll your Fate Die and add it to an ally's d20 roll.
-- **Enemies:** Once per round subtract your Fate Die from an enemy's roll inside the aura; enemies that roll a natural 1 inside take **`3d8` Psychic damage**.
+- **Enemies:** Once per round subtract your Fate Die from an enemy's roll inside the aura; enemies that roll a natural 1 inside take **`6d8` Psychic damage** (`8d8` CL 15).
 
 ### Fortune Reversal & Steal the Auspicious Hour *(Reactions)*
 **Prerequisite:** CL 10+ | **Range:** 60 ft
@@ -116,11 +116,11 @@ Learn **1 additional Fate Method** (*Edict*, *Auspice*, or *Word*) and **1 Morta
 
 ### Chain of Misfortune, Execration Word, Name in Red Ink & Auspices
 **Prerequisite:** CL 10+
-- **Chain of Misfortune *(Curse, Action, 60 ft, Conc 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`3d8` Psychic**, strip Reactions, or knock Prone.
+- **Chain of Misfortune *(Curse, Action, 60 ft, Conc 1 min, 6 CP)*:** Charisma save: **Fail** = first time each round the foe misses, fails a save/check, or falls Prone, deal **`5d8` Psychic** (`7d8` CL 15), strip Reactions, or knock Prone.
 - **Execration Word *(Action, 60 ft, 6 CP)*:** Extend an active 1-round Curse Word into **1 minute** (Concentration; repeats save end of turn).
 - **Registrar Star Auspice (4 CP):** Let a willing ally maintain **two** Auspices at once without dropping the first.
 - **Complete Mandala Auspice (4 CP):** Treat d20 rolls of 9 or lower on proficient skill/tool checks as **10**. **Release:** Treat one attack or save roll as **15**.
-- **Name Written in Red Ink *(Curse Rite, 1 mile or with true name/blood, 24 hours, 8 CP, +1 Heaven's Notice)*:** Charisma save: **Fail** = next critical moment/save/attack suffers Disadvantage and `4d8` Psychic backlash.
+- **Name Written in Red Ink *(Curse Rite, 1 mile or with true name/blood, 24 hours, 8 CP, +1 Heaven's Notice)*:** Charisma save: **Fail** = next critical moment/save/attack suffers Disadvantage and `8d8` Psychic backlash (`10d8` CL 15).
 
 ---
 

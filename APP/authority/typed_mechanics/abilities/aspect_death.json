@@ -819,13 +819,33 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 8
       },
       "flat": 0,
       "formula": "none",
       "damage_types": [
        "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
       ]
      },
      {
@@ -1052,10 +1072,24 @@
            "necrotic"
           ],
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "mark",
@@ -1453,32 +1487,32 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "sides": 8
       },
       "dice_by_cl": [
        [
         1,
         4,
-        2,
+        3,
         8
        ],
        [
         5,
         9,
-        4,
+        5,
         8
        ],
        [
         10,
         14,
-        6,
+        7,
         8
        ],
        [
         15,
         40,
-        8,
+        9,
         8
        ]
       ],
@@ -2379,13 +2413,27 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "flat": 0,
       "formula": "none",
       "damage_types": [
        "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      },
      {
@@ -2688,6 +2736,32 @@
     "only_kind": [
      "undead",
      "ghost"
+    ],
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      2,
+      8
+     ],
+     [
+      5,
+      9,
+      3,
+      8
+     ],
+     [
+      10,
+      14,
+      5,
+      8
+     ],
+     [
+      15,
+      40,
+      7,
+      8
+     ]
     ]
    }
   ],
@@ -3399,7 +3473,7 @@
           ],
           "dice": {
            "count": 4,
-           "sides": 6
+           "sides": 8
           },
           "duration": "instant",
           "dice_by_cl": [
@@ -3407,19 +3481,19 @@
             1,
             9,
             4,
-            6
+            8
            ],
            [
             10,
             14,
             6,
-            6
+            8
            ],
            [
             15,
             40,
             8,
-            6
+            8
            ]
           ]
          },

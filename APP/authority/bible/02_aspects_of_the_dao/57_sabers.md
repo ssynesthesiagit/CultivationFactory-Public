@@ -45,7 +45,7 @@
 ## Mortal Realm Talents (CL 1+)
 
 - **Forward Cut *(Entry, Action, 0 CP)*:** Make a saber attack; if you moved 10+ feet toward the target this turn, add **`+PB` Slashing** (and step 5 feet freely if target is Guard Pressured).
-- **Guard-Cutting Parry *(Parry, Reaction when hit in melee, 0 CP)*:** Reduce incoming melee weapon damage by **`1d8 + PB`** (`2d8 + PB` CL 5, `3d8 + PB` CL 11); if reduced to 0 (or attack misses), shift **5 feet** freely. At CL 5+, spend **1 CP/Stamina** to also make the attacker **Guard Pressured**.
+- **Guard-Cutting Parry *(Parry, Reaction when hit in melee, 0 CP)*:** Reduce incoming melee weapon damage by **`1d8 + PB`** (`2d8 + PB` CL 5, `3d8 + PB` CL 10); if reduced to 0 (or attack misses), shift **5 feet** freely. At CL 5+, spend **1 CP/Stamina** to also make the attacker **Guard Pressured**.
 - **Red Trail Pursuit *(Pursuit, Reaction when a foe you hit this round moves away, 0 CP)*:** Chase up to **half your Speed** and make **1 saber attack** if you reach it (no Opportunity Attacks from targets bearing your Saber Wound).
 - **Hard Draw Cut *(Entry, Bonus Action on a turn you draw a saber)*:** Next saber hit this turn deals **`+PB` Slashing** (+1 Wound with *Cruel Edge*).
 - **Wrap the Head, Return the Edge *(Parry, Reaction when melee attack misses you or is reduced by Guard-Cutting Parry, 1 Momentum)*:** Make **1 counter-saber attack** that also marks the attacker **Guard Pressured**.
@@ -59,7 +59,7 @@
 
 ### Cleaves, Hewing Entries & Cruel Edges
 **Prerequisite:** CL 5+
-- **Hewing Entry *(Entry, Action, 1 CP/Stamina)*:** Make a heavy saber strike dealing **`+1d8` Slashing** (`+2d8` CL 11); Str save or knocked **Prone** and **Guard Pressured** (Guard Pressured even on save).
+- **Hewing Entry *(Entry, Action, 1 CP/Stamina)*:** Make a heavy saber strike dealing **`+1d8` Slashing** (`+2d8` CL 10); Str save or knocked **Prone** and **Guard Pressured** (Guard Pressured even on save).
 - **Cruel Draw Cut *(Cruel, Bonus Action on saber hit, 1 CP/Stamina)*:** Deal **+1 weapon die Slashing** and apply 1 Saber Wound (if target already has 2 Saber Wounds, deal **`+2d6` extra Slashing** instead).
 - **Circle-Cleaving Saber *(Cleave, Action, 2 CP/Stamina)*:** Make a full saber attack against up to **`PB` enemies** within reach (1 per target) and mark one struck foe **Guard Pressured**.
 - **Battleline Shove-Cut *(Battleline, 1 CP/Stamina on hit after moving 10+ ft)*:** Str save or push target **10 feet** or knock it **Prone** (pushed 5 ft even on save).
@@ -74,8 +74,8 @@
 
 ### Battleline Arcs & Execution Presence
 **Prerequisite:** CL 10+
-- **Horse-Cutting Arc *(Cleave, Action, 30-ft line × 5 ft wide, 4 CP/Stamina)*:** Dex save (`6d8` Slashing, half on save; targets with Saber Wounds save with Disadvantage) + pushed **10 feet** or knocked **Prone**.
-- **Army-Line Chopping Field *(Battleline, Action, 20-ft cone, 4 CP/Stamina)*:** Dex save (`5d8` Slashing, half on save) + **Guard Pressured**; allies moving through the cone ignore Opportunity Attacks from enemies that failed.
+- **Horse-Cutting Arc *(Cleave, Action, 30-ft line × 5 ft wide, 4 CP/Stamina)*:** Dex save (`7d8` Slashing, `9d8` CL 15, half on save; targets with Saber Wounds save with Disadvantage) + pushed **10 feet** or knocked **Prone**.
+- **Army-Line Chopping Field *(Battleline, Action, 20-ft cone, 4 CP/Stamina)*:** Dex save (`7d8` Slashing, `9d8` CL 15, half on save) + **Guard Pressured**; allies moving through the cone ignore Opportunity Attacks from enemies that failed.
 - **Beheading Feint *(Execution, Bonus Action, 0 CP/Stamina)*:** Target within reach (or 30 ft with Qi projection) makes a Wis save or is **Guard Pressured** and grants **Advantage** on your next Way of the Saber attack (no Opportunity Attacks on save).
 - **Crescent Through the Shield Wall *(Cleave)*:** Whenever you damage 2+ foes in a turn, 1 damaged foe makes a Str save or has one non-Secret Shield/Parry/Guard stance **suppressed** until your next turn.
 - **Ten-Step Pursuit Doctrine *(Pursuit; Prereq: Red Trail Pursuit)*:** *Red Trail Pursuit* triggers on any foe you hit since the start of your *last* turn; spend **2 CP/Stamina** on hit to reduce its Speed by **15 feet**.

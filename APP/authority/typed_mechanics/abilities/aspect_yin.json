@@ -143,18 +143,18 @@
      ],
      [
       5,
-      10,
+      9,
       2,
       6
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3,
       6
      ],
      [
-      17,
+      15,
       40,
       4,
       6
@@ -213,18 +213,18 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         6
        ],
        [
-        17,
+        15,
         40,
         4,
         6
@@ -411,18 +411,18 @@
      ],
      [
       5,
-      10,
+      9,
       2,
       6
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3,
       6
      ],
      [
-      17,
+      15,
       40,
       4,
       6
@@ -471,13 +471,13 @@
     "type": "remaining_movement",
     "applies_to": "target",
     "flat": -10,
-    "max_cl": 10
+    "max_cl": 9
    },
    {
     "type": "remaining_movement",
     "applies_to": "target",
     "flat": -15,
-    "min_cl": 11
+    "min_cl": 10
    },
    {
     "type": "spend_mark",
@@ -555,7 +555,7 @@
        "hp",
        "temp_hp"
       ],
-      "each_from_cl": 11,
+      "each_from_cl": 10,
       "duration": "until_start_of_your_next_turn",
       "name": "Wound That Refuses Dawn"
      }
@@ -1811,7 +1811,7 @@
            "count": 1,
            "sides": 8
           },
-          "min_cl": 11
+          "min_cl": 10
          }
         ]
        },
@@ -1837,7 +1837,7 @@
            "count": 1,
            "sides": 8
           },
-          "min_cl": 11
+          "min_cl": 10
          }
         ]
        }
@@ -2949,9 +2949,23 @@
            "necrotic"
           ],
           "dice": {
-           "count": 2,
+           "count": 4,
            "sides": 8
-          }
+          },
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
+          ]
          },
          {
           "type": "speed",

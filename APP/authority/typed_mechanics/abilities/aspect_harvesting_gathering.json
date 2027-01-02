@@ -2748,29 +2748,29 @@
         "applies_to": "target",
         "dice": {
          "count": 6,
-         "sides": 6
+         "sides": 8
         },
         "damage_types": [
          "piercing"
         ],
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
           6,
-          6
+          8
          ],
          [
           10,
           14,
           8,
-          6
+          8
          ],
          [
           15,
           40,
           10,
-          6
+          8
          ]
         ]
        }
@@ -2914,7 +2914,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
@@ -2923,15 +2923,15 @@
           ],
           "dice_by_cl": [
            [
-            10,
+            1,
             14,
-            4,
+            5,
             8
            ],
            [
             15,
             40,
-            6,
+            7,
             8
            ]
           ]

@@ -551,12 +551,12 @@
      "dice_by_cl": [
       [
        1,
-       10,
+       9,
        1,
        6
       ],
       [
-       11,
+       10,
        40,
        2,
        6
@@ -797,7 +797,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 6,
+       "count": 7,
        "sides": 8
       },
       "flat": 0,
@@ -806,7 +806,21 @@
        "psychic",
        "thunder"
       ],
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
      },
      {
       "type": "choose_effects",
@@ -1076,13 +1090,27 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
          "thunder"
         ],
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
+        ]
        }
       ]
      }
@@ -1537,7 +1565,7 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 4,
+             "count": 5,
              "count_formula": null,
              "sides": 8,
              "bonus": null,
@@ -1548,7 +1576,21 @@
             "damage_types": [
              "thunder"
             ],
-            "duration": "instant"
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              5,
+              8
+             ],
+             [
+              15,
+              40,
+              7,
+              8
+             ]
+            ]
            },
            {
             "type": "reaction_denied",
@@ -1631,12 +1673,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 4,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
          "psychic",
          "thunder"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
         ]
        }
       ],
@@ -2017,18 +2073,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         2,
         8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         4,
         8
        ],
        [
-        17,
+        15,
         40,
         6,
         8
@@ -3175,7 +3231,7 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 4,
+           "count": 6,
            "count_formula": null,
            "sides": 10,
            "bonus": null,
@@ -4072,7 +4128,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "count_formula": null,
        "sides": 6,
        "bonus": null,
@@ -4092,25 +4148,25 @@
        [
         1,
         4,
-        2,
-        6
-       ],
-       [
-        5,
-        10,
         3,
         6
        ],
        [
-        11,
-        16,
+        5,
+        9,
         5,
         6
        ],
        [
-        17,
-        40,
+        10,
+        14,
         7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
         6
        ]
       ]
@@ -4133,7 +4189,7 @@
       "type": "half_damage",
       "applies_to": "target",
       "dice": {
-       "count": 2,
+       "count": 3,
        "count_formula": null,
        "sides": 6,
        "bonus": null,
@@ -4153,25 +4209,25 @@
        [
         1,
         4,
-        2,
-        6
-       ],
-       [
-        5,
-        10,
         3,
         6
        ],
        [
-        11,
-        16,
+        5,
+        9,
         5,
         6
        ],
        [
-        17,
-        40,
+        10,
+        14,
         7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
         6
        ]
       ]

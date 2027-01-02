@@ -615,7 +615,7 @@
          "nature"
         ],
         "dice": {
-         "count": 4,
+         "count": 6,
          "sides": 8
         }
        }
@@ -2109,11 +2109,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2166,11 +2180,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2229,11 +2257,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2292,11 +2334,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2355,11 +2411,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2412,11 +2482,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2475,11 +2559,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {
@@ -2538,11 +2636,25 @@
             "type": "damage",
             "applies_to": "target",
             "dice": {
-             "count": 3,
+             "count": 4,
              "sides": 8
             },
             "damage_types": [
              "nature"
+            ],
+            "dice_by_cl": [
+             [
+              1,
+              14,
+              4,
+              8
+             ],
+             [
+              15,
+              40,
+              6,
+              8
+             ]
             ]
            },
            {

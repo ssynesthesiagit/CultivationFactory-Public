@@ -44,7 +44,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 ## Mortal Realm Talents (CL 1+)
 
 ### Combat Strokes & Mobility
-- **Binding Script (Action, 60 ft, 2 CP):** Characters coil around a foe (Strength save; Disadvantage if Marked): **Fail** = **`2d6` Slashing/Psychic** and **Restrained** until your next turn; **Success** = half damage and `−10 ft` Speed.
+- **Binding Script (Action, 60 ft, 2 CP):** Characters coil around a foe (Strength save; Disadvantage if Marked): **Fail** = **`3d6` Slashing/Psychic** (`5d6` CL 5, `7d6` CL 10, `9d6` CL 15) and **Restrained** until your next turn; **Success** = half damage and `−10 ft` Speed.
 - **Hooked Character (Trigger: *Ink Lash* hit, 1 CP):** Pull the target **15 feet** toward you or any Ink Mark within 30 ft, or slide it 5 ft sideways (Large+ gets a Strength save).
 - **Brushstroke Shield (Reaction, 30 ft, 1 CP):** Trigger: You or an ally takes damage. Reduce damage by **`1d10 + key mod`** (`2d10` Foundation, `3d10` Core, `4d10` Nascent; **`+PB`** if target bears your Ink Mark).
 - **Ink Step (Bonus Action, 30 ft, 1 CP):** Teleport from your space to a visible Ink Mark, between two Ink Marks, or from shadow to an Ink Mark.
@@ -62,7 +62,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 
 ### Thousand Brushstrokes & Marked Origin *(Strokes)*
 **Prerequisite:** CL 5+
-- **Thousand Brushstrokes (Action, 15-ft cone — 20-ft if originating from a Mark, enemies only, 3 CP):** Dexterity save: **Fail** = **`5d6` Slashing/Psychic** (`7d6` CL 10, `9d6` CL 15) and places an **Ink Mark**; **Success** = half damage.
+- **Thousand Brushstrokes (Action, 15-ft cone — 20-ft if originating from a Mark, enemies only, 3 CP):** Dexterity save: **Fail** = **`5d8` Slashing/Psychic** (`7d8` CL 10, `9d8` CL 15) and places an **Ink Mark**; **Success** = half damage.
 - **Marked Origin:** Originate *Ink Lash* (and *Thousand Brushstrokes*) from any visible Ink Mark within 60 feet (spend 1 CP to ignore cover from your own vantage).
 
 ### Painted Beast, Ink Doppelganger & Scripture Wall
@@ -73,7 +73,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 
 ### Seals & Scripts
 **Prerequisite:** CL 5+
-- **Soul-Staining Ink (*Revealing Script*, Action, 60 ft, 1 min, 3 CP):** Charisma save: **Fail** = **`3d8` Psychic**, cannot turn Invisible against you, and cannot Hide within 60 ft without Total Cover.
+- **Soul-Staining Ink (*Revealing Script*, Action, 60 ft, 1 min, 3 CP):** Charisma save: **Fail** = **`5d8` Psychic** (`7d8` CL 10, `9d8` CL 15), cannot turn Invisible against you, and cannot Hide within 60 ft without Total Cover.
 - **Seal the Passage (Action, Touch, 1 hr, 3 CP):** Lock a door, gate, window, or chest (Strength/Thieves' Tools/Cultivation Check vs Save DC to force).
 - **Living Seal Script (*Press Mark*):** Crawl a newly placed Ink Mark 10 ft across connected surfaces; Reaction + 1 CP shifts a resisted Mark onto the ground/adjacent wall beneath the target.
 - **Perfect Copy Scripture *(Rite, 10 min, 2 CP, until Long Rest)*:** Create an exact, brushstroke-faithful Living Ink replica of any nonmagical book, map, or painting.
@@ -85,20 +85,20 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 ### Ink Domain — Painted Battlefield *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Ignore domain difficult terrain, Hide while Lightly Obscured, and shift **10 feet** freely along painted lines once per turn.
-- **Enemies:** Starting turn inside save (Dexterity) or take **`3d8` Slashing/Psychic**, gain an **Ink Mark**, and suffer difficult terrain (half damage on success).
+- **Enemies:** Starting turn inside save (Dexterity) or take **`5d8` Slashing/Psychic** (`7d8` CL 15), gain an **Ink Mark**, and suffer difficult terrain (half damage on success).
 - **Painted Law of the Scene (+3 CP, CL 15+):** Forbid entering your Domain or using techniques inside. Choose a penalty: Difficult Terrain, an Ink Mark or **`PB` Psychic/Force**. Every breach pays it. Outside a fight, declare one narrow law of your own (*"Spoken lies burn as black characters"*).
 
 ### Scripture Prison, Black-Seal Edict & Living Illustration
 **Prerequisite:** CL 10+
-- **Scripture Prison (Action, 60 ft, Conc 1 min, 6 CP):** Dexterity save: **Fail** = **`6d8` Slashing/Psychic** and **Restrained** in coiling calligraphy (repeats save end of turn or Action Strength check to break); **Success** = half damage and Speed halved.
-- **Black-Seal Edict (Action, 60 ft, Conc 1 min, 6 CP):** Marked foe saves (Cha) or takes **`4d8` Psychic** and cannot command, teleport, turn Invisible, shapeshift, draw one weapon or move over 30 ft from here (pick one; repeat save at turn end).
+- **Scripture Prison (Action, 60 ft, Conc 1 min, 6 CP):** Dexterity save: **Fail** = **`7d8` Slashing/Psychic** (`9d8` CL 15) and **Restrained** in coiling calligraphy (repeats save end of turn or Action Strength check to break); **Success** = half damage and Speed halved.
+- **Black-Seal Edict (Action, 60 ft, Conc 1 min, 6 CP):** Marked foe saves (Cha) or takes **`7d8` Psychic** (`9d8` CL 15) and cannot command, teleport, turn Invisible, shapeshift, draw one weapon or move over 30 ft from here (pick one; repeat save at turn end).
 - **Living Illustration (*Painted Beast*):** Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form: **Tiger** (`3d8 + key mod`), **Crane** (Fly 50 ft Hover), **Serpent** (Poisoned on hit), **Spider** (Climb 40 ft + Restrain web), or **Tortoise** (`+3 AC` + Cover aura).
 
 ### Scripted Technique, Ink River Passage & Name-Testing Brush
 **Prerequisite:** CL 10+
 - **Scripted Technique *(Rite, 1 hr, 5 CP)*:** Inscribe a Mortal talent or base Cultivation Attack into a scroll, fan, or robe panel for any bearer to unleash once using your DC/attack mod (max 1 active per `½ PB`).
 - **Ink River Passage *(Rite, 10 min, 1 hr, 5 CP)*:** Paint a two-way doorway linking two surfaces bearing your Ink Marks up to **1 mile** apart.
-- **Name-Testing Brush (Action, 60 ft, 1 min, 5 CP):** Charisma save: **Fail** = expose all disguises, illusions, shapeshifting, possession, or false names and deal **`4d8` Psychic** if hiding its identity.
+- **Name-Testing Brush (Action, 60 ft, 1 min, 5 CP):** Charisma save: **Fail** = expose all disguises, illusions, shapeshifting, possession, or false names and deal **`7d8` Psychic** (`9d8` CL 15) if hiding its identity.
 
 ---
 

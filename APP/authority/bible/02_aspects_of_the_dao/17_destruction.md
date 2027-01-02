@@ -59,7 +59,7 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 - **Calamity Form:** **+0 CP** = 5-ft-radius burst (Dexterity save); **+2 CP** = **30-ft cone** or **120-ft × 5-ft line** (Dexterity save).
 - **Leaping Ruin:** Target saves (Dexterity). **Augment (+1 CP, Bonus Action on fail):** Leap to up to `PB` total targets, each within 30 feet of the previous.
 - **Calamity Pearl:** **+0 CP** = 5-ft cube burst (Dexterity save) or condense into a **Sealed Pearl** (throw 20/60 ft, sling, or set as a proximity mine; lasts 1 hour).
-- **Ruin-Tempered Armament (Action or Bonus Action, Conc 1 min, 1 CP):** Coat a weapon, unarmed strikes, or `PB` ammo pieces with your chosen Blast Type (attacks deal your chosen Blast Type's damage type instead of their ordinary damage type): deal **`+1` Destruction Die** (`+2` at CL 10) and apply its secondary effect once per turn on a hit, and critical hits deal an extra **`+1d6`** (`+2d6` CL 5, `+3d6` CL 11, `+4d6` CL 17) damage of the chosen Blast Type.
+- **Ruin-Tempered Armament (Action or Bonus Action, Conc 1 min, 1 CP):** Coat a weapon, unarmed strikes, or `PB` ammo pieces with your chosen Blast Type (attacks deal your chosen Blast Type's damage type instead of their ordinary damage type): deal **`+1` Destruction Die** (`+2` at CL 10) and apply its secondary effect once per turn on a hit, and critical hits deal an extra **`+1d6`** (`+2d6` CL 5, `+3d6` CL 10, `+4d6` CL 15) damage of the chosen Blast Type.
 - **Returning Calamity (Reaction, +1 CP):** Trigger: Damaged by a visible creature in range. Fire a Dexterity-save *Destructive Blast* back at the attacker (half damage and no extra effect on a successful save).
 - **Ruin-Crossing Step:** Blast in a 10-ft × 5-ft line and teleport to the far end without Opportunity Attacks (**+1 CP** to extend up to your base blast range).
 
@@ -92,7 +92,7 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 ### Destructive Domain: Field of Falling Forms *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
 - *Destructive Blast* range increases by **`+30 feet`**; objects, Barriers, and Constructs inside **lose Resistance** to your Blast Type.
-- Enemies starting their turn inside take **`2` Destruction Dice** of your Blast Type (Constitution save for half) and suffer **`−1 AC`** until leaving.
+- Enemies starting their turn inside take **`4` Destruction Dice** of your Blast Type (`6` CL 15; Constitution save for half) and suffer **`−1 AC`** until leaving.
 
 ### Unmaking Pressure *(Blast Type)*
 **Prerequisite:** CL 10+ | **Die:** `d6` · **Type:** Force
@@ -124,7 +124,7 @@ Become an unstoppable storm of collapse:
 
 ### Destructive Domain: Court of the Last Impact & The Mountain Admits It Can Break
 **Prerequisite:** CL 15+
-- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents and take **`4` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
+- **Destructive Domain: Court of the Last Impact *(Domain Talent, Prereq: Field of Falling Forms, Action, 60-ft aura, Conc 1 min, 6 CP)*:** Expand your destructive field to 60 feet (`+60 ft` *Destructive Blast* range): apply **two Blast Types** simultaneously to every blast, enemies inside suffer **`−2` on saves** against Destruction talents and take **`7` Destruction Dice** at the start of each turn (Constitution save for half), and non-artifact structures and Barriers inside take **double damage**.
 - **The Mountain Admits It Can Break *(Siege Rite, 10 minutes)*:** Bombard a fortress wall, ship hull, mountain face, or sect Barrier to win a Cultivation Check and open a permanent structural breach.
 - **Calamity Without Ornament *(Blast Type Refinement, Prereq: Breaching Proof)*:** Increase the maximum permitted number of additional Destruction Dice on *Unadorned Ruin* by **`+1`**, and once per turn when *Unadorned Ruin* damages an object, structure, barrier, formation anchor, or constructed defense, ignore Resistance to Force damage from non-artifact sources.
 

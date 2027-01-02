@@ -1128,7 +1128,7 @@
     "of": [
      "PUPPETRY_BASE_THREAD_THE_OBJECT"
     ],
-    "from_cl": 17,
+    "from_cl": 15,
     "effects": [
      {
       "type": "displace_object",
@@ -1817,18 +1817,18 @@
     "dice_by_cl": [
      [
       1,
-      10,
+      9,
       2,
       8
      ],
      [
-      11,
-      16,
+      10,
+      14,
       3,
       8
      ],
      [
-      17,
+      15,
       99,
       4,
       8

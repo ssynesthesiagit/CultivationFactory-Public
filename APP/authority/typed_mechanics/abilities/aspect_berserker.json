@@ -382,7 +382,7 @@
      "applies_to": "target",
      "flat": 10,
      "inherit_damage_type": true,
-     "max_cl": 10,
+     "max_cl": 9,
      "on_hit_bonus": null
     },
     {
@@ -390,7 +390,7 @@
      "applies_to": "target",
      "flat": 15,
      "inherit_damage_type": true,
-     "min_cl": 11,
+     "min_cl": 10,
      "on_hit_bonus": null
     }
    ]

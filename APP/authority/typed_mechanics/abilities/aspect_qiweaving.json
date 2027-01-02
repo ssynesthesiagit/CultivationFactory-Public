@@ -281,18 +281,18 @@
            ],
            [
             5,
-            10,
+            9,
             2,
             8
            ],
            [
-            11,
-            16,
+            10,
+            14,
             3,
             8
            ],
            [
-            17,
+            15,
             40,
             4,
             8
@@ -992,11 +992,11 @@
    "add_range_ft_by_cl": [
     [
      1,
-     10,
+     9,
      30
     ],
     [
-     11,
+     10,
      40,
      60
     ]
@@ -1062,7 +1062,7 @@
       "states": [
        "not marked pb Drained Current"
       ],
-      "min_cl": 11,
+      "min_cl": 10,
       "effects": [
        {
         "type": "spend_resource",
@@ -1079,7 +1079,7 @@
          "amount": 24
         },
         "stacking": "PB",
-        "min_cl": 11
+        "min_cl": 10
        }
       ]
      }
@@ -1497,11 +1497,11 @@
       "duration_by_cl": [
        [
         1,
-        10,
+        9,
         "until_start_of_your_next_turn"
        ],
        [
-        11,
+        10,
         40,
         "until_end_of_your_next_turn"
        ]
@@ -2267,11 +2267,11 @@
      "duration_by_cl": [
       [
        1,
-       10,
+       9,
        "until_start_of_your_next_turn"
       ],
       [
-       11,
+       10,
        40,
        "until_end_of_your_next_turn"
       ]
@@ -2301,11 +2301,11 @@
         "duration_by_cl": [
          [
           1,
-          10,
+          9,
           "until_start_of_your_next_turn"
          ],
          [
-          11,
+          10,
           40,
           "until_end_of_your_next_turn"
          ]
@@ -2488,18 +2488,18 @@
        ],
        [
         5,
-        10,
+        9,
         2,
         10
        ],
        [
-        11,
-        16,
+        10,
+        14,
         3,
         10
        ],
        [
-        17,
+        15,
         40,
         4,
         10
@@ -2654,18 +2654,18 @@
          ],
          [
           5,
-          10,
+          9,
           2,
           8
          ],
          [
-          11,
-          16,
+          10,
+          14,
           3,
           8
          ],
          [
-          17,
+          15,
           40,
           4,
           8

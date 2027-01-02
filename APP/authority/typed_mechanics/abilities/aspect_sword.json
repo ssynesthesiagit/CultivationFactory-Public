@@ -134,18 +134,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         1,
         8
        ],
        [
-        11,
-        16,
+        10,
+        14,
         2,
         8
        ],
        [
-        17,
+        15,
         40,
         3,
         8
@@ -636,12 +636,12 @@
       "dice_by_cl": [
        [
         10,
-        16,
+        14,
         8,
         8
        ],
        [
-        17,
+        15,
         40,
         10,
         8
@@ -753,12 +753,26 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 5,
          "sides": 8
         },
         "damage_types": [
          "slashing",
          "force"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          5,
+          8
+         ],
+         [
+          15,
+          40,
+          7,
+          8
+         ]
         ]
        }
       ],
@@ -1519,9 +1533,9 @@
       "type": "damage",
       "applies_to": "creatures_in_area",
       "dice": {
-       "count": 4,
+       "count": 6,
        "count_formula": null,
-       "sides": 6,
+       "sides": 8,
        "bonus": null,
        "bonus_formula": null
       },
@@ -1538,22 +1552,22 @@
       "duration": "instant",
       "dice_by_cl": [
        [
-        7,
-        10,
-        4,
-        6
-       ],
-       [
-        11,
-        16,
+        1,
+        9,
         6,
-        6
+        8
        ],
        [
-        17,
-        40,
+        10,
+        14,
         8,
-        6
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
        ]
       ]
      },
@@ -2005,7 +2019,7 @@
           "dice": {
            "bonus": null,
            "bonus_formula": null,
-           "count": 6,
+           "count": 7,
            "count_formula": null,
            "sides": 8
           },
@@ -3150,18 +3164,18 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         1,
         6
        ],
        [
-        11,
-        16,
+        10,
+        14,
         2,
         6
        ],
        [
-        17,
+        15,
         40,
         3,
         6
@@ -3548,12 +3562,12 @@
       "dice_by_cl": [
        [
         1,
-        10,
+        9,
         1,
         8
        ],
        [
-        11,
+        10,
         40,
         2,
         8

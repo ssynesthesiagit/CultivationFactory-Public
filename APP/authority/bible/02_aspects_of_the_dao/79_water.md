@@ -44,12 +44,12 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 ## Mortal Realm Talents (CL 1+)
 
 - **Flowing Step *(Current)*:** Target **yourself** with *Return the Flow* to glide **10 feet** freely (no Opportunity Attacks from Soaked foes); stand from Prone for 0 movement in rain/mist/Basins.
-- **Wave Burst *(Action, 15-ft cone or 10-ft radius around a Basin, 0 CP)*:** Str save (`2d6` Bludgeoning, `3d6` CL 5, `5d6` CL 11; half on save) + pushed **10 feet** + **Soaked**.
+- **Wave Burst *(Action, 15-ft cone or 10-ft radius around a Basin, 0 CP)*:** Str save (`2d6` Bludgeoning, `3d6` CL 5, `5d6` CL 10; half on save) + pushed **10 feet** + **Soaked**.
 - **Cleansing Water *(Action, 30 ft, 0 CP)*:** Wash 1 ally—extinguish fire/acid, end **Poisoned** (ordinary) or **Blinded** (grit/smoke), or grant Advantage on its next Con save.
 - **Mist Veil *(Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP)*:** Evaporate a Basin/Source into **Lightly Obscured** (Heavily Obscured at center) cool mist—you see clearly through your own mist.
 - **Water Breathing & Drinking the Rain *(0 CP)*:** Grant up to `PB` allies **Water Breathing** and Swim Speed equal to Walking Speed for 1 hour; purify tainted water and survive effortlessly on rain/dew.
 - **Pull of the River *(Current)*:** Double *Water Lash* push/pull distance to **10 feet** (`15 ft` vs Soaked targets).
-- **Cutting Current *(Pressure, 0 CP on Water hit)*:** Convert water into a razor hydro-jet adding **`+1d8` Slashing** (`+2d8` CL 11) and dealing **double damage to objects and stone**.
+- **Cutting Current *(Pressure, 0 CP on Water hit)*:** Convert water into a razor hydro-jet adding **`+1d8` Slashing** (`+2d8` CL 10) and dealing **double damage to objects and stone**.
 - **Still Surface Method *(Mist)*:** Turn a still pool into a clear scrying mirror (`120-ft` reflection sight) and grant Advantage on Stealth/Calm checks beside water.
 
 ---
@@ -59,12 +59,12 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 ### Living Current & Water Pressure
 **Prerequisite:** CL 5+
 - **Living Current *(Realm Evolution)*:** Originate *Water Lash* from **any Basin or Current within 60 feet**, move Basins **20 feet** with *Return the Flow*, and gain **`+1` max Created Water Basin**.
-- **Water Shield *(Reaction when you/ally within 30 ft is hit, 1 CP)*:** Reduce triggering damage by **`2d8 + key mod`** (`3d8` CL 11, `4d8` CL 17), grant **Fire Resistance** until your next turn, and push an adjacent melee attacker **10 feet**.
+- **Water Shield *(Reaction when you/ally within 30 ft is hit, 1 CP)*:** Reduce triggering damage by **`2d8 + key mod`** (`3d8` CL 10, `4d8` CL 15), grant **Fire Resistance** until your next turn, and push an adjacent melee attacker **10 feet**.
 - **Crushing Current *(Action, 60 ft, 0 CP)*:** Target 1 Soaked foe or enemy in your Basin: Str save (`4d8` Bludgeoning, half on save) + **Restrained** by spiraling water pressure (repeat Str save at end of turn).
-- **Restorative Waters *(Action, 30 ft, 1 CP)*:** Heal an ally **`3d8 + key mod` HP** (`5d8` CL 11, `7d8` CL 17); end Poisoned, Blinded, Burning or Deafened.
-- **Water Whip *(Bonus Action, 30 ft, 1 CP)*:** Lash a foe for **`2d6 + key mod` Slashing/Bludgeoning** + Str save or knocked **Prone** or pulled **15 feet**.
+- **Restorative Waters *(Action, 30 ft, 1 CP)*:** Heal an ally **`3d8 + key mod` HP** (`5d8` CL 10, `7d8` CL 15); end Poisoned, Blinded, Burning or Deafened.
+- **Water Whip *(Bonus Action, 30 ft, 1 CP)*:** Lash a foe for **`3d6 + key mod` Slashing/Bludgeoning** (`5d6` CL 10, `7d6` CL 15) + Str save or knocked **Prone** or pulled **15 feet**.
 - **River Passage *(Action, 10 min, 0 CP)*:** Part shallow water or surf a rapid current—allies travel at **+20 ft Speed** along rivers/coastlines and ignore water Difficult Terrain.
-- **Pressure Lance *(Action, 90-ft line × 5 ft wide, 1 CP)*:** High-pressure hydro-beam: Dex save (`5d8` Piercing/Bludgeoning, `7d8` CL 11, `9d8` CL 17; half on save) + **double damage to Barriers and structures**.
+- **Pressure Lance *(Action, 90-ft line × 5 ft wide, 1 CP)*:** High-pressure hydro-beam: Dex save (`5d8` Piercing/Bludgeoning, `7d8` CL 10, `9d8` CL 15; half on save) + **double damage to Barriers and structures**.
 - **Mirror-Water Reply *(Reaction, 1 CP)*:** Turn a ranged attack or lone technique back at its source (opposed Cultivation Check). On a miss, shift either party 10 ft or Soak the attacker for Advantage on the next attack.
 - **Drown the Flame *(0 CP on Basin/Current create or move, or Reaction)*:** Extinguish ordinary flames automatically and contest magical flames or a non-Secret Fire spell/hazard in a **20-ft radius** (`4d8` steam scalding to Fire elementals/casters).
 - **The Pool Counts Feet *(Action, Range: 60 ft, Area: 20-ft radius, Duration: Concentration, up to 1 minute, Cost: 3 CP)*:** You spread a sheet of water over the ground around a point in range. While touching the sheet, you and your allies pinpoint every creature touching the same sheet, even in darkness or while it is Hidden or Invisible. A creature that leaves the water stops making ripples immediately.
@@ -78,7 +78,7 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 A translucent knee-deep spiritual sea washes over 60 feet:
 - Maintain **`+1` extra Basin/Current**, originate *Water Lash* from **anywhere inside the Domain**, and trigger **Return the Flow once per turn for 0 Bonus Actions**.
 - Allies inside gain **Fire Resistance**, `+10 ft` Speed, and ignore water Difficult Terrain.
-- Enemies inside are automatically **Soaked**, treat the floor as **Difficult Terrain**, and take **`3d8` Bludgeoning/Cold** crushing surf on failed Str saves at turn start.
+- Enemies inside are automatically **Soaked**, treat the floor as **Difficult Terrain**, and take **`4d8` Bludgeoning/Cold** (`6d8` CL 15) crushing surf on failed Str saves at turn start.
 
 ### Core Oceanic Arts
 **Prerequisite:** CL 10+

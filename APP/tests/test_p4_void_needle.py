@@ -122,7 +122,7 @@ def test_option_isolation_save_order_and_reload(tmp_path, monkeypatch, pressure,
             {"ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"}] == [
                 "ATTACK_ROLLED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "DAMAGE_ROLLED", "DAMAGE_COMMITTED", "SAVE_ROLLED"]
     # Owner 2026-09-30: Void Needle's main hit adds the Path key modifier (+2 here); Nullifying Strike does not.
-    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["3d8+2", "2d6+0"]
+    assert [e["payload"]["expression"] for e in events if e["event_type"] == "DAMAGE_ROLLED"] == ["3d8+2", "3d6+0"]
     save_index = next(i for i, e in enumerate(events) if e["event_type"] == "SAVE_ROLLED")
     applied = [(i, e["payload"]["condition_id"]) for i, e in enumerate(events) if e["event_type"] == "CONDITION_APPLIED"]
     assert ("condition:typed.hollowed" in conditions) == failed
@@ -144,7 +144,7 @@ def test_critical_hit_bonus_dice_and_flat_damage_survive_table_reload(tmp_path, 
     events, _, _ = cast(tmp_path, monkeypatch, "Empty Vitality",
                        critical=critical, ruin=True)
     rolls = [e["payload"] for e in events if e["event_type"] == "DAMAGE_ROLLED"]
-    expected = ["2d10+2", "4d10+0", "4d6+0"] if critical else ["1d10+2", "2d10+0", "2d6+0"]
+    expected = ["2d10+2", "4d10+0", "6d6+0"] if critical else ["1d10+2", "2d10+0", "3d6+0"]
     assert [r["expression"] for r in rolls] == expected
     assert [bool(r.get("critical")) for r in rolls] == [critical] * 3
     # Both flat packets (Centerline Impact and Breaking Knuckle) remain +PB.

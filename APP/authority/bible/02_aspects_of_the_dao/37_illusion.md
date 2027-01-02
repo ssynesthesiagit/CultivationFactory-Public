@@ -89,13 +89,13 @@ Give an illusion lethal psychic weight: enemies entering or starting their turn 
 ### Illusion Domain: Court of False Premises *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
 - Reshape the 30-ft court's appearance (mirrors, phantom army, false hall); allies gain **`+2 AC`** from shifting afterimages and Advantage on Stealth/Deception.
-- Enemies starting their turn inside save (Wisdom) or take **`3d8` Psychic damage**, gain a **False Premise**, and suffer **Disadvantage** on Investigation/Perception inside (half damage on success).
+- Enemies starting their turn inside save (Wisdom) or take **`5d8` Psychic damage** (`7d8` CL 15), gain a **False Premise**, and suffer **Disadvantage** on Investigation/Perception inside (half damage on success).
 
 ### Phantom Prison, Illusory Army & Consensus Lie
 **Prerequisite:** CL 10+ | **Action** | **Duration:** Concentration, up to 1 minute
-- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`6d8` Psychic**, Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `3d8` Psychic). **Success** = half initial damage.
-- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`4d8` Psychic** and suffer **Disadvantage** on attacks until leaving (half damage on success).
-- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`4d8` Psychic**, share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
+- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`7d8` Psychic** (`9d8` CL 15), Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `3d8` Psychic). **Success** = half initial damage.
+- **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`5d8` Psychic** (`7d8` CL 15) and suffer **Disadvantage** on attacks until leaving (half damage on success).
+- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`7d8` Psychic** (`9d8` CL 15), share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
 
 ### High-Tier Glamers & Control
 **Prerequisite:** CL 10+

@@ -90,7 +90,7 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
         group = "Desert dead"
     if divine:
         group, least, strength = f"Divine beast of {divine['aspect']}", divine["source_cl"], f"CL {divine['source_cl']}"
-    return {"path": group, "paths": [group], "cultivation_level": max(cl, least),
+    return {"path": group, "paths": [group], "cultivation_level": max(cl + beast.worth(template), least),
             "line": " · ".join([strength, group, *([template["name"]] if template else []), body["size"], f"{body['hp']}\u00a0HP", *([f"cultivates at CL {cl}"] if cl else [])])}
 
 

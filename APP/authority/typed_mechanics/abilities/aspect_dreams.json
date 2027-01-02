@@ -523,13 +523,27 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 5,
            "sides": 8
           },
           "damage_types": [
            "psychic"
           ],
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
          },
          {
           "type": "condition",
@@ -867,11 +881,25 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 5,
+       "count": 7,
        "sides": 8
       },
       "damage_types": [
        "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
       ]
      },
      {
@@ -1711,7 +1739,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
@@ -1719,21 +1747,21 @@
         ],
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          4,
+          6,
           8
          ],
          [
           15,
           40,
-          5,
+          8,
           8
          ]
         ]
@@ -1774,7 +1802,7 @@
         "type": "damage",
         "applies_to": "target",
         "dice": {
-         "count": 3,
+         "count": 4,
          "sides": 8
         },
         "damage_types": [
@@ -1782,21 +1810,21 @@
         ],
         "dice_by_cl": [
          [
-          5,
+          1,
           9,
-          3,
+          4,
           8
          ],
          [
           10,
           14,
-          4,
+          6,
           8
          ],
          [
           15,
           40,
-          5,
+          8,
           8
          ]
         ]
@@ -2022,7 +2050,27 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",

@@ -31,7 +31,7 @@ Gain proficiency with **shortswords, longswords, and greatswords** (if already p
 
 ### Sword in Hand — Sword Intent Strike
 **Action** *(replaces 1 attack of the Attack action)* | **Range:** Sword Reach | **Cost:** 0 CP
-Make a Sword weapon attack dealing normal weapon damage **`+1d8` Slashing or Force** (`+2d8` CL 11, `+3d8` CL 17; once per turn) and applying **Sword Intent** until the start of your next turn.
+Make a Sword weapon attack dealing normal weapon damage **`+1d8` Slashing or Force** (`+2d8` CL 10, `+3d8` CL 15; once per turn) and applying **Sword Intent** until the start of your next turn.
 
 ### Sword Beyond Hand — Sword Qi Wave
 **Action** | **Range:** 60 ft | **Cost:** 0 CP
@@ -53,7 +53,7 @@ Launch a gleaming crescent of condensed Sword Qi (ranged **Cultivation Attack**)
 - **Flying Sword Technique *(Flying-Sword, Bonus Action, 30 ft, Conc 1 min, 2 CP)*:** Conjure/levitate **1 Flying Sword** (`AC 15`, `2 × CL` HP, Fly 40 ft); Bonus Action each turn to move and slash (`1d8 + key mod` Slashing/Force + **Sword Intent**).
 - **Returning Sword *(Flying-Sword)*:** Snap a thrown or Flying Sword straight back to your hand (or hover it within 30 ft) at turn end for 0 actions.
 - **Edge Against Edge *(Hand, 1/round)*:** Gain **`+1 AC`** against melee attacks from Sword-Intent foes; if they miss, shift **5 feet** freely.
-- **Sword-Qi Infusion *(Sword-Qi, Bonus Action, Conc 1 min, 1 CP)*:** Infuse your Sword—1/turn hits count as magical, apply **Sword Intent**, and add **`+1d6` Slashing/Force** (`2d6` CL 11, `3d6` CL 17).
+- **Sword-Qi Infusion *(Sword-Qi, Bonus Action, Conc 1 min, 1 CP)*:** Infuse your Sword—1/turn hits count as magical, apply **Sword Intent**, and add **`+1d6` Slashing/Force** (`2d6` CL 10, `3d6` CL 15).
 
 ---
 
@@ -73,7 +73,7 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 - **Iron Sword Body *(Body Refining, CL 5+)*:** Use **your Body Refining key ability** for Sword attacks, damage, and DCs, spend **Stamina**, gain **`+1 AC`**, and Advantage vs Disarm.
 - **Sword-Qi Step *(Sword-Qi, Bonus Action, 30 ft, 2 CP/Stamina)*:** Flash like a flying blade across occupied spaces (no Opportunity Attacks)—ending adjacent to a Sword-Intent foe grants **Advantage** on your next Sword attack.
 - **Thousand Sword Formation *(Prereq: Flying Sword Technique, CL 7+, Action, Conc 1 min, 5 CP)*:** Manifest **`1 + PB/2`** (max **4**) Flying Swords—Bonus Action commands **2 Swords** to move and attack (`2d8 + key mod` each; uncommanded swords orbit you granting **`+1 AC`**).
-- **Sword-Rain Descent *(Prereq: Flying Sword Technique, CL 7+, Action, 90 ft, 15-ft radius, 4 CP)*:** Dex save (`4d6` Slashing/Force, `6d6` CL 11, `8d6` CL 17; half on save) + **Sword Intent**.
+- **Sword-Rain Descent *(Prereq: Flying Sword Technique, CL 7+, Action, 90 ft, 15-ft radius, 4 CP)*:** Dex save (`6d8` Slashing/Force, `8d8` CL 10, `10d8` CL 15; half on save) + **Sword Intent**.
 
 ---
 
@@ -87,8 +87,8 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 ### Core Sword Souls & Crescents
 **Prerequisite:** CL 10+
 - **Sword Soul *(Prereq: Flying Sword Technique, Heart of the Sword, Bonus Action, Conc 10 min, 6 CP)*:** Awaken a semi-sentient **Sword Soul** (`AC 15 + PB`, `5 × CL` HP, Fly 50 ft, Bonus Action attack **`3d8 + key mod` Slashing, Force, or Psychic** + Sword Intent, can guard allies for `+2 AC`).
-- **Heaven-Cutting Crescent *(Action, 120-ft line × 5 ft wide, 6 CP/Stamina)*:** Dex save (`8d8` Slashing/Force, `10d8` CL 17; half on save) + **Sword Intent**; strip 1 ordinary defensive stance or Barrier from 1 failed target, and its **ordinary Resistance to Slashing damage does not apply** to your Sword talents until the start of your next turn.
-- **Sword Prison *(Prereq: Thousand Sword Formation, Action, 90 ft, Conc 1 min, 6 CP)*:** Dex save or **Speed 0**, **no Reactions**, and **`3d8` Slashing/Force** at start of each turn (repeat Dex save at end of turn; half Speed on initial save).
+- **Heaven-Cutting Crescent *(Action, 120-ft line × 5 ft wide, 6 CP/Stamina)*:** Dex save (`8d8` Slashing/Force, `10d8` CL 15; half on save) + **Sword Intent**; strip 1 ordinary defensive stance or Barrier from 1 failed target, and its **ordinary Resistance to Slashing damage does not apply** to your Sword talents until the start of your next turn.
+- **Sword Prison *(Prereq: Thousand Sword Formation, Action, 90 ft, Conc 1 min, 6 CP)*:** Dex save or **Speed 0**, **no Reactions**, and **`5d8` Slashing/Force** (`7d8` CL 15) at start of each turn (repeat Dex save at end of turn; half Speed on initial save).
 
 ---
 
@@ -105,7 +105,7 @@ A corona of white-gold Sword Intent cuts the air around every motion:
 ### Sovereign Sword Arts
 **Prerequisite:** CL 15+
 - **One Sword, Ten Thousand Cuts *(Action, Reach or 90-ft Sword Qi, 10 CP/Stamina, 1/LR)*:** Target 1 Sword-Intent foe—make 1 attack: **Hit** = **`14d10 + weapon/mod` Slashing or Force** and choose **two** until your next turn (**no Reactions**, **Speed 0**, **no HP recovery**, or **Disadvantage on attacks**); **Miss** = **half damage** and choose **one** effect.
-- **Myriad Sword Procession *(Prereq: Thousand Sword Formation, Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Allies inside gain **Half Cover**, ignore debris Difficult Terrain, and shift 5 ft freely after hits; enemies entering or starting their turn inside take **`6d8` Slashing/Force** + **Sword Intent** (Dex save for half), and at the start of each of your turns choose one enemy inside bearing your Sword Intent to take **`2d8` Slashing or Force damage**.
+- **Myriad Sword Procession *(Prereq: Thousand Sword Formation, Action, 120 ft, 60-ft radius, Conc 1 min, 10 CP, 1/LR)*:** Allies inside gain **Half Cover**, ignore debris Difficult Terrain, and shift 5 ft freely after hits; enemies entering or starting their turn inside take **`7d8` Slashing/Force** + **Sword Intent** (Dex save for half), and at the start of each of your turns choose one enemy inside bearing your Sword Intent to take **`2d8` Slashing or Force damage**.
 - **Fatal Strike *(Prereq: Life-Severing Sword, on Sword hit vs Bloodied Sword-Intent foe, 8 CP/Stamina or Focus, 1/LR)*:** Add **`+8d10` Slashing or Force** + Con save or target **cannot regain HP, loses regeneration, and loses Reactions** until the end of your next turn.
 
 ---
@@ -137,7 +137,7 @@ Recall up to four of your Flying Swords in range. Each blade cuts `5d10` damage 
 
 ## Variant Scriptures
 
-- **Single Sword Scripture:** Max **1 Flying Sword** (cannot learn *Thousand Sword Formation* or *Myriad Sword Procession*); gain *Heart of the Sword* free at CL 5, Advantage vs Disarm with your bonded Sword, and **`+1d8`** (`+2d8` CL 11) 1/turn vs Sword-Intent foes.
+- **Single Sword Scripture:** Max **1 Flying Sword** (cannot learn *Thousand Sword Formation* or *Myriad Sword Procession*); gain *Heart of the Sword* free at CL 5, Advantage vs Disarm with your bonded Sword, and **`+1d8`** (`+2d8` CL 10) 1/turn vs Sword-Intent foes.
 - **Swordless Sword:** Trade *Sword Training*'s `+2` physical attack bonus to manifest magical **Sword-Qi longswords** at will on any attack (usable with all Hand talents; unlocks *Sword Beyond Hand* for Body Refiners with Stamina).
 - **Ten-Thousand Sword Controller:** Lose *Sword Drawing Stance*; gain *Flying Sword Technique* free, **`+30 ft` Flying Sword range**, shift 1 uncommanded sword 10 ft free each turn, and `-1 CP` on *Thousand Sword Formation*.
 

@@ -135,13 +135,13 @@ def test_printed_damage_tables_reach_the_engine(key,prefix,cl,dice):
 ZONES=[
     ('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field','Conductive Field',['2d6+2']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','Blackglass River',['7d6','2d6']),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['6d8']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['7d8']),
     ('tianxia.talent.magma.court_of_the_living_volcano_domain','Court of the Living Volcano',['3d8']),
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['4d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
     ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),
-    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['3d8']),
+    ('tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud','Iron Filings Cloud',['7d8']),
 ]
 
 
@@ -181,7 +181,7 @@ def test_an_eruption_bursts_at_once_and_keeps_erupting(key,name,later):
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',11,'6d6'),
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',5,'6d6'),
     ('tianxia.talent.magma.volcanic_control_siege_arts#lava_flow','Lava Flow',11,'8d6'),
-    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',10,'4d8'),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',10,'5d8'),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',10,'6d6'),
 ])
 def test_zone_damage_scales_at_lower_levels(key,prefix,cl,dice):
@@ -226,7 +226,7 @@ def test_molten_splash_deals_the_terrain_tick_and_cools_after_the_next_turn():
 
 
 @pytest.mark.parametrize('slug,prefix,dice',[
-    ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['2d8','2d8']),
+    ('tianxia.talent.magma.core_volcanic_cataclysms#magma_prison','Magma Prison',['4d8','4d8']),
 ])
 def test_prison_damage_waits_and_stops_after_its_shared_repeat_save(slug,prefix,dice):
     _,engine,me,foe=_fight(slug)
@@ -334,7 +334,7 @@ def test_flash_step_sets_thirty_feet_of_opportunity_free_movement():
 def test_lightning_chains_damages_and_restrains_its_target():
     _,engine,me,foe=_fight('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains')
     _cast(engine,'Lightning Chains',target_id=foe.entity_id)
-    assert _damage(engine)==['2d8+2'] and _conditions(foe,'restrained')
+    assert _damage(engine)==['7d8+2'] and _conditions(foe,'restrained')
 
 
 @pytest.mark.parametrize('dc,stunned',[(-50,False),(50,True)])

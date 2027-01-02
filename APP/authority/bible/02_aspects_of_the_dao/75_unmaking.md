@@ -54,7 +54,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 - **Ruin-Bitten Edge *(Channel)*:** Melee weapon *Ruin Channel* cuts target Speed by **5 feet** (`10 ft` if the weapon gains Crack).
 - **Black-Vein Palm *(Black Vein)*:** Internal *Ruin Channel* adds **`+1d8` Ruin** and chooses 1 secondary effect on hit: **no HP recovery**, **Disadvantage on next Con save**, or **no Reactions** until your next turn (+1 extra Strain on hit).
 - **Weapon Pays First *(Channel, 1/turn)*:** Take **`2 × PB`** irreducible Ruin self-damage to prevent an External Channel from gaining Crack.
-- **Splintering Trace *(Trace)*:** *Black Trace* adds **`+1d10` Ruin** (`+2d10` CL 11) against objects, armor, shields, Barriers, and Constructs (and lets you *Overdraw* a second time that turn for 2 Strain).
+- **Splintering Trace *(Trace)*:** *Black Trace* adds **`+1d10` Ruin** (`+2d10` CL 10) against objects, armor, shields, Barriers, and Constructs (and lets you *Overdraw* a second time that turn for 2 Strain).
 - **Bitter Release *(Overdraw)*:** Add **`+PB`** to Overdraw bonus damage (**`+2 × PB`** against Bloodied, Restrained, Stunned, or Reaction-less targets).
 - **Wound That Refuses *(Execution)*:** Targets damaged by *Ruin Channel* or *Black Trace* **cannot regain HP** until the start of your next turn (extends through end of next turn on consecutive hits).
 - **Ruin Sheath Method *(Channel)*:** *Ruin Channel* lasts through the **end of your next turn**; if unused when it expires, pay 1 Crack or 1 Strain instead of taking its unspent **Ruin self-damage (`PB`)**.

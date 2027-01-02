@@ -2974,11 +2974,25 @@
           "type": "damage",
           "applies_to": "target",
           "dice": {
-           "count": 3,
+           "count": 4,
            "sides": 8
           },
           "damage_types": [
            "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            14,
+            4,
+            8
+           ],
+           [
+            15,
+            40,
+            6,
+            8
+           ]
           ]
          },
          {
@@ -5197,6 +5211,26 @@
           },
           "damage_types": [
            "bludgeoning"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            6
+           ],
+           [
+            10,
+            14,
+            5,
+            6
+           ],
+           [
+            15,
+            40,
+            7,
+            6
+           ]
           ]
          },
          {

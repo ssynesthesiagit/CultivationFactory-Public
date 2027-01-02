@@ -27,7 +27,7 @@
 
 ### Gather Sand
 **Action** *(or Bonus Action for 1 CP at CL 5+)* | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** 0 CP *(from Sand Source)* or 1 CP *(conjured anywhere)*
-Raise **2 contiguous 5-foot squares** (`4 squares` CL 5, `6 squares` CL 11, `8 squares` CL 17) of **Shallow Sand Terrain**.
+Raise **2 contiguous 5-foot squares** (`4 squares` CL 5, `6 squares` CL 10, `8 squares` CL 15) of **Shallow Sand Terrain**.
 
 ### Scouring Hand
 **Action** | **Range:** 60 ft | **Cost:** 0 CP
@@ -45,11 +45,11 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 - **Dust Veil *(Bonus Action, 0 CP)*:** Stir one Sand Terrain area into **lightly obscured** haze (or **heavily obscured** if Storming) until your next turn.
 - **Grit in the Eyes *(0 CP on failed Scouring Hand)*:** Force a Con save or target is **Blinded** until the start of your next turn.
 - **Loose Footing *(Reaction when enemy enters your Sand Terrain, 0 CP)*:** Dex save or the enemy falls **Prone**.
-- **Dune Bank *(Reaction when you/ally within 5 ft of Sand Terrain is attacked, 0 CP)*:** Grant **Half Cover** (`+2 AC`; **Three-Quarters Cover** `+5 AC` at CL 11 in Deep/Storming Sand) against the triggering attack.
+- **Dune Bank *(Reaction when you/ally within 5 ft of Sand Terrain is attacked, 0 CP)*:** Grant **Half Cover** (`+2 AC`; **Three-Quarters Cover** `+5 AC` at CL 10 in Deep/Storming Sand) against the triggering attack.
 - **Sand Drag *(Action, 60 ft, 0 CP)*:** Str/Dex save or drag an enemy on Sand Terrain **10 feet** along your sand (**Buried** if ending in Deep Sand).
 - **Sand Shell *(Bonus Action, 1 min, 1 CP)*:** Gain **`PB + key mod` Temp HP**; while any remain, melee attackers take **`PB` Slashing** (1/round).
 - **Track-Speaking Sand *(Action, 0 CP)*:** Read footprints and disturbances in sand/dust—ask 1 concrete question about recent passage, weight, direction, or hidden tracks.
-- **Sand Step & Dune Slide:** Ignore sand/dust Difficult Terrain and Opportunity Attacks on your Sand Terrain have Disadvantage; **Dune Slide (Bonus Action, 0 CP)** lets you surf **10 feet** (`15 ft` CL 5, `20 ft` CL 11, `30 ft` CL 17) across sand without Opportunity Attacks.
+- **Sand Step & Dune Slide:** Ignore sand/dust Difficult Terrain and Opportunity Attacks on your Sand Terrain have Disadvantage; **Dune Slide (Bonus Action, 0 CP)** lets you surf **10 feet** (`15 ft` CL 5, `20 ft` CL 10, `30 ft` CL 15) across sand without Opportunity Attacks.
 - **Abrading Ward:** Hostile creatures starting their turn on your Sand Terrain automatically take **`PB` Slashing** (1/round).
 - **Hidden Cache of Grains:** Keep a prepared sand gourd/pouch on your person so you **always count as having a Sand Source** for Mortal Sand talents.
 
@@ -64,8 +64,8 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 
 ### Glass, Burial & Mirage Arts
 **Prerequisite:** CL 5+
-- **Sand Coffin *(Action, 60 ft, 1 CP)*:** Target 1 **Buried** foe: Str/Con save or **Restrained** and **cannot speak/use Verbal components** until the end of your next turn (`+2d8` Bludgeoning crush).
-- **Sand Needle Volley *(Action, 90 ft, 1 CP)*:** Target up to **3 enemies** within 10 feet of Sand Terrain: Dex save (`3d8` Piercing, half on save; `5d8` CL 10) + `-10 ft` Speed until your next turn.
+- **Sand Coffin *(Action, 60 ft, 1 CP)*:** Target 1 **Buried** foe: Str/Con save or **Restrained** and **cannot speak/use Verbal components** until the end of your next turn (`+3d8` Bludgeoning crush, `5d8` CL 10, `7d8` CL 15).
+- **Sand Needle Volley *(Action, 90 ft, 1 CP)*:** Target up to **3 enemies** within 10 feet of Sand Terrain: Dex save (`3d8` Piercing, half on save; `5d8` CL 10, `7d8` CL 15) + `-10 ft` Speed until your next turn.
 - **Glass Edge Scripture:** Your Scouring talents may deal **Slashing or Piercing**; damaging a Buried foe coats it in razor glass so its first 5+ ft move deals **`PB + key mod` Piercing**.
 - **Dune Wall *(Action, 60 ft, 30 ft long × 10 ft high, Conc 1 min, 1 CP)*:** Packed dune granting **Three-Quarters Cover** whose spaces count as Deep Sand Terrain.
 - **Desert Skin Method *(Bonus Action, 1 min, 1 CP)*:** Gain **Fire Resistance** and Advantage vs Exhaustion. Ignore Sand Terrain.
@@ -80,16 +80,16 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 ### Court of Ten Thousand Dunes *(Domain)*
 **Prerequisite:** CL 10+ | **Action** | **30-ft Emanation** | **Duration:** 1 minute | **Cost:** 3 CP | **1/Short Rest**
 A moving desert court of singing dunes and mirages surrounds you:
-- Every ground square inside becomes **Shallow Sand Terrain** for enemies; as a **Bonus Action** each turn, upgrade up to `PB` squares to **Deep** or **Storming Sand** and deal **`2d8` Slashing** to enemies inside.
+- Every ground square inside becomes **Shallow Sand Terrain** for enemies; as a **Bonus Action** each turn, upgrade up to `PB` squares to **Deep** or **Storming Sand** and deal **`4d8` Slashing** (`6d8` CL 15) to enemies inside.
 - You and chosen allies gain **Half Cover** from drifting haze and ignore Difficult Terrain inside.
 
 ### Core Dune & Glass Arts
 **Prerequisite:** CL 10+
-- **Dune Sea Advance *(Bonus Action, 90 ft, 1 CP)*:** Surge up to **6 Sand Terrain squares** **30 feet** through enemies—Str save or **`3d8` Bludgeoning/Slashing** + pushed **10 feet** + **Buried**.
+- **Dune Sea Advance *(Bonus Action, 90 ft, 1 CP)*:** Surge up to **6 Sand Terrain squares** **30 feet** through enemies—Str save or **`4d8` Bludgeoning/Slashing** (`6d8` CL 15) + pushed **10 feet** + **Buried**.
 - **Glass Prison *(Action, 60 ft, Conc 1 min, 2 CP)*:** Flash-fuse sand around a Buried/Deep-Sand target: Dex save or **Restrained** inside razor glass, taking **`3d8` Piercing damage (minimum `CL` Piercing, no save)** at the start of each turn and the first time each turn it attacks, casts, or attempts to escape (AC 15, `8 × CL` HP to shatter).
 - **Erosion Scripture *(Action, 90 ft, 2 CP)*:** Grind stone, armor, weapons, or Barriers—deal **`6d8` Slashing** (double vs structures/Barriers, ignoring nonmagical Resistance), corrode an enemy's armor/shield by **`-2 AC`** until the end of your next turn (Con save), OR use **Anchor Scour** (roll a Cultivation Check against a formation anchor, Barrier surface, or ongoing terrain effect; on a success, suppress one 5-foot section or one minor anchor benefit until the start of your next turn).
 - **Sand Clone Decoy *(Bonus Action, 1 CP)*:** On the first miss against you before your turn, burst into **Storming Sand** in your space and shift **15 feet** freely.
-- **Devouring Dune Mouth *(Action, 90 ft, 15-ft radius, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Str save or are pulled **10 feet** inward, **Buried**, and take **`4d8` Bludgeoning**; as a **Bonus Action** each turn while active, compress the dune to force every Buried enemy inside to repeat the Str save or take **`3d8` Bludgeoning**.
+- **Devouring Dune Mouth *(Action, 90 ft, 15-ft radius, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Str save or are pulled **10 feet** inward, **Buried**, and take **`4d8` Bludgeoning**; as a **Bonus Action** each turn while active, compress the dune to force every Buried enemy inside to repeat the Str save or take **`5d8` Bludgeoning** (`7d8` CL 15).
 - **Sand Memory Witness *(10-min Ritual, 1 CP)*:** Ask up to **3 questions** about physical events that disturbed a 30-ft cube of sand/dust within the last 24 hours.
 - **Glass Mirage Reflection *(Reaction, 2 CP)*:** When targeted by an attack/single-target technique near Sand Terrain, Wis save or the attack strikes a mirage 10 feet away and **misses automatically**.
 
@@ -144,7 +144,7 @@ Grind the prison back to sand. Enemies within 30 feet of the prisoner make a **C
 ## Variant Scriptures
 
 - **Gourd-Bound Sand Scripture:** Must carry your prepared sand gourd/urn to spend CP or conjure sand; gain *Hidden Cache of Grains* free and **+2 Sand Terrain squares** on every *Gather Sand*.
-- **Dry-Basin Scripture:** Cannot conjure sand where no Sand Source exists; gain **+1 Sand Terrain square** (`+2` at CL 11) and **`+PB` damage** on *Scouring Hand* when drawing from real earth/sand.
+- **Dry-Basin Scripture:** Cannot conjure sand where no Sand Source exists; gain **+1 Sand Terrain square** (`+2` at CL 10) and **`+PB` damage** on *Scouring Hand* when drawing from real earth/sand.
 - **Mercy of the Open Dune:** Cannot Restrain/suffocate living foes with Burial; gain *Dust Veil* free (allies inside shift 5 ft freely) and can preserve Buried allies safely.
 - **Glass-Blood Scripture:** 1 square of every CP-created Sand Terrain becomes hazardous glass hurting *anyone* entering it (`PB` Piercing); gain *Glass Edge Scripture* free and `+PB` damage on glass hits.
 - **Wandering-Dune Scripture:** Your Sand Terrain must move at least 5 feet every turn or vanish; gain *Dune Slide* free and shift **5 feet** freely once per round after moving sand.
