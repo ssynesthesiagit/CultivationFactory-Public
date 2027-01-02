@@ -2,6 +2,7 @@
 from unittest.mock import patch
 
 from combat import giving, needle, save_context, typed_reactions
+from combat.choice_presentation import space_choice
 from tests import h1_support
 from tests.foundation_fight import ALLY, FOE, Fight, picking, ready, script, use
 
@@ -61,6 +62,23 @@ def test_shelter_growth_and_beat_after_a_gift():
         assert fight.ally.current_hp > 8
         assert any(c.data.get("rule", {}).get("next_near_source") == 5 for c in fight.ally.conditions.values())
         assert fight.me.turn_flags["typed_once_turn:donation"]
+
+
+def test_a_step_offered_beside_another_benefit_is_picked_on_the_map():
+    fight = fighter("vitality", 10, "lend_breath")
+    # A patient who flies and climbs reaches a square two ways: each way keeps its square.
+    fight.ally.fly_speed_ft = 30
+    fight.e._apply_condition(fight.ally, "condition:test.air", "test", ALLY, expires_on="UNTIL_REMOVED",
+                             data={"climb_virtual_wall": True, "climb_speed_ft": 30, "climb_without_check": True})
+    with patch.object(fight.e, "_reaction_decision", wraps=fight.e._reaction_decision) as requests:
+        play(fight, "Lend Breath: Restore Pulse", ALLY)
+    asked = next(call.kwargs["context"] for call in requests.call_args_list
+                 if "Advantage" in call.kwargs.get("context", {}).get("needle_options", ()))
+    prompt = {"title": "Next beat", "reaction": "Next beat", "choice": {
+        "allow_decline": True, "options": [{"id": key, "label": key} for key in asked["needle_options"]]}}
+    choice = space_choice(prompt, {"reactor_id": ALLY, "choice_trigger": asked}, fight.e)["choice"]
+    assert [option["id"] for option in choice["options"] if "cell" not in option] == ["Advantage"]
+    assert len(choice["map_pick"]["cells"]) == len(choice["options"]) - 1 > 5
 
 
 def test_blood_payment_can_trade_the_beat_for_one_strike():

@@ -1885,6 +1885,8 @@ function pendingChoiceText() {
   return "";
 }
 
+const severalHeights = rows => new Set(rows.map(row => row.cell.z || 0)).size > 1;
+
 // A choice whose options are places is answered by clicking a square on the main map, never from a list. This is the point-placement picker Darkness and the area placements already use:
 // the legal squares light up, the click answers, Esc (or Cancel) keeps you where you are. The engine still owns
 // the squares and the answer binding -- choice.map_pick only says how to ask.
@@ -1933,8 +1935,9 @@ function mapPickContext(prompt) {
   const who = cleanRules(prompt.reactor || ""), doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
   const cost = cleanRules(costNow(prompt)), pick = prompt.choice?.map_pick || {};
   return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || prompt.choice?.prompt || ""),
-    cleanRules(pick.instruction || "") || "Choose a highlighted square on the map.",
-    [...app.mapPick.altitudes.values()].some(rows => rows.length > 1) && "Then you choose the height."].filter(Boolean).join("\n");
+    cleanRules(pick.instruction || "") || (prompt.choice.options.some(option => !option.cell)
+      ? "Choose a highlighted square on the map, or a button here." : "Choose a highlighted square on the map."),
+    [...app.mapPick.altitudes.values()].some(severalHeights) && "Then you choose the height."].filter(Boolean).join("\n");
 }
 
 function mapPickMore(prompt) {
@@ -2031,7 +2034,7 @@ function answerMapPick(cell, targetId = null) {
   if (heights.length > 1 || heights.some(row => /Also hits:|You can include:/.test(row.label || ""))) {
     if (pick.choosingHeight) return false;
     pick.choosingHeight = true;
-    showChoiceDialog({...pick.prompt, title: heights.length > 1 ? 'Choose the height for this square' : 'Confirm this square',
+    showChoiceDialog({...pick.prompt, title: severalHeights(heights) ? 'Choose the height for this square' : heights.length > 1 ? 'Choose what to do on this square' : 'Confirm this square',
       choice: {...pick.prompt.choice, map_pick: null, space_map: null, minimum: 1, maximum: 1,
         options: heights.map(row => ({...row,
           label: row.label || (row.cell.z ? `${row.cell.z * 5} feet above ground` : 'At ground level')}))}})

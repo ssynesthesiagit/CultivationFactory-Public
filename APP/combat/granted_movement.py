@@ -1226,8 +1226,8 @@ def step_choices(ctx, mover, option, **fields):
     paths = {}
     _rider_step(replace(ctx, actor=mover), {**step, "offer": paths})
     choices = []
-    for key, label in paths.items():
-        move = {**option, **fields, "walk": True, "label": option["label"] + " · " + label,
+    for key, (label, cell) in paths.items():
+        move = {**option, **fields, "walk": True, "cell": cell, "label": option["label"] + " · " + label,
                 "effects": [{**step, "destination_key": key, "carry": fields.get("carry")}, *rest]}
         choices.append(move)
         for extra in option.get("also", []):
@@ -1587,7 +1587,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     if row.get("obstacle") or row.get("exact_distance"):
         preferred = best
     if 'offer' in row:
-        row['offer'].update({key: labels[key] for key in options})
+        row['offer'].update({key: (labels[key], candidate.destination.model_dump()) for key, candidate in options.items()})
         return
     chosen = [row['destination_key']] if row.get('destination_key') else needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
         'choice:needle.rider_step', list(labels), labels=labels, preferred=[preferred], allow_decline=True,
