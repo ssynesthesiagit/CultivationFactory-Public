@@ -85,7 +85,7 @@ You may Hide at the end of *Close the Distance* or your First Blood move, treati
 ### Hamstring Pounce
 **Augment on Killing Pounce** | **Range:** 5 ft | **Cost:** +1 CP
 
-On a hit against your Prey, deal an extra 1d8 Slashing damage and force a Strength save. On a failure, reduce its Speed by 20 feet, to a minimum of 0, until the end of its next turn. If Flight is open, you may knock it Prone instead of reducing its Speed.
+On a hit against your Prey, deal an extra 1d8 Slashing damage (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) and force a Strength save. On a failure, reduce its Speed by 20 feet, to a minimum of 0, until the end of its next turn. If Flight is open, you may knock it Prone instead of reducing its Speed.
 
 ### Beast-Path Feet
 **Passive**
@@ -100,7 +100,7 @@ When you name a Frightened or Bloodied Prey in combat, gain Advantage on your ne
 ### Claw-Hand Method
 **When you hit your Prey with an Unarmed Strike** | **Range:** 5 ft | **Cost:** 1 CP | **Use Limit:** Once per turn
 
-Deal an extra 2d8 Piercing or Bludgeoning damage and prevent the Prey from making Opportunity Attacks until the start of your next turn. You may also pull it 5 feet into an empty space within your reach. Check Alone after the pull.
+Deal an extra 2d8 Piercing or Bludgeoning damage (`3d8` CL 5, `4d8` CL 10, `5d8` CL 15) and prevent the Prey from making Opportunity Attacks until the start of your next turn. You may also pull it 5 feet into an empty space within your reach. Check Alone after the pull.
 
 ---
 
@@ -109,7 +109,7 @@ Deal an extra 2d8 Piercing or Bludgeoning damage and prevent the Prey from makin
 ### Red-Line Pounce
 **Action** | **Range:** 5 ft | **Cost:** 4 CP
 
-Make a melee Cultivation Attack against your Prey if Bloodied is open. On a hit, deal 6d10 Slashing damage and knock it Prone. If you reduce it to 0 HP with this blow, gain 3d8 Temporary HP for 1 minute and move up to half your Speed toward the next Prey you name this turn without provoking Opportunity Attacks.
+Make a melee Cultivation Attack against your Prey if Bloodied is open. On a hit, deal 6d10 Slashing damage (`8d10` CL 10, `10d10` CL 15) and knock it Prone. If you reduce it to 0 HP with this blow, gain 3d8 Temporary HP for 1 minute and move up to half your Speed toward the next Prey you name this turn without provoking Opportunity Attacks.
 
 ### No Escape From the Body
 **Reaction** | **Range:** 60 ft | **Cost:** 2 CP | **Trigger:** Your visible Prey flees
@@ -119,17 +119,17 @@ You may move up to half your Speed toward your Prey without provoking Opportunit
 ### Pack Takes the Weak Side
 **When you name your Prey in combat or open Alone** | **Range:** 30 ft | **Duration:** Until the start of your next turn | **Use Limit:** Once per turn
 
-Point out the open side to one ally in range who can see you. They may immediately move up to 10 feet without provoking Opportunity Attacks, and their first hit against this Prey during the duration deals an extra 3d8 Piercing damage. The benefit ends with the hunt.
+Point out the open side to one ally in range who can see you. They may immediately move up to 10 feet without provoking Opportunity Attacks, and their first hit against this Prey during the duration deals an extra 3d8 Piercing damage (`4d8` CL 10, `5d8` CL 15). The benefit ends with the hunt.
 
 ### Killing Heat Does Not Cool
 **Augment on Killing Pounce** | **Range:** 5 ft | **Cost:** +2 CP | **Prerequisite:** Furnace open
 
-On a hit against your Prey, choose its first willing move or its first attack against someone other than you. When it does that before the end of its next turn, it takes 4d8 Fire damage. The heat fades after dealing damage or when the hunt ends.
+On a hit against your Prey, choose its first willing move or its first attack against someone other than you. When it does that before the end of its next turn, it takes 4d8 Fire damage (`5d8` CL 10, `6d8` CL 15). The heat fades after dealing damage or when the hunt ends.
 
 ### Throat-Cut Silence
 **Action** | **Range:** 5 ft | **Cost:** 3 CP | **Prerequisite:** Throat open
 
-Make a melee Cultivation Attack against your Prey. On a hit, deal 5d8 Bludgeoning damage and force a Constitution save against being Silenced until the end of its next turn. With Alone open, you may direct the save and silence at one of its allies within 15 feet of it that hears the blow instead.
+Make a melee Cultivation Attack against your Prey. On a hit, deal 5d8 Bludgeoning damage (`7d8` CL 10, `9d8` CL 15) and force a Constitution save against being Silenced until the end of its next turn. With Alone open, you may direct the save and silence at one of its allies within 15 feet of it that hears the blow instead.
 
 ---
 

@@ -1,7 +1,8 @@
 """Spirit Companions and Beastmastery: the extra bonded spirits, Spirit Body, Deep Hosting, Overrun."""
 from combat import creature_passage, summons
+from combat.factory_compiler import compile_character
 from tests.foundation_fight import FOE, ME, Fight, ready, script
-from tests.test_summons import OWNER, _engine
+from tests.test_summons import OWNER, _engine, _sheet
 
 SPIRIT = "tianxia.talent.spirit_companions."
 COVENANT = SPIRIT + "covenant_spirit"
@@ -20,6 +21,18 @@ def test_bonded_spirit_rows():
         engine = _engine([COVENANT, FORM, *talents])
         found = [c.maximum_hp for group in groups for c in summons.owned_by(engine, OWNER, group)]
         assert found == expected, talents
+
+
+def test_a_bond_evolves_with_the_realm():
+    """Armor Class, Hit Points, blows in one command, dice and bonus of a blow, and whether it waits for a command."""
+    for cl, pb, expected in ((1, 2, (16, 19, 1, 1, 3, "bonus_action")), (5, 3, (19, 55, 1, 2, 4, "bonus_action")),
+                             (10, 4, (20, 100, 2, 3, 5, "bonus_action")), (15, 5, (21, 160, 2, 4, 5, "free")),
+                             (20, 6, (25, 290, 2, 4, 5, "free"))):
+        bond = compile_character(_sheet([COVENANT, FORM], pb=pb, cl=cl), actor_id=OWNER)["summons"][0]
+        blow = bond["action_catalog"][0]["parameters"]["typed"]
+        damage = blow["weapon"]["damage"]
+        assert (bond["actor_template"]["armor_class"], bond["actor_template"]["maximum_hp"], blow["effects"][0]["count"],
+                damage["count"], damage["modifier"], bond["summon"]["command"]) == expected, cl
 
 
 def test_deep_hosting_pick_lasts_and_is_one_pick():

@@ -170,7 +170,7 @@ def test_uncharted_entrance_uses_the_town_and_keeps_the_same_floor(play):
 
 def test_uncharted_search_reveals_a_way_on_both_maps_and_a_find_only_once(play):
     who, scene = visiting(play)
-    plan = delves.generate(scene, "a red kiln", seed="cinder")
+    plan = delves.generate(scene, "a red kiln", seed="4")
     title = plan["title"]
     with scene.world.saving():
         delves.act(scene, [], delves.OIL)
@@ -200,7 +200,7 @@ def test_uncharted_search_reveals_a_way_on_both_maps_and_a_find_only_once(play):
 def test_uncharted_watch_enters_the_fight_together_on_the_chamber_ground(play):
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
-    plan = delves.generate(scene, "kiln", seed="2")
+    plan = delves.generate(scene, "kiln", seed="ember")
     room = next(r for r in plan["rooms"].values() if r["kind"] == "battle" and "animal" in r["foes"][0])
     with world.saving():
         delves.act(scene, [], "Enter " + plan["title"])

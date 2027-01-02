@@ -41,6 +41,7 @@ def _fight(key, cl=20, dc=50, armed=False, foe_at=(4,6), extra=()):
     foe.maximum_hp = foe.current_hp = 2000
     foe.armor_class = -50
     me.resources['resource:core.martial_focus'] = 1
+    me.saving_throws['CON'] = 50  # its own fire never breaks its concentration
     return bundle,engine,me,foe
 
 
@@ -133,11 +134,11 @@ def test_printed_damage_tables_reach_the_engine(key,prefix,cl,dice):
 
 
 ZONES=[
-    ('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field','Conductive Field',['2d6+2']),
+    ('tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field','Conductive Field',['4d6+2']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river','Blackglass River',['7d6','2d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky','Boiling Ash Sky',['7d8']),
     ('tianxia.talent.magma.court_of_the_living_volcano_domain','Court of the Living Volcano',['3d8']),
-    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['4d8','2d8']),
+    ('tianxia.talent.magma.volcanic_control_siege_arts#lava_wall','Lava Wall',['6d8','2d8']),
     ('tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp','Molten Ground',['7d6']),
     ('tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption','Volcanic Eruption',['8d6','4d6']),
     ('tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades','Domain of Ten Thousand Blades',['5d8']),

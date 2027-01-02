@@ -82,7 +82,7 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 - **Empty-Hand Anesthetic *(Point, Diagnostic)*:** Touch a willing ally for **`PB + key mod` Temp HP** and Advantage on its next save vs Frightened or pain.
 - **Stolen Pulse Step *(Point)*:** Move **10 feet** (or half Speed if target already bore your Point) without provoking Opportunity Attacks from the target.
 - **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or the target is disarmed and has **`−2 AC`** until the end of its next turn.
-- **Interrupting Point *(Counterpoint, Reaction within 30 ft when marked foe casts/activates an ability, expend Focus)*:** Con save or its activation **stutters and delays** until after the current turn—disrupting timing and wasting combo windows (`+2d6` Psychic nerve-jolt on fail).
+- **Interrupting Point *(Counterpoint, Reaction within 30 ft when marked foe casts/activates an ability, expend Focus)*:** Con save or its activation **stutters and delays** until after the current turn—disrupting timing and wasting combo windows (`+2d6` Psychic, `3d6` CL 10, `4d6` CL 15, nerve-jolt on fail).
 - **Needle Meets Blade *(Counterpoint, Reaction when marked foe hits you in melee, expend Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15); if reduced to 0, apply 1 Point to the attacker.
 
 ---

@@ -908,7 +908,27 @@
        "count": 2,
        "sides": 6
       },
-      "inherit_damage_type": true
+      "inherit_damage_type": true,
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
      },
      {
       "type": "spend_mark",

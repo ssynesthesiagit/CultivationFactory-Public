@@ -8,7 +8,9 @@ from pathlib import Path
 from combat import summons, typed_executor, typed_reactions, victory
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
+from combat.gate4_context import build_decision_context
 from combat.gate4_engine import Gate4ControllerEngine
+from combat.gate4_policy import PolicyLibrary
 from combat.gate2_runtime_models import ActionIntent, CandidateKind, Position
 from tests.generic_reactions_support import FOE, foe_bundle
 
@@ -93,6 +95,15 @@ def test_the_painted_beast_is_called_and_leaves_with_concentration():
     assert not beast.active and beast.summon["status"] == "dismissed"
 
 
+def test_the_computer_may_command_the_creature_its_concentration_holds():
+    """The concentration that holds the beast read as the Command already given, so no computer fighter ever gave it."""
+    engine = _engine(["tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast"])
+    _turn_of(engine, OWNER)
+    _use(engine, OWNER, ".tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast")
+    menu = build_decision_context(engine, PolicyLibrary(ROOT).for_actor(OWNER)[0], for_ai=True).legal_candidates
+    assert any(c.source_definition_id.endswith(".command.painted_beast") for c in menu)
+
+
 def test_the_lava_beast_is_called_with_its_printed_statistics():
     engine = _engine(["tianxia.talent.magma.core_volcanic_cataclysms#lava_beast"])  # PB 4, CL 10 in _sheet
     beast = summons.owned_by(engine, OWNER, "lava_beast")[0]
@@ -110,7 +121,7 @@ def test_the_lava_beast_is_called_with_its_printed_statistics():
     assert not any(c.source_definition_id.endswith("tianxia.talent.magma.core_volcanic_cataclysms#lava_beast") for c in engine.legal_candidates())  # only one at a time: already out
     slam = next(row for row in engine.action_catalog.values()
                if row.owner_id == beast.entity_id and row.display_name == "Slam")
-    assert slam.parameters["typed"]["weapon"]["damage"] == {"count": 3, "sides": 8, "modifier": 2}  # 3d8 + key modifier
+    assert slam.parameters["typed"]["weapon"]["damage"] == {"count": 4, "sides": 8, "modifier": 2}  # 4d8 + key modifier
     for kind in ("FIRE", "PSYCHIC", "BLUDGEONING"):  # the printed block names no Immunity and no Resistance
         assert typed_reactions.defend(engine, beast, 20, kind, "test:hit", FOE) == 20
 
@@ -346,7 +357,7 @@ def test_the_bone_guard_and_specter_use_the_summoners_numbers():
     assert guard.armor_class == 18 and guard.maximum_hp == 50 and not guard.active  # 14 + PB, 5 x CL, called by its action
     assert specter.armor_class == 15 and specter.maximum_hp == 24  # the Cultivation save DC, 6 x PB
     strike = engine.action_catalog[guard.action_ids[0]].parameters["typed"]["weapon"]["damage"]
-    assert strike == {"count": 2, "sides": 8, "modifier": 2}  # 2d8 + Constitution modifier
+    assert strike == {"count": 3, "sides": 8, "modifier": 2}  # 3d8 + Constitution modifier
 
 
 def test_a_command_is_worth_what_the_whole_group_does():

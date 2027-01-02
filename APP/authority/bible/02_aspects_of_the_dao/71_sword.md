@@ -49,8 +49,8 @@ Launch a gleaming crescent of condensed Sword Qi (ranged **Cultivation Attack**)
 - **Dual Practice:** Unlock the second Sword Practice (*Sword in Hand* or *Sword Beyond Hand*).
 - **Flowing Water Slash *(Hand, 1/turn on Sword hit)*:** Choose: shift **5 feet** without Opportunity Attacks, circle behind the target, gain **`+1 AC`** vs it, or cut a Sword-Intent foe's Speed by 5 ft.
 - **Sword Drawing Stance *(Hand, Bonus Action)*:** Sheathe or lower your blade—your next Sword draw/strike before your next turn gains **Advantage**, **`+PB` damage**, and applies **Sword Intent**.
-- **Sword Guard *(Hand, Reaction when you/adjacent ally takes damage from a foe in reach, 1 CP/Stamina or Focus)*:** Reduce damage by **`1d8 + key mod`** (`+PB` if attacker bears your Sword Intent).
-- **Flying Sword Technique *(Flying-Sword, Bonus Action, 30 ft, Conc 1 min, 2 CP)*:** Conjure/levitate **1 Flying Sword** (`AC 15`, `2 × CL` HP, Fly 40 ft); Bonus Action each turn to move and slash (`1d8 + key mod` Slashing/Force + **Sword Intent**).
+- **Sword Guard *(Hand, Reaction when you/adjacent ally takes damage from a foe in reach, 1 CP/Stamina or Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) (`+PB` if attacker bears your Sword Intent).
+- **Flying Sword Technique *(Flying-Sword, Bonus Action, 30 ft, Conc 1 min, 2 CP)*:** Conjure/levitate **1 Flying Sword** (`AC 15`, `2 × CL` HP, Fly 40 ft); Bonus Action each turn to move and slash (`1d8 + key mod` (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) Slashing/Force + **Sword Intent**).
 - **Returning Sword *(Flying-Sword)*:** Snap a thrown or Flying Sword straight back to your hand (or hover it within 30 ft) at turn end for 0 actions.
 - **Edge Against Edge *(Hand, 1/round)*:** Gain **`+1 AC`** against melee attacks from Sword-Intent foes; if they miss, shift **5 feet** freely.
 - **Sword-Qi Infusion *(Sword-Qi, Bonus Action, Conc 1 min, 1 CP)*:** Infuse your Sword—1/turn hits count as magical, apply **Sword Intent**, and add **`+1d6` Slashing/Force** (`2d6` CL 10, `3d6` CL 15).
@@ -72,7 +72,7 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 - **Life-Severing Sword *(Severing, 1/turn on Sword damage, 2 CP/Stamina)*:** Reduce target's healing by `PB` and block Temp HP until your next turn (against Sword-Intent foes, **halve all healing**, impose Disadvantage on Concentration, or halt regeneration).
 - **Iron Sword Body *(Body Refining, CL 5+)*:** Use **your Body Refining key ability** for Sword attacks, damage, and DCs, spend **Stamina**, gain **`+1 AC`**, and Advantage vs Disarm.
 - **Sword-Qi Step *(Sword-Qi, Bonus Action, 30 ft, 2 CP/Stamina)*:** Flash like a flying blade across occupied spaces (no Opportunity Attacks)—ending adjacent to a Sword-Intent foe grants **Advantage** on your next Sword attack.
-- **Thousand Sword Formation *(Prereq: Flying Sword Technique, CL 7+, Action, Conc 1 min, 5 CP)*:** Manifest **`1 + PB/2`** (max **4**) Flying Swords—Bonus Action commands **2 Swords** to move and attack (`2d8 + key mod` each; uncommanded swords orbit you granting **`+1 AC`**).
+- **Thousand Sword Formation *(Prereq: Flying Sword Technique, CL 7+, Action, Conc 1 min, 5 CP)*:** Manifest **`1 + PB/2`** (max **4**) Flying Swords—Bonus Action commands **2 Swords** to move and attack (`2d8 + key mod` (`3d8` CL 15) each; uncommanded swords orbit you granting **`+1 AC`**).
 - **Sword-Rain Descent *(Prereq: Flying Sword Technique, CL 7+, Action, 90 ft, 15-ft radius, 4 CP)*:** Dex save (`6d8` Slashing/Force, `8d8` CL 10, `10d8` CL 15; half on save) + **Sword Intent**.
 
 ---
@@ -86,7 +86,7 @@ While wielding a Sword, controlling a Flying Sword, or holding a Sword-Qi blade:
 
 ### Core Sword Souls & Crescents
 **Prerequisite:** CL 10+
-- **Sword Soul *(Prereq: Flying Sword Technique, Heart of the Sword, Bonus Action, Conc 10 min, 6 CP)*:** Awaken a semi-sentient **Sword Soul** (`AC 15 + PB`, `5 × CL` HP, Fly 50 ft, Bonus Action attack **`3d8 + key mod` Slashing, Force, or Psychic** + Sword Intent, can guard allies for `+2 AC`).
+- **Sword Soul *(Prereq: Flying Sword Technique, Heart of the Sword, Bonus Action, Conc 10 min, 6 CP)*:** Awaken a semi-sentient **Sword Soul** (`AC 15 + PB`, `5 × CL` HP, Fly 50 ft, Bonus Action attack **`4d8 + key mod` (`5d8` CL 15) Slashing, Force, or Psychic** + Sword Intent, can guard allies for `+2 AC`).
 - **Heaven-Cutting Crescent *(Action, 120-ft line × 5 ft wide, 6 CP/Stamina)*:** Dex save (`8d8` Slashing/Force, `10d8` CL 15; half on save) + **Sword Intent**; strip 1 ordinary defensive stance or Barrier from 1 failed target, and its **ordinary Resistance to Slashing damage does not apply** to your Sword talents until the start of your next turn.
 - **Sword Prison *(Prereq: Thousand Sword Formation, Action, 90 ft, Conc 1 min, 6 CP)*:** Dex save or **Speed 0**, **no Reactions**, and **`5d8` Slashing/Force** (`7d8` CL 15) at start of each turn (repeat Dex save at end of turn; half Speed on initial save).
 

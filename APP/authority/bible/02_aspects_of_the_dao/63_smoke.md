@@ -67,7 +67,7 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 - **Black-Lung Cloud *(+1 CP when creating/moving Smoke Veil)*:** Turn the veil choking for 1 round—enemies entering/starting inside make a Con save or take **`3d6` Poison** (`5d6` CL 10) and become **Poisoned** until your next turn (`-10 ft` Speed on save).
 - **Smoke Mirror Trail:** Automatically tag any enemy in your veil that turns Invisible, Hides, or teleports with a free **Smoke Trace** (revealing its direction within 120 feet).
 - **Wall of Smoke:** Arrange your Smoke Veil cubes into a **curtain wall**; sight-based ranged attacks crossing 2+ Dense cubes suffer **Disadvantage**.
-- **Emberbank Storage:** Fire damage inside your veil charges an **Emberbank**—spend it on *Cinder Wisp* (`+2d6` Fire) or *Blacken the Flame* (`+2d6` reduction) or tag an extra foe.
+- **Emberbank Storage:** Fire damage inside your veil charges an **Emberbank**—spend it on *Cinder Wisp* (`+2d6` Fire, `3d6` CL 10, `4d6` CL 15) or *Blacken the Flame* (`+2d6` reduction) or tag an extra foe.
 - **Funeral Incense Boundary *(Reaction when creature dies/drops to 0 HP in your veil, 1 CP)*:** Record the killing blow's direction, damage source, and weapon/spell type in lingering soot until Long Rest.
 - **Breath-Thread Listening:** Hear whispers, breathing, and Verbal casts anywhere inside your Smoke Veil as if 10 feet away.
 - **Ashen Blindfold *(CL 7+)*:** *Blind the Line* also forces a Wis save—on fail, the attacker is **Blinded** to everything past your Smoke Veil until your next turn.

@@ -2856,7 +2856,33 @@
      "flat": 0,
      "formula": "none",
      "on_hit_bonus": null,
-     "type": "extra_damage"
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       8
+      ],
+      [
+       5,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       40,
+       4,
+       8
+      ]
+     ]
     },
     {
      "type": "mark",
@@ -2931,7 +2957,33 @@
      "flat": 0,
      "formula": "none",
      "on_hit_bonus": null,
-     "type": "extra_damage"
+     "type": "extra_damage",
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       8
+      ],
+      [
+       5,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       40,
+       4,
+       8
+      ]
+     ]
     },
     {
      "type": "mark",
@@ -3719,7 +3771,27 @@
         "damage_types": [
          "lightning"
         ],
-        "formula": "pb"
+        "formula": "pb",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          2,
+          8
+         ],
+         [
+          15,
+          40,
+          3,
+          8
+         ]
+        ]
        }
       ],
       "mark_reach": {
@@ -3972,6 +4044,26 @@
     },
     "damage_types": [
      "lightning"
+    ],
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      3,
+      8
+     ],
+     [
+      10,
+      14,
+      4,
+      8
+     ],
+     [
+      15,
+      40,
+      5,
+      8
+     ]
     ]
    }
   ]
@@ -4039,7 +4131,27 @@
           "condition": "none",
           "distance_ft": 0,
           "on": "",
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ]
          },
          {
           "type": "mark",
@@ -4159,7 +4271,27 @@
          "count": 2,
          "sides": 6
         },
-        "duration": "instant"
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ]
        }
       ],
       "link": "arc"
@@ -4242,7 +4374,27 @@
            "count": 2,
            "sides": 6
           },
-          "duration": "instant"
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ]
          }
         ],
         "link": "arc"
@@ -4680,7 +4832,27 @@
       "dice": {
        "count": 3,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
+      ]
      }
     ],
     "on_success": [],
@@ -5671,6 +5843,32 @@
     "formula": "pb",
     "damage_types": [
      "lightning"
+    ],
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
     ]
    }
   ]

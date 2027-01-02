@@ -115,9 +115,9 @@ def test_root_guards_a_damaging_save_and_its_push(monkeypatch):
     h.script(f.e, [1, 5, 5, 5, 5])
     with picking("Root-Side Fall"):
         typed_executor.block_save(ctx, dict(type="save", ability="dex", on_success=[], on_fail=[
-            dict(type="damage", applies_to="target", flat=25, damage_types=["fire"]),
+            dict(type="damage", applies_to="target", flat=45, damage_types=["fire"]),
             dict(type="forced_movement", applies_to="target", direction="away", distance_ft=10)]))
-    assert (f.me.current_hp, f.me.position, f.pool("chakra")) == (57, at(3), 28)
+    assert (f.me.current_hp, f.me.position, f.pool("chakra")) == (45, at(3), 28)
     assert h.held(f.me, "condition:typed.prone")
 
 

@@ -1454,6 +1454,10 @@ def _activation_allowed(engine, actor, action, source, targets, catches):
     typed = (action.parameters or {}).get("typed") or {}
     technique = concentration.technique_of(engine, source)
     same = lambda other: bool(other) and concentration.technique_of(engine, str(other)) == technique  # noqa: E731
+    lasts = lambda other: (((getattr(other, "parameters", None) or {}).get("typed") or {}).get("duration") or {}).get("kind")  # noqa: E731
+    def again(other: Any) -> bool:
+        """Made by another cast of this, not by the art whose step, pulse or order this is (Mirror-Step beside its Incarnation)."""
+        return same(other) and lasts(engine.action_catalog.get(str(other), action)) == lasts(action)
     # Recipient-aware Melds already passed senses' grant/upgrade check.
     # Holding the same technique does not make a new recipient or a paid HP
     # offer redundant. Keep that admission authoritative in the AI context too.
@@ -1495,14 +1499,14 @@ def _activation_allowed(engine, actor, action, source, targets, catches):
                 any(e.get("type") == "temp_hp" and e.get("applies_to") in (None, "self") for e in effects):
             return False  # recast once the shell is nearly gone
         if not action.parameters.get('ai_state_transition') and (
-                any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in actor.conditions.values()) or
-                any(same(m.source_definition_id) and not m.consumed for m in actor.modifiers.values())):
+                any(c.source_actor_id == actor.entity_id and again(c.source_definition_id) for c in actor.conditions.values()) or
+                any(again(m.source_definition_id) and not m.consumed for m in actor.modifiers.values())):
             return False
     elif len(targets) == 1 and not action.parameters.get("expected_damage"):
         effects = _action_effects(action)
         subject = engine.state.actors.get(targets[0])
         if (subject is not None and not any(e.get("stacking") or e.get("type") in ("attack", "healing", "temp_hp") for e in effects)
-                and any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in subject.conditions.values())):
+                and any(c.source_actor_id == actor.entity_id and again(c.source_definition_id) for c in subject.conditions.values())):
             return False  # what it would leave on that creature is still there
     return None
 

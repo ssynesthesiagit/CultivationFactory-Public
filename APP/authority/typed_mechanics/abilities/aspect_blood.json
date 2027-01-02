@@ -274,7 +274,7 @@
      {
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "until_end_of_your_next_turn"
       },
       "mark": "Blood Thread",
       "type": "mark"
@@ -923,7 +923,7 @@
           "mark": "Blood Thread",
           "applies_to": "target",
           "duration": {
-           "kind": "until_start_of_your_next_turn"
+           "kind": "until_end_of_your_next_turn"
           }
          },
          {
@@ -1085,7 +1085,7 @@
         {
          "applies_to": "target",
          "duration": {
-          "kind": "until_start_of_your_next_turn"
+          "kind": "until_end_of_your_next_turn"
          },
          "mark": "Blood Thread",
          "type": "mark"
@@ -1735,7 +1735,7 @@
         "mark": "Blood Thread",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        }
       ]
@@ -1750,7 +1750,7 @@
         "mark": "Blood Thread",
         "applies_to": "enemies_in_area",
         "duration": {
-         "kind": "until_start_of_your_next_turn"
+         "kind": "until_end_of_your_next_turn"
         }
        },
        {
@@ -1856,7 +1856,7 @@
     "mark": "Blood Thread",
     "applies_to": "enemies_in_area",
     "duration": {
-     "kind": "until_start_of_your_next_turn"
+     "kind": "until_end_of_your_next_turn"
     }
    },
    {
@@ -2169,7 +2169,7 @@
       "mark": "Blood Thread",
       "applies_to": "target",
       "duration": {
-       "kind": "until_start_of_your_next_turn"
+       "kind": "until_end_of_your_next_turn"
       }
      }
     ],

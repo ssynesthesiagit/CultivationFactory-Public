@@ -19,7 +19,7 @@
 
 - **Shadowed Space:** Any space in **Dim Light**, **Darkness**, a visible **Cast Shadow** (even in Bright Light), one of your **Shadow Anchors**, or a shadow created by a Shadow talent.
 - **Shadow Anchors:** Plant up to **`PB` Shadow Anchors** (5-ft silhouette routes lasting **1 hour**). Enemies must beat your Save DC with Perception/Investigation to spot an Anchor.
-- **Shadow Mark:** Brands a creature's silhouette (lasts until the start of your next turn, or 1 minute on willing allies; max 1 per target). A marked creature's silhouette counts as a **Shadow Anchor** and unlocks ambush, binding, and execution talents.
+- **Shadow Mark:** Brands a creature's silhouette (lasts until the end of your next turn, or 1 minute on willing allies; max 1 per target). A marked creature's silhouette counts as a **Shadow Anchor** and unlocks ambush, binding, and execution talents.
 
 ---
 
@@ -30,7 +30,7 @@
 Target a visible creature, object, or Shadowed Space:
 - **Space or Object:** Plant a **Shadow Anchor** (1 hour).
 - **Willing Creature:** Apply your **Shadow Mark** (1 minute).
-- **Unwilling Creature:** Make a ranged **Cultivation Attack** to apply your **Shadow Mark** until the start of your next turn (and deal **`PB` Psychic/Necrotic** shadow-sting).
+- **Unwilling Creature:** Make a ranged **Cultivation Attack** to apply your **Shadow Mark** until the end of your next turn (and deal **`PB` Psychic/Necrotic** shadow-sting).
 
 ### Shadow Step
 **Bonus Action** | **Range:** Half your Speed *(full Speed with Long Shadow; 60 ft in Sovereign Form)* | **Cost:** 1 CP
@@ -43,7 +43,7 @@ Snap a target's own silhouette upward into razor jaws (ranged **Cultivation Atta
 - **Foundation (CL 5–9):** `2d8 + key mod` Psychic, Necrotic, or Slashing
 - **Core Formation (CL 10–14):** `3d8 + key mod` Psychic, Necrotic, or Slashing
 - **Nascent Soul (CL 15–19):** `4d8 + key mod` Psychic, Necrotic, or Slashing
-- **Mark Secondary Effect:** On a hit, automatically apply your **Shadow Mark** until the start of your next turn.
+- **Mark Secondary Effect:** On a hit, automatically apply your **Shadow Mark** until the end of your next turn.
 
 ---
 
@@ -88,7 +88,7 @@ Every cast shadow inside your Domain awakens as a living blade and doorway:
 **Prerequisite:** CL 10+
 - **Long Road Between Lanterns *(Step, Action, 1 mile, 5 CP)*:** Teleport from one of your Shadow Anchors to another up to **1 mile** away, bringing up to **`PB` willing allies**.
 - **Seize the Second Body *(Imprint, Action, 60 ft, 4 CP)*:** Target 1 Shadow-Marked foe—Dex save or either yank it **20 feet** via its shadow, set its **Speed to 0** + **no Reactions**, or force it **Prone** and deal **`7d8` Psychic/Necrotic** (`9d8` CL 15).
-- **Shadow Doppelganger *(Prereq: Animated Shadow, Action, 30 ft, Conc 1 min, 5 CP)*:** Summon a combat-ready shadow twin (`AC 15`, `5 × CL` HP, Speed 35 ft; Bonus Action to Attack for **`3d8 + key mod` Psychic/Necrotic/Slashing**, Dash, Disengage, or Dodge—counts as your Shadow Anchor).
+- **Shadow Doppelganger *(Prereq: Animated Shadow, Action, 30 ft, Conc 1 min, 5 CP)*:** Summon a combat-ready shadow twin (`AC 15`, `5 × CL` HP, Speed 35 ft; Bonus Action to Attack for **`5d8 + key mod` (`6d8` CL 15) Psychic/Necrotic/Slashing**, Dash, Disengage, or Dodge—counts as your Shadow Anchor).
 - **Shadowless Reversal *(Step, CL 12+, Reaction when hit, 4 CP, 1/round)*:** Leave a hollow decoy silhouette behind and **Shadow Step** away—if out of reach/area, the attack **misses** and the first enemy entering/starting in your abandoned shadow takes **`4d8` Psychic/Necrotic** (Dex save for half).
 
 ---

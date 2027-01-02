@@ -84,7 +84,7 @@ Breathe against the wrist of the attacker within range. It cannot make Opportuni
 ### Root-Side Fall
 **Augment on Half-Phase Guard** | **Range:** Self | **Cost:** +1 CP
 
-After rolling the reduction, you may drop Prone on the ground to reduce the damage by another 2d10. Ignore any push or pull from the blow and choose whether to come back or stay Half-There.
+After rolling the reduction, you may drop Prone on the ground to reduce the damage by another 2d10 (`3d10` CL 5, `4d10` CL 10, `5d10` CL 15). Ignore any push or pull from the blow and choose whether to come back or stay Half-There.
 
 ### Ground-Slip Phase
 **When you become Half-There** | **Range:** Self | **Duration:** While Half-There
@@ -108,7 +108,7 @@ You may trigger *Half-Phase Guard* when a willing ally within 5 feet takes a hit
 ### Strength Phase
 **Action** | **Range:** 5 ft | **Cost:** 4 CP | **Prerequisite:** Half-There, Furnace open
 
-Come back shoulder first with a melee Cultivation Attack against one creature. On a hit, deal 6d10 Force damage and push it up to 20 feet away, following up to the distance you pushed it. If you crossed its space this turn, you can instead pull it through you to an open space up to 10 feet beyond you on the same line.
+Come back shoulder first with a melee Cultivation Attack against one creature. On a hit, deal 6d10 Force damage (`8d10` CL 10, `10d10` CL 15) and push it up to 20 feet away, following up to the distance you pushed it. If you crossed its space this turn, you can instead pull it through you to an open space up to 10 feet beyond you on the same line.
 
 ### Companion Slip
 **Augment on Slip the Body** | **Range:** Touch | **Cost:** +2 CP | **Prerequisite:** Heart open

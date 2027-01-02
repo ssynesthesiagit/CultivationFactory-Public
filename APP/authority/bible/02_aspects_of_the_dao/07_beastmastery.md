@@ -46,7 +46,7 @@ Make a **Wisdom (Animal Handling)** check (`DC = 10 + creature's CR`). On a succ
 - **Defensive Rider:** Redirect any attack targeting your mount to yourself (no Action) while riding it.
 - **Meat Shield (Bonus Action, 0 CP):** Choose one edge of your space while riding a mount of your size or larger; it grants you **Total Cover** across that edge (optionally expend Martial Focus to trigger as a **Reaction** when attacked). Cannot combine with *Defensive Rider*.
 - **Mounted Maneuvers:** Your mount may Dash, Disengage, Dodge, or Attack (to Shove); when you Shove while mounted, use your mount's Strength modifier.
-- **Mounted Offense:** Gain **Advantage** on melee attacks against unmounted creatures smaller than your mount, and add **`+1d6` damage** once per turn when your mount moves 15+ feet before you strike.
+- **Mounted Offense:** Gain **Advantage** on melee attacks against unmounted creatures smaller than your mount, and add **`+1d6` damage** (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) once per turn when your mount moves 15+ feet before you strike.
 - **Run Down & Skirmish Rider:** Your mount may attempt **Overrun** as an Action or Bonus Action (*Run Down*) and **Disengage** as a Bonus Action (*Skirmish Rider*).
 
 ### Tamer Talents
@@ -194,7 +194,7 @@ You and a Beast Ally in range each move up to your own Speed without provoking O
 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
-- **Beast Companion *(Tamer)*:** Maintain only **one** Tame Creature (Medium or smaller, CR 1/4 or lower), which becomes a scaling **Bonded Companion** with Beast Nature and automatic Realm Evolutions (see Book 3: *Bonded Companions*).
+- **Beast Companion *(Tamer)*:** Maintain only **one** Tame Creature (Medium or smaller, CR 1/4 or lower), which becomes a scaling **Bonded Companion** with Beast Nature and automatic Realm Evolutions, and from CL 15 acts without your Bonus Action (see Book 3: *Bonded Companions*).
 - **Monster Tamer *(Tamer)*:** Cannot Tame ordinary Beasts (cannot combine with *Beast Companion*). **Benefit:** Gain **Broad Skills** free and specialize in Monstrosities, spirit beasts, and magical fauna.
 - **Offensive Rider *(Rider)*:** Forgo the *Rider Package* base evasion ability. **Benefit:** Gain **Skirmish Rider** free, and whenever your mount moves 20+ feet before you hit in melee, add **`+PB`** to damage (`+2 × PB` at CL 10).
 - **Gentle Herdkeeper *(Tamer)*:** Cannot learn Coercive talents. **Benefit:** Gain **Wild Speaker** or **Trainer** free, halve Tame training time (4 hours), grant Tame Creatures **`2 × PB` Temporary HP** after Long Rests, and gain Advantage on Animal Handling checks to calm, heal, or negotiate.

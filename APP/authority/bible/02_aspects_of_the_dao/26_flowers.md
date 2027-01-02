@@ -101,7 +101,7 @@ Dexterity save:
 **Prerequisite:** CL 10+ | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
 Bloom into a floating Spirit Lotus (**AC `13 + PB`**, **HP `6 × CL`**, Fly 30 ft Hover; acts at the end of your turn within 30 ft):
 - **Restoration:** Heal one ally **`3d8 + key mod` HP** and clear Poisoned/bleeding; **or**
-- **Petal Lash:** Attack one enemy (your Cultivation Attack) for **`3d8 + key mod` Slashing/Poison**.
+- **Petal Lash:** Attack one enemy (your Cultivation Attack) for **`3d8 + key mod` (`4d8` CL 15) Slashing/Poison**.
 
 ### Flower of False Death & Corpse-Blooming Flower *(Blossoms)*
 **Prerequisite:** CL 10+ | **Reaction**

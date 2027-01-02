@@ -52,7 +52,7 @@ def test_first_command():
     skill = "tianxia.talent.fire.firebird_avatar"
     def call(bonus):
         return next(row["damage"] for row in profile(skill, bonus=bonus)["actions"].values() if row.get("calls"))
-    assert (call(True), call(False)) == (19, 6)  # 13 now, half credit for next turn
+    assert (call(True), call(False)) == (36, 12)  # 24 now, half credit for next turn
 
 
 def test_an_edge_helps_only_the_rolls_it_is_for():

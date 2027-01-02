@@ -556,7 +556,7 @@ Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fai
 ### Choking Smoke Pellet & Backdraft Fumes *(Volatile)*
 **Prerequisite:** CL 5+
 - **Choking Smoke Pellet *(Action, 60 ft, 15-ft radius, 2 CP)*:** Heavily Obscured toxic cloud (Conc 1 min). Enemies entering/starting turn make a Constitution save: **Fail** = `4d8` Poison damage (`6d8` CL 10, `8d8` CL 15) and **Silenced** until next turn; **Success** = half damage.
-- **Backdraft Fumes *(Reaction, when hit in melee, 1 CP)*:** Attacker makes a Constitution save or takes **`4d8 + key mod` Fire or Poison damage** and has Disadvantage on its remaining attacks this turn (half damage on a successful save).
+- **Backdraft Fumes *(Reaction, when hit in melee, 1 CP)*:** Attacker makes a Constitution save or takes **`4d8 + key mod` Fire or Poison damage** (`5d8` CL 10, `7d8` CL 15) and has Disadvantage on its remaining attacks this turn (half damage on a successful save).
 
 ### Batch & Enhanced Refinement *(Refinement)*
 **Prerequisite:** CL 5+

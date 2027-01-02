@@ -2273,6 +2273,26 @@
        },
        "damage_types": [
         "force"
+       ],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
        ]
       },
       {
@@ -2340,7 +2360,27 @@
       "dice": {
        "count": 2,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
      },
      {
       "type": "condition",
@@ -2402,7 +2442,27 @@
        "dice": {
         "count": 2,
         "sides": 8
-       }
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ]
       },
       {
        "type": "condition",
@@ -4352,7 +4412,27 @@
         "damage_types": [
          "bludgeoning"
         ],
-        "collision": "any"
+        "collision": "any",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          4,
+          6
+         ],
+         [
+          15,
+          40,
+          5,
+          6
+         ]
+        ]
        },
        {
         "type": "condition",
@@ -4397,7 +4477,27 @@
          "damage_types": [
           "bludgeoning"
          ],
-         "collision": "any"
+         "collision": "any",
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           3,
+           6
+          ],
+          [
+           10,
+           14,
+           4,
+           6
+          ],
+          [
+           15,
+           40,
+           5,
+           6
+          ]
+         ]
         },
         {
          "type": "condition",

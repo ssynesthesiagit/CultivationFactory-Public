@@ -46,7 +46,7 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 - **Tempered Edge (0 CP on weapon or Metal hit):** Add **`+1d8` Slashing/Piercing** (`+2d8` CL 5, `+3d8` CL 10) and ignore nonmagical Resistance to Slashing/Piercing.
 - **Iron Skin Moment (Reaction when hit, 1 CP):** Flash bronze-iron sheen over your skin—gain **+3 AC** against the triggering attack (`+4` CL 10) and reduce damage taken by **`PB`** even if it still hits.
 - **Loadstone Tug (Bonus Action, 30 ft, 1 CP):** Force one enemy carrying metal or wearing metal armor to make a Str save or be **pulled/pushed 15 feet** (or drop one unsecured metal weapon on a failed save by 5+).
-- **Ring the Flaw (Action, 30 ft, 0 CP):** Strike a tuning resonance at an enemy's armor, weapon, or construct shell: Con save or **`2d6` Thunder** + **-2 AC** until the start of your next turn (constructs have Disadvantage).
+- **Ring the Flaw (Action, 30 ft, 0 CP):** Strike a tuning resonance at an enemy's armor, weapon, or construct shell: Con save or **`2d6` Thunder** (`3d6` CL 5, `4d6` CL 10, `5d6` CL 15) + **-2 AC** until the start of your next turn (constructs have Disadvantage).
 - **Ore-Sense Breath:** Sense buried ore veins, metal traps, locks, and armed creatures within **60 feet** (even through 1 foot of stone or wood).
 - **White Tiger Glance (Bonus Action, 30 ft, 1 CP):** Your next attack this turn against a chosen Bloodied enemy has **Advantage** and crits on **19–20**.
 - **Conductor's Palm (Reaction, 1 CP):** Redirect a melee metal weapon attack that misses you into another enemy within 5 feet, or catch a metal projectile (reducing damage by `1d10 + key mod + CL`).
@@ -64,9 +64,9 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 **Prerequisite:** CL 5+
 - **Iron Filings Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 2 CP):** Fill the air with whirling magnetized iron dust (lightly obscured): enemies entering or starting their turn inside take **`3d8` Slashing** (`5d8` CL 10, `7d8` CL 15) (Dex save for half) and have Speed halved.
 - **Meridian Nail (Action, 60 ft, 2 CP):** Ranged Cultivation Attack (`4d8 + key mod` Piercing, `6d8` CL 10, `8d8` CL 15) + Con save or target's **Speed becomes 0** and it cannot benefit from flying/teleportation until it spends a Bonus Action to pull the nail out (taking `1d8` Piercing).
-- **Armor-Splitting Cut (1 CP on hit):** Add **`+3d6` Slashing**, **ignore Resistance to Slashing or Piercing damage** from mundane armor, hide, shell, shield, or non-artifact objects on the triggering hit, and permanently crack non-artifact armor/shields (`-2 AC` until repaired) or strip **-2 AC** from natural armor/Barriers until the end of your next turn.
+- **Armor-Splitting Cut (1 CP on hit):** Add **`+3d6` Slashing** (`4d6` CL 10, `5d6` CL 15), **ignore Resistance to Slashing or Piercing damage** from mundane armor, hide, shell, shield, or non-artifact objects on the triggering hit, and permanently crack non-artifact armor/shields (`-2 AC` until repaired) or strip **-2 AC** from natural armor/Barriers until the end of your next turn.
 - **Magnet Step (Bonus Action, 1 CP):** Launch yourself up to **30 feet** straight toward or away from a creature in metal armor or wielding metal, without provoking Opportunity Attacks.
-- **Bell-Metal Counter (Reaction when attacked in melee, 2 CP):** Ring a golden-bell shockwave: reduce triggering damage by **`2d8 + key mod`** and force enemies within 10 feet to make a Con save or take **`3d6` Thunder** and be pushed 10 feet.
+- **Bell-Metal Counter (Reaction when attacked in melee, 2 CP):** Ring a golden-bell shockwave: reduce triggering damage by **`2d8 + key mod`** (`3d8` CL 10, `4d8` CL 15) and force enemies within 10 feet to make a Con save or take **`3d6` Thunder** (`5d6` CL 10, `7d6` CL 15) and be pushed 10 feet.
 - **Ore-Root Snare (Action, 60 ft, 15-ft radius, 2 CP):** Spike iron-ore roots up from stone or earth: Str save or **Restrained** for 1 min (repeat Str save at end of turn) and **`3d8` Piercing** (`5d8` CL 10, `7d8` CL 15).
 
 ---
@@ -146,7 +146,7 @@ Choose one enemy and strike your Metal Medium. The enemy makes a **Constitution 
 - **Iron Body Only:** You cannot make ranged Metal attacks beyond 15 feet; gain *Iron Skin Moment* and *Iron-Bone Internal Method* (when eligible) free, plus `+1 AC`.
 - **Needle Ascetic:** You cannot create walls, bells, or Heavy metal barriers; gain `+30 ft` range on *Needle Flick* and *Hundred Needles Fan* free at CL 5.
 - **Loadstone Vow:** You cannot deal Slashing damage with Way of Metal (Bludgeoning/magnetic control only); gain *Loadstone Tug* free and double magnetic push/pull distances.
-- **White Tiger Slaughter:** Gain *White Tiger Glance* free and `+1d6` vs Bloodied foes, but you lose all defensive Metal talents (*Iron Skin Moment*, *Bell-Metal Counter*, *Ore-Root Snare*).
+- **White Tiger Slaughter:** Gain *White Tiger Glance* free and `+1d6` (`2d6` CL 5, `3d6` CL 10, `4d6` CL 15) vs Bloodied foes, but you lose all defensive Metal talents (*Iron Skin Moment*, *Bell-Metal Counter*, *Ore-Root Snare*).
 - **Ore-Root Mine:** You draw Metal directly from raw stone and earth—gain *Ore-Sense Breath* free and `+2` Save DC while touching earth/stone, but your Metal talents cost +1 CP while airborne or over open water (resolved via *Open the Outer Ore* Insight).
 
 ---

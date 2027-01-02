@@ -1862,7 +1862,27 @@
         "damage_types": [
          "bludgeoning"
         ],
-        "formula": "key_ability_modifier"
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
        },
        {
         "type": "condition",

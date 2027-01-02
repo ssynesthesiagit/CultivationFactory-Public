@@ -93,7 +93,7 @@ Strength save: **Fail** = **`5d8` Bludgeoning/Slashing** (`7d8` CL 10, `9d8` CL 
 
 ### Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal
 **Prerequisite:** CL 5+
-- **Chain Armor (Bonus Action, Conc 1 min, 3 CP):** **`+2 AC`**, **Advantage** vs forced movement/Prone, reduce forced movement by **10 feet**, and grapplers take **`1d8 + PB` Bludgeoning/Slashing** at the start of their turn.
+- **Chain Armor (Bonus Action, Conc 1 min, 3 CP):** **`+2 AC`**, **Advantage** vs forced movement/Prone, reduce forced movement by **10 feet**, and grapplers take **`1d8 + PB` Bludgeoning/Slashing** (`2d8` CL 10, `3d8` CL 15) at the start of their turn.
 - **Rescue Line (Reaction, 60 ft, 2 CP):** When an ally falls, is shoved, or enters a hazard: pull them 20 feet toward you, reduce forced movement by 25 feet, halt their fall, shift them 10 feet to safety, or stand them from Prone freely.
 - **Chain the Door (Action, 60 ft, 10 min, 2 CP):** Lock a door, gate, chest, or passage: forcing it requires Strength vs Save DC, teleporting past requires a Charisma save.
 - **Chain-Script Seal (Action, 30 ft, 1 min, 3 CP):** Brand a creature, spirit, or object (Charisma save): links to *Link-Sense*/*Anchor the Link* and forces Disadvantage on its first attempt to turn Invisible, phase, or teleport.
@@ -118,7 +118,7 @@ Hook a creature, construct, gate, or vehicle (Strength save): **Fail** = **`8d10
 
 ### Chain Clone
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Speed 30 ft; acts on your Bonus Action): **Chain Strike** (`2d8 + key mod` Bludgeoning/Slashing + **Bound** on failed Strength save), **Hooking Links** (hitting with *Chain Strike* trims the target's Speed by **5 feet** until the start of your next turn), and serves as a mobile Tether anchor.
+Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Speed 30 ft; acts on your Bonus Action): **Chain Strike** (`4d8 + key mod` (`5d8` CL 15) Bludgeoning/Slashing + **Bound** on failed Strength save), **Hooking Links** (hitting with *Chain Strike* trims the target's Speed by **5 feet** until the start of your next turn), and serves as a mobile Tether anchor.
 
 ### Heavenly Anchor, Meridian Chain Lock, Oath-Lock Chain & Prisoner's Bell
 **Prerequisite:** CL 10+

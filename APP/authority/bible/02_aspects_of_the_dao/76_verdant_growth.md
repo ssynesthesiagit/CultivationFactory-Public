@@ -67,7 +67,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 **Prerequisite:** CL 5+
 - **Rooted Lineage Scripture *(Realm Evolution)*:** Your Claims, Canopy, Overgrowth and Grove hold Growth Marks. Marked foes starting on a Claim lose **5 ft Speed**.
 - **Cultivated Overgrowth *(Projected, Action, 60 ft, 20-ft square, Conc 1 min, 2 CP)*:** Difficult Terrain for enemies—enemies entering/starting turn automatically gain **1 Growth Mark** (and take `2d8` Piercing thorns (`4d8` CL 10, `6d8` CL 15) if they dash).
-- **Bramble Refusal *(Thorn, Reaction/No Action, 1 Mark)*:** When a marked foe attacks you or an ally near a Living Claim, deal **`1d8 + PB` Piercing** and Dex save or **Disadvantage** on the attack.
+- **Bramble Refusal *(Thorn, Reaction/No Action, 1 Mark)*:** When a marked foe attacks you or an ally near a Living Claim, deal **`1d8 + PB` Piercing** (`2d8` CL 10, `3d8` CL 15) and Dex save or **Disadvantage** on the attack.
 - **Graft the Wound Shut *(Bloom, Action Touch, 1 CP)*:** Willing ally spends 1 Hit Die (`+key mod` HP, plus **`+PB`** if touching a Living Claim or Medium) and stabilizes immediately.
 - **Vine Bridge *(Action, 60 ft, 1 min, 1 CP)*:** Grow a 30×5-ft living vine bridge between two anchor points (`AC 12`, `10` HP/section).
 - **Shelter-Grove Posture:** *Shelter* grants **2 options** at once (e.g., Half Cover + Temp HP).

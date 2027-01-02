@@ -63,7 +63,7 @@ Place **1 Debt Imprint** (harm, betrayal, oath-breaking, theft, cruelty) or **1 
 ### Harm Returned, Karmic Mirror & Burden of Deeds
 **Prerequisite:** CL 5+ | **Range:** 60 ft
 - **Harm Returned (Reaction, 3 CP + 2 Debt):** When a foe with 2+ Debt damages you or an ally, reflect **half the triggering damage** (max `5 × CL`) as Psychic damage back onto it.
-- **Karmic Mirror (Reaction, 4 CP + 1 Debt):** When a foe harms you alone or a Red Thread ally alone, it saves Cha or suffers the same damage or condition (until your next turn ends). On a save it takes **`3d8` Psychic**.
+- **Karmic Mirror (Reaction, 4 CP + 1 Debt):** When a foe harms you alone or a Red Thread ally alone, it saves Cha or suffers the same damage or condition (until your next turn ends). On a save it takes **`3d8` Psychic** (`4d8` CL 10, `5d8` CL 15).
 - **Burden of Deeds (Action, Conc 1 min, 3 CP, 1+ Debt):** Charisma save: **Fail** = **`5d8` Psychic** (`7d8` CL 10, `9d8` CL 15) plus stack **1 burden per Debt Imprint** (`−5 ft` Speed, `−1` attacks, `−1` saves, no Reactions, Disadvantage on checks; repeats save end of turn).
 - **Debt Written on Bone (Bonus Action, 1 min, 3 CP + 1 Debt):** The next time the foe deals damage, it takes **`5d8 + key mod` Psychic** (`7d8` CL 10, `9d8` CL 15), loses its Reactions or loses Advantage for the rest of the turn.
 

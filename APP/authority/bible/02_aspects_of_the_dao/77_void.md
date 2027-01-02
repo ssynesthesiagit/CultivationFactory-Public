@@ -18,7 +18,7 @@
 ## Core Void Rules
 
 - **Void Safeguards:** Way of the Void erodes **active temporary advantages**—it cannot permanently delete a character's Path, Aspect, Artifact, or existence, and contests Domains/Secret Inheritances only when a talent says so.
-- **Hollowed:** Lasts until the start of your next turn unless extended. A **Hollowed** creature:
+- **Hollowed:** Lasts until the end of your next turn unless extended. A **Hollowed** creature:
   - Cannot reduce CP, Stamina, or technique costs below their printed cost;
   - Cannot regain CP or Stamina from ordinary temporary effects;
   - Cannot gain **Temporary HP**;
@@ -47,7 +47,7 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Hollow Touch *(Action, 60 ft, 2 CP/Stamina)*:** Con save or **Hollowed** until the start of your next turn (blocks Temp HP even on save).
+- **Hollow Touch *(Action, 60 ft, 2 CP/Stamina)*:** Con save or **Hollowed** until the end of your next turn (blocks Temp HP even on save).
 - **Empty Step *(Bonus Action, 20 ft, 1 CP/Stamina)*:** Teleport up to **20 feet** to a visible unoccupied space.
 - **Erode Technique *(Reaction, 60 ft, 1 CP/Stamina)*:** When a foe gains Temp HP or uses a buff, cut Temp HP or DR by `PB`, inflict `−1 AC` or `−10 ft` Speed, or suppress a temporary Resistance, Invisibility or cost reduction for 1 round.
 - **Void Ward *(Reaction when you/ally within 30 ft takes damage, 1 CP/Stamina)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 10, `3d8` CL 15; add `+PB` vs Cultivation Attacks, Force, Necrotic, Psychic, or area effects).
@@ -62,7 +62,7 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 
 ### Nullifying Strikes, Barrier Erasure & Spell Consumption
 **Prerequisite:** CL 5+
-- **Nullifying Strike *(on Void Needle, unarmed, or melee hit, 2 CP/Stamina)*:** Add **`+2d6`** (`3d6` CL 10, `4d6` CL 15) **Force, Necrotic, or Psychic damage** + Con save or **Hollowed** and **suppress one ordinary temporary Resistance** until the start of your next turn.
+- **Nullifying Strike *(on Void Needle, unarmed, or melee hit, 2 CP/Stamina)*:** Add **`+2d6`** (`3d6` CL 10, `4d6` CL 15) **Force, Necrotic, or Psychic damage** + Con save or **Hollowed** until the end of your next turn and **suppress one ordinary temporary Resistance** until the start of your next turn.
 - **Unmake Barrier *(Action, 60 ft, 3 CP/Stamina)*:** Ranged Cultivation Attack against a temporary Barrier, wall, ward, construct, Force object, Formation Anchor, structure section, or summoned object: **`5d8` Force/Necrotic** (`7d8` CL 10, `9d8` CL 15); ignores ordinary object Damage Thresholds and deals **double damage** to temporary supernatural Barriers.
 - **Void Field *(Action, 60 ft, 15-ft radius, Conc 1 min, 4 CP/Stamina)*:** Enemies entering/starting turn make a Con save or take **`3d8` Force, Necrotic, or Psychic damage** (`5d8` CL 10, `7d8` CL 15) and become **Hollowed** (half damage on save).
 - **Void Shell *(Bonus Action, Conc 1 min, 4 CP/Stamina)*:** Gain **`+1 AC`**, **Resistance to Force and Necrotic**, Advantage vs teleportation/banishment/forced polymorph, and melee Cultivation attackers take **`PB` Force** recoil (1/turn).
@@ -86,7 +86,7 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 - **Void Prison *(Action, 90 ft, Conc 1 min, 6 CP/Stamina)*:** Cha save or lock target in a cage of absence (speed 0, cannot affect outside, takes `3d8` Void damage at start of turn; repeat Cha save at end of turn; Hollowed 1 round on initial save).
 - **Collapsing Gap *(Action, 90 ft, 20-ft radius, 5 CP/Stamina)*:** Str save—pull chosen creatures **20 feet** to center (`5 ft` on save) and deal **`4d8` Force/Necrotic** (half on save).
 - **Return to Zero *(Prereq: Erode Technique, Reaction within 60 ft, 4 CP/Stamina)*:** Cha save or a newly activated temporary buff **fails to take effect** (suppressed 1 round even on save).
-- **Void Meridian Seal *(Action, 60 ft, Conc 1 min, 6 CP/Stamina)*:** Constitution save—**Fail:** target is **Hollowed** for 1 minute (repeat Con save at end of each turn); **Success:** **Hollowed** until the start of your next turn.
+- **Void Meridian Seal *(Action, 60 ft, Conc 1 min, 6 CP/Stamina)*:** Constitution save—**Fail:** target is **Hollowed** for 1 minute (repeat Con save at end of each turn); **Success:** **Hollowed** until the end of your next turn.
 - **Barrier-Emptying Needle:** *Void Needle* adds +1 die vs Barriers (splashes `PB` Force or Necrotic damage to an adjacent foe when breaking one).
 - **Hollow Path Step *(Reaction, 2 CP/Stamina, or 1 CP/Stamina vs Hollowed)*:** Use *Empty Step* as a Reaction when missed by an attack.
 - **No-Purchase Body:** *Void Shell* gives Disadvantage on Opportunity Attacks, `-10 ft` forced movement, and applies a free *Void Needle* pressure to melee attackers.

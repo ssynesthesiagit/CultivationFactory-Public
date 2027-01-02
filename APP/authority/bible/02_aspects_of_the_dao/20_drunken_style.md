@@ -86,7 +86,7 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 
 ### False Fall, Empty Cup, Drunken Monkey & Broken Gourd
 **Prerequisite:** CL 5+
-- **False Fall, True Escape (Reaction, Expend Focus when hit while Prone/falling):** Reduce damage by **`2d10 + PB + key mod`**, shift 15 ft freely, and negate falling damage if landing safely.
+- **False Fall, True Escape (Reaction, Expend Focus when hit while Prone/falling):** Reduce damage by **`2d10 + PB + key mod`** (`3d10` CL 10, `4d10` CL 15), shift 15 ft freely, and negate falling damage if landing safely.
 - **Empty Cup Stance:** While Focused (no heavy armor), standing costs 5 ft, squeezing never penalizes attacks, Off-Rhythm foes beyond 5 ft get no Prone Advantage, and Dodge triggers free *Reeling Step*.
 - **Drunken Monkey Theft of Balance:** Forgo damage on an Off-Rhythm hit (Dexterity save) to knock **Prone**, strip Reactions, and shift 10 ft freely.
 - **Broken Gourd Recovery (1/SR, Expend Focus):** Reroll a failed Dexterity save and shift 10 ft freely on success.

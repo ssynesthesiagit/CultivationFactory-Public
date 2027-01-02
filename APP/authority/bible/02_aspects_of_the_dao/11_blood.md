@@ -18,7 +18,7 @@
 ## Core Blood Rules
 
 - **Bloodied & Living Circulation:** A creature at half maximum HP or lower is **Bloodied**. Blood talents work on creatures with blood, ichor, sap, or vital circulation (non-vital Constructs/Elementals are unaffected unless a talent or Path synergy says otherwise).
-- **Blood Thread:** Links you to a creature's circulation (willing: 1 minute; unwilling: until the start of your next turn unless extended). You sense a Threaded target's direction within 60 feet. Maintain up to `PB` Threads at once.
+- **Blood Thread:** Links you to a creature's circulation (willing: 1 minute; unwilling: until the end of your next turn unless extended). You sense a Threaded target's direction within 60 feet. Maintain up to `PB` Threads at once.
 - **Crimson Sacrifice:** Once per turn when activating a Blood talent, replace any number of CP with your own HP at **`4 HP = 1 CP`** (cannot be reduced, transferred, paid with Temp HP, or drop you below 1 HP).
 - **Forbidden Blood Talents:** Marked *(Forbidden)*—extracting or puppeting unwilling vitality carries real sect, legal, and karmic consequences.
 
@@ -29,7 +29,7 @@
 ### Blood Thread
 **Action** | **Range:** 60 ft
 - **Willing Creature:** Automatically apply **Blood Thread** (1 minute).
-- **Unwilling Creature:** Make a ranged **Cultivation Attack**. On a hit, apply **Blood Thread** (until the start of your next turn) and deal **Piercing or Necrotic damage** (**`+1d8`** if the target is **Bloodied**):
+- **Unwilling Creature:** Make a ranged **Cultivation Attack**. On a hit, apply **Blood Thread** (until the end of your next turn) and deal **Piercing or Necrotic damage** (**`+1d8`** if the target is **Bloodied**):
   - **Mortal (CL 1–4):** `1d8 + key mod`
   - **Foundation (CL 5–9):** `2d8 + key mod`
   - **Core Formation (CL 10–14):** `3d8 + key mod`
@@ -74,7 +74,7 @@ Roll up to `1d8 + key mod` (`2d8` Foundation, `3d8` Core, `4d8` Nascent) unpreve
 ### Crimson Wave
 **Prerequisite:** CL 5+ | **Action** | **Area:** 20-ft cone (enemies only) | **Cost:** 3 CP
 Unleash a roaring surge of iron-scented pressure. Enemies in the cone make a Constitution save:
-- **Fail:** Take **`6d6` Necrotic or Piercing damage** (`8d6` CL 10, `10d6` CL 15) and gain your **Blood Thread** until the start of your next turn.
+- **Fail:** Take **`6d6` Necrotic or Piercing damage** (`8d6` CL 10, `10d6` CL 15) and gain your **Blood Thread** until the end of your next turn.
 - **Success:** Half damage only.
 
 ### Crimson Feast *(Thread)*

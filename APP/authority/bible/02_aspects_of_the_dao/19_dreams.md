@@ -17,8 +17,8 @@
 
 ## Core Dreams Rules
 
-- **Dream Seed:** A subconscious impression lasting **until the start of your next turn** on an awake unwilling target (**1 hour** on a willing or sleeping target; max 1 Seed per creature).
-- **Drowsy:** Aspect-specific state lasting until the start of your next turn: **cannot take Reactions**, **Speed reduced by 10 feet**, and **Disadvantage** on its next Perception check or **Concentration save**.
+- **Dream Seed:** A subconscious impression lasting **until the end of your next turn** on an awake unwilling target (**1 hour** on a willing or sleeping target; max 1 Seed per creature).
+- **Drowsy:** Aspect-specific state lasting until the end of your next turn: **cannot take Reactions**, **Speed reduced by 10 feet**, and **Disadvantage** on its next Perception check or **Concentration save**.
 - **Dream Sleep:** Target is **Unconscious** and falls **Prone**. Taking damage or an ally spending an Action to shake it awake ends *Dream Sleep* (unless a talent states otherwise); sustained sleep repeats its Wisdom save at the end of each turn.
 - **Dreamscape:** A symbolic mental overlay (moonlit lake, burning city, endless stairs) created in an area; apply **1 Dreamscape talent** per active Dreamscape unless upgraded.
 
@@ -29,12 +29,12 @@
 ### Dream Seed & Drowsy Thought
 **Action** | **Range:** 60 ft
 - **Willing or Sleeping Target:** Automatically apply **Dream Seed** (1 hour).
-- **Awake Unwilling Target:** Wisdom save: **Fail** = apply **Dream Seed** and inflict **Drowsy** until the start of your next turn (plus `1d6 + key mod` Psychic damage at CL 5+ if you press it aggressively).
+- **Awake Unwilling Target:** Wisdom save: **Fail** = apply **Dream Seed** and inflict **Drowsy** until the end of your next turn (plus `1d6 + key mod` Psychic damage at CL 5+ if you press it aggressively).
 
 ### Dream Needle
 **Action** | **Range:** 60 ft
 Launch a sharpened needle of symbolic thought. Make a ranged **Cultivation Attack**:
-- **Hit:** Deal **Psychic damage** and (once per turn) either apply **Dream Seed** until your next turn or deal **`+1d4` Psychic** against a Drowsy/Seeded foe:
+- **Hit:** Deal **Psychic damage** and (once per turn) either apply **Dream Seed** until the end of your next turn or deal **`+1d4` Psychic** against a Drowsy/Seeded foe:
   - **Mortal (CL 1–4):** `1d8 + key mod`
   - **Foundation (CL 5–9):** `2d8 + key mod`
   - **Core Formation (CL 10–14):** `3d8 + key mod`
@@ -81,12 +81,12 @@ Wisdom save:
 
 ### Dream Mirror & False Awakening
 **Prerequisite:** CL 5+
-- **Dream Mirror (Reaction, 60 ft, 3 CP):** Trigger: A foe targets you with Charmed, Frightened, Psychic damage, *Dream Sleep*, or mental intrusion. Attacker saves (Wisdom) or choose one: the effect fails against you, attacker takes **`4d8` Psychic**, attacker becomes **Drowsy**, or attacker has Disadvantage on its next attack.
+- **Dream Mirror (Reaction, 60 ft, 3 CP):** Trigger: A foe targets you with Charmed, Frightened, Psychic damage, *Dream Sleep*, or mental intrusion. Attacker saves (Wisdom) or choose one: the effect fails against you, attacker takes **`4d8` Psychic** (`6d8` CL 10, `8d8` CL 15), attacker becomes **Drowsy**, or attacker has Disadvantage on its next attack.
 - **False Awakening (Reaction, 60 ft, CL 7+, 2 CP, 1/round):** Trigger: A Seeded foe within 60 feet passes a save against your Dreams talent. Force a second Wisdom save: **Fail** = **Drowsy** and **no Reactions** until your next turn.
 
 ### Lucid Veil, Shared Dream & Memory Garden
 **Prerequisite:** CL 5+
-- **Lucid Veil *(Dreamscape, CL 7+, 3 CP)*:** Allies inside gain Advantage vs Charmed, Frightened, *Dream Sleep*, and Illusions, plus telepathic impressions; enemies entering or starting turn inside save (Wisdom) or take **`2d8` Psychic** and become **Drowsy**.
+- **Lucid Veil *(Dreamscape, CL 7+, 3 CP)*:** Allies inside gain Advantage vs Charmed, Frightened, *Dream Sleep*, and Illusions, plus telepathic impressions; enemies entering or starting turn inside save (Wisdom) or take **`2d8` Psychic** (`3d8` CL 10, `4d8` CL 15) and become **Drowsy**.
 - **Shared Dream *(Rite, 10 min, 3 CP, 8 hours)*:** Link up to `PB` willing sleepers in a shared dream courtyard to talk, plan, or meditate.
 - **Memory Garden *(Rite, 1 hour, Touch, 4 CP)*:** Walk through one willing creature's symbolic memory to read emotional truth, missing details, or mental tampering.
 
@@ -107,7 +107,7 @@ Trap the target in a looping waking dream (Wisdom save):
 
 ### Dream Beast
 **Prerequisite:** CL 10+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Conjure a symbolic nightmare or dream guardian (**AC `13 + PB`**, **HP `6 × CL`**, Speed 40 ft / Fly 30 ft, Psychic Resistance; acts on your Bonus Action): **Symbolic Strike** (Cultivation Attack, **`2d10 + key mod` Psychic** + **Drowsy** on failed Wisdom save).
+Conjure a symbolic nightmare or dream guardian (**AC `13 + PB`**, **HP `6 × CL`**, Speed 40 ft / Fly 30 ft, Psychic Resistance; acts on your Bonus Action): **Symbolic Strike** (Cultivation Attack, **`3d10 + key mod` (`4d10` CL 15) Psychic** + **Drowsy** on failed Wisdom save).
 
 ### Lucid Escape, Waking Dream Passage & Dreamwalk
 **Prerequisite:** CL 10+

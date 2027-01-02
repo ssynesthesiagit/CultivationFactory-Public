@@ -67,7 +67,7 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 
 ### Painted Beast, Ink Doppelganger & Scripture Wall
 **Prerequisite:** CL 5+ | **Action** | **Range:** 30 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 4 CP
-- **Painted Beast:** Animate an ink hound, tiger, crane, serpent, spider, or tortoise (**AC `12 + PB`**, **HP `5 × CL`**, Speed 40 ft, Poison/Psychic immunity; acts on Bonus Action; **Ink Fang:** `2d6 + key mod` Slashing/Psychic).
+- **Painted Beast:** Animate an ink hound, tiger, crane, serpent, spider, or tortoise (**AC `12 + PB`**, **HP `5 × CL`**, Speed 40 ft, Poison/Psychic immunity; acts on Bonus Action; **Ink Fang:** `3d6 + key mod` (`4d6` CL 10, `5d6` CL 15) Slashing/Psychic).
 - **Ink Doppelganger:** Paint a 1-HP moving decoy of a visible creature that takes the **Help** action and serves as an origin for your *Ink Lash*.
 - **Scripture Wall:** Raise a 20-ft × 10-ft wall of hardened calligraphy (`AC 14 + PB`, `HP 10 × PB`, Immune to Poison and Psychic damage, blocks attacks and enemies). **Marked Wall:** You may place one simple Ink Mark on the wall as you create it.
 

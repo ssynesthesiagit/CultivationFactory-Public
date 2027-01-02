@@ -45,13 +45,13 @@
     "type": "condition",
     "condition": "ignore_difficult",
     "applies_to": "self",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    },
    {
     "type": "state",
     "name": "stars_aligned",
     "label": "Aligned",
-    "duration": "until_end_of_turn"
+    "duration": "one_minute"
    }
   ]
  },
@@ -186,26 +186,43 @@
        {
         "type": "extra_damage",
         "applies_to": "target",
-        "formula": "pb",
         "inherit_damage_type": true,
         "once_per_turn": "star_glint",
-        "on_hit_bonus": null
+        "on_hit_bonus": null,
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          2,
+          8
+         ],
+         [
+          15,
+          40,
+          3,
+          8
+         ]
+        ]
        }
       ]
      },
      {
-      "type": "if_not_marked",
+      "type": "mark",
       "mark": "Stellar Mark",
-      "effects": [
-       {
-        "type": "mark",
-        "mark": "Stellar Mark",
-        "applies_to": "target",
-        "duration": {
-         "kind": "until_start_of_your_next_turn"
-        }
-       }
-      ]
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
      }
     ],
     "on_miss": [],
@@ -1005,9 +1022,29 @@
          "force"
         ],
         "dice": {
-         "count": 1,
+         "count": 2,
          "sides": 6
-        }
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ]
        }
       ]
      },
@@ -1243,7 +1280,27 @@
        "force",
        "cold"
       ],
-      "on_hit_bonus": null
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        6
+       ],
+       [
+        10,
+        14,
+        2,
+        6
+       ],
+       [
+        15,
+        40,
+        3,
+        6
+       ]
+      ]
      }
     ]
    }
@@ -2028,7 +2085,21 @@
       "dice": {
        "count": 8,
        "sides": 8
-      }
+      },
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        11,
+        8
+       ]
+      ]
      },
      {
       "type": "save",

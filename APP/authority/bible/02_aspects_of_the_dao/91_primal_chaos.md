@@ -135,12 +135,12 @@ Your Shape arrives as two things at once. Choose a second form. Resolve both Arr
 ### Swallow Whole
 **When your Swallower hits a creature it is grappling** | **Cost:** 3 CP
 
-It goes in. The swallowed creature is Blinded and Restrained, has Total Cover against everything outside, and takes `3d8` Acid damage at the start of each of its turns. Your Shape holds one creature this way. The creature comes out Prone beside it when the Shape changes, is destroyed, or takes damage from inside equal to your CL in a single turn.
+It goes in. The swallowed creature is Blinded and Restrained, has Total Cover against everything outside, and takes `3d8` Acid damage (`4d8` CL 10, `5d8` CL 15) at the start of each of its turns. Your Shape holds one creature this way. The creature comes out Prone beside it when the Shape changes, is destroyed, or takes damage from inside equal to your CL in a single turn.
 
 ### A Hundred Small Nothings
 **Augment on Call a Shape or Reshape as a Swarm** | **Cost:** +2 CP
 
-The Swarm spreads through a 15-foot-radius cloud around its space until it changes. Enemies in the cloud are Lightly Obscured to one another, cannot benefit from Half Cover, and take `2d8` Piercing damage when they start their turn there.
+The Swarm spreads through a 15-foot-radius cloud around its space until it changes. Enemies in the cloud are Lightly Obscured to one another, cannot benefit from Half Cover, and take `2d8` Piercing damage (`3d8` CL 10, `4d8` CL 15) when they start their turn there.
 
 ### Forget Your Shape
 **Action** | **Range:** 60 ft | **Cost:** 4 CP

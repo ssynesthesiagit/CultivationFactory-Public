@@ -67,7 +67,7 @@ Learn **Applying a Slam** + **1 Mortal Slam talent**, and use your Wrestling Sav
 - **Body Lock:** Drag/carry a Grappled foe at **full Speed** (no half-speed penalty) when smaller, holding Focus, or moving ≤ half Speed.
 - **Joint-Locking Scripture *(Slam)*:** Con save or choose: **no Reactions**, **Disadvantage on weapon attacks**, **Disadvantage on Str/Dex saves**, or **cannot use two-handed weapons** (no Reactions even on save).
 - **Clinch Reversal *(Reaction when missed in melee or enemy fails Grapple/Shove, expend Focus)*:** Immediately attempt to **Grapple** the attacker.
-- **Mountain-Crashing Suplex *(CL 7+, Action, expend Focus)*:** End the grapple and slam the foe into a space within 10 ft for **`3d8 + key mod` Bludgeoning** (`5d8` CL 10, `7d8` CL 15) and **Prone** (`+1d8` if it hits a wall, pillar or creature).
+- **Mountain-Crashing Suplex *(CL 7+, Action, expend Focus)*:** End the grapple and slam the foe into a space within 10 ft for **`3d8 + key mod` Bludgeoning** (`5d8` CL 10, `7d8` CL 15) and **Prone** (`+1d8`, `2d8` CL 10, `3d8` CL 15, if it hits a wall, pillar or creature).
 - **Soul-Clinch Seed *(CL 7+)*:** Your hands count as magical to **Grapple ghosts, spirits, incorporeal beings, and possessing entities** cleanly.
 - **Capture Specialist *(Prereq: Pin, CL 7+)*:** Draw and tie Rope/Chains/Manacles onto a Pinned foe as a **Bonus Action with Advantage**.
 - **Earth-Shattering Slam *(Prereq: Berserker Shatter Earth, Living Weapon)*:** Slam a *Living Weapon* straight into broken ground—Dex save or **Restrained** in rubble (Prone on save).

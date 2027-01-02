@@ -39,7 +39,7 @@
 ## Mortal Realm Talents (CL 1+)
 
 - **Intercepting Thrust *(Reaction when a foe enters your Spear Line or moves 10+ ft toward you/adjacent ally, 1 Resource or Focus)*:** Make 1 Spear attack—on hit, cut its remaining movement by **10 feet** (or to **0 feet** if it bears your **Spear Intent**).
-- **Spear Guard *(Reaction when you/adjacent ally takes damage from a foe in your Spear Line, 1 Resource or Focus)*:** Reduce damage by **`1d8 + key mod`** (`+PB` if attacker bears your Spear Intent).
+- **Spear Guard *(Reaction when you/adjacent ally takes damage from a foe in your Spear Line, 1 Resource or Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15) (`+PB` if attacker bears your Spear Intent).
 - **Pinning Strike *(1/turn on Spear hit, 1 Resource or Focus)*:** Dex save or choose: `-10 ft` Speed, **no Reactions**, **cannot move closer to you**, or extend **Spear Intent** through end of next turn.
 - **Shaft Reversal *(1/turn on Spear hit)*:** Slide target **5 feet** inside your reach, Str save or **disarm** 1 unsecured item, circle 5 ft around it freely, or make a **Bonus Action Shove**.
 - **Rooted Spear Stance *(Bonus Action)*:** Until your next turn (ends if you move >5 ft), gain Advantage vs forced movement and **`+5 ft` Spear Line** for Intercepts and Opportunity Attacks.
@@ -63,7 +63,7 @@
 - **Flowers in the Storm *(Action, 4 Resource)*:** Strike up to **`PB` enemies** inside your Spear Line—each hit applies **Spear Intent** and **denies Reactions** until your next turn.
 - **Penetrating Rainbow *(Prereq: Spear-Light Seed, Action, 90-ft line × 5 ft wide, 4 Resource)*:** Dex save (`6d8` Piercing/Force, `8d8` CL 10, `10d8` CL 15; half on save) + **Spear Intent**.
 - **Spear-Light Infusion *(Bonus Action, Conc 1 min, 1 Resource)*:** Infuse your Spear so 1/turn hits count as magical, apply **Spear Intent**, and add **`+1d6` Piercing/Force** (`2d6` CL 10, `3d6` CL 15).
-- **Army-Breaking Thrust *(CL 7+, 1/turn on hit vs Spear-Intent foe, 2 Resource or Focus)*:** Choose: push **10 feet**, Str save or **Prone**, **no Reactions**, **`+1d8 + PB` Force**, or Disadvantage on Concentration.
+- **Army-Breaking Thrust *(CL 7+, 1/turn on hit vs Spear-Intent foe, 2 Resource or Focus)*:** Choose: push **10 feet**, Str save or **Prone**, **no Reactions**, **`+1d8 + PB` Force** (`2d8` CL 10, `3d8` CL 15), or Disadvantage on Concentration.
 - **Spear-Wall Formation *(Prereq: Heart of the Spear, CL 7+, Bonus Action, Conc 1 min, 4 Resource)*:** Pick a front direction—`+5 ft` Intercept/OA reach, adjacent allies gain `+1 AC` from that side, and *Intercepting Thrust* drops enemy movement to **0**.
 
 ---
@@ -129,7 +129,7 @@ Join two foes bearing your **Spear Intent** with a 10-ft-wide line. Both and foe
 
 ## Variant Scriptures
 
-- **Heavy Profound Spear:** Cannot learn *Coiling Soft Spear*; count as 1 size larger vs Shoves, add **`+PB`** after 10-ft advance (1/turn), Advantage breaking objects, and *Dragon-Spear Charge* adds **`+1d8`**.
+- **Heavy Profound Spear:** Cannot learn *Coiling Soft Spear*; count as 1 size larger vs Shoves, add **`+PB`** after 10-ft advance (1/turn), Advantage breaking objects, and *Dragon-Spear Charge* adds **`+1d8`** (`2d8` CL 5, `3d8` CL 10, `4d8` CL 15).
 - **Soft Spear Scripture:** Cannot take *Heavy Profound Spear*; gain *Coiling Soft Spear* free, use **Dexterity** for flexible spears, missing grants `+2` on next Spear attack (1/turn), and *Pinning Strike* lets you circle 5 ft freely.
 - **Cavalry Spear Scripture:** Gain *Pursuit Spear* free, **`+5 ft` Intercept/OA reach** while mounted, `+PB` damage after mount moves 20+ ft, and *Dragon-Spear Charge* uses your mount's Speed.
 - **Spearless Spear:** Manifest a magical Spear-Qi spear/pike directly on attacks (no physical weapon bonuses beyond reach), gain *Spear-Light Seed* free, and Body Refiners pay **Stamina** for projected Spear-Qi.

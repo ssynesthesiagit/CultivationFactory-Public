@@ -1617,7 +1617,33 @@
        "count": 1,
        "sides": 6
       },
-      "on_hit_bonus": null
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
      }
     ],
     "by": "self",
@@ -2953,6 +2979,7 @@
     "arrives": "start",
     "count": 1,
     "command": "bonus_action",
+    "free_from_cl": 15,
     "bonded_animal": "wolf"
    }
   },

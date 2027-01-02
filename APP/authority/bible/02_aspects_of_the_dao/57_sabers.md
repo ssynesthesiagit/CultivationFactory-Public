@@ -60,7 +60,7 @@
 ### Cleaves, Hewing Entries & Cruel Edges
 **Prerequisite:** CL 5+
 - **Hewing Entry *(Entry, Action, 1 CP/Stamina)*:** Make a heavy saber strike dealing **`+1d8` Slashing** (`+2d8` CL 10); Str save or knocked **Prone** and **Guard Pressured** (Guard Pressured even on save).
-- **Cruel Draw Cut *(Cruel, Bonus Action on saber hit, 1 CP/Stamina)*:** Deal **+1 weapon die Slashing** and apply 1 Saber Wound (if target already has 2 Saber Wounds, deal **`+2d6` extra Slashing** instead).
+- **Cruel Draw Cut *(Cruel, Bonus Action on saber hit, 1 CP/Stamina)*:** Deal **+1 weapon die Slashing** and apply 1 Saber Wound (if target already has 2 Saber Wounds, deal **`+2d6` extra Slashing**, `3d6` CL 10, `4d6` CL 15, instead).
 - **Circle-Cleaving Saber *(Cleave, Action, 2 CP/Stamina)*:** Make a full saber attack against up to **`PB` enemies** within reach (1 per target) and mark one struck foe **Guard Pressured**.
 - **Battleline Shove-Cut *(Battleline, 1 CP/Stamina on hit after moving 10+ ft)*:** Str save or push target **10 feet** or knock it **Prone** (pushed 5 ft even on save).
 - **Bloodless Butcher's Lesson *(Cruel)*:** Each *Saber Wound* you inflict also imposes your choice of **`-5 ft` Speed**, Disadvantage on its next Athletics/Acrobatics check, or reduces its next healing by **`PB`**.

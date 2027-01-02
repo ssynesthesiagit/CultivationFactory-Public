@@ -246,7 +246,7 @@ export const CONDITION_READINGS = {
     "It has Disadvantage on the next Wisdom saving throw it makes against one of your Spirit Awakening features."
   ],
   "drowsy": [
-    "Aspect-specific state lasting until the start of your next turn: cannot take Reactions, Speed reduced by 10 feet, and Disadvantage on its next Perception check or Concentration save."
+    "Aspect-specific state lasting until the end of your next turn: cannot take Reactions, Speed reduced by 10 feet, and Disadvantage on its next Perception check or Concentration save."
   ],
   "drunken_dazed": [
     "It can't take Reactions."
@@ -345,7 +345,7 @@ export const CONDITION_READINGS = {
     "Its attack rolls have Disadvantage."
   ],
   "hollowed": [
-    "Lasts until the start of your next turn unless extended.",
+    "Lasts until the end of your next turn unless extended.",
     "A Hollowed creature: - Cannot reduce CP, Stamina, or technique costs below their printed cost.",
     "- Cannot regain CP or Stamina from ordinary temporary effects.",
     "- Cannot gain Temporary HP.",

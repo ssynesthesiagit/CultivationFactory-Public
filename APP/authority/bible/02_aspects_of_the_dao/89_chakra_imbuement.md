@@ -101,7 +101,7 @@ When you or an ally within range fails a Dexterity save, squeeze a charged bead 
 ### Overfull Vessel Practice
 **Action** | **Range:** 30 ft | **Cost:** 3 CP and 1 charge
 
-Clap a vessel bearing your charge between your palms and aim the excess at one creature you can see. It makes a Dexterity save, taking 6d8 Force damage and falling Prone on a failure or taking half damage on a success. You lose 4 HP, bypassing Temporary HP, unless the vessel was Brimming when you spent the charge. In that case, you may also let one ally within 5 feet of you stand for free.
+Clap a vessel bearing your charge between your palms and aim the excess at one creature you can see. It makes a Dexterity save, taking 6d8 Force damage (`8d8` CL 10, `10d8` CL 15) and falling Prone on a failure or taking half damage on a success. You lose 4 HP, bypassing Temporary HP, unless the vessel was Brimming when you spent the charge. In that case, you may also let one ally within 5 feet of you stand for free.
 
 ### Brimming Armor
 **No action** | **Range:** 5 ft | **Cost:** 1 charge from armor you wear or a shield you wield | **Use Limit:** Once per round

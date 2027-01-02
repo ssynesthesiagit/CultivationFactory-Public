@@ -2043,7 +2043,27 @@
        "sides": 8
       },
       "inherit_damage_type": true,
-      "on_hit_bonus": null
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ]
      }
     ],
     "by": "ally",

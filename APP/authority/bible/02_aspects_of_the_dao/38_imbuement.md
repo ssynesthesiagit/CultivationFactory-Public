@@ -72,7 +72,7 @@
 
 ### Awakening & Rebellion Talents
 **Prerequisite:** CL 5+
-- **Animate Minor Vessel (Action, 30 ft, Conc 10 min, 2 CP):** Animate a Tiny/Small unattended object (**AC `14 + PB`**, **HP `4 × CL`**, Speed 30 ft; Bonus Action attack **`2d6 + key mod`**).
+- **Animate Minor Vessel (Action, 30 ft, Conc 10 min, 2 CP):** Animate a Tiny/Small unattended object (**AC `14 + PB`**, **HP `4 × CL`**, Speed 30 ft; Bonus Action attack **`2d6 + key mod`** (`3d6` CL 10, `4d6` CL 15)).
 - **Rebel Vessel (*Animate Minor Vessel*, Fray):** Dexterity save: **Fail** = foe's weapon imposes Disadvantage, armor **Grapples** its wearer (Action STR/DEX save to break), or held item leaps 10 feet away.
 - **Speak to the Vessel (1 CP):** Temporarily give an object, tree, corpse, or beast INT 10, senses 30 ft, and speech to answer questions.
 

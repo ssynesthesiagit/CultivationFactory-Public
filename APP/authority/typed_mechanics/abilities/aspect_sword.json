@@ -2642,7 +2642,33 @@
      "sides": 8
     },
     "formula": "key_ability_modifier",
-    "duration": "instant"
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ]
    },
    {
     "type": "damage_modifier",

@@ -506,10 +506,10 @@ def test_estimate_only_the_executable_choice_and_only_the_extra_shield(tmp_path)
         return {c.metadata["useful_recovery"][0]["temporary_hp"] for c in ctx.legal_candidates
                 if talent in c.source_definition_id and c.metadata.get("useful_recovery")}
 
-    assert shields() == {6}
+    assert shields() == {15}
     actor.temporary_hp = 4
-    assert shields() == {2}
-    actor.temporary_hp = 12
+    assert shields() == {11}
+    actor.temporary_hp = 15
     assert shields() == {0}
 
 
