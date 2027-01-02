@@ -2,6 +2,7 @@
 import pytest
 
 from combat import typed_reactions
+from combat.attack_reach import melee_reach
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from combat.stealth import HIDDEN
 from tests import h1_support
@@ -368,6 +369,20 @@ def test_an_exploit_i_cannot_pay_for_is_not_offered():
     soul = NEEDLE + "core_needle_arts#soul_strike"
     assert len(own(needle(soul, focus=1), "SAVE_ROLLED", THRUST)) == 1
     assert not own(needle(soul, focus=0), "SAVE_ROLLED", THRUST)
+
+
+def test_an_art_that_strikes_far_does_not_lengthen_the_fighters_reach():
+    f = Fight([NEEDLE + "core_needle_arts"], cl=12, kit=SWORD_KIT)
+    assert any(row.range_ft == 30 for row in f.e.action_catalog.values() if row.source_definition_id.endswith("#vacuum_slice"))
+    assert melee_reach(f.e, f.me) == 5
+
+
+def test_a_barred_dash_is_not_offered_as_a_footwork_either():
+    f = Fight(["tianxia.path.body_refining.feature.stomping_step"])
+    names = lambda: {c.display_name for c in f.e.legal_candidates()}  # noqa: E731
+    assert {"Stomping Step: Dash", "Stomping Step: Disengage"} <= names()
+    f._give(ME, {"type": "condition", "condition": "no_dash"})
+    assert names() & {"Stomping Step: Dash", "Stomping Step: Disengage", "Dash"} == {"Stomping Step: Disengage"}
 
 
 def test_skewer_applies_two_exploits(monkeypatch):

@@ -2860,8 +2860,7 @@
      "speed"
     ],
     "select": "hostile",
-    "choose_instance": true,
-    "quiet": true
+    "choose_instance": true
    }
   ]
  },
@@ -2985,8 +2984,7 @@
     ],
     "select": "any",
     "count": 1,
-    "choose_instance": true,
-    "quiet": true
+    "choose_instance": true
    },
    {
     "type": "end_effect",
@@ -3004,8 +3002,7 @@
     ],
     "select": "any",
     "count": 1,
-    "choose_instance": true,
-    "quiet": true
+    "choose_instance": true
    },
    {
     "type": "end_effect",
@@ -3023,8 +3020,7 @@
     ],
     "select": "any",
     "count": 1,
-    "choose_instance": true,
-    "quiet": true
+    "choose_instance": true
    }
   ]
  },
@@ -4282,8 +4278,7 @@
         "conditions": [
          "state.cedar_calm"
         ],
-        "select": "any",
-        "quiet": true
+        "select": "any"
        }
       ]
      }
@@ -4514,7 +4509,6 @@
         "select": "any",
         "count": 1,
         "choose_instance": true,
-        "quiet": true,
         "resist_grade": 19
        }
       ]

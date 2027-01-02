@@ -1656,24 +1656,6 @@
      "DEX": "Acrobatics"
     },
     "name": "Manacle Method"
-   },
-   {
-    "roll_target": {
-     "kind": null,
-     "inside": {
-      "exclude": true
-     }
-    },
-    "type": "disadvantage",
-    "applies_to": "target",
-    "flat": 0,
-    "formula": "none",
-    "damage_types": [],
-    "ability": "none",
-    "condition": "none",
-    "distance_ft": 0,
-    "on": "the first escape check it makes against Manacle Method",
-    "duration": "special"
    }
   ],
   "target": {

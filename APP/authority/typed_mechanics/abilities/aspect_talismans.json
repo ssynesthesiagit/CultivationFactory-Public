@@ -2065,8 +2065,7 @@
             "spares_secret": true,
             "on_success": "suppress",
             "success_rounds": 10,
-            "until": "holder",
-            "quiet": true
+            "until": "holder"
            }
           ]
          },
@@ -2099,8 +2098,7 @@
             "spares_secret": true,
             "on_success": "suppress",
             "success_rounds": 10,
-            "until": "holder",
-            "quiet": true
+            "until": "holder"
            }
           ]
          },
@@ -2133,8 +2131,7 @@
             "spares_secret": true,
             "on_success": "suppress",
             "success_rounds": 10,
-            "until": "holder",
-            "quiet": true
+            "until": "holder"
            }
           ]
          }

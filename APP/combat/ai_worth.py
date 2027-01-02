@@ -192,7 +192,7 @@ class Worth:
         self._reached = {}
         self.strongest = {economy: max((self.harm(info["damage"], foe, info) * self.chance(info, foe) for info in rows for foe in self.foes
                                         if self.aims(info, foe)), default=0) for economy, rows in self.strikes.items()}
-        self.walk_target = self.strongest["ACTION"] + max((self.harm(i["damage"], f) * self.chance(i, f) for i in self.strikes["BONUS_ACTION"]
+        self.walk_target = self.strongest["ACTION"] + max((self.harm(i["damage"], f, i) * self.chance(i, f) for i in self.strikes["BONUS_ACTION"]
             if self.actor.bonus_action_available and not i.get("conditional") for f in self.foes if self.aims(i, f)), default=0)
         # What each weapon of its own on the ground would add to its strikes.
         self.lying = {aid: max(0, max((self.harm(info["damage"], foe, info) * self.chance(info, foe) for foe in self.foes), default=0)
@@ -212,7 +212,7 @@ class Worth:
 
     def harm(self, damage, foe, info=None):
         left, maximum, _armor = self.life[foe.entity_id]
-        damage *= damage_factor(self.profile, self.actor.entity_id, foe.entity_id)
+        damage *= damage_factor(self.profile, self.actor.entity_id, foe.entity_id) * (info or {}).get("lands", {}).get(foe.entity_id, 1)
         if damage > 0 and (bodies := self.profile.get("swarms", {}).get(foe.entity_id)):
             damage = bodies[0] * (bodies[1] if info and info.get("area") else 1)
         worth = self._share(damage, left, maximum) * self.dao["finish" if damage >= left else "harm"]
@@ -495,10 +495,9 @@ class Worth:
         elif "lends" in info:  # a friend strikes whoever stands beside it
             friends = [self.friends[key] for key in candidate.target_ids if key in self.friends]
             parts["command"] = CALLED_HIT * max((self.harm(info["lends"], foe) for friend in friends for foe in self.foes if _feet(friend.position, foe.position) <= 5), default=0)
-        elif "commands" in info and info["economy"] == "ACTION":  # their blow instead of its own
-            parts["command"] = CALLED_HIT * max((self.harm(info["commands"], foe) for foe in self.foes), default=0)
-        elif "commands" in info:
-            parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
+        elif "commands" in info and self.foes:
+            blow = CALLED_HIT * max(self.harm(info["commands"], foe) for foe in self.foes)  # as an Action, instead of its own
+            parts["command"] = blow if info["economy"] == "ACTION" else max(blow, 60 + min(points, 8) * CONTROL)
         elif (not damage or info.get("setup")) and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
             parts["setup"] = self.preparation(candidate, info, points)
         if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:

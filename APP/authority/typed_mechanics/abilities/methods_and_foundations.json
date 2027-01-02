@@ -264,7 +264,6 @@
     "effects": [
      {
       "type": "remove_condition",
-      "quiet": true,
       "applies_to": "target",
       "conditions": [
        "frightened",
@@ -8818,7 +8817,6 @@
     "effects": [
      {
       "type": "remove_condition",
-      "quiet": true,
       "applies_to": "target",
       "conditions": [
        "charmed",

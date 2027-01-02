@@ -1,6 +1,6 @@
 // The saved fights, on the table and on the Combat page: open one, or check some and delete them.
 import {enc} from "./api.js?v=menuspeed6f3";
-import {h} from "./dom.js?v=tablelook1";
+import {h, relayed} from "./dom.js?v=tablelook1";
 
 const nameOf = row => row.display_name && !row.display_name.startsWith("match:") ? row.display_name : "Saved fight";
 
@@ -52,7 +52,8 @@ export function showSavedFights(host, rows, {api, open, changed, failed}) {
     changed(gone);
   }
   count();
-  host.replaceChildren(h("div", {class: "pick"}, h("label", null, all, "Select all"), remove), ...rows.map((row, i) =>
-    h("div", {class: "fight"}, h("label", null, boxes[i]), h("button", {type: "button", class: "open", onclick: () => open(row.match_id)}, h("b", null, nameOf(row)),
+  const own = !relayed(); // fights are deleted on the game's own computer
+  host.replaceChildren(...(own ? [h("div", {class: "pick"}, h("label", null, all, "Select all"), remove)] : []), ...rows.map((row, i) =>
+    h("div", {class: "fight"}, own && h("label", null, boxes[i]), h("button", {type: "button", class: "open", onclick: () => open(row.match_id)}, h("b", null, nameOf(row)),
       h("small", null, [row.unavailable_message || (row.status === "COMPLETE" ? "finished" : ""), playedAgo(row.last_played_at)].filter(Boolean).join(" · "))))));
 }

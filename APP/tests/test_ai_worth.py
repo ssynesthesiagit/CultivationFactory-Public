@@ -4,8 +4,8 @@ Each case plays a real fight between two made-up characters and looks at the mov
 """
 import pytest
 
-from combat import placement_menu
-from combat.action_text import BONUS_ACTION, SELF_ACTION
+from combat import ai_tactics, placement_menu
+from combat.action_text import BONUS_ACTION, SELF_ACTION, way_out
 from combat.ai_worth import Worth
 from combat.carry import lay_down
 from combat.daoheart.past import about, person
@@ -163,6 +163,43 @@ def test_finishing_a_foe_beats_hurting_a_fresh_one(tmp_path):
     fresh = worth.harm(10, foe)
     worth.life[foe.entity_id][0] = 10
     assert worth.harm(10, foe) > 2 * fresh
+
+
+@pytest.mark.parametrize("controller", [LocalDeterministicController, TacticsController])
+def test_harm_that_was_seen_to_do_nothing_is_not_tried_again(tmp_path, controller):
+    """It went on burning a foe whom no fire can hurt, round after round, with a blade in its hand."""
+    combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART"], melee=True)
+    engine, me = session.engine, session.engine.state.actors[OWNER]
+    engine.typed_passive_rows[FOE] = [{"block": "defense", "kind": "immunity", "damage_types": ["FIRE"], "feature_id": "test:fireproof"}]
+
+    def choice():
+        context = context_for(combat, session)
+        intent = controller().choose_primary_action(context).intent
+        return intent, next(c for c in context.legal_candidates if c.candidate_id == intent.candidate_id)
+    intent, burns = choice()
+    assert "FIREBALL" in burns.source_definition_id  # nobody has told it
+    engine.execute_intent(intent)
+    me.action_available = True
+    assert "FIRE" not in choice()[1].source_definition_id
+
+
+def test_an_art_without_a_weapon_of_its_own_can_be_weighed(tmp_path, monkeypatch):
+    """It takes the weapon of the strike, so its data name none: whoever had seen a foe withstand something stopped in the middle of a fight."""
+    combat, _, session = fight(tmp_path, ["tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point"], foe_at=FAR)
+    monkeypatch.setattr(ai_tactics, "_withstood", lambda *_: {FOE: {"PIERCING"}})
+    context = context_for(combat, session)
+    assert any("Spear Light" in c.display_name for c in context.legal_candidates)
+    assert selected(context)[0].intent
+
+
+def test_a_way_out_is_weighed_by_the_bonus_it_names(tmp_path):
+    """Whoever is poison mist has an escape by Strength and one by Dexterity, each with its own bonus, and stopped at the first look."""
+    combat, _, session = fight(tmp_path, ["tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form"], foe_at=BESIDE)
+    engine, me = session.engine, session.engine.state.actors[OWNER]
+    engine._apply_condition(me, "condition:typed.grappled", "action:typed.test", FOE, expires_on="UNTIL_REMOVED",
+                            data={"rule": rules()["conditions"]["grappled"], "escape_dc": 12})
+    ways = [a for a in engine.action_catalog.values() if a.owner_id == OWNER and a.display_name.startswith("Escape grapple: ")]
+    assert [way_out(engine, me, a) for a in ways] == [(9 + a.parameters["typed"]["effects"][0]["bonus"]) / 20 for a in ways] and len(ways) == 2
 
 
 def test_an_enemy_who_is_down_is_neither_an_aim_nor_a_danger(tmp_path):

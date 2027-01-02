@@ -4,6 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 from math import dist
 
+from ..action_variants import REST
 from ..ai_tactics import damage_factor
 from .exchange import cost, estimate, value
 from .replies import reply, shared_loss
@@ -18,6 +19,8 @@ class Ground:
         self.offered = attacks
         self.squares = {s.position: s for s in turn.ctx.own_knowledge.squares} if turn.ctx.own_knowledge else {}
         self.ready = {"ACTION": turn.me.action_available, "BONUS_ACTION": turn.me.bonus_action_available}
+        self.ready["NONE"] = any(info.get("ready") for source, info in turn.actions.items() if source.endswith(REST))  # attacks left of the Attack action
+        self.may_strike = self.ready["ACTION"] or self.ready["NONE"]
         self.flanks = turn.ctx.tactics.get("flank_positions") or {}
         self.melee = {}
         if self.flanks:
@@ -33,7 +36,7 @@ class Ground:
         self.near = min((turn.distance(turn.me.position, a.position) for a in turn.foes.values()), default=0)
         for source, info in turn.actions.items():
             slot = info.get("economy")
-            if slot not in self.ready or not info.get("attack") or not info.get("ready", True):
+            if slot not in self.ready or not info.get("attack") or not info.get("ready", True) or slot == "NONE" and not (self.ready[slot] and source.endswith(REST)):
                 continue
             if info.get("rider_limit") and not info["rider_limit"][1]:
                 continue
@@ -133,10 +136,10 @@ class Ground:
                 if feet <= limit and self.ready[slot]:
                     if t in turn.ctx.tactics.get("unseen", ()) and not info.get("needs_sight"):
                         worth += fleeting_aim(turn.me, info)
-                    if slot == "ACTION":
-                        main = max(main, worth)
-                    else:
+                    if slot == "BONUS_ACTION":
                         bonus = max(bonus, worth)
+                    else:
+                        main = max(main, worth)
                 later = max(later, worth)
             both = max(main, bonus) + (.52 * min(main, bonus) if turn.level >= 3 else 0)
             self.cache[key] = both, later
@@ -242,7 +245,7 @@ class Ground:
         turn = self.turn
         # Once we can connect or a companion has made contact, move
         # directly for the attack. Do not lose the fight waiting at range.
-        if (not self.arts or self.offered or self.fired or not turn.me.action_available
+        if (not self.arts or self.offered or self.fired or not self.may_strike
                 or path.get("spread") or path.get("reach") or turn.log.waiting >= 2
                 or turn.log.connected or turn.log.threat or distance < 45
                 or any(d <= 30 for d in self.ally_distance.values())):
@@ -335,7 +338,7 @@ class Ground:
         elif self.offered and now < before:
             path["reach"] = -.7 * (before - now)
 
-        if not self.offered and turn.me.action_available and not path.get("spread"):
+        if not self.offered and self.may_strike and not path.get("spread"):
             path["advance"] = 1.55 * (distance - nearest)
             path["next_turn"] = .26 * (next_turn - later)
         elif not self.offered:
@@ -348,11 +351,11 @@ class Ground:
             if distance > 35 and nearest < distance:
                 path["next_turn"] = .38 * (next_turn - later)
 
-        spent = not turn.me.action_available and not self.offered
+        spent = not self.may_strike and not self.offered
         path["ground"] = position - here
         if nearest > distance and next_turn and (spent or danger < risk):
             path["purpose"] = turn.motives.get("evade", 0.) * min(60, 2 * (nearest - distance))
-        elif nearest < distance and now and self.ready["ACTION"]:
+        elif nearest < distance and now and self.may_strike:
             path["purpose"] = turn.motives.get("strike", 0.) * min(70, 2 * (distance - nearest))
         if spent and not path.get("reach"):
             if self.fired and distance > 5 >= nearest:
@@ -376,7 +379,7 @@ class Ground:
                         path["withdraw"] = min(170, 75 + turn.counter[t]) * turn.dao.guard
         if turn.level >= 4 or self.opening:
             exposure = (risk - danger) * (.85 if turn.level >= 4 else .65)
-            if not self.offered and turn.me.action_available and nearest < distance:
+            if not self.offered and self.may_strike and nearest < distance:
                 # Compare risk with a concrete plan. A fighter who declines
                 # every approach gives the enemy the same shot next turn.
                 if path.get("reach") or path.get("spread"):

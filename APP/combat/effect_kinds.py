@@ -1188,7 +1188,7 @@ def draw_weapon(ctx, row):
     for actor in effect_subjects(ctx, row, harmful=False):
         choices = {g["weapon"]: action.display_name for action in ctx.engine.action_catalog.values()
                    if action.owner_id == actor.entity_id and (g := action.parameters.get("equipment_grip"))
-                   and (g["held"] or row.get("stow")) and grip_unavailability(ctx.engine, actor, action) is None}
+                   and (g["held"] or row.get("stow")) and g["weapon"] != row.get("keep") and grip_unavailability(ctx.engine, actor, action) is None}
         if choices and (chosen := pick(ctx.engine, actor, "draw", ctx.action.display_name, list(choices),
                                      subject=actor, labels=choices)):
             set_weapon_readiness(ctx.engine, actor, chosen[0], chosen[0] not in weapon_grips(ctx.engine, actor),

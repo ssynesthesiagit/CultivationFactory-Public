@@ -121,7 +121,7 @@ A white rooster the size of a bee. It crows once.
 **Eats:** The first light of a year.
 **Part:** You regain 12d6 Hit Points.
 
-**Called.** **Action** | **Range:** 500 ft | **Cost:** 3 Honey. Each of up to 12 allies returns to life with 5 times your PB Hit Points and one level of Exhaustion, if it died within the last minute. Outside a fight it raises one person who died within the last hundred years, if anything of their body is left. Then it sleeps for ten years. Once per Long Rest.
+**Called.** **Action** | **Range:** Self | **Cost:** 3 Honey. Everyone on your side within 500 feet of you returns to life with 5 times your PB Hit Points and one level of Exhaustion, if it died within the last minute. Outside a fight it raises one person who died within the last hundred years, if anything of their body is left. Then it sleeps for ten years. Once per Long Rest.
 
 ### One More Life   *(Undead, rank 9)*
 It looks exactly like the one it is for, as a small child, asleep.

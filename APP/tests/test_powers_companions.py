@@ -35,6 +35,18 @@ def test_a_bond_evolves_with_the_realm():
                 damage["count"], damage["modifier"], bond["summon"]["command"]) == expected, cl
 
 
+def test_a_bonded_spirit_defends_a_fallen_owner_by_itself():
+    """Without a command it only moves and Dodges; while its owner is Incapacitated it fights on uncommanded."""
+    from tests.test_powers_path_spirit import condition, save
+    for down in (False, True):
+        f = Fight([COVENANT, FORM], cl=10)
+        spirit, = summons.owned_by(f.e, ME, "bonded_spirit")
+        if down:
+            save(f, ME, "str", 15, 1, on_fail=[condition("stunned")])
+        summons.on_turn_start(f.e, spirit)
+        assert spirit.summon["commanded"] is down
+
+
 def test_deep_hosting_pick_lasts_and_is_one_pick():
     for label, ac, rider in (("+2 AC", 2, False), ("+2d6", 0, True)):
         f = Fight([DEEP + "deep_hosting"], cl=10)

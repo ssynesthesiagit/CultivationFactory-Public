@@ -102,6 +102,7 @@ REST = "attack_action_rest"
 
 FLAG = "special_attack_rest"   # a plain turn flag: it ends with the turn
 FORGONE = "attacks_forgone"
+UNMADE = "attacks_unmade"   # those the action just taken could not make: its target fell or is out of reach
 
 
 _PRINTED = re.compile(r"Timing Detail:\s*Special Attack|\bis a Special Attack\b|Replace one attack (?:when you take the Attack action|with one attack)|Replace 1 (?:melee |ranged )?attack", re.I)
@@ -168,12 +169,11 @@ def attacks_of(engine: Any, actor: Any) -> int:
 
 
 def rest_of_the_attack_action(info: dict[str, Any]) -> list[Any] | None:
-    explicit = any(action.owner_id == info["actor_id"] and action.parameters.get("replaces_attack")
-                   for action in info.get("actions") or [])
-    if _attacks(info.get("passives")) <= 1 or not (explicit or special_ids() & set(info["owned_ids"])):
-        return None
+    special = special_ids() & set(info["owned_ids"]) or any(
+        action.owner_id == info["actor_id"] and action.parameters.get("replaces_attack") for action in info.get("actions") or [])
     existing = {a.source_definition_id for a in info.get("actions") or []}
-    return [a for a in replacement_actions(info) or [] if a.source_definition_id not in existing]
+    return [a for a in replacement_actions(info) or [] if a.source_definition_id not in existing
+            and (special or not a.parameters.get("begins_attack_action"))]
 
 
 def replacement_actions(info: dict[str, Any]) -> list[Any] | None:
@@ -270,26 +270,39 @@ def forgo_rest(engine: Any, actor: Any, action: Any) -> int:
     return max(0, left)
 
 
+def of_the_attack_action(ctx: Any) -> bool:
+    """One of the several attacks of the Attack action, with a weapon or without one."""
+    return bool(ctx.typed.get("attack_action")) or f"{ctx.typed.get('variant_of') or ctx.source}.{REST}" in ctx.engine.action_catalog
+
+
+def keep_unmade(ctx: Any, attacks: int) -> None:
+    """Attacks of the Attack action whose target fell or is out of reach can still be made at another."""
+    if of_the_attack_action(ctx):
+        ctx.actor.turn_flags[UNMADE] = attacks
+
+
 def special_attack_made(engine: Any, actor: Any, economy: str, source_definition_id: str) -> None:
+    """What this act leaves of its user's Attack action: what a Special Attack did not use, and the attacks it could not make."""
     action = engine.action_catalog.get(source_definition_id)
     if action is None:
         return
-    forgone = int(actor.turn_flags.pop(FORGONE, 0))
+    forgone, unmade = (int(actor.turn_flags.pop(flag, 0)) for flag in (FORGONE, UNMADE))
+    own = _slots(action)
     if is_continuation(action.parameters):
-        actor.turn_flags[FLAG] = max(0, int(actor.turn_flags.get(FLAG) or 0) - _slots(action) - forgone)
+        actor.turn_flags[FLAG] = max(0, int(actor.turn_flags.get(FLAG) or 0) - own - forgone) + unmade
         return
     if str(economy).upper() != "ACTION" or str(action.economy).upper() != "ACTION":
         return
     attacks = attacks_of(engine, actor)
-    if attacks <= 1 or not (action.parameters.get("begins_attack_action") or _special(action)):
+    if attacks <= 1:
         return
-    own = _slots(action)
-    left = attacks - own - forgone
-    if left <= 0:
-        return
-    actor.turn_flags[FLAG] = left
-    note(engine, source_definition_id, actor, f"{action.display_name} used {own} attack{'s' if own > 1 else ''} of {actor.display_name}'s Attack action: "
-                                              f"{left} more attack{'s' if left > 1 else ''} this turn.")
+    left = unmade
+    if action.parameters.get("begins_attack_action") or _special(action):
+        left += max(0, attacks - own - forgone)
+    if left:
+        actor.turn_flags[FLAG] = left
+        note(engine, source_definition_id, actor, f"{action.display_name} used {attacks - left} of the {attacks} attacks of {actor.display_name}'s Attack action: "
+                                                  f"{left} more this turn.")
 
 
 def rest_left(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:

@@ -3278,7 +3278,15 @@
    },
    {
     "roll_target": {
-     "kind": null,
+     "kind": "check",
+     "checks": [
+      "STR",
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "checks made to escape grappled or restrained"
+     },
      "inside": {
       "exclude": true
      }
@@ -3292,7 +3300,11 @@
     "condition": "none",
     "distance_ft": 0,
     "on": "checks made to escape Grappled or Restrained",
-    "duration": "concentration"
+    "duration": "concentration",
+    "hazards": [
+     "grappled",
+     "restrained"
+    ]
    },
    {
     "type": "state",

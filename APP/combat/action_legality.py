@@ -751,9 +751,10 @@ _BARRED = {"system:combat.dash": "no_dash", "system:combat.dodge": "no_dodge", "
 def no_dash(engine: Any, actor: Any, candidate: Any, action: Any) -> bool:
     rule_name = _BARRED.get(candidate.source_definition_id)
     typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
-    if any(row.get("distance_ft") == "dash_reach" and row.get("applies_to") in (None, "self")
-           for row in typed.get("effects") or []):
-        rule_name = "no_dash"
+    rows = typed.get("effects") or []
+    if any(row.get("applies_to") in (None, "self") and (row.get("distance_ft") == "dash_reach"
+           or len(rows) == 1 and row.get("type") == "movement" and row.get("distance_ft") == "speed") for row in rows):
+        rule_name = "no_dash"  # a Dash is all it gives
     if rule_name is None:
         return True
 

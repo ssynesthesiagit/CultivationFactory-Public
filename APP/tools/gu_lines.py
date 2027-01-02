@@ -75,10 +75,10 @@ def voiced(words, you):
 class Item:
     """One short order ("deal heavy fire", "me heal small", "frightened for minute") as typed effects and as words."""
 
-    def __init__(self, text, rank, subject, name, save=None):
+    def __init__(self, text, rank, subject, name, save=None, area=0):
         self.me = text.startswith("me ")
         words = text.removeprefix("me ").split()
-        self.rank, self.save = rank, save
+        self.rank, self.save, self.area = rank, save, area
         self.to = "self" if self.me or subject == "self" else subject
         self.last = words[words.index("for") + 1] if "for" in words else None
         words = words[:words.index("for")] if "for" in words else words
@@ -265,7 +265,8 @@ class Item:
         self.says = "succeed{s} after all"
 
     def do_raise(self):
-        self.effects = [{"type": "soul_return", "within_rounds": 10, "exhaustion": 1, "hp_formula": "5*pb"}]
+        self.effects = [{"type": "soul_return", "within_rounds": 10, "exhaustion": 1, "hp_formula": "5*pb",
+                         **({"shout": "all", "area_ft": self.area} if self.area else {})}]
         self.says = "return{s} to life with 5 times your PB Hit Points and one level of Exhaustion, if {it} died within the last minute"
 
     def do_ghost(self):
@@ -534,7 +535,7 @@ def record(line, family):
     says = []
 
     def items(words, subject, save=None):
-        return [Item(w, rank, subject, name, save) for w in words]
+        return [Item(w, rank, subject, name, save, size) for w in words]
 
     def effects(rows):
         return [e for item in rows for e in item.effects]

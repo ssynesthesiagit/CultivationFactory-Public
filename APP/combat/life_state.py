@@ -988,7 +988,8 @@ def _eligible(engine: Any, actor: Any, action: Any) -> list[Any]:
     area = int(spec.get("area_ft") or 5)
     return [dead for dead in engine.state.actors.values()
             if dead.active and is_dead(dead) and reachable(engine, actor, dead, action)
-            and (spec.get("area_ft") is None or engine._distance_actor_to_actor(actor, dead) <= area)]
+            and (spec.get("area_ft") is None or engine._distance_actor_to_actor(actor, dead) <= area)
+            and (spec.get("shout") != "all" or dead.team_id == actor.team_id)]
 
 
 def dead_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -1002,8 +1003,8 @@ def dead_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
         return bool(targets) and souls.allowed(engine, actor, targets[0], souls.ACTIONS[action.source_definition_id])
     returning = "soul_return" in _effect_types(action) if action is not None else False
     if returning:
-        if _spec(action).get("shout"):  # a Shout is aimed at nobody: it needs a creature within its area to call back
-            return _spec(action)["shout"] == "all" or bool(_eligible(engine, actor, action))
+        if _spec(action).get("shout"):  # a Shout is aimed at nobody: it needs a creature within its area to call back, unless it does more
+            return _effect_types(action) != {"soul_return"} or bool(_eligible(engine, actor, action))
         return bool(targets) and all(is_dead(t) and reachable(engine, actor, t, action) for t in targets)
     if any(is_dead(t) for t in targets) and str(getattr(candidate, "kind", "")) not in ("MOVE",):
         return False
@@ -1037,12 +1038,12 @@ def _hp_returned(ctx: Any, eff: dict[str, Any], unending: bool) -> int:
 
 def soul_return(ctx: Any, eff: dict[str, Any]) -> None:
     """One-Breath Resuscitation and its kin: "The target returns to life with 1 Hit Point ... gains 1 level of Exhaustion"; Recall
-    Spirit: one creature within the Shout's area, back with CL + key modifier Hit Points and two levels of Exhaustion (at most 5); "shout": "all": every one of them."""
+    Spirit: one creature within the Shout's area, back with CL + key modifier Hit Points and two levels of Exhaustion (at most 5); "shout": "all": every ally there."""
     from . import needle
 
     engine = ctx.engine
     subjects = [s for s in (ctx.targets or ([ctx.target] if ctx.target is not None else [])) if s is not None and is_dead(s)]
-    if eff.get("shout") == "all":  # everyone who can still be called back in the area; the ability does more, so nobody need be dead
+    if eff.get("shout") == "all":  # every ally who can still be called back in the area
         subjects = _eligible(engine, ctx.actor, ctx.action)
     elif not subjects and eff.get("shout"):
         pool = _eligible(engine, ctx.actor, ctx.action)

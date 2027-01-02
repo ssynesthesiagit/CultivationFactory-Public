@@ -350,6 +350,15 @@ def test_a_weapon_pair_requires_both_grips_and_a_matching_opener():
     assert chosen(ctx) == "solo"
 
 
+@pytest.mark.parametrize("left", [True, False])
+def test_attacks_left_of_the_attack_action_are_worth_a_walk(left):
+    sword = {"sword.attack_action_rest": {**strike(12, slot="NONE"), "range": 5, "ready": left}}
+    near = option("step", None, "MOVE").model_copy(update={"destination": Position(x=7, y=6)})
+    ctx = situation(sword, options=[near])
+    me = ctx.actors[0].model_copy(update={"action_available": False, "bonus_action_available": False})
+    assert chosen(ctx.model_copy(update={"actors": (me, *ctx.actors[1:])})) == ("step" if left else "end")
+
+
 def test_flanking_needs_a_melee_attack_against_the_flanked_target():
     from combat.tactics.ground import Ground
 

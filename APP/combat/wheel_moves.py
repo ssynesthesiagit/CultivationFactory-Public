@@ -651,4 +651,4 @@ def between_attacks(ctx):
     if grant(engine, actor, rule["order"], ctx.action.display_name, between="free" if free else "bonus",
              prompt="Use a Move between attacks without a Bonus Action?" if free else "Use a Bonus Action Move between attacks?") and actor.position != start:
         from .effect_kinds import draw_weapon
-        draw_weapon(ctx, {"applies_to": "self", "stow": True})
+        draw_weapon(ctx, {"applies_to": "self", "stow": True, "keep": ctx.typed.get("variant_of") or ctx.source})  # these attacks' own weapon stays in hand

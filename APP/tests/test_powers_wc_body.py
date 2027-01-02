@@ -324,6 +324,26 @@ def test_a_rush_needs_speed_and_never_ends_inside_a_creature(monkeypatch):
         f.e._assert_invariants()
 
 
+@pytest.mark.parametrize("fallen", [True, False])
+def test_attacks_the_first_target_did_not_need_are_made_at_another(monkeypatch, fallen):
+    """Two of three attacks were lost when the first felled its target, or a push took it out of reach."""
+    from combat import attack_completion
+    f = fighter("tianxia.path.body_refining.feature.extra_attack", cl=11, kit=DAO)
+    f.ally.team_id, f.ally.maximum_hp, f.ally.current_hp = f.foe.team_id, 500, 500
+    attack, rest = "Dao (Saber / Broadsword) attack", "Dao (Saber / Broadsword) attack (rest of the Attack action)"
+    assert not [c for c in f.e.legal_candidates() if c.display_name == rest]
+    if fallen:
+        f.foe.current_hp = 1
+    else:
+        monkeypatch.setattr(attack_completion, "notify", lambda *args, **more: setattr(f.foe, "position", Position(x=9, y=6)))
+    script(f.e, [19])
+    use(f.e, attack, FOE)
+    for left in (2, 1):
+        assert f.me.turn_flags["special_attack_rest"] == left
+        use(f.e, rest, ALLY)
+    assert not [c for c in f.e.legal_candidates() if c.display_name == rest]
+
+
 def test_replacing_two_attacks_leaves_the_rest_and_is_offered_once_a_turn():
     """The limit was lost once the Attack action itself was spent."""
     f = fighter("still_water_draw_body.feature.one_breath_three_horizons", "tianxia.path.body_refining.feature.extra_attack", kit=DAO)

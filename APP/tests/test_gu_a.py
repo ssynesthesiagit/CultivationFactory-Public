@@ -1,10 +1,10 @@
 """Calls of six families against real fighters: what waits, answers, lies on the ground or is shared."""
 import json
 
-from combat import typed_executor, zones
+from combat import life_state, typed_executor, zones
 from combat.living_sources import AWAKE, DEAD
 from tests import h1_support as h
-from tests.test_gu import PATH, bout, brood, insect, keeper, names, plain_keeper, use
+from tests.test_gu import PATH, bout, brood, insect, keeper, landholder, names, plain_keeper, use
 
 DATA = h.ROOT / "authority/typed_mechanics"
 FAMILIES = {"Earth", "Wind", "Fire", "Bone", "Blood", "Silk"}
@@ -125,6 +125,18 @@ def test_every_kind_and_breed_resolves_in_the_fight():
             row = ROWS[key]
             if row["activation"]["economy"] not in ("passive", "reaction") and row["name"] != "Wicket":
                 lesson(kind, row)
+
+
+def test_a_call_to_all_the_dead_waits_for_a_dead_friend_not_a_dead_enemy():
+    engine, _ = team(None, landholder("everyone_up", level=37))
+    ally = engine.state.actors[h.ALLY]
+    ally.current_hp = 0
+    life_state.die(engine, ally, "test", "test")
+    ally.team_id = "b"
+    assert not any("Everyone Up" in c.display_name for c in engine._generate_legal_candidates())
+    ally.team_id = "a"
+    call(engine, "Everyone Up")
+    assert not life_state.is_dead(ally) and ally.current_hp == 55
 
 
 def test_open_and_close_a_wicket_in_the_same_wall():

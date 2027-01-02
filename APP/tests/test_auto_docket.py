@@ -103,7 +103,9 @@ def test_blindsight_from_sight_beyond_sight_sees_the_hidden_and_through_darkness
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     names = _names(engine)
     assert {"Sight Beyond Sight: Tremorsense", "Sight Beyond Sight: Blindsight (expend Martial Focus)"} <= names
-    assert me.resources[FOCUS] == 1
+    me.resources[FOCUS] = 0  # nothing to expend: only the free sense is offered
+    assert {name for name in _names(engine) if name.startswith("Sight Beyond Sight")} == {"Sight Beyond Sight: Tremorsense"}
+    me.resources[FOCUS] = 1
     engine._apply_condition(foe, stealth.HIDDEN, "test", FOE, expires_on="UNTIL_REMOVED", data={"stealth_total": 30})
     assert engine._attack_mode(me, foe) == "DISADVANTAGE"
     _do(engine, "Sight Beyond Sight: Blindsight (expend Martial Focus)")

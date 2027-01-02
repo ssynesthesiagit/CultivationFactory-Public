@@ -689,8 +689,7 @@
       "defensive_only": true,
       "choose_instance": true,
       "spares_secret": true,
-      "on_success": "end",
-      "quiet": true
+      "on_success": "end"
      },
      {
       "type": "target_resistance_ignored",
@@ -1306,8 +1305,7 @@
        "state.severed_throat"
       ],
       "select": "any",
-      "count": "all",
-      "quiet": true
+      "count": "all"
      }
     ]
    }

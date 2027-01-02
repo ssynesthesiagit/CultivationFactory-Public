@@ -1790,11 +1790,11 @@ def way_out(engine: Any, actor: Any, action: Any) -> float:
     if action.parameters.get("escape_option") == "self":
         return max((_odds(engine, actor, actor, c.data, ability) for _k, c in tries(actor, action) for ability in _abilities(c.data)), default=0)
     typed = action.parameters.get("typed") or {}
-    if any(e.get("type") == "escape_grapple" for e in typed.get("effects") or ()):
+    if escape := next((e for e in typed.get("effects") or () if e.get("type") == "escape_grapple"), None):
         from .posture import HOLDS
         dcs = [int(c.data["escape_dc"]) for c in actor.conditions.values()
                if c.data.get("escape_dc") and c.condition_id.removeprefix("condition:typed.") in HOLDS]
-        return min(20, max(0, 21 + int(typed["numbers"]["escape_bonus"]) - max(dcs))) / 20 if dcs else 0
+        return min(20, max(0, 21 + int(escape.get("bonus", typed["numbers"].get("escape_bonus"))) - max(dcs))) / 20 if dcs else 0
     return 0
 
 

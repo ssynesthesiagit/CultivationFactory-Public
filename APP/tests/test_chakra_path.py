@@ -311,6 +311,12 @@ def test_through_strike_needs_a_line_and_only_hits_the_far_creature_once():
 
 
 def test_bonus_move_between_attacks_spends_the_bonus_and_can_stow_one_weapon():
+    """After an Unarmed Strike it puts the axe away; between two blows of the axe it keeps it in hand."""
+    for attack, put_away in (("Open Palm attack", True), ("Fu (Short Axe) attack", False)):
+        _move_between(attack, put_away)
+
+
+def _move_between(attack, put_away):
     original = combat._sheet
     def armed(aspect, talents, kit, **kw):
         return original(aspect, talents, combat.AXE_KIT, **kw)
@@ -323,6 +329,6 @@ def test_bonus_move_between_attacks_spends_the_bonus_and_can_stow_one_weapon():
         return default(*args, **kw)
     start = f.me.position
     with patch.object(save_context, "ask", answer):
-        f.me_hits("Open Palm attack")
+        f.me_hits(attack)
     assert not f.me.bonus_action_available and f.me.position != start
-    assert list(f.me.equipment_readiness.values()) == [0]
+    assert (0 in f.me.equipment_readiness.values()) is put_away

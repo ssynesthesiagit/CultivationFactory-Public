@@ -1649,14 +1649,14 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             if eff.get("otherwise"):  # what the creature gets when there is nothing to end
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["otherwise"])
                 continue
-            if all_instances or eff.get("quiet"):  # quiet: an ending that may find nothing says nothing
+            if all_instances:
                 continue
             # A row that declares an eligibility filter explains itself: the player is told what it needed,
             # so "there is no such effect" is never read as "this creature bears nothing".
-            ctx.rider("There is no such effect on the target that an opposing creature put there." if not eff.get("select") or eff.get("select") == "hostile"
-                      else f"There is no effect on {holder.display_name} that {ctx.action.display_name} can touch:"
-                      f" it needs one that {_eligibility_question(eff)}." if _FILTER_KEYS.intersection(eff)
-                      else "There is no such effect on the target.")
+            ctx.found_nothing(eff, "There is no such effect on the target that an opposing creature put there." if not eff.get("select") or eff.get("select") == "hostile"
+                              else f"There is no effect on {holder.display_name} that {ctx.action.display_name} can touch:"
+                              f" it needs one that {_eligibility_question(eff)}." if _FILTER_KEYS.intersection(eff)
+                              else "There is no such effect on the target.")
             continue
         if not all_instances and eff.get("choose_instance"):
             labels = {}

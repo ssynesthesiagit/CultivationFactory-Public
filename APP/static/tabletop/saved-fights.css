@@ -7,8 +7,9 @@
 .saved-list .delete { padding: 0 var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: none; color: var(--cf-danger-text); font: inherit; cursor: pointer; }
 .saved-list .delete:hover { background: var(--cf-danger-bg); }
 .saved-list .delete:disabled { opacity: .5; background: none; cursor: default; }
-.saved-list .fight { display: grid; grid-template-columns: auto minmax(0, 1fr); border-radius: var(--cf-radius); background: var(--cf-panel); }
+.saved-list .fight { display: flex; border-radius: var(--cf-radius); background: var(--cf-panel); }
 .saved-list .fight:hover { background: var(--cf-tile); }
-.saved-list .open { display: grid; gap: 0; align-content: center; justify-content: stretch; min-height: 48px; padding: var(--space-2) var(--space-3) var(--space-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.saved-list .open { flex: 1; display: grid; min-width: 0; gap: 0; align-content: center; justify-content: stretch; min-height: 48px; padding: var(--space-2) var(--space-3) var(--space-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.saved-list .open:first-child { padding-left: var(--space-3); }
 .saved-list b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .saved-list small { color: var(--cf-muted); font-size: var(--text-xs); }

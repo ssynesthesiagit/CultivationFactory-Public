@@ -1085,11 +1085,6 @@ def gain_sense(ctx: Any, eff: dict[str, Any]) -> None:
         own = {"kind": "rounds", "amount": 2}
     if duration_round_count(own["kind"], own.get("amount")) is None:
         own = dict((ctx.typed or {}).get("duration") or {})
-    if eff.get("expend") == "martial_focus":
-        if ctx.actor.resources.get(MARTIAL_FOCUS, 0) < 1:
-            ctx.rider("No Martial Focus to expend.")
-            return
-        ctx.engine._spend_resource(ctx.actor, MARTIAL_FOCUS, 1, ctx.source)
     feet = _range(eff, int((ctx.numbers or {}).get("cl") or 1))
     _grant(ctx, str(eff.get("sense") or ""), feet, duration=own,
            requires_condition=str(eff["requires_condition"]) if eff.get("requires_condition") else None,

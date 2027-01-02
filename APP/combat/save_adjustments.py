@@ -382,8 +382,8 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
                            prompt=f"{actor.display_name} uses {ctx.action.display_name}: choose up to {count} creatures to offer a repeated save.")
         chosen = [engine.state.actors[entity_id] for entity_id in selected]
     if not chosen:
-        ctx.rider(f"{ctx.action.display_name}: no creatures selected." if eff.get("choose_targets")
-                  else f"{ctx.action.display_name}: no creature in range bears a saving-throw effect to repeat.")
+        ctx.found_nothing(eff, f"{ctx.action.display_name}: no creatures selected." if eff.get("choose_targets")
+                          else f"{ctx.action.display_name}: no creature in range bears a saving-throw effect to repeat.")
         return
     for subject in chosen:
         repeatable = _answerable(subject, eff)

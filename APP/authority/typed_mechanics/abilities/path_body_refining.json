@@ -2743,8 +2743,7 @@
       ],
       "select": "any",
       "count": 1,
-      "choose_instance": true,
-      "quiet": true
+      "choose_instance": true
      }
     ]
    },

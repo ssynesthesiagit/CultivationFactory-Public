@@ -13,6 +13,7 @@ class El {
   all(tag) { return this.kids.flatMap(kid => kid instanceof El ? [...kid.tag === tag ? [kid] : [], ...kid.all(tag)] : []); }
 }
 globalThis.document = {createElement: tag => new El(tag)};
+globalThis.location = {hostname: "localhost"};
 const {playedAgo, showSavedFights} = await import("../static/tabletop/saved-fights.js");
 
 test("playedAgo gives plain words for minutes, hours, yesterday and older days", () => {
@@ -61,4 +62,12 @@ test("a fight that cannot be deleted right now says why, and the list hears what
   check(all, true);
   await remove.on.click();
   assert.deepEqual([gone, failed], [[["match:new"]], ["It is still being played."]]);
+});
+
+test("a phone opens fights and is offered no deletion, which its relay does not pass on", () => {
+  location.hostname = "192.168.1.5";
+  const host = new El("div");
+  showSavedFights(host, ROWS, {});
+  location.hostname = "localhost";
+  assert.deepEqual([host.all("input").length, host.all("button").length], [0, ROWS.length]);
 });

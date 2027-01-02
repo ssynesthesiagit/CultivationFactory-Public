@@ -736,6 +736,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     # Augment variants the chosen loadout does not currently offer are not options.
     hidden = loadout.hidden(engine, actor)
     sources = dict.fromkeys((*actor.action_ids, *offered))
+    withstood = _withstood(engine, actor, foes)
     from .read_queries import read_frame
     with read_frame(engine):
         for aid in sources:
@@ -927,6 +928,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                           and relation(engine, actor, engine.state.actors[c.source_actor_id]) == ENEMY
                           for e in effects for c in actor.conditions.values() if c.source_actor_id) else {}),  # it takes an enemy's work off itself
                 **({"calls": True} if damage and "summon" in kinds else {}),
+                **({"lands": _lands(engine, actor, aid, typed, effects, withstood)} if damage and withstood and typed else {}),
                 # It mends whoever it is aimed at: never something to use on a foe.
                 **({"heals": True} if not damage and any(
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
@@ -1515,6 +1517,40 @@ def damage_factor(profile, dealer, target):
     from .source_authority import damage_multiplier
     levels = profile.get("levels", {})
     return damage_multiplier(levels.get(dealer, 1), levels.get(target, 1))
+
+
+def _withstood(engine, actor, foes):
+    """The kinds of harm this fighter has seen land on a foe that does not take them like anybody else: {foe: {kind, ...}}."""
+    from .target_knowledge import recent_events
+    from .typed_reactions import damage_factor as taken
+    ids = {foe.entity_id for foe in foes}
+    landed = {(e.target_ids[0], e.payload["damage_type"]): e for e in engine.events
+              if e.event_type == "DAMAGE_COMMITTED" and e.target_ids and e.target_ids[0] in ids and e.payload.get("damage_type")}
+    found = {}
+    for event in recent_events(engine, actor, landed.values()):
+        foe, kind = event["target_ids"][0], event["payload"]["damage_type"]
+        if taken(engine, engine.state.actors[foe], kind, None, None) != 1:
+            found.setdefault(foe, set()).add(kind)
+    return found
+
+
+def _lands(engine, actor, aid, typed, effects, withstood):
+    """The share of an art's harm that reaches each foe it has seen withstand such harm; what it has not seen counts in full."""
+    from .typed_executor import damage_choices
+    from .typed_reactions import damage_factor as taken
+    packets = []
+    for effect in effects:
+        if effect.get("type") not in ("damage", "extra_damage") or effect.get("applies_to") == "self":
+            continue
+        if effect.get("weapon_damage"):
+            weapon = typed.get("weapon") or {}  # none: it takes the weapon of the strike it answers, and only then is the kind known
+            if die := weapon.get("damage"):
+                packets.append((weapon.get("fixed_damage", die["count"] * (die["sides"] + 1) / 2 + die["modifier"]), damage_choices(effect, weapon)))
+        elif effect.get("damage_types"):
+            packets.append((average_amount(effect, typed["numbers"]), [kind.upper() for kind in effect["damage_types"]]))
+    whole = sum(amount for amount, _kinds in packets)
+    return {foe: sum(amount * max(taken(engine, engine.state.actors[foe], kind, aid, actor.entity_id) if kind in seen else 1 for kind in kinds)
+                     for amount, kinds in packets) / whole for foe, seen in withstood.items()} if whole else {}
 
 
 def preferred_form(engine, owner, choices, foes, aim):

@@ -6054,8 +6054,8 @@ def _opportunity_attack(actions: list[ActionDefinition], short: str, actor_id: s
     """Owner 2026-09-26: Factory fighters make opportunity attacks -- one attack with their best melee weapon (its
     reach, its mastery, no maneuver or off-hand), or an unarmed strike (1 + Strength modifier) without one."""
     melee = [row for row in actions if row.economy == EconomyKind.ACTION and "#" not in row.source_definition_id
-             and not any(row.parameters.get(key) for key in ("requires_held_weapon", "requires_condition", "drawn"))
-             and (row.parameters.get("typed") or {}).get("weapon") is not None and not (row.parameters.get("typed") or {}).get("range_ft")]
+             and not any(row.parameters.get(key) for key in ("requires_held_weapon", "requires_condition", "drawn", "reach_bonus"))
+             and (typed := row.parameters.get("typed") or {}).get("weapon") is not None and not typed.get("range_ft") and not typed.get("target_requires_mark")]
     per_hit = lambda row: int(row.parameters.get("expected_damage") or 0) / max(1, int(row.parameters["typed"]["effects"][0].get("count") or 1))  # noqa: E731
     best = max(melee, key=lambda row: (per_hit(row), row.source_definition_id), default=None)
     if best is not None:

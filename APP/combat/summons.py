@@ -23,6 +23,7 @@ from rule_files import rule_json
 from .gate2_runtime_models import ActionDefinition, ActorState, ActorTemplate, EconomyKind, Position
 from .reaction_plan import mark
 from .body_variants import REACH
+from .needle import incapacitated
 from .creature_types import from_record as printed_creature_types
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "summons.json"
@@ -286,6 +287,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                    **({"default_movement": dict(creature["default_movement"])} if creature.get("default_movement") else {}),
                    **({"size": str(creature["size"]).lower()} if creature.get("size") else {}),
                    **({"light": dict(creature["light"])} if creature.get("light") else {}),  # the table draws its glow
+                   **({"bonded": True} if creature.get("bonded") else {}),
                    **({"footprint": str(creature["footprint"])} if creature.get("footprint") else {}),  # a Large non-mount (Grave Formation)
                    # A creature that only moves (a puppet: its owner strikes from its space) takes no action of its own.
                    **({"moves_only": True} if creature.get("moves_only") else {}),
@@ -768,6 +770,8 @@ def on_turn_start(engine: Any, actor: ActorState) -> bool:
         actor.action_available = False
         return not record["commanded"]
     owner = engine.state.actors[record["owner"]]
+    if record.get("bonded") and incapacitated(owner):  # its Incapacitated Directive: it defends them by itself
+        record["commanded"] = True
     if record.get("unbound") or actor.team_id != owner.team_id or (record["command"] == "free" or record["commanded"]) and not unled(engine, owner, actor):
         return False
     default_companion_movement(engine, actor)

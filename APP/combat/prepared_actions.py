@@ -286,7 +286,7 @@ def regain_header_refused(engine, actor, action):
 def regain(ctx, row):
     engine, actor = ctx.engine, ctx.actor
     if not _has_pool(actor) or not _below_max(actor):
-        ctx.rider(HELD if _has_pool(actor) else NO_POOL)
+        ctx.found_nothing(row, HELD if _has_pool(actor) else NO_POOL)
         return
     before = actor.resources.get(FOCUS, 0)
     engine._gain_resource(actor, FOCUS, 1, ctx.source)

@@ -719,6 +719,11 @@ class Context:
             return "CONCENTRATION_END"
         return duration_expiry(self.engine, duration, source=self.actor, holder=self.target)
 
+    def found_nothing(self, effect: dict[str, Any], text: str) -> None:
+        """Said only when this effect is all its ability does; a gift beside the rest may find nothing."""
+        if self.typed.get("effects") == [effect]:
+            self.rider(text)
+
     def rider(self, text: str) -> None:
         """One line for the fight's log: what just happened, in words a player reads."""
         self.engine._append_event("GM_RIDER", self.source, actor_id=self.actor.entity_id,
@@ -3451,11 +3456,12 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
         attack_context, declared_damage_type = ctx, damage_type
         base_strike_dice = dice
         from . import victory
+        from .action_variants import keep_unmade, of_the_attack_action
         forgone: dict[str, Any] = {}
         for index in range(count):
             if victory.decided(ctx.engine) or forgone.get("attacks"):
                 break
-            if index and ctx.typed.get("attack_action"):
+            if index and of_the_attack_action(ctx):
                 from .wheel_moves import between_attacks
                 between_attacks(ctx)
             forgone["left"] = count - index - 1
@@ -3485,6 +3491,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
             if location_missed(ctx.engine, ctx.actor, target, ctx.source, index + 1):
                 continue
             from .attack_notifications import can_strike
+            forgone["unmade"] = count - max(index, 1)  # until this attack is made; the first is spent in any case
             if not can_strike(ctx.actor) or not target.active:
                 break
             if _attack_refused(ctx, target, effect):
@@ -3870,6 +3877,7 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                             if allowed:
                                 ctx.rider(f"{ctx.action.display_name}: {target.display_name} is out of reach now (no attack made).")
                             break
+                        forgone["unmade"] = 0
                         hit = ctx.engine._resolve_attack_spec(ctx.actor, target, spec, ctx.intent, source_definition_id=ctx.source, attack_index=index + 1, notify=False)
                         if beyond:
                             from .attack_modes import used
@@ -4112,6 +4120,8 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                 target, ctx = aimed_target, aimed_ctx
                 if reacted and not can_continue(ctx.engine, ctx.actor):
                     return
+        if forgone.get("unmade"):
+            keep_unmade(ctx, forgone["unmade"])
 
 
 # ------------------------------------------------------------------ later hits

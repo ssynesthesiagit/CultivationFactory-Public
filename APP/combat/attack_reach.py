@@ -267,7 +267,10 @@ def _reaches(catalog: Any) -> tuple[dict, dict, dict, dict]:
             longer.setdefault((action.owner_id, rule.get("base")), []).append(rule)
     plain, lengthened = {}, {}
     for action in catalog.values():
-        if (action.parameters or {}).get(MARK) or not _is_melee(action) or (action.parameters.get("typed") or {}).get("through_after_move"):
+        typed = (action.parameters or {}).get("typed") or {}
+        # A fighter reaches as far as its weapon or its body; an art or a modifier that strikes farther lengthens only itself.
+        if (action.parameters.get(MARK) or not _is_melee(action) or action.costs or typed.get("ability") or typed.get("variant_of")
+                or typed.get("through_after_move") or typed.get("target_requires_mark")):
             continue
         if (action.owner_id, action.source_definition_id) in longer:
             lengthened.setdefault(action.owner_id, []).append(action)

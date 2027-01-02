@@ -5649,6 +5649,14 @@ def _event_answers(m: Any) -> Any:
                 spends_reaction = row.get("free") is False
                 if spends_reaction and not can_react(engine, owner, row, free=False):
                     continue
+                subject = event.get("subject") or event.get("actor")
+                if event.get("actor") is not None and subject is owner:
+                    subject = event["actor"]  # what happens to the owner is answered on whoever did it
+                if row.get("to"):
+                    subject = event.get(row["to"])
+                if row.get("effects") and all(e.get("strike_with") and not attack_reaches(engine, owner, subject, e, row.get("range_ft"))
+                                          for e in row["effects"]):
+                    continue  # its one blow would not reach them
                 if not (yield Answer(row, event["actor"] if row.get("chooser") == "actor" else owner, settled=not player_decision(row))):
                     continue
                 if label := row.get("weapon_of_actor"):
@@ -5661,11 +5669,6 @@ def _event_answers(m: Any) -> Any:
                     engine._remove_condition_instance(bearer, stamp.instance_id, row["feature_id"])
                 if spends_reaction and not spend_reaction(engine, owner, row):
                     continue
-                subject = event.get("subject") or event.get("actor")
-                if event.get("actor") is not None and subject is owner:
-                    subject = event["actor"]  # what happens to the owner is answered on whoever did it
-                if row.get("to"):
-                    subject = event.get(row["to"])
                 engine._append_event("PASSIVE_TRIGGERED", row["feature_id"], actor_id=owner.entity_id,
                                      target_ids=(subject.entity_id,) if subject is not None else (),
                                      payload={"on_event": str(event.get("kind")), "limit": str(row.get("once") or "")})
